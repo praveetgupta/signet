@@ -1,0 +1,2216 @@
+{
+  "app": {
+    "name": "IPAForge"
+  },
+  "shell": {
+    "skipToContent": "Skip to content",
+    "navigation": "Sections",
+    "credit": {
+      "madeWith": "Made with ❤️ and ☕",
+      "copyright": "© {year} {name}"
+    }
+  },
+  "topBar": {
+    "device": "Device",
+    "noDevice": "None",
+    "deviceMenu": "Devices",
+    "account": "Apple ID",
+    "notSignedIn": "Not signed in",
+    "accountMenu": "Apple IDs",
+    "addAppleId": "Add Apple ID…",
+    "noAccounts": "No Apple IDs yet.",
+    "noDevicesHint": "Connect an iPhone or iPad with a cable and unlock it.",
+    "openDevices": "Open Devices",
+    "tour": "Show me around",
+    "pairByCode": "Pair Apple TV or Vision Pro…"
+  },
+  "nav": {
+    "group": {
+      "manage": "Manage"
+    },
+    "install": "Install",
+    "preload": "Preload",
+    "apps": "Apps",
+    "devices": "Devices",
+    "accounts": "Accounts",
+    "developer": "Developer Portal",
+    "logs": "Logs",
+    "settings": "Settings",
+    "installRunning": "An install is running"
+  },
+  "placeholder": {
+    "body": "This section is under construction."
+  },
+  "install": {
+    "title": "Install SideStore",
+    "description": "Signed with your Apple ID, then installed over USB.",
+    "steps": {
+      "device": "Check the device",
+      "resolve": "Find the release",
+      "download": "Download",
+      "inspect": "Inspect the app",
+      "certificate_sharing": "Share the certificate",
+      "sign_in": "Sign in to Apple",
+      "team": "Choose the team",
+      "register_device": "Register the device",
+      "certificate": "Prepare the certificate",
+      "app_ids": "Register App IDs",
+      "free_apps": "Check the free app limit",
+      "provision": "Get provisioning profiles",
+      "refresh_profiles": "Get new profiles",
+      "sign": "Sign the app",
+      "install": "Install on the device",
+      "pairing": "Place the pairing file",
+      "remember": "Remember this install",
+      "save": "Save the signed .ipa"
+    },
+    "signInNeeded": {
+      "title": "Your Apple ID needs you to sign in again",
+      "body": "The saved session for {appleId} has expired. You can still install: IPAForge asks for the password when it gets there."
+    },
+    "blocked": {
+      "title": "Apple blocked {appleId} on {device}",
+      "body": "Apps signed with this Apple ID won't open on this device. Use another Apple ID.",
+      "use": "Use {appleId}"
+    },
+    "home": {
+      "what": "What to install",
+      "channel": "Channel",
+      "install": "Install {app}"
+    },
+    "variant": {
+      "sidestore": {
+        "title": "SideStore",
+        "description": "Refreshes and installs apps on the device by itself. Uses 2 App IDs."
+      },
+      "livecontainer": {
+        "title": "LiveContainer + SideStore",
+        "description": "Runs many apps inside one, past the 3-app limit. Uses 5 App IDs."
+      }
+    },
+    "channel": {
+      "stable": "Stable",
+      "nightly": "Nightly",
+      "stableRecommended": "Stable (recommended)",
+      "nightlyRecommended": "Nightly (recommended)"
+    },
+    "plan": {
+      "title": "This install",
+      "waiting": "Shown once the device and the Apple ID are ready.",
+      "checking": "Downloading {app} and checking with Apple… The download is kept, so the install reuses it.",
+      "unavailable": "Couldn't check with Apple. You can still install: each step checks again.",
+      "appIds": "App IDs",
+      "appIdsValue": "{created, plural, =0 {All {reused} already registered} other {{reused, plural, =0 {{created} new} other {{created} new, {reused} reused}}}} · {left, plural, one {# left this week} other {# left this week}}",
+      "nextSlot": "Next one frees on {date}",
+      "freeApps": "Free apps on the device",
+      "freeAppsValue": "{used} of {limit} used",
+      "freeAppsRoom": "Room for this one",
+      "freeAppsFull": "You'll pick one to remove",
+      "noLimit": "No limit (paid team)",
+      "certificate": "Certificate",
+      "certificateReused": "Reused",
+      "certificateNew": "A new one is made",
+      "certificatesOnTeam": "{count, plural, =0 {None on the team yet} one {# on the team} other {# on the team}}",
+      "team": "Team",
+      "certificateNewWhy": "IPAForge has no certificate of its own on this team yet. {count, plural, =0 {} one {The one already there belongs to another tool, which keeps its private key.} other {The # already there belong to other tools, which keep their private keys.}}"
+    },
+    "readiness": {
+      "noDevice": "Connect a device first.",
+      "noSideStore": "SideStore runs on iPhone and iPad. Use Preload to install apps on an Apple TV or Vision Pro.",
+      "checking": "Checking the device…",
+      "device": "Available once the device is ready.",
+      "noAccount": "Add an Apple ID first.",
+      "blocked": "Use another Apple ID first.",
+      "appIds": "Not enough App IDs left this week.",
+      "ready": "Everything is ready."
+    },
+    "run": {
+      "title": {
+        "running": "Installing {app}",
+        "completed": "{app} is installed",
+        "failed": "Couldn't install {app}",
+        "cancelled": "Install cancelled"
+      },
+      "subtitle": "{channel} · {device} · {appleId}",
+      "percent": "{fraction, number, percent}",
+      "progress": "Overall progress",
+      "steps": "Steps",
+      "cancel": "Cancel",
+      "cancelInstall": "Cancel install",
+      "runningHint": "You can use other sections while this runs.",
+      "waitingHint": "Waiting for your answer.",
+      "stepState": {
+        "waiting": "needs you",
+        "skipped": "skipped",
+        "failed": "failed"
+      },
+      "detail": {
+        "bytes": "{received} of {total}",
+        "received": "{received}",
+        "retrying": "Connection dropped. Trying again in {seconds, plural, one {# second} other {# seconds}} (attempt {attempt})"
+      },
+      "live": {
+        "header": "{percent} · {left}",
+        "installing": "{fraction, number, percent} · {phase}",
+        "count": "{done} of {total}",
+        "task": {
+          "line": "{task} · {count}",
+          "team": "Checking the team",
+          "appIds": "Making App IDs",
+          "appGroup": "Adding the app group",
+          "profiles": "Getting profiles"
+        },
+        "phase": {
+          "unpacking": "Unpacking the app",
+          "checking": "Checking the app",
+          "installing": "Installing"
+        },
+        "speed": "{speed}/s",
+        "ios": "iOS is installing it",
+        "leftSeconds": "About {seconds} s left",
+        "leftMinutes": "{minutes, plural, one {About # min left} other {About # min left}}"
+      },
+      "connection": {
+        "usb": "USB",
+        "network": "Wi-Fi"
+      },
+      "wifi": {
+        "title": "This device is connected over Wi-Fi",
+        "body": "Large apps install much faster with a cable. Over Wi-Fi, IPAForge sends them compressed to save time."
+      },
+      "unsupportedPrompt": {
+        "title": "This step needs an answer",
+        "body": "IPAForge needs an answer to a question this version can’t show. Cancel the install and update IPAForge."
+      },
+      "backToInstall": "Back to Install",
+      "report": {
+        "device": "{model} · iOS {ios} · {connection}",
+        "release": "{app} {version} · {channel}",
+        "download": "{size} · checksum verified",
+        "downloadCached": "{size} · from the download cache",
+        "app": "{app} · {extensions, plural, =0 {no extensions} one {# extension} other {# extensions}}",
+        "session": {
+          "reused": "Saved session reused",
+          "renewed": "Signed in again with the saved password",
+          "signed-in": "Signed in"
+        },
+        "registered": "Registered with the team",
+        "alreadyRegistered": "Already registered with the team",
+        "certificate": {
+          "reused": "Reused the saved certificate",
+          "created": "Made a new certificate",
+          "replaced": "Revoked one and made a new certificate"
+        },
+        "removed": "Removed {app} · {used}",
+        "profiles": "{count, plural, one {# profile} other {# profiles}}",
+        "signed": "{count, plural, one {# bundle signed} other {# bundles signed}}",
+        "signedCompressed": "{count, plural, one {# bundle signed} other {# bundles signed}} · compressed for Wi-Fi",
+        "phase": {
+          "uploading": "Uploading to the device",
+          "installing": "Installing"
+        },
+        "pairing": "Placed in {apps}",
+        "shared": "Certificate shared",
+        "notShared": "Certificate not shared",
+        "pairingRemote": "Placed in {apps} · with remote pairing for iOS 17.4 and later",
+        "saved": "Saved to {path}"
+      },
+      "subtitleApps": "{device} · {appleId}"
+    },
+    "summary": {
+      "title": "This install",
+      "app": "App",
+      "channel": "Channel",
+      "device": "Device",
+      "deviceValue": "{name} · iOS {ios}",
+      "account": "Apple ID",
+      "appIds": "App IDs",
+      "appIdsValue": "{count, plural, one {# left this week} other {# left this week}}",
+      "freeApps": "Free apps",
+      "apps": "Apps"
+    },
+    "done": {
+      "title": "{app} is on {device}.",
+      "trust": "On the device: Settings › General › VPN & Device Management › trust {appleId}.",
+      "open": "Open SideStore: the pairing file and your certificate are already inside.",
+      "done": "Done"
+    },
+    "cancelled": {
+      "title": "Stopped at “{step}”.",
+      "body": "Nothing already done is repeated when you resume.",
+      "resume": "Resume"
+    },
+    "failed": {
+      "continues": "Finished steps are kept: trying again continues from “{step}”.",
+      "copy": "Copy diagnostics",
+      "copied": "Copied",
+      "copyFailed": "Couldn't copy",
+      "showLogs": "Show logs"
+    }
+  },
+  "pairing": {
+    "steps": {
+      "targets": "Find apps that need pairing",
+      "place": "Place the pairing file"
+    }
+  },
+  "settings": {
+    "appearance": "Appearance and language",
+    "mode": "Colour mode",
+    "palette": "Palette",
+    "language": {
+      "title": "Language",
+      "system": "System ({language})",
+      "hint": "IPAForge follows your system language unless you choose one here.",
+      "draft": "draft"
+    },
+    "anisette": {
+      "title": "Anisette servers",
+      "hint": "Signing in to Apple needs an anisette server, which tells Apple which computer is signing in. IPAForge uses one that works, by itself; choose one here if you prefer a particular server, or add your own.",
+      "add": "Add server",
+      "loading": "Loading the servers…",
+      "modeLabel": "How IPAForge picks a server",
+      "mode": {
+        "automatic": "Automatic",
+        "chosen": "Choose a server"
+      },
+      "modeHint": {
+        "automatic": "Tries the servers in this order and moves on when one fails.",
+        "chosen": "Always uses {name}.",
+        "none": "Pick the server IPAForge should always use."
+      },
+      "noneChosen": "No server chosen yet: until you pick one, IPAForge keeps choosing by itself.",
+      "chosenDown": "{name} isn't responding. Signing in won't work until it's back, or until you choose another server or switch to Automatic.",
+      "count": "{count, plural, one {# server} other {# servers}}",
+      "sources": "{custom, plural, =0 {} other {# added by you, }}{list} from SideStore's list, {backup} as a backup ·",
+      "listUpdated": "SideStore's list updated {ago}",
+      "listNever": "SideStore's list not fetched yet",
+      "updateList": "Update list",
+      "updating": "Updating…",
+      "testAll": "Test all",
+      "testing": "Testing…",
+      "group": {
+        "custom": "Added by you · used first",
+        "list": "From SideStore's list",
+        "backup": "Backup · only when SideStore's list can't be reached or none of it answers"
+      },
+      "tag": {
+        "custom": "Added by you",
+        "inUse": "In use",
+        "chosen": "Chosen"
+      },
+      "position": "Tried as number {position}",
+      "use": "Use {name}",
+      "chooseLabel": "Server to use",
+      "status": {
+        "untested": "Not tested",
+        "testing": "Testing…",
+        "ok": "Working · {ms} ms",
+        "bad": "Not responding"
+      },
+      "test": "Test",
+      "testOne": "Test {name}",
+      "edit": "Edit {name}",
+      "remove": "Remove {name}",
+      "confirmRemove": "Remove {name}?",
+      "removeYes": "Remove",
+      "skipped": "Not used from SideStore's list: {names} (no HTTPS). You can add a plain-HTTP server yourself, for example one on your own computer.",
+      "dialog": {
+        "addTitle": "Add an anisette server",
+        "editTitle": "Edit server",
+        "body": "Any anisette server that speaks the usual protocol works: a public one, or one you run yourself.",
+        "name": "Name",
+        "namePlaceholder": "My server",
+        "address": "Address",
+        "addressPlaceholder": "https://anisette.my-server.net",
+        "addressHint": "https:// or, for a server you run yourself, http://",
+        "nameMissing": "Give it a name.",
+        "addressInvalid": "Enter an address that starts with https:// or http://.",
+        "exists": "This server is already in the list.",
+        "stillAdd": "You can still add it.",
+        "save": "Save"
+      }
+    },
+    "guide": {
+      "title": "Setup guide",
+      "text": "The computer, iPhone and Apple ID checks again.",
+      "run": "Run the guide again",
+      "tour": "Show me around",
+      "tourTitle": "Tour of the pages",
+      "tourHint": "What each page is for, one stop at a time."
+    },
+    "tabs": {
+      "label": "Settings",
+      "general": "General",
+      "anisette": "Anisette servers"
+    },
+    "modeHint": "Light, dark, or as your system is.",
+    "paletteHint": "The colours of the whole app, in light and dark."
+  },
+  "theme": {
+    "mode": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "palette": {
+      "graphite": "Graphite",
+      "ocean": "Ocean",
+      "aurora": "Aurora",
+      "sunset": "Sunset",
+      "forest": "Forest",
+      "rose": "Rose",
+      "violet": "Violet",
+      "mocha": "Mocha"
+    }
+  },
+  "errors": {
+    "device": {
+      "locked": {
+        "title": "Unlock your device",
+        "body": "The device is locked, so IPAForge can't talk to it. Unlock it and keep it unlocked until the install finishes."
+      },
+      "developer_mode_off": {
+        "title": "Developer Mode is off",
+        "body": "Sideloaded apps need Developer Mode. Turn it on in Settings › Privacy & Security › Developer Mode, then restart the device."
+      },
+      "not_paired": {
+        "title": "This computer isn't trusted yet",
+        "body": "Unlock the device and tap Trust when it asks whether to trust this computer."
+      },
+      "usbmuxd_unavailable": {
+        "title": "Device support isn't running",
+        "body": "IPAForge can't reach the system service that talks to iPhones and iPads. Install or start it, then try again."
+      },
+      "not_found": {
+        "title": "No device found",
+        "body": "Connect your iPhone or iPad with a USB cable and unlock it."
+      },
+      "disconnected": {
+        "title": "The device was disconnected",
+        "body": "The connection dropped. Reconnect the cable, unlock the device and try again."
+      },
+      "pairing_pending": {
+        "title": "Waiting for Trust",
+        "body": "Unlock the device and tap Trust on the prompt that appeared."
+      },
+      "pairing_denied": {
+        "title": "Trust was declined",
+        "body": "The device declined to trust this computer. Pair again and tap Trust this time."
+      },
+      "invalid_pair_record": {
+        "title": "The pairing is no longer valid",
+        "body": "The device no longer accepts this computer's pairing. Unplug it, plug it back in, unlock it and tap Trust."
+      },
+      "service_unavailable": {
+        "title": "A device service didn't start",
+        "body": "The device refused to start a service IPAForge needs. Unlock it, reconnect it and try again."
+      },
+      "protocol_error": {
+        "title": "Unexpected answer from the device",
+        "body": "The device sent something IPAForge didn't understand. Reconnect it; if it happens again, update IPAForge or report it."
+      },
+      "install_failed": {
+        "title": "The install failed",
+        "body": "The device refused to install the app. Try again; if it keeps failing, reinstall the app or report it."
+      },
+      "afc_error": {
+        "title": "Couldn't transfer files",
+        "body": "Copying files to the device failed. Unlock it and try again."
+      },
+      "timeout": {
+        "title": "The device stopped responding",
+        "body": "The device took too long to answer. Unlock it, reconnect it and try again."
+      },
+      "passcode_required": {
+        "title": "Set a passcode",
+        "body": "This needs a device passcode. Set one in Settings › Face ID & Passcode, then try again."
+      },
+      "free_app_limit": {
+        "title": "Too many sideloaded apps",
+        "body": "A free Apple ID can have only three sideloaded apps active on a device. Remove one, then try again."
+      },
+      "profile_banned": {
+        "title": "Apple blocked this Apple ID on the device",
+        "body": "The device won't accept apps signed with this Apple ID. Retrying won't help: use another Apple ID."
+      },
+      "identity_invalid": {
+        "title": "The signing certificate is no longer valid",
+        "body": "The device rejected the certificate the app was signed with. Check the computer's clock, or revoke the certificate and try again."
+      },
+      "profile_not_found": {
+        "title": "Provisioning profile missing",
+        "body": "The device couldn't find the app's provisioning profile. Try again, or reinstall the app."
+      },
+      "pairing_path_invalid": {
+        "title": "That path can’t hold a pairing file",
+        "body": "Use a path in the app’s Documents or Library that ends in .plist or .mobiledevicepairing."
+      },
+      "local_network_denied": {
+        "title": "IPAForge can't look for devices on your network",
+        "body": "macOS hasn't allowed IPAForge to find devices on your local network, so it can't reach iPhones over Wi-Fi. Devices on a cable still work."
+      },
+      "tunnel_unavailable": {
+        "title": "The device's tunnel didn't open",
+        "body": "IPAForge couldn't open the secure tunnel that iOS 17.4 and later offer over the cable. Check that the device runs iOS 17.4 or later, reconnect it and try again."
+      },
+      "pairing_code_wrong": {
+        "title": "The code didn't match",
+        "body": "The code typed isn't the one the device shows. Check the code on its screen and try again."
+      },
+      "pairing_backoff": {
+        "title": "Too many wrong codes",
+        "body": "The device takes no more codes for a while. Wait a moment, open its pairing screen again and pair once more."
+      },
+      "pairing_screen_closed": {
+        "title": "The pairing screen closed",
+        "body": "The device stopped showing its pairing screen before pairing finished. Open it again and keep it open: Apple TV: Settings → Remotes and Devices → Remote App and Devices. Apple Vision Pro: Settings → General → Remote Devices."
+      }
+    },
+    "apple": {
+      "anisette_unavailable": {
+        "title": "The anisette server isn't responding",
+        "body": "Signing in to Apple needs an anisette server, and the current one didn't answer. Choose another server or check your network."
+      },
+      "anisette_not_provisioned": {
+        "title": "The anisette server isn't ready",
+        "body": "The anisette server couldn't set itself up. Choose another server and try again."
+      },
+      "app_id_quota": {
+        "title": "No App IDs left this week",
+        "body": "A free Apple ID can register only 10 App IDs every 7 days. Wait for a slot to free up, or use another Apple ID."
+      },
+      "certificate_limit": {
+        "title": "Too many certificates",
+        "body": "This Apple ID has reached its limit of development certificates. Revoke one, or use another Apple ID."
+      },
+      "invalid_credentials": {
+        "title": "Wrong Apple ID or password",
+        "body": "Apple didn't accept the email or password. Check them and enter the password again."
+      },
+      "account_locked": {
+        "title": "This Apple ID is locked",
+        "body": "Apple locked this account for security reasons. Unlock it on an Apple device or at Apple's website, or use another Apple ID."
+      },
+      "account_refused": {
+        "title": "Apple refused the sign-in",
+        "body": "Apple won't let this Apple ID sign in from here right now. Wait a while, sign in once on an Apple device, or use another Apple ID."
+      },
+      "client_rejected": {
+        "title": "Apple rejected the sign-in request",
+        "body": "Apple didn't accept the identity sent with the sign-in. Choose another anisette server, or wait and try again."
+      },
+      "rate_limited": {
+        "title": "Too many requests",
+        "body": "Apple is limiting requests for now. Wait a few minutes and try again."
+      },
+      "service_unavailable": {
+        "title": "Apple's servers are unavailable",
+        "body": "Apple's servers didn't respond. Wait a few minutes and check your network."
+      },
+      "two_factor_required": {
+        "title": "Enter the verification code",
+        "body": "Apple sent a verification code to your trusted devices. Enter it to continue."
+      },
+      "two_factor_invalid_code": {
+        "title": "Wrong verification code",
+        "body": "That code didn't work. Check it and enter it again."
+      },
+      "two_factor_unsupported": {
+        "title": "This sign-in method isn't supported",
+        "body": "This Apple ID uses a two-factor method IPAForge can't handle yet, such as a security key. Use another Apple ID."
+      },
+      "sms_unavailable": {
+        "title": "Codes by text message aren't available",
+        "body": "Apple won't send the code by text message here. Get it on a trusted device, or use another Apple ID."
+      },
+      "clock_skew": {
+        "title": "The computer's clock is wrong",
+        "body": "Apple rejects requests when the clock is off. Set the date and time automatically, then try again."
+      },
+      "protocol_error": {
+        "title": "Unexpected answer from Apple",
+        "body": "Apple sent something IPAForge didn't understand. Update IPAForge, or report it if it keeps happening."
+      },
+      "session_expired": {
+        "title": "Your session expired",
+        "body": "Sign in to this Apple ID again. If it keeps expiring, check the computer's clock."
+      },
+      "account_not_found": {
+        "title": "Apple ID not found",
+        "body": "IPAForge has no saved session for this Apple ID. Sign in again."
+      },
+      "not_eligible": {
+        "title": "This Apple ID can't be used for development",
+        "body": "Apple doesn't allow this account to sign apps, for example because of its age or terms. Use another Apple ID."
+      },
+      "email_unverified": {
+        "title": "Verify your email",
+        "body": "Apple needs this Apple ID's email address verified first. Verify it, then try again."
+      },
+      "team_agreement": {
+        "title": "Accept Apple's agreement",
+        "body": "The team hasn't accepted Apple's latest developer agreement. Accept it at Apple's developer website, or choose another team."
+      },
+      "no_teams": {
+        "title": "No developer team",
+        "body": "This Apple ID has no developer team yet. Accept Apple's developer agreement, or use another Apple ID."
+      },
+      "device_limit": {
+        "title": "Device limit reached",
+        "body": "This team can't register any more devices. Choose another team, or use another Apple ID."
+      },
+      "app_id_unavailable": {
+        "title": "This App ID is taken",
+        "body": "Another team already uses this App ID. Choose another team, or use another Apple ID."
+      },
+      "invalid_app_id_name": {
+        "title": "Apple rejected the App ID name",
+        "body": "Apple didn't accept the name IPAForge chose for the App ID. Update IPAForge, or report it."
+      },
+      "certificate_not_revocable": {
+        "title": "This certificate can't be revoked here",
+        "body": "Only Apple can revoke this certificate. Revoke a different one instead."
+      },
+      "no_devices_for_profile": {
+        "title": "The device isn't registered yet",
+        "body": "Apple hasn't finished registering the device. Wait a minute and try again."
+      },
+      "developer_request_failed": {
+        "title": "Apple's developer services failed",
+        "body": "A request to Apple's developer services failed. Try again, and report it if it keeps happening."
+      },
+      "anisette_server_invalid": {
+        "title": "This anisette server can't be used",
+        "body": "Check its name and address: the address starts with https:// or http://."
+      },
+      "anisette_server_exists": {
+        "title": "This anisette server is already in the list",
+        "body": "Choose it from the list in Settings instead."
+      },
+      "certificate_not_on_team": {
+        "title": "This certificate isn’t on the team",
+        "body": "Apple doesn’t list it for this team any more: it was revoked, it expired, or it belongs to another team. Export a current one and import that."
+      }
+    },
+    "catalog": {
+      "source_gone": {
+        "title": "The release is no longer available",
+        "body": "The place this app was downloaded from is gone. Choose another channel, import an IPA, or update IPAForge."
+      },
+      "unavailable": {
+        "title": "Couldn't load the app list",
+        "body": "IPAForge couldn't fetch the list of apps. Check your network and try again."
+      },
+      "download_failed": {
+        "title": "The download failed",
+        "body": "The app couldn't be downloaded. Check your network and try again."
+      },
+      "checksum_mismatch": {
+        "title": "The download is damaged",
+        "body": "The downloaded file doesn't match its checksum, so it wasn't used. Try again or choose another channel."
+      },
+      "checksum_missing": {
+        "title": "The download can't be verified",
+        "body": "This release has no checksum, so IPAForge can't check it. Choose another channel, or import the IPA yourself."
+      },
+      "rate_limited": {
+        "title": "Too many requests to GitHub",
+        "body": "GitHub is limiting downloads for now. Wait a few minutes and try again."
+      },
+      "app_source_unreachable": {
+        "title": "Couldn't reach this source",
+        "body": "Check the link, and that you're online, then try again."
+      },
+      "app_source_invalid": {
+        "title": "This link isn't an app source",
+        "body": "It doesn't list any apps in the AltStore format. Check the link, or add the app's .ipa file instead."
+      },
+      "app_source_exists": {
+        "title": "This source is already added",
+        "body": "Its apps are in Browse apps already."
+      }
+    },
+    "plist": {
+      "invalid": {
+        "title": "The app's settings file is damaged",
+        "body": "A property list inside the app couldn't be read. Choose another IPA, or report it."
+      }
+    },
+    "net": {
+      "offline": {
+        "title": "You're offline",
+        "body": "IPAForge can't reach the internet. Check your network connection and try again."
+      }
+    },
+    "signer": {
+      "invalid_macho": {
+        "title": "The app's program is damaged",
+        "body": "The app's executable couldn't be read. Choose another IPA."
+      },
+      "encrypted_binary": {
+        "title": "The app is encrypted",
+        "body": "This IPA comes from the App Store and is still encrypted, so it can't be re-signed. Choose a decrypted IPA."
+      },
+      "unsupported_arch": {
+        "title": "Unsupported app format",
+        "body": "The app's executable uses a format iOS can't run. Choose another IPA."
+      },
+      "unsupported_ios": {
+        "title": "Needs a newer iOS",
+        "body": "This app needs a newer iOS version than the device has. Update the device, or choose another channel or IPA."
+      },
+      "unsupported_device": {
+        "title": "Not made for this device",
+        "body": "This app doesn't support this kind of device, for example an iPad-only app on an iPhone, or an iPhone app on an Apple TV. Choose another IPA."
+      },
+      "no_arm64_build": {
+        "title": "No build for iPhone or iPad",
+        "body": "The app has no 64-bit build for iPhone or iPad, for example a 32-bit or simulator build. Choose another IPA."
+      },
+      "no_header_space": {
+        "title": "The app can't be signed",
+        "body": "There's no room in the app's executable for a signature. Choose another IPA, or report it."
+      },
+      "zip_slip": {
+        "title": "The IPA is unsafe",
+        "body": "The IPA tries to write files outside its own folder, so IPAForge refused it. Choose another IPA."
+      },
+      "invalid_certificate": {
+        "title": "The certificate is invalid",
+        "body": "The signing certificate couldn't be used. Revoke it so IPAForge can create a new one, then try again."
+      },
+      "unknown_issuer": {
+        "title": "Unknown certificate issuer",
+        "body": "IPAForge doesn't recognise who issued the certificate. Update IPAForge and check your network."
+      },
+      "invalid_bundle": {
+        "title": "The app bundle is invalid",
+        "body": "The IPA doesn't contain a valid app. Choose another IPA."
+      },
+      "invalid_profile": {
+        "title": "The provisioning profile is invalid",
+        "body": "The provisioning profile from Apple couldn't be read. Try again, and report it if it keeps happening."
+      },
+      "extension_prefix": {
+        "title": "An app extension has the wrong ID",
+        "body": "An extension's bundle ID doesn't start with the app's own ID. Choose another IPA."
+      },
+      "profile_mismatch": {
+        "title": "The provisioning profile doesn't match",
+        "body": "The profile doesn't match the app it was made for. Try again, and report it if it keeps happening."
+      },
+      "profile_expired": {
+        "title": "The provisioning profile expired",
+        "body": "The profile has expired, or the computer's clock is wrong. Check the clock and try again."
+      },
+      "cert_not_in_profile": {
+        "title": "The certificate isn't in the profile",
+        "body": "The provisioning profile doesn't include the signing certificate. Try again to get a fresh profile."
+      },
+      "device_not_provisioned": {
+        "title": "The device isn't in the profile",
+        "body": "The provisioning profile doesn't include this device. Try again to get a fresh profile."
+      },
+      "pkcs12_password": {
+        "title": "The password doesn’t open this .p12",
+        "body": "Type the password it was exported with, and try again."
+      }
+    },
+    "installer": {
+      "step_failed": {
+        "title": "A step failed",
+        "body": "Something went wrong during the install. Try again, and report it if it keeps happening."
+      },
+      "prompt_cancelled": {
+        "title": "Cancelled",
+        "body": "The install stopped because a question was cancelled. Start again when you're ready."
+      },
+      "certificate_machine_id_missing": {
+        "title": "The certificate can't be shared",
+        "body": "This certificate lacks the data SideStore needs to open it. Revoke it so IPAForge can create a new one, then try again."
+      },
+      "team_required": {
+        "title": "Choose a team",
+        "body": "This Apple ID belongs to several teams. Choose the one to sign with."
+      },
+      "kept_ipa_missing": {
+        "title": "This app can't be refreshed here",
+        "body": "IPAForge didn't install it on this device, or its kept copy is gone. Add its .ipa in Preload to install it again."
+      },
+      "wrong_app": {
+        "title": "This link gives a different app",
+        "body": "It isn't the app you're refreshing or updating, so it wasn't installed and the app and its data stay as they are. Add the right .ipa in Preload to install it again."
+      },
+      "version_unavailable": {
+        "title": "This version can't be downloaded again",
+        "body": "Refresh keeps the version on your device, and it's no longer offered for download. Use Update to install the newest version; the app keeps its data."
+      },
+      "pairing_app_not_found": {
+        "title": "That app isn’t on the device",
+        "body": "It was removed, or it’s no longer one IPAForge installed. Close Pairing files and open it again."
+      },
+      "certificate_not_stored": {
+        "title": "No certificate on this computer yet",
+        "body": "This computer keeps the team’s certificate once it installs an app with it. Install an app first, or import a .p12."
+      }
+    },
+    "rpc": {
+      "invalid_message": {
+        "title": "Internal communication error",
+        "body": "Parts of IPAForge couldn't understand each other. Update IPAForge, or report it."
+      },
+      "disconnected": {
+        "title": "Lost connection to the engine",
+        "body": "IPAForge's engine stopped responding. Try again, and report it if it keeps happening."
+      },
+      "timeout": {
+        "title": "The engine didn't answer",
+        "body": "IPAForge's engine took too long to answer. Try again, and report it if it keeps happening."
+      }
+    },
+    "internal": {
+      "aborted": {
+        "title": "Stopped",
+        "body": "The operation was stopped before it finished."
+      },
+      "unexpected": {
+        "title": "Something went wrong",
+        "body": "An unexpected error happened. Try again, and report it if it keeps happening."
+      }
+    }
+  },
+  "recovery": {
+    "retry": "Try again",
+    "wait-and-retry": "Wait, then try again",
+    "check-network": "Check your network",
+    "check-clock": "Check the date and time",
+    "change-anisette-server": "Choose another anisette server",
+    "re-enter-password": "Enter the password again",
+    "re-enter-code": "Enter the code again",
+    "use-trusted-device": "Use a trusted device",
+    "sign-in-again": "Sign in again",
+    "sign-in-on-apple-device": "Sign in on an Apple device",
+    "switch-account": "Use another Apple ID",
+    "verify-email": "Verify your email",
+    "accept-agreement": "Accept Apple's agreement",
+    "choose-team": "Choose a team",
+    "revoke-certificate": "Revoke a certificate",
+    "wait-for-app-id-slot": "Wait for a free App ID",
+    "try-anyway": "Try anyway",
+    "choose-app-to-remove": "Choose an app to remove",
+    "unlock-device": "Unlock the device",
+    "enable-developer-mode": "Turn on Developer Mode",
+    "trust-computer": "Trust this computer",
+    "reconnect-device": "Reconnect the device",
+    "pair-again": "Pair again",
+    "set-passcode": "Set a passcode",
+    "install-device-support": "Install device support",
+    "reinstall-app": "Reinstall the app",
+    "choose-another-ipa": "Choose another IPA",
+    "choose-another-channel": "Choose another channel",
+    "import-ipa": "Import an IPA",
+    "update-ipaforge": "Update IPAForge",
+    "report-issue": "Report the problem",
+    "or": "Or",
+    "switchAccount": {
+      "title": "Use another Apple ID",
+      "body": "The install starts again with the Apple ID you pick."
+    },
+    "fix": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "done": "Done, try again",
+      "waitAndRetry": {
+        "how": "Apple is busy or limiting requests. Wait a minute, then try again."
+      },
+      "checkNetwork": {
+        "how": "Make sure this computer is online, then try again."
+      },
+      "checkClock": {
+        "step1": "Open the date and time settings on this computer",
+        "step2": "Turn on setting the date and time automatically"
+      },
+      "reEnterPassword": {
+        "how": "Trying again asks for the password; check it before you enter it."
+      },
+      "reEnterCode": {
+        "how": "Trying again asks for a new verification code."
+      },
+      "useTrustedDevice": {
+        "how": "When the code is asked for, choose a trusted device instead of a text message."
+      },
+      "signInAgain": {
+        "how": "Trying again asks for the password to sign in again."
+      },
+      "signInOnAppleDevice": {
+        "how": "Sign in to this Apple ID on an iPhone, iPad or Mac, or at Apple’s website, and follow what it asks:"
+      },
+      "switchAccount": {
+        "how": "Pick one of your saved Apple IDs. The install starts again with it.",
+        "button": "Choose an Apple ID…"
+      },
+      "verifyEmail": {
+        "how": "Verify the email address of this Apple ID at Apple’s website:"
+      },
+      "acceptAgreement": {
+        "how": "Sign in at Apple’s developer website and accept the agreement it shows:"
+      },
+      "revokeCertificate": {
+        "how": "Trying again asks which certificate to revoke."
+      },
+      "waitForAppIdSlot": {
+        "how": "Apple frees each App ID 7 days after it was made. Install again once one is free, or use another Apple ID.",
+        "next": "The next App ID frees on {date}."
+      },
+      "chooseAppToRemove": {
+        "how": "Trying again asks which app to remove to make room."
+      },
+      "unlockDevice": {
+        "how": "Unlock the device and keep it unlocked until the install finishes."
+      },
+      "enableDeveloperMode": {
+        "button": "It’s on, try again"
+      },
+      "trustComputer": {
+        "how": "Unlock the device. When it asks whether to trust this computer, tap Trust and enter the passcode.",
+        "button": "Ask again on the device"
+      },
+      "reconnectDevice": {
+        "how": "Unplug the device, plug it in again and unlock it."
+      },
+      "setPasscode": {
+        "how": "Set a passcode on the device in Settings › Face ID & Passcode, then try again."
+      },
+      "installDeviceSupport": {
+        "how": "On Windows, install Apple Devices (or iTunes) from Microsoft Store, then restart IPAForge."
+      },
+      "reinstallApp": {
+        "how": "Delete the app from the device, then try again."
+      },
+      "chooseAnotherChannel": {
+        "how": "The other channel’s build may work on this device.",
+        "button": "Install from {channel}"
+      },
+      "open": "Open",
+      "tryAnyway": {
+        "how": "Apple reported a negative number of App IDs left, which is a known glitch on its side: the real number may be higher. Try anyway asks Apple to create them; if it really is at the limit, it says so."
+      },
+      "changeAnisetteServer": {
+        "how": "Open Settings, test the anisette servers, and choose one that works, or go back to Automatic.",
+        "button": "Open anisette servers"
+      },
+      "allowLocalNetwork": {
+        "how": "Open System Settings › Privacy & Security › Local Network, turn on IPAForge, then try again. Or connect the device with a cable."
+      }
+    },
+    "reportHint": "Opens a new GitHub issue with the diagnostics filled in. Nothing is sent until you submit it.",
+    "allow-local-network": "Allow local network access"
+  },
+  "devices": {
+    "engine": {
+      "connecting": "Connecting to the Engine…",
+      "connected": "{count, plural, =0 {Engine connected · no devices} one {Engine connected · # device} other {Engine connected · # devices}}",
+      "failed": "Can't reach the Engine: {reason}"
+    },
+    "description": "iPhones and iPads connected to this computer, and the Apple TVs and Vision Pros paired with it. The one in use is shown in the top bar.",
+    "unknownDevice": "Unknown device",
+    "line": "{model} · iOS {ios} · {link}",
+    "model": "{model} · iOS {ios}",
+    "withState": "{line} · {state}",
+    "link": {
+      "usb": "USB",
+      "network": "Wi-Fi",
+      "both": "USB and Wi-Fi"
+    },
+    "state": {
+      "checking": "Checking…",
+      "ready": "Ready",
+      "locked": "Locked",
+      "developerModeOff": "Developer Mode off",
+      "notTrusted": "Not trusted",
+      "unavailable": "Can't read the device",
+      "notConnected": "Not connected"
+    },
+    "inUse": "In use",
+    "use": "Use this device",
+    "checkAgain": "Check again",
+    "facts": {
+      "model": "Model",
+      "ios": "iOS",
+      "connection": "Connection",
+      "udid": "UDID",
+      "pairing": "Pairing",
+      "address": "Address"
+    },
+    "empty": {
+      "title": "No devices yet",
+      "body": "Connect an iPhone or iPad with a cable and unlock it. On Windows, Apple Devices or iTunes must be installed."
+    },
+    "notice": {
+      "none": {
+        "title": "No device connected",
+        "body": "Connect an iPhone or iPad with a cable and unlock it. It shows up here by itself."
+      },
+      "notConnected": {
+        "title": "{name} isn't connected",
+        "body": "Plug it in again and it's used automatically, or pick another device in the top bar."
+      },
+      "notTrusted": {
+        "title": "Trust this computer on {name}",
+        "body": "Unlock it, tap Trust and enter the passcode.",
+        "action": "Ask again",
+        "waiting": "Waiting for Trust…",
+        "titleUnnamed": "Trust this computer on the device"
+      },
+      "locked": {
+        "title": "Unlock {name}",
+        "body": "It needs to stay unlocked while apps are installed."
+      },
+      "developerModeOff": {
+        "title": "Turn on Developer Mode on {name}",
+        "step1": "Settings → Privacy & Security → Developer Mode",
+        "step2": "Turn it on and restart when asked",
+        "step3": "After the restart, tap Turn On and enter the passcode"
+      },
+      "unavailable": {
+        "title": "Can't read {name}",
+        "body": "Unplug it and plug it in again. If it keeps happening, restart the device.",
+        "bodyWifi": "It's connected over Wi-Fi: wake it, unlock it and keep it on the same network as this computer, then Check again. A cable is more reliable.",
+        "reason": "Reason: {reason}",
+        "titleUnnamed": "Can't read the device"
+      },
+      "offNetwork": {
+        "title": "{name} isn't on the network",
+        "tv": "Wake it with its remote, and keep it on the same Wi-Fi as this computer.",
+        "vision": "Put it on, unlock it, and keep it on the same Wi-Fi as this computer."
+      },
+      "pairAgain": {
+        "title": "Pair {name} again",
+        "body": "It no longer accepts this computer's pairing. That's normal after a tvOS or visionOS update: pair it again with a new code.",
+        "action": "Pair again…"
+      }
+    },
+    "notes": {
+      "connected": "{name} connected",
+      "disconnected": "{name} disconnected",
+      "aDevice": "A device"
+    },
+    "savePairing": "Save pairing file…",
+    "localNetwork": {
+      "open": "Open Local Network settings"
+    },
+    "os": {
+      "tv": "tvOS",
+      "vision": "visionOS"
+    },
+    "lineOs": "{model} · {os} {version} · {link}",
+    "modelOs": "{model} · {os} {version}",
+    "pairedByCode": "Paired with this computer, by code",
+    "forget": {
+      "action": "Forget…",
+      "title": "Forget {name}?",
+      "body": "IPAForge removes this computer's pairing. Apps already on it stay. To use it again, pair it again.",
+      "confirm": "Forget"
+    }
+  },
+  "prompts": {
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "password": {
+      "title": "Sign in again",
+      "body": "The saved session for {appleId} has expired. Enter the password to continue.",
+      "label": "Password",
+      "checking": "Checking the password…"
+    },
+    "method": {
+      "title": "Where should Apple send the code?",
+      "body": "Choose how to get your verification code.",
+      "trustedDevice": "A trusted device",
+      "trustedDeviceHint": "Your iPhone, iPad or Mac signed in to this Apple ID",
+      "sms": "Text message to {number}",
+      "smsHint": "Standard SMS charges may apply",
+      "sending": "Sending the code…"
+    },
+    "code": {
+      "title": "Enter the verification code",
+      "body": "{length, plural, one {Enter the #-digit code Apple sent.} other {Enter the #-digit code Apple sent.}}",
+      "label": "Verification code",
+      "wrong": "That code didn't work. Check it and enter it again.",
+      "verify": "Verify",
+      "checking": "Checking the code…",
+      "deviceBody": "{length, plural, one {Enter the #-digit code shown on your iPhone, iPad or Mac.} other {Enter the #-digit code shown on your iPhone, iPad or Mac.}}",
+      "smsBody": "{length, plural, one {Enter the #-digit code sent to {number}.} other {Enter the #-digit code sent to {number}.}}",
+      "allowHint": "Keep it unlocked, and tap Allow when it asks about signing in.",
+      "noCode": "Didn't get a code?",
+      "resend": "Send a new code",
+      "textTo": "Text {number}",
+      "sending": "Sending a new code…",
+      "sent": "A new code is on its way.",
+      "notSent": "Apple didn't send a new code. Wait a few minutes, then try again."
+    },
+    "suggested": "Suggested",
+    "team": {
+      "title": "Which team should sign the app?",
+      "body": "This Apple ID belongs to more than one team. IPAForge remembers your choice for this Apple ID.",
+      "free": "Free: apps expire after 7 days, 3 apps per device",
+      "paid": "Paid: apps last a year, no app limit",
+      "checking": "Using this team…"
+    },
+    "revoke": {
+      "title": "Revoke a certificate?",
+      "body": "This team already has its maximum of development certificates, so IPAForge needs to revoke one to make its own. Apps signed with the revoked one stop refreshing.",
+      "ipaforge": "Made by IPAForge on another computer",
+      "sidestore": "Made by SideStore",
+      "machine": "Made on “{machine}” (usually Xcode)",
+      "unknown": "Made by an unknown tool",
+      "sidestoreWarning": "SideStore on your device stops refreshing apps until it makes a new one.",
+      "machineWarning": "Xcode on that computer makes a new one the next time it signs.",
+      "expires": "Expires {date}",
+      "confirm": "Revoke and continue",
+      "revoking": "Revoking the certificate…"
+    },
+    "remove": {
+      "title": "Remove an app to make room?",
+      "body": "A free Apple ID can have {limit} apps on a device, so one has to go before this one fits. You can install it again later.",
+      "confirm": "Remove and continue",
+      "removing": "Removing the app…"
+    },
+    "share": {
+      "title": "Share your signing certificate with “{app}”?",
+      "body": "This app looks like SideStore. With your certificate it can refresh apps on the device by itself. Only share it with an app you trust.",
+      "yes": "Share the certificate",
+      "yesHint": "It refreshes your apps on the device by itself",
+      "no": "Don’t share",
+      "noHint": "It is installed without your certificate"
+    },
+    "pairing": {
+      "title": "Which apps get the pairing file?",
+      "body": "The pairing file lets an app on the device talk to it over Wi-Fi, as this computer does. Only the apps you tick get it.",
+      "available": "{count, plural, one {# app on the device can use it} other {# apps on the device can use it}}",
+      "selectAll": "Select all",
+      "clearAll": "Clear all",
+      "place": "{count, plural, =0 {Choose an app} one {Place in # app} other {Place in # apps}}",
+      "placing": "Placing the pairing file…",
+      "purpose": {
+        "sidestore": "Refreshes and installs apps over Wi-Fi",
+        "livecontainer": "Runs the apps inside it with JIT",
+        "stikdebug": "Enables JIT for other apps",
+        "stikstore": "Installs apps from its own sources"
+      }
+    }
+  },
+  "signIn": {
+    "title": "Add an Apple ID",
+    "body": "IPAForge signs apps with it. Your password goes only to Apple.",
+    "appleId": "Apple ID",
+    "password": "Password",
+    "submit": "Sign in",
+    "signingIn": "Signing in…",
+    "done": {
+      "title": "Apple ID added",
+      "body": "Signed in as {appleId}.",
+      "close": "Done"
+    },
+    "rememberPassword": "Save my password in the system keychain",
+    "rememberPasswordHint": "Lets IPAForge sign in again on its own when the session expires.",
+    "resuming": {
+      "title": "Signing in again",
+      "body": "Signing in to {appleId} with what IPAForge saved…",
+      "cancel": "Cancel"
+    }
+  },
+  "accounts": {
+    "description": "The Apple IDs IPAForge signs apps with. The one in use is shown in the top bar.",
+    "list": "Saved Apple IDs",
+    "empty": "No Apple IDs yet. Add one to install SideStore.",
+    "notSaved": {
+      "title": "Apple IDs aren't being saved",
+      "body": "IPAForge can't use the system keychain (access may have been denied), so your Apple IDs are kept only until it quits. To save them, open IPAForge again and allow keychain access when asked."
+    },
+    "freeTeam": "{name} (free)",
+    "withState": "{line} · {state}",
+    "state": {
+      "checking": "Checking…",
+      "signInNeeded": "Sign-in needed",
+      "blocked": "Blocked on this device",
+      "unreachable": "Couldn't reach Apple"
+    },
+    "inUse": "In use",
+    "noTeams": "Teams appear once Apple has answered.",
+    "use": "Use",
+    "signInAgain": "Sign in again",
+    "signOut": {
+      "action": "Sign out",
+      "title": "Sign out of {appleId}?",
+      "forgets": "IPAForge forgets this Apple ID, its session and its saved password.",
+      "keeps": "Its signing certificates stay on this computer, so signing in again reuses them. Apps already installed keep working until they expire.",
+      "confirm": "Sign out"
+    }
+  },
+  "apps": {
+    "description": "The apps IPAForge installed on this device. Refresh signs one again before it expires, keeping its data.",
+    "refreshAll": "{count, plural, =0 {Refresh all} other {Refresh all (#)}}",
+    "updateAll": "{count, plural, other {Update all (#)}}",
+    "refresh": "Refresh",
+    "update": "Update",
+    "remove": "Remove",
+    "removeApp": "Remove {name}",
+    "updateTo": "Update: {version}",
+    "from": "From {source}",
+    "needsIpa": "Installed by IPAForge from an .ipa on another computer. Add that .ipa in Preload once to refresh it here.",
+    "thisDevice": "this device",
+    "badge": "{count, plural, one {# app to refresh soon} other {# apps to refresh soon}}",
+    "expiry": {
+      "in": "{days, plural, one {Expires in # day · {date}} other {Expires in # days · {date}}}",
+      "today": "Expires today",
+      "expired": "{days, plural, one {Expired # day ago · won't open} other {Expired # days ago · won't open}}",
+      "unknown": "Expiry unknown",
+      "gone": "Expired · won't open"
+    },
+    "run": {
+      "checking": "Checking with Apple…",
+      "waiting": "Waiting for its turn",
+      "done": "Done"
+    },
+    "failed": {
+      "title": "Refresh didn't finish: {reason}",
+      "details": "Show details",
+      "dismiss": "Dismiss"
+    },
+    "notConnected": {
+      "title": "This device isn't connected",
+      "body": "Connect it to see its apps, and to refresh or update them."
+    },
+    "expired": {
+      "title": "{count, plural, one {# app has expired} other {# apps have expired}}",
+      "body": "They won't open until they're refreshed. Their data is kept.",
+      "refresh": "{count, plural, one {Refresh it now} other {Refresh them now}}"
+    },
+    "facts": {
+      "next": "Next to expire",
+      "none": "Nothing yet",
+      "nextIn": "{days, plural, one {{name} · # day} other {{name} · # days}}",
+      "nextExpired": "{name} · expired",
+      "count": "Kept refreshed",
+      "apps": "{count, plural, one {# app} other {# apps}}",
+      "auto": "Automatic refresh",
+      "autoOn": "{days, plural, one {On · # day before} other {On · # days before}}",
+      "autoOff": "Off"
+    },
+    "list": {
+      "title": "Installed by IPAForge",
+      "count": "{count, plural, one {# app · soonest first} other {# apps · soonest first}}",
+      "empty": "No apps yet. Install SideStore, or preload apps, and they show here."
+    },
+    "others": {
+      "title": "Not kept by IPAForge yet",
+      "hint": "Installed before this version of IPAForge, or by another tool",
+      "found": "Found in {source}. Refresh installs it from there, keeping its data, and IPAForge keeps it refreshed from then on.",
+      "foundMany": "Found in {source} and {count, plural, one {# other source} other {# other sources}}. Refresh installs it from the one picked below, keeping its data, and IPAForge keeps it refreshed from then on.",
+      "pickSource": "Install it from",
+      "choice": "{source} · {version}",
+      "how": "Add its .ipa in Preload once, and IPAForge keeps it refreshed from then on."
+    },
+    "auto": {
+      "title": "Refresh apps automatically",
+      "body": "While IPAForge is open and the device is connected, apps are refreshed by themselves before they expire.",
+      "toggle": "Refresh automatically",
+      "when": "Refresh when an app has",
+      "days": "{count, plural, one {# day left} other {# days left}}"
+    },
+    "removeDialog": {
+      "title": "Remove {name}?",
+      "body": "It's deleted from {device} with its data, and frees a free-app slot. You can install it again from Preload."
+    },
+    "pairing": {
+      "open": "Pairing files",
+      "title": "Pairing files",
+      "hint": "A pairing file lets an app reach your device by itself, to refresh and install apps. Whoever holds it can use the device, so give one to your own apps only when their instructions ask for it.",
+      "reading": "Reading the pairing files…",
+      "empty": "There are no pairing apps or apps installed by IPAForge on this device.",
+      "classic": {
+        "thisComputer": "Pairing: this computer’s",
+        "otherComputer": "Pairing: another computer’s",
+        "missing": "Pairing: missing"
+      },
+      "remote": {
+        "accepted": "Remote: accepted",
+        "rejected": "Remote: not accepted",
+        "otherComputer": "Remote: another computer’s",
+        "missing": "Remote: missing"
+      },
+      "detail": {
+        "placed": "Placed {date}",
+        "needed": "Needs one to refresh by itself.",
+        "otherComputer": "From another computer: it works while that computer stays trusted.",
+        "ownNone": "None. Add one only if the app asks for it."
+      },
+      "place": "Place",
+      "placeOne": "Place the pairing file in {name}",
+      "placeAgain": "Place again",
+      "placeAgainOne": "Place the pairing file in {name} again",
+      "add": "Add…",
+      "addOne": "Add a pairing file to {name}",
+      "remove": "Remove",
+      "removeOne": "Remove the pairing file from {name}",
+      "newRemote": "New remote pairing",
+      "done": "Done",
+      "addTitle": "Add a pairing file to {name}",
+      "addBody": "IPAForge writes this computer’s pairing file into the app’s folder on your device. Whoever holds it can use the device: add it only to apps you trust.",
+      "pathLabel": "Path inside the app",
+      "pathHint": "From the app’s instructions; usually in Documents. IPAForge remembers it for this app.",
+      "pathInvalid": "Use a path in Documents or Library that ends in .plist or .mobiledevicepairing.",
+      "removeTitle": "Remove {name}’s pairing file?",
+      "removeBody": "It can’t reach your device by itself any more (refreshing, installing) until a pairing file is placed again.",
+      "newRemoteTitle": "Make a new remote pairing?",
+      "newRemoteBody": "IPAForge makes a new remote pairing with your device and places it in SideStore. The device may ask you to trust this computer. The old remote pairing stops working.",
+      "newRemoteConfirm": "Make a new one",
+      "newRemoteWaiting": "If your device asks, tap Trust and enter its passcode.",
+      "tag": "No pairing file",
+      "tagOne": "{name} has no pairing file: open Pairing files"
+    },
+    "cancelRefresh": "Cancel refresh"
+  },
+  "logs": {
+    "title": "Logs",
+    "lede": "What IPAForge did, line by line. Open it from anywhere with",
+    "shortcut": {
+      "control": "Ctrl+",
+      "command": "⌘",
+      "key": "L"
+    },
+    "copy": "Copy",
+    "save": "Save…",
+    "clear": "Clear",
+    "cleared": "View cleared. Save still writes every line kept this session.",
+    "search": {
+      "label": "Search the logs",
+      "placeholder": "Search messages and details",
+      "key": "/"
+    },
+    "level": {
+      "label": "Level",
+      "all": "All",
+      "info": "Info",
+      "warn": "Warnings",
+      "error": "Errors"
+    },
+    "levelName": {
+      "debug": "Debug",
+      "info": "Info",
+      "warn": "Warning",
+      "error": "Error"
+    },
+    "area": {
+      "label": "Area",
+      "all": "All areas",
+      "install": "Install",
+      "device": "Device",
+      "apple": "Apple",
+      "catalog": "Catalog",
+      "signing": "Signing",
+      "engine": "Engine",
+      "interface": "Interface",
+      "app": "App"
+    },
+    "filters": {
+      "showing": "Showing only:",
+      "run": "This install run ({time})",
+      "text": "“{text}”",
+      "remove": "Remove the filter {filter}"
+    },
+    "list": {
+      "label": "Log lines",
+      "loadingOlder": "Loading older lines…"
+    },
+    "row": {
+      "details": "{count, plural, one {# detail} other {# details}}",
+      "scope": "area",
+      "redacted": "[redacted]",
+      "copy": "Copy line"
+    },
+    "follow": {
+      "on": "Following new lines",
+      "off": "Paused",
+      "pause": "Pause",
+      "resume": "Follow"
+    },
+    "jump": "{count, plural, one {# new line} other {# new lines}} · Jump to latest",
+    "count": "{matching, plural, one {# matching line} other {# matching lines}} · the last {capacity, number} are kept this session",
+    "debug": "Include debug details",
+    "privacy": "Passwords, tokens, keys, serial numbers and device identifiers are never written to the logs; they show as [redacted]. Logs stay on this computer until you copy or save them.",
+    "empty": {
+      "none": {
+        "title": "Nothing logged yet",
+        "body": "Lines appear here as IPAForge works: connecting a device, signing in, installing."
+      },
+      "noMatch": {
+        "title": "No lines match",
+        "body": "Change the level, the area or the search.",
+        "showAll": "Show all lines"
+      },
+      "cleared": {
+        "title": "View cleared",
+        "body": "New lines appear here as they come."
+      },
+      "failed": {
+        "title": "Couldn't read the logs",
+        "body": "The connection to the Engine may have closed. Reopen Logs to try again."
+      }
+    },
+    "export": {
+      "copyTitle": "{count, plural, one {Copy # line?} other {Copy # lines?}}",
+      "saveTitle": "{count, plural, one {Save # line to a file?} other {Save # lines to a file?}}",
+      "copyBody": "The lines shown, with the filters you set.",
+      "saveBody": "Every line kept this session, whatever the filters.",
+      "warning": "Passwords, tokens and device identifiers are already left out, but the logs do name your device model, apps and team. Check them before you post them publicly.",
+      "confirmCopy": "Copy",
+      "confirmSave": "Save",
+      "copied": "{count, plural, one {Copied # line} other {Copied # lines}}",
+      "saved": "{count, plural, one {Saved # line} other {Saved # lines}}",
+      "copyFailed": "Couldn't copy the lines",
+      "saveFailed": "Couldn't save the lines"
+    }
+  },
+  "preload": {
+    "title": "Preload apps",
+    "description": "Install your own apps: signed with your Apple ID, installed over USB, one after another.",
+    "tabs": {
+      "label": "Preload",
+      "apps": "Add apps",
+      "sources": "Sources"
+    },
+    "add": {
+      "drop": "Drop .ipa files here",
+      "or": "or",
+      "choose": "Choose files…",
+      "link": "Add from a link…"
+    },
+    "catalog": {
+      "recommended": "Recommended",
+      "added": "Added",
+      "add": "Add",
+      "sidestore": "Refreshes and installs apps on the device by itself.",
+      "livecontainerSidestore": "LiveContainer with SideStore inside it.",
+      "livecontainer": "Runs many apps inside one, past the 3-app limit.",
+      "stikdebug": "Turns on JIT for apps that need it, on the device.",
+      "feather": "Signs and installs apps on the device with your certificate."
+    },
+    "browse": {
+      "title": "Browse apps",
+      "count": "{apps, plural, one {# app} other {# apps}} from {sources, plural, one {# source} other {# sources}}",
+      "source": "Source",
+      "allSources": "All sources",
+      "search": "Search apps",
+      "manage": "Manage sources",
+      "noMatch": "No apps match “{query}”.",
+      "allOff": "Every source is turned off. Turn one on in Sources.",
+      "loading": "Reading the sources…",
+      "catalogLine": "Latest release · checked against its checksum",
+      "version": "{version} · {size}",
+      "from": "{name}, also in {others}",
+      "details": "Details of {name}",
+      "notRefreshed": {
+        "title": "Couldn't refresh {name}",
+        "body": "Showing its apps from the last refresh, {when}.",
+        "retry": "Try again"
+      }
+    },
+    "detail": {
+      "version": "Version",
+      "latest": "{version} (latest)",
+      "size": "Size",
+      "needs": "Needs",
+      "needsIos": "iOS {version}",
+      "anyIos": "Any iOS",
+      "from": "From",
+      "builtin": "Built in · trusted",
+      "added": "A source you added",
+      "untrusted": "From a source you added: IPAForge doesn't review its apps.",
+      "add": "Add to the list",
+      "inList": "In the list",
+      "close": "Close",
+      "loadingReleases": "Looking up its releases…",
+      "noReleases": "Its releases can't be read right now. Check the connection and open it again."
+    },
+    "sources": {
+      "description": "Where Browse apps finds apps. Built-in sources are kept by IPAForge; add others by their link (AltStore format).",
+      "add": "Add source…",
+      "refreshAll": "Refresh all",
+      "list": "Sources",
+      "builtin": "Built in · trusted",
+      "added": "Added by you",
+      "catalogName": "IPAForge catalog",
+      "apps": "{count, plural, one {# app} other {# apps}}",
+      "updated": "updated {when}",
+      "notRead": "Not read yet",
+      "skipped": "{count, plural, one {# skipped (not .ipa)} other {# skipped (not .ipa)}}",
+      "failed": "Couldn't be reached.",
+      "failedCopy": "Showing its last copy, from {when}.",
+      "refreshing": "Refreshing…",
+      "show": "Show apps from {name}",
+      "refresh": "Refresh {name}",
+      "remove": "Remove {name}",
+      "on": "On",
+      "off": "Off",
+      "note": "IPAForge doesn't review apps in sources you add. Add only sources you trust.",
+      "refreshOne": "Refresh",
+      "removeOne": "Remove"
+    },
+    "addSource": {
+      "title": "Add a source",
+      "label": "Source link",
+      "placeholder": "https://example.com/apps.json",
+      "hint": "A source in the AltStore format, the kind SideStore reads. Usually ends in .json.",
+      "check": "Check",
+      "checking": "Checking the source…",
+      "notLink": "Enter a link that starts with https://",
+      "notHttps": "Use an https:// link: IPAForge only reads sources over a secure connection.",
+      "previewTitle": "Add this source?",
+      "includes": "{count, plural, one {# app, including:} other {# apps, including:}}",
+      "skipped": "{count, plural, one {# more left out: its download isn't an .ipa.} other {# more left out: their download isn't an .ipa.}}",
+      "warningTitle": "Only add sources you trust",
+      "warningBody": "IPAForge doesn't review the apps in sources you add. Each app is still checked before it's installed.",
+      "back": "Back",
+      "confirm": "Add source"
+    },
+    "removeSource": {
+      "title": "Remove {name}?",
+      "body": "Its apps disappear from Browse apps. Apps installed from it stay on the device, and apps in the To install list stay there too.",
+      "confirm": "Remove"
+    },
+    "list": {
+      "title": "To install",
+      "count": "{count, plural, one {# app} other {# apps}}",
+      "empty": "No apps yet. Drop .ipa files here, choose them, add a link, or pick one in Browse apps."
+    },
+    "row": {
+      "waiting": "Waiting for the device and Apple ID",
+      "checking": "Checking…",
+      "downloading": "Downloading and checking…",
+      "appIds": "{count, plural, one {# App ID} other {# App IDs}}{extensions, plural, =0 {} one { (app + # extension)} other { (app + # extensions)}}",
+      "updates": "Updates {from} → {to} · keeps its data",
+      "new": "New on the device",
+      "pairing": "Gets the pairing file and certificate",
+      "fromCatalog": "From the catalog · Stable",
+      "remove": "Remove {name}",
+      "cannot": "Can't be installed.",
+      "fromSource": "From {name}",
+      "saveInstead": "Save signed .ipa instead",
+      "saveInsteadOne": "Save {name} as a signed .ipa instead of installing it",
+      "savedOnComputer": "Saved on this computer, not installed"
+    },
+    "problem": {
+      "notIpa": "Only .ipa files can be installed.",
+      "unreadable": "IPAForge can't read this file. Add it with Choose files… instead.",
+      "needsIos": "Needs iOS {needs}; this device has iOS {has}."
+    },
+    "summary": {
+      "appIds": "{count, plural, one {# new} other {# new}} · {left, plural, one {# left this week} other {# left this week}}",
+      "appIdsNoLimit": "{count, plural, one {# new} other {# new}}",
+      "notEnough": "Not enough left. Remove an app, or wait. {next}",
+      "freeApps": "{after} of {limit} after this install",
+      "freeAppsOver": "{used, plural, one {# already there.} other {# already there.}} The install will ask which app to remove, or remove one from this list."
+    },
+    "install": "{count, plural, =0 {Install} one {Install # app} other {Install # apps}}",
+    "clear": "Clear the list",
+    "readiness": {
+      "busy": "Wait for the install that's running.",
+      "empty": "Add an app first.",
+      "checking": "Checking the apps…",
+      "problems": "Remove the apps that can't be installed."
+    },
+    "link": {
+      "title": "Add from a link",
+      "body": "A direct link to an .ipa file. IPAForge downloads it, then checks it like any other app.",
+      "label": "Link",
+      "placeholder": "https://example.com/MyApp.ipa",
+      "add": "Add",
+      "httpsOnly": "Only https links can be downloaded.",
+      "invalid": "That isn't a link.",
+      "notIpa": "The link must point to an .ipa file."
+    },
+    "elsewhere": {
+      "apps": "Apps are being installed",
+      "sidestore": "SideStore is being installed",
+      "body": "One install at a time: it needs the device. This one can start when it is done.",
+      "open": "Open it"
+    },
+    "run": {
+      "title": {
+        "running": "{count, plural, one {Installing {app}} other {Installing # apps}}",
+        "completed": "{count, plural, one {{app} is installed} other {# apps are installed}}",
+        "failed": "Couldn't install all the apps"
+      },
+      "backToPreload": "Back to Preload",
+      "shared": "This device and your Apple ID",
+      "refresh": {
+        "profile": "New profile only, nothing installed again",
+        "certificate": "Installed again: the certificate that signed it is no longer valid",
+        "unmarked": "Installed again: IPAForge can't tell which certificate signed it",
+        "appId": "Installed again: Apple removed its App ID once it expired",
+        "sidestore": "Installed again, its data kept, so SideStore itself shows the new date"
+      },
+      "group": {
+        "failed": "Failed",
+        "done": "Done",
+        "active": "In progress",
+        "pending": "Waiting"
+      }
+    },
+    "done": {
+      "title": "{count, plural, one {{app} is on {device}.} other {{app} are on {device}.}}",
+      "open": "Open each app from the Home Screen."
+    },
+    "signAndSave": "{count, plural, one {Sign and save # app} other {Sign and save # apps}}",
+    "installAndSave": "{install} to install · {save} to save as signed .ipa"
+  },
+  "repair": {
+    "title": "Repair SideStore",
+    "description": "IPAForge checks SideStore on {device} and fixes what keeps it from refreshing your apps by itself.",
+    "checkAgain": "Check again",
+    "checking": "Checking SideStore…",
+    "checks": "Checks",
+    "failed": "Couldn't check SideStore: {reason}",
+    "failedBody": "Check that the device is connected and unlocked, then press Check again.",
+    "ok": "OK",
+    "unknown": "Can't tell",
+    "deviceFirst": "Fix {device} first",
+    "device": {
+      "title": "{device} is ready",
+      "ok": "Unlocked, trusted and with Developer Mode on.",
+      "locked": "It's locked. Unlock it, then press Check again.",
+      "lockedTag": "Locked",
+      "developerMode": "Developer Mode is off, so SideStore and the apps it installs won't open. On the iPhone: Settings › Privacy & Security › Developer Mode, then restart it.",
+      "developerModeTag": "Developer Mode off"
+    },
+    "installed": {
+      "title": "SideStore is installed",
+      "missing": "SideStore isn't on {device}.",
+      "missingTag": "Not installed"
+    },
+    "signer": {
+      "title": "It's signed with the team you use here",
+      "ok": "Repair can install it again, or give it a new profile, without losing its data.",
+      "otherTeam": "Another of this Apple ID's teams signed it. Installing it again with this team would add a second SideStore, without its data or apps.",
+      "otherTeamTag": "Another team",
+      "otherAppleId": "Another Apple ID signed it. Installing it again with this one would add a second SideStore, without its data or apps.",
+      "otherAppleIdTag": "Another Apple ID"
+    },
+    "version": {
+      "title": "SideStore is up to date",
+      "ok": "Version {version}, the latest.",
+      "outdated": "Version {version}; {latest} is out. Older versions can miss fixes for refreshing on recent iOS.",
+      "outdatedTag": "{latest} available",
+      "unknown": "Version {version}. The catalog couldn't be reached to compare."
+    },
+    "expiry": {
+      "title": "SideStore hasn't expired",
+      "ok": "{days, plural, one {Expires in # day.} other {Expires in # days.}}",
+      "soon": "{days, plural, =0 {Expires today.} one {Expires in # day.} other {Expires in # days.}} Once it has expired, SideStore can't refresh itself.",
+      "soonTag": "Expires soon",
+      "expired": "{days, plural, one {Expired # day ago.} other {Expired # days ago.}} It won't open, so it can't refresh your apps.",
+      "expiredTag": "Expired",
+      "unknown": "The device shows no profile for it."
+    },
+    "signing": {
+      "title": "The certificate that signed it is valid",
+      "ok": "Still valid on Apple's side.",
+      "revoked": "It was revoked or has expired. SideStore stops opening at its next launch.",
+      "revokedTag": "Revoked",
+      "unknown": "Installed by another tool, so IPAForge can't see which certificate signed it. Repair can install it again to be sure."
+    },
+    "own": {
+      "title": "SideStore can sign apps by itself",
+      "ok": "It holds a valid certificate to refresh your apps with.",
+      "missing": "It holds no certificate, so its refreshes ask you to sign in, or fail.",
+      "missingTag": "No certificate",
+      "other": "The certificate it was given isn't valid any more. It may have replaced it with a newer one of its own; if refreshing fails in SideStore, install it again.",
+      "otherTag": "May have been replaced"
+    },
+    "pairing": {
+      "title": "SideStore has a pairing file",
+      "ok": "Present, and this computer's pairing with {device}.",
+      "missing": "Missing: SideStore can't reach the device to install or refresh apps.",
+      "missingTag": "Missing",
+      "other": "It's another computer's. It works while that pairing stays valid; resetting Trust on the device breaks it.",
+      "otherTag": "Another computer"
+    },
+    "manual": {
+      "title": "On your iPhone · IPAForge can't check these",
+      "tag": "Check yourself",
+      "vpn": {
+        "title": "SideStore's VPN is on when it refreshes",
+        "body": "Open LocalDevVPN and connect it before refreshing in SideStore."
+      },
+      "anisette": {
+        "title": "SideStore can reach its anisette server",
+        "body": "In SideStore › Settings › Anisette, pick another server if refreshing says it can't sign in."
+      }
+    },
+    "plan": {
+      "title": "Repair will",
+      "reinstall": "Install SideStore again",
+      "reinstallBody": "From the IPAForge catalog, signed with a valid certificate that's also put inside it. Its data and your apps stay.",
+      "profile": "Give SideStore a new profile",
+      "profileBody": "Nothing is installed again.",
+      "pairing": "Place this computer's pairing file",
+      "pairingBody": "In SideStore's Documents, replacing what's there.",
+      "optional": "Also, if you want",
+      "offerReinstall": "Install SideStore again, to be sure",
+      "offerPairing": "Replace the pairing file with this computer's",
+      "hint": "One run. Keep {device} connected and unlocked.",
+      "start": "Repair SideStore"
+    },
+    "blocked": {
+      "title": "SideStore can't be installed again with this Apple ID",
+      "body": "Another team or Apple ID signed it, so its data wouldn't carry over. Pick that Apple ID in the top bar, then press Check again."
+    },
+    "notInstalled": {
+      "title": "SideStore isn't on {device}",
+      "body": "Install it first, from the Install page.",
+      "install": "Install SideStore"
+    },
+    "fine": {
+      "title": "SideStore is working",
+      "body": "Nothing to repair. If it still can't refresh, check the two things on your iPhone below."
+    },
+    "run": {
+      "title": {
+        "running": "Repairing SideStore",
+        "completed": "SideStore is repaired",
+        "failed": "Couldn't repair SideStore"
+      }
+    },
+    "done": {
+      "title": "SideStore on {device} is repaired.",
+      "open": "Open SideStore and refresh your apps."
+    },
+    "open": "Check SideStore",
+    "checkingTag": "Checking…",
+    "remote": {
+      "title": "Remote pairing for iOS 17.4 and later",
+      "ok": "Present, and {device} accepts it.",
+      "missing": "Missing: SideStore can only use the classic pairing. Placing this computer's pairing file adds it.",
+      "missingTag": "Missing",
+      "rejected": "{device} no longer accepts it (its Trust was reset). Placing this computer's pairing file makes a new one.",
+      "rejectedTag": "Not accepted",
+      "other": "It's another computer's, so IPAForge can't check it. Placing this computer's pairing file replaces it.",
+      "otherTag": "Another computer",
+      "notNeeded": "Not needed below iOS 17.4.",
+      "notNeededTag": "Not needed"
+    }
+  },
+  "sidestore": {
+    "addSource": "Add to SideStore",
+    "addAll": "Add all to SideStore",
+    "install": "Install with SideStore",
+    "sourceTitle": "Add {name} to SideStore",
+    "sourceBody": "SideStore shows its apps too, and keeps them up to date on the iPhone. SideStore doesn't review the apps in a source either: add only sources you trust.",
+    "installTitle": "Install {name} with SideStore",
+    "installBody": "SideStore downloads {name} {version}, signs it with your Apple ID and installs it on the iPhone itself. On a free Apple ID it counts toward the 3 apps. It shows in Apps once IPAForge refreshes it.",
+    "qrLabel": "QR code of the link below",
+    "steps": {
+      "camera": "Open the Camera on {device} and point it at the code.",
+      "banner": "Tap the banner to open SideStore.",
+      "addSource": "SideStore asks to add the source: tap Add.",
+      "install": "SideStore asks to install the app: tap Install."
+    },
+    "onPhone": "On the iPhone itself, the link opens SideStore too (pasted in Safari, or sent in Messages).",
+    "copy": "Copy",
+    "copied": "Copied",
+    "previous": "Previous",
+    "next": "Next",
+    "step": "Source {at} of {count}",
+    "back": "Back",
+    "done": "Done",
+    "offer": "{count, plural, one {Add the source you added here to SideStore too, so it shows its apps on the iPhone.} other {Add the # sources you added here to SideStore too, so it shows their apps on the iPhone.}}"
+  },
+  "checklist": {
+    "title": "On {device} · iOS {ios}",
+    "setUp": "{device} is set up · iOS {ios}",
+    "show": "Show checklist",
+    "hide": "Hide",
+    "allSet": "All set",
+    "progress": "{left, plural, one {# thing to do} other {# things to do}} · {done} of {total} done",
+    "group": {
+      "before": "Before installing",
+      "after": "After installing",
+      "sidestore": "For SideStore"
+    },
+    "onPhone": "On the iPhone",
+    "tickedTag": "Done on the iPhone",
+    "tick": "I did this",
+    "notNeeded": "Not needed on this iOS",
+    "cable": {
+      "title": "Connect {device} to this computer",
+      "connected": "Connected",
+      "none": "Not connected",
+      "how": "Use a cable the first time; after that, Wi-Fi works while both are on the same network."
+    },
+    "unlock": {
+      "title": "Unlock it",
+      "locked": "Locked",
+      "unlocked": "Unlocked",
+      "how": "Keep it unlocked while IPAForge installs."
+    },
+    "trust": {
+      "title": "Trust this computer",
+      "trusted": "Trusted",
+      "notYet": "Not yet",
+      "step1": "Unlock {device}.",
+      "step2": "Tap Trust when it asks about this computer.",
+      "step3": "Enter its passcode.",
+      "again": "Ask again"
+    },
+    "passcode": {
+      "title": "Set a passcode",
+      "how": "SideStore refreshes over Wi-Fi, which iOS only allows with a passcode: Settings › Face ID & Passcode."
+    },
+    "devmode": {
+      "title": "Turn on Developer Mode",
+      "on": "On",
+      "off": "Off",
+      "step1": "Settings › Privacy & Security › Developer Mode (if it isn't there, press Show the option).",
+      "step2": "Turn it on and restart {device}.",
+      "step3": "After the restart, tap Turn On and enter the passcode.",
+      "reveal": "Show the option",
+      "revealed": "It's in Settings › Privacy & Security now."
+    },
+    "developer": {
+      "title": "Trust your Apple ID as a developer",
+      "later": "After the first install",
+      "step1": "Settings › General › VPN & Device Management.",
+      "step2": "Under Developer App, tap {appleId}.",
+      "step3": "Tap Trust. The iPhone needs the internet for this."
+    },
+    "vpn": {
+      "title": "Install LocalDevVPN",
+      "installed": "Installed",
+      "notInstalled": "Not installed",
+      "how": "SideStore talks to the iPhone through this local VPN; nothing leaves the phone. It's free on the App Store.",
+      "qrLabel": "QR code of LocalDevVPN's App Store page",
+      "scan": "Scan with the Camera, or search \"LocalDevVPN\" in the App Store."
+    },
+    "vpnOn": {
+      "title": "Connect LocalDevVPN when SideStore refreshes",
+      "tag": "Each time",
+      "later": "After installing it",
+      "how": "Open LocalDevVPN and tap Connect, or let SideStore turn it on: it asks the first time."
+    },
+    "repair": {
+      "title": "SideStore can refresh by itself",
+      "tag": "Checked in Repair",
+      "how": "Its certificate, its pairing file and its expiry."
+    },
+    "notice": "{count, plural, one {# thing to do on {device}} other {# things to do on {device}}}",
+    "noticeBody": "So installing and refreshing go smoothly.",
+    "showChecklist": "Show the checklist"
+  },
+  "updates": {
+    "screen": {
+      "label": "Updating IPAForge"
+    },
+    "checking": {
+      "title": "Checking for updates…"
+    },
+    "downloading": {
+      "title": "Updating IPAForge",
+      "body": "Version {version} is out. It downloads and installs now, then IPAForge opens again by itself.",
+      "starting": "Starting the download…",
+      "percent": "{fraction, number, percent}"
+    },
+    "installing": {
+      "title": "Installing {version}…",
+      "body": "IPAForge opens again in a moment."
+    },
+    "failed": {
+      "title": "The update didn't finish",
+      "body": "Version {version} is out. Try again, or download it from its release page.",
+      "retry": "Try again",
+      "releasePage": "Release page",
+      "skip": "Use this version for now"
+    },
+    "manual": {
+      "title": "IPAForge {version} is out",
+      "body": "This copy was installed from {package, select, msi {a .msi installer} deb {a .deb package} rpm {an .rpm package} other {a package}}, which can't update itself. Download the new version and install it over this one: your Apple IDs, apps and settings stay.",
+      "download": "Download {version}",
+      "later": "Later"
+    },
+    "nativeBuild": {
+      "title": "This is the Intel build",
+      "body": "Your Mac has Apple silicon, so this copy of IPAForge runs through Rosetta and everything is slower. Download the Apple silicon build and install it over this one; your Apple IDs, devices and apps stay.",
+      "file": "IPAForge-…-mac-arm64.dmg",
+      "later": "Later",
+      "download": "Download for Apple silicon"
+    }
+  },
+  "whatsNew": {
+    "link": "What's new",
+    "version": "Version {version} · {date}",
+    "englishOnly": "Release notes are in English.",
+    "kind": {
+      "new": "New",
+      "changed": "Changed",
+      "fixed": "Fixed",
+      "removed": "Removed"
+    },
+    "dialog": {
+      "title": "What's new in IPAForge",
+      "everyVersion": "Every version",
+      "close": "Got it"
+    },
+    "page": {
+      "title": "What's new",
+      "lede": "Everything that changed in IPAForge, newest first.",
+      "current": "This version",
+      "release": "Release on GitHub"
+    }
+  },
+  "portal": {
+    "description": "What your Apple ID’s team holds at Apple, and the profiles on your device.",
+    "tabsLabel": "What the team holds",
+    "tabs": {
+      "certificates": "Certificates",
+      "appIds": "App IDs",
+      "profiles": "Profiles",
+      "groups": "App Groups",
+      "devices": "Registered devices"
+    },
+    "team": {
+      "pick": "Team",
+      "free": "{name} (free)",
+      "paid": "{name} (paid)"
+    },
+    "refresh": "Refresh",
+    "reading": "Reading from Apple…",
+    "noAccount": {
+      "title": "No Apple ID yet",
+      "body": "Sign in with an Apple ID on Accounts to see what its team holds."
+    },
+    "expired": "Expired",
+    "expires": "Expires {date}",
+    "expiredOn": "Expired {date}",
+    "certificates": {
+      "hint": "A certificate signs the apps you install. Revoking one stops every app it signed from opening, until they’re signed again.",
+      "usedFree": "{count} of {max} used (free teams can hold {max})",
+      "usedPaid": "{count, plural, one {# certificate} other {# certificates}}",
+      "maker": {
+        "thisComputer": "IPAForge on this computer",
+        "ipaforge": "IPAForge on another computer",
+        "sidestore": "SideStore",
+        "machine": "“{machine}” (usually Xcode)",
+        "unknown": "An unknown tool"
+      },
+      "thisComputer": "This computer’s",
+      "signs": "Signs {apps} on {device}",
+      "signsNothing": "Signs nothing on {device}",
+      "revoke": "Revoke",
+      "revokeOne": "Revoke {name}",
+      "empty": "The team has no certificates yet. IPAForge makes one the first time it installs.",
+      "import": "Import .p12…",
+      "export": "Export .p12"
+    },
+    "revokeDialog": {
+      "title": "Revoke this certificate?",
+      "apps": "These stop opening on {device} until they’re signed again (Refresh on Apps does it):",
+      "none": "Nothing on {device} is signed with it.",
+      "noDevice": "Connect your device to see which of its apps this certificate signs.",
+      "thisComputer": "IPAForge makes a new one the next time it installs or refreshes.",
+      "sidestore": "SideStore made it to refresh by itself: it makes a new one the next time you sign in there.",
+      "machine": "Xcode on that computer makes a new one the next time it signs.",
+      "exportedToo": "A .p12 exported from it stops working too."
+    },
+    "appIds": {
+      "hintFree": "Each app and extension you install needs one. Free teams can register 10 in 7 days; each counts for 7 days after it’s made.",
+      "hintPaid": "Each app and extension you install needs one. Paid teams have no weekly limit.",
+      "left": "{count, plural, one {# left this week} other {# left this week}}",
+      "leftAndNext": "{left} · next one frees on {date}",
+      "countsUntil": "Counts until {date}",
+      "unused": "Unused",
+      "delete": "Delete",
+      "deleteOne": "Delete {name}",
+      "empty": "The team has no App IDs yet."
+    },
+    "deleteDialog": {
+      "title": "Delete this App ID?",
+      "free": "On a free team it still counts against the 10 a week until it expires: deleting it doesn’t give the slot back sooner.",
+      "paid": "It can be registered again later."
+    },
+    "profiles": {
+      "title": "Provisioning profiles on {device}",
+      "hint": "A profile lets one app (or extension) run on this device. Refresh gives an app a new one; an expired or unused one is safe to remove.",
+      "noDevice": "Connect your device to see its provisioning profiles.",
+      "noApp": "No app uses it",
+      "otherTeam": "Another team",
+      "remove": "Remove",
+      "removeOne": "Remove the profile of {name}",
+      "removeUnused": "Remove unused",
+      "empty": "There are no provisioning profiles on this device."
+    },
+    "removeDialog": {
+      "title": "{count, plural, one {Remove this profile?} other {Remove # profiles?}}",
+      "body": "{count, plural, one {It’s removed from {device}. No app there needs it.} other {They’re removed from {device}. No app there needs them.}}"
+    },
+    "groups": {
+      "hint": "Apps in the same group share files (SideStore and its widget, for example). IPAForge makes them when an app needs one.",
+      "empty": "The team has no app groups yet."
+    },
+    "devices": {
+      "hintFree": "Apps you sign run only on these.",
+      "hintPaid": "Apps you sign run only on these. Paid teams can register 100 a year; removing one is done on Apple’s developer site, once a year.",
+      "used": "{count} of {max} this year",
+      "connected": "Connected",
+      "unnamed": "Unnamed device",
+      "empty": "No devices are registered yet. IPAForge registers yours the first time it installs."
+    },
+    "exportDialog": {
+      "title": "Export this computer’s certificate",
+      "body": "A .p12 file with the certificate and its private key, for SideStore or another computer. Anyone with the file and its password can sign apps as your team.",
+      "password": "Password",
+      "again": "Password again",
+      "tooShort": "{count, plural, one {Use at least # character.} other {Use at least # characters.}}",
+      "differ": "The two passwords differ.",
+      "save": "Save .p12…"
+    },
+    "importDialog": {
+      "title": "Import a certificate",
+      "body": "A .p12 from another computer or SideStore. IPAForge checks Apple still lists it for this team, then signs with it here: no new certificate, no slot used.",
+      "noFile": "No file chosen",
+      "choose": "Choose…",
+      "password": "Its password",
+      "import": "Import"
+    }
+  },
+  "guide": {
+    "title": "Setup guide",
+    "stepsLabel": "Setup steps",
+    "stepDone": "(done)",
+    "steps": {
+      "welcome": "Welcome",
+      "computer": "This computer",
+      "iphone": "Your iPhone",
+      "appleid": "Apple ID",
+      "install": "Install SideStore",
+      "onphone": "On your iPhone",
+      "around": "You're set up"
+    },
+    "back": "Back",
+    "skip": "Skip this step",
+    "continue": "Continue",
+    "later": "Finish later",
+    "checkAgain": "Check again",
+    "checking": "Checking…",
+    "copy": "Copy",
+    "copied": "Copied",
+    "welcome": {
+      "title": "Welcome to IPAForge",
+      "lead": "A few steps get your computer, iPhone and Apple ID ready, then you can install SideStore. Choose your language first.",
+      "needTitle": "What you'll need",
+      "needDevice": "An iPhone or iPad with iOS 15 or later, and its USB cable",
+      "needAppleId": "An Apple ID (a free one works)",
+      "needPasscode": "Your iPhone's passcode, to trust this computer",
+      "skipGuide": "I know my way around",
+      "start": "Start"
+    },
+    "computer": {
+      "title": "This computer",
+      "lead": "IPAForge checks that this computer can sign in to Apple: Apple's servers, the clock and an anisette server. If it can't talk to iPhones, it says how to fix that too.",
+      "failed": "The checks didn't run. Check again, or skip this step.",
+      "service": {
+        "title": "iPhone connection service",
+        "fixMac": "macOS should run it by itself. Restart your Mac, then check again.",
+        "fixWindows": "Install Apple Devices from the Microsoft Store, open it once, then check again.",
+        "fixLinux": "Install usbmuxd, connect your iPhone, then check again.",
+        "openStore": "Open the Microsoft Store"
+      },
+      "apple": {
+        "title": "Apple's servers",
+        "ok": "Reachable.",
+        "fix": "IPAForge can't reach Apple. Check your internet connection, VPN or firewall."
+      },
+      "clock": {
+        "title": "Clock",
+        "ok": "Correct.",
+        "fix": "{minutes, plural, one {Your clock is # minute off.} other {Your clock is # minutes off.}} Set the date and time automatically, then check again."
+      },
+      "anisette": {
+        "title": "Anisette servers",
+        "ok": "{name} answers. Signing in uses it.",
+        "fix": "None of the first {tried} servers in your list answered. Check your connection, or add or choose a server in Settings › Anisette servers."
+      }
+    },
+    "iphone": {
+      "title": "Your iPhone",
+      "lead": "Connect your iPhone with its cable, unlock it and tap Trust when it asks. On iOS 16 and later, Developer Mode must be on.",
+      "connectTitle": "Connect your iPhone",
+      "connectText": "Waiting for an iPhone or iPad over USB…"
+    },
+    "appleid": {
+      "title": "Your Apple ID",
+      "lead": "Apple signs the apps you install with your Apple ID. Your password goes only to Apple and stays in this computer's keychain.",
+      "freeNote": "A free Apple ID works: its apps last 7 days and IPAForge can refresh them. A paid developer account lasts a year.",
+      "signIn": "Sign in with Apple ID",
+      "signedIn": "Signed in.",
+      "team": "Team that signs the apps",
+      "free": "Free: apps last 7 days",
+      "paid": "Paid: apps last a year"
+    },
+    "banner": {
+      "label": "Setup guide",
+      "text": "Finish setting up IPAForge: {done} of {total} steps done.",
+      "continue": "Continue the guide",
+      "notNow": "Not now"
+    },
+    "install": {
+      "title": "Install SideStore",
+      "lead": "SideStore refreshes your apps on the iPhone by itself and installs more. IPAForge gives it the pairing file and certificate it needs.",
+      "notNow": "Not now"
+    },
+    "onphone": {
+      "title": "On your iPhone",
+      "lead": "What only you can do on the iPhone. Tick each as you go; the Devices page keeps the same list."
+    },
+    "around": {
+      "title": "You're set up",
+      "lead": "Here's where everything is. While IPAForge is open, it refreshes your apps before they expire.",
+      "again": "Run this guide again any time from Settings.",
+      "showMe": "Show me around",
+      "apps": {
+        "title": "Apps",
+        "text": "When each app expires, with Refresh and Update. Pairing files are here too.",
+        "where": "Sidebar › Apps"
+      },
+      "preload": {
+        "title": "Preload",
+        "text": "Add your own apps: .ipa files, links, sources. Or save them as signed .ipa files.",
+        "where": "Sidebar › Preload"
+      },
+      "repair": {
+        "title": "Repair SideStore",
+        "text": "If SideStore stops refreshing by itself, this finds out why and fixes it.",
+        "where": "Apps › Check SideStore"
+      },
+      "developer": {
+        "title": "Developer Portal",
+        "text": "Your certificates, App IDs and profiles, and a .p12 to move your certificate.",
+        "where": "Sidebar › Developer Portal"
+      },
+      "devices": {
+        "title": "Devices",
+        "text": "Each iPhone's checklist, and its pairing file for other tools.",
+        "where": "Sidebar › Devices"
+      },
+      "logs": {
+        "title": "Logs",
+        "text": "What happened, step by step. Attach them to a bug report.",
+        "where": "Sidebar › Logs · ⌘L / Ctrl+L"
+      }
+    }
+  },
+  "tour": {
+    "count": "{current} of {total}",
+    "skip": "Skip tour",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "install": {
+      "title": "Install",
+      "text": "Install SideStore, or LiveContainer with SideStore, in one click. Start here on a new iPhone."
+    },
+    "preload": {
+      "title": "Preload",
+      "text": "Add your own apps: .ipa files, links, or apps from sources. Tick one to save it as a signed .ipa instead."
+    },
+    "apps": {
+      "title": "Apps",
+      "text": "When each app expires, with Refresh and Update. IPAForge refreshes them by itself while it's open. Pairing files are here too."
+    },
+    "devices": {
+      "title": "Devices",
+      "text": "Each iPhone's checklist for its iOS version, and its pairing file for other tools."
+    },
+    "developer": {
+      "title": "Developer Portal",
+      "text": "Your Apple ID's certificates, App IDs and profiles. Clean up what nothing uses, or move your certificate as a .p12."
+    },
+    "pickers": {
+      "title": "Device and Apple ID",
+      "text": "Switch the iPhone or the Apple ID IPAForge uses here, any time."
+    },
+    "logs": {
+      "title": "Logs",
+      "text": "Every step IPAForge took. Attach them to a bug report (⌘L / Ctrl+L)."
+    },
+    "settings": {
+      "title": "Settings",
+      "text": "Language, look, anisette servers, and this tour again."
+    },
+    "showAround": {
+      "title": "Show me around",
+      "text": "Take this tour again from here, any time. The setup guide is in Settings."
+    }
+  },
+  "pairByCode": {
+    "steps": {
+      "pair": "Pair with the code"
+    },
+    "open": "Pair Apple TV or Vision Pro…",
+    "title": "Pair an Apple TV or Vision Pro",
+    "titleAgain": "Pair {name} again",
+    "progress": {
+      "label": "Steps",
+      "find": "1 Find",
+      "code": "2 Code"
+    },
+    "intro": "They have no cable, so they're paired over Wi-Fi with a code. Put the device on the same Wi-Fi as this computer, then open its pairing screen and keep it open:",
+    "where": {
+      "tv": "Apple TV",
+      "vision": "Apple Vision Pro",
+      "tvPath": "Settings → Remotes and Devices → Remote App and Devices",
+      "visionPath": "Settings → General → Remote Devices"
+    },
+    "found": "Found on your network",
+    "showing": "Showing its pairing screen",
+    "pair": "Pair",
+    "searching": "Looking on your network… The device shows up here once its pairing screen is open.",
+    "searchingMore": "Still looking for others…",
+    "help": {
+      "title": "It doesn't show up",
+      "screen": "Keep the pairing screen open: the device can only be found while it's showing.",
+      "network": "Same Wi-Fi as this computer: not a guest network, and no VPN on either side.",
+      "ipv6": "IPv6 turned on in the router (Apple needs it for pairing).",
+      "macos": "macOS: System Settings → Privacy & Security → Local Network → IPAForge turned on.",
+      "windows": "Windows: allow IPAForge on private networks when the firewall asks."
+    },
+    "failed": "The search on your network stopped. Close this and open it again.",
+    "code": {
+      "title": "Enter the code on {name}",
+      "body": "{name} shows a code. Type it here.",
+      "label": "Code",
+      "wrong": "That code didn't match. Check the code on {name} and try again.",
+      "pairing": "Pairing with {name}…",
+      "checking": "Checking the code…"
+    },
+    "back": "Back",
+    "backToList": "Back to the list",
+    "backoff": {
+      "title": "Too many wrong codes",
+      "wait": "{name} lets you try again in {seconds, plural, one {# second} other {# seconds}}.",
+      "later": "{name} takes no more codes for a while. Wait a moment, then try again."
+    },
+    "closed": {
+      "title": "{name} closed its pairing screen",
+      "body": "The code only works while the pairing screen is open. Open it again on {name}:"
+    },
+    "done": {
+      "title": "{name} is paired",
+      "body": "{name} is on your Devices page. You can close its pairing screen now.",
+      "vision": "Apps install once Developer Mode is on.",
+      "use": "Use {name}",
+      "close": "Close"
+    },
+    "pairNamed": "Pair {name}"
+  }
+}

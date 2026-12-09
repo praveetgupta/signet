@@ -1,0 +1,2216 @@
+{
+  "app": {
+    "name": "IPAForge"
+  },
+  "shell": {
+    "skipToContent": "Treci la conținut",
+    "navigation": "Secțiuni",
+    "credit": {
+      "madeWith": "Făcut cu ❤️ și ☕",
+      "copyright": "© {year} {name}"
+    }
+  },
+  "topBar": {
+    "device": "Dispozitiv",
+    "noDevice": "Niciunul",
+    "deviceMenu": "Dispozitive",
+    "account": "Apple ID",
+    "notSignedIn": "Neautentificat",
+    "accountMenu": "Apple ID-uri",
+    "addAppleId": "Adaugă un Apple ID…",
+    "noAccounts": "Niciun Apple ID încă.",
+    "noDevicesHint": "Conectează un iPhone sau iPad prin cablu și deblochează-l.",
+    "openDevices": "Deschide Dispozitive",
+    "tour": "Arată-mi aplicația",
+    "pairByCode": "Asociază Apple TV sau Vision Pro…"
+  },
+  "nav": {
+    "group": {
+      "manage": "Gestionare"
+    },
+    "install": "Instalare",
+    "preload": "Preîncărcare",
+    "apps": "Aplicații",
+    "devices": "Dispozitive",
+    "accounts": "Conturi",
+    "developer": "Portal pentru dezvoltatori",
+    "logs": "Jurnal",
+    "settings": "Configurări",
+    "installRunning": "O instalare este în curs"
+  },
+  "placeholder": {
+    "body": "Această secțiune este în lucru."
+  },
+  "install": {
+    "title": "Instalează SideStore",
+    "description": "Semnat cu Apple ID-ul tău, apoi instalat prin USB.",
+    "steps": {
+      "device": "Verifică dispozitivul",
+      "resolve": "Găsește versiunea",
+      "download": "Descarcă",
+      "inspect": "Inspectează aplicația",
+      "certificate_sharing": "Partajează certificatul",
+      "sign_in": "Autentifică-te la Apple",
+      "team": "Alege echipa",
+      "register_device": "Înregistrează dispozitivul",
+      "certificate": "Pregătește certificatul",
+      "app_ids": "Înregistrează App ID-urile",
+      "free_apps": "Verifică limita de aplicații gratuite",
+      "provision": "Obține profilurile de provizionare",
+      "refresh_profiles": "Obține profiluri noi",
+      "sign": "Semnează aplicația",
+      "install": "Instalează pe dispozitiv",
+      "pairing": "Plasează fișierul de asociere",
+      "remember": "Memorează această instalare",
+      "save": "Salvează .ipa semnat"
+    },
+    "signInNeeded": {
+      "title": "Autentifică-te din nou cu Apple ID-ul tău",
+      "body": "Sesiunea salvată pentru {appleId} a expirat. Poți instala în continuare: IPAForge îți cere parola când ajunge acolo."
+    },
+    "blocked": {
+      "title": "Apple a blocat {appleId} pe {device}",
+      "body": "Aplicațiile semnate cu acest Apple ID nu se vor deschide pe acest dispozitiv. Folosește alt Apple ID.",
+      "use": "Folosește {appleId}"
+    },
+    "home": {
+      "what": "Ce instalezi",
+      "channel": "Canal",
+      "install": "Instalează {app}"
+    },
+    "variant": {
+      "sidestore": {
+        "title": "SideStore",
+        "description": "Reîmprospătează și instalează singur aplicații pe dispozitiv. Folosește 2 App ID-uri."
+      },
+      "livecontainer": {
+        "title": "LiveContainer + SideStore",
+        "description": "Rulează multe aplicații într-una, peste limita de 3 aplicații. Folosește 5 App ID-uri."
+      }
+    },
+    "channel": {
+      "stable": "Stabil",
+      "nightly": "Nightly",
+      "stableRecommended": "Stabil (recomandat)",
+      "nightlyRecommended": "Nightly (recomandat)"
+    },
+    "plan": {
+      "title": "Această instalare",
+      "waiting": "Apare după ce dispozitivul și Apple ID-ul sunt pregătite.",
+      "checking": "Se descarcă {app} și se verifică la Apple… Descărcarea se păstrează, iar instalarea o refolosește.",
+      "unavailable": "Nu s-a putut verifica la Apple. Poți instala oricum: fiecare pas verifică din nou.",
+      "appIds": "App ID-uri",
+      "appIdsValue": "{created, plural, =0 {Toate cele {reused} sunt deja înregistrate} other {{reused, plural, =0 {{created} noi} other {{created} noi, {reused} refolosite}}}} · {left, plural, one {# rămas săptămâna aceasta} few {# rămase săptămâna aceasta} other {# rămase săptămâna aceasta}}",
+      "nextSlot": "Următorul se eliberează pe {date}",
+      "freeApps": "Aplicații gratuite pe dispozitiv",
+      "freeAppsValue": "{used} din {limit} folosite",
+      "freeAppsRoom": "Are loc și aceasta",
+      "freeAppsFull": "Vei alege una de eliminat",
+      "noLimit": "Fără limită (echipă plătită)",
+      "certificate": "Certificat",
+      "certificateReused": "Refolosit",
+      "certificateNew": "Se creează unul nou",
+      "certificatesOnTeam": "{count, plural, =0 {Niciunul în echipă încă} one {# în echipă} few {# în echipă} other {# în echipă}}",
+      "team": "Echipă",
+      "certificateNewWhy": "IPAForge nu are încă un certificat propriu în această echipă. {count, plural, =0 {} one {Cel existent aparține altui instrument, care își păstrează cheia privată.} few {Cele # existente aparțin altor instrumente, care își păstrează cheile private.} other {Cele # existente aparțin altor instrumente, care își păstrează cheile private.}}"
+    },
+    "readiness": {
+      "noDevice": "Conectează întâi un dispozitiv.",
+      "noSideStore": "SideStore rulează pe iPhone și iPad. Pentru aplicații pe Apple TV sau Vision Pro, folosește Preîncărcare.",
+      "checking": "Se verifică dispozitivul…",
+      "device": "Disponibil când dispozitivul este pregătit.",
+      "noAccount": "Adaugă întâi un Apple ID.",
+      "blocked": "Folosește întâi alt Apple ID.",
+      "appIds": "Nu au rămas destule App ID-uri săptămâna aceasta.",
+      "ready": "Totul este pregătit."
+    },
+    "run": {
+      "title": {
+        "running": "Se instalează {app}",
+        "completed": "{app} este instalat",
+        "failed": "{app} nu a putut fi instalat",
+        "cancelled": "Instalare anulată"
+      },
+      "subtitle": "{channel} · {device} · {appleId}",
+      "percent": "{fraction, number, percent}",
+      "progress": "Progres total",
+      "steps": "Pași",
+      "cancel": "Anulează",
+      "cancelInstall": "Anulează instalarea",
+      "runningHint": "Poți folosi alte secțiuni cât timp rulează.",
+      "waitingHint": "Se așteaptă răspunsul tău.",
+      "stepState": {
+        "waiting": "are nevoie de tine",
+        "skipped": "omis",
+        "failed": "eșuat"
+      },
+      "detail": {
+        "bytes": "{received} din {total}",
+        "received": "{received}",
+        "retrying": "Conexiunea s-a întrerupt. Se reîncearcă în {seconds, plural, one {# secundă} few {# secunde} other {# de secunde}} (încercarea {attempt})"
+      },
+      "live": {
+        "header": "{percent} · {left}",
+        "installing": "{fraction, number, percent} · {phase}",
+        "count": "{done} din {total}",
+        "task": {
+          "line": "{task} · {count}",
+          "team": "Se verifică echipa",
+          "appIds": "Se creează App ID-urile",
+          "appGroup": "Se adaugă grupul de aplicații",
+          "profiles": "Se obțin profilurile"
+        },
+        "phase": {
+          "unpacking": "Se dezarhivează aplicația",
+          "checking": "Se verifică aplicația",
+          "installing": "Se instalează"
+        },
+        "speed": "{speed}/s",
+        "ios": "iOS o instalează",
+        "leftSeconds": "Mai sunt cam {seconds} s",
+        "leftMinutes": "{minutes, plural, one {Mai este cam # min} few {Mai sunt cam # min} other {Mai sunt cam # min}}"
+      },
+      "connection": {
+        "usb": "USB",
+        "network": "Wi-Fi"
+      },
+      "wifi": {
+        "title": "Acest dispozitiv e conectat prin Wi-Fi",
+        "body": "Aplicațiile mari se instalează mult mai repede cu un cablu. Prin Wi-Fi, IPAForge le trimite comprimate ca să câștige timp."
+      },
+      "unsupportedPrompt": {
+        "title": "Acest pas are nevoie de un răspuns",
+        "body": "IPAForge are nevoie de un răspuns la o întrebare pe care această versiune nu o poate afișa. Anulează instalarea și actualizează IPAForge."
+      },
+      "backToInstall": "Înapoi la Instalare",
+      "report": {
+        "device": "{model} · iOS {ios} · {connection}",
+        "release": "{app} {version} · {channel}",
+        "download": "{size} · suma de control verificată",
+        "downloadCached": "{size} · din descărcările păstrate",
+        "app": "{app} · {extensions, plural, =0 {fără extensii} one {# extensie} few {# extensii} other {# de extensii}}",
+        "session": {
+          "reused": "Sesiunea salvată a fost refolosită",
+          "renewed": "Autentificat din nou cu parola salvată",
+          "signed-in": "Autentificat"
+        },
+        "registered": "Înregistrat în echipă",
+        "alreadyRegistered": "Deja înregistrat în echipă",
+        "certificate": {
+          "reused": "Certificatul salvat a fost refolosit",
+          "created": "S-a creat un certificat nou",
+          "replaced": "S-a revocat unul și s-a creat un certificat nou"
+        },
+        "removed": "S-a eliminat {app} · {used}",
+        "profiles": "{count, plural, one {# profil} few {# profiluri} other {# de profiluri}}",
+        "signed": "{count, plural, one {# pachet semnat} few {# pachete semnate} other {# de pachete semnate}}",
+        "signedCompressed": "{count, plural, one {# pachet semnat} few {# pachete semnate} other {# de pachete semnate}} · comprimat pentru Wi-Fi",
+        "phase": {
+          "uploading": "Se încarcă pe dispozitiv",
+          "installing": "Se instalează"
+        },
+        "pairing": "Plasat în {apps}",
+        "shared": "Certificat partajat",
+        "notShared": "Certificat nepartajat",
+        "pairingRemote": "Plasat în {apps} · cu asocierea la distanță pentru iOS 17.4 și mai nou",
+        "saved": "Salvat în {path}"
+      },
+      "subtitleApps": "{device} · {appleId}"
+    },
+    "summary": {
+      "title": "Această instalare",
+      "app": "Aplicație",
+      "channel": "Canal",
+      "device": "Dispozitiv",
+      "deviceValue": "{name} · iOS {ios}",
+      "account": "Apple ID",
+      "appIds": "App ID-uri",
+      "appIdsValue": "{count, plural, one {# rămas săptămâna aceasta} few {# rămase săptămâna aceasta} other {# rămase săptămâna aceasta}}",
+      "freeApps": "Aplicații gratuite",
+      "apps": "Aplicații"
+    },
+    "done": {
+      "title": "{app} este pe {device}.",
+      "trust": "Pe dispozitiv: Configurări › General › VPN și administrare dispozitiv › ai încredere în {appleId}.",
+      "open": "Deschide SideStore: fișierul de asociere și certificatul tău sunt deja în ea.",
+      "done": "Gata"
+    },
+    "cancelled": {
+      "title": "Oprit la „{step}”.",
+      "body": "Nimic din ce s-a făcut deja nu se repetă când reiei.",
+      "resume": "Reia"
+    },
+    "failed": {
+      "continues": "Pașii terminați se păstrează: o nouă încercare continuă de la „{step}”.",
+      "copy": "Copiază diagnosticul",
+      "copied": "Copiat",
+      "copyFailed": "Nu s-a putut copia",
+      "showLogs": "Arată jurnalul"
+    }
+  },
+  "pairing": {
+    "steps": {
+      "targets": "Găsește aplicațiile care au nevoie de asociere",
+      "place": "Plasează fișierul de asociere"
+    }
+  },
+  "settings": {
+    "appearance": "Aspect și limbă",
+    "mode": "Mod de culoare",
+    "palette": "Paletă",
+    "language": {
+      "title": "Limbă",
+      "system": "Sistem ({language})",
+      "hint": "IPAForge folosește limba sistemului, dacă nu alegi alta aici.",
+      "draft": "ciornă"
+    },
+    "anisette": {
+      "title": "Servere anisette",
+      "hint": "Conectarea la Apple are nevoie de un server anisette, care îi spune lui Apple ce computer se conectează. IPAForge folosește singur unul care funcționează; alege aici un anumit server dacă preferi, sau adaugă-l pe al tău.",
+      "add": "Adaugă server",
+      "loading": "Se încarcă serverele…",
+      "modeLabel": "Cum alege IPAForge un server",
+      "mode": {
+        "automatic": "Automat",
+        "chosen": "Alege un server"
+      },
+      "modeHint": {
+        "automatic": "Încearcă serverele în această ordine și trece la următorul când unul nu merge.",
+        "chosen": "Folosește mereu {name}.",
+        "none": "Alege serverul pe care IPAForge îl va folosi mereu."
+      },
+      "noneChosen": "Niciun server ales încă: până alegi unul, IPAForge alege singur.",
+      "chosenDown": "{name} nu răspunde. Conectarea nu va merge până nu revine, până nu alegi alt server sau până nu treci pe Automat.",
+      "count": "{count, plural, one {# server} few {# servere} other {# de servere}}",
+      "sources": "{custom, plural, =0 {} other {# adăugate de tine, }}{list} din lista SideStore, {backup} de rezervă ·",
+      "listUpdated": "Lista SideStore actualizată {ago}",
+      "listNever": "Lista SideStore nu a fost descărcată încă",
+      "updateList": "Actualizează lista",
+      "updating": "Se actualizează…",
+      "testAll": "Testează tot",
+      "testing": "Se testează…",
+      "group": {
+        "custom": "Adăugate de tine · folosite primele",
+        "list": "Din lista SideStore",
+        "backup": "Rezervă · doar când lista SideStore nu poate fi accesată sau niciunul nu răspunde"
+      },
+      "tag": {
+        "custom": "Adăugat de tine",
+        "inUse": "În uz",
+        "chosen": "Ales"
+      },
+      "position": "Încercat al {position}-lea",
+      "use": "Folosește {name}",
+      "chooseLabel": "Serverul folosit",
+      "status": {
+        "untested": "Netestat",
+        "testing": "Se testează…",
+        "ok": "Funcționează · {ms} ms",
+        "bad": "Nu răspunde"
+      },
+      "test": "Testează",
+      "testOne": "Testează {name}",
+      "edit": "Editează {name}",
+      "remove": "Elimină {name}",
+      "confirmRemove": "Elimini {name}?",
+      "removeYes": "Elimină",
+      "skipped": "Nefolosite din lista SideStore: {names} (fără HTTPS). Poți adăuga singur un server HTTP, de exemplu unul de pe computerul tău.",
+      "dialog": {
+        "addTitle": "Adaugă un server anisette",
+        "editTitle": "Editează serverul",
+        "body": "Merge orice server anisette care folosește protocolul obișnuit: unul public sau unul pe care îl rulezi tu.",
+        "name": "Nume",
+        "namePlaceholder": "Serverul meu",
+        "address": "Adresă",
+        "addressPlaceholder": "https://anisette.my-server.net",
+        "addressHint": "https:// sau, pentru un server rulat de tine, http://",
+        "nameMissing": "Dă-i un nume.",
+        "addressInvalid": "Introdu o adresă care începe cu https:// sau http://.",
+        "exists": "Acest server este deja în listă.",
+        "stillAdd": "Îl poți adăuga oricum.",
+        "save": "Salvează"
+      }
+    },
+    "guide": {
+      "title": "Ghid de configurare",
+      "text": "Din nou verificările pentru computer, iPhone și ID Apple.",
+      "run": "Rulează ghidul din nou",
+      "tour": "Arată-mi aplicația",
+      "tourTitle": "Turul paginilor",
+      "tourHint": "La ce folosește fiecare pagină, pe rând."
+    },
+    "tabs": {
+      "label": "Setări",
+      "general": "General",
+      "anisette": "Servere anisette"
+    },
+    "modeHint": "Luminos, întunecat sau ca sistemul tău.",
+    "paletteHint": "Culorile întregii aplicații, pe luminos și pe întunecat."
+  },
+  "theme": {
+    "mode": {
+      "system": "Sistem",
+      "light": "Luminos",
+      "dark": "Întunecat"
+    },
+    "palette": {
+      "graphite": "Grafit",
+      "ocean": "Ocean",
+      "aurora": "Auroră",
+      "sunset": "Apus",
+      "forest": "Pădure",
+      "rose": "Roz",
+      "violet": "Violet",
+      "mocha": "Mocha"
+    }
+  },
+  "errors": {
+    "device": {
+      "locked": {
+        "title": "Deblochează dispozitivul",
+        "body": "Dispozitivul este blocat, așa că IPAForge nu poate comunica cu el. Deblochează-l și ține-l deblocat până se termină instalarea."
+      },
+      "developer_mode_off": {
+        "title": "Modul dezvoltator este dezactivat",
+        "body": "Aplicațiile instalate manual au nevoie de Modul dezvoltator. Activează-l din Configurări › Confidențialitate și securitate › Mod dezvoltator, apoi repornește dispozitivul."
+      },
+      "not_paired": {
+        "title": "Acest computer nu este încă de încredere",
+        "body": "Deblochează dispozitivul și atinge „Ai încredere” când te întreabă dacă ai încredere în acest computer."
+      },
+      "usbmuxd_unavailable": {
+        "title": "Suportul pentru dispozitive nu rulează",
+        "body": "IPAForge nu poate accesa serviciul de sistem care comunică cu iPhone și iPad. Instalează-l sau pornește-l, apoi încearcă din nou."
+      },
+      "not_found": {
+        "title": "Niciun dispozitiv găsit",
+        "body": "Conectează iPhone-ul sau iPad-ul cu un cablu USB și deblochează-l."
+      },
+      "disconnected": {
+        "title": "Dispozitivul a fost deconectat",
+        "body": "Conexiunea s-a întrerupt. Reconectează cablul, deblochează dispozitivul și încearcă din nou."
+      },
+      "pairing_pending": {
+        "title": "Se așteaptă „Ai încredere”",
+        "body": "Deblochează dispozitivul și atinge „Ai încredere” în mesajul afișat."
+      },
+      "pairing_denied": {
+        "title": "Încrederea a fost refuzată",
+        "body": "Dispozitivul a refuzat să aibă încredere în acest computer. Asociază-l din nou și de data aceasta atinge „Ai încredere”."
+      },
+      "invalid_pair_record": {
+        "title": "Asocierea nu mai este validă",
+        "body": "Dispozitivul nu mai acceptă asocierea cu acest computer. Deconectează-l, conectează-l din nou, deblochează-l și atinge „Ai încredere”."
+      },
+      "service_unavailable": {
+        "title": "Un serviciu al dispozitivului nu a pornit",
+        "body": "Dispozitivul a refuzat să pornească un serviciu de care IPAForge are nevoie. Deblochează-l, reconectează-l și încearcă din nou."
+      },
+      "protocol_error": {
+        "title": "Răspuns neașteptat de la dispozitiv",
+        "body": "Dispozitivul a trimis ceva ce IPAForge nu a înțeles. Reconectează-l; dacă se repetă, actualizează IPAForge sau raportează problema."
+      },
+      "install_failed": {
+        "title": "Instalarea a eșuat",
+        "body": "Dispozitivul a refuzat să instaleze aplicația. Încearcă din nou; dacă tot eșuează, reinstalează aplicația sau raportează problema."
+      },
+      "afc_error": {
+        "title": "Fișierele nu au putut fi transferate",
+        "body": "Copierea fișierelor pe dispozitiv a eșuat. Deblochează-l și încearcă din nou."
+      },
+      "timeout": {
+        "title": "Dispozitivul nu mai răspunde",
+        "body": "Dispozitivul a răspuns prea lent. Deblochează-l, reconectează-l și încearcă din nou."
+      },
+      "passcode_required": {
+        "title": "Setează un cod de acces",
+        "body": "Este nevoie de un cod de acces pe dispozitiv. Setează unul din Configurări › Face ID și cod de acces, apoi încearcă din nou."
+      },
+      "free_app_limit": {
+        "title": "Prea multe aplicații instalate manual",
+        "body": "Cu un Apple ID gratuit pot fi active doar trei aplicații instalate manual pe un dispozitiv. Elimină una, apoi încearcă din nou."
+      },
+      "profile_banned": {
+        "title": "Apple a blocat acest Apple ID pe dispozitiv",
+        "body": "Dispozitivul nu acceptă aplicații semnate cu acest Apple ID. O nouă încercare nu va ajuta: folosește alt Apple ID."
+      },
+      "identity_invalid": {
+        "title": "Certificatul de semnare nu mai este valid",
+        "body": "Dispozitivul a respins certificatul cu care a fost semnată aplicația. Verifică ceasul computerului sau revocă certificatul și încearcă din nou."
+      },
+      "profile_not_found": {
+        "title": "Lipsește profilul de provizionare",
+        "body": "Dispozitivul nu a găsit profilul de provizionare al aplicației. Încearcă din nou sau reinstalează aplicația."
+      },
+      "pairing_path_invalid": {
+        "title": "Calea nu poate ține un fișier de asociere",
+        "body": "Folosește o cale în Documents sau Library a aplicației care se termină în .plist sau .mobiledevicepairing."
+      },
+      "local_network_denied": {
+        "title": "IPAForge nu poate căuta dispozitive în rețea",
+        "body": "macOS nu i-a permis lui IPAForge să găsească dispozitive în rețeaua locală, așa că nu poate ajunge la iPhone-uri prin Wi-Fi. Dispozitivele conectate prin cablu funcționează în continuare."
+      },
+      "tunnel_unavailable": {
+        "title": "Tunelul către dispozitiv nu s-a deschis",
+        "body": "IPAForge nu a putut deschide tunelul securizat pe care iOS 17.4 și versiunile mai noi îl oferă prin cablu. Verifică dacă dispozitivul are iOS 17.4 sau mai nou, reconectează-l și încearcă din nou."
+      },
+      "pairing_code_wrong": {
+        "title": "Codul nu se potrivește",
+        "body": "Codul introdus nu este cel afișat de dispozitiv. Verifică codul de pe ecranul lui și încearcă din nou."
+      },
+      "pairing_backoff": {
+        "title": "Prea multe coduri greșite",
+        "body": "Dispozitivul nu mai acceptă coduri o vreme. Așteaptă puțin, deschide din nou ecranul de asociere și asociază-l încă o dată."
+      },
+      "pairing_screen_closed": {
+        "title": "Ecranul de asociere s-a închis",
+        "body": "Dispozitivul a închis ecranul de asociere înainte ca asocierea să se termine. Deschide-l din nou și lasă-l deschis: Apple TV: Configurări → Telecomenzi și dispozitive → Aplicația Remote și dispozitive. Apple Vision Pro: Configurări → General → Dispozitive la distanță."
+      }
+    },
+    "apple": {
+      "anisette_unavailable": {
+        "title": "Serverul anisette nu răspunde",
+        "body": "Autentificarea la Apple are nevoie de un server anisette, iar cel actual nu a răspuns. Alege alt server sau verifică rețeaua."
+      },
+      "anisette_not_provisioned": {
+        "title": "Serverul anisette nu este pregătit",
+        "body": "Serverul anisette nu s-a putut configura. Alege alt server și încearcă din nou."
+      },
+      "app_id_quota": {
+        "title": "Nu mai ai App ID-uri săptămâna aceasta",
+        "body": "Un Apple ID gratuit poate înregistra doar 10 App ID-uri la fiecare 7 zile. Așteaptă să se elibereze un loc sau folosește alt Apple ID."
+      },
+      "certificate_limit": {
+        "title": "Prea multe certificate",
+        "body": "Acest Apple ID a atins limita de certificate de dezvoltare. Revocă unul sau folosește alt Apple ID."
+      },
+      "invalid_credentials": {
+        "title": "Apple ID sau parolă greșită",
+        "body": "Apple nu a acceptat adresa de e-mail sau parola. Verifică-le și introdu din nou parola."
+      },
+      "account_locked": {
+        "title": "Acest Apple ID este blocat",
+        "body": "Apple a blocat acest cont din motive de securitate. Deblochează-l pe un dispozitiv Apple sau pe site-ul Apple ori folosește alt Apple ID."
+      },
+      "account_refused": {
+        "title": "Apple a refuzat autentificarea",
+        "body": "Apple nu permite deocamdată autentificarea cu acest Apple ID de aici. Așteaptă puțin, autentifică-te o dată pe un dispozitiv Apple sau folosește alt Apple ID."
+      },
+      "client_rejected": {
+        "title": "Apple a respins cererea de autentificare",
+        "body": "Apple nu a acceptat identitatea trimisă la autentificare. Alege alt server anisette sau așteaptă și încearcă din nou."
+      },
+      "rate_limited": {
+        "title": "Prea multe cereri",
+        "body": "Apple limitează cererile deocamdată. Așteaptă câteva minute și încearcă din nou."
+      },
+      "service_unavailable": {
+        "title": "Serverele Apple nu sunt disponibile",
+        "body": "Serverele Apple nu au răspuns. Așteaptă câteva minute și verifică rețeaua."
+      },
+      "two_factor_required": {
+        "title": "Introdu codul de verificare",
+        "body": "Apple a trimis un cod de verificare pe dispozitivele tale de încredere. Introdu-l pentru a continua."
+      },
+      "two_factor_invalid_code": {
+        "title": "Cod de verificare greșit",
+        "body": "Codul nu a funcționat. Verifică-l și introdu-l din nou."
+      },
+      "two_factor_unsupported": {
+        "title": "Această metodă de autentificare nu este acceptată",
+        "body": "Acest Apple ID folosește o metodă de autentificare cu doi factori pe care IPAForge nu o acceptă încă, de exemplu o cheie de securitate. Folosește alt Apple ID."
+      },
+      "sms_unavailable": {
+        "title": "Codurile prin SMS nu sunt disponibile",
+        "body": "Apple nu trimite codul prin SMS aici. Obține-l pe un dispozitiv de încredere sau folosește alt Apple ID."
+      },
+      "clock_skew": {
+        "title": "Ceasul computerului este greșit",
+        "body": "Apple respinge cererile când ceasul nu este corect. Setează automat data și ora, apoi încearcă din nou."
+      },
+      "protocol_error": {
+        "title": "Răspuns neașteptat de la Apple",
+        "body": "Apple a trimis ceva ce IPAForge nu a înțeles. Actualizează IPAForge sau raportează problema dacă se repetă."
+      },
+      "session_expired": {
+        "title": "Sesiunea a expirat",
+        "body": "Autentifică-te din nou cu acest Apple ID. Dacă expiră des, verifică ceasul computerului."
+      },
+      "account_not_found": {
+        "title": "Apple ID-ul nu a fost găsit",
+        "body": "IPAForge nu are o sesiune salvată pentru acest Apple ID. Autentifică-te din nou."
+      },
+      "not_eligible": {
+        "title": "Acest Apple ID nu poate fi folosit pentru dezvoltare",
+        "body": "Apple nu permite acestui cont să semneze aplicații, de exemplu din cauza vârstei sau a termenilor. Folosește alt Apple ID."
+      },
+      "email_unverified": {
+        "title": "Verifică adresa de e-mail",
+        "body": "Apple cere mai întâi verificarea adresei de e-mail a acestui Apple ID. Verific-o, apoi încearcă din nou."
+      },
+      "team_agreement": {
+        "title": "Acceptă acordul Apple",
+        "body": "Echipa nu a acceptat cel mai recent acord pentru dezvoltatori Apple. Acceptă-l pe site-ul Apple pentru dezvoltatori sau alege altă echipă."
+      },
+      "no_teams": {
+        "title": "Nicio echipă de dezvoltare",
+        "body": "Acest Apple ID nu are încă o echipă de dezvoltare. Acceptă acordul pentru dezvoltatori Apple sau folosește alt Apple ID."
+      },
+      "device_limit": {
+        "title": "Limita de dispozitive a fost atinsă",
+        "body": "Această echipă nu mai poate înregistra dispozitive. Alege altă echipă sau folosește alt Apple ID."
+      },
+      "app_id_unavailable": {
+        "title": "Acest App ID este ocupat",
+        "body": "O altă echipă folosește deja acest App ID. Alege altă echipă sau folosește alt Apple ID."
+      },
+      "invalid_app_id_name": {
+        "title": "Apple a respins numele App ID-ului",
+        "body": "Apple nu a acceptat numele ales de IPAForge pentru App ID. Actualizează IPAForge sau raportează problema."
+      },
+      "certificate_not_revocable": {
+        "title": "Acest certificat nu poate fi revocat aici",
+        "body": "Doar Apple poate revoca acest certificat. Revocă altul în locul lui."
+      },
+      "no_devices_for_profile": {
+        "title": "Dispozitivul nu este încă înregistrat",
+        "body": "Apple nu a terminat înregistrarea dispozitivului. Așteaptă un minut și încearcă din nou."
+      },
+      "developer_request_failed": {
+        "title": "Serviciile Apple pentru dezvoltatori au eșuat",
+        "body": "O cerere către serviciile Apple pentru dezvoltatori a eșuat. Încearcă din nou și raportează problema dacă se repetă."
+      },
+      "anisette_server_invalid": {
+        "title": "Acest server anisette nu poate fi folosit",
+        "body": "Verifică numele și adresa: adresa începe cu https:// sau http://."
+      },
+      "anisette_server_exists": {
+        "title": "Acest server anisette este deja în listă",
+        "body": "Alege-l din listă, în Setări."
+      },
+      "certificate_not_on_team": {
+        "title": "Certificatul nu e al echipei",
+        "body": "Apple nu-l mai listează pentru această echipă: a fost revocat, a expirat sau e al altei echipe. Exportă unul valid și importă-l pe acela."
+      }
+    },
+    "catalog": {
+      "source_gone": {
+        "title": "Versiunea nu mai este disponibilă",
+        "body": "Locul din care a fost descărcată aplicația nu mai există. Alege alt canal, importă un IPA sau actualizează IPAForge."
+      },
+      "unavailable": {
+        "title": "Lista de aplicații nu a putut fi încărcată",
+        "body": "IPAForge nu a putut obține lista de aplicații. Verifică rețeaua și încearcă din nou."
+      },
+      "download_failed": {
+        "title": "Descărcarea a eșuat",
+        "body": "Aplicația nu a putut fi descărcată. Verifică rețeaua și încearcă din nou."
+      },
+      "checksum_mismatch": {
+        "title": "Descărcarea este deteriorată",
+        "body": "Fișierul descărcat nu corespunde sumei de control, așa că nu a fost folosit. Încearcă din nou sau alege alt canal."
+      },
+      "checksum_missing": {
+        "title": "Descărcarea nu poate fi verificată",
+        "body": "Această versiune nu are sumă de control, așa că IPAForge nu o poate verifica. Alege alt canal sau importă singur fișierul IPA."
+      },
+      "rate_limited": {
+        "title": "Prea multe cereri către GitHub",
+        "body": "GitHub limitează descărcările deocamdată. Așteaptă câteva minute și încearcă din nou."
+      },
+      "app_source_unreachable": {
+        "title": "Sursa nu a putut fi accesată",
+        "body": "Verifică linkul și conexiunea la internet, apoi încearcă din nou."
+      },
+      "app_source_invalid": {
+        "title": "Acest link nu este o sursă de aplicații",
+        "body": "Nu listează aplicații în format AltStore. Verifică linkul sau adaugă în schimb fișierul .ipa al aplicației."
+      },
+      "app_source_exists": {
+        "title": "Această sursă este deja adăugată",
+        "body": "Aplicațiile ei sunt deja în „Răsfoiește aplicații”."
+      }
+    },
+    "plist": {
+      "invalid": {
+        "title": "Fișierul de configurare al aplicației este deteriorat",
+        "body": "O listă de proprietăți din aplicație nu a putut fi citită. Alege alt IPA sau raportează problema."
+      }
+    },
+    "net": {
+      "offline": {
+        "title": "Ești offline",
+        "body": "IPAForge nu poate accesa internetul. Verifică conexiunea la rețea și încearcă din nou."
+      }
+    },
+    "signer": {
+      "invalid_macho": {
+        "title": "Programul aplicației este deteriorat",
+        "body": "Executabilul aplicației nu a putut fi citit. Alege alt IPA."
+      },
+      "encrypted_binary": {
+        "title": "Aplicația este criptată",
+        "body": "Acest IPA provine din App Store și este încă criptat, așa că nu poate fi semnat din nou. Alege un IPA decriptat."
+      },
+      "unsupported_arch": {
+        "title": "Format de aplicație neacceptat",
+        "body": "Executabilul aplicației folosește un format pe care iOS nu îl poate rula. Alege alt IPA."
+      },
+      "unsupported_ios": {
+        "title": "Necesită un iOS mai nou",
+        "body": "Această aplicație necesită o versiune iOS mai nouă decât cea de pe dispozitiv. Actualizează dispozitivul sau alege alt canal ori alt IPA."
+      },
+      "unsupported_device": {
+        "title": "Nu este făcută pentru acest dispozitiv",
+        "body": "Această aplicație nu acceptă acest tip de dispozitiv, de exemplu o aplicație doar pentru iPad pe un iPhone sau o aplicație pentru iPhone pe un Apple TV. Alege alt IPA."
+      },
+      "no_arm64_build": {
+        "title": "Nicio versiune pentru iPhone sau iPad",
+        "body": "Aplicația nu are o versiune pe 64 de biți pentru iPhone sau iPad, ci de exemplu una pe 32 de biți sau pentru simulator. Alege alt IPA."
+      },
+      "no_header_space": {
+        "title": "Aplicația nu poate fi semnată",
+        "body": "În executabilul aplicației nu este loc pentru o semnătură. Alege alt IPA sau raportează problema."
+      },
+      "zip_slip": {
+        "title": "IPA-ul este nesigur",
+        "body": "IPA-ul încearcă să scrie fișiere în afara propriului dosar, așa că IPAForge l-a refuzat. Alege alt IPA."
+      },
+      "invalid_certificate": {
+        "title": "Certificatul nu este valid",
+        "body": "Certificatul de semnare nu a putut fi folosit. Revocă-l ca IPAForge să poată crea unul nou, apoi încearcă din nou."
+      },
+      "unknown_issuer": {
+        "title": "Emitent de certificat necunoscut",
+        "body": "IPAForge nu recunoaște emitentul certificatului. Actualizează IPAForge și verifică rețeaua."
+      },
+      "invalid_bundle": {
+        "title": "Pachetul aplicației nu este valid",
+        "body": "IPA-ul nu conține o aplicație validă. Alege alt IPA."
+      },
+      "invalid_profile": {
+        "title": "Profilul de provizionare nu este valid",
+        "body": "Profilul de provizionare primit de la Apple nu a putut fi citit. Încearcă din nou și raportează problema dacă se repetă."
+      },
+      "extension_prefix": {
+        "title": "O extensie a aplicației are ID-ul greșit",
+        "body": "ID-ul de pachet al unei extensii nu începe cu ID-ul aplicației. Alege alt IPA."
+      },
+      "profile_mismatch": {
+        "title": "Profilul de provizionare nu se potrivește",
+        "body": "Profilul nu se potrivește cu aplicația pentru care a fost creat. Încearcă din nou și raportează problema dacă se repetă."
+      },
+      "profile_expired": {
+        "title": "Profilul de provizionare a expirat",
+        "body": "Profilul a expirat sau ceasul computerului este greșit. Verifică ceasul și încearcă din nou."
+      },
+      "cert_not_in_profile": {
+        "title": "Certificatul nu este în profil",
+        "body": "Profilul de provizionare nu include certificatul de semnare. Încearcă din nou pentru a obține un profil nou."
+      },
+      "device_not_provisioned": {
+        "title": "Dispozitivul nu este în profil",
+        "body": "Profilul de provizionare nu include acest dispozitiv. Încearcă din nou pentru a obține un profil nou."
+      },
+      "pkcs12_password": {
+        "title": "Parola nu deschide acest .p12",
+        "body": "Scrie parola cu care a fost exportat și încearcă din nou."
+      }
+    },
+    "installer": {
+      "step_failed": {
+        "title": "Un pas a eșuat",
+        "body": "Ceva nu a mers bine în timpul instalării. Încearcă din nou și raportează problema dacă se repetă."
+      },
+      "prompt_cancelled": {
+        "title": "Anulat",
+        "body": "Instalarea s-a oprit pentru că o întrebare a fost anulată. Începe din nou când ești gata."
+      },
+      "certificate_machine_id_missing": {
+        "title": "Certificatul nu poate fi partajat",
+        "body": "Acestui certificat îi lipsesc datele de care SideStore are nevoie pentru a-l deschide. Revocă-l ca IPAForge să poată crea unul nou, apoi încearcă din nou."
+      },
+      "team_required": {
+        "title": "Alege o echipă",
+        "body": "Acest Apple ID face parte din mai multe echipe. Alege-o pe cea cu care să semnezi."
+      },
+      "kept_ipa_missing": {
+        "title": "Această aplicație nu poate fi reîmprospătată aici",
+        "body": "IPAForge nu a instalat-o pe acest dispozitiv sau copia păstrată nu mai există. Adaugă fișierul .ipa în Preîncărcare ca s-o instalezi din nou."
+      },
+      "wrong_app": {
+        "title": "Acest link oferă o altă aplicație",
+        "body": "Nu este aplicația pe care o reîmprospătezi sau o actualizezi, așa că nu a fost instalată, iar aplicația și datele ei rămân neschimbate. Adaugă fișierul .ipa corect în Preîncărcare pentru a o reinstala."
+      },
+      "version_unavailable": {
+        "title": "Această versiune nu mai poate fi descărcată",
+        "body": "Reîmprospătează păstrează versiunea de pe dispozitiv, iar ea nu mai este oferită pentru descărcare. Folosește Actualizează pentru cea mai nouă versiune; aplicația își păstrează datele."
+      },
+      "pairing_app_not_found": {
+        "title": "Aplicația nu e pe dispozitiv",
+        "body": "A fost eliminată sau nu mai e una instalată de IPAForge. Închide Fișiere de asociere și deschide-l din nou."
+      },
+      "certificate_not_stored": {
+        "title": "Încă niciun certificat pe acest computer",
+        "body": "Acest computer păstrează certificatul echipei după ce instalează o aplicație cu el. Instalează întâi o aplicație sau importă un .p12."
+      }
+    },
+    "rpc": {
+      "invalid_message": {
+        "title": "Eroare de comunicare internă",
+        "body": "Componentele IPAForge nu s-au putut înțelege între ele. Actualizează IPAForge sau raportează problema."
+      },
+      "disconnected": {
+        "title": "Conexiunea cu motorul s-a pierdut",
+        "body": "Motorul IPAForge nu mai răspunde. Încearcă din nou și raportează problema dacă se repetă."
+      },
+      "timeout": {
+        "title": "Motorul nu a răspuns",
+        "body": "Motorul IPAForge a răspuns prea lent. Încearcă din nou și raportează problema dacă se repetă."
+      }
+    },
+    "internal": {
+      "aborted": {
+        "title": "Oprit",
+        "body": "Operațiunea a fost oprită înainte să se termine."
+      },
+      "unexpected": {
+        "title": "Ceva nu a mers bine",
+        "body": "A apărut o eroare neașteptată. Încearcă din nou și raportează problema dacă se repetă."
+      }
+    }
+  },
+  "recovery": {
+    "retry": "Încearcă din nou",
+    "wait-and-retry": "Așteaptă, apoi încearcă din nou",
+    "check-network": "Verifică rețeaua",
+    "check-clock": "Verifică data și ora",
+    "change-anisette-server": "Alege alt server anisette",
+    "re-enter-password": "Introdu din nou parola",
+    "re-enter-code": "Introdu din nou codul",
+    "use-trusted-device": "Folosește un dispozitiv de încredere",
+    "sign-in-again": "Autentifică-te din nou",
+    "sign-in-on-apple-device": "Autentifică-te pe un dispozitiv Apple",
+    "switch-account": "Folosește alt Apple ID",
+    "verify-email": "Verifică adresa de e-mail",
+    "accept-agreement": "Acceptă acordul Apple",
+    "choose-team": "Alege o echipă",
+    "revoke-certificate": "Revocă un certificat",
+    "wait-for-app-id-slot": "Așteaptă un App ID liber",
+    "try-anyway": "Încearcă oricum",
+    "choose-app-to-remove": "Alege o aplicație de eliminat",
+    "unlock-device": "Deblochează dispozitivul",
+    "enable-developer-mode": "Activează Modul dezvoltator",
+    "trust-computer": "Acordă încredere acestui computer",
+    "reconnect-device": "Reconectează dispozitivul",
+    "pair-again": "Asociază din nou",
+    "set-passcode": "Setează un cod de acces",
+    "install-device-support": "Instalează suportul pentru dispozitive",
+    "reinstall-app": "Reinstalează aplicația",
+    "choose-another-ipa": "Alege alt IPA",
+    "choose-another-channel": "Alege alt canal",
+    "import-ipa": "Importă un IPA",
+    "update-ipaforge": "Actualizează IPAForge",
+    "report-issue": "Raportează problema",
+    "or": "Sau",
+    "switchAccount": {
+      "title": "Folosește alt Apple ID",
+      "body": "Instalarea începe din nou cu Apple ID-ul ales."
+    },
+    "fix": {
+      "copy": "Copiază",
+      "copied": "Copiat",
+      "done": "Gata, încearcă din nou",
+      "waitAndRetry": {
+        "how": "Apple este ocupat sau limitează cererile. Așteaptă un minut, apoi încearcă din nou."
+      },
+      "checkNetwork": {
+        "how": "Asigură-te că acest computer este online, apoi încearcă din nou."
+      },
+      "checkClock": {
+        "step1": "Deschide setările de dată și oră ale acestui computer",
+        "step2": "Activează setarea automată a datei și orei"
+      },
+      "reEnterPassword": {
+        "how": "O nouă încercare cere parola; verific-o înainte s-o introduci."
+      },
+      "reEnterCode": {
+        "how": "O nouă încercare cere un cod de verificare nou."
+      },
+      "useTrustedDevice": {
+        "how": "Când se cere codul, alege un dispozitiv de încredere în loc de SMS."
+      },
+      "signInAgain": {
+        "how": "O nouă încercare cere parola pentru a te autentifica din nou."
+      },
+      "signInOnAppleDevice": {
+        "how": "Autentifică-te cu acest Apple ID pe un iPhone, iPad sau Mac, ori pe site-ul Apple, și urmează ce ți se cere:"
+      },
+      "switchAccount": {
+        "how": "Alege unul dintre Apple ID-urile salvate. Instalarea începe din nou cu el.",
+        "button": "Alege un Apple ID…"
+      },
+      "verifyEmail": {
+        "how": "Verifică adresa de e-mail a acestui Apple ID pe site-ul Apple:"
+      },
+      "acceptAgreement": {
+        "how": "Autentifică-te pe site-ul pentru dezvoltatori Apple și acceptă acordul afișat:"
+      },
+      "revokeCertificate": {
+        "how": "O nouă încercare întreabă ce certificat să fie revocat."
+      },
+      "waitForAppIdSlot": {
+        "how": "Apple eliberează fiecare App ID la 7 zile după creare. Instalează din nou când unul e liber sau folosește alt Apple ID.",
+        "next": "Următorul App ID se eliberează pe {date}."
+      },
+      "chooseAppToRemove": {
+        "how": "O nouă încercare întreabă ce aplicație să fie eliminată pentru a face loc."
+      },
+      "unlockDevice": {
+        "how": "Deblochează dispozitivul și ține-l deblocat până se termină instalarea."
+      },
+      "enableDeveloperMode": {
+        "button": "E activat, încearcă din nou"
+      },
+      "trustComputer": {
+        "how": "Deblochează dispozitivul. Când întreabă dacă ai încredere în acest computer, atinge „Ai încredere” și introdu codul de acces.",
+        "button": "Cere din nou pe dispozitiv"
+      },
+      "reconnectDevice": {
+        "how": "Deconectează dispozitivul, conectează-l din nou și deblochează-l."
+      },
+      "setPasscode": {
+        "how": "Setează un cod de acces pe dispozitiv în Configurări › Face ID și cod de acces, apoi încearcă din nou."
+      },
+      "installDeviceSupport": {
+        "how": "Pe Windows, instalează Apple Devices (sau iTunes) din Microsoft Store, apoi repornește IPAForge."
+      },
+      "reinstallApp": {
+        "how": "Șterge aplicația de pe dispozitiv, apoi încearcă din nou."
+      },
+      "chooseAnotherChannel": {
+        "how": "Versiunea din celălalt canal poate funcționa pe acest dispozitiv.",
+        "button": "Instalează din {channel}"
+      },
+      "open": "Deschide",
+      "tryAnyway": {
+        "how": "Apple a raportat un număr negativ de App ID-uri rămase, o eroare cunoscută a Apple: numărul real poate fi mai mare. „Încearcă oricum” îi cere Apple să le creeze; dacă limita e chiar atinsă, Apple spune asta."
+      },
+      "changeAnisetteServer": {
+        "how": "Deschide Setările, testează serverele anisette și alege unul care funcționează, sau revino la Automat.",
+        "button": "Deschide serverele anisette"
+      },
+      "allowLocalNetwork": {
+        "how": "Deschide Configurări sistem › Confidențialitate și securitate › Rețea locală, activează IPAForge, apoi încearcă din nou. Sau conectează dispozitivul prin cablu."
+      }
+    },
+    "reportHint": "Deschide un tichet nou pe GitHub, cu diagnosticul completat. Nu se trimite nimic până nu îl publici tu.",
+    "allow-local-network": "Permite accesul la rețeaua locală"
+  },
+  "devices": {
+    "engine": {
+      "connecting": "Se conectează la motor…",
+      "connected": "{count, plural, =0 {Motor conectat · niciun dispozitiv} one {Motor conectat · # dispozitiv} few {Motor conectat · # dispozitive} other {Motor conectat · # de dispozitive}}",
+      "failed": "Motorul nu poate fi accesat: {reason}"
+    },
+    "description": "iPhone-urile și iPad-urile conectate la acest computer și dispozitivele Apple TV și Vision Pro asociate cu el. Cel folosit apare în bara de sus.",
+    "unknownDevice": "Dispozitiv necunoscut",
+    "line": "{model} · iOS {ios} · {link}",
+    "model": "{model} · iOS {ios}",
+    "withState": "{line} · {state}",
+    "link": {
+      "usb": "USB",
+      "network": "Wi-Fi",
+      "both": "USB și Wi-Fi"
+    },
+    "state": {
+      "checking": "Se verifică…",
+      "ready": "Pregătit",
+      "locked": "Blocat",
+      "developerModeOff": "Modul dezvoltator dezactivat",
+      "notTrusted": "Nu are încredere",
+      "unavailable": "Dispozitivul nu poate fi citit",
+      "notConnected": "Neconectat"
+    },
+    "inUse": "În uz",
+    "use": "Folosește acest dispozitiv",
+    "checkAgain": "Verifică din nou",
+    "facts": {
+      "model": "Model",
+      "ios": "iOS",
+      "connection": "Conexiune",
+      "udid": "UDID",
+      "pairing": "Asociere",
+      "address": "Adresă"
+    },
+    "empty": {
+      "title": "Încă niciun dispozitiv",
+      "body": "Conectează un iPhone sau iPad prin cablu și deblochează-l. Pe Windows trebuie instalat Apple Devices sau iTunes."
+    },
+    "notice": {
+      "none": {
+        "title": "Niciun dispozitiv conectat",
+        "body": "Conectează un iPhone sau iPad prin cablu și deblochează-l. Apare aici singur."
+      },
+      "notConnected": {
+        "title": "{name} nu este conectat",
+        "body": "Conectează-l din nou și va fi folosit automat sau alege alt dispozitiv din bara de sus."
+      },
+      "notTrusted": {
+        "title": "Acordă încredere acestui computer pe {name}",
+        "body": "Deblochează-l, atinge „Ai încredere” și introdu codul de acces.",
+        "action": "Cere din nou",
+        "waiting": "Se așteaptă „Ai încredere”…",
+        "titleUnnamed": "Acordă încredere acestui computer pe dispozitiv"
+      },
+      "locked": {
+        "title": "Deblochează {name}",
+        "body": "Trebuie să rămână deblocat cât timp se instalează aplicațiile."
+      },
+      "developerModeOff": {
+        "title": "Activează Modul dezvoltator pe {name}",
+        "step1": "Configurări → Confidențialitate și securitate → Mod dezvoltator",
+        "step2": "Activează-l și repornește când ți se cere",
+        "step3": "După repornire, atinge „Activează” și introdu codul de acces"
+      },
+      "unavailable": {
+        "title": "{name} nu poate fi citit",
+        "body": "Deconectează-l și conectează-l din nou. Dacă se repetă, repornește dispozitivul.",
+        "bodyWifi": "Este conectat prin Wi-Fi: trezește-l, deblochează-l și ține-l în aceeași rețea cu acest computer, apoi apasă „Verifică din nou”. Un cablu este mai sigur.",
+        "reason": "Motiv: {reason}",
+        "titleUnnamed": "Dispozitivul nu poate fi citit"
+      },
+      "offNetwork": {
+        "title": "{name} nu este în rețea",
+        "tv": "Trezește-l cu telecomanda și ține-l în aceeași rețea Wi-Fi ca acest computer.",
+        "vision": "Pune-l pe cap, deblochează-l și ține-l în aceeași rețea Wi-Fi ca acest computer."
+      },
+      "pairAgain": {
+        "title": "Asociază din nou {name}",
+        "body": "Nu mai acceptă asocierea acestui computer. E normal după o actualizare tvOS sau visionOS: asociază-l din nou cu un cod nou.",
+        "action": "Asociază din nou…"
+      }
+    },
+    "notes": {
+      "connected": "{name} s-a conectat",
+      "disconnected": "{name} s-a deconectat",
+      "aDevice": "Un dispozitiv"
+    },
+    "savePairing": "Salvează fișierul de asociere…",
+    "localNetwork": {
+      "open": "Deschide setările Rețea locală"
+    },
+    "os": {
+      "tv": "tvOS",
+      "vision": "visionOS"
+    },
+    "lineOs": "{model} · {os} {version} · {link}",
+    "modelOs": "{model} · {os} {version}",
+    "pairedByCode": "Asociat cu acest computer, prin cod",
+    "forget": {
+      "action": "Uită…",
+      "title": "Uiți {name}?",
+      "body": "IPAForge șterge asocierea acestui computer. Aplicațiile deja instalate rămân. Ca să-l folosești din nou, asociază-l din nou.",
+      "confirm": "Uită"
+    }
+  },
+  "prompts": {
+    "cancel": "Anulează",
+    "continue": "Continuă",
+    "password": {
+      "title": "Autentifică-te din nou",
+      "body": "Sesiunea salvată pentru {appleId} a expirat. Introdu parola pentru a continua.",
+      "label": "Parolă",
+      "checking": "Se verifică parola…"
+    },
+    "method": {
+      "title": "Unde să trimită Apple codul?",
+      "body": "Alege cum primești codul de verificare.",
+      "trustedDevice": "Un dispozitiv de încredere",
+      "trustedDeviceHint": "iPhone-ul, iPad-ul sau Mac-ul tău autentificat cu acest Apple ID",
+      "sms": "SMS la {number}",
+      "smsHint": "Se pot aplica tarife SMS standard",
+      "sending": "Se trimite codul…"
+    },
+    "code": {
+      "title": "Introdu codul de verificare",
+      "body": "{length, plural, one {Introdu codul de # cifră trimis de Apple.} few {Introdu codul de # cifre trimis de Apple.} other {Introdu codul de # de cifre trimis de Apple.}}",
+      "label": "Cod de verificare",
+      "wrong": "Codul nu a funcționat. Verifică-l și introdu-l din nou.",
+      "verify": "Verifică",
+      "checking": "Se verifică codul…",
+      "deviceBody": "{length, plural, one {Introdu codul de # cifră afișat pe iPhone, iPad sau Mac.} few {Introdu codul de # cifre afișat pe iPhone, iPad sau Mac.} other {Introdu codul de # de cifre afișat pe iPhone, iPad sau Mac.}}",
+      "smsBody": "{length, plural, one {Introdu codul de # cifră trimis la {number}.} few {Introdu codul de # cifre trimis la {number}.} other {Introdu codul de # de cifre trimis la {number}.}}",
+      "allowHint": "Ține-l deblocat și atinge „Permite” când întreabă despre autentificare.",
+      "noCode": "Nu ai primit un cod?",
+      "resend": "Trimite un cod nou",
+      "textTo": "SMS la {number}",
+      "sending": "Se trimite un cod nou…",
+      "sent": "Un cod nou este pe drum.",
+      "notSent": "Apple nu a trimis un cod nou. Așteaptă câteva minute, apoi încearcă din nou."
+    },
+    "suggested": "Sugerat",
+    "team": {
+      "title": "Ce echipă semnează aplicația?",
+      "body": "Acest Apple ID aparține mai multor echipe. IPAForge ține minte alegerea ta pentru acest Apple ID.",
+      "free": "Gratuită: aplicațiile expiră după 7 zile, 3 aplicații pe dispozitiv",
+      "paid": "Plătită: aplicațiile durează un an, fără limită de aplicații",
+      "checking": "Se folosește această echipă…"
+    },
+    "revoke": {
+      "title": "Revoci un certificat?",
+      "body": "Această echipă are deja numărul maxim de certificate de dezvoltare, așa că IPAForge trebuie să revoce unul pentru a-și face unul propriu. Aplicațiile semnate cu cel revocat nu se mai reîmprospătează.",
+      "ipaforge": "Creat de IPAForge pe alt computer",
+      "sidestore": "Creat de SideStore",
+      "machine": "Creat pe „{machine}” (de obicei Xcode)",
+      "unknown": "Creat de un instrument necunoscut",
+      "sidestoreWarning": "SideStore de pe dispozitiv nu mai reîmprospătează aplicații până nu își face unul nou.",
+      "machineWarning": "Xcode de pe acel computer face unul nou data viitoare când semnează.",
+      "expires": "Expiră pe {date}",
+      "confirm": "Revocă și continuă",
+      "revoking": "Se revocă certificatul…"
+    },
+    "remove": {
+      "title": "Elimini o aplicație pentru a face loc?",
+      "body": "Un Apple ID gratuit poate avea {limit} aplicații pe un dispozitiv, așa că una trebuie eliminată ca să încapă aceasta. O poți instala din nou mai târziu.",
+      "confirm": "Elimină și continuă",
+      "removing": "Se elimină aplicația…"
+    },
+    "share": {
+      "title": "Partajezi certificatul de semnare cu „{app}”?",
+      "body": "Această aplicație arată ca SideStore. Cu certificatul tău poate reîmprospăta singură aplicațiile de pe dispozitiv. Partajează-l doar cu o aplicație în care ai încredere.",
+      "yes": "Partajează certificatul",
+      "yesHint": "Îți reîmprospătează singură aplicațiile de pe dispozitiv",
+      "no": "Nu partaja",
+      "noHint": "Se instalează fără certificatul tău"
+    },
+    "pairing": {
+      "title": "Ce aplicații primesc fișierul de asociere?",
+      "body": "Fișierul de asociere permite unei aplicații de pe dispozitiv să comunice cu el prin Wi-Fi, ca acest computer. Doar aplicațiile bifate îl primesc.",
+      "available": "{count, plural, one {# aplicație de pe dispozitiv îl poate folosi} few {# aplicații de pe dispozitiv îl pot folosi} other {# de aplicații de pe dispozitiv îl pot folosi}}",
+      "selectAll": "Selectează tot",
+      "clearAll": "Debifează tot",
+      "place": "{count, plural, =0 {Alege o aplicație} one {Plasează în # aplicație} few {Plasează în # aplicații} other {Plasează în # de aplicații}}",
+      "placing": "Se plasează fișierul de asociere…",
+      "purpose": {
+        "sidestore": "Reîmprospătează și instalează aplicații prin Wi-Fi",
+        "livecontainer": "Rulează aplicațiile din el cu JIT",
+        "stikdebug": "Activează JIT pentru alte aplicații",
+        "stikstore": "Instalează aplicații din propriile surse"
+      }
+    }
+  },
+  "signIn": {
+    "title": "Adaugă un Apple ID",
+    "body": "IPAForge semnează aplicații cu el. Parola ta ajunge doar la Apple.",
+    "appleId": "Apple ID",
+    "password": "Parolă",
+    "submit": "Autentificare",
+    "signingIn": "Se autentifică…",
+    "done": {
+      "title": "Apple ID adăugat",
+      "body": "Autentificat ca {appleId}.",
+      "close": "Gata"
+    },
+    "rememberPassword": "Salvează parola în portcheiul sistemului",
+    "rememberPasswordHint": "Permite IPAForge să se autentifice singur din nou când expiră sesiunea.",
+    "resuming": {
+      "title": "Te conectezi din nou",
+      "body": "Conectare la {appleId} cu ce a salvat IPAForge…",
+      "cancel": "Anulează"
+    }
+  },
+  "accounts": {
+    "description": "Apple ID-urile cu care IPAForge semnează aplicații. Cel folosit apare în bara de sus.",
+    "list": "Apple ID-uri salvate",
+    "empty": "Niciun Apple ID încă. Adaugă unul pentru a instala SideStore.",
+    "notSaved": {
+      "title": "Apple ID-urile nu se salvează",
+      "body": "IPAForge nu poate folosi portcheiul sistemului (poate accesul a fost refuzat), așa că Apple ID-urile sunt păstrate doar până închizi aplicația. Ca să le salvezi, deschide IPAForge din nou și permite accesul la portchei când ți se cere."
+    },
+    "freeTeam": "{name} (gratuită)",
+    "withState": "{line} · {state}",
+    "state": {
+      "checking": "Se verifică…",
+      "signInNeeded": "Trebuie să te autentifici",
+      "blocked": "Blocat pe acest dispozitiv",
+      "unreachable": "Apple nu poate fi contactat"
+    },
+    "inUse": "În uz",
+    "noTeams": "Echipele apar după ce răspunde Apple.",
+    "use": "Folosește",
+    "signInAgain": "Autentifică-te din nou",
+    "signOut": {
+      "action": "Deconectează-te",
+      "title": "Te deconectezi de la {appleId}?",
+      "forgets": "IPAForge uită acest Apple ID, sesiunea lui și parola salvată.",
+      "keeps": "Certificatele lui de semnare rămân pe acest computer, așa că o nouă autentificare le refolosește. Aplicațiile deja instalate funcționează până expiră.",
+      "confirm": "Deconectează-te"
+    }
+  },
+  "apps": {
+    "description": "Aplicațiile instalate de IPAForge pe acest dispozitiv. Reîmprospătarea semnează din nou o aplicație înainte să expire, păstrându-i datele.",
+    "refreshAll": "{count, plural, =0 {Reîmprospătează toate} one {Reîmprospătează toate (#)} few {Reîmprospătează toate (#)} other {Reîmprospătează toate (#)}}",
+    "updateAll": "{count, plural, one {Actualizează toate (#)} few {Actualizează toate (#)} other {Actualizează toate (#)}}",
+    "refresh": "Reîmprospătează",
+    "update": "Actualizează",
+    "remove": "Elimină",
+    "removeApp": "Elimină {name}",
+    "updateTo": "Actualizare: {version}",
+    "from": "Din {source}",
+    "needsIpa": "Instalată de IPAForge dintr-un .ipa pe alt computer. Adaugă o dată acel .ipa în Preîncărcare ca s-o poți reîmprospăta aici.",
+    "thisDevice": "acest dispozitiv",
+    "badge": "{count, plural, one {# aplicație de reîmprospătat curând} few {# aplicații de reîmprospătat curând} other {# de aplicații de reîmprospătat curând}}",
+    "expiry": {
+      "in": "{days, plural, one {Expiră în # zi · {date}} few {Expiră în # zile · {date}} other {Expiră în # de zile · {date}}}",
+      "today": "Expiră azi",
+      "expired": "{days, plural, one {A expirat acum # zi · nu se deschide} few {A expirat acum # zile · nu se deschide} other {A expirat acum # de zile · nu se deschide}}",
+      "unknown": "Expirare necunoscută",
+      "gone": "A expirat · nu se deschide"
+    },
+    "run": {
+      "checking": "Se verifică la Apple…",
+      "waiting": "Își așteaptă rândul",
+      "done": "Gata"
+    },
+    "failed": {
+      "title": "Reîmprospătarea nu s-a încheiat: {reason}",
+      "details": "Arată detaliile",
+      "dismiss": "Închide"
+    },
+    "notConnected": {
+      "title": "Acest dispozitiv nu este conectat",
+      "body": "Conectează-l ca să-i vezi aplicațiile și să le reîmprospătezi sau actualizezi."
+    },
+    "expired": {
+      "title": "{count, plural, one {# aplicație a expirat} few {# aplicații au expirat} other {# de aplicații au expirat}}",
+      "body": "Nu se vor deschide până nu sunt reîmprospătate. Datele lor se păstrează.",
+      "refresh": "{count, plural, one {Reîmprospăteaz-o acum} few {Reîmprospătează-le acum} other {Reîmprospătează-le acum}}"
+    },
+    "facts": {
+      "next": "Următoarea care expiră",
+      "none": "Nimic încă",
+      "nextIn": "{days, plural, one {{name} · # zi} few {{name} · # zile} other {{name} · # de zile}}",
+      "nextExpired": "{name} · expirată",
+      "count": "Reîmprospătate periodic",
+      "apps": "{count, plural, one {# aplicație} few {# aplicații} other {# de aplicații}}",
+      "auto": "Reîmprospătare automată",
+      "autoOn": "{days, plural, one {Activă · cu # zi înainte} few {Activă · cu # zile înainte} other {Activă · cu # de zile înainte}}",
+      "autoOff": "Dezactivată"
+    },
+    "list": {
+      "title": "Instalate de IPAForge",
+      "count": "{count, plural, one {# aplicație · în ordinea expirării} few {# aplicații · în ordinea expirării} other {# de aplicații · în ordinea expirării}}",
+      "empty": "Nicio aplicație încă. Instalează SideStore sau preîncarcă aplicații și vor apărea aici."
+    },
+    "others": {
+      "title": "Încă nepăstrate de IPAForge",
+      "hint": "Instalate înainte de această versiune de IPAForge sau cu alt instrument",
+      "found": "Găsită în {source}. Reîmprospătarea o instalează de acolo, cu datele păstrate, iar IPAForge o reîmprospătează de acum înainte.",
+      "foundMany": "Găsită în {source} și în {count, plural, one {încă # sursă} few {încă # surse} other {încă # de surse}}. Reîmprospătarea o instalează din cea aleasă mai jos, păstrându-i datele, iar IPAForge o reîmprospătează de acum înainte.",
+      "pickSource": "Instalează din",
+      "choice": "{source} · {version}",
+      "how": "Adaugă o dată fișierul .ipa în Preîncărcare, iar IPAForge o reîmprospătează de acum înainte."
+    },
+    "auto": {
+      "title": "Reîmprospătează aplicațiile automat",
+      "body": "Cât timp IPAForge e deschis și dispozitivul e conectat, aplicațiile se reîmprospătează singure înainte să expire.",
+      "toggle": "Reîmprospătează automat",
+      "when": "Reîmprospătează când o aplicație mai are",
+      "days": "{count, plural, one {# zi} few {# zile} other {# de zile}}"
+    },
+    "removeDialog": {
+      "title": "Elimini {name}?",
+      "body": "Este ștearsă de pe {device} împreună cu datele ei și eliberează un loc pentru aplicații gratuite. O poți instala din nou din Preîncărcare."
+    },
+    "pairing": {
+      "open": "Fișiere de asociere",
+      "title": "Fișiere de asociere",
+      "hint": "Un fișier de asociere permite unei aplicații să ajungă singură la dispozitiv, ca să reîmprospăteze și să instaleze aplicații. Cine îl are poate folosi dispozitivul, așa că dă-l aplicațiilor tale doar când instrucțiunile lor îl cer.",
+      "reading": "Se citesc fișierele de asociere…",
+      "empty": "Pe acest dispozitiv nu sunt aplicații de asociere sau aplicații instalate de IPAForge.",
+      "classic": {
+        "thisComputer": "Asociere: acest computer",
+        "otherComputer": "Asociere: alt computer",
+        "missing": "Asociere: lipsește"
+      },
+      "remote": {
+        "accepted": "La distanță: acceptată",
+        "rejected": "La distanță: neacceptată",
+        "otherComputer": "La distanță: alt computer",
+        "missing": "La distanță: lipsește"
+      },
+      "detail": {
+        "placed": "Pus pe {date}",
+        "needed": "Are nevoie de unul ca să se reîmprospăteze singură.",
+        "otherComputer": "De pe alt computer: funcționează cât timp acel computer rămâne de încredere.",
+        "ownNone": "Niciunul. Adaugă unul doar dacă aplicația îl cere."
+      },
+      "place": "Pune",
+      "placeOne": "Pune fișierul de asociere în {name}",
+      "placeAgain": "Pune din nou",
+      "placeAgainOne": "Pune din nou fișierul de asociere în {name}",
+      "add": "Adaugă…",
+      "addOne": "Adaugă un fișier de asociere în {name}",
+      "remove": "Elimină",
+      "removeOne": "Elimină fișierul de asociere din {name}",
+      "newRemote": "Asociere nouă la distanță",
+      "done": "Gata",
+      "addTitle": "Adaugă un fișier de asociere în {name}",
+      "addBody": "IPAForge scrie fișierul de asociere al acestui computer în dosarul aplicației de pe dispozitiv. Cine îl are poate folosi dispozitivul: adaugă-l doar aplicațiilor în care ai încredere.",
+      "pathLabel": "Calea în aplicație",
+      "pathHint": "Din instrucțiunile aplicației; de obicei în Documents. IPAForge o ține minte pentru această aplicație.",
+      "pathInvalid": "Folosește o cale în Documents sau Library care se termină în .plist sau .mobiledevicepairing.",
+      "removeTitle": "Elimini fișierul de asociere al lui {name}?",
+      "removeBody": "Nu mai poate ajunge singură la dispozitiv (reîmprospătare, instalare) până nu se pune din nou un fișier de asociere.",
+      "newRemoteTitle": "Faci o asociere nouă la distanță?",
+      "newRemoteBody": "IPAForge face o asociere nouă la distanță cu dispozitivul și o pune în SideStore. Dispozitivul poate cere să ai încredere în acest computer. Vechea asociere la distanță nu mai funcționează.",
+      "newRemoteConfirm": "Fă una nouă",
+      "newRemoteWaiting": "Dacă dispozitivul întreabă, apasă Am încredere și introdu codul.",
+      "tag": "Fără fișier de asociere",
+      "tagOne": "{name} nu are fișier de asociere: deschide Fișiere de asociere"
+    },
+    "cancelRefresh": "Anulează reîmprospătarea"
+  },
+  "logs": {
+    "title": "Jurnal",
+    "lede": "Ce a făcut IPAForge, rând cu rând. Deschide-l de oriunde cu",
+    "shortcut": {
+      "control": "Ctrl+",
+      "command": "⌘",
+      "key": "L"
+    },
+    "copy": "Copiază",
+    "save": "Salvează…",
+    "clear": "Golește",
+    "cleared": "Vizualizare golită. Salvarea scrie în continuare fiecare rând din această sesiune.",
+    "search": {
+      "label": "Caută în jurnal",
+      "placeholder": "Caută în mesaje și detalii",
+      "key": "/"
+    },
+    "level": {
+      "label": "Nivel",
+      "all": "Toate",
+      "info": "Info",
+      "warn": "Avertismente",
+      "error": "Erori"
+    },
+    "levelName": {
+      "debug": "Depanare",
+      "info": "Info",
+      "warn": "Avertisment",
+      "error": "Eroare"
+    },
+    "area": {
+      "label": "Zonă",
+      "all": "Toate zonele",
+      "install": "Instalare",
+      "device": "Dispozitiv",
+      "apple": "Apple",
+      "catalog": "Catalog",
+      "signing": "Semnare",
+      "engine": "Motor",
+      "interface": "Interfață",
+      "app": "Aplicație"
+    },
+    "filters": {
+      "showing": "Se afișează doar:",
+      "run": "Această instalare ({time})",
+      "text": "„{text}”",
+      "remove": "Elimină filtrul {filter}"
+    },
+    "list": {
+      "label": "Rânduri din jurnal",
+      "loadingOlder": "Se încarcă rândurile mai vechi…"
+    },
+    "row": {
+      "details": "{count, plural, one {# detaliu} few {# detalii} other {# de detalii}}",
+      "scope": "zonă",
+      "redacted": "[ascuns]",
+      "copy": "Copiază rândul"
+    },
+    "follow": {
+      "on": "Se urmăresc rândurile noi",
+      "off": "În pauză",
+      "pause": "Pauză",
+      "resume": "Urmărește"
+    },
+    "jump": "{count, plural, one {# rând nou} few {# rânduri noi} other {# de rânduri noi}} · Mergi la cele mai noi",
+    "count": "{matching, plural, one {# rând potrivit} few {# rânduri potrivite} other {# de rânduri potrivite}} · ultimele {capacity, number} sunt păstrate în această sesiune",
+    "debug": "Include detaliile de depanare",
+    "privacy": "Parolele, tokenurile, cheile, numerele de serie și identificatorii dispozitivului nu sunt scrise niciodată în jurnal; apar ca [ascuns]. Jurnalul rămâne pe acest computer până când îl copiezi sau îl salvezi.",
+    "empty": {
+      "none": {
+        "title": "Nimic în jurnal încă",
+        "body": "Rândurile apar aici pe măsură ce IPAForge lucrează: conectarea unui dispozitiv, autentificarea, instalarea."
+      },
+      "noMatch": {
+        "title": "Niciun rând potrivit",
+        "body": "Schimbă nivelul, zona sau căutarea.",
+        "showAll": "Arată toate rândurile"
+      },
+      "cleared": {
+        "title": "Vizualizare golită",
+        "body": "Rândurile noi apar aici pe măsură ce vin."
+      },
+      "failed": {
+        "title": "Jurnalul nu a putut fi citit",
+        "body": "Conexiunea cu motorul s-ar putea să se fi închis. Redeschide Jurnalul ca să încerci din nou."
+      }
+    },
+    "export": {
+      "copyTitle": "{count, plural, one {Copiezi # rând?} few {Copiezi # rânduri?} other {Copiezi # de rânduri?}}",
+      "saveTitle": "{count, plural, one {Salvezi # rând într-un fișier?} few {Salvezi # rânduri într-un fișier?} other {Salvezi # de rânduri într-un fișier?}}",
+      "copyBody": "Rândurile afișate, cu filtrele alese.",
+      "saveBody": "Fiecare rând păstrat în această sesiune, indiferent de filtre.",
+      "warning": "Parolele, tokenurile și identificatorii dispozitivului sunt deja omise, dar jurnalul numește modelul dispozitivului, aplicațiile și echipa. Verifică-l înainte să-l publici.",
+      "confirmCopy": "Copiază",
+      "confirmSave": "Salvează",
+      "copied": "{count, plural, one {# rând copiat} few {# rânduri copiate} other {# de rânduri copiate}}",
+      "saved": "{count, plural, one {# rând salvat} few {# rânduri salvate} other {# de rânduri salvate}}",
+      "copyFailed": "Rândurile nu au putut fi copiate",
+      "saveFailed": "Rândurile nu au putut fi salvate"
+    }
+  },
+  "preload": {
+    "title": "Preîncarcă aplicații",
+    "description": "Instalează propriile aplicații: semnate cu Apple ID-ul tău, instalate prin USB, una după alta.",
+    "tabs": {
+      "label": "Preîncărcare",
+      "apps": "Adaugă aplicații",
+      "sources": "Surse"
+    },
+    "add": {
+      "drop": "Trage fișiere .ipa aici",
+      "or": "sau",
+      "choose": "Alege fișiere…",
+      "link": "Adaugă dintr-un link…"
+    },
+    "catalog": {
+      "recommended": "Recomandat",
+      "added": "Adăugat",
+      "add": "Adaugă",
+      "sidestore": "Reîmprospătează și instalează singur aplicații pe dispozitiv.",
+      "livecontainerSidestore": "LiveContainer cu SideStore în interior.",
+      "livecontainer": "Rulează multe aplicații într-una singură, peste limita de 3 aplicații.",
+      "stikdebug": "Activează JIT pentru aplicațiile care au nevoie, pe dispozitiv.",
+      "feather": "Semnează și instalează aplicații pe dispozitiv cu certificatul tău."
+    },
+    "browse": {
+      "title": "Răsfoiește aplicații",
+      "count": "{apps, plural, one {# aplicație} few {# aplicații} other {# de aplicații}} din {sources, plural, one {# sursă} few {# surse} other {# de surse}}",
+      "source": "Sursă",
+      "allSources": "Toate sursele",
+      "search": "Caută aplicații",
+      "manage": "Gestionează sursele",
+      "noMatch": "Nicio aplicație nu corespunde cu „{query}”.",
+      "allOff": "Toate sursele sunt dezactivate. Activează una în Surse.",
+      "loading": "Se citesc sursele…",
+      "catalogLine": "Cea mai nouă versiune · verificată cu suma de control",
+      "version": "{version} · {size}",
+      "from": "{name}, și în {others}",
+      "details": "Detalii despre {name}",
+      "notRefreshed": {
+        "title": "{name} nu a putut fi reîmprospătată",
+        "body": "Se afișează aplicațiile de la ultima reîmprospătare, {when}.",
+        "retry": "Încearcă din nou"
+      }
+    },
+    "detail": {
+      "version": "Versiune",
+      "latest": "{version} (cea mai nouă)",
+      "size": "Dimensiune",
+      "needs": "Necesită",
+      "needsIos": "iOS {version}",
+      "anyIos": "Orice iOS",
+      "from": "Din",
+      "builtin": "Integrată · de încredere",
+      "added": "O sursă adăugată de tine",
+      "untrusted": "Dintr-o sursă adăugată de tine: IPAForge nu îi verifică aplicațiile.",
+      "add": "Adaugă în listă",
+      "inList": "În listă",
+      "close": "Închide",
+      "loadingReleases": "Se caută versiunile…",
+      "noReleases": "Versiunile nu pot fi citite acum. Verifică conexiunea și deschide din nou."
+    },
+    "sources": {
+      "description": "De unde ia „Răsfoiește aplicații” aplicațiile. Sursele integrate sunt întreținute de IPAForge; adaugă altele prin linkul lor (format AltStore).",
+      "add": "Adaugă sursă…",
+      "refreshAll": "Reîmprospătează toate",
+      "list": "Surse",
+      "builtin": "Integrată · de încredere",
+      "added": "Adăugată de tine",
+      "catalogName": "Catalogul IPAForge",
+      "apps": "{count, plural, one {# aplicație} few {# aplicații} other {# de aplicații}}",
+      "updated": "actualizată {when}",
+      "notRead": "Necitită încă",
+      "skipped": "{count, plural, one {# omisă (nu e .ipa)} few {# omise (nu sunt .ipa)} other {# omise (nu sunt .ipa)}}",
+      "failed": "Nu a putut fi accesată.",
+      "failedCopy": "Se afișează ultima copie, din {when}.",
+      "refreshing": "Se reîmprospătează…",
+      "show": "Arată aplicațiile din {name}",
+      "refresh": "Reîmprospătează {name}",
+      "remove": "Elimină {name}",
+      "on": "Activată",
+      "off": "Dezactivată",
+      "note": "IPAForge nu verifică aplicațiile din sursele pe care le adaugi. Adaugă doar surse în care ai încredere.",
+      "refreshOne": "Reîmprospătează",
+      "removeOne": "Elimină"
+    },
+    "addSource": {
+      "title": "Adaugă o sursă",
+      "label": "Linkul sursei",
+      "placeholder": "https://example.com/apps.json",
+      "hint": "O sursă în format AltStore, cum citește SideStore. De obicei se termină în .json.",
+      "check": "Verifică",
+      "checking": "Se verifică sursa…",
+      "notLink": "Introdu un link care începe cu https://",
+      "notHttps": "Folosește un link https://: IPAForge citește surse doar printr-o conexiune securizată.",
+      "previewTitle": "Adaugi această sursă?",
+      "includes": "{count, plural, one {# aplicație, printre care:} few {# aplicații, printre care:} other {# de aplicații, printre care:}}",
+      "skipped": "{count, plural, one {Încă # omisă: descărcarea ei nu e un .ipa.} few {Încă # omise: descărcarea lor nu e un .ipa.} other {Încă # omise: descărcarea lor nu e un .ipa.}}",
+      "warningTitle": "Adaugă doar surse în care ai încredere",
+      "warningBody": "IPAForge nu verifică aplicațiile din sursele pe care le adaugi. Fiecare aplicație este totuși verificată înainte de instalare.",
+      "back": "Înapoi",
+      "confirm": "Adaugă sursa"
+    },
+    "removeSource": {
+      "title": "Elimini {name}?",
+      "body": "Aplicațiile ei dispar din „Răsfoiește aplicații”. Aplicațiile instalate din ea rămân pe dispozitiv, iar cele din lista De instalat rămân și ele acolo.",
+      "confirm": "Elimină"
+    },
+    "list": {
+      "title": "De instalat",
+      "count": "{count, plural, one {# aplicație} few {# aplicații} other {# de aplicații}}",
+      "empty": "Nicio aplicație încă. Trage fișiere .ipa aici, alege-le, adaugă un link sau alege una din „Răsfoiește aplicații”."
+    },
+    "row": {
+      "waiting": "Așteaptă dispozitivul și Apple ID-ul",
+      "checking": "Se verifică…",
+      "downloading": "Se descarcă și se verifică…",
+      "appIds": "{count, plural, one {# App ID} few {# App ID-uri} other {# de App ID-uri}}{extensions, plural, =0 {} one { (aplicație + # extensie)} few { (aplicație + # extensii)} other { (aplicație + # de extensii)}}",
+      "updates": "Actualizare {from} → {to} · datele se păstrează",
+      "new": "Nouă pe dispozitiv",
+      "pairing": "Primește fișierul de asociere și certificatul",
+      "fromCatalog": "Din catalog · Stabil",
+      "remove": "Elimină {name}",
+      "cannot": "Nu poate fi instalată.",
+      "fromSource": "Din {name}",
+      "saveInstead": "Salvează .ipa semnat în loc",
+      "saveInsteadOne": "Salvează {name} ca .ipa semnat în loc să-l instalezi",
+      "savedOnComputer": "Salvat pe acest computer, neinstalat"
+    },
+    "problem": {
+      "notIpa": "Doar fișierele .ipa pot fi instalate.",
+      "unreadable": "IPAForge nu poate citi acest fișier. Adaugă-l cu „Alege fișiere…”.",
+      "needsIos": "Necesită iOS {needs}; acest dispozitiv are iOS {has}."
+    },
+    "summary": {
+      "appIds": "{count, plural, one {# nou} few {# noi} other {# noi}} · {left, plural, one {# rămas săptămâna aceasta} few {# rămase săptămâna aceasta} other {# rămase săptămâna aceasta}}",
+      "appIdsNoLimit": "{count, plural, one {# nou} few {# noi} other {# noi}}",
+      "notEnough": "Nu sunt destule. Elimină o aplicație sau așteaptă. {next}",
+      "freeApps": "{after} din {limit} după această instalare",
+      "freeAppsOver": "{used, plural, one {# este deja acolo.} few {# sunt deja acolo.} other {# sunt deja acolo.}} Instalarea va întreba ce aplicație să elimine; altfel, elimină una din această listă."
+    },
+    "install": "{count, plural, =0 {Instalează} one {Instalează # aplicație} few {Instalează # aplicații} other {Instalează # de aplicații}}",
+    "clear": "Golește lista",
+    "readiness": {
+      "busy": "Așteaptă instalarea care rulează.",
+      "empty": "Adaugă mai întâi o aplicație.",
+      "checking": "Se verifică aplicațiile…",
+      "problems": "Elimină aplicațiile care nu pot fi instalate."
+    },
+    "link": {
+      "title": "Adaugă dintr-un link",
+      "body": "Un link direct către un fișier .ipa. IPAForge îl descarcă, apoi îl verifică la fel ca pe orice altă aplicație.",
+      "label": "Link",
+      "placeholder": "https://example.com/MyApp.ipa",
+      "add": "Adaugă",
+      "httpsOnly": "Doar linkurile https pot fi descărcate.",
+      "invalid": "Acesta nu este un link.",
+      "notIpa": "Linkul trebuie să ducă la un fișier .ipa."
+    },
+    "elsewhere": {
+      "apps": "Se instalează aplicații",
+      "sidestore": "Se instalează SideStore",
+      "body": "O singură instalare odată: are nevoie de dispozitiv. Aceasta poate începe după ce se termină.",
+      "open": "Deschide"
+    },
+    "run": {
+      "title": {
+        "running": "{count, plural, one {Se instalează {app}} few {Se instalează # aplicații} other {Se instalează # de aplicații}}",
+        "completed": "{count, plural, one {{app} este instalată} few {# aplicații sunt instalate} other {# de aplicații sunt instalate}}",
+        "failed": "Nu s-au putut instala toate aplicațiile"
+      },
+      "backToPreload": "Înapoi la Preîncărcare",
+      "shared": "Acest dispozitiv și Apple ID-ul tău",
+      "refresh": {
+        "profile": "Doar un profil nou, nimic nu se reinstalează",
+        "certificate": "Reinstalată: certificatul cu care a fost semnată nu mai este valid",
+        "unmarked": "Reinstalată: IPAForge nu poate ști ce certificat a semnat-o",
+        "appId": "Reinstalată: Apple i-a șters App ID-ul după ce a expirat",
+        "sidestore": "Instalat din nou, cu datele păstrate, ca SideStore să arate singur noua dată"
+      },
+      "group": {
+        "failed": "Eșuat",
+        "done": "Gata",
+        "active": "În curs",
+        "pending": "În așteptare"
+      }
+    },
+    "done": {
+      "title": "{count, plural, one {{app} este pe {device}.} few {{app} sunt pe {device}.} other {{app} sunt pe {device}.}}",
+      "open": "Deschide fiecare aplicație de pe ecranul principal."
+    },
+    "signAndSave": "{count, plural, one {Semnează și salvează # aplicație} few {Semnează și salvează # aplicații} other {Semnează și salvează # de aplicații}}",
+    "installAndSave": "{install} de instalat · {save} de salvat ca .ipa semnat"
+  },
+  "repair": {
+    "title": "Repară SideStore",
+    "description": "IPAForge verifică SideStore pe {device} și repară ce îl împiedică să-ți reîmprospăteze singur aplicațiile.",
+    "checkAgain": "Verifică din nou",
+    "checking": "Se verifică SideStore…",
+    "checks": "Verificări",
+    "failed": "SideStore nu a putut fi verificat: {reason}",
+    "failedBody": "Verifică dacă dispozitivul e conectat și deblocat, apoi apasă „Verifică din nou”.",
+    "ok": "OK",
+    "unknown": "Nu se știe",
+    "deviceFirst": "Mai întâi pregătește {device}",
+    "device": {
+      "title": "{device} e pregătit",
+      "ok": "Deblocat, de încredere și cu Mod dezvoltator activ.",
+      "locked": "E blocat. Deblochează-l, apoi apasă „Verifică din nou”.",
+      "lockedTag": "Blocat",
+      "developerMode": "Mod dezvoltator e dezactivat, așa că SideStore și aplicațiile instalate de el nu se deschid. Pe iPhone: Configurări › Confidențialitate și securitate › Mod dezvoltator, apoi repornește-l.",
+      "developerModeTag": "Mod dezvoltator dezactivat"
+    },
+    "installed": {
+      "title": "SideStore e instalat",
+      "missing": "SideStore nu e pe {device}.",
+      "missingTag": "Neinstalat"
+    },
+    "signer": {
+      "title": "E semnat cu echipa pe care o folosești aici",
+      "ok": "Repararea îl poate reinstala sau îi poate da un profil nou fără să-i piardă datele.",
+      "otherTeam": "L-a semnat altă echipă a acestui Apple ID. Reinstalarea cu echipa aceasta ar adăuga un al doilea SideStore, fără datele și aplicațiile lui.",
+      "otherTeamTag": "Altă echipă",
+      "otherAppleId": "L-a semnat alt Apple ID. Reinstalarea cu acesta ar adăuga un al doilea SideStore, fără datele și aplicațiile lui.",
+      "otherAppleIdTag": "Alt Apple ID"
+    },
+    "version": {
+      "title": "SideStore e la zi",
+      "ok": "Versiunea {version}, cea mai nouă.",
+      "outdated": "Versiunea {version}; a apărut {latest}. Versiunilor mai vechi le pot lipsi corecturi pentru reîmprospătarea pe iOS recent.",
+      "outdatedTag": "{latest} disponibilă",
+      "unknown": "Versiunea {version}. Catalogul nu a putut fi accesat pentru comparare."
+    },
+    "expiry": {
+      "title": "SideStore nu a expirat",
+      "ok": "{days, plural, one {Expiră în # zi.} few {Expiră în # zile.} other {Expiră în # de zile.}}",
+      "soon": "{days, plural, =0 {Expiră azi.} one {Expiră în # zi.} few {Expiră în # zile.} other {Expiră în # de zile.}} După ce expiră, SideStore nu se mai poate reîmprospăta singur.",
+      "soonTag": "Expiră curând",
+      "expired": "{days, plural, one {A expirat acum # zi.} few {A expirat acum # zile.} other {A expirat acum # de zile.}} Nu se deschide, deci nu-ți poate reîmprospăta aplicațiile.",
+      "expiredTag": "Expirat",
+      "unknown": "Dispozitivul nu arată niciun profil pentru el."
+    },
+    "signing": {
+      "title": "Certificatul cu care a fost semnat e valid",
+      "ok": "Încă valid la Apple.",
+      "revoked": "A fost revocat sau a expirat. SideStore nu se mai deschide la următoarea pornire.",
+      "revokedTag": "Revocat",
+      "unknown": "Instalat cu alt instrument, așa că IPAForge nu vede ce certificat l-a semnat. Repararea îl poate reinstala, ca să fie sigur."
+    },
+    "own": {
+      "title": "SideStore poate semna singur aplicații",
+      "ok": "Are un certificat valid cu care să-ți reîmprospăteze aplicațiile.",
+      "missing": "Nu are niciun certificat, așa că la reîmprospătare îți cere să te autentifici sau eșuează.",
+      "missingTag": "Fără certificat",
+      "other": "Certificatul primit nu mai e valid. Poate l-a înlocuit cu unul mai nou al lui; dacă reîmprospătarea eșuează în SideStore, reinstalează-l.",
+      "otherTag": "Poate a fost înlocuit"
+    },
+    "pairing": {
+      "title": "SideStore are un fișier de asociere",
+      "ok": "Există și e asocierea acestui computer cu {device}.",
+      "missing": "Lipsește: SideStore nu poate ajunge la dispozitiv ca să instaleze sau să reîmprospăteze aplicații.",
+      "missingTag": "Lipsește",
+      "other": "E al altui computer. Funcționează cât timp acea asociere rămâne validă; resetarea încrederii pe dispozitiv o strică.",
+      "otherTag": "Alt computer"
+    },
+    "manual": {
+      "title": "Pe iPhone · IPAForge nu le poate verifica",
+      "tag": "Verifică tu",
+      "vpn": {
+        "title": "VPN-ul SideStore e pornit la reîmprospătare",
+        "body": "Deschide LocalDevVPN și conectează-l înainte să reîmprospătezi în SideStore."
+      },
+      "anisette": {
+        "title": "SideStore ajunge la serverul lui anisette",
+        "body": "În SideStore › Configurări › Anisette, alege alt server dacă la reîmprospătare spune că nu se poate autentifica."
+      }
+    },
+    "plan": {
+      "title": "Repararea va",
+      "reinstall": "Reinstala SideStore",
+      "reinstallBody": "Din catalogul IPAForge, semnat cu un certificat valid care e pus și în el. Datele lui și aplicațiile tale rămân.",
+      "profile": "Da SideStore un profil nou",
+      "profileBody": "Nu se reinstalează nimic.",
+      "pairing": "Plasa fișierul de asociere al acestui computer",
+      "pairingBody": "În Documentele SideStore, în locul celui existent.",
+      "optional": "În plus, dacă vrei",
+      "offerReinstall": "Reinstalează SideStore, ca să fii sigur",
+      "offerPairing": "Înlocuiește fișierul de asociere cu al acestui computer",
+      "hint": "O singură rulare. Ține {device} conectat și deblocat.",
+      "start": "Repară SideStore"
+    },
+    "blocked": {
+      "title": "SideStore nu poate fi reinstalat cu acest Apple ID",
+      "body": "L-a semnat altă echipă sau alt Apple ID, așa că datele lui nu s-ar păstra. Alege acel Apple ID în bara de sus, apoi apasă „Verifică din nou”."
+    },
+    "notInstalled": {
+      "title": "SideStore nu e pe {device}",
+      "body": "Instalează-l mai întâi, din pagina Instalare.",
+      "install": "Instalează SideStore"
+    },
+    "fine": {
+      "title": "SideStore funcționează",
+      "body": "Nimic de reparat. Dacă tot nu poate reîmprospăta, verifică cele două lucruri de pe iPhone de mai jos."
+    },
+    "run": {
+      "title": {
+        "running": "Se repară SideStore",
+        "completed": "SideStore e reparat",
+        "failed": "SideStore nu a putut fi reparat"
+      }
+    },
+    "done": {
+      "title": "SideStore pe {device} e reparat.",
+      "open": "Deschide SideStore și reîmprospătează-ți aplicațiile."
+    },
+    "open": "Verifică SideStore",
+    "checkingTag": "Se verifică…",
+    "remote": {
+      "title": "Asociere la distanță pentru iOS 17.4 și mai nou",
+      "ok": "Prezentă, iar {device} o acceptă.",
+      "missing": "Lipsește: SideStore poate folosi doar asocierea clasică. Plasarea fișierului de asociere al acestui computer o adaugă.",
+      "missingTag": "Lipsește",
+      "rejected": "{device} nu o mai acceptă (încrederea i-a fost resetată). Plasarea fișierului de asociere al acestui computer creează una nouă.",
+      "rejectedTag": "Neacceptată",
+      "other": "Este a altui computer, așa că IPAForge nu o poate verifica. Plasarea fișierului de asociere al acestui computer o înlocuiește.",
+      "otherTag": "Alt computer",
+      "notNeeded": "Nu e necesară sub iOS 17.4.",
+      "notNeededTag": "Nu e necesară"
+    }
+  },
+  "sidestore": {
+    "addSource": "Adaugă în SideStore",
+    "addAll": "Adaugă-le pe toate în SideStore",
+    "install": "Instalează cu SideStore",
+    "sourceTitle": "Adaugă {name} în SideStore",
+    "sourceBody": "SideStore îi va arăta și aplicațiile și le va ține la zi pe iPhone. Nici SideStore nu verifică aplicațiile dintr-o sursă: adaugă doar surse în care ai încredere.",
+    "installTitle": "Instalează {name} cu SideStore",
+    "installBody": "SideStore descarcă {name} {version}, îl semnează cu Apple ID-ul tău și îl instalează direct pe iPhone. Cu un Apple ID gratuit, intră în cele 3 aplicații. Apare în Aplicații după ce IPAForge îl reîmprospătează.",
+    "qrLabel": "Codul QR al linkului de mai jos",
+    "steps": {
+      "camera": "Deschide Camera pe {device} și îndreapt-o spre cod.",
+      "banner": "Atinge bannerul ca să deschizi SideStore.",
+      "addSource": "SideStore întreabă dacă adaugă sursa: atinge Adaugă.",
+      "install": "SideStore întreabă dacă instalează aplicația: atinge Instalează."
+    },
+    "onPhone": "Pe iPhone, linkul deschide și el SideStore (lipit în Safari sau trimis în Mesaje).",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "previous": "Înapoi",
+    "next": "Următoarea",
+    "step": "Sursa {at} din {count}",
+    "back": "Înapoi",
+    "done": "Gata",
+    "offer": "{count, plural, one {Adaugă și în SideStore sursa adăugată aici, ca să-i arate aplicațiile pe iPhone.} few {Adaugă și în SideStore cele # surse adăugate aici, ca să le arate aplicațiile pe iPhone.} other {Adaugă și în SideStore cele # de surse adăugate aici, ca să le arate aplicațiile pe iPhone.}}"
+  },
+  "checklist": {
+    "title": "Pe {device} · iOS {ios}",
+    "setUp": "{device} e configurat · iOS {ios}",
+    "show": "Arată lista",
+    "hide": "Ascunde",
+    "allSet": "Totul e gata",
+    "progress": "{left, plural, one {# pas de făcut} few {# pași de făcut} other {# de pași de făcut}} · {done} din {total} făcuți",
+    "group": {
+      "before": "Înainte de instalare",
+      "after": "După instalare",
+      "sidestore": "Pentru SideStore"
+    },
+    "onPhone": "Pe iPhone",
+    "tickedTag": "Făcut pe iPhone",
+    "tick": "Am făcut asta",
+    "notNeeded": "Nu e nevoie pe acest iOS",
+    "cable": {
+      "title": "Conectează {device} la acest computer",
+      "connected": "Conectat",
+      "none": "Neconectat",
+      "how": "Prima dată prin cablu; apoi merge și prin Wi-Fi, cât timp ambele sunt în aceeași rețea."
+    },
+    "unlock": {
+      "title": "Deblochează-l",
+      "locked": "Blocat",
+      "unlocked": "Deblocat",
+      "how": "Ține-l deblocat cât timp IPAForge instalează."
+    },
+    "trust": {
+      "title": "Ai încredere în acest computer",
+      "trusted": "De încredere",
+      "notYet": "Încă nu",
+      "step1": "Deblochează {device}.",
+      "step2": "Atinge Încredere când întreabă de acest computer.",
+      "step3": "Introdu codul.",
+      "again": "Întreabă din nou"
+    },
+    "passcode": {
+      "title": "Setează un cod",
+      "how": "SideStore reîmprospătează prin Wi-Fi, ceea ce iOS permite doar cu un cod: Configurări › Face ID și cod."
+    },
+    "devmode": {
+      "title": "Activează Mod dezvoltator",
+      "on": "Activ",
+      "off": "Dezactivat",
+      "step1": "Configurări › Confidențialitate și securitate › Mod dezvoltator (dacă nu apare, apasă Arată opțiunea).",
+      "step2": "Activează-l și repornește {device}.",
+      "step3": "După repornire, atinge Activează și introdu codul.",
+      "reveal": "Arată opțiunea",
+      "revealed": "Acum e în Configurări › Confidențialitate și securitate."
+    },
+    "developer": {
+      "title": "Ai încredere în Apple ID-ul tău ca dezvoltator",
+      "later": "După prima instalare",
+      "step1": "Configurări › General › VPN și gestionarea dispozitivului.",
+      "step2": "La Aplicație dezvoltator, atinge {appleId}.",
+      "step3": "Atinge Încredere. iPhone-ul are nevoie de internet pentru asta."
+    },
+    "vpn": {
+      "title": "Instalează LocalDevVPN",
+      "installed": "Instalat",
+      "notInstalled": "Neinstalat",
+      "how": "SideStore comunică cu iPhone-ul prin acest VPN local; nimic nu părăsește telefonul. E gratuit în App Store.",
+      "qrLabel": "Codul QR al paginii LocalDevVPN din App Store",
+      "scan": "Scanează-l cu Camera sau caută „LocalDevVPN” în App Store."
+    },
+    "vpnOn": {
+      "title": "Conectează LocalDevVPN când SideStore reîmprospătează",
+      "tag": "De fiecare dată",
+      "later": "După ce îl instalezi",
+      "how": "Deschide LocalDevVPN și atinge Conectează, sau lasă SideStore să-l pornească: întreabă prima dată."
+    },
+    "repair": {
+      "title": "SideStore se poate reîmprospăta singur",
+      "tag": "Verificat în Reparare",
+      "how": "Certificatul, fișierul de asociere și expirarea lui."
+    },
+    "notice": "{count, plural, one {# pas de făcut pe {device}} few {# pași de făcut pe {device}} other {# de pași de făcut pe {device}}}",
+    "noticeBody": "Ca instalarea și reîmprospătarea să meargă fără probleme.",
+    "showChecklist": "Arată lista"
+  },
+  "updates": {
+    "screen": {
+      "label": "IPAForge se actualizează"
+    },
+    "checking": {
+      "title": "Se caută actualizări…"
+    },
+    "downloading": {
+      "title": "IPAForge se actualizează",
+      "body": "Versiunea {version} a apărut. Se descarcă și se instalează acum, apoi IPAForge se redeschide singur.",
+      "starting": "Descărcarea începe…",
+      "percent": "{fraction, number, percent}"
+    },
+    "installing": {
+      "title": "Se instalează {version}…",
+      "body": "IPAForge se redeschide imediat."
+    },
+    "failed": {
+      "title": "Actualizarea nu s-a încheiat",
+      "body": "Versiunea {version} a apărut. Încearcă din nou sau descarc-o de pe pagina versiunii.",
+      "retry": "Încearcă din nou",
+      "releasePage": "Pagina versiunii",
+      "skip": "Folosește deocamdată această versiune"
+    },
+    "manual": {
+      "title": "A apărut IPAForge {version}",
+      "body": "Această copie a fost instalată dintr-{package, select, msi {un installer .msi} deb {un pachet .deb} rpm {un pachet .rpm} other {un pachet}}, care nu se poate actualiza singur. Descarcă versiunea nouă și instaleaz-o peste aceasta: ID-urile Apple, aplicațiile și setările rămân.",
+      "download": "Descarcă {version}",
+      "later": "Mai târziu"
+    },
+    "nativeBuild": {
+      "title": "Aceasta este versiunea pentru Intel",
+      "body": "Mac-ul tău are Apple silicon, așa că această copie IPAForge rulează prin Rosetta și totul merge mai încet. Descarcă versiunea pentru Apple silicon și instaleaz-o peste aceasta; ID-urile Apple, dispozitivele și aplicațiile rămân.",
+      "file": "IPAForge-…-mac-arm64.dmg",
+      "later": "Mai târziu",
+      "download": "Descarcă pentru Apple silicon"
+    }
+  },
+  "whatsNew": {
+    "link": "Noutăți",
+    "version": "Versiunea {version} · {date}",
+    "englishOnly": "Notele de versiune sunt în engleză.",
+    "kind": {
+      "new": "Nou",
+      "changed": "Schimbat",
+      "fixed": "Reparat",
+      "removed": "Eliminat"
+    },
+    "dialog": {
+      "title": "Noutăți în IPAForge",
+      "everyVersion": "Toate versiunile",
+      "close": "Am înțeles"
+    },
+    "page": {
+      "title": "Noutăți",
+      "lede": "Tot ce s-a schimbat în IPAForge, cele mai noi primele.",
+      "current": "Această versiune",
+      "release": "Versiunea pe GitHub"
+    }
+  },
+  "portal": {
+    "description": "Ce deține la Apple echipa ID-ului tău Apple și profilurile de pe dispozitiv.",
+    "tabsLabel": "Ce deține echipa",
+    "tabs": {
+      "certificates": "Certificate",
+      "appIds": "App ID-uri",
+      "profiles": "Profiluri",
+      "groups": "Grupuri de aplicații",
+      "devices": "Dispozitive înregistrate"
+    },
+    "team": {
+      "pick": "Echipă",
+      "free": "{name} (gratuită)",
+      "paid": "{name} (plătită)"
+    },
+    "refresh": "Reîmprospătează",
+    "reading": "Se citește de la Apple…",
+    "noAccount": {
+      "title": "Niciun ID Apple încă",
+      "body": "Conectează-te cu un ID Apple în Conturi ca să vezi ce deține echipa lui."
+    },
+    "expired": "Expirat",
+    "expires": "Expiră pe {date}",
+    "expiredOn": "A expirat pe {date}",
+    "certificates": {
+      "hint": "Un certificat semnează aplicațiile pe care le instalezi. Dacă îl revoci, nicio aplicație semnată cu el nu se mai deschide până nu e semnată din nou.",
+      "usedFree": "{count} din {max} folosite (echipele gratuite pot avea {max})",
+      "usedPaid": "{count, plural, one {# certificat} few {# certificate} other {# de certificate}}",
+      "maker": {
+        "thisComputer": "IPAForge pe acest computer",
+        "ipaforge": "IPAForge pe alt computer",
+        "sidestore": "SideStore",
+        "machine": "„{machine}” (de obicei Xcode)",
+        "unknown": "Un program necunoscut"
+      },
+      "thisComputer": "Al acestui computer",
+      "signs": "Semnează {apps} pe {device}",
+      "signsNothing": "Nu semnează nimic pe {device}",
+      "revoke": "Revocă",
+      "revokeOne": "Revocă {name}",
+      "empty": "Echipa nu are încă certificate. IPAForge face unul la prima instalare.",
+      "import": "Importă .p12…",
+      "export": "Exportă .p12"
+    },
+    "revokeDialog": {
+      "title": "Revoci acest certificat?",
+      "apps": "Acestea nu se mai deschid pe {device} până nu sunt semnate din nou (Reîmprospătează din Aplicații face asta):",
+      "none": "Nimic de pe {device} nu e semnat cu el.",
+      "noDevice": "Conectează dispozitivul ca să vezi ce aplicații de pe el semnează acest certificat.",
+      "thisComputer": "IPAForge face unul nou la următoarea instalare sau reîmprospătare.",
+      "sidestore": "SideStore l-a făcut ca să se reîmprospăteze singur: face unul nou data viitoare când te conectezi acolo.",
+      "machine": "Xcode de pe acel computer face unul nou data viitoare când semnează.",
+      "exportedToo": "Un .p12 exportat din el nu mai funcționează nici el."
+    },
+    "appIds": {
+      "hintFree": "Fiecare aplicație și extensie instalată are nevoie de unul. Echipele gratuite pot înregistra 10 în 7 zile; fiecare contează 7 zile de la creare.",
+      "hintPaid": "Fiecare aplicație și extensie instalată are nevoie de unul. Echipele plătite nu au limită săptămânală.",
+      "left": "{count, plural, one {# rămas săptămâna aceasta} few {# rămase săptămâna aceasta} other {# rămase săptămâna aceasta}}",
+      "leftAndNext": "{left} · următorul se eliberează pe {date}",
+      "countsUntil": "Contează până pe {date}",
+      "unused": "Nefolosit",
+      "delete": "Șterge",
+      "deleteOne": "Șterge {name}",
+      "empty": "Echipa nu are încă App ID-uri."
+    },
+    "deleteDialog": {
+      "title": "Ștergi acest App ID?",
+      "free": "Într-o echipă gratuită contează în continuare la cele 10 pe săptămână până expiră: ștergerea nu eliberează locul mai devreme.",
+      "paid": "Poate fi înregistrat din nou mai târziu."
+    },
+    "profiles": {
+      "title": "Profiluri de provizionare pe {device}",
+      "hint": "Un profil permite unei aplicații (sau extensii) să ruleze pe acest dispozitiv. Reîmprospătarea îi dă unul nou; unul expirat sau nefolosit poate fi șters fără grijă.",
+      "noDevice": "Conectează dispozitivul ca să-i vezi profilurile de provizionare.",
+      "noApp": "Nicio aplicație nu-l folosește",
+      "otherTeam": "Altă echipă",
+      "remove": "Elimină",
+      "removeOne": "Elimină profilul pentru {name}",
+      "removeUnused": "Elimină nefolosite",
+      "empty": "Nu există profiluri de provizionare pe acest dispozitiv."
+    },
+    "removeDialog": {
+      "title": "{count, plural, one {Elimini acest profil?} few {Elimini # profiluri?} other {Elimini # de profiluri?}}",
+      "body": "{count, plural, one {E eliminat de pe {device}. Nicio aplicație de acolo nu are nevoie de el.} other {Sunt eliminate de pe {device}. Nicio aplicație de acolo nu are nevoie de ele.}}"
+    },
+    "groups": {
+      "hint": "Aplicațiile din același grup împart fișiere (de exemplu SideStore și widgetul lui). IPAForge le face când o aplicație are nevoie de unul.",
+      "empty": "Echipa nu are încă grupuri de aplicații."
+    },
+    "devices": {
+      "hintFree": "Aplicațiile semnate rulează doar pe acestea.",
+      "hintPaid": "Aplicațiile semnate rulează doar pe acestea. Echipele plătite pot înregistra 100 pe an; eliminarea se face pe site-ul Apple pentru dezvoltatori, o dată pe an.",
+      "used": "{count} din {max} anul acesta",
+      "connected": "Conectat",
+      "unnamed": "Dispozitiv fără nume",
+      "empty": "Niciun dispozitiv înregistrat încă. IPAForge îl înregistrează pe al tău la prima instalare."
+    },
+    "exportDialog": {
+      "title": "Exportă certificatul acestui computer",
+      "body": "Un fișier .p12 cu certificatul și cheia lui privată, pentru SideStore sau alt computer. Oricine are fișierul și parola lui poate semna aplicații în numele echipei tale.",
+      "password": "Parolă",
+      "again": "Parola din nou",
+      "tooShort": "{count, plural, one {Folosește cel puțin # caracter.} few {Folosește cel puțin # caractere.} other {Folosește cel puțin # de caractere.}}",
+      "differ": "Cele două parole diferă.",
+      "save": "Salvează .p12…"
+    },
+    "importDialog": {
+      "title": "Importă un certificat",
+      "body": "Un .p12 de pe alt computer sau din SideStore. IPAForge verifică dacă Apple îl mai listează pentru această echipă, apoi semnează cu el aici: niciun certificat nou, niciun loc folosit.",
+      "noFile": "Niciun fișier ales",
+      "choose": "Alege…",
+      "password": "Parola lui",
+      "import": "Importă"
+    }
+  },
+  "guide": {
+    "title": "Ghid de configurare",
+    "stepsLabel": "Pașii configurării",
+    "stepDone": "(gata)",
+    "steps": {
+      "welcome": "Bun venit",
+      "computer": "Acest computer",
+      "iphone": "iPhone-ul tău",
+      "appleid": "ID Apple",
+      "install": "Instalează SideStore",
+      "onphone": "Pe iPhone",
+      "around": "Ești gata"
+    },
+    "back": "Înapoi",
+    "skip": "Sari peste pas",
+    "continue": "Continuă",
+    "later": "Termin mai târziu",
+    "checkAgain": "Verifică din nou",
+    "checking": "Se verifică…",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "welcome": {
+      "title": "Bun venit în IPAForge",
+      "lead": "Câțiva pași pregătesc computerul, iPhone-ul și ID-ul Apple, apoi poți instala SideStore. Alege mai întâi limba.",
+      "needTitle": "De ce ai nevoie",
+      "needDevice": "Un iPhone sau iPad cu iOS 15 sau mai nou și cablul lui USB",
+      "needAppleId": "Un ID Apple (merge și unul gratuit)",
+      "needPasscode": "Codul iPhone-ului, ca să ai încredere în acest computer",
+      "skipGuide": "Mă descurc singur",
+      "start": "Începe"
+    },
+    "computer": {
+      "title": "Acest computer",
+      "lead": "IPAForge verifică dacă acest computer se poate conecta la Apple: serverele Apple, ceasul și un server anisette. Dacă nu poate comunica cu iPhone-urile, îți spune și cum repari asta.",
+      "failed": "Verificările nu au rulat. Verifică din nou sau sari peste acest pas.",
+      "service": {
+        "title": "Serviciul de conectare iPhone",
+        "fixMac": "macOS ar trebui să-l pornească singur. Repornește Mac-ul, apoi verifică din nou.",
+        "fixWindows": "Instalează Apple Devices din Microsoft Store, deschide-l o dată, apoi verifică din nou.",
+        "fixLinux": "Instalează usbmuxd, conectează iPhone-ul, apoi verifică din nou.",
+        "openStore": "Deschide Microsoft Store"
+      },
+      "apple": {
+        "title": "Serverele Apple",
+        "ok": "Accesibile.",
+        "fix": "IPAForge nu poate ajunge la Apple. Verifică conexiunea la internet, VPN-ul sau firewall-ul."
+      },
+      "clock": {
+        "title": "Ceas",
+        "ok": "Corect.",
+        "fix": "{minutes, plural, one {Ceasul e decalat cu # minut.} few {Ceasul e decalat cu # minute.} other {Ceasul e decalat cu # de minute.}} Setează data și ora automat, apoi verifică din nou."
+      },
+      "anisette": {
+        "title": "Servere anisette",
+        "ok": "{name} răspunde. Conectarea îl folosește.",
+        "fix": "Niciunul dintre primele {tried} servere din lista ta nu a răspuns. Verifică conexiunea sau adaugă ori alege un server în Setări › Servere anisette."
+      }
+    },
+    "iphone": {
+      "title": "iPhone-ul tău",
+      "lead": "Conectează iPhone-ul prin cablu, deblochează-l și atinge Ai încredere când te întreabă. Pe iOS 16 și mai nou, Modul dezvoltator trebuie să fie activat.",
+      "connectTitle": "Conectează iPhone-ul",
+      "connectText": "Se așteaptă un iPhone sau iPad prin USB…"
+    },
+    "appleid": {
+      "title": "ID-ul tău Apple",
+      "lead": "Apple semnează aplicațiile pe care le instalezi cu ID-ul tău Apple. Parola merge doar la Apple și rămâne în keychain-ul acestui computer.",
+      "freeNote": "Un ID Apple gratuit e suficient: aplicațiile durează 7 zile, iar IPAForge le poate reîmprospăta. Un cont de dezvoltator plătit durează un an.",
+      "signIn": "Conectează-te cu ID-ul Apple",
+      "signedIn": "Conectat.",
+      "team": "Echipa care semnează aplicațiile",
+      "free": "Gratuit: aplicațiile durează 7 zile",
+      "paid": "Plătit: aplicațiile durează un an"
+    },
+    "banner": {
+      "label": "Ghid de configurare",
+      "text": "Termină configurarea IPAForge: {done} din {total} pași făcuți.",
+      "continue": "Continuă ghidul",
+      "notNow": "Nu acum"
+    },
+    "install": {
+      "title": "Instalează SideStore",
+      "lead": "SideStore îți reîmprospătează singur aplicațiile pe iPhone și instalează altele. IPAForge îi dă fișierul de asociere și certificatul de care are nevoie.",
+      "notNow": "Nu acum"
+    },
+    "onphone": {
+      "title": "Pe iPhone",
+      "lead": "Ce poți face doar tu pe iPhone. Bifează fiecare pas; pagina Dispozitive păstrează aceeași listă."
+    },
+    "around": {
+      "title": "Ești gata",
+      "lead": "Iată unde e totul. Cât timp IPAForge e deschis, îți reîmprospătează aplicațiile înainte să expire.",
+      "again": "Poți rula din nou acest ghid oricând din Setări.",
+      "showMe": "Arată-mi aplicația",
+      "apps": {
+        "title": "Aplicații",
+        "text": "Când expiră fiecare aplicație, cu Reîmprospătare și Actualizare. Tot aici sunt și fișierele de asociere.",
+        "where": "Bara laterală › Aplicații"
+      },
+      "preload": {
+        "title": "Preîncărcare",
+        "text": "Adaugă aplicațiile tale: fișiere .ipa, linkuri, surse. Sau salvează-le ca fișiere .ipa semnate.",
+        "where": "Bara laterală › Preîncărcare"
+      },
+      "repair": {
+        "title": "Repară SideStore",
+        "text": "Dacă SideStore nu se mai reîmprospătează singur, află de ce și repară.",
+        "where": "Aplicații › Verifică SideStore"
+      },
+      "developer": {
+        "title": "Portal pentru dezvoltatori",
+        "text": "Certificatele, ID-urile de aplicație și profilurile tale, și un .p12 ca să-ți muți certificatul.",
+        "where": "Bara laterală › Portal pentru dezvoltatori"
+      },
+      "devices": {
+        "title": "Dispozitive",
+        "text": "Lista de verificare a fiecărui iPhone și fișierul lui de asociere pentru alte unelte.",
+        "where": "Bara laterală › Dispozitive"
+      },
+      "logs": {
+        "title": "Jurnal",
+        "text": "Ce s-a întâmplat, pas cu pas. Atașează-le la un raport de eroare.",
+        "where": "Bara laterală › Jurnal · ⌘L / Ctrl+L"
+      }
+    }
+  },
+  "tour": {
+    "count": "{current} din {total}",
+    "skip": "Sari peste tur",
+    "back": "Înapoi",
+    "next": "Înainte",
+    "done": "Gata",
+    "install": {
+      "title": "Instalare",
+      "text": "Instalează SideStore, sau LiveContainer cu SideStore, dintr-un clic. Începe de aici pe un iPhone nou."
+    },
+    "preload": {
+      "title": "Preîncărcare",
+      "text": "Adaugă aplicațiile tale: fișiere .ipa, linkuri sau aplicații din surse. Bifează una ca s-o salvezi ca .ipa semnat."
+    },
+    "apps": {
+      "title": "Aplicații",
+      "text": "Când expiră fiecare aplicație, cu Reîmprospătare și Actualizare. IPAForge le reîmprospătează singur cât e deschis. Tot aici sunt și fișierele de asociere."
+    },
+    "devices": {
+      "title": "Dispozitive",
+      "text": "Lista de verificare a fiecărui iPhone pentru versiunea lui de iOS și fișierul lui de asociere pentru alte unelte."
+    },
+    "developer": {
+      "title": "Developer Portal",
+      "text": "Certificatele, ID-urile de aplicație și profilurile ID-ului tău Apple. Curăță ce nu mai folosește nimic sau mută certificatul ca .p12."
+    },
+    "pickers": {
+      "title": "Dispozitiv și ID Apple",
+      "text": "Schimbă de aici, oricând, iPhone-ul sau ID-ul Apple pe care îl folosește IPAForge."
+    },
+    "logs": {
+      "title": "Jurnale",
+      "text": "Fiecare pas făcut de IPAForge. Atașează-le la un raport de eroare (⌘L / Ctrl+L)."
+    },
+    "settings": {
+      "title": "Setări",
+      "text": "Limba, aspectul, serverele anisette și din nou acest tur."
+    },
+    "showAround": {
+      "title": "Arată-mi aplicația",
+      "text": "Reia acest tur de aici, oricând. Ghidul de configurare e în Setări."
+    }
+  },
+  "pairByCode": {
+    "steps": {
+      "pair": "Asociere cu codul"
+    },
+    "open": "Asociază Apple TV sau Vision Pro…",
+    "title": "Asociază un Apple TV sau Vision Pro",
+    "titleAgain": "Asociază din nou {name}",
+    "progress": {
+      "label": "Pași",
+      "find": "1 Găsire",
+      "code": "2 Cod"
+    },
+    "intro": "Nu au cablu, așa că se asociază prin Wi-Fi cu un cod. Conectează dispozitivul la aceeași rețea Wi-Fi ca acest computer, apoi deschide ecranul lui de asociere și lasă-l deschis:",
+    "where": {
+      "tv": "Apple TV",
+      "vision": "Apple Vision Pro",
+      "tvPath": "Configurări → Telecomenzi și dispozitive → Aplicația Remote și dispozitive",
+      "visionPath": "Configurări → General → Dispozitive la distanță"
+    },
+    "found": "Găsite în rețeaua ta",
+    "showing": "Afișează ecranul de asociere",
+    "pair": "Asociază",
+    "searching": "Se caută în rețeaua ta… Dispozitivul apare aici după ce îi deschizi ecranul de asociere.",
+    "searchingMore": "Se caută în continuare și altele…",
+    "help": {
+      "title": "Nu apare",
+      "screen": "Lasă ecranul de asociere deschis: dispozitivul poate fi găsit doar cât timp îl afișează.",
+      "network": "Aceeași rețea Wi-Fi ca acest computer: nu o rețea pentru oaspeți și fără VPN pe niciuna dintre părți.",
+      "ipv6": "IPv6 activat în router (Apple are nevoie de el pentru asociere).",
+      "macos": "macOS: Configurări sistem → Confidențialitate și securitate → Rețea locală → IPAForge activat.",
+      "windows": "Windows: permite IPAForge în rețelele private când întreabă firewallul."
+    },
+    "failed": "Căutarea în rețeaua ta s-a oprit. Închide această fereastră și deschide-o din nou.",
+    "code": {
+      "title": "Introdu codul de pe {name}",
+      "body": "{name} afișează un cod. Introdu-l aici.",
+      "label": "Cod",
+      "wrong": "Codul nu se potrivește. Verifică codul de pe {name} și încearcă din nou.",
+      "pairing": "Se asociază cu {name}…",
+      "checking": "Se verifică codul…"
+    },
+    "back": "Înapoi",
+    "backToList": "Înapoi la listă",
+    "backoff": {
+      "title": "Prea multe coduri greșite",
+      "wait": "{name} te lasă să încerci din nou peste {seconds, plural, one {# secundă} few {# secunde} other {# de secunde}}.",
+      "later": "{name} nu mai acceptă coduri o vreme. Așteaptă puțin, apoi încearcă din nou."
+    },
+    "closed": {
+      "title": "{name} și-a închis ecranul de asociere",
+      "body": "Codul funcționează doar cât timp ecranul de asociere este deschis. Deschide-l din nou pe {name}:"
+    },
+    "done": {
+      "title": "{name} este asociat",
+      "body": "{name} apare acum pe pagina Dispozitive. Poți închide acum ecranul lui de asociere.",
+      "vision": "Aplicațiile se instalează după ce activezi Modul dezvoltator.",
+      "use": "Folosește {name}",
+      "close": "Închide"
+    },
+    "pairNamed": "Asociază {name}"
+  }
+}

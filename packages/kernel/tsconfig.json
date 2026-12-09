@@ -1,0 +1,11 @@
+{
+  // The editor's project: source and tests together, so every file VS Code opens resolves the @… aliases.
+  // tsconfig.src.json checks the source alone, without test-only types.
+  "extends": "./tsconfig.src.json",
+  "compilerOptions": {
+    // Tests run in Node and may read fixtures from disk.
+    "types": ["node"]
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": []
+}

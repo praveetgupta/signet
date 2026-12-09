@@ -1,0 +1,4 @@
+{
+  "recommendations": ["biomejs.biome", "dbaeumer.vscode-eslint", "vitest.explorer", "TypeScriptTeam.native-preview"],
+  "unwantedRecommendations": ["esbenp.prettier-vscode"]
+}

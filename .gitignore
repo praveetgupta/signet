@@ -1,0 +1,20 @@
+node_modules/
+dist/
+# electron-vite output (apps/desktop)
+out/
+coverage/
+.turbo/
+*.log
+.DS_Store
+# …except inside signer fixtures, where it is deliberate test input (sealed in v1, omitted in v2)
+!fixtures/**/.DS_Store
+# local caches (e.g. downloaded IPAs for opt-in e2e tests)
+.cache/
+
+# Browser tests keep no images: the website's screenshots are made on demand (packages/ui/scripts/website-screenshots.sh)
+packages/ui/src/__screenshots__/
+packages/ui/website-screenshots/
+packages/ui/.vitest/
+
+# Desktop installers (electron-builder)
+apps/desktop/release/

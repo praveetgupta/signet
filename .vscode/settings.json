@@ -1,0 +1,35 @@
+{
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports.biome": "explicit",
+    "source.fixAll.biome": "explicit",
+    "source.fixAll.eslint": "explicit"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
+  "eslint.validate": ["typescript", "typescriptreact"],
+  "typescript.experimental.useTsgo": true,
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "typescript.preferences.importModuleSpecifierEnding": "auto",
+  "files.eol": "\n",
+  // SonarQube for IDE: S4782 calls `field?: T | undefined` redundant, but with exactOptionalPropertyTypes
+  // (tsconfig.base.json) `?` and `| undefined` mean different things, so the rule doesn't apply here.
+  "sonarlint.rules": {
+    "typescript:S4782": { "level": "off" },
+    "javascript:S4782": { "level": "off" }
+  }
+}

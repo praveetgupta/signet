@@ -1,0 +1,322 @@
+// The UI's side of the channel: an EngineClient that mirrors the Engine. Queries are requests; a command starts a
+// run under an id the client picks, so the handle exists (and collects events) before the server acknowledges it.
+
+import type { z } from 'zod'
+
+import {
+  classify,
+  type DeviceWatchEvent,
+  type PairableWatchEvent
+} from '@ipaforge/installer'
+import {
+  compact,
+  IPAForgeError,
+  type LogEntry,
+  type LogLevel,
+  type LogPage,
+  silentLogger,
+  toIPAForgeError
+} from '@ipaforge/kernel'
+import { createRequestTable } from '@rpc/application/client/requests.ts'
+import { createClientRun } from '@rpc/application/client/run.ts'
+import type { ClientRun } from '@rpc/application/client/types.ts'
+import type {
+  EngineClientOptions,
+  MessageHandlers
+} from '@rpc/application/types.ts'
+import { DEFAULT_RPC_CONFIG } from '@rpc/domain/config.ts'
+import { disconnected, invalidMessage } from '@rpc/domain/errors.ts'
+import type { Transport } from '@rpc/domain/ports/transport.ts'
+import { referencedId } from '@rpc/domain/protocol/common.ts'
+import { messageSchema } from '@rpc/domain/protocol/messages.ts'
+import type {
+  CommandCallInput,
+  Message,
+  QueryCallInput,
+  SubscriptionTopic,
+  WireSubscriptionEvent
+} from '@rpc/domain/protocol/types.ts'
+import type {
+  ChosenFolder,
+  ChosenIpa,
+  EngineClient,
+  EngineLogs,
+  RemoteCommandOptions,
+  RemoteRunHandle
+} from '@rpc/domain/types.ts'
+
+/** Aborting the signal cancels the run, like the Engine's `CommandOptions.signal`. */
+const cancelOnAbort = (
+  signal: AbortSignal | undefined,
+  cancel: () => void
+): void => {
+  if (signal?.aborted) {
+    cancel()
+    return
+  }
+  signal?.addEventListener('abort', cancel, { once: true })
+}
+
+export const createEngineClient = (
+  transport: Transport,
+  options: EngineClientOptions = {}
+): EngineClient => {
+  const config = { ...DEFAULT_RPC_CONFIG, ...options.config }
+  const logger = (options.logger ?? silentLogger).child({ scope: 'rpc' })
+  const requests = createRequestTable(transport, config.requestTimeoutMs)
+  const runs = new Map<string, ClientRun<unknown>>()
+  const subscriptions = new Map<
+    string,
+    (event: WireSubscriptionEvent) => void
+  >()
+
+  /** Query results are trusted to have the Engine's types: the envelope is validated, the payload is the Engine's. */
+  const query = <T>(call: QueryCallInput): Promise<T> =>
+    requests.send({ type: 'query', call }) as Promise<T>
+
+  const start = <S>(
+    call: CommandCallInput,
+    options: RemoteCommandOptions = {}
+  ): RemoteRunHandle<S> => {
+    const runId = crypto.randomUUID()
+    const run = createClientRun<S>({ runId, request: requests.send, logger })
+    runs.set(runId, run as ClientRun<unknown>)
+    requests
+      .send(
+        compact({
+          type: 'start' as const,
+          runId,
+          call,
+          resume: options.resume?.id
+        })
+      )
+      .catch((error) => {
+        runs.delete(runId)
+        run.fail(error)
+      })
+    cancelOnAbort(options.signal, run.handle.cancel)
+    return run.handle
+  }
+
+  /** A live feed: events go to `onEvent` until the returned function is called or the channel closes. */
+  const subscribe = (
+    topic: SubscriptionTopic,
+    onEvent: (event: WireSubscriptionEvent) => void
+  ): (() => void) => {
+    const subscriptionId = crypto.randomUUID()
+    const failed = (type: string) => (error: unknown) =>
+      logger.debug('RPC subscription request failed', {
+        subscriptionId,
+        type,
+        code: toIPAForgeError(error).code
+      })
+    subscriptions.set(subscriptionId, onEvent)
+    requests
+      .send({ type: 'subscribe', subscriptionId, topic })
+      .catch(failed('subscribe'))
+    return () => {
+      if (!subscriptions.delete(subscriptionId)) return
+      requests
+        .send({ type: 'unsubscribe', subscriptionId })
+        .catch(failed('unsubscribe'))
+    }
+  }
+
+  const watchDevices = (
+    listener: (event: DeviceWatchEvent) => void
+  ): (() => void) =>
+    subscribe('devices', (event) => {
+      if (event.type !== 'log') listener(compact(event) as DeviceWatchEvent)
+    })
+
+  const watchPairableDevices = (
+    listener: (event: PairableWatchEvent) => void
+  ): (() => void) =>
+    subscribe('pairable', (event) => {
+      if (event.type === 'pairable')
+        listener(compact(event.event) as PairableWatchEvent)
+    })
+
+  /** Nothing here logs: the viewer's own traffic would otherwise fill the log it reads. */
+  const logs: EngineLogs = {
+    page: (query = {}) =>
+      requests.send({ type: 'logs', query }) as Promise<LogPage>,
+    watch: (listener) =>
+      subscribe('logs', (event) => {
+        if (event.type === 'log') listener(compact(event.entry) as LogEntry)
+      }),
+    level: () => requests.send({ type: 'log-level' }) as Promise<LogLevel>,
+    setLevel: async (level) => {
+      await requests.send({ type: 'log-level', level })
+    },
+    write: (record) => {
+      requests.send({ type: 'log', record: compact(record) }).catch(() => {})
+    }
+  }
+
+  const endRun = (runId: string): ClientRun<unknown> | undefined => {
+    const run = runs.get(runId)
+    runs.delete(runId)
+    return run
+  }
+
+  const handlers: MessageHandlers = {
+    response: (message) => requests.resolve(message.id, message.value),
+    error: (message) =>
+      requests.reject(message.id, IPAForgeError.fromJSON(message.error)),
+    'run-event': (message) => runs.get(message.runId)?.event(message.event),
+    'run-result': (message) => endRun(message.runId)?.finish(message.result),
+    'run-error': (message) =>
+      endRun(message.runId)?.fail(IPAForgeError.fromJSON(message.error)),
+    'subscription-event': (message) =>
+      subscriptions.get(message.subscriptionId)?.(message.event)
+  }
+
+  const rejectInvalid = (raw: unknown, issues: z.ZodError): void => {
+    const error = invalidMessage(issues)
+    logger.warn('invalid RPC message', { issues: error.data?.issues })
+    const id = referencedId(raw)
+    if (id !== undefined) requests.reject(id, error)
+  }
+
+  const onMessage = (raw: unknown): void => {
+    const parsed = messageSchema.safeParse(raw)
+    if (!parsed.success) {
+      rejectInvalid(raw, parsed.error)
+      return
+    }
+    ;(handlers[parsed.data.type] as (message: Message) => void)(parsed.data)
+  }
+
+  const onClose = (): void => {
+    requests.close()
+    subscriptions.clear()
+    for (const runId of [...runs.keys()]) endRun(runId)?.fail(disconnected())
+  }
+
+  transport.onMessage(onMessage)
+  transport.onClose(onClose)
+
+  return {
+    listDevices: () => query({ method: 'listDevices', args: [] }),
+    deviceStatus: (udid) => query({ method: 'deviceStatus', args: [udid] }),
+    deviceApps: (udid) => query({ method: 'deviceApps', args: [udid] }),
+    revealDeveloperMode: (udid) =>
+      query({ method: 'revealDeveloperMode', args: [udid] }),
+    systemCheck: () => query({ method: 'systemCheck', args: [] }),
+    pairDevice: (udid) => query({ method: 'pairDevice', args: [udid] }),
+    codePairedDevices: () => query({ method: 'codePairedDevices', args: [] }),
+    forgetCodePaired: (udid) =>
+      query({ method: 'forgetCodePaired', args: [udid] }),
+    listAccounts: () => query({ method: 'listAccounts', args: [] }),
+    canSaveAccounts: () => query({ method: 'canSaveAccounts', args: [] }),
+    listSources: () => query({ method: 'listSources', args: [] }),
+    sourceApps: () => query({ method: 'sourceApps', args: [] }),
+    checkSource: (url) => query({ method: 'checkSource', args: [url] }),
+    addSource: (url) => query({ method: 'addSource', args: [url] }),
+    removeSource: (id) => query({ method: 'removeSource', args: [id] }),
+    setSourceEnabled: (id, enabled) =>
+      query({ method: 'setSourceEnabled', args: [id, enabled] }),
+    refreshSources: (id) => query({ method: 'refreshSources', args: [id] }),
+    anisetteServers: () => query({ method: 'anisetteServers', args: [] }),
+    chooseAnisetteServer: (choice) =>
+      query({ method: 'chooseAnisetteServer', args: [choice] }),
+    addAnisetteServer: (input) =>
+      query({ method: 'addAnisetteServer', args: [input] }),
+    updateAnisetteServer: (address, input) =>
+      query({ method: 'updateAnisetteServer', args: [address, input] }),
+    removeAnisetteServer: (address) =>
+      query({ method: 'removeAnisetteServer', args: [address] }),
+    testAnisetteServer: (address) =>
+      query({ method: 'testAnisetteServer', args: [address] }),
+    updateAnisetteServerList: () =>
+      query({ method: 'updateAnisetteServerList', args: [] }),
+    revokeCertificate: (teamQuery, serialNumber) =>
+      query({ method: 'revokeCertificate', args: [teamQuery, serialNumber] }),
+    deleteAppId: (teamQuery, appIdId) =>
+      query({ method: 'deleteAppId', args: [teamQuery, appIdId] }),
+    appGroups: (teamQuery) => query({ method: 'appGroups', args: [teamQuery] }),
+    registeredDevices: (teamQuery) =>
+      query({ method: 'registeredDevices', args: [teamQuery] }),
+    deviceProfiles: (udid) => query({ method: 'deviceProfiles', args: [udid] }),
+    removeDeviceProfiles: (udid, uuids) =>
+      query({ method: 'removeDeviceProfiles', args: [udid, [...uuids]] }),
+    pairingFiles: ({ udid, teamIds }) =>
+      query({
+        method: 'pairingFiles',
+        args: [{ udid, teamIds: [...teamIds] }]
+      }),
+    placeAppPairing: ({ teamIds, ...input }) =>
+      query({
+        method: 'placeAppPairing',
+        args: [{ ...input, teamIds: [...teamIds] }]
+      }),
+    removeAppPairing: ({ teamIds, ...input }) =>
+      query({
+        method: 'removeAppPairing',
+        args: [{ ...input, teamIds: [...teamIds] }]
+      }),
+    newRemotePairing: ({ udid, teamIds }) =>
+      query({
+        method: 'newRemotePairing',
+        args: [{ udid, teamIds: [...teamIds] }]
+      }),
+    devicePairingFile: (udid) =>
+      query({ method: 'devicePairingFile', args: [udid] }),
+    exportCertificate: (team, password) =>
+      query({ method: 'exportCertificate', args: [team, password] }),
+    importCertificate: (team, p12, password) =>
+      query({
+        method: 'importCertificate',
+        args: [team, new Uint8Array(p12), password]
+      }),
+    installedApps: (installedQuery) =>
+      query({
+        method: 'installedApps',
+        args: [{ ...installedQuery, teamIds: [...installedQuery.teamIds] }]
+      }),
+    removeApp: (input) => query({ method: 'removeApp', args: [input] }),
+    refreshPlan: (planQuery) =>
+      query({
+        method: 'refreshPlan',
+        args: [{ ...planQuery, bundleIds: [...planQuery.bundleIds] }]
+      }),
+    checkSideStore: (sideStoreQuery) =>
+      query({ method: 'checkSideStore', args: [sideStoreQuery] }),
+    signOut: (accountId) => query({ method: 'signOut', args: [accountId] }),
+    listTeams: (accountId) => query({ method: 'listTeams', args: [accountId] }),
+    catalogApps: () => query({ method: 'catalogApps', args: [] }),
+    catalogReleases: (appId) =>
+      query({ method: 'catalogReleases', args: [appId] }),
+    recommendedChannel: (appId, iosVersion) =>
+      query({ method: 'recommendedChannel', args: [appId, iosVersion] }),
+    appIdQuota: (teamQuery) =>
+      query({ method: 'appIdQuota', args: [teamQuery] }),
+    listCertificates: (teamQuery) =>
+      query({ method: 'listCertificates', args: [teamQuery] }),
+    planInstall: (input) => query({ method: 'planInstall', args: [input] }),
+    installSideStore: (input, options) =>
+      start({ command: 'installSideStore', input }, options),
+    installApps: (input, options) =>
+      start({ command: 'installApps', input }, options),
+    refreshApps: (input, options) =>
+      start({ command: 'refreshApps', input }, options),
+    repairSideStore: (input, options) =>
+      start({ command: 'repairSideStore', input }, options),
+    placePairing: (input, options) =>
+      start({ command: 'placePairing', input }, options),
+    signIn: (input, options) => start({ command: 'signIn', input }, options),
+    pairByCode: (input, options) =>
+      start({ command: 'pairByCode', input }, options),
+    watchPairableDevices,
+    watchDevices,
+    classify,
+    logs,
+    chooseIpas: () =>
+      requests.send({ type: 'choose-ipas' }) as Promise<readonly ChosenIpa[]>,
+    chooseSaveFolder: async () =>
+      ((await requests.send({
+        type: 'choose-save-folder'
+      })) as ChosenFolder | null) ?? undefined
+  }
+}
