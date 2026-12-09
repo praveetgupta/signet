@@ -52,6 +52,26 @@ Mirrors are for availability, not for substituting a different build. A mirror m
 
 Signet's catalog infrastructure provides downloads; it does not mean the maintainer endorses every use of an app. Users remain responsible for having the right to install the apps they choose. To report a catalog entry that violates this policy, open a GitHub issue. To report a security problem privately, use [SECURITY.md](../docs/SECURITY.md).
 
+### Current review baseline
+
+License summaries are review aids, not legal advice; the upstream license text controls. Reviewed on 9 December 2026. Every entry below is distributed from the project's own official GitHub release and is checked against a SHA-256 before installation.
+
+| Catalog entry | License review | Principal use |
+|---|---|---|
+| [SideStore](https://github.com/SideStore/SideStore) | AGPLv3 | On-device app store and refresh |
+| [LiveContainer + SideStore](https://github.com/LiveContainer/LiveContainer) | AGPLv3 | SideStore inside one container app |
+| [LiveContainer](https://github.com/LiveContainer/LiveContainer) | AGPLv3 | Runs multiple apps inside one installed container |
+| [Delta](https://github.com/rileytestut/Delta) | AGPLv3 | Classic-console emulator; users supply content they are entitled to use |
+| [PPSSPP](https://github.com/hrydgard/ppsspp) | GPLv2 or later, with BSD-licensed components | PSP emulator; users supply content they are entitled to use |
+| [Aidoku](https://github.com/Aidoku/Aidoku) | GPLv3 | Manga reader; users choose and supply sources |
+| [Code](https://github.com/thebaselab/codeapp) | MIT | Code editor |
+| [Reynard](https://github.com/minh-ton/reynard-browser) | GPLv3, with Firefox/Gecko components under MPLv2 | Web browser |
+| [Fladder](https://github.com/DonutWare/Fladder) | GPLv3 | Client for a user's own Jellyfin server |
+| [iSH](https://github.com/ish-app/ish) | GPLv3/GPLv2 with an App Store distribution exception | Alpine Linux shell |
+| [UTM](https://github.com/utmapp/UTM) | Apache-2.0 | Virtual machines and system emulation |
+| [StikDebug](https://github.com/StikDebug/StikDebug) | AGPLv3 | On-device debugger/JIT enabler |
+| [Feather](https://github.com/khcrysalis/Feather) | GPLv3 | On-device app signer and installer |
+
 ## Changing it
 
 Open a pull request that edits **both** `sources.json` and the built-in copy. CI validates the schema and checks that the two match. Check a change locally with:
