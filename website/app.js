@@ -3,8 +3,62 @@
 const RELEASES_API =
   'https://api.github.com/repos/praveetgupta/signet/releases?per_page=1'
 
+const PLATFORMS = {
+  windows: {
+    suffix: '-win-x64.exe',
+    label: 'Download for Windows'
+  },
+  macArm: {
+    suffix: '-mac-arm64.dmg',
+    label: 'Download for macOS'
+  },
+  macIntel: {
+    suffix: '-mac-x64.dmg',
+    label: 'Download for macOS'
+  },
+  linux: {
+    suffix: '-linux-x86_64.AppImage',
+    label: 'Download for Linux'
+  }
+}
+
 const assetFor = (release, suffix) =>
   release.assets.find((asset) => asset.name.endsWith(suffix))
+
+const macKey = async () => {
+  try {
+    const data = await navigator.userAgentData?.getHighEntropyValues?.([
+      'architecture'
+    ])
+    return data?.architecture === 'x86' ? 'macIntel' : 'macArm'
+  } catch {
+    // Safari does not expose the architecture. Apple silicon is the safer default for a current Mac,
+    // and the Intel card stays directly beside it.
+    return 'macArm'
+  }
+}
+
+const platformKey = async () => {
+  const agent = navigator.userAgent
+  if (agent.includes('Windows')) return 'windows'
+  if (agent.includes('Macintosh') || agent.includes('Mac OS X')) return macKey()
+  if (agent.includes('Linux') && !agent.includes('Android')) return 'linux'
+  return null
+}
+
+const updatePrimaryDownload = async (release) => {
+  const button = document.querySelector('[data-primary-download]')
+  const key = await platformKey()
+  if (!button || !key) return
+
+  const platform = PLATFORMS[key]
+  const asset = assetFor(release, platform.suffix)
+  if (!asset) return
+
+  button.href = asset.browser_download_url
+  button.textContent = platform.label
+  button.setAttribute('aria-label', `${platform.label} — ${asset.name}`)
+}
 
 const updateDownloadLinks = (release) => {
   for (const link of document.querySelectorAll('[data-asset-suffix]')) {
@@ -20,6 +74,13 @@ const updateDownloadLinks = (release) => {
   const version = release.tag_name.replace(/^v/, '')
   for (const element of document.querySelectorAll('[data-release-version]'))
     element.textContent = version
+
+  const checksums = assetFor(release, 'SHA256SUMS.txt')
+  const checksumsLink = document.querySelector('[data-checksums-link]')
+  if (checksums && checksumsLink)
+    checksumsLink.href = checksums.browser_download_url
+
+  updatePrimaryDownload(release)
 }
 
 fetch(RELEASES_API, {
