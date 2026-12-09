@@ -14,9 +14,10 @@ apps/desktop/src-tauri/binaries/      generated target-triple sidecars (never co
 At runtime the shell resolves the engine in this order:
 
 1. `SIGNET_ENGINE_BIN` — explicit development/debug override;
-2. `signet-engine` beside the desktop executable — normal packaged build;
-3. `SIGNET_ENGINE_PYTHON` plus the source checkout — development build;
-4. `python`/`python3` plus the source checkout — contributor fallback.
+2. `SIGNET_ENGINE_PYTHON` plus the source checkout — explicit development interpreter;
+3. `python`/`python3` plus the source checkout when that source tree exists — normal development build;
+4. `signet-engine` beside the desktop executable — normal packaged build;
+5. `python`/`python3` as a last-resort fallback.
 
 ## Local Linux verification
 
