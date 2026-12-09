@@ -799,6 +799,11 @@ h1 {
   letter-spacing: -0.04em;
 }
 
+
+.app-icon-image {
+  object-fit: cover;
+}
+
 .app-row h3 {
   margin: 0;
   font-size: 16px;
@@ -1000,6 +1005,32 @@ h1 {
 
 .switch.on::after {
   transform: translateX(19px);
+}
+
+
+.demo-banner,
+.bridge-error {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.demo-banner {
+  color: var(--text-secondary);
+  border: 1px solid var(--line);
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.bridge-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 32%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
 }
 
 .footer-note {

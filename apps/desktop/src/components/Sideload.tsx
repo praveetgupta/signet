@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { open as openFileDialog } from "@tauri-apps/plugin-dialog";
 import { FileBox, FileUp, PackageOpen, Play, ScanSearch, ShieldAlert, X } from "lucide-react";
 import { cancelEngineRequest, createEngineRequestId, engine, isDesktopRuntime, onFileDrop } from "../lib/engine";
 import type { IpaInspection, ProgressItem } from "../lib/types";
@@ -27,10 +28,7 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
       setDragging(hovering);
       const ipa = paths.find((item) => item.toLowerCase().endsWith(".ipa"));
       if (ipa) {
-        setPath(ipa);
-        setManualPath(ipa);
-        setInspection(null);
-        setError("");
+        choosePackage(ipa);
       }
     }).then((dispose) => {
       unlisten = dispose;
@@ -40,6 +38,26 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
 
   const effectivePath = path || manualPath.trim();
   const fileName = useMemo(() => effectivePath.split(/[\\/]/).pop() || effectivePath, [effectivePath]);
+
+  function choosePackage(selectedPath: string) {
+    setPath(selectedPath);
+    setManualPath(selectedPath);
+    setInspection(null);
+    setError("");
+  }
+
+  async function chooseWithNativeDialog() {
+    try {
+      const selected = await openFileDialog({
+        multiple: false,
+        directory: false,
+        filters: [{ name: "iOS app package", extensions: ["ipa"] }]
+      });
+      if (typeof selected === "string") choosePackage(selected);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    }
+  }
 
   async function inspect() {
     if (!effectivePath) {
@@ -104,19 +122,27 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
       </header>
 
       <div className="grid two">
-        <section className={`dropzone ${dragging ? "dragging" : ""}`}>
-          <input
-            aria-label="Choose an IPA"
-            type="file"
-            accept=".ipa,application/zip"
-            onChange={(event) => {
-              const file = event.currentTarget.files?.[0];
-              if (!file) return;
-              setPath((file as File & { path?: string }).path || file.name);
-              setManualPath((file as File & { path?: string }).path || file.name);
-              setInspection(null);
-            }}
-          />
+        <section
+          className={`dropzone ${dragging ? "dragging" : ""}`}
+          onClick={isDesktopRuntime() ? () => void chooseWithNativeDialog() : undefined}
+          onKeyDown={isDesktopRuntime() ? (event) => {
+            if (event.key === "Enter" || event.key === " ") void chooseWithNativeDialog();
+          } : undefined}
+          role={isDesktopRuntime() ? "button" : undefined}
+          tabIndex={isDesktopRuntime() ? 0 : undefined}
+        >
+          {!isDesktopRuntime() && (
+            <input
+              aria-label="Choose an IPA"
+              type="file"
+              accept=".ipa,application/zip"
+              onChange={(event) => {
+                const file = event.currentTarget.files?.[0];
+                if (!file) return;
+                choosePackage(file.name);
+              }}
+            />
+          )}
           <div>
             <div className="dropzone-icon"><FileUp size={30} /></div>
             <h2>Drop your .ipa here</h2>

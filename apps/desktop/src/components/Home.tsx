@@ -22,6 +22,7 @@ export function Home({ doctor, deviceInfo, account, installs, onNavigate, onRefr
   const expiringSoon = installs.filter((item) => (item.days_left ?? 99) <= 2).length;
   const connected = Boolean(deviceInfo?.UniqueDeviceID || deviceInfo?.SerialNumber || deviceInfo?.DeviceName);
   const doctorWarn = doctor?.overall !== "ok";
+  const deviceServiceReady = doctor?.checks.some((check) => check.name === "Apple Mobile Device Service" && check.status === "ok") ?? false;
 
   return (
     <div className="page">
@@ -82,8 +83,8 @@ export function Home({ doctor, deviceInfo, account, installs, onNavigate, onRefr
                 {connected ? <CheckCircle2 className="check-icon" size={18} /> : <CircleDashed className="check-icon pending" size={18} />}
                 Connect the iPhone and trust this computer.
               </div>
-              <div className={`check-item ${doctor?.checks.some((c) => c.name.toLowerCase().includes("device") && c.status === "ok") ? "done" : ""}`}>
-                {doctor?.checks.some((c) => c.name.toLowerCase().includes("device") && c.status === "ok") ? <CheckCircle2 className="check-icon" size={18} /> : <CircleDashed className="check-icon pending" size={18} />}
+              <div className={`check-item ${deviceServiceReady ? "done" : ""}`}>
+                {deviceServiceReady ? <CheckCircle2 className="check-icon" size={18} /> : <CircleDashed className="check-icon pending" size={18} />}
                 Confirm the platform device service is available.
               </div>
               <div className={`check-item ${account?.authenticated ? "done" : ""}`}>

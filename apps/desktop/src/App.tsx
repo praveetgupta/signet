@@ -6,7 +6,7 @@ import { Library } from "./components/Library";
 import { Settings } from "./components/Settings";
 import { Sidebar } from "./components/Sidebar";
 import { Sideload } from "./components/Sideload";
-import { engine, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateAppleSupportStatus, validateSettings, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
+import { engine, isDesktopRuntime, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateAppleSupportStatus, validateSettings, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
 import type { AccountStatus, AccountsState, AppleSupportStatus, DeviceInfo, SignetSettings, DeviceSummary, DoctorReport, InstallRecord, Page, ProgressItem } from "./lib/types";
 
 async function optional<T>(operation: () => Promise<T>): Promise<T | undefined> {
@@ -29,6 +29,7 @@ export default function App() {
   const [installs, setInstalls] = useState<InstallRecord[]>([]);
   const [progress, setProgress] = useState<ProgressItem[]>([]);
   const [refreshing, setRefreshing] = useState(false);
+  const [bridgeError, setBridgeError] = useState("");
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -42,6 +43,13 @@ export default function App() {
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try {
+      try {
+        await engine(["version"], undefined, { timeoutMs: 15_000 });
+        setBridgeError("");
+      } catch (cause) {
+        setBridgeError(cause instanceof Error ? cause.message : String(cause));
+      }
+
       const [doctorReport, devices, accountStatus, accountList, installList, support, preferenceState] = await Promise.all([
         optional(() => engine<DoctorReport>(["doctor"], undefined, { validate: validateDoctorReport })),
         optional(() => engine<DeviceSummary[]>(["devices"], undefined, { validate: validateDevices })),
@@ -134,6 +142,19 @@ export default function App() {
         onToggleTheme={() => setDark((value) => !value)}
       />
       <main className="main">
+        {!isDesktopRuntime() && (
+          <div className="demo-banner" role="note">
+            Browser demo — device, account, diagnostics, and library entries below are simulated so the interface can be reviewed without an iPhone.
+          </div>
+        )}
+        {bridgeError && (
+          <div className="bridge-error" role="alert">
+            <div>
+              <strong>Signet engine unavailable.</strong> Live state below may be stale. {bridgeError}
+            </div>
+            <button className="button secondary" type="button" onClick={() => void refresh()}>Retry</button>
+          </div>
+        )}
         {page === "home" && <Home doctor={doctor} deviceInfo={deviceInfo} account={account} installs={installs} onNavigate={setPage} onRefresh={refresh} />}
         {page === "sideload" && <Sideload progress={progress} onProgressClear={() => setProgress([])} />}
         {page === "library" && <Library installs={installs} onChanged={refresh} />}

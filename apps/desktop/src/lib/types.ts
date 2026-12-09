@@ -32,6 +32,22 @@ export interface DeviceInfo {
 
 
 
+
+export interface RefreshResult {
+  bundle_id: string;
+  status: string;
+  error?: string;
+  expires_at?: string;
+}
+
+export interface RefreshSummary {
+  status: string;
+  count: number;
+  refreshed: RefreshResult[];
+}
+
+export type AppIcons = Record<string, string>;
+
 export interface SignetSettings {
   auto_refresh: boolean;
   keep_signed: boolean;

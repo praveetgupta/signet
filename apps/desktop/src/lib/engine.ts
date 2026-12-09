@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, DeviceSummary, DoctorReport, SignetSettings, InstallRecord } from "./types";
+import type { AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, RefreshSummary, SignetSettings, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -42,6 +42,9 @@ function mockResponse(args: string[]): unknown {
       ProductVersion: "26.5.1",
       UniqueDeviceID: "00008030-001A2B3C4D5E6F7A"
     };
+  }
+  if (command === "app-icons") {
+    return {};
   }
   if (command === "settings") {
     return { auto_refresh: true, keep_signed: false, prefer_usb: true, redact_diagnostics: true };
@@ -175,6 +178,25 @@ function requireStatus(value: unknown, name: string): void {
 }
 
 
+
+
+export function validateRefreshSummary(value: unknown): RefreshSummary {
+  const summary = requireRecord(value, "refresh summary");
+  if (typeof summary.count !== "number" || !Array.isArray(summary.refreshed)) {
+    throw new Error("Signet engine returned an invalid refresh summary");
+  }
+  return summary as unknown as RefreshSummary;
+}
+
+export function validateAppIcons(value: unknown): AppIcons {
+  const icons = requireRecord(value, "app icons");
+  for (const icon of Object.values(icons)) {
+    if (typeof icon !== "string" || !icon.startsWith("data:image/")) {
+      throw new Error("Signet engine returned an invalid app icon");
+    }
+  }
+  return icons as AppIcons;
+}
 
 export function validateSettings(value: unknown): SignetSettings {
   const settings = requireRecord(value, "settings");

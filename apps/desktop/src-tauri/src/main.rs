@@ -591,6 +591,7 @@ async fn engine_restart(state: State<'_, EngineManager>) -> Result<(), String> {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             app.manage(EngineManager::start(app.handle().clone()));
             Ok(())
