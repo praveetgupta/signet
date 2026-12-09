@@ -30,7 +30,6 @@ from . import (
     doctor,
     gsa,
     ipa,
-    jailbreak,
     livecontainer,
     lockdown,
     pairing,
@@ -588,99 +587,6 @@ def _cmd_livecontainer(args: argparse.Namespace) -> int:
     for guest in guests:
         print(f"      {guest['bundle_id']}")
     return 0
-
-
-_JAILBREAK_ERRORS = (
-    jailbreak.JailbreakError,
-    gsa.GsaError,
-    developer.DeveloperServicesError,
-    signing.SigningError,
-    sideload.SideloadError,
-    device.DeviceError,
-    ValueError,
-)
-
-
-def _jailbreak_advice(args: argparse.Namespace) -> tuple[dict[str, Any], str]:
-    """Evaluate one device and pin its resolved UDID for any following install."""
-    compat = jailbreak.fetch_compat()
-    try:
-        info = device.get_device_info(args.udid)
-    except device.DeviceError:
-        raise
-    except Exception as exc:  # noqa: BLE001 - usbmuxd down, device locked, refused
-        raise jailbreak.JailbreakError(
-            "Couldn't read the device. Connect an iPhone over USB, unlock it and "
-            "trust this computer, then try again."
-        ) from exc
-    resolved_udid = info.get("UniqueDeviceID") or args.udid
-    if not isinstance(resolved_udid, str) or not resolved_udid:
-        raise jailbreak.JailbreakError(
-            "Couldn't identify the connected device. Reconnect it over USB and try again."
-        )
-    advice = jailbreak.advise(
-        info.get("ProductType"),
-        info.get("ProductVersion"),
-        compat,
-        info.get("BuildVersion"),
-    )
-    return advice, resolved_udid
-
-
-def _cmd_jailbreak(args: argparse.Namespace) -> int:
-    """Advise on jailbreak compatibility, or download / install Dopamine.
-
-    With no flags it reads the connected device and reports whether Dopamine fits it.
-    ``--install`` signs and installs Dopamine (downloading the latest IPA unless ``--ipa``
-    is given); ``--download`` only fetches the IPA.
-    """
-    try:
-        if args.download and not args.install:
-            result = jailbreak.download(args.dir, on_progress=_progress_to_stderr())
-            if args.json:
-                _emit(args, result)
-            else:
-                print(f"Downloaded {result['asset_name']} ({result['version']}) to {result['path']}")
-            return 0
-
-        if args.install:
-            advice, resolved_udid = _jailbreak_advice(args)
-            if not advice.get("can_install"):
-                raise jailbreak.JailbreakError(
-                    str(advice.get("summary") or "Dopamine does not support this device.")
-                )
-            result = jailbreak.install(
-                resolved_udid,
-                ipa_path=args.ipa,
-                keep_signed=_keep_signed_preference(args.keep_signed),
-                signed_dir=args.signed_dir,
-                on_progress=_progress_to_stderr(),
-            )
-            if args.json:
-                _emit(args, result)
-            else:
-                print(f"Installed {jailbreak.TOOL['name']} ({result['bundle_id']}).")
-                print(
-                    "Open it on your iPhone to run the jailbreak. Signet will refresh it "
-                    "before its 7-day profile expires."
-                )
-            return 0
-
-        # Default: advise on the connected device. The compatibility list is fetched
-        # live (no bundled fallback), so a network failure here surfaces as an error the
-        # UI answers with a Retry button.
-        advice, _resolved_udid = _jailbreak_advice(args)
-        if args.json:
-            _emit(args, advice)
-        else:
-            print(advice["summary"])
-        return 0
-    except _JAILBREAK_ERRORS as exc:
-        if args.json:
-            _emit(args, {"status": "error", "error": str(exc)})
-        else:
-            print(f"Jailbreak command failed: {exc}")
-        return 1
 
 
 def _cmd_installs(args: argparse.Namespace) -> int:
@@ -1365,7 +1271,6 @@ _HANDLERS = {
     "sideload": _cmd_sideload,
     "pairing": _cmd_pairing,
     "livecontainer": _cmd_livecontainer,
-    "jailbreak": _cmd_jailbreak,
     "installs": _cmd_installs,
     "refresh": _cmd_refresh,
     "settings": _cmd_settings,
@@ -1677,26 +1582,6 @@ def build_parser() -> argparse.ArgumentParser:
     lc_parser.add_argument(
         "--remove", default=None, metavar="BUNDLE_ID",
         help="remove an app from inside LiveContainer",
-    )
-
-    jb_parser = sub.add_parser(
-        "jailbreak", parents=[common, target, signed_output],
-        help="check jailbreak compatibility, or download / install Dopamine",
-    )
-    jb_parser.add_argument(
-        "--install", action="store_true",
-        help="sign + install Dopamine (downloads the latest IPA unless --ipa is given)",
-    )
-    jb_parser.add_argument(
-        "--download", action="store_true", help="download the latest Dopamine IPA only",
-    )
-    jb_parser.add_argument(
-        "--ipa", default=None,
-        help="Dopamine .ipa to install (default: download the latest release)",
-    )
-    jb_parser.add_argument(
-        "--dir", default=None,
-        help="folder for the downloaded IPA (default: the app's downloads folder)",
     )
 
     sub.add_parser("installs", parents=[common], help="list apps Signet has sideloaded (with expiry)")
