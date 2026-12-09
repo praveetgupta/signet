@@ -35,7 +35,8 @@ describe('AppShell', () => {
     await renderApp('/devices')
     const madeWith = await screen.findByText(t('shell.credit.madeWith'))
     const credit = madeWith.closest('footer')
-    expect(credit?.textContent).toContain('© 2026 Dan Motpan')
+    expect(credit?.textContent).toContain('© 2026 Signet contributors')
+    expect(credit?.textContent).toContain('Derived from IPAForge')
   })
 
   it('lists every section in the sidebar, in order', async () => {

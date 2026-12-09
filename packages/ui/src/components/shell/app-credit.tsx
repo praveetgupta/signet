@@ -12,6 +12,7 @@ export const AppCredit = () => {
       <p>
         {t('shell.credit.copyright', { year: COPYRIGHT_YEAR, name: AUTHOR })}
       </p>
+      <p>{t('shell.credit.upstream')}</p>
     </footer>
   )
 }

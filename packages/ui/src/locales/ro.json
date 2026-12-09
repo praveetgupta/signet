@@ -6,8 +6,9 @@
     "skipToContent": "Treci la conținut",
     "navigation": "Secțiuni",
     "credit": {
-      "madeWith": "Făcut cu ❤️ și ☕",
-      "copyright": "© {year} {name}"
+      "madeWith": "Open source · AGPL-3.0",
+      "copyright": "© {year} {name}",
+      "upstream": "Derived from IPAForge"
     }
   },
   "topBar": {

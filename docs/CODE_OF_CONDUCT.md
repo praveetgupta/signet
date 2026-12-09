@@ -11,7 +11,7 @@ In short:
 
 ## Reporting
 
-Report unacceptable behaviour privately to the maintainer, [@SirReaDy](https://github.com/SirReaDy). Use GitHub's "Report content" option on the comment, issue or pull request, or contact the maintainer through their GitHub profile. Reports are handled confidentially.
+Report unacceptable behaviour privately to the maintainer, [@praveetgupta](https://github.com/praveetgupta). Use GitHub's "Report content" option on the comment, issue or pull request, or contact the maintainer through their GitHub profile. Reports are handled confidentially.
 
 ## Enforcement
 

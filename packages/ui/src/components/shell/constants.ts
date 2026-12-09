@@ -1,7 +1,7 @@
 import type { StatusTone } from '@ui/components/shell/types.ts'
 
-/** Who made Signet, as the sidebar's credit names them. */
-export const AUTHOR = 'Dan Motpan'
+/** Who publishes Signet, as the sidebar's credit names them. */
+export const AUTHOR = 'Signet contributors'
 
 /** The year the copyright notice names (the first release's). */
 export const COPYRIGHT_YEAR = '2026'

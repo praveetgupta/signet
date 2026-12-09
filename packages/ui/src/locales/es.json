@@ -6,8 +6,9 @@
     "skipToContent": "Saltar al contenido",
     "navigation": "Secciones",
     "credit": {
-      "madeWith": "Hecho con ❤️ y ☕",
-      "copyright": "© {year} {name}"
+      "madeWith": "Open source · AGPL-3.0",
+      "copyright": "© {year} {name}",
+      "upstream": "Derived from IPAForge"
     }
   },
   "topBar": {

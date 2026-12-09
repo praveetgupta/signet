@@ -6,8 +6,9 @@
     "skipToContent": "Preskočiť na obsah",
     "navigation": "Sekcie",
     "credit": {
-      "madeWith": "Vytvorené s ❤️ a ☕",
-      "copyright": "© {year} {name}"
+      "madeWith": "Open source · AGPL-3.0",
+      "copyright": "© {year} {name}",
+      "upstream": "Derived from IPAForge"
     }
   },
   "topBar": {

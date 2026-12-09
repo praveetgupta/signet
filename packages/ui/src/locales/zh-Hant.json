@@ -6,8 +6,9 @@
     "skipToContent": "跳到主要內容",
     "navigation": "區段",
     "credit": {
-      "madeWith": "以 ❤️ 與 ☕ 打造",
-      "copyright": "© {year} {name}"
+      "madeWith": "Open source · AGPL-3.0",
+      "copyright": "© {year} {name}",
+      "upstream": "Derived from IPAForge"
     }
   },
   "topBar": {

@@ -6,8 +6,9 @@
     "skipToContent": "본문으로 건너뛰기",
     "navigation": "섹션",
     "credit": {
-      "madeWith": "❤️와 ☕로 만들었어요",
-      "copyright": "© {year} {name}"
+      "madeWith": "Open source · AGPL-3.0",
+      "copyright": "© {year} {name}",
+      "upstream": "Derived from IPAForge"
     }
   },
   "topBar": {
