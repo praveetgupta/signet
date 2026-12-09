@@ -1,7 +1,7 @@
 import { fromBase64 } from '@kernel/bytes/base64.ts'
 import { utf8Decode } from '@kernel/bytes/bytes.ts'
 import { ErrorCode } from '@kernel/errors/codes.ts'
-import { SignetError } from '@kernel/errors/ipaforge-error.ts'
+import { SignetError } from '@kernel/errors/signet-error.ts'
 import { DEFAULT_PLIST_LIMITS, type PlistLimits } from '@kernel/plist/limits.ts'
 import { createDict, real } from '@kernel/plist/model.ts'
 import type {

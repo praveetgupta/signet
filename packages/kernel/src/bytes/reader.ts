@@ -1,6 +1,6 @@
 import { utf8DecodeLenient } from '@kernel/bytes/bytes.ts'
 import { ErrorCode } from '@kernel/errors/codes.ts'
-import { SignetError } from '@kernel/errors/ipaforge-error.ts'
+import { SignetError } from '@kernel/errors/signet-error.ts'
 
 /**
  * Bounds-checked sequential reader. Every multi-byte read names its endianness explicitly:

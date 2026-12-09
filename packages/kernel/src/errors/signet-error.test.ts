@@ -5,7 +5,7 @@ import {
   isSignetError,
   SignetError,
   toSignetError
-} from '@kernel/errors/ipaforge-error.ts'
+} from '@kernel/errors/signet-error.ts'
 
 describe('SignetError', () => {
   it('carries code, data and cause', () => {

@@ -13,10 +13,10 @@
 // certificate with an imported IPA, pairing apps) are answered here; an empty answer cancels.
 //
 // Saved between runs (shared with apple-probe):
-// - the anisette (machine) identity: ~/.ipaforge/dev/anisette.json (0600);
-// - accounts, sessions, and each team's certificate with its private key: ~/.ipaforge/dev/secrets.enc, AES-256-GCM
-//   encrypted with a key in your macOS login keychain ("dev.ipaforge.probe"). Elsewhere: kept in memory only;
-// - downloaded IPAs: ~/.ipaforge/dev/downloads; signed IPAs wait in ~/.ipaforge/dev/scratch until installed.
+// - the anisette (machine) identity: ~/.signet/dev/anisette.json (0600);
+// - accounts, sessions, and each team's certificate with its private key: ~/.signet/dev/secrets.enc, AES-256-GCM
+//   encrypted with a key in your macOS login keychain ("dev.signet.probe"). Elsewhere: kept in memory only;
+// - downloaded IPAs: ~/.signet/dev/downloads; signed IPAs wait in ~/.signet/dev/scratch until installed.
 // UDIDs are shortened unless --show-udid is given. Passwords, tokens and keys are never printed.
 // The commands live in src/probes/install/.
 

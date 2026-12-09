@@ -14,7 +14,7 @@ import { createEngineClient, createRpcServer } from '@signet/rpc'
 
 const dirs: string[] = []
 const tempDir = async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'ipaforge-rpc-'))
+  const dir = await mkdtemp(join(tmpdir(), 'signet-rpc-'))
   dirs.push(dir)
   return dir
 }

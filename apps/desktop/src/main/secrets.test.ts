@@ -14,7 +14,7 @@ import { silentLogger, utf8Decode, utf8Encode } from '@signet/kernel'
 
 const dirs: string[] = []
 const tempDir = async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'ipaforge-secrets-'))
+  const dir = await mkdtemp(join(tmpdir(), 'signet-secrets-'))
   dirs.push(dir)
   return dir
 }

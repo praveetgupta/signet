@@ -37,7 +37,7 @@ export type PairingChoice = {
 }
 
 /** Who made a development certificate, from the machine name Apple keeps with it. */
-export type CertificateOrigin = 'ipaforge' | 'sidestore' | 'machine' | 'unknown'
+export type CertificateOrigin = 'signet' | 'sidestore' | 'machine' | 'unknown'
 
 /** The state react-aria hands a pick-list row's class function. */
 export type PickRenderState = {

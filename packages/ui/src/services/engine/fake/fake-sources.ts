@@ -118,7 +118,7 @@ export const createFakeSources = (
   const sidestoreDown = scenario === 'source-offline'
   let entries: Entry[] = [
     {
-      id: 'ipaforge',
+      id: 'signet',
       url: 'https://raw.githubusercontent.com/praveetgupta/signet/main/catalog/sources.json',
       builtin: true,
       enabled: true,
@@ -152,15 +152,15 @@ export const createFakeSources = (
 
   const info = (entry: Entry): SourceInfo => ({
     id: entry.id,
-    kind: entry.id === 'ipaforge' ? 'catalog' : 'altstore',
+    kind: entry.id === 'signet' ? 'catalog' : 'altstore',
     url: entry.url,
     builtin: entry.builtin,
     enabled: entry.enabled,
     name: entry.name,
     appCount:
-      entry.id === 'ipaforge' ? fakeCatalogApps.length : entry.apps.length,
+      entry.id === 'signet' ? fakeCatalogApps.length : entry.apps.length,
     skipped: entry.skipped,
-    ...(entry.id === 'ipaforge' ? {} : { fetchedAt }),
+    ...(entry.id === 'signet' ? {} : { fetchedAt }),
     ...(entry.id === 'sidestore' && sidestoreDown
       ? { error: ErrorCode.AppSourceUnreachable }
       : {})
@@ -199,7 +199,7 @@ export const createFakeSources = (
     listSources: async () => entries.map(info),
     sourceApps: async () =>
       entries
-        .filter((entry) => entry.enabled && entry.id !== 'ipaforge')
+        .filter((entry) => entry.enabled && entry.id !== 'signet')
         .map((entry) => ({
           sourceId: entry.id,
           sourceName: entry.name,

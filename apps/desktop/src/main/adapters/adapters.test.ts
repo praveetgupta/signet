@@ -193,7 +193,7 @@ describe('usbmuxd endpoint', () => {
 
 describe('file source', () => {
   it('streams and slices a file on disk', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'ipaforge-'))
+    const dir = await mkdtemp(join(tmpdir(), 'signet-'))
     try {
       const path = join(dir, 'App.ipa')
       await writeFile(path, '0123456789')
@@ -246,7 +246,7 @@ describe('file secret store', () => {
       '@desktop/main/adapters/memory-secret-store.ts'
     )
     const { stat } = await import('node:fs/promises')
-    const dir = await mkdtemp(join(tmpdir(), 'ipaforge-secrets-'))
+    const dir = await mkdtemp(join(tmpdir(), 'signet-secrets-'))
     try {
       const path = join(dir, 'nested', 'store.json')
       const store = createRoutedSecretStore(
@@ -310,7 +310,7 @@ describe('encrypted file secret store', () => {
       '@desktop/main/adapters/encrypted-file-secret-store.ts'
     )
     const { readFile } = await import('node:fs/promises')
-    const dir = await mkdtemp(join(tmpdir(), 'ipaforge-enc-'))
+    const dir = await mkdtemp(join(tmpdir(), 'signet-enc-'))
     try {
       const key = crypto.getRandomValues(new Uint8Array(32))
       const path = join(dir, 'secrets.enc')
@@ -338,7 +338,7 @@ describe('encrypted file secret store, when the keychain says no', () => {
     const { createEncryptedFileSecretStore } = await import(
       '@desktop/main/adapters/encrypted-file-secret-store.ts'
     )
-    const dir = await mkdtemp(join(tmpdir(), 'ipaforge-enc-'))
+    const dir = await mkdtemp(join(tmpdir(), 'signet-enc-'))
     try {
       const key = crypto.getRandomValues(new Uint8Array(32))
       let asked = 0
@@ -370,7 +370,7 @@ describe('file download store', () => {
       '@desktop/main/adapters/file-download-store.ts'
     )
     const { readdir } = await import('node:fs/promises')
-    const dir = await mkdtemp(join(tmpdir(), 'ipaforge-dl-'))
+    const dir = await mkdtemp(join(tmpdir(), 'signet-dl-'))
     const stream = (text: string) =>
       new ReadableStream<Uint8Array>({
         start: (controller) => {

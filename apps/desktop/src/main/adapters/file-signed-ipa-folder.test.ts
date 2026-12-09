@@ -15,7 +15,7 @@ afterEach(async () => {
 })
 
 const folder = async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'ipaforge-signed-'))
+  const dir = await mkdtemp(join(tmpdir(), 'signet-signed-'))
 
   dirs.push(dir)
 

@@ -9,9 +9,9 @@
 //   pnpm --filter @signet/desktop apple-probe forget      # delete saved accounts, sessions and passwords
 //
 // Saved between runs (so you do not sign in every time):
-// - the anisette (machine) identity: ~/.ipaforge/dev/anisette.json (0600);
-// - accounts and sessions, and a password only if you agree: ~/.ipaforge/dev/secrets.enc, AES-256-GCM encrypted
-//   with a key in your macOS login keychain ("dev.ipaforge.probe"). Elsewhere: kept in memory only.
+// - the anisette (machine) identity: ~/.signet/dev/anisette.json (0600);
+// - accounts and sessions, and a password only if you agree: ~/.signet/dev/secrets.enc, AES-256-GCM encrypted
+//   with a key in your macOS login keychain ("dev.signet.probe"). Elsewhere: kept in memory only.
 // `apple-probe forget` deletes the saved accounts.
 // Passwords are read without echo and never printed or logged; tokens and keys are never printed.
 // The commands live in src/probes/apple/.

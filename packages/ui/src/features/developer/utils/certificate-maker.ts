@@ -16,7 +16,7 @@ export const certificateMaker = (
     machineName: certificate.machineName ?? ''
   })
 
-  return origin === 'ipaforge' && isStoredHere(certificate, storedSerial)
+  return origin === 'signet' && isStoredHere(certificate, storedSerial)
     ? 'thisComputer'
     : origin
 }

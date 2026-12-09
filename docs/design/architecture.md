@@ -25,7 +25,7 @@ Explicit Architecture still pays off here. Each **package is a bounded context**
 ## Folder Structure
 
 ```
-ipaforge/
+signet/
 ├── packages/                       # ── BOUNDED CONTEXTS (pure, platform-agnostic) ──
 │   ├── kernel/                     # shared kernel: SignetError, ports, logger, bytes utils, plist
 │   │   └── src/

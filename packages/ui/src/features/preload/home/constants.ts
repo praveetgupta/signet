@@ -22,7 +22,7 @@ export const pairingCatalogApps: ReadonlySet<string> = new Set([
 export const RECOMMENDED_CATALOG_APP = 'sidestore'
 
 /** The id of Signet's own catalog among the sources. */
-export const CATALOG_SOURCE_ID = 'ipaforge'
+export const CATALOG_SOURCE_ID = 'signet'
 
 /** The source filter's value for "All sources". */
 export const ALL_SOURCES = 'all'

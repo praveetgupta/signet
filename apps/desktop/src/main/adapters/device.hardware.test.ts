@@ -65,11 +65,11 @@ describe.skipIf(!process.env.SIGNET_DEVICE)(
       async () => {
         const afc = await handle.openMedia()
         try {
-          const path = `PublicStaging/ipaforge-${Date.now()}.txt`
+          const path = `PublicStaging/signet-${Date.now()}.txt`
           if (!(await afc.exists('PublicStaging')))
             await afc.mkdir('PublicStaging')
-          await afc.writeFile(path, utf8Encode('ipaforge'))
-          expect(utf8Decode(await afc.readFile(path))).toBe('ipaforge')
+          await afc.writeFile(path, utf8Encode('signet'))
+          expect(utf8Decode(await afc.readFile(path))).toBe('signet')
           await afc.remove(path)
           expect(await afc.exists(path)).toBe(false)
         } finally {

@@ -28,7 +28,7 @@ const timeWrite = async (
   })
   const handle = await manager.open(udid)
   const afc = await handle.openMedia()
-  const path = `${STAGING}/ipaforge-speed-${Date.now()}.bin`
+  const path = `${STAGING}/signet-speed-${Date.now()}.bin`
 
   try {
     if (!(await afc.exists(STAGING))) await afc.mkdir(STAGING)

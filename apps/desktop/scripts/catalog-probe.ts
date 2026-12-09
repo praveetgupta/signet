@@ -76,7 +76,7 @@ const download = async (
 }
 
 const [command = 'resolve', appId, channel] = process.argv.slice(2)
-const cacheDir = await mkdtemp(join(tmpdir(), 'ipaforge-catalog-'))
+const cacheDir = await mkdtemp(join(tmpdir(), 'signet-catalog-'))
 const catalog = createCatalog({
   http: createNodeHttpClient(),
   store: createFileDownloadStore(cacheDir)

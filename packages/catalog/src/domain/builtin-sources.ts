@@ -2,7 +2,7 @@
 // not removed. Ids are stable: they're saved with the user's choices.
 import type { SourceEntry } from '@catalog/domain/types.ts'
 
-export const CATALOG_SOURCE_ID = 'ipaforge'
+export const CATALOG_SOURCE_ID = 'signet'
 
 export const SIDESTORE_SOURCE_ID = 'sidestore'
 

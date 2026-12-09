@@ -19,7 +19,7 @@ const bundleEverything = { externalizeDeps: false }
 
 /** Adds the Content-Security-Policy meta tag: the strict policy in a build, a looser one for the dev server. */
 const contentSecurityPolicy = (): Plugin => ({
-  name: 'ipaforge:content-security-policy',
+  name: 'signet:content-security-policy',
   transformIndexHtml: (_html, context) => [
     {
       tag: 'meta',

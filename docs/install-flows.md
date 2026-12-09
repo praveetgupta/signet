@@ -164,7 +164,7 @@ pnpm --filter @signet/desktop install-probe pairing --yes              # --keep-
 - `plan` writes nothing to Apple or the device. It prints the IPA inspection, whether the device can run the app (`InstallPlan.compatibility`: the code and data the install would stop with, reported without failing the plan), the version already on the device (`installedVersion`, when it is there), the new identity, the App ID budget against what is needed, the free-app slots and the certificate status.
 - The other commands refuse to run without `--yes`. Every command takes `--account <id>` and `--udid <udid>`; `plan`, `sidestore` and `ipa` also take `--team <id>`.
 - Prompts are answered in the terminal; an empty answer declines. On failure the probe prints the `classify()` result.
-- It shares `apple-probe`'s saved data under `~/.ipaforge/dev`. Each team's certificate and key are kept in the encrypted store, IPAs in `downloads/` and signed IPAs in `scratch/` until they are installed.
+- It shares `apple-probe`'s saved data under `~/.signet/dev`. Each team's certificate and key are kept in the encrypted store, IPAs in `downloads/` and signed IPAs in `scratch/` until they are installed.
 
 ## See Also
 

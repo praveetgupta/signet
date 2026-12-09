@@ -6,7 +6,7 @@ import { utf8Decode, utf8Encode } from '@signet/kernel'
 const STAGING = 'PublicStaging'
 
 const roundTrip = async (afc: AfcClient) => {
-  const path = `${STAGING}/ipaforge-probe-${Date.now()}.txt`
+  const path = `${STAGING}/signet-probe-${Date.now()}.txt`
   const text = `written by Signet at ${new Date().toISOString()}`
   console.log(`1. PublicStaging exists: ${await afc.exists(STAGING)}`)
   if (!(await afc.exists(STAGING))) await afc.mkdir(STAGING)

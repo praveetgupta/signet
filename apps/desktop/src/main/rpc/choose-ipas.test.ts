@@ -8,7 +8,7 @@ import { createIpaChooser } from '@desktop/main/rpc/choose-ipas.ts'
 
 describe('createIpaChooser', () => {
   it('opens the dialog for several .ipa files and answers with their paths, names and sizes', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'ipaforge-choose-'))
+    const dir = await mkdtemp(join(tmpdir(), 'signet-choose-'))
     const path = join(dir, 'Game.ipa')
     await writeFile(path, new Uint8Array(42))
     const showOpenDialog = vi.fn(async () => ({

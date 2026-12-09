@@ -4,7 +4,7 @@ export {
   isSignetError,
   SignetError,
   toSignetError
-} from '@kernel/errors/ipaforge-error.ts'
+} from '@kernel/errors/signet-error.ts'
 export type {
   ErrorData,
   SerializedError,

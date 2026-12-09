@@ -92,7 +92,7 @@ describe('app sources', () => {
         enabled
       }))
     ).toEqual([
-      { id: 'ipaforge', kind: 'catalog', builtin: true, enabled: true },
+      { id: 'signet', kind: 'catalog', builtin: true, enabled: true },
       { id: 'sidestore', kind: 'altstore', builtin: true, enabled: true }
     ])
     expect(list[0]?.name).toBe('Signet catalog')
@@ -145,7 +145,7 @@ describe('app sources', () => {
       appCount: 2
     })
     expect((await sources.list()).map((entry) => entry.id)).toEqual([
-      'ipaforge',
+      'signet',
       'sidestore',
       COMMUNITY_URL
     ])
@@ -239,7 +239,7 @@ describe('app sources', () => {
     await sources.remove(COMMUNITY_URL)
     await sources.remove('sidestore')
     expect((await sources.list()).map((entry) => entry.id)).toEqual([
-      'ipaforge',
+      'signet',
       'sidestore'
     ])
   })

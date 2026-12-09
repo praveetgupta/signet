@@ -99,7 +99,7 @@ const timeUpload = async (
   data: Uint8Array
 ): Promise<number> => {
   const afc = await handle.openMedia()
-  const path = `${STAGING}/ipaforge-tunnel-speed-${Date.now()}.bin`
+  const path = `${STAGING}/signet-tunnel-speed-${Date.now()}.bin`
   try {
     if (!(await afc.exists(STAGING))) await afc.mkdir(STAGING)
     const started = performance.now()

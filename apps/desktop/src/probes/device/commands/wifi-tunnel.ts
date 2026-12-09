@@ -41,7 +41,7 @@ export const wifiTunnelCommand =
         const payload = new Uint8Array(megabytes * MIB)
         for (let offset = 0; offset < payload.length; offset += MIB)
           payload.set(data, offset)
-        const path = `${STAGING}/ipaforge-wifi-tunnel-${Date.now()}.bin`
+        const path = `${STAGING}/signet-wifi-tunnel-${Date.now()}.bin`
         try {
           if (!(await afc.exists(STAGING))) await afc.mkdir(STAGING)
           const upload = performance.now()

@@ -11,7 +11,7 @@ const PERMISSION_BITS = 0o777
 const dirs: string[] = []
 
 const tempRoot = async (): Promise<string> => {
-  const dir = await mkdtemp(join(tmpdir(), 'ipaforge-scratch-'))
+  const dir = await mkdtemp(join(tmpdir(), 'signet-scratch-'))
   dirs.push(dir)
   return join(dir, 'scratch')
 }

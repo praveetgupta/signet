@@ -56,9 +56,9 @@ describe('browseEntries', () => {
     const entries = browseEntries(input())
 
     expect(entries.map((entry) => `${entry.sourceId}:${entry.name}`)).toEqual([
-      'ipaforge:SideStore',
-      'ipaforge:LiveContainer',
-      'ipaforge:LiveContainer + SideStore',
+      'signet:SideStore',
+      'signet:LiveContainer',
+      'signet:LiveContainer + SideStore',
       'https://x.com/apps.json:Feather'
     ])
     expect(entries[0]?.also).toEqual(['SideStore Official', 'Community'])

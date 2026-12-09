@@ -3,13 +3,13 @@ import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
 /** Machine names that say which tool made a certificate; anything else named is a computer (usually Xcode). */
 export const certificateOriginPatterns = [
-  ['ipaforge', /signet|ipaforge/i],
+  ['signet', /signet|ipaforge/i],
   ['sidestore', /sidestore|altstore/i]
 ] as const satisfies readonly (readonly [CertificateOrigin, RegExp])[]
 
 /** A certificate's name in the revoke list, by who made it. */
 export const certificateTitleKeys = {
-  ipaforge: 'prompts.revoke.ipaforge',
+  signet: 'prompts.revoke.ipaforge',
   sidestore: 'prompts.revoke.sidestore',
   machine: 'prompts.revoke.machine',
   unknown: 'prompts.revoke.unknown'

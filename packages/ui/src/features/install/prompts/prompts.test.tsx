@@ -24,7 +24,7 @@ describe('certificateOrigin', () => {
   it('tells Signet’s, SideStore’s and AltStore’s from a named computer and an unnamed one', () => {
     const origin = (machineName: string) =>
       certificateOrigin({ serialNumber: '1', machineName })
-    expect(origin('Signet')).toBe('ipaforge')
+    expect(origin('Signet')).toBe('signet')
     expect(origin('SideStore')).toBe('sidestore')
     expect(origin('AltStore')).toBe('sidestore')
     expect(origin('MacBook Pro')).toBe('machine')

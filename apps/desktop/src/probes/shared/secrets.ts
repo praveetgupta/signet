@@ -11,8 +11,8 @@ import { createRoutedSecretStore } from '@desktop/main/adapters/routed-secret-st
 import { macKeychainKey } from '@desktop/main/adapters/secrets/mac-keychain-key.ts'
 import type { SecretStore } from '@signet/kernel'
 
-export const PROBE_DATA_DIR = join(homedir(), '.ipaforge', 'dev')
-const KEYCHAIN_SERVICE = 'dev.ipaforge.probe'
+export const PROBE_DATA_DIR = join(homedir(), '.signet', 'dev')
+const KEYCHAIN_SERVICE = 'dev.signet.probe'
 
 export type ProbeSecrets = {
   readonly secrets: SecretStore

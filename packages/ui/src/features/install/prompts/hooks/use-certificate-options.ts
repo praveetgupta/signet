@@ -35,7 +35,7 @@ export const useCertificateOptions = (
           })
         : undefined,
       warning: warningKey ? t(warningKey) : undefined,
-      isSuggested: origin === 'ipaforge'
+      isSuggested: origin === 'signet'
     }
   })
 
