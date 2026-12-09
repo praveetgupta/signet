@@ -43,12 +43,27 @@ def resource_dir() -> Path:
     return Path(__file__).parent
 
 
+def _data_base(platform: str, os_name: str) -> str:
+    """The platform's per-user data root, before the Signet folder is appended."""
+    override = os.environ.get("LOCALAPPDATA")
+    if override:
+        return override
+    home = os.path.expanduser("~")
+    if platform == "darwin":
+        return os.path.join(home, "Library", "Application Support")
+    if os_name == "nt":
+        return os.path.join(home, "AppData", "Local")
+    return os.environ.get("XDG_DATA_HOME") or os.path.join(home, ".local", "share")
+
+
 def data_dir() -> Path:
-    """Per-user application data directory (created if missing)."""
-    base = os.environ.get("LOCALAPPDATA") or os.path.join(
-        os.path.expanduser("~"), ".local", "share"
-    )
-    path = Path(base) / APP_NAME
+    """Per-user application data directory (created if missing).
+
+    ``LOCALAPPDATA`` remains an escape hatch and is what the test-suite uses. Real
+    macOS users get Application Support, Windows users get AppData/Local, and Linux
+    users get XDG data rather than a macOS or Windows convention leaking across.
+    """
+    path = Path(_data_base(sys.platform, os.name)) / APP_NAME
     path.mkdir(parents=True, exist_ok=True)
     _chmod_private(path)
     return path
