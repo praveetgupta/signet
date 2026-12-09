@@ -141,6 +141,8 @@ jobs:
           merge-multiple: true
       # These are also inside every installer; publishing them separately makes them inspectable and signed.
       - run: cp LICENSE NOTICE THIRD_PARTY_NOTICES.md dist/
+      - name: The installer set is complete
+        run: node scripts/check-release-files.mjs dist "$(node -p "require('./apps/desktop/package.json').version")"
       - name: Checksums
         working-directory: dist
         run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
