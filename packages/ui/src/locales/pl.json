@@ -1494,7 +1494,7 @@
       "updates": "Aktualizuje {from} → {to} · zachowuje dane",
       "new": "Nowa na urządzeniu",
       "pairing": "Dostaje plik parowania i certyfikat",
-      "fromCatalog": "Z katalogu · Stabilny",
+      "fromCatalog": "Z katalogu · {channel}",
       "remove": "Usuń {name}",
       "cannot": "Nie można zainstalować.",
       "fromSource": "Z {name}",

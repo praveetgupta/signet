@@ -1494,7 +1494,7 @@
       "updates": "Actualitza {from} → {to} · conserva les dades",
       "new": "Nova al dispositiu",
       "pairing": "Rep el fitxer d’aparellament i el certificat",
-      "fromCatalog": "Del catàleg · Estable",
+      "fromCatalog": "Del catàleg · {channel}",
       "remove": "Elimina {name}",
       "cannot": "No es pot instal·lar.",
       "fromSource": "De {name}",

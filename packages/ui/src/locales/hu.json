@@ -1494,7 +1494,7 @@
       "updates": "Frissíti: {from} → {to} · megtartja az adatait",
       "new": "Új az eszközön",
       "pairing": "Megkapja a párosítási fájlt és a tanúsítványt",
-      "fromCatalog": "A katalógusból · Stabil",
+      "fromCatalog": "A katalógusból · {channel}",
       "remove": "{name} eltávolítása",
       "cannot": "Nem telepíthető.",
       "fromSource": "Forrás: {name}",

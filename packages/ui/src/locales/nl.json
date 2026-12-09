@@ -1494,7 +1494,7 @@
       "updates": "Werkt {from} → {to} bij · behoudt zijn gegevens",
       "new": "Nieuw op het apparaat",
       "pairing": "Krijgt het koppelbestand en certificaat",
-      "fromCatalog": "Uit de catalogus · Stabiel",
+      "fromCatalog": "Uit de catalogus · {channel}",
       "remove": "{name} verwijderen",
       "cannot": "Kan niet worden geïnstalleerd.",
       "fromSource": "Van {name}",

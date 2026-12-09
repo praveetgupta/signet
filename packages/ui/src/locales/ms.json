@@ -1494,7 +1494,7 @@
       "updates": "Mengemas kini {from} → {to} · mengekalkan datanya",
       "new": "Baharu pada peranti",
       "pairing": "Mendapat fail pemasangan dan sijil",
-      "fromCatalog": "Daripada katalog · Stabil",
+      "fromCatalog": "Daripada katalog · {channel}",
       "remove": "Buang {name}",
       "cannot": "Tidak dapat dipasang.",
       "fromSource": "Daripada {name}",

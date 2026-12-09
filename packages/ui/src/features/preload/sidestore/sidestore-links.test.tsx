@@ -4,8 +4,10 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
+import { ErrorCode, SignetError } from '@signet/kernel'
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
+import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 
 type User = ReturnType<typeof userEvent.setup>
 
@@ -226,6 +228,33 @@ describe('SideStore links', () => {
 
     expect(
       await within(details).findByText(t('preload.detail.inList'))
+    ).toBeDefined()
+  })
+
+  it('says when GitHub is limiting catalog release lookups', async () => {
+    const user = userEvent.setup()
+    const engine = createFakeEngineClient({
+      overrides: {
+        catalogReleases: async () => {
+          throw new SignetError(ErrorCode.GithubRateLimited)
+        }
+      }
+    })
+
+    await renderApp('/preload', { engine })
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.browse.details', { name: 'SideStore' })
+      })
+    )
+
+    const details = await screen.findByRole('dialog')
+
+    expect(
+      within(details).getByText(t('errors.catalog.rate_limited.title'))
+    ).toBeDefined()
+    expect(
+      within(details).getByText(t('errors.catalog.rate_limited.body'))
     ).toBeDefined()
   })
 })

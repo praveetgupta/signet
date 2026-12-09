@@ -1494,7 +1494,7 @@
       "updates": "{from} → {to} अपडेट करता है · डेटा बना रहता है",
       "new": "डिवाइस पर नया",
       "pairing": "पेयरिंग फ़ाइल और सर्टिफ़िकेट पाता है",
-      "fromCatalog": "कैटलॉग से · Stable",
+      "fromCatalog": "कैटलॉग से · {channel}",
       "remove": "{name} हटाएँ",
       "cannot": "इंस्टॉल नहीं हो सकता।",
       "fromSource": "{name} से",

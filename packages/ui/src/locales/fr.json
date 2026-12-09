@@ -1494,7 +1494,7 @@
       "updates": "Met à jour {from} → {to} · garde ses données",
       "new": "Nouvelle sur l’appareil",
       "pairing": "Reçoit le fichier d’association et le certificat",
-      "fromCatalog": "Depuis le catalogue · Stable",
+      "fromCatalog": "Depuis le catalogue · {channel}",
       "remove": "Supprimer {name}",
       "cannot": "Ne peut pas être installée.",
       "fromSource": "Depuis {name}",

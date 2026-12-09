@@ -1494,7 +1494,7 @@
       "updates": "Päivittää {from} → {to} · säilyttää tietonsa",
       "new": "Uusi laitteella",
       "pairing": "Saa pariliitostiedoston ja varmenteen",
-      "fromCatalog": "Katalogista · Vakaa",
+      "fromCatalog": "Katalogista · {channel}",
       "remove": "Poista {name}",
       "cannot": "Ei voi asentaa.",
       "fromSource": "Lähde: {name}",

@@ -1494,7 +1494,7 @@
       "updates": "Cập nhật {from} → {to} · giữ nguyên dữ liệu",
       "new": "Mới trên thiết bị",
       "pairing": "Nhận tệp ghép nối và chứng chỉ",
-      "fromCatalog": "Từ danh mục · Ổn định",
+      "fromCatalog": "Từ danh mục · {channel}",
       "remove": "Xóa {name}",
       "cannot": "Không thể cài đặt.",
       "fromSource": "Từ {name}",

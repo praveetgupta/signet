@@ -1494,7 +1494,7 @@
       "updates": "يحدّث {from} ← {to} · ويحتفظ ببياناته",
       "new": "جديد على الجهاز",
       "pairing": "يحصل على ملف الإقران والشهادة",
-      "fromCatalog": "من الكتالوج · مستقرة",
+      "fromCatalog": "من الكتالوج · {channel}",
       "remove": "إزالة {name}",
       "cannot": "لا يمكن تثبيته.",
       "fromSource": "من {name}",

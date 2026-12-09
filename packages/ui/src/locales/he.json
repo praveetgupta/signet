@@ -1494,7 +1494,7 @@
       "updates": "מעדכן {from} ← {to} · שומר את הנתונים שלה",
       "new": "חדשה במכשיר",
       "pairing": "מקבלת את קובץ הצימוד ואת התעודה",
-      "fromCatalog": "מהקטלוג · יציב",
+      "fromCatalog": "מהקטלוג · {channel}",
       "remove": "הסרת {name}",
       "cannot": "אי אפשר להתקין.",
       "fromSource": "מ-{name}",

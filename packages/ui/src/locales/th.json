@@ -1494,7 +1494,7 @@
       "updates": "อัปเดต {from} → {to} · คงข้อมูลไว้",
       "new": "ใหม่บนอุปกรณ์",
       "pairing": "รับไฟล์จับคู่และใบรับรอง",
-      "fromCatalog": "จากแค็ตตาล็อก · เสถียร",
+      "fromCatalog": "จากแค็ตตาล็อก · {channel}",
       "remove": "ลบ {name}",
       "cannot": "ติดตั้งไม่ได้",
       "fromSource": "จาก {name}",

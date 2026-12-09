@@ -1494,7 +1494,7 @@
       "updates": "اپ ڈیٹ {from} → {to} · ڈیٹا برقرار رہتا ہے",
       "new": "ڈیوائس پر نئی",
       "pairing": "پیئرنگ فائل اور سرٹیفکیٹ ملتا ہے",
-      "fromCatalog": "کیٹلاگ سے · مستحکم",
+      "fromCatalog": "کیٹلاگ سے · {channel}",
       "remove": "{name} ہٹائیں",
       "cannot": "انسٹال نہیں ہو سکتی۔",
       "fromSource": "{name} سے",

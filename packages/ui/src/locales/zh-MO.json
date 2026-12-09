@@ -1494,7 +1494,7 @@
       "updates": "更新 {from} → {to} · 保留其資料",
       "new": "裝置上的新增項目",
       "pairing": "取得配對檔案和憑證",
-      "fromCatalog": "來自目錄 · 穩定版",
+      "fromCatalog": "來自目錄 · {channel}",
       "remove": "移除 {name}",
       "cannot": "無法安裝。",
       "fromSource": "來自 {name}",

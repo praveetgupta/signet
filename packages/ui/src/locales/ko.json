@@ -1494,7 +1494,7 @@
       "updates": "{from} → {to} 업데이트 · 데이터 유지",
       "new": "기기에 새로 설치",
       "pairing": "페어링 파일과 인증서를 받아요",
-      "fromCatalog": "카탈로그에서 · 안정",
+      "fromCatalog": "카탈로그에서 · {channel}",
       "remove": "{name} 제거",
       "cannot": "설치할 수 없어요.",
       "fromSource": "{name}에서",

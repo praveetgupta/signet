@@ -13,6 +13,7 @@ const parse = (value: string): URL | undefined => {
 
 /** Why a link can't be used: not a link, not https, or not to an .ipa file. Undefined when it can. */
 export const linkProblem = (value: string): TranslationKey | undefined => {
+  if (!value.trim()) return 'preload.link.required'
   const url = parse(value)
   if (!url) return 'preload.link.invalid'
   if (url.protocol !== HTTPS) return 'preload.link.httpsOnly'

@@ -2,7 +2,7 @@
 // date. Each channel is looked up on its own (GitHub releases), so one that can't be read leaves the others.
 import type { InstallerDeps } from '@installer/types.ts'
 import type { Channel, ResolvedRelease } from '@signet/catalog'
-import { compact } from '@signet/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 export type CatalogRelease = {
   readonly channel: Channel
@@ -32,13 +32,24 @@ export const catalogReleases = async (
   )
   const channels = CHANNELS.filter((channel) => app?.channels[channel])
   const releases: CatalogRelease[] = []
+  const failures: unknown[] = []
 
   for (const channel of channels)
     try {
       releases.push(releaseOf(await deps.catalog.resolve(appId, channel)))
-    } catch {
+    } catch (error) {
       // That channel can't be read now (offline, rate-limited): the details show the others.
+      failures.push(error)
     }
+
+  if (releases.length === 0 && failures.length > 0) {
+    const rateLimited = failures.find(
+      (error) =>
+        error instanceof SignetError &&
+        error.code === ErrorCode.GithubRateLimited
+    )
+    throw rateLimited ?? failures[0]
+  }
 
   return releases
 }

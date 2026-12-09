@@ -1494,7 +1494,7 @@
       "updates": "Güncellenir {from} → {to} · verilerini korur",
       "new": "Cihazda yeni",
       "pairing": "Eşleştirme dosyasını ve sertifikayı alır",
-      "fromCatalog": "Katalogdan · Kararlı",
+      "fromCatalog": "Katalogdan · {channel}",
       "remove": "{name} kaldır",
       "cannot": "Yüklenemez.",
       "fromSource": "Kaynak: {name}",

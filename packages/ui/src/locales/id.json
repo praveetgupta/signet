@@ -1494,7 +1494,7 @@
       "updates": "Memperbarui {from} → {to} · datanya tetap ada",
       "new": "Baru di perangkat",
       "pairing": "Mendapat file pairing dan sertifikat",
-      "fromCatalog": "Dari katalog · Stabil",
+      "fromCatalog": "Dari katalog · {channel}",
       "remove": "Hapus {name}",
       "cannot": "Tidak bisa dipasang.",
       "fromSource": "Dari {name}",

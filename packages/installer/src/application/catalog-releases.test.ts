@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { createHarness } from '@installer/__tests__/harness.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const release = { github: { owner: 'example', repo: 'app' }, asset: 'App.ipa' }
 
@@ -31,5 +32,69 @@ describe('catalogReleases', () => {
       })
     ])
     expect(harness.catalog.calls.resolved).toEqual(['stikdebug:stable'])
+  })
+
+  it('keeps a channel that answers when another fails', async () => {
+    const harness = createHarness()
+    Object.assign(harness.catalog.catalog, {
+      manifest: async () => ({
+        version: 1,
+        apps: [
+          {
+            id: 'sidestore',
+            name: 'SideStore',
+            bundleId: 'com.SideStore.SideStore',
+            kind: 'sidestore',
+            channels: { stable: release, nightly: release }
+          }
+        ]
+      }),
+      resolve: async (appId: string, channel: 'stable' | 'nightly') => {
+        if (channel === 'nightly') throw new Error('offline')
+        return {
+          appId,
+          channel,
+          version: '1.0',
+          url: 'https://example.com/a.ipa',
+          fileName: 'SideStore.ipa',
+          sha256: 'a'.repeat(64),
+          from: 'primary'
+        }
+      }
+    })
+
+    expect(await harness.engine.catalogReleases('sidestore')).toEqual([
+      expect.objectContaining({ channel: 'stable', version: '1.0' })
+    ])
+  })
+
+  it('throws the failure when no channel can be read', async () => {
+    const harness = createHarness()
+    const rateLimited = new SignetError(ErrorCode.GithubRateLimited)
+    Object.assign(harness.catalog.catalog, {
+      manifest: async () => ({
+        version: 1,
+        apps: [
+          {
+            id: 'sidestore',
+            name: 'SideStore',
+            bundleId: 'com.SideStore.SideStore',
+            kind: 'sidestore',
+            channels: { stable: release, nightly: release }
+          }
+        ]
+      }),
+      resolve: async (
+        _appId: string,
+        channel: 'stable' | 'nightly'
+      ): Promise<never> => {
+        if (channel === 'stable') throw new Error('offline')
+        throw rateLimited
+      }
+    })
+
+    await expect(harness.engine.catalogReleases('sidestore')).rejects.toBe(
+      rateLimited
+    )
   })
 })

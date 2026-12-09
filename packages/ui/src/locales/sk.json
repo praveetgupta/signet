@@ -1494,7 +1494,7 @@
       "updates": "Aktualizuje {from} → {to} · zachová jej údaje",
       "new": "Nové v zariadení",
       "pairing": "Dostane súbor párovania a certifikát",
-      "fromCatalog": "Z katalógu · Stabilný",
+      "fromCatalog": "Z katalógu · {channel}",
       "remove": "Odstrániť {name}",
       "cannot": "Nedá sa nainštalovať.",
       "fromSource": "Zo zdroja {name}",

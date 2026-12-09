@@ -1494,7 +1494,7 @@
       "updates": "Atualiza {from} → {to} · mantém os seus dados",
       "new": "Nova no dispositivo",
       "pairing": "Recebe o ficheiro de emparelhamento e o certificado",
-      "fromCatalog": "Do catálogo · Estável",
+      "fromCatalog": "Do catálogo · {channel}",
       "remove": "Remover {name}",
       "cannot": "Não pode ser instalada.",
       "fromSource": "De {name}",

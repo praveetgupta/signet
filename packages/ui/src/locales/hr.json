@@ -1494,7 +1494,7 @@
       "updates": "Ažurira {from} → {to} · zadržava podatke",
       "new": "Novo na uređaju",
       "pairing": "Dobiva datoteku za uparivanje i certifikat",
-      "fromCatalog": "Iz kataloga · Stabilna",
+      "fromCatalog": "Iz kataloga · {channel}",
       "remove": "Ukloni {name}",
       "cannot": "Ne može se instalirati.",
       "fromSource": "Iz izvora {name}",

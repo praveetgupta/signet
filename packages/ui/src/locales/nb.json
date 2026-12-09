@@ -1494,7 +1494,7 @@
       "updates": "Oppdaterer {from} → {to} · beholder dataene",
       "new": "Ny på enheten",
       "pairing": "Får paringsfilen og sertifikatet",
-      "fromCatalog": "Fra katalogen · Stabil",
+      "fromCatalog": "Fra katalogen · {channel}",
       "remove": "Fjern {name}",
       "cannot": "Kan ikke installeres.",
       "fromSource": "Fra {name}",

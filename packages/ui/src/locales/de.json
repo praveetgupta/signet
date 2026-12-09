@@ -1494,7 +1494,7 @@
       "updates": "Aktualisiert {from} → {to} · behält ihre Daten",
       "new": "Neu auf dem Gerät",
       "pairing": "Erhält die Kopplungsdatei und das Zertifikat",
-      "fromCatalog": "Aus dem Katalog · Stabil",
+      "fromCatalog": "Aus dem Katalog · {channel}",
       "remove": "{name} entfernen",
       "cannot": "Kann nicht installiert werden.",
       "fromSource": "Aus {name}",

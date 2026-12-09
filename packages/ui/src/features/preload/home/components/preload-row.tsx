@@ -26,7 +26,14 @@ export const PreloadRow = ({ row, onRemove, onSave }: PreloadRowProps) => {
   const from = sourceLine(
     item,
     {
-      catalog: t('preload.row.fromCatalog'),
+      catalog: (channel) =>
+        t('preload.row.fromCatalog', {
+          channel: t(
+            channel === 'nightly'
+              ? 'install.channel.nightly'
+              : 'install.channel.stable'
+          )
+        }),
       source: (name) => t('preload.row.fromSource', { name })
     },
     fileSize

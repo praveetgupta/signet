@@ -1494,7 +1494,7 @@
       "updates": "{from} → {to}にアップデート · データは保持",
       "new": "デバイスに新規",
       "pairing": "ペアリングファイルと証明書を受け取ります",
-      "fromCatalog": "カタログから · 安定版",
+      "fromCatalog": "カタログから · {channel}",
       "remove": "{name}を削除",
       "cannot": "インストールできません。",
       "fromSource": "{name}から",

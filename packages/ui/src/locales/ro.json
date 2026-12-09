@@ -1494,7 +1494,7 @@
       "updates": "Actualizare {from} → {to} · datele se păstrează",
       "new": "Nouă pe dispozitiv",
       "pairing": "Primește fișierul de asociere și certificatul",
-      "fromCatalog": "Din catalog · Stabil",
+      "fromCatalog": "Din catalog · {channel}",
       "remove": "Elimină {name}",
       "cannot": "Nu poate fi instalată.",
       "fromSource": "Din {name}",

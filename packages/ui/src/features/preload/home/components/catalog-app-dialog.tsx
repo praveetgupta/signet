@@ -1,6 +1,7 @@
 import { Button, Modal, Spinner } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
+import { toSignetError } from '@signet/kernel'
 import { SourceAppDialog } from '@ui/features/preload/home/components/source-app-dialog.tsx'
 import {
   catalogDescriptionKeys,
@@ -10,6 +11,7 @@ import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
 import { catalogEntry } from '@ui/features/preload/home/utils/catalog-entry.ts'
 import { useCatalogReleases } from '@ui/hooks/queries/use-catalog-releases.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
+import { errorBodyKey, errorTitleKey } from '@ui/i18n/required-keys.ts'
 import type { Channel, SourceAppVersion } from '@ui/services/engine/types.ts'
 
 type CatalogAppDialogProps = {
@@ -36,6 +38,27 @@ export const CatalogAppDialog = ({
   const descriptionKey = catalogDescriptionKeys[appId]
   const onOpenChange = (isOpen: boolean) => {
     if (!isOpen) onClose()
+  }
+  const failure = releases.error ? toSignetError(releases.error) : undefined
+  const releaseState = () => {
+    if (releases.isPending)
+      return (
+        <p className="flex items-center gap-2 text-muted text-sm">
+          <Spinner size="sm" />
+          {t('preload.detail.loadingReleases')}
+        </p>
+      )
+    if (failure)
+      return (
+        <div className="flex flex-col gap-1.5">
+          <p className="font-medium text-sm">
+            {t(errorTitleKey(failure.code))}
+          </p>
+          <p className="text-muted text-sm">{t(errorBodyKey(failure.code))}</p>
+        </div>
+      )
+
+    return <p className="text-sm">{t('preload.detail.noReleases')}</p>
   }
 
   if (releases.data && releases.data.length > 0) {
@@ -72,16 +95,7 @@ export const CatalogAppDialog = ({
             <Modal.Header>
               <Modal.Heading>{entry.name}</Modal.Heading>
             </Modal.Header>
-            <Modal.Body>
-              {releases.isPending ? (
-                <p className="flex items-center gap-2 text-muted text-sm">
-                  <Spinner size="sm" />
-                  {t('preload.detail.loadingReleases')}
-                </p>
-              ) : (
-                <p className="text-sm">{t('preload.detail.noReleases')}</p>
-              )}
-            </Modal.Body>
+            <Modal.Body>{releaseState()}</Modal.Body>
             <Modal.Footer className="flex justify-end">
               <Button variant="tertiary" onPress={onClose}>
                 {t('preload.detail.close')}

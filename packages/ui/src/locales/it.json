@@ -1494,7 +1494,7 @@
       "updates": "Aggiorna {from} → {to} · ne conserva i dati",
       "new": "Nuova sul dispositivo",
       "pairing": "Riceve il file di associazione e il certificato",
-      "fromCatalog": "Dal catalogo · Stabile",
+      "fromCatalog": "Dal catalogo · {channel}",
       "remove": "Rimuovi {name}",
       "cannot": "Non può essere installata.",
       "fromSource": "Da {name}",

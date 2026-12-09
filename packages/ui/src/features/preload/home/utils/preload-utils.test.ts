@@ -11,6 +11,7 @@ import {
 import { itemFromFile } from '@ui/features/preload/home/utils/item-from-file.ts'
 import { preloadTotals } from '@ui/features/preload/home/utils/preload-totals.ts'
 import { rowOf } from '@ui/features/preload/home/utils/row-of.ts'
+import { sourceLine } from '@ui/features/preload/home/utils/source-line.ts'
 import type { InstallPlan } from '@ui/services/engine/types.ts'
 
 const item = {
@@ -134,6 +135,7 @@ describe('links and files', () => {
     expect(linkProblem('http://example.com/a.ipa')).toBe(
       'preload.link.httpsOnly'
     )
+    expect(linkProblem('')).toBe('preload.link.required')
     expect(linkProblem('not a link')).toBe('preload.link.invalid')
     expect(linkProblem('https://example.com/AltStore/apps.json')).toBe(
       'preload.link.notIpa'
@@ -164,5 +166,21 @@ describe('links and files', () => {
     expect(itemFromFile({ name: 'a.ipa', size: 1 }, undefined).refused).toBe(
       'unreadable'
     )
+  })
+
+  it('names the catalog channel a row came from', () => {
+    expect(
+      sourceLine(
+        {
+          ...item,
+          source: { kind: 'catalog', appId: 'sidestore', channel: 'nightly' }
+        },
+        {
+          catalog: (channel) => `catalog ${channel}`,
+          source: (name) => name
+        },
+        (bytes) => `${bytes}`
+      )
+    ).toBe('catalog nightly')
   })
 })

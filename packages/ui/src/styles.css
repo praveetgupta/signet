@@ -27,6 +27,13 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Disabled actions must read as unavailable at a glance, not as a second primary action. */
+  .button:disabled,
+  .button[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
   /* HeroUI's default soft success foreground is slightly too light on tinted light surfaces. */
   .light {
     --success-soft-foreground: color-mix(in oklab, var(--success) 65%, var(--foreground) 70%);
