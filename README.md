@@ -28,7 +28,7 @@ Visit the [Signet website](https://praveetgupta.github.io/signet/) for the produ
 
 ## Privacy
 
-Signet has no analytics, tracking, advertising, crash-reporting service, or Signet account. Credentials and device data stay on your computer except for the Apple, catalog, update, anisette, and app-source services needed for the action you choose. Read the full [privacy notice](docs/privacy.md) and the maintainer [security review](docs/security-review.md).
+Signet has no analytics, tracking, advertising, crash-reporting service, or Signet account. Credentials and device data stay on your computer except for the Apple, catalog, update, anisette, and app-source services needed for the action you choose. Read the full [privacy notice](docs/privacy.md), [code signing policy](docs/code-signing-policy.md), and maintainer [security review](docs/security-review.md).
 
 ## Legal and platform boundaries
 
