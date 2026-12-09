@@ -44,7 +44,7 @@ export function Home({ doctor, deviceInfo, account, installs, onNavigate, onRefr
         </div>
       </header>
 
-      <div className="grid two">
+      <div className="home-layout">
         <section className="card hero-card">
           <div className="hero-device">
             <div className="hero-copy">

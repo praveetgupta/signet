@@ -13,8 +13,8 @@
     "windows": [
       {
         "title": "Signet",
-        "width": 1180,
-        "height": 780,
+        "width": 1280,
+        "height": 840,
         "minWidth": 860,
         "minHeight": 620,
         "resizable": true,
