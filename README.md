@@ -11,6 +11,10 @@ Signet is built for Windows and macOS first, with Linux support as well. It uses
 
 > **Status:** alpha foundation. Signet is a license-compliant hard fork of [IPAForge](https://github.com/IPAForge/ipaforge), keeping its proven engine and feature depth while evolving the product identity, onboarding, visual design, catalog, release process, and support model. Real-device validation for the Signet fork remains ongoing and will be documented honestly.
 
+## Download
+
+Get the latest alpha from [GitHub Releases](https://github.com/praveetgupta/signet/releases). Windows users should choose the `.exe` installer, macOS users the `.dmg` for their Mac architecture, and Linux users the `.AppImage` or native package.
+
 ## What it does
 
 - Installs SideStore, LiveContainer, iSH, UTM, other catalog apps, local `.ipa` files, and direct `.ipa` download links with a free or paid Apple ID.

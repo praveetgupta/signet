@@ -37,7 +37,7 @@ jobs:
           # verbose engine logs when a run is re-run with debug logging enabled
           LOG_LEVEL: ${{ runner.debug == '1' && 'debug' || 'info' }}
 
-  # The Electron shell (main, preload, renderer) must build on every OS. Packaging comes in Phase 9.
+  # The Electron shell (main, preload, renderer) must build on every OS. Installer packaging is exercised by the release workflow.
   # Electron 44 fetches its binary on first launch, not on install, and the build never launches it.
   desktop-build:
     name: desktop build (${{ matrix.os }})
