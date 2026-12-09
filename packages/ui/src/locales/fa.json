@@ -85,8 +85,7 @@
         "description": "برنامه‌ها را خودش روی دستگاه تازه‌سازی و نصب می‌کند. ۲ App ID مصرف می‌کند."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "برنامه‌های زیادی را درون یک برنامه اجرا می‌کند و از محدودیت ۳ برنامه فراتر می‌رود. ۵ App ID مصرف می‌کند."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "افزودن",
       "sidestore": "برنامه‌ها را خودش روی دستگاه تازه‌سازی و نصب می‌کند.",
       "livecontainerSidestore": "LiveContainer همراه با SideStore درون آن.",
-      "livecontainer": "برنامه‌های زیادی را درون یک برنامه اجرا می‌کند و از محدودیت ۳ برنامه فراتر می‌رود.",
       "stikdebug": "JIT را برای برنامه‌هایی که به آن نیاز دارند روی دستگاه روشن می‌کند.",
       "feather": "برنامه‌ها را با گواهی شما روی دستگاه امضا و نصب می‌کند.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

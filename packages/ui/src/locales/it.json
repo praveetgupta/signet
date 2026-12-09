@@ -85,8 +85,7 @@
         "description": "Rinnova e installa le app direttamente sul dispositivo. Usa 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Esegue molte app dentro una sola, oltre il limite di 3 app. Usa 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Aggiungi",
       "sidestore": "Rinnova e installa le app direttamente sul dispositivo.",
       "livecontainerSidestore": "LiveContainer con SideStore al suo interno.",
-      "livecontainer": "Esegue molte app dentro una sola, oltre il limite di 3 app.",
       "stikdebug": "Attiva il JIT, sul dispositivo, per le app che ne hanno bisogno.",
       "feather": "Firma e installa app sul dispositivo con il tuo certificato.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

@@ -85,8 +85,7 @@
         "description": "デバイス上でアプリのリフレッシュとインストールを自動で行います。App IDを2つ使います。"
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "1つのアプリの中で多数のアプリを動かせるため、3個の上限を超えられます。App IDを5つ使います。"
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "追加",
       "sidestore": "デバイス上でアプリを自動でリフレッシュ・インストールします。",
       "livecontainerSidestore": "SideStoreを内蔵したLiveContainer。",
-      "livecontainer": "1つのアプリの中で多数のアプリを動かせるため、3個の上限を超えられます。",
       "stikdebug": "必要なアプリのJITをデバイス上で有効にします。",
       "feather": "自分の証明書を使って、デバイス上でアプリに署名・インストールします。",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

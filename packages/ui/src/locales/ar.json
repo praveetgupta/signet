@@ -85,8 +85,7 @@
         "description": "يجدّد التطبيقات ويثبّتها على الجهاز بنفسه. يستخدم معرّفَي تطبيق."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "يشغّل تطبيقات كثيرة داخل تطبيق واحد متجاوزًا حدّ التطبيقات الثلاثة. يستخدم 5 معرّفات تطبيقات."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "إضافة",
       "sidestore": "يجدّد التطبيقات ويثبّتها على الجهاز بنفسه.",
       "livecontainerSidestore": "LiveContainer وبداخله SideStore.",
-      "livecontainer": "يشغّل تطبيقات كثيرة داخل تطبيق واحد، متجاوزًا حد التطبيقات الثلاثة.",
       "stikdebug": "يفعّل JIT للتطبيقات التي تحتاجه، على الجهاز.",
       "feather": "يوقّع التطبيقات ويثبّتها على الجهاز بشهادتك.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

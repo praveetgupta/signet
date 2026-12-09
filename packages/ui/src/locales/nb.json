@@ -85,8 +85,7 @@
         "description": "Fornyer og installerer apper på enheten av seg selv. Bruker 2 App-ID-er."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Kjører mange apper inni én, forbi grensen på 3 apper. Bruker 5 App-ID-er."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Legg til",
       "sidestore": "Fornyer og installerer apper på enheten av seg selv.",
       "livecontainerSidestore": "LiveContainer med SideStore inni.",
-      "livecontainer": "Kjører mange apper inni én, forbi grensen på 3 apper.",
       "stikdebug": "Slår på JIT for apper som trenger det, på enheten.",
       "feather": "Signerer og installerer apper på enheten med sertifikatet ditt.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

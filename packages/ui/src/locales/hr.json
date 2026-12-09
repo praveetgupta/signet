@@ -85,8 +85,7 @@
         "description": "Sam osvježava i instalira aplikacije na uređaju. Koristi 2 App ID-ja."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Pokreće mnogo aplikacija unutar jedne, mimo ograničenja od 3 aplikacije. Koristi 5 App ID-jeva."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Dodaj",
       "sidestore": "Sam osvježava i instalira aplikacije na uređaju.",
       "livecontainerSidestore": "LiveContainer sa SideStoreom unutar sebe.",
-      "livecontainer": "Pokreće mnogo aplikacija unutar jedne, mimo ograničenja od 3 aplikacije.",
       "stikdebug": "Uključuje JIT za aplikacije koje ga trebaju, na uređaju.",
       "feather": "Potpisuje i instalira aplikacije na uređaju tvojim certifikatom.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

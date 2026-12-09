@@ -85,8 +85,7 @@
         "description": "Renova i instal·la apps al dispositiu pel seu compte. Fa servir 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Executa moltes apps dins d’una de sola, més enllà del límit de 3 apps. Fa servir 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Afegeix",
       "sidestore": "Renova i instal·la apps al dispositiu pel seu compte.",
       "livecontainerSidestore": "LiveContainer amb SideStore a dins.",
-      "livecontainer": "Executa moltes apps dins d’una de sola, més enllà del límit de 3 apps.",
       "stikdebug": "Activa JIT al dispositiu per a les apps que el necessiten.",
       "feather": "Signa i instal·la apps al dispositiu amb el teu certificat.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

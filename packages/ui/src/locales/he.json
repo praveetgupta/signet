@@ -85,8 +85,7 @@
         "description": "מרענן ומתקין אפליקציות במכשיר בעצמו. משתמש ב-2 App ID-ים."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "מריץ הרבה אפליקציות בתוך אחת, מעבר למגבלה של 3 אפליקציות. משתמש ב-5 App ID-ים."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "הוספה",
       "sidestore": "מרענן ומתקין אפליקציות במכשיר בעצמו.",
       "livecontainerSidestore": "LiveContainer עם SideStore בתוכו.",
-      "livecontainer": "מריץ הרבה אפליקציות בתוך אחת, מעבר למגבלה של 3 אפליקציות.",
       "stikdebug": "מפעיל JIT לאפליקציות שזקוקות לכך, במכשיר.",
       "feather": "חותם ומתקין אפליקציות במכשיר עם התעודה שלך.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

@@ -85,8 +85,7 @@
         "description": "รีเฟรชและติดตั้งแอปบนอุปกรณ์ได้เอง ใช้ App ID 2 รายการ"
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "รันแอปได้หลายแอปในแอปเดียว เกินขีดจำกัด 3 แอป ใช้ App ID 5 รายการ"
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "เพิ่ม",
       "sidestore": "รีเฟรชและติดตั้งแอปบนอุปกรณ์ได้เอง",
       "livecontainerSidestore": "LiveContainer ที่มี SideStore อยู่ข้างใน",
-      "livecontainer": "รันแอปได้หลายแอปในแอปเดียว เกินขีดจำกัด 3 แอป",
       "stikdebug": "เปิดใช้ JIT บนอุปกรณ์สำหรับแอปที่ต้องใช้",
       "feather": "เซ็นและติดตั้งแอปบนอุปกรณ์ด้วยใบรับรองของคุณ",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

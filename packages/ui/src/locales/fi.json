@@ -85,8 +85,7 @@
         "description": "Päivittää ja asentaa sovelluksia laitteella itse. Käyttää 2 App ID:tä."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Ajaa useita sovelluksia yhden sisällä, 3 sovelluksen rajan yli. Käyttää 5 App ID:tä."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Lisää",
       "sidestore": "Uudistaa ja asentaa sovelluksia laitteella itse.",
       "livecontainerSidestore": "LiveContainer, jonka sisällä on SideStore.",
-      "livecontainer": "Ajaa useita sovelluksia yhden sisällä, 3 sovelluksen rajan yli.",
       "stikdebug": "Ottaa JIT:n käyttöön sitä tarvitsevissa sovelluksissa laitteella.",
       "feather": "Allekirjoittaa ja asentaa sovelluksia laitteella varmenteellasi.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

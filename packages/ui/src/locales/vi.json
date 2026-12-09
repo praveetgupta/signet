@@ -85,8 +85,7 @@
         "description": "Tự làm mới và cài đặt ứng dụng trên thiết bị. Dùng 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Chạy nhiều ứng dụng bên trong một ứng dụng, vượt qua giới hạn 3 ứng dụng. Dùng 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Thêm",
       "sidestore": "Tự làm mới và cài đặt ứng dụng trên thiết bị.",
       "livecontainerSidestore": "LiveContainer có SideStore bên trong.",
-      "livecontainer": "Chạy nhiều ứng dụng bên trong một ứng dụng, vượt qua giới hạn 3 ứng dụng.",
       "stikdebug": "Bật JIT cho các ứng dụng cần nó, trên thiết bị.",
       "feather": "Ký và cài đặt ứng dụng trên thiết bị bằng chứng chỉ của bạn.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

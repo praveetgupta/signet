@@ -85,8 +85,7 @@
         "description": "Sam odświeża i instaluje aplikacje na urządzeniu. Zużywa 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Uruchamia wiele aplikacji wewnątrz jednej, ponad limit 3 aplikacji. Zużywa 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Dodaj",
       "sidestore": "Sam odświeża i instaluje aplikacje na urządzeniu.",
       "livecontainerSidestore": "LiveContainer z SideStore w środku.",
-      "livecontainer": "Uruchamia wiele aplikacji wewnątrz jednej, ponad limit 3 aplikacji.",
       "stikdebug": "Włącza JIT na urządzeniu dla aplikacji, które go potrzebują.",
       "feather": "Podpisuje i instaluje aplikacje na urządzeniu Twoim certyfikatem.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

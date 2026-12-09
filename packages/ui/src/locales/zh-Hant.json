@@ -85,8 +85,7 @@
         "description": "自行在裝置上更新並安裝 App。使用 2 個 App ID。"
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "在單一 App 內執行多個 App，突破 3 個 App 的上限。使用 5 個 App ID。"
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "新增",
       "sidestore": "自行在裝置上更新並安裝 App。",
       "livecontainerSidestore": "內含 SideStore 的 LiveContainer。",
-      "livecontainer": "在單一 App 內執行多個 App，突破 3 個 App 的上限。",
       "stikdebug": "在裝置上為需要 JIT 的 App 開啟 JIT。",
       "feather": "以您的憑證在裝置上簽署並安裝 App。",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

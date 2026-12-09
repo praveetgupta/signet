@@ -85,8 +85,7 @@
         "description": "Sám obnovuje a instaluje aplikace na zařízení. Používá 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Spouští mnoho aplikací v jedné, mimo limit 3 aplikací. Používá 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Přidat",
       "sidestore": "Sám obnovuje a instaluje aplikace na zařízení.",
       "livecontainerSidestore": "LiveContainer se SideStore uvnitř.",
-      "livecontainer": "Spouští mnoho aplikací v jedné, mimo limit 3 aplikací.",
       "stikdebug": "Zapíná na zařízení JIT pro aplikace, které ho potřebují.",
       "feather": "Podepisuje a instaluje aplikace na zařízení tvým certifikátem.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

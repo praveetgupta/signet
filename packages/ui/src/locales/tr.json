@@ -85,8 +85,7 @@
         "description": "Uygulamaları cihazda kendi kendine yeniler ve yükler. 2 App ID kullanır."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Birçok uygulamayı tek bir uygulamanın içinde çalıştırır, 3 uygulama sınırını aşar. 5 App ID kullanır."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Ekle",
       "sidestore": "Uygulamaları cihazda kendi kendine yeniler ve yükler.",
       "livecontainerSidestore": "İçinde SideStore bulunan LiveContainer.",
-      "livecontainer": "Birçok uygulamayı tek bir uygulamanın içinde çalıştırır, 3 uygulama sınırını aşar.",
       "stikdebug": "JIT gerektiren uygulamalar için cihazda JIT’i açar.",
       "feather": "Uygulamaları cihazda sertifikanızla imzalar ve yükler.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

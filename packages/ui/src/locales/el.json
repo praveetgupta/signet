@@ -85,8 +85,7 @@
         "description": "Ανανεώνει και εγκαθιστά εφαρμογές στη συσκευή μόνο του. Χρησιμοποιεί 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Τρέχει πολλές εφαρμογές μέσα σε μία, πέρα από το όριο των 3 εφαρμογών. Χρησιμοποιεί 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Προσθήκη",
       "sidestore": "Ανανεώνει και εγκαθιστά εφαρμογές στη συσκευή μόνο του.",
       "livecontainerSidestore": "LiveContainer με το SideStore μέσα του.",
-      "livecontainer": "Τρέχει πολλές εφαρμογές μέσα σε μία, πέρα από το όριο των 3 εφαρμογών.",
       "stikdebug": "Ενεργοποιεί το JIT στη συσκευή για εφαρμογές που το χρειάζονται.",
       "feather": "Υπογράφει και εγκαθιστά εφαρμογές στη συσκευή με το πιστοποιητικό σου.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

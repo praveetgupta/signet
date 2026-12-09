@@ -85,8 +85,7 @@
         "description": "Memperbarui dan memasang aplikasi di perangkat secara mandiri. Memakai 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Menjalankan banyak aplikasi di dalam satu aplikasi, melampaui batas 3 aplikasi. Memakai 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Tambah",
       "sidestore": "Memperbarui dan memasang aplikasi di perangkat secara mandiri.",
       "livecontainerSidestore": "LiveContainer dengan SideStore di dalamnya.",
-      "livecontainer": "Menjalankan banyak aplikasi di dalam satu aplikasi, melampaui batas 3 aplikasi.",
       "stikdebug": "Mengaktifkan JIT untuk aplikasi yang membutuhkannya, di perangkat.",
       "feather": "Menandatangani dan memasang aplikasi di perangkat dengan sertifikatmu.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

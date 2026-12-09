@@ -85,8 +85,7 @@
         "description": "Förnyar och installerar appar på enheten själv. Använder 2 App-ID:n."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Kör många appar inuti en, förbi gränsen på 3 appar. Använder 5 App-ID:n."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Lägg till",
       "sidestore": "Förnyar och installerar appar på enheten själv.",
       "livecontainerSidestore": "LiveContainer med SideStore inuti.",
-      "livecontainer": "Kör många appar inuti en, förbi gränsen på 3 appar.",
       "stikdebug": "Slår på JIT på enheten för appar som behöver det.",
       "feather": "Signerar och installerar appar på enheten med ditt certifikat.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

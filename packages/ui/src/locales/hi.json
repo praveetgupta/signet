@@ -85,8 +85,7 @@
         "description": "डिवाइस पर ऐप खुद रिफ़्रेश और इंस्टॉल करता है। 2 App ID इस्तेमाल करता है।"
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "एक ऐप के अंदर कई ऐप चलाता है, 3 ऐप की सीमा से आगे। 5 App ID इस्तेमाल करता है।"
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "जोड़ें",
       "sidestore": "डिवाइस पर ऐप खुद रिफ़्रेश और इंस्टॉल करता है।",
       "livecontainerSidestore": "LiveContainer, जिसके अंदर SideStore है।",
-      "livecontainer": "एक ऐप के अंदर कई ऐप चलाता है, 3 ऐप की सीमा से आगे।",
       "stikdebug": "डिवाइस पर उन ऐप के लिए JIT चालू करता है जिन्हें इसकी ज़रूरत है।",
       "feather": "आपके सर्टिफ़िकेट से डिवाइस पर ऐप साइन और इंस्टॉल करता है।",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

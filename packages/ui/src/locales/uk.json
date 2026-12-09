@@ -85,8 +85,7 @@
         "description": "Сам оновлює й встановлює застосунки на пристрої. Використовує 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Запускає багато застосунків усередині одного, поза межами ліміту в 3 застосунки. Використовує 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Додати",
       "sidestore": "Сам поновлює й встановлює застосунки на пристрої.",
       "livecontainerSidestore": "LiveContainer із SideStore всередині.",
-      "livecontainer": "Запускає багато застосунків усередині одного, поза межами ліміту в 3 застосунки.",
       "stikdebug": "Вмикає JIT на пристрої для застосунків, яким він потрібен.",
       "feather": "Підписує й встановлює застосунки на пристрої вашим сертифікатом.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

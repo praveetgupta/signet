@@ -85,8 +85,7 @@
         "description": "Menyegar semula dan memasang apl pada peranti dengan sendirinya. Menggunakan 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Menjalankan banyak apl di dalam satu apl, melepasi had 3 apl. Menggunakan 5 App ID."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Tambah",
       "sidestore": "Menyegar semula dan memasang apl pada peranti dengan sendirinya.",
       "livecontainerSidestore": "LiveContainer dengan SideStore di dalamnya.",
-      "livecontainer": "Menjalankan banyak apl di dalam satu apl, melepasi had 3 apl.",
       "stikdebug": "Menghidupkan JIT untuk apl yang memerlukannya, pada peranti.",
       "feather": "Menandatangani dan memasang apl pada peranti dengan sijil anda.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

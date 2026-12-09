@@ -85,8 +85,7 @@
         "description": "Maga frissíti és telepíti az alkalmazásokat az eszközön. 2 App ID-t használ."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Sok alkalmazást futtat egyetlen alkalmazáson belül, a 3 alkalmazásos korláton túl. 5 App ID-t használ."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Hozzáadás",
       "sidestore": "Maga frissíti és telepíti az alkalmazásokat az eszközön.",
       "livecontainerSidestore": "LiveContainer, benne a SideStore-ral.",
-      "livecontainer": "Sok alkalmazást futtat egyetlen alkalmazáson belül, a 3 alkalmazásos korláton túl.",
       "stikdebug": "Bekapcsolja a JIT-et az azt igénylő alkalmazásoknak az eszközön.",
       "feather": "A tanúsítványoddal aláírja és telepíti az alkalmazásokat az eszközön.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

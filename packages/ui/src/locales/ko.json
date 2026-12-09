@@ -85,8 +85,7 @@
         "description": "기기에서 스스로 앱을 갱신하고 설치해요. App ID를 2개 사용해요."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "앱 하나 안에서 여러 앱을 실행해 앱 3개 제한을 넘어요. App ID를 5개 사용해요."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "추가",
       "sidestore": "기기에서 스스로 앱을 갱신하고 설치해요.",
       "livecontainerSidestore": "SideStore가 들어 있는 LiveContainer예요.",
-      "livecontainer": "앱 하나 안에서 여러 앱을 실행해 앱 3개 제한을 넘어요.",
       "stikdebug": "JIT가 필요한 앱을 위해 기기에서 JIT를 켜 줘요.",
       "feather": "내 인증서로 기기에서 앱에 서명하고 설치해요.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

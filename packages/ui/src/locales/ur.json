@@ -85,8 +85,7 @@
         "description": "ڈیوائس پر ایپس خود ریفریش اور انسٹال کرتا ہے۔ 2 App IDs استعمال کرتا ہے۔"
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "ایک ایپ کے اندر کئی ایپس چلاتا ہے، 3 ایپس کی حد سے آگے۔ 5 App IDs استعمال کرتا ہے۔"
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "شامل کریں",
       "sidestore": "ڈیوائس پر ایپس خود ریفریش اور انسٹال کرتا ہے۔",
       "livecontainerSidestore": "LiveContainer جس کے اندر SideStore ہے۔",
-      "livecontainer": "ایک ایپ کے اندر کئی ایپس چلاتا ہے، 3 ایپس کی حد سے آگے۔",
       "stikdebug": "ڈیوائس پر ان ایپس کے لیے JIT آن کرتا ہے جنہیں اس کی ضرورت ہے۔",
       "feather": "آپ کے سرٹیفکیٹ سے ڈیوائس پر ایپس سائن اور انسٹال کرتا ہے۔",
       "ish": "Run a small Alpine Linux shell entirely on your device.",

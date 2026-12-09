@@ -86,7 +86,7 @@
       },
       "livecontainer": {
         "title": "LiveContainer + SideStore",
-        "description": "Runs many apps inside one, past the 3-app limit. Uses 5 App IDs."
+        "description": "Runs multiple apps inside one installed container. Uses 5 App IDs."
       }
     },
     "channel": {
@@ -1412,7 +1412,7 @@
       "add": "Add",
       "sidestore": "Refreshes and installs apps on the device by itself.",
       "livecontainerSidestore": "LiveContainer with SideStore inside it.",
-      "livecontainer": "Runs many apps inside one, past the 3-app limit.",
+      "livecontainer": "Runs multiple apps inside one installed container.",
       "delta": "Play classic console games with save states and controller support.",
       "ppsspp": "Play PSP games with high-resolution rendering and controller support.",
       "aidoku": "Read manga with a customizable library and offline downloads.",

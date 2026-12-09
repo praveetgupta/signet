@@ -85,8 +85,7 @@
         "description": "Reîmprospătează și instalează singur aplicații pe dispozitiv. Folosește 2 App ID-uri."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore",
-        "description": "Rulează multe aplicații într-una, peste limita de 3 aplicații. Folosește 5 App ID-uri."
+        "title": "LiveContainer + SideStore"
       }
     },
     "channel": {
@@ -1394,7 +1393,6 @@
       "add": "Adaugă",
       "sidestore": "Reîmprospătează și instalează singur aplicații pe dispozitiv.",
       "livecontainerSidestore": "LiveContainer cu SideStore în interior.",
-      "livecontainer": "Rulează multe aplicații într-una singură, peste limita de 3 aplicații.",
       "stikdebug": "Activează JIT pentru aplicațiile care au nevoie, pe dispozitiv.",
       "feather": "Semnează și instalează aplicații pe dispozitiv cu certificatul tău.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",
