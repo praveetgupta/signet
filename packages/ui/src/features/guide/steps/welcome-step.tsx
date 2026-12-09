@@ -1,6 +1,8 @@
 import { Button, Card } from '@heroui/react'
+import { LockKeyhole, Smartphone, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { AppLogo } from '@ui/components/shell/app-logo.tsx'
 import { StepHeader } from '@ui/features/guide/components/step-header.tsx'
 import { useGuideStep } from '@ui/features/guide/hooks/use-guide-step.ts'
 import { LanguageSettings } from '@ui/features/settings/components/language-settings.tsx'
@@ -10,18 +12,43 @@ export const WelcomeStep = () => {
   const { t } = useTranslation()
   const { onContinue, onFinish } = useGuideStep()
 
+  const needs = [
+    { icon: Smartphone, text: t('guide.welcome.needDevice') },
+    { icon: UserRound, text: t('guide.welcome.needAppleId') },
+    { icon: LockKeyhole, text: t('guide.welcome.needPasscode') }
+  ]
+
   return (
     <>
-      <StepHeader titleKey="guide.welcome.title" leadKey="guide.welcome.lead" />
+      <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-accent/16 via-surface to-surface-secondary shadow-sm">
+        <div className="absolute -end-24 -top-28 size-72 rounded-full bg-accent/10 blur-3xl" />
+        <div className="relative flex items-center gap-8 p-7 lg:p-9">
+          <div className="min-w-0 flex-1">
+            <StepHeader
+              titleKey="guide.welcome.title"
+              leadKey="guide.welcome.lead"
+            />
+          </div>
+          <AppLogo className="hidden size-28 drop-shadow-xl sm:block lg:size-36" />
+        </div>
+      </section>
       <LanguageSettings />
       <Card>
-        <Card.Content className="flex flex-col gap-2">
+        <Card.Content className="flex flex-col gap-4">
           <h2 className="font-semibold">{t('guide.welcome.needTitle')}</h2>
-          <ul className="flex list-disc flex-col gap-1 ps-5 text-muted text-sm">
-            <li>{t('guide.welcome.needDevice')}</li>
-            <li>{t('guide.welcome.needAppleId')}</li>
-            <li>{t('guide.welcome.needPasscode')}</li>
-          </ul>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {needs.map(({ icon: Icon, text }) => (
+              <div
+                key={text}
+                className="flex min-w-0 items-start gap-3 rounded-2xl bg-surface-secondary p-4"
+              >
+                <span className="rounded-full bg-accent-soft p-2 text-accent">
+                  <Icon aria-hidden="true" className="size-4" />
+                </span>
+                <span className="min-w-0 text-sm text-muted">{text}</span>
+              </div>
+            ))}
+          </div>
         </Card.Content>
       </Card>
       <div className="flex flex-wrap items-center gap-2 pt-2">

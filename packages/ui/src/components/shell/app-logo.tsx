@@ -6,7 +6,7 @@ import { logoColors } from '@ui/components/shell/constants.ts'
  * The app icon drawn inline, next to the app name: a signature-like S on the blue-to-violet tile. The gradient ids
  * are unique per use, so two marks on one page don't share them.
  */
-export const AppLogo = () => {
+export const AppLogo = ({ className = '' }: { className?: string }) => {
   const id = useId()
   const tile = `${id}-tile`
   const spark = `${id}-spark`
@@ -14,7 +14,7 @@ export const AppLogo = () => {
   return (
     <svg
       aria-hidden="true"
-      className="size-6 shrink-0"
+      className={`size-6 shrink-0 ${className}`}
       focusable="false"
       viewBox="100 100 824 824"
     >
