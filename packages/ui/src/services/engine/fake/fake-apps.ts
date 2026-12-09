@@ -25,6 +25,12 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   delta: { name: 'Delta', version: '1.6', extensions: 0, isCatalog: true },
   ppsspp: { name: 'PPSSPP', version: '2.0', extensions: 0, isCatalog: true },
+  manicemu: {
+    name: 'Manic EMU',
+    version: '2.0.2',
+    extensions: 1,
+    isCatalog: true
+  },
   aidoku: { name: 'Aidoku', version: '0.9.1', extensions: 0, isCatalog: true },
   code: { name: 'Code', version: '1.12.4', extensions: 1, isCatalog: true },
   reynard: {

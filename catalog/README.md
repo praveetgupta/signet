@@ -64,6 +64,7 @@ License summaries are review aids, not legal advice; the upstream license text c
 | [LiveContainer](https://github.com/LiveContainer/LiveContainer) | AGPLv3 | Runs multiple apps inside one installed container |
 | [Delta](https://github.com/rileytestut/Delta) | AGPLv3 | Classic-console emulator; users supply content they are entitled to use |
 | [PPSSPP](https://github.com/hrydgard/ppsspp) | GPLv2 or later, with BSD-licensed components | PSP emulator; users supply content they are entitled to use |
+| [Manic EMU](https://github.com/Manic-EMU/ManicEMU) | AGPLv3, with emulator cores under their own open-source licenses | Multi-system retro emulator; users supply content they are entitled to use |
 | [Aidoku](https://github.com/Aidoku/Aidoku) | GPLv3 | Manga reader; users choose and supply sources |
 | [Code](https://github.com/thebaselab/codeapp) | MIT | Code editor |
 | [Reynard](https://github.com/minh-ton/reynard-browser) | GPLv3, with Firefox/Gecko components under MPLv2 | Web browser |

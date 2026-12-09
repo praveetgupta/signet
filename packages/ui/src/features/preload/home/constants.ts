@@ -8,6 +8,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     livecontainer: 'preload.catalog.livecontainer',
     delta: 'preload.catalog.delta',
     ppsspp: 'preload.catalog.ppsspp',
+    manicemu: 'preload.catalog.manicemu',
     aidoku: 'preload.catalog.aidoku',
     code: 'preload.catalog.code',
     reynard: 'preload.catalog.reynard',

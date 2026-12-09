@@ -1419,6 +1419,7 @@
       "livecontainer": "Runs multiple apps inside one installed container.",
       "delta": "Play classic console games with save states and controller support.",
       "ppsspp": "Play PSP games with high-resolution rendering and controller support.",
+      "manicemu": "Play retro games across many systems with save states, controllers and a polished library.",
       "aidoku": "Read manga with a customizable library and offline downloads.",
       "code": "Edit code in a desktop-like IDE built for iPhone and iPad.",
       "reynard": "Browse the web with Gecko, Firefox extensions, tracking protection and DNS over HTTPS.",
