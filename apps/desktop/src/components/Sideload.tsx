@@ -7,10 +7,11 @@ import type { DeviceInfo, IpaInspection, ProgressItem } from "../lib/types";
 interface SideloadProps {
   progress: ProgressItem[];
   deviceInfo?: DeviceInfo;
+  targetUdid?: string;
   onProgressClear: () => void;
 }
 
-export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProps) {
+export function Sideload({ progress, deviceInfo, targetUdid, onProgressClear }: SideloadProps) {
   const [path, setPath] = useState("");
   const [manualPath, setManualPath] = useState("");
   const [inspection, setInspection] = useState<IpaInspection | null>(null);
@@ -129,6 +130,7 @@ export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProp
     onProgressClear();
     try {
       const args = ["sideload", effectivePath];
+      if (targetUdid) args.push("--udid", targetUdid);
       if (bundleId.trim()) args.push("--bundle-id", bundleId.trim());
       if (displayName.trim()) args.push("--name", displayName.trim());
       args.push(removeExtensions ? "--remove-extensions" : "--no-remove-extensions");

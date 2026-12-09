@@ -11,12 +11,15 @@ import {
   Sun,
   UserRound
 } from "lucide-react";
-import type { Page } from "../lib/types";
+import type { DeviceSummary, Page } from "../lib/types";
 
 interface SidebarProps {
   page: Page;
   onNavigate: (page: Page) => void;
   deviceName?: string;
+  devices: DeviceSummary[];
+  selectedDeviceId?: string;
+  onSelectDevice: (id: string) => void;
   connected: boolean;
   dark: boolean;
   onToggleTheme: () => void;
@@ -31,7 +34,7 @@ const items: Array<{ id: Page; label: string; icon: typeof Home }> = [
   { id: "settings", label: "Settings", icon: Settings }
 ];
 
-export function Sidebar({ page, onNavigate, deviceName, connected, dark, onToggleTheme }: SidebarProps) {
+export function Sidebar({ page, onNavigate, deviceName, devices, selectedDeviceId, onSelectDevice, connected, dark, onToggleTheme }: SidebarProps) {
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -70,7 +73,23 @@ export function Sidebar({ page, onNavigate, deviceName, connected, dark, onToggl
           </div>
           <div>
             <strong>{connected ? deviceName || "iPhone connected" : "No iPhone"}</strong>
-            <span>{connected ? "Ready over USB" : "Connect and trust"}</span>
+            {connected && devices.length > 1 ? (
+              <select
+                className="device-select"
+                value={selectedDeviceId}
+                onChange={(event) => onSelectDevice(event.target.value)}
+                aria-label="Choose target device"
+              >
+                {devices.map((device, index) => {
+                  const id = device.serial || device.udid || `device-${index}`;
+                  const label = device.name || device.product_type || `Device ${index + 1}`;
+                  const transport = device.connection_type ? ` · ${device.connection_type.toLowerCase() === "wifi" ? "Wi-Fi" : device.connection_type.toUpperCase()}` : "";
+                  return <option key={id} value={id}>{label}{transport}</option>;
+                })}
+              </select>
+            ) : (
+              <span>{connected ? "Ready over USB" : "Connect and trust"}</span>
+            )}
           </div>
         </div>
       </div>

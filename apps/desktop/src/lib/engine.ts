@@ -31,7 +31,16 @@ function mockResponse(args: string[]): unknown {
       {
         serial: "00008030-001A2B3C4D5E6F7A",
         connection_type: "usb",
-        device_id: 1
+        device_id: 1,
+        name: "Avery’s iPhone",
+        product_type: "iPhone17,2"
+      },
+      {
+        serial: "00008110-000AA11BB22CC33D",
+        connection_type: "wifi",
+        device_id: 2,
+        name: "Avery’s iPad",
+        product_type: "iPad14,1"
       }
     ];
   }

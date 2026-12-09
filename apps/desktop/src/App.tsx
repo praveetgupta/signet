@@ -29,6 +29,8 @@ export default function App() {
   const [doctor, setDoctor] = useState<DoctorReport>();
   const [appleSupport, setAppleSupport] = useState<AppleSupportStatus>();
   const [settings, setSettings] = useState<SignetSettings>();
+  const [devices, setDevices] = useState<DeviceSummary[]>([]);
+  const [selectedDeviceId, setSelectedDeviceId] = useState<string>();
   const [deviceInfo, setDeviceInfo] = useState<DeviceInfo>();
   const [account, setAccount] = useState<AccountStatus>();
   const [accounts, setAccounts] = useState<AccountsState>();
@@ -99,30 +101,39 @@ export default function App() {
       if (Array.isArray(installList)) setInstalls(installList);
 
       if (Array.isArray(devices) && devices.length > 0) {
-        const serial = devices[0].serial || devices[0].udid;
+        setDevices(devices);
+        const ids = devices.map((device) => device.serial || device.udid).filter((value): value is string => Boolean(value));
+        const serial = selectedDeviceId && ids.includes(selectedDeviceId) ? selectedDeviceId : ids[0];
+        if (serial && serial !== selectedDeviceId) setSelectedDeviceId(serial);
         const info = await optional(() => engine<DeviceInfo>(["device-info", ...(serial ? ["--udid", serial] : [])], undefined, { validate: validateDeviceInfo }));
         setDeviceInfo(info);
       } else {
+        setDevices([]);
+        setSelectedDeviceId(undefined);
         setDeviceInfo(undefined);
       }
     } finally {
       setRefreshing(false);
     }
-  }, []);
+  }, [selectedDeviceId]);
 
   useEffect(() => {
     refresh();
+    let active = true;
     let disposeProgress: (() => void) | null = null;
     let disposeEvents: (() => void) | null = null;
     onEngineProgress(addProgress).then((dispose) => {
-      disposeProgress = dispose;
+      if (active) disposeProgress = dispose;
+      else dispose?.();
     });
     onEngineEvent((frame) => {
       if (frame.name === "devices") void refresh();
     }).then((dispose) => {
-      disposeEvents = dispose;
+      if (active) disposeEvents = dispose;
+      else dispose?.();
     });
     return () => {
+      active = false;
       disposeProgress?.();
       disposeEvents?.();
     };
@@ -168,6 +179,9 @@ export default function App() {
         page={page}
         onNavigate={setPage}
         deviceName={deviceName}
+        devices={devices}
+        selectedDeviceId={selectedDeviceId}
+        onSelectDevice={setSelectedDeviceId}
         connected={connected}
         dark={dark}
         onToggleTheme={toggleTheme}
@@ -187,7 +201,7 @@ export default function App() {
           </div>
         )}
         {page === "home" && <Home doctor={doctor} deviceInfo={deviceInfo} account={account} installs={installs} onNavigate={setPage} onRefresh={refresh} />}
-        {page === "sideload" && <Sideload progress={progress} deviceInfo={deviceInfo} onProgressClear={() => setProgress([])} />}
+        {page === "sideload" && <Sideload progress={progress} deviceInfo={deviceInfo} targetUdid={selectedDeviceId} onProgressClear={() => setProgress([])} />}
         {page === "library" && <Library installs={installs} onChanged={refresh} />}
         {page === "account" && <Account status={account} accounts={accounts} overview={accountOverview} onChanged={refresh} />}
         {page === "diagnostics" && <Diagnostics doctor={doctor} appleSupport={appleSupport} deviceInfo={deviceInfo} onRun={refresh} />}

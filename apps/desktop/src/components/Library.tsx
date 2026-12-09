@@ -99,13 +99,13 @@ export function Library({ installs, onChanged }: LibraryProps) {
     await runRefresh(["refresh", "--bundle-id", bundleId], bundleId);
   }
 
-  async function removeApp(bundleId: string, action: "uninstall" | "forget") {
+  async function removeApp(bundleId: string, action: "uninstall" | "forget", udid?: string) {
     setBusy(bundleId);
     setError("");
     setNotice("");
     try {
       if (action === "uninstall") {
-        await engine(["uninstall", bundleId], undefined, { timeoutMs: 10 * 60_000 });
+        await engine(["uninstall", bundleId, ...(udid ? ["--udid", udid] : [])], undefined, { timeoutMs: 10 * 60_000 });
         setNotice("Uninstalled from the device and removed from Signet's renewal list.");
       } else {
         await engine(["forget", bundleId]);
@@ -168,7 +168,7 @@ export function Library({ installs, onChanged }: LibraryProps) {
                           className="button danger"
                           type="button"
                           disabled={busy !== null}
-                          onClick={() => removeApp(app.bundle_id, pendingRemoval.action)}
+                          onClick={() => removeApp(app.bundle_id, pendingRemoval.action, typeof app.udid === "string" ? app.udid : undefined)}
                         >
                           {pendingRemoval.action === "uninstall" ? "Confirm uninstall" : "Confirm remove"}
                         </button>
