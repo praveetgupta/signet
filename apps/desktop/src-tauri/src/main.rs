@@ -59,26 +59,7 @@ fn bundled_engine_binary() -> Option<PathBuf> {
     (candidate.exists() && looks_like_executable(&candidate)).then_some(candidate)
 }
 
-fn engine_command() -> Command {
-    if let Ok(binary) = std::env::var("SIGNET_ENGINE_BIN") {
-        let mut command = Command::new(binary);
-        command.arg("serve");
-        return command;
-    }
-
-    if let Some(binary) = bundled_engine_binary() {
-        let mut command = Command::new(binary);
-        command.arg("serve");
-        return command;
-    }
-
-    let python = std::env::var("SIGNET_ENGINE_PYTHON").unwrap_or_else(|_| {
-        if cfg!(windows) {
-            "python".to_string()
-        } else {
-            "python3".to_string()
-        }
-    });
+fn python_engine_command(python: String) -> Command {
     let mut command = Command::new(python);
     command.args(["-m", "signet_engine", "serve"]);
 
@@ -91,6 +72,49 @@ fn engine_command() -> Command {
     command.env("PYTHONPATH", pythonpath);
     command.env("PYTHONUNBUFFERED", "1");
     command
+}
+
+fn source_engine_present() -> bool {
+    engine_source_dir()
+        .join("signet_engine")
+        .join("__main__.py")
+        .exists()
+}
+
+fn engine_command() -> Command {
+    if let Ok(binary) = std::env::var("SIGNET_ENGINE_BIN") {
+        let mut command = Command::new(binary);
+        command.arg("serve");
+        return command;
+    }
+
+    if let Ok(python) = std::env::var("SIGNET_ENGINE_PYTHON") {
+        return python_engine_command(python);
+    }
+
+    // In a source checkout, the Python tree is the engine under development. A
+    // sidecar copied into target/ is only a packaging artifact and can easily be
+    // stale, so it must not shadow the source run. Packaged builds do not carry
+    // that source tree and fall through to their real bundled engine.
+    if source_engine_present() {
+        return python_engine_command(if cfg!(windows) {
+            "python".to_string()
+        } else {
+            "python3".to_string()
+        });
+    }
+
+    if let Some(binary) = bundled_engine_binary() {
+        let mut command = Command::new(binary);
+        command.arg("serve");
+        return command;
+    }
+
+    python_engine_command(if cfg!(windows) {
+        "python".to_string()
+    } else {
+        "python3".to_string()
+    })
 }
 
 type EngineResult = Result<Value, String>;
