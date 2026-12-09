@@ -10,7 +10,13 @@ import type {
 } from '@catalog/application/types.ts'
 import type { ResolvedRelease } from '@catalog/domain/release.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { compact, ErrorCode, SignetError, toHex } from '@signet/kernel'
+import {
+  compact,
+  ErrorCode,
+  type FileSource,
+  SignetError,
+  toHex
+} from '@signet/kernel'
 
 const cacheKey = (release: ResolvedRelease): string =>
   [
@@ -113,13 +119,56 @@ const verifier = (
   return { stream, verify, received: () => received }
 }
 
+const hashCached = async (
+  file: FileSource
+): Promise<{ readonly sha256: string; readonly size: number }> => {
+  const hash = sha256.create()
+  let size = 0
+  const reader = file.stream().getReader()
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      size += value.byteLength
+      hash.update(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+
+  return { sha256: toHex(hash.digest()), size }
+}
+
+/** A cache hit is used only when its bytes still match the release checksum; corruption is dropped and fetched again. */
+const verifiedCache = async (
+  deps: CatalogDeps,
+  release: ResolvedRelease,
+  key: string
+) => {
+  const cached = await deps.store.get(key)
+  if (!cached) return undefined
+  assertDownloadable(deps, release)
+  const actual = await hashCached(cached)
+  const matches =
+    actual.sha256 === release.sha256 &&
+    (release.size === undefined || actual.size === release.size)
+  if (matches) return cached
+
+  await deps.store.delete(key)
+  deps.logger.warn('dropped a corrupt catalog cache entry', {
+    appId: release.appId,
+    version: release.version
+  })
+  return undefined
+}
+
 export const downloadRelease = async (
   deps: CatalogDeps,
   release: ResolvedRelease,
   options: DownloadOptions = {}
 ): Promise<DownloadResult> => {
   const key = cacheKey(release)
-  const cached = await deps.store.get(key)
+  const cached = await verifiedCache(deps, release, key)
   if (cached) return { file: cached, sha256: release.sha256, cached: true }
 
   assertDownloadable(deps, release)

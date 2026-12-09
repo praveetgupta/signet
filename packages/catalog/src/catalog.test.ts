@@ -388,6 +388,31 @@ describe('downloads', () => {
     ).toHaveLength(1)
   })
 
+  it('drops a corrupt cache entry and downloads it again instead of installing it', async () => {
+    const store = memoryStore()
+    const http = fakeHttp({ 'SideStore.ipa': () => respond(200, ipa) })
+    const catalog = createCatalog({ http: http.client, store })
+    await catalog.download(release)
+    const key = [
+      release.appId,
+      release.channel,
+      release.version,
+      release.sha256,
+      release.fileName
+    ].join('/')
+    store.entries.set(key, utf8Encode('corrupted cache bytes'))
+
+    const again = await catalog.download(release)
+
+    expect(again.cached).toBe(false)
+    expect(store.entries.get(key)).toEqual(ipa)
+    expect(
+      http.requested.filter((url) => url.endsWith('SideStore.ipa'))
+    ).toHaveLength(2)
+    const third = await catalog.download(release)
+    expect(third.cached).toBe(true)
+  })
+
   it('refuses a file whose checksum or size does not match, and keeps nothing', async () => {
     const store = memoryStore()
     const tampered = createCatalog({
