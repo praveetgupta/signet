@@ -4,7 +4,7 @@
 
 Signet is being built as the desktop companion Sideloadly users deserved: transparent about what Apple allows, careful with credentials, useful when things fail, and designed with the restraint of a first-party device companion.
 
-> **Status:** active foundation build. The repository already contains the cross-platform signing/device engine and the desktop-app architecture; real-device verification is called out explicitly in the roadmap rather than implied.
+> **Status:** active alpha foundation. The engine, desktop shell, local packaging path, and regression suite are in place. Real Apple-account and physical-device verification remains explicitly pending; Signet does not imply verification it has not performed.
 
 ## What Signet does
 
@@ -85,6 +85,7 @@ On Windows, create the engine environment with `py -3 -m venv .venv` and point `
 - [Desktop architecture and UX research](docs/research/desktop-architecture-ux.md)
 - [Product architecture](docs/architecture.md)
 - [Windows device support](docs/windows.md)
+- [Packaging and releases](docs/packaging.md)
 - [Security model](docs/security.md)
 - [Roadmap](docs/roadmap.md)
 
@@ -95,6 +96,10 @@ Signet's initial engine incorporates MIT-licensed code from [iPASide](https://gi
 ## Legal
 
 Signet installs apps onto **your own device** using **your own Apple ID**, the same provisioning mechanism Xcode uses for personal development. Only install software you are entitled to run. Signet is not affiliated with or endorsed by Apple Inc. Apple, iPhone, iPad, iOS, and Xcode are trademarks of Apple Inc.
+
+## Contributing and security
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Report vulnerabilities privately using the process in [SECURITY.md](SECURITY.md); never attach credentials, pairing files, certificates, private keys, or unredacted device identifiers.
 
 ## License
 

@@ -17,7 +17,7 @@ These assets must never appear in logs, screenshots, telemetry, examples, commit
 ## Rules
 
 1. Passwords and 2FA codes are used in memory for authentication and are not written to disk.
-2. Session tokens and signing keys are stored only in the per-user data directory, with platform-appropriate hardening added before v1.
+2. Session tokens and signing keys are stored only in the per-user data directory. On POSIX systems Signet restricts that directory to the owning user; platform keychain integration remains required before v1.
 3. Network traffic for account authentication goes only to Apple endpoints required for authentication and provisioning.
 4. Anisette providers never receive Apple ID credentials, passwords, verification codes, session tokens, pairing files, certificates, or private keys.
 5. TLS verification is never disabled.

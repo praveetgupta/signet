@@ -24,8 +24,26 @@ fn engine_source_dir() -> PathBuf {
         .unwrap_or_else(|_| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../engine"))
 }
 
+fn bundled_engine_binary() -> Option<PathBuf> {
+    let executable = std::env::current_exe().ok()?;
+    let directory = executable.parent()?;
+    let name = if cfg!(windows) {
+        "signet-engine.exe"
+    } else {
+        "signet-engine"
+    };
+    let candidate = directory.join(name);
+    candidate.exists().then_some(candidate)
+}
+
 fn engine_command() -> Command {
     if let Ok(binary) = std::env::var("SIGNET_ENGINE_BIN") {
+        let mut command = Command::new(binary);
+        command.arg("serve");
+        return command;
+    }
+
+    if let Some(binary) = bundled_engine_binary() {
         let mut command = Command::new(binary);
         command.arg("serve");
         return command;

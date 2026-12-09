@@ -15,6 +15,21 @@ from pathlib import Path
 APP_NAME = "Signet"
 
 
+def _chmod_private(path: Path) -> None:
+    """Restrict a Signet data directory to its owner on POSIX platforms.
+
+    The data root contains Apple sessions, signing keys, pairing material, and the
+    sideload registry. Depending on the user's umask is not good enough for that
+    material; a multi-user machine must not expose it to other local users.
+    """
+    if os.name == "nt":
+        return
+    try:
+        path.chmod(0o700)
+    except OSError:
+        pass
+
+
 def resource_dir() -> Path:
     """Directory of bundled package resources (certs, vendored zsign).
 
@@ -35,6 +50,7 @@ def data_dir() -> Path:
     )
     path = Path(base) / APP_NAME
     path.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path)
     return path
 
 
@@ -42,6 +58,7 @@ def anisette_dir() -> Path:
     """Directory holding the cached anisette libraries + provisioning state."""
     path = data_dir() / "anisette"
     path.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path)
     return path
 
 
@@ -54,6 +71,7 @@ def session_dir() -> Path:
     """Directory holding the Apple account session + pending 2FA state."""
     path = data_dir() / "session"
     path.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path)
     return path
 
 
@@ -66,6 +84,7 @@ def accounts_dir() -> Path:
     """One file per signed-in Apple ID. Never committed."""
     path = session_dir() / "accounts"
     path.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path)
     return path
 
 
@@ -109,6 +128,7 @@ def signing_dir(account_slug_: str | None = None) -> Path:
     if account_slug_:
         path = path / account_slug_
     path.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path)
     return path
 
 
@@ -116,6 +136,7 @@ def signed_dir() -> Path:
     """Directory holding signed IPAs the user asked to keep (plus sign-time scratch)."""
     path = data_dir() / "signed"
     path.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path)
     return path
 
 
@@ -128,6 +149,7 @@ def tweaks_dir() -> Path:
     """Cache of dylibs extracted from .deb tweak packages, ready to inject."""
     path = data_dir() / "tweaks"
     path.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path)
     return path
 
 
@@ -140,6 +162,7 @@ def downloads_dir() -> Path:
     """
     path = data_dir() / "downloads"
     path.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path)
     return path
 
 

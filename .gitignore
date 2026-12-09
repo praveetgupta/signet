@@ -4,6 +4,12 @@ dist/
 target/
 src-tauri/target/
 
+
+# Frozen engine and packaging intermediates
+engine/build/
+engine/dist/
+apps/desktop/src-tauri/binaries/
+
 # Python
 __pycache__/
 *.py[cod]

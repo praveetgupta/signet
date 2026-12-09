@@ -1160,13 +1160,17 @@ def _run_request(request: dict[str, Any], write_frame: Any) -> None:
             raise ValueError("nested serve is not allowed")
         sys.stdout = out_buffer
         sys.stderr = _ProgressWriter(write_frame, request_id)
-        ok = (dispatch(namespace) or 0) == 0
+        exit_ok = (dispatch(namespace) or 0) == 0
         text = out_buffer.getvalue().strip()
         if text:
             try:
                 data = json.loads(text)
             except json.JSONDecodeError:
                 data = None
+        # Doctor uses a nonzero CLI exit when the machine is unhealthy, but that
+        # report is a successful command result for the desktop protocol. Treating
+        # it as an engine error hid the exact diagnostics the UI exists to show.
+        ok = exit_ok or (namespace.command == "doctor" and isinstance(data, dict))
         if not ok:
             error = (data.get("error") if isinstance(data, dict) else None) or text or "engine error"
     except SystemExit as exc:
