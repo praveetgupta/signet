@@ -1,7 +1,7 @@
 // The renderer's end of the rpc and update channels: waits for each MessagePort the preload forwards, and wraps it
 // in a Transport for `createEngineClient` and `createUpdateClient`.
 import { RPC_PORT_CHANNEL } from '@desktop/shared/rpc-channel.ts'
-import type { Transport } from '@ipaforge/rpc'
+import type { Transport } from '@signet/rpc'
 
 /** The part of `window` this uses. */
 export type PortSource = {

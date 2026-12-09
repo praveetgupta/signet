@@ -1,4 +1,4 @@
-import type { Logger } from '@ipaforge/kernel'
+import type { Logger } from '@signet/kernel'
 
 export type AfcFileType = 'file' | 'directory' | 'symlink' | 'other'
 

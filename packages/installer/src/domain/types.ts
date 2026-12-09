@@ -5,11 +5,11 @@ import type {
   TrustedPhone,
   TwoFactorMethod,
   TwoFactorMethods
-} from '@ipaforge/apple'
-import type { Channel, ResolvedRelease } from '@ipaforge/catalog'
-import type { AppFileTarget, DeveloperModeState } from '@ipaforge/device'
-import type { FileSource } from '@ipaforge/kernel'
-import type { IpaInspection, SideloadIdentityPlan } from '@ipaforge/signer'
+} from '@signet/apple'
+import type { Channel, ResolvedRelease } from '@signet/catalog'
+import type { AppFileTarget, DeveloperModeState } from '@signet/device'
+import type { FileSource } from '@signet/kernel'
+import type { IpaInspection, SideloadIdentityPlan } from '@signet/signer'
 
 /** What is known about one provisioning profile on the device. */
 export type ProfileFacts = {

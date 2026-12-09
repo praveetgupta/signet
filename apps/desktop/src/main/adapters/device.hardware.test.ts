@@ -1,6 +1,6 @@
 // Real-hardware suite. Needs a trusted iPhone/iPad visible to usbmuxd (USB or Wi-Fi sync):
-//   IPAFORGE_DEVICE=1 pnpm vitest run apps/desktop/src/main/adapters/device.hardware.test.ts
-// Read-only by default. IPAFORGE_DEVICE_WRITE=1 also writes and removes a small file in PublicStaging.
+//   SIGNET_DEVICE=1 pnpm vitest run apps/desktop/src/main/adapters/device.hardware.test.ts
+// Read-only by default. SIGNET_DEVICE_WRITE=1 also writes and removes a small file in PublicStaging.
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
@@ -10,11 +10,11 @@ import {
   createDeviceManager,
   type DeviceHandle,
   PAIRING_APPS
-} from '@ipaforge/device'
-import { utf8Decode, utf8Encode } from '@ipaforge/kernel'
+} from '@signet/device'
+import { utf8Decode, utf8Encode } from '@signet/kernel'
 
-describe.skipIf(!process.env.IPAFORGE_DEVICE)(
-  'real device (IPAFORGE_DEVICE=1)',
+describe.skipIf(!process.env.SIGNET_DEVICE)(
+  'real device (SIGNET_DEVICE=1)',
   { timeout: 60_000 },
   () => {
     const manager = createDeviceManager({
@@ -60,7 +60,7 @@ describe.skipIf(!process.env.IPAFORGE_DEVICE)(
       expect(status).toHaveLength(targets.length)
     })
 
-    it.skipIf(!process.env.IPAFORGE_DEVICE_WRITE)(
+    it.skipIf(!process.env.SIGNET_DEVICE_WRITE)(
       'round-trips a file through AFC in PublicStaging',
       async () => {
         const afc = await handle.openMedia()

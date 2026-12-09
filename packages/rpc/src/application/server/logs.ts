@@ -1,5 +1,8 @@
 // The log viewer's requests, answered from the host's log buffer. Without one (a host that keeps no logs) the
 // viewer gets empty pages and the default level.
+
+import type { LogSource } from '@rpc/domain/ports/log-source.ts'
+import type { RemoteLogPageQuery } from '@rpc/domain/protocol/types.ts'
 import {
   compact,
   isLevelAtLeast,
@@ -7,9 +10,7 @@ import {
   type LogPage,
   type LogPageQuery,
   type LogRecord
-} from '@ipaforge/kernel'
-import type { LogSource } from '@rpc/domain/ports/log-source.ts'
-import type { RemoteLogPageQuery } from '@rpc/domain/protocol/types.ts'
+} from '@signet/kernel'
 
 export type LogRequests = {
   page(query: RemoteLogPageQuery): LogPage

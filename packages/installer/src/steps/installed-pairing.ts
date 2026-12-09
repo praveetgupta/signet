@@ -6,8 +6,8 @@ import { StepWeight } from '@installer/domain/step-weights.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
 import { appStepId, jobAt, required } from '@installer/steps/app-job.ts'
-import { type AppFileTarget, PAIRING_APPS } from '@ipaforge/device'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { type AppFileTarget, PAIRING_APPS } from '@signet/device'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const pairingTargetsFor = (
   appId: string,

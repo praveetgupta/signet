@@ -39,12 +39,10 @@ Prerequisites: Node.js 22 or later and pnpm 12.
 
 ```bash
 pnpm install
-pnpm --filter @ipaforge/desktop dev   # desktop app with hot reload
-pnpm --filter @ipaforge/ui dev        # browser UI against a simulated engine
+pnpm --filter @signet/desktop dev   # desktop app with hot reload
+pnpm --filter @signet/ui dev        # browser UI against a simulated engine
 pnpm verify                           # lint, types, architecture, locales, tests
 ```
-
-Internal package names still use the inherited `@ipaforge/*` workspace scope while the fork is being rebadged; user-facing product identity, update endpoints, installers, and release verification are being migrated to Signet explicitly rather than hidden.
 
 ## Product principles
 

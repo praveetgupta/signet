@@ -4,8 +4,8 @@ import {
   createLogLevel,
   type Logger,
   parseLogLevel
-} from '@ipaforge/kernel'
-import type { LogSource } from '@ipaforge/rpc'
+} from '@signet/kernel'
+import type { LogSource } from '@signet/rpc'
 
 const MAIN_LOG_SCOPE = 'desktop'
 

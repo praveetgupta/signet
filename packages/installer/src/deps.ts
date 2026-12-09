@@ -3,7 +3,7 @@ import { createMemoryInstalledStore } from '@installer/infrastructure/memory-ins
 import { createMemoryKeptIpaStore } from '@installer/infrastructure/memory-kept-ipa-store.ts'
 import { createDefaultSigner } from '@installer/infrastructure/signer.ts'
 import type { InstallerDeps, InstallerDepsInput } from '@installer/types.ts'
-import { silentLogger, systemClock } from '@ipaforge/kernel'
+import { silentLogger, systemClock } from '@signet/kernel'
 
 export const resolveInstallerDeps = (
   input: InstallerDepsInput

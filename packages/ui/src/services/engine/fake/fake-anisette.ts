@@ -1,8 +1,8 @@
 // Anisette servers for the fake Engine: SideStore's list as it looks today (one plain-HTTP entry left out), the
 // built-in backup it lacks, and servers added by hand. Addresses with "down" in them, and two of the list's, don't
 // answer a test, so every status can be seen; the others answer in a time worked out from the address.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
-import type { Engine } from '@ipaforge/rpc'
+import { ErrorCode, SignetError } from '@signet/kernel'
+import type { Engine } from '@signet/rpc'
 import type {
   AnisetteChoice,
   AnisetteOverview,

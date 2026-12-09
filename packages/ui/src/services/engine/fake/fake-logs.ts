@@ -6,8 +6,8 @@ import {
   createLogLevel,
   type Logger,
   type LogLevel
-} from '@ipaforge/kernel'
-import type { LogSource } from '@ipaforge/rpc'
+} from '@signet/kernel'
+import type { LogSource } from '@signet/rpc'
 import type { FakeScenarioId } from '@ui/services/engine/fake/types.ts'
 
 const FILLED_LINES = 3000

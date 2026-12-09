@@ -1,5 +1,3 @@
-import type { Engine } from '@ipaforge/installer'
-import type { Logger } from '@ipaforge/kernel'
 import type { RpcConfig } from '@rpc/domain/config.ts'
 import type { ChooseIpas } from '@rpc/domain/ports/choose-ipas.ts'
 import type { ChooseSaveFolder } from '@rpc/domain/ports/choose-save-folder.ts'
@@ -7,6 +5,8 @@ import type { LogSource } from '@rpc/domain/ports/log-source.ts'
 import type { ResolveIpa } from '@rpc/domain/ports/resolve-ipa.ts'
 import type { Transport } from '@rpc/domain/ports/transport.ts'
 import type { Message, Request } from '@rpc/domain/protocol/types.ts'
+import type { Engine } from '@signet/installer'
+import type { Logger } from '@signet/kernel'
 
 export type MessageHandlers = {
   readonly [M in Message as M['type']]: (message: M) => void

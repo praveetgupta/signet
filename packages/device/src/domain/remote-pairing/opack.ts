@@ -1,12 +1,7 @@
 // OPACK, Apple's compact binary format for the device info dictionaries of pair-setup: the subset these carry
 // (booleans, null, integers, strings, data, arrays and dictionaries). Integers and lengths are little-endian.
 import type { OpackValue } from '@device/domain/remote-pairing/types.ts'
-import {
-  ErrorCode,
-  SignetError,
-  utf8Decode,
-  utf8Encode
-} from '@ipaforge/kernel'
+import { ErrorCode, SignetError, utf8Decode, utf8Encode } from '@signet/kernel'
 
 const Tag = {
   true: 0x01,

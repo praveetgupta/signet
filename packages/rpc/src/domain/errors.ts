@@ -2,7 +2,7 @@
 
 import type { z } from 'zod'
 
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** Validation issues, without the rejected values (they may hold secrets such as a password answer). */
 const issuesOf = (error: z.ZodError): string[] =>

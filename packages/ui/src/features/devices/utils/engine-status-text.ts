@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import type { DevicesQuery } from '@ui/features/devices/types.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
 

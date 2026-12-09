@@ -16,7 +16,7 @@ import {
   parsePlist,
   SignetError,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const codeOf = async (
   promise: Promise<unknown>

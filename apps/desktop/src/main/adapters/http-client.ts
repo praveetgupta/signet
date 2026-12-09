@@ -13,8 +13,8 @@ import {
   shouldFollow
 } from '@desktop/main/adapters/http/redirects.ts'
 import { send, toHeaders } from '@desktop/main/adapters/http/send.ts'
-import type { HttpClient, HttpRequest, HttpResponse } from '@ipaforge/kernel'
-import { compact } from '@ipaforge/kernel'
+import type { HttpClient, HttpRequest, HttpResponse } from '@signet/kernel'
+import { compact } from '@signet/kernel'
 
 type Hop = {
   readonly url: URL

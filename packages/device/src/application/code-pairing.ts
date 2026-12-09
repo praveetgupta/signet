@@ -30,7 +30,7 @@ import { MANUAL_PAIRING_SERVICE } from '@device/infrastructure/mdns/constants.ts
 import type { WifiAdvert } from '@device/infrastructure/mdns/types.ts'
 import { createPairingChannel } from '@device/infrastructure/remote-pairing/channel.ts'
 import { pairSetup } from '@device/infrastructure/remote-pairing/pair-setup.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const randomBytes = (length: number): Uint8Array =>
   globalThis.crypto.getRandomValues(new Uint8Array(length))

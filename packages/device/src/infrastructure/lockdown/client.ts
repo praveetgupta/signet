@@ -23,7 +23,7 @@ import {
   type PlistDict,
   type PlistValue,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const pairRecordDict = (record: LockdownPairRecord): PlistDict =>
   createDict([

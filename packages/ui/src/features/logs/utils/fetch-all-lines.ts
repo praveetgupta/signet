@@ -1,5 +1,5 @@
-import { LOG_PAGE_MAX, type LogEntry, type LogFilter } from '@ipaforge/kernel'
-import type { EngineLogs } from '@ipaforge/rpc'
+import { LOG_PAGE_MAX, type LogEntry, type LogFilter } from '@signet/kernel'
+import type { EngineLogs } from '@signet/rpc'
 
 /** Every line matching `filter`, oldest first, read from the Engine a page at a time (for Copy and Save). */
 export const fetchAllLines = async (

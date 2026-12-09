@@ -1,25 +1,25 @@
-// Maintainer tool: exercises @ipaforge/device against a real iPhone/iPad through the system usbmuxd.
+// Maintainer tool: exercises @signet/device against a real iPhone/iPad through the system usbmuxd.
 //
-//   pnpm --filter @ipaforge/desktop device-probe list
-//   pnpm --filter @ipaforge/desktop device-probe info            [--udid <udid>]
-//   pnpm --filter @ipaforge/desktop device-probe pair            [--udid <udid>] [--own]
-//   pnpm --filter @ipaforge/desktop device-probe apps            [--udid <udid>]
-//   pnpm --filter @ipaforge/desktop device-probe profiles        [--udid <udid>]
-//   pnpm --filter @ipaforge/desktop device-probe install <ipa>   [--udid <udid>]   (the IPA must already be signed)
-//   pnpm --filter @ipaforge/desktop device-probe targets <TEAMID...>
-//   pnpm --filter @ipaforge/desktop device-probe pairing-status <TEAMID...>   (which pairing files exist, read-only)
-//   pnpm --filter @ipaforge/desktop device-probe place <TEAMID...> --yes [--only-missing]   (writes this Mac's pairing file)
-//   pnpm --filter @ipaforge/desktop device-probe afc-check   (writes, reads back and deletes a file in PublicStaging)
-//   pnpm --filter @ipaforge/desktop device-probe afc-speed [--mb 32]   (times AFC writes with each chunk size)
-//   pnpm --filter @ipaforge/desktop device-probe reveal-devmode
-//   pnpm --filter @ipaforge/desktop device-probe rp-pair   (iOS 17.4+: makes a remote pairing, then verifies it)
-//   pnpm --filter @ipaforge/desktop device-probe wifi-list [--udid <udid>]   (finds known devices on Wi-Fi, no usbmuxd)
-//   pnpm --filter @ipaforge/desktop device-probe rsd-services   (iOS 17.4+: the device's services inside its tunnel)
-//   pnpm --filter @ipaforge/desktop device-probe tunnel-install [<signed.ipa>] [--mb 100] [--compare]
+//   pnpm --filter @signet/desktop device-probe list
+//   pnpm --filter @signet/desktop device-probe info            [--udid <udid>]
+//   pnpm --filter @signet/desktop device-probe pair            [--udid <udid>] [--own]
+//   pnpm --filter @signet/desktop device-probe apps            [--udid <udid>]
+//   pnpm --filter @signet/desktop device-probe profiles        [--udid <udid>]
+//   pnpm --filter @signet/desktop device-probe install <ipa>   [--udid <udid>]   (the IPA must already be signed)
+//   pnpm --filter @signet/desktop device-probe targets <TEAMID...>
+//   pnpm --filter @signet/desktop device-probe pairing-status <TEAMID...>   (which pairing files exist, read-only)
+//   pnpm --filter @signet/desktop device-probe place <TEAMID...> --yes [--only-missing]   (writes this Mac's pairing file)
+//   pnpm --filter @signet/desktop device-probe afc-check   (writes, reads back and deletes a file in PublicStaging)
+//   pnpm --filter @signet/desktop device-probe afc-speed [--mb 32]   (times AFC writes with each chunk size)
+//   pnpm --filter @signet/desktop device-probe reveal-devmode
+//   pnpm --filter @signet/desktop device-probe rp-pair   (iOS 17.4+: makes a remote pairing, then verifies it)
+//   pnpm --filter @signet/desktop device-probe wifi-list [--udid <udid>]   (finds known devices on Wi-Fi, no usbmuxd)
+//   pnpm --filter @signet/desktop device-probe rsd-services   (iOS 17.4+: the device's services inside its tunnel)
+//   pnpm --filter @signet/desktop device-probe tunnel-install [<signed.ipa>] [--mb 100] [--compare]
 //     (iOS 17.4+: a timed upload, and an install, with every service through the tunnel; --compare: and classic)
-//   pnpm --filter @ipaforge/desktop device-probe rp-tunnel [--mb 20]   (iOS 17.4+: the tunnel over Wi-Fi, and an upload through it)
-//   pnpm --filter @ipaforge/desktop device-probe tv-browse   (Apple TVs and Vision Pros showing their pairing screen)
-//   pnpm --filter @ipaforge/desktop device-probe tv-pair [--name <name>]
+//   pnpm --filter @signet/desktop device-probe rp-tunnel [--mb 20]   (iOS 17.4+: the tunnel over Wi-Fi, and an upload through it)
+//   pnpm --filter @signet/desktop device-probe tv-browse   (Apple TVs and Vision Pros showing their pairing screen)
+//   pnpm --filter @signet/desktop device-probe tv-pair [--name <name>]
 //     (pairs one by the code it shows, then opens a session through its tunnel; the pairing lasts this run only)
 //
 // --direct (any device command): reach the device straight over Wi-Fi only, skipping the cable and usbmuxd. The
@@ -41,7 +41,7 @@ import { deviceCommands } from '@desktop/probes/device/commands/index.ts'
 import { createDeviceProbe } from '@desktop/probes/device/context.ts'
 import { selectCommand } from '@desktop/probes/shared/commands.ts'
 import { causeChain } from '@desktop/probes/shared/errors.ts'
-import { SignetError } from '@ipaforge/kernel'
+import { SignetError } from '@signet/kernel'
 
 const args = parseDeviceProbeArgs(process.argv.slice(2))
 const run = selectCommand(deviceCommands(createDeviceProbe(args)), args.command)

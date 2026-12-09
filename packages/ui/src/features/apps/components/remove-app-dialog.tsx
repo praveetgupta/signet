@@ -1,7 +1,7 @@
 import { Alert, Button, Modal } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import type { AppView } from '@ui/features/apps/types.ts'
 import { useRemoveApp } from '@ui/hooks/queries/use-remove-app.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'

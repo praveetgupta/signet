@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { pipeline } from '@installer/pipeline/pipeline.ts'
 import type { PipelineEvent, Step } from '@installer/pipeline/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 type State = {
   readonly log: readonly string[]

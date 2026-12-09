@@ -2,7 +2,7 @@ import type {
   SecondFactorAu,
   SecondFactorRequest
 } from '@apple/domain/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** Normalises what the user typed as an Apple ID: emails are trimmed and lowercased; phone numbers keep `+`. */
 export const normalizeAppleId = (input: string): string => {

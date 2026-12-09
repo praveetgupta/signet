@@ -17,11 +17,11 @@ import { PromptKind } from '@installer/domain/prompts.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { RunEvent } from '@installer/engine/types.ts'
 import type { PipelineResult } from '@installer/pipeline/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
-import { exportPkcs12 } from '@ipaforge/signer'
+import { ErrorCode, SignetError } from '@signet/kernel'
+import { exportPkcs12 } from '@signet/signer'
 
-vi.mock('@ipaforge/signer', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ipaforge/signer')>()),
+vi.mock('@signet/signer', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@signet/signer')>()),
   exportPkcs12: vi.fn(() => new Uint8Array([0x30]))
 }))
 

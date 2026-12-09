@@ -2,8 +2,8 @@
 // "unreachable" or "notsource" in it fails that way, and "skipped" leaves two apps out, so every case can be tried.
 // Scenario `source-offline` makes SideStore's source fail to refresh (its last copy is still shown); `sources-added`
 // starts with a source added by hand.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
-import type { Engine } from '@ipaforge/rpc'
+import { ErrorCode, SignetError } from '@signet/kernel'
+import type { Engine } from '@signet/rpc'
 import { fakeCatalogApps } from '@ui/services/engine/fake/fake-data.ts'
 import type {
   FakeSource as Entry,

@@ -6,15 +6,6 @@ import { join } from 'node:path'
 import { Uint8ArrayReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js'
 import { afterAll, describe, expect, it } from 'vitest'
 
-import {
-  bytesFileSource,
-  concatBytes,
-  ErrorCode,
-  SignetError,
-  silentLogger,
-  toHex,
-  utf8Encode
-} from '@ipaforge/kernel'
 import { FIXTURES_DIR, readTree } from '@signer/__tests__/fixtures.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import {
@@ -23,6 +14,15 @@ import {
   readIpa,
   writeIpa
 } from '@signer/infrastructure/ipa/index.ts'
+import {
+  bytesFileSource,
+  concatBytes,
+  ErrorCode,
+  SignetError,
+  silentLogger,
+  toHex,
+  utf8Encode
+} from '@signet/kernel'
 
 const isMac = process.platform === 'darwin'
 const temp = mkdtempSync(join(tmpdir(), 'ipaforge-ipa-'))
@@ -307,8 +307,8 @@ describe('IPA safety', () => {
   })
 })
 
-describe.skipIf(!process.env.IPAFORGE_BENCH)(
-  'IPA memory (IPAFORGE_BENCH=1)',
+describe.skipIf(!process.env.SIGNET_BENCH)(
+  'IPA memory (SIGNET_BENCH=1)',
   () => {
     const MB = 1024 * 1024
     const peakDuring = async <T>(

@@ -1,4 +1,4 @@
-import type { FileSource } from '@ipaforge/kernel'
+import type { FileSource } from '@signet/kernel'
 
 /**
  * Where the original (unsigned) IPA of every installed app is kept, so it can be signed again before it expires

@@ -1,6 +1,6 @@
 // The fake Engine's mutable state: the scenario, the saved accounts (sign-in adds one, a ban marks one), which
 // accounts have a live session, and which scripted failures already happened.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import {
   EXPIRED_ACCOUNT,
   FAKE_IPHONE,

@@ -1,7 +1,6 @@
 // The UI's handle on a run in the Engine: events replayed to late subscribers, the waiting prompt, and the result.
 // Answers, declines and cancels go to the server; the server's events and outcome come back through `deliver`.
-import type { PromptRequest, RunEvent } from '@ipaforge/installer'
-import { compact, SignetError, toSignetError } from '@ipaforge/kernel'
+
 import type { ClientRun, ClientRunDeps } from '@rpc/application/client/types.ts'
 import { createEventLog } from '@rpc/application/event-log.ts'
 import { noPrompt } from '@rpc/domain/errors.ts'
@@ -11,6 +10,8 @@ import type {
   WireRunResult
 } from '@rpc/domain/protocol/types.ts'
 import type { RemoteResult } from '@rpc/domain/types.ts'
+import type { PromptRequest, RunEvent } from '@signet/installer'
+import { compact, SignetError, toSignetError } from '@signet/kernel'
 
 const toRunEvent = (event: WireRunEvent): RunEvent => {
   if (event.type === 'step-failed')

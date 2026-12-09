@@ -10,7 +10,7 @@ import type {
 } from '@catalog/application/types.ts'
 import type { ResolvedRelease } from '@catalog/domain/release.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { compact, ErrorCode, SignetError, toHex } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError, toHex } from '@signet/kernel'
 
 const cacheKey = (release: ResolvedRelease): string =>
   [

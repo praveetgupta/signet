@@ -11,15 +11,6 @@ import { dirname, join } from 'node:path'
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import {
-  ErrorCode,
-  fixedClock,
-  type PlistDict,
-  parsePlist,
-  silentLogger,
-  toHex,
-  utf8Encode
-} from '@ipaforge/kernel'
 import { rejection } from '@signer/__tests__/errors.ts'
 import { FIXTURES_DIR, readTree } from '@signer/__tests__/fixtures.ts'
 import {
@@ -39,6 +30,15 @@ import {
   parseProvisioningProfile,
   profileCoversBundle
 } from '@signer/infrastructure/profile/profile.ts'
+import {
+  ErrorCode,
+  fixedClock,
+  type PlistDict,
+  parsePlist,
+  silentLogger,
+  toHex,
+  utf8Encode
+} from '@signet/kernel'
 
 const hasher = createHasher()
 const now = new Date('2026-10-13T12:00:00Z')

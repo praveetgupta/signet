@@ -1,8 +1,8 @@
-import { ByteWriter, utf8Encode } from '@ipaforge/kernel'
 import {
   CSMAGIC_REQUIREMENT,
   CSMAGIC_REQUIREMENTS
 } from '@signer/domain/blobs/constants.ts'
+import { ByteWriter, utf8Encode } from '@signet/kernel'
 
 const kSecDesignatedRequirementType = 3
 const kExprForm = 1

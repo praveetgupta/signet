@@ -1,4 +1,3 @@
-import { compact, type FileSource, toSignetError } from '@ipaforge/kernel'
 import { applyBundleAdditions } from '@signer/application/bundle-additions.ts'
 import { embeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
 import { reconcileForSideload } from '@signer/application/reconcile.ts'
@@ -23,6 +22,7 @@ import type { SignerLimits } from '@signer/domain/types.ts'
 import { createHasher } from '@signer/infrastructure/hashing/index.ts'
 import { readIpa, writeIpa } from '@signer/infrastructure/ipa/index.ts'
 import type { SigningDeps } from '@signer/types.ts'
+import { compact, type FileSource, toSignetError } from '@signet/kernel'
 
 /** Store-only output unless the caller asks for compression. */
 const DEFAULT_COMPRESSION_LEVEL = 0

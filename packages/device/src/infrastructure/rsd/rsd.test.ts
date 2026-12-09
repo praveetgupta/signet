@@ -40,7 +40,7 @@ import {
   fromHex,
   SignetError,
   toHex
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const LIMITS = {
   maxMessageBytes: DEFAULT_DEVICE_CONFIG.maxMessageBytes,
@@ -303,7 +303,7 @@ describe('RSDCheckin', () => {
     const pipe = createPipe()
     const device = createLink(pipe.server)
     const checkedIn = rsdCheckin(createLink(pipe.client), {
-      label: 'ipaforge',
+      label: 'signet',
       limits: LIMITS,
       service: 'com.apple.afc.shim.remote'
     })
@@ -321,7 +321,7 @@ describe('RSDCheckin', () => {
     await checkedIn
     expect(request).toEqual(
       createDict([
-        ['Label', 'ipaforge'],
+        ['Label', 'signet'],
         ['ProtocolVersion', '2'],
         ['Request', 'RSDCheckin']
       ])

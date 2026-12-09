@@ -1,5 +1,5 @@
 /** Where the preload puts the one function the page gets: the path of a file the user dropped on the window. */
-export const FILE_PATHS_GLOBAL = 'ipaforgeFiles'
+export const FILE_PATHS_GLOBAL = 'signetFiles'
 
 /** What the page finds under `window[FILE_PATHS_GLOBAL]`. */
 export type FilePaths = {

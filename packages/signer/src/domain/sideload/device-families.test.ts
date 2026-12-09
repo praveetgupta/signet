@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { createDict, type PlistValue } from '@ipaforge/kernel'
 import { deviceFamiliesOf } from '@signer/domain/sideload/device-families.ts'
+import { createDict, type PlistValue } from '@signet/kernel'
 
 const plistWith = (value: PlistValue | undefined) =>
   createDict(value === undefined ? [] : [['UIDeviceFamily', value]])

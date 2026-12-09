@@ -1,8 +1,9 @@
 // The folders the user picked in the host's dialog for Save signed .ipa instead, by id. The page names a folder only
 // by its id, so a run can write only where the user chose.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+
 import type { ChooseSaveFolder } from '@rpc/domain/ports/choose-save-folder.ts'
 import type { ChosenFolder } from '@rpc/domain/types.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** The last part of a path, `/` or `\` separated: what the page shows of the folder. */
 const folderName = (path: string): string =>

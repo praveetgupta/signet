@@ -3,7 +3,7 @@ import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
 /** Machine names that say which tool made a certificate; anything else named is a computer (usually Xcode). */
 export const certificateOriginPatterns = [
-  ['ipaforge', /ipaforge/i],
+  ['ipaforge', /signet|ipaforge/i],
   ['sidestore', /sidestore|altstore/i]
 ] as const satisfies readonly (readonly [CertificateOrigin, RegExp])[]
 

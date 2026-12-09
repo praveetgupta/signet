@@ -30,7 +30,7 @@ import type {
   ServerHello,
   TlsRecord
 } from '@device/infrastructure/tls-psk/types.ts'
-import { ByteReader, ByteWriter, concatBytes } from '@ipaforge/kernel'
+import { ByteReader, ByteWriter, concatBytes } from '@signet/kernel'
 
 const handshakeMessage = (type: number, body: Uint8Array): Uint8Array =>
   new ByteWriter()

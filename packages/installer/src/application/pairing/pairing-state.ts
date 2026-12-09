@@ -10,8 +10,8 @@ import {
   type DeviceHandle,
   parseVersion,
   supportsRemotePairing
-} from '@ipaforge/device'
-import { compact, isPlistDict, parsePlist, stringAt } from '@ipaforge/kernel'
+} from '@signet/device'
+import { compact, isPlistDict, parsePlist, stringAt } from '@signet/kernel'
 
 /** The first of `targets` that exists, read: whose it is and when it was written. */
 export const classicPairingOf = async (

@@ -36,7 +36,7 @@ import {
   concatBytes,
   ErrorCode,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const fileType = (ifmt: string | undefined): AfcFileType =>
   FILE_TYPES.get(ifmt ?? '') ?? 'other'

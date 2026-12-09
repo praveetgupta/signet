@@ -19,7 +19,7 @@ import type {
   TcpConfig,
   TcpStack
 } from '@device/infrastructure/tunnel/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const tcpConfig = (ctx: DeviceContext, tunnelMtu: number): TcpConfig => {
   const { config } = ctx.deps

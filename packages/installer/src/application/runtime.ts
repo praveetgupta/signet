@@ -1,9 +1,9 @@
 // What one run of a flow holds besides its state: the open device and the Apple session. Both are opened on first
 // use, so a run resumed from a checkpoint reopens them without repeating the steps that produced them.
 import type { InstallerDeps } from '@installer/types.ts'
-import type { AppleSession, DeveloperServices } from '@ipaforge/apple'
-import type { DeviceHandle } from '@ipaforge/device'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { AppleSession, DeveloperServices } from '@signet/apple'
+import type { DeviceHandle } from '@signet/device'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export type FlowRuntime = {
   readonly deps: InstallerDeps

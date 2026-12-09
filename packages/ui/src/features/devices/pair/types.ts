@@ -1,4 +1,4 @@
-import type { SignetError } from '@ipaforge/kernel'
+import type { SignetError } from '@signet/kernel'
 import type {
   CodePairedDevice,
   PairableDevice

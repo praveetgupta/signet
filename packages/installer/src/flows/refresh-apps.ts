@@ -22,7 +22,7 @@ import { registerDeviceStep } from '@installer/steps/register-device.ts'
 import { rememberTeamStep } from '@installer/steps/remember-team.ts'
 import { signInStep } from '@installer/steps/sign-in.ts'
 import { teamStep } from '@installer/steps/team.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 export type RefreshAppsInput = {
   readonly udid: string

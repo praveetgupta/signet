@@ -1,4 +1,3 @@
-import type { Clock, Logger, PlistDict } from '@ipaforge/kernel'
 import type {
   DesignatedRequirement,
   SpecialSlotData
@@ -19,6 +18,7 @@ import type { SigningIdentity } from '@signer/infrastructure/cms/types.ts'
 import type { Ipa } from '@signer/infrastructure/ipa/index.ts'
 import type { ProvisioningProfile } from '@signer/infrastructure/profile/profile.ts'
 import type { SigningDeps } from '@signer/types.ts'
+import type { Clock, Logger, PlistDict } from '@signet/kernel'
 
 /** Content to put into one bundle before it is signed, so the signature seals it. */
 export type BundleAddition = {

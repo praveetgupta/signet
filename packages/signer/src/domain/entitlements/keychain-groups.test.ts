@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { createDict, type PlistValue } from '@ipaforge/kernel'
 import { concreteKeychainGroups } from '@signer/domain/entitlements/keychain-groups.ts'
+import { createDict, type PlistValue } from '@signet/kernel'
 
 const NEW_TEAM = 'NEWTEAM123'
 const OLD_TEAM = 'OLDTEAM456'

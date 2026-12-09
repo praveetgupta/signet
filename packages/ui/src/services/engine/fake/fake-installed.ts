@@ -5,8 +5,8 @@
 // by iOS; `no-apps` with nothing installed. Nothing is due by default,
 // so automatic refresh doesn't start a run in every test. Apps whose mark names their certificate refresh with a
 // new profile only; YouTube (installed before marks) and the other tool's app are installed again.
-import { bytesFileSource, ErrorCode, SignetError } from '@ipaforge/kernel'
-import type { Engine } from '@ipaforge/rpc'
+import { bytesFileSource, ErrorCode, SignetError } from '@signet/kernel'
+import type { Engine } from '@signet/rpc'
 import type { FakeInstalledApp } from '@ui/services/engine/fake/types.ts'
 
 const DAY_MS = 24 * 60 * 60 * 1000

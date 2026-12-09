@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-import type { UpdateState } from '@ipaforge/rpc'
+import type { UpdateState } from '@signet/rpc'
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
 import { createFakeEngine } from '@ui/services/engine/fake/fake-engine.ts'

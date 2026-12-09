@@ -1,7 +1,7 @@
 // device-probe rp-pair: makes a remote pairing (iOS 17.4 and later) with the device, then verifies it, printing
 // what SideStore's remote pairing file would hold, without the private key. Secrets stay in this run's memory.
 import type { DeviceProbe } from '@desktop/probes/device/context.ts'
-import { toHex } from '@ipaforge/kernel'
+import { toHex } from '@signet/kernel'
 
 export const remotePairCommand =
   ({ withDevice }: DeviceProbe) =>

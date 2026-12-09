@@ -29,7 +29,7 @@ import {
   SignetError,
   serializeXmlPlist,
   stringAt
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export const DEVELOPER_BASE =
   'https://developerservices2.apple.com/services/QH65B2/'

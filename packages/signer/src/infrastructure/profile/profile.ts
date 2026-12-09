@@ -3,20 +3,20 @@ import * as pkijs from 'pkijs'
 import { z } from 'zod'
 
 import {
-  ErrorCode,
-  equalBytes,
-  isPlistDict,
-  type PlistDict,
-  parseXmlPlist,
-  SignetError
-} from '@ipaforge/kernel'
-import {
   DEFAULT_SIGNER_LIMITS,
   type PlistLimits
 } from '@signer/domain/config.ts'
 import { APPLICATION_IDENTIFIER } from '@signer/domain/entitlements/names.ts'
 import { matchesPattern } from '@signer/domain/entitlements/pattern.ts'
 import { toArrayBuffer } from '@signer/infrastructure/cms/certificate.ts'
+import {
+  ErrorCode,
+  equalBytes,
+  isPlistDict,
+  type PlistDict,
+  parseXmlPlist,
+  SignetError
+} from '@signet/kernel'
 
 /** A parsed `embedded.mobileprovision`. */
 export type ProvisioningProfile = {

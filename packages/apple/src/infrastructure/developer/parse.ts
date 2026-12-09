@@ -20,7 +20,7 @@ import {
   type PlistDict,
   type PlistValue,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const text = z.string()
 const optionalText = z.string().optional()

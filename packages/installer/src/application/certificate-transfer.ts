@@ -5,12 +5,12 @@ import { createCertificateStore } from '@installer/application/certificate-store
 import { withTeam } from '@installer/application/portal.ts'
 import type { TeamQuery } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import {
   exportPkcs12,
   importPkcs12,
   keyMatchesCertificate
-} from '@ipaforge/signer'
+} from '@signet/signer'
 
 const FRIENDLY_NAME = 'Signet'
 

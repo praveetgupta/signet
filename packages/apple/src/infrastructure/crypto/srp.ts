@@ -13,7 +13,7 @@ import {
   SignetError,
   toHex,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 /** RFC 5054 Appendix A, 2048-bit group. */
 export const SRP_N = BigInt(

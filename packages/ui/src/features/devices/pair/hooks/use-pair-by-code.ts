@@ -1,8 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 
-import { toSignetError } from '@ipaforge/kernel'
-import { PromptKind } from '@ipaforge/rpc'
+import { toSignetError } from '@signet/kernel'
+import { PromptKind } from '@signet/rpc'
 import { PAIRING_CODE_LENGTH } from '@ui/features/devices/pair/constants.ts'
 import type {
   PairStep,

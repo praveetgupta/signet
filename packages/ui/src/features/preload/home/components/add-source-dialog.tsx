@@ -10,7 +10,7 @@ import {
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import { SourcePreview } from '@ui/features/preload/home/components/source-preview.tsx'
 import { sourceUrlProblem } from '@ui/features/preload/home/utils/source-url-problem.ts'
 import { useSourceActions } from '@ui/hooks/queries/use-source-actions.ts'

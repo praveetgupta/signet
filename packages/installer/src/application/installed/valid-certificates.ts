@@ -1,7 +1,7 @@
 // The team's certificates that still sign: listed by Apple, not revoked and not expired, by serial number. An app
 // signed with one of them keeps working with a new profile; SideStore holding one can refresh apps by itself.
 import type { InstallerDeps } from '@installer/types.ts'
-import type { DeveloperServices, Team } from '@ipaforge/apple'
+import type { DeveloperServices, Team } from '@signet/apple'
 
 const REVOKED = 'Revoked'
 

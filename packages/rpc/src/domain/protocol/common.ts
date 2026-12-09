@@ -6,7 +6,7 @@ import {
   type ErrorCode,
   isErrorCode,
   type SerializedError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 /** Bumped on any incompatible change; both sides ship together, so a mismatch is a bug, never negotiated. */
 export const PROTOCOL_VERSION = 1

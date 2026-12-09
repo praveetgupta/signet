@@ -1,5 +1,5 @@
-import type { SignetError } from '@ipaforge/kernel'
-import type { PromptRequest } from '@ipaforge/rpc'
+import type { SignetError } from '@signet/kernel'
+import type { PromptRequest } from '@signet/rpc'
 import type { Account, SignInRun } from '@ui/services/engine/types.ts'
 
 /**

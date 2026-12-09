@@ -1,7 +1,7 @@
 // What the fake Engine knows about the apps the Preload page adds: a catalog app by its id, a picked file or a link
 // by its name. A name with "Encrypted" in it plays an App Store app, "Future" one that needs a newer iOS, and
 // "NotAnApp" a file that isn't one; StikDebug is already on the device in an older version.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import type { FakeApp, FakeAppSource } from '@ui/services/engine/fake/types.ts'
 
 const CATALOG: Readonly<Record<string, FakeApp>> = {

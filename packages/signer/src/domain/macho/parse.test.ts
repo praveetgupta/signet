@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode } from '@ipaforge/kernel'
 import { thrownCode } from '@signer/__tests__/errors.ts'
 import { binaryCases, readFixture } from '@signer/__tests__/fixtures.ts'
 import {
@@ -16,6 +15,7 @@ import {
   packVersion,
   parseVersion
 } from '@signer/domain/macho/version.ts'
+import { ErrorCode } from '@signet/kernel'
 
 describe('parseMachO on golden fixtures', () => {
   it.each(binaryCases().map((c) => [c.name, c] as const))(

@@ -1,5 +1,5 @@
-// The desktop app's three builds: main (Node), preload (sandboxed) and renderer (the UI from @ipaforge/ui).
-// `pnpm --filter @ipaforge/desktop dev | build | preview`; output goes to `out/`.
+// The desktop app's three builds: main (Node), preload (sandboxed) and renderer (the UI from @signet/ui).
+// `pnpm --filter @signet/desktop dev | build | preview`; output goes to `out/`.
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'electron-vite'

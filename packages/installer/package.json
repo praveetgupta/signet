@@ -1,5 +1,5 @@
 {
-  "name": "@ipaforge/installer",
+  "name": "@signet/installer",
   "version": "0.0.0",
   "license": "AGPL-3.0-or-later",
   "private": true,
@@ -12,11 +12,11 @@
     "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@ipaforge/apple": "workspace:*",
-    "@ipaforge/catalog": "workspace:*",
-    "@ipaforge/device": "workspace:*",
-    "@ipaforge/kernel": "workspace:*",
-    "@ipaforge/signer": "workspace:*",
+    "@signet/apple": "workspace:*",
+    "@signet/catalog": "workspace:*",
+    "@signet/device": "workspace:*",
+    "@signet/kernel": "workspace:*",
+    "@signet/signer": "workspace:*",
     "zod": "4.6.6"
   }
 }

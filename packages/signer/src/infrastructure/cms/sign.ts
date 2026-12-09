@@ -1,13 +1,6 @@
 import * as asn1js from 'asn1js'
 import * as pkijs from 'pkijs'
 
-import {
-  compareBytes,
-  createDict,
-  ErrorCode,
-  SignetError,
-  serializeXmlPlist
-} from '@ipaforge/kernel'
 import { CS_CDHASH_LEN } from '@signer/domain/blobs/constants.ts'
 import type { Hasher } from '@signer/domain/ports/types.ts'
 import {
@@ -29,6 +22,13 @@ import type {
   SignedCodeDirectory,
   SigningIdentity
 } from '@signer/infrastructure/cms/types.ts'
+import {
+  compareBytes,
+  createDict,
+  ErrorCode,
+  SignetError,
+  serializeXmlPlist
+} from '@signet/kernel'
 
 /** UTCTime for 1950–2049, GeneralizedTime otherwise (RFC 5652 §11.3). */
 const signingTimeValue = (

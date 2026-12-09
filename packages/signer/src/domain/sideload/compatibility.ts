@@ -1,6 +1,6 @@
 // Whether an inspected app can run on a target device: minimum OS version, device family and CPU architecture. Pure,
 // so the installer can check before any Apple call and a plan can report the problem without failing.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+
 import { isVersionAtLeast } from '@signer/domain/macho/version.ts'
 import {
   DeviceClass,
@@ -16,6 +16,7 @@ import type {
   Rule,
   TargetDevice
 } from '@signer/domain/sideload/types.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /**
  * The version an app's `MinimumOSVersion` is compared with: the device's own, except for an iPhone or iPad app on a

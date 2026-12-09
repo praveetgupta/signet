@@ -1,5 +1,5 @@
 // A run's events and outcome in wire form: errors serialized, file handles dropped, checkpoints kept server-side.
-import type { PipelineResult, RunEvent } from '@ipaforge/installer'
+
 import type { CheckpointStore } from '@rpc/application/server/types.ts'
 import type {
   Command,
@@ -7,6 +7,7 @@ import type {
   WireRunResult
 } from '@rpc/domain/protocol/types.ts'
 import { toWire } from '@rpc/domain/wire.ts'
+import type { PipelineResult, RunEvent } from '@signet/installer'
 
 export const wireEvent = (event: RunEvent): WireRunEvent =>
   event.type === 'step-failed'

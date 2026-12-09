@@ -1,7 +1,7 @@
 // iOS 26.4 and later sign their Wi-Fi advert for each paired computer: the `authTag` TXT value is the start of
 // HMAC-SHA256(key, identifier), the key being HKDF-SHA512 of that computer's HostID (no salt, no info, 32 bytes).
 // It survives Private Wi-Fi Address, which changes the MAC address on every network. Verified on iOS 26.6.1.
-import { fromBase64, utf8Encode } from '@ipaforge/kernel'
+import { fromBase64, utf8Encode } from '@signet/kernel'
 
 const KEY_BYTES = 32
 

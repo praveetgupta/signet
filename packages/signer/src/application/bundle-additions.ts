@@ -1,12 +1,3 @@
-import {
-  createDict,
-  ErrorCode,
-  isPlistDict,
-  type PlistDict,
-  parsePlist,
-  SignetError,
-  serializeXmlPlist
-} from '@ipaforge/kernel'
 import { UNSAFE_SEGMENTS } from '@signer/application/constants.ts'
 import type {
   BundleAddition,
@@ -18,6 +9,15 @@ import { INFO_PLIST } from '@signer/domain/bundle/layout.ts'
 import { joinPath, readFile, writeFile } from '@signer/domain/bundle/tree.ts'
 import type { BundleTree, CodeBundle } from '@signer/domain/bundle/types.ts'
 import type { SignerLimits } from '@signer/domain/types.ts'
+import {
+  createDict,
+  ErrorCode,
+  isPlistDict,
+  type PlistDict,
+  parsePlist,
+  SignetError,
+  serializeXmlPlist
+} from '@signet/kernel'
 
 const isContainedPath = (path: string): boolean =>
   !path.includes('\\') &&

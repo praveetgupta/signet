@@ -1,12 +1,5 @@
 import * as pkijs from 'pkijs'
 
-import {
-  ErrorCode,
-  equalBytes,
-  fromBase64,
-  SignetError,
-  silentLogger
-} from '@ipaforge/kernel'
 import { APPLE_CERTIFICATES } from '@signer/infrastructure/cms/apple-certificates.ts'
 import {
   nameDer,
@@ -22,6 +15,13 @@ import type {
   KnownCertificate,
   ResolveChainOptions
 } from '@signer/infrastructure/cms/types.ts'
+import {
+  ErrorCode,
+  equalBytes,
+  fromBase64,
+  SignetError,
+  silentLogger
+} from '@signet/kernel'
 
 const bundled = (kind: 'root' | 'intermediate'): Uint8Array[] =>
   APPLE_CERTIFICATES.filter((c) => c.kind === kind).map((c) =>

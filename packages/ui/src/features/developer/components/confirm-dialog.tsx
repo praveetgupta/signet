@@ -2,7 +2,7 @@ import { Alert, Button, Modal, Spinner } from '@heroui/react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
 
 type ConfirmDialogProps = {

@@ -5,12 +5,7 @@ import {
   receivePlist,
   sendPlist
 } from '@device/infrastructure/framing/plist-frames.ts'
-import {
-  createDict,
-  ErrorCode,
-  type Logger,
-  SignetError
-} from '@ipaforge/kernel'
+import { createDict, ErrorCode, type Logger, SignetError } from '@signet/kernel'
 
 /** Makes Settings › Privacy & Security › Developer Mode visible (it is hidden until a developer tool asks). */
 export const revealDeveloperModeOption = async (

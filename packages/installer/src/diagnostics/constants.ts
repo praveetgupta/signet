@@ -1,4 +1,4 @@
-import { ErrorCode } from '@ipaforge/kernel'
+import { ErrorCode } from '@signet/kernel'
 
 /** Errors that only say "this step failed": the cause, when it carries a code, is the real diagnosis. */
 export const WRAPPERS: ReadonlySet<ErrorCode> = new Set([

@@ -1,4 +1,3 @@
-import type { Checkpoint, CommandOptions, RunHandle } from '@ipaforge/installer'
 import type {
   Command,
   CommandCall,
@@ -7,6 +6,7 @@ import type {
   RemoteCheckpoint,
   Request
 } from '@rpc/domain/protocol/types.ts'
+import type { Checkpoint, CommandOptions, RunHandle } from '@signet/installer'
 
 export type Kept = {
   readonly command: Command

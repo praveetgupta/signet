@@ -1,6 +1,5 @@
 // Starts the Engine command a request names, once its inputs are ready.
-import type { CommandOptions, Engine, RunHandle } from '@ipaforge/installer'
-import { compact } from '@ipaforge/kernel'
+
 import {
   toInstallAppsInput,
   toRefreshAppsInput
@@ -13,6 +12,8 @@ import type {
 } from '@rpc/application/server/types.ts'
 import type { ResolveIpa } from '@rpc/domain/ports/resolve-ipa.ts'
 import type { CommandCall } from '@rpc/domain/protocol/types.ts'
+import type { CommandOptions, Engine, RunHandle } from '@signet/installer'
+import { compact } from '@signet/kernel'
 
 /** The checkpoint store pairs every checkpoint with the command that made it, so its state has that command's type. */
 const typed = <S>(options: Options): CommandOptions<S> =>

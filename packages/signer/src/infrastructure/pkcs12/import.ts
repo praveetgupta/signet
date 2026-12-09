@@ -1,7 +1,7 @@
 // Reads a .p12 (PKCS#12) file: the certificate and private key inside, for signing with a certificate made on another
 // computer or by SideStore. node-forge does the reading: the legacy encryptions iOS and Keychain Access use (3DES,
 // RC2), the newer PBES2 with AES that OpenSSL 3 writes, and the MAC (SHA-1 or SHA-2) that proves the password.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+
 import { fromBinary, toBinary } from '@signer/infrastructure/pkcs12/asn1.ts'
 import {
   OID_CERT_BAG,
@@ -14,6 +14,7 @@ import type {
   Pkcs12Contents,
   RsaModulus
 } from '@signer/infrastructure/pkcs12/types.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** A file bigger than any certificate and key could make is refused before it's read. */
 const MAX_P12_BYTES = 256 * 1024

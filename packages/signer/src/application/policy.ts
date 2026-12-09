@@ -1,4 +1,3 @@
-import type { PlistDict } from '@ipaforge/kernel'
 import {
   EXEC_SEG_ENTITLEMENT_FLAGS,
   SHA1_REQUIRED_BELOW,
@@ -17,6 +16,7 @@ import {
 import type { Slice } from '@signer/domain/macho/types.ts'
 import type { HashAlgorithm } from '@signer/domain/ports/types.ts'
 import type { HashPolicy, PageSizePolicy } from '@signer/domain/types.ts'
+import type { PlistDict } from '@signet/kernel'
 
 /**
  * SHA-1 + SHA-256 ("agile") when any slice targets an OS too old for SHA-256-only signatures;

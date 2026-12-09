@@ -3,7 +3,6 @@
 import * as asn1js from 'asn1js'
 import * as pkijs from 'pkijs'
 
-import { toBase64 } from '@ipaforge/kernel'
 import { randomSerialNumber } from '@signer/__tests__/serial.ts'
 import type { SigningIdentity } from '@signer/infrastructure/cms/index.ts'
 import {
@@ -16,6 +15,7 @@ import {
   OID_ORGANIZATION,
   OID_ORGANIZATIONAL_UNIT
 } from '@signer/infrastructure/cms/oids.ts'
+import { toBase64 } from '@signet/kernel'
 
 export type TestIdentity = SigningIdentity & {
   readonly pem: string

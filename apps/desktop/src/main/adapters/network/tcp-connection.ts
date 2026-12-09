@@ -4,7 +4,7 @@ import { connect, type Socket } from 'node:net'
 
 import { localNetworkError } from '@desktop/main/adapters/network/local-network-error.ts'
 import { createNodeConnection } from '@desktop/main/adapters/node-connection.ts'
-import type { Connection } from '@ipaforge/device'
+import type { Connection } from '@signet/device'
 
 const CONNECT_TIMEOUT_MS = 5000
 const KEEP_ALIVE_MS = 10_000

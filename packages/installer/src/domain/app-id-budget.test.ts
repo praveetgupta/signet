@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { assertAppIdBudget } from '@installer/domain/app-id-budget.ts'
-import { ErrorCode } from '@ipaforge/kernel'
+import { ErrorCode } from '@signet/kernel'
 
 const plan = (isUnreliable?: boolean) => ({
   reuse: [],

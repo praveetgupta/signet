@@ -16,7 +16,7 @@ import type {
   UpdateService,
   UpdateServiceDeps
 } from '@desktop/main/updates/types.ts'
-import type { UpdateState } from '@ipaforge/rpc'
+import type { UpdateState } from '@signet/rpc'
 
 const MAX_REASON_LENGTH = 500
 

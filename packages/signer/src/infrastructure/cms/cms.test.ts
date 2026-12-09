@@ -7,7 +7,6 @@ import * as asn1js from 'asn1js'
 import * as pkijs from 'pkijs'
 import { afterAll, describe, expect, it } from 'vitest'
 
-import { compareBytes, fromBase64, toHex, utf8Decode } from '@ipaforge/kernel'
 import { readFixture } from '@signer/__tests__/fixtures.ts'
 import { createTestIdentity } from '@signer/__tests__/identity.ts'
 import {
@@ -33,6 +32,7 @@ import {
   OID_SIGNING_TIME
 } from '@signer/infrastructure/cms/oids.ts'
 import { createHasher } from '@signer/infrastructure/hashing/index.ts'
+import { compareBytes, fromBase64, toHex, utf8Decode } from '@signet/kernel'
 
 const hasher = createHasher()
 /** Starting the external openssl process is slow on Windows CI runners. */

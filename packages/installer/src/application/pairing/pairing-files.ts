@@ -25,14 +25,14 @@ import {
   type DeviceHandle,
   findPairingApps,
   type PairingApp
-} from '@ipaforge/device'
+} from '@signet/device'
 import {
   compact,
   ErrorCode,
   SignetError,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 type PairingApps = {
   readonly known: readonly { app: PairingApp; installed: InstalledApp }[]

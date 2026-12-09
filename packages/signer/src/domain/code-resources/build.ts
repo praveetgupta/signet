@@ -1,9 +1,4 @@
 import {
-  createDict,
-  type PlistValue,
-  serializeXmlPlist
-} from '@ipaforge/kernel'
-import {
   CODE_RESOURCES,
   CODE_SIGNATURE_DIR,
   MAS_RECEIPT_DIR
@@ -22,6 +17,7 @@ import type {
   ResourceEntry
 } from '@signer/domain/code-resources/types.ts'
 import type { Hasher } from '@signer/domain/ports/types.ts'
+import { createDict, type PlistValue, serializeXmlPlist } from '@signet/kernel'
 
 const escapeRegex = (text: string): string =>
   text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

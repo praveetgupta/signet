@@ -5,8 +5,8 @@
 //                         pairing files, an older version
 //   sidestore-other-team  signed by another Apple ID, and expired
 // Any other scenario: a SideStore with nothing wrong (none at all in `no-apps`).
-import { compact } from '@ipaforge/kernel'
-import { StepLabel } from '@ipaforge/rpc'
+import { compact } from '@signet/kernel'
+import { StepLabel } from '@signet/rpc'
 import {
   fakeInstallSteps,
   quick,

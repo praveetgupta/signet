@@ -3,20 +3,6 @@
 
 import type { z } from 'zod'
 
-import {
-  classify,
-  type DeviceWatchEvent,
-  type PairableWatchEvent
-} from '@ipaforge/installer'
-import {
-  compact,
-  type LogEntry,
-  type LogLevel,
-  type LogPage,
-  SignetError,
-  silentLogger,
-  toSignetError
-} from '@ipaforge/kernel'
 import { createRequestTable } from '@rpc/application/client/requests.ts'
 import { createClientRun } from '@rpc/application/client/run.ts'
 import type { ClientRun } from '@rpc/application/client/types.ts'
@@ -44,6 +30,20 @@ import type {
   RemoteCommandOptions,
   RemoteRunHandle
 } from '@rpc/domain/types.ts'
+import {
+  classify,
+  type DeviceWatchEvent,
+  type PairableWatchEvent
+} from '@signet/installer'
+import {
+  compact,
+  type LogEntry,
+  type LogLevel,
+  type LogPage,
+  SignetError,
+  silentLogger,
+  toSignetError
+} from '@signet/kernel'
 
 /** Aborting the signal cancels the run, like the Engine's `CommandOptions.signal`. */
 const cancelOnAbort = (

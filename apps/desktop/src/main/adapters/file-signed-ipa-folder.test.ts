@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { createFileSignedIpaFolder } from '@desktop/main/adapters/file-signed-ipa-folder.ts'
-import { utf8Encode } from '@ipaforge/kernel'
+import { utf8Encode } from '@signet/kernel'
 
 const dirs: string[] = []
 

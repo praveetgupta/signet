@@ -5,7 +5,7 @@ import {
   type PlistDict,
   type PlistValue,
   stringAt
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export type InstalledApp = {
   readonly bundleId: string

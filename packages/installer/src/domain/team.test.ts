@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { FREE_TEAM, OTHER_TEAM } from '@installer/__tests__/fakes.ts'
 import { preselectTeam, requireTeam } from '@installer/domain/team.ts'
-import { ErrorCode } from '@ipaforge/kernel'
+import { ErrorCode } from '@signet/kernel'
 
 const teams = [FREE_TEAM, OTHER_TEAM]
 

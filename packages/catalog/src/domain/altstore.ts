@@ -10,7 +10,7 @@ import type {
   SourceAppVersion,
   SourceContent
 } from '@catalog/domain/types.ts'
-import { compact } from '@ipaforge/kernel'
+import { compact } from '@signet/kernel'
 
 const text = z.string().trim().min(1)
 

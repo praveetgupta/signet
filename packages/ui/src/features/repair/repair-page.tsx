@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import { MirroredIcon } from '@ui/components/mirrored-icon.tsx'
 import { NoticeBox } from '@ui/features/devices/components/notice-box.tsx'
 import { useDeviceView } from '@ui/features/devices/hooks/use-device-view.ts'

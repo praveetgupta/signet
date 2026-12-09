@@ -2,7 +2,7 @@
 // dialogs, and they import the feature's constants.
 import type { ReactNode } from 'react'
 
-import { PromptKind } from '@ipaforge/rpc'
+import { PromptKind } from '@signet/rpc'
 import { PairingCodePrompt } from '@ui/components/prompts/pairing-code-prompt.tsx'
 import { PasswordPrompt } from '@ui/components/prompts/password-prompt.tsx'
 import type { PromptProps } from '@ui/components/prompts/prompt-props.ts'

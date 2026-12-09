@@ -1,5 +1,5 @@
-import type { ErrorCode } from '@ipaforge/kernel'
 import type { BundleKind } from '@signer/domain/bundle/types.ts'
+import type { ErrorCode } from '@signet/kernel'
 
 /** The device facts the check needs (lockdownd's `ProductVersion` and `DeviceClass`). */
 export type TargetDevice = {

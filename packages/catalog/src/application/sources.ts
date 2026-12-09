@@ -23,7 +23,7 @@ import type {
   SourceInfo
 } from '@catalog/domain/types.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 type Copy = { readonly fetchedAt: Date; readonly content: SourceContent }
 

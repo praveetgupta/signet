@@ -7,8 +7,8 @@ import {
   writeTo
 } from '@desktop/main/adapters/connection/stream-reader.ts'
 import type { Stream } from '@desktop/main/adapters/connection/types.ts'
-import type { Connection } from '@ipaforge/device'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { Connection } from '@signet/device'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const CLOSE_TIMEOUT_MS = 1000
 

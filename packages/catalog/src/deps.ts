@@ -1,7 +1,7 @@
 import { DEFAULT_CATALOG_CONFIG } from '@catalog/domain/config.ts'
 import { createMemorySourceStore } from '@catalog/infrastructure/memory-source-store.ts'
 import type { CatalogDeps, CatalogDepsInput } from '@catalog/types.ts'
-import { silentLogger, systemClock } from '@ipaforge/kernel'
+import { silentLogger, systemClock } from '@signet/kernel'
 
 export const resolveCatalogDeps = (input: CatalogDepsInput): CatalogDeps => ({
   http: input.http,

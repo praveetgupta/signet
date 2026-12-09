@@ -2,7 +2,7 @@
 // each app found and checked, the Apple account once, then each app provisioned, signed and installed, and
 // SideStore given the pairing file when it is in the list. The fake refreshApps adds the apps that only get new
 // profiles after them (`profiles-2`), and skips the certificate and App IDs when nothing is signed again.
-import { StepLabel } from '@ipaforge/rpc'
+import { StepLabel } from '@signet/rpc'
 import {
   certificate,
   checkDevice,

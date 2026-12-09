@@ -8,9 +8,9 @@ import type {
   ProfileFacts
 } from '@installer/domain/types.ts'
 import type { StepDetail } from '@installer/pipeline/types.ts'
-import type { AppleSession, CertificateIdentity } from '@ipaforge/apple'
-import type { DeviceManager, UsbmuxDevice } from '@ipaforge/device'
-import type { Logger } from '@ipaforge/kernel'
+import type { AppleSession, CertificateIdentity } from '@signet/apple'
+import type { DeviceManager, UsbmuxDevice } from '@signet/device'
+import type { Logger } from '@signet/kernel'
 
 export type StoredCertificate = z.infer<typeof storedSchema>
 

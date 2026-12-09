@@ -13,7 +13,7 @@ import {
   ErrorCode,
   type PlistDict,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export const listTeams = async (ctx: DeveloperContext): Promise<Team[]> => {
   const teams = toTeams(await ctx.request('listTeams', 'any'), ctx.skip('team'))

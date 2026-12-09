@@ -23,7 +23,7 @@ import {
   encodeXpcMessage,
   isXpcDictionary
 } from '@device/infrastructure/rsd/xpc.ts'
-import { utf8Decode } from '@ipaforge/kernel'
+import { utf8Decode } from '@signet/kernel'
 
 export type FakeRsdOptions = {
   readonly services: XpcDictionary

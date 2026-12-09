@@ -5,7 +5,7 @@ import { access, mkdir, open, rename, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 
 import { nodeFileSource } from '@desktop/main/adapters/file-source.ts'
-import type { KeptIpaStore } from '@ipaforge/installer'
+import type { KeptIpaStore } from '@signet/installer'
 
 const PRIVATE_DIR_MODE = 0o700
 const PRIVATE_FILE_MODE = 0o600

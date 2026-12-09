@@ -7,7 +7,7 @@ import {
   isAbortError,
   isErrorCode,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export type Diagnosis = {
   readonly code: ErrorCode

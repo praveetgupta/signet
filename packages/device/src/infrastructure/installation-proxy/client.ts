@@ -26,7 +26,7 @@ import {
   type PlistDict,
   SignetError,
   stringAt
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const STATUS_COMPLETE = 'Complete'
 const PERCENT_COMPLETE = 100

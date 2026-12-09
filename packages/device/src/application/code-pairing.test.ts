@@ -17,7 +17,7 @@ import type {
 } from '@device/domain/types.ts'
 import { MANUAL_PAIRING_SERVICE } from '@device/infrastructure/mdns/constants.ts'
 import { remoteAuthTag } from '@device/infrastructure/mdns/remote-auth-tag.ts'
-import { ErrorCode, toBase64 } from '@ipaforge/kernel'
+import { ErrorCode, toBase64 } from '@signet/kernel'
 
 const TV_ADDRESS = '192.0.2.20'
 const CODE = '482913'

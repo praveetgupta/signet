@@ -9,8 +9,8 @@ import {
   PROBE_DATA_DIR
 } from '@desktop/probes/shared/secrets.ts'
 import type { Prompt } from '@desktop/probes/shared/types.ts'
-import { shortUdid } from '@ipaforge/device'
-import type { Engine } from '@ipaforge/installer'
+import { shortUdid } from '@signet/device'
+import type { Engine } from '@signet/installer'
 
 export type InstallProbe = {
   readonly engine: Engine

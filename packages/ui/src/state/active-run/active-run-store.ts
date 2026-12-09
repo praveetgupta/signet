@@ -2,8 +2,8 @@
 // the Install page or a list of apps from the Preload page, one at a time since it holds the device. It follows the
 // run handle's events into a RunView, forwards answers, and starts the next run: resumed from the last checkpoint,
 // or anew with a changed input (another Apple ID or channel).
-import { compact, toSignetError } from '@ipaforge/kernel'
-import type { RemoteResult } from '@ipaforge/rpc'
+import { compact, toSignetError } from '@signet/kernel'
+import type { RemoteResult } from '@signet/rpc'
 import type { InstallRun } from '@ui/services/engine/types.ts'
 import {
   answeredView,

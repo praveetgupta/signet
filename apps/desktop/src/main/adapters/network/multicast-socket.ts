@@ -9,7 +9,7 @@ import {
   MDNS_GROUP,
   MDNS_PORT,
   type MulticastSocket
-} from '@ipaforge/device'
+} from '@signet/device'
 
 const MULTICAST_TTL = 255
 

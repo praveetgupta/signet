@@ -1,4 +1,3 @@
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import { parseCertificate } from '@signer/infrastructure/cms/certificate.ts'
 import {
   fromBinary,
@@ -20,6 +19,7 @@ import {
   encryptedContent
 } from '@signer/infrastructure/pkcs12/content-info.ts'
 import { macData } from '@signer/infrastructure/pkcs12/mac.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export type Pkcs12Input = {
   /** DER X.509 certificate. */

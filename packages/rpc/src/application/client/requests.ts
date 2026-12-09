@@ -1,10 +1,11 @@
 // Requests waiting for their response: each settles once, on its response, its timeout, or the channel closing.
-import { type SignetError, toSignetError } from '@ipaforge/kernel'
+
 import type { RequestTable, Waiting } from '@rpc/application/client/types.ts'
 import { disconnected, timedOut } from '@rpc/domain/errors.ts'
 import type { Transport } from '@rpc/domain/ports/transport.ts'
 import { PROTOCOL_VERSION } from '@rpc/domain/protocol/common.ts'
 import type { RequestBody } from '@rpc/domain/protocol/types.ts'
+import { type SignetError, toSignetError } from '@signet/kernel'
 
 export const createRequestTable = (
   transport: Transport,

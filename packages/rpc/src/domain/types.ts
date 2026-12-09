@@ -1,4 +1,15 @@
 import type {
+  RemoteCheckpoint,
+  RemoteInstallAppsInput,
+  RemoteInstallSideStoreInput,
+  RemotePairByCodeInput,
+  RemotePlacePairingInput,
+  RemotePlanInstallInput,
+  RemoteRefreshAppsInput,
+  RemoteRepairSideStoreInput,
+  RemoteSignInInput
+} from '@rpc/domain/protocol/types.ts'
+import type {
   DeviceWatchEvent,
   Diagnosis,
   EngineQueries,
@@ -10,7 +21,7 @@ import type {
   PromptRequest,
   RunEvent,
   SignInState
-} from '@ipaforge/installer'
+} from '@signet/installer'
 import type {
   LogEntry,
   LogLevel,
@@ -18,18 +29,7 @@ import type {
   LogPageQuery,
   LogRecord,
   SignetError
-} from '@ipaforge/kernel'
-import type {
-  RemoteCheckpoint,
-  RemoteInstallAppsInput,
-  RemoteInstallSideStoreInput,
-  RemotePairByCodeInput,
-  RemotePlacePairingInput,
-  RemotePlanInstallInput,
-  RemoteRefreshAppsInput,
-  RemoteRepairSideStoreInput,
-  RemoteSignInInput
-} from '@rpc/domain/protocol/types.ts'
+} from '@signet/kernel'
 
 // The Engine as the UI sees it across the channel: the same queries and run handles, with IPAs named instead of
 // opened, run states without their file handles, and checkpoints held by the server and resumed by reference.

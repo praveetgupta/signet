@@ -1,4 +1,9 @@
 import {
+  CSMAGIC_EMBEDDED_DER_ENTITLEMENTS,
+  CSMAGIC_EMBEDDED_ENTITLEMENTS
+} from '@signer/domain/blobs/constants.ts'
+import { wrapBlob } from '@signer/domain/blobs/super-blob.ts'
+import {
   compareBytes,
   concatBytes,
   ErrorCode,
@@ -9,12 +14,7 @@ import {
   SignetError,
   serializeXmlPlist,
   utf8Encode
-} from '@ipaforge/kernel'
-import {
-  CSMAGIC_EMBEDDED_DER_ENTITLEMENTS,
-  CSMAGIC_EMBEDDED_ENTITLEMENTS
-} from '@signer/domain/blobs/constants.ts'
-import { wrapBlob } from '@signer/domain/blobs/super-blob.ts'
+} from '@signet/kernel'
 
 /** Slot 5: the entitlements plist bytes, verbatim (codesign does not re-serialize them). */
 export const entitlementsXmlBlob = (plistBytes: Uint8Array): Uint8Array =>

@@ -6,8 +6,8 @@ import type {
   UpdateVerifier
 } from '@desktop/main/updates/types.ts'
 import { createUpdateService } from '@desktop/main/updates/update-service.ts'
-import { silentLogger as logger } from '@ipaforge/kernel'
-import type { UpdateState } from '@ipaforge/rpc'
+import { silentLogger as logger } from '@signet/kernel'
+import type { UpdateState } from '@signet/rpc'
 
 const NEXT = '0.1.0-alpha.99'
 const FILE = `/cache/pending/Signet-${NEXT}-mac-arm64.zip`

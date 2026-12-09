@@ -3,13 +3,6 @@
 
 import type { z } from 'zod'
 
-import {
-  ErrorCode,
-  type LogRecord,
-  type SignetError,
-  silentLogger,
-  toSignetError
-} from '@ipaforge/kernel'
 import { createCheckpointStore } from '@rpc/application/server/checkpoints.ts'
 import { createCommandStarter } from '@rpc/application/server/commands.ts'
 import { createLogRequests } from '@rpc/application/server/logs.ts'
@@ -27,6 +20,13 @@ import { PROTOCOL_VERSION, referencedId } from '@rpc/domain/protocol/common.ts'
 import { requestSchema } from '@rpc/domain/protocol/requests.ts'
 import type { MessageBody, Request } from '@rpc/domain/protocol/types.ts'
 import { toWire } from '@rpc/domain/wire.ts'
+import {
+  ErrorCode,
+  type LogRecord,
+  type SignetError,
+  silentLogger,
+  toSignetError
+} from '@signet/kernel'
 
 export const createRpcServer = ({
   engine,

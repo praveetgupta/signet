@@ -108,7 +108,7 @@ ipaforge/
 │           ├── main/               # Engine wiring: Node adapters, secrets (file key sealed by safeStorage), rpc server per window,
 │           │                       # updates/ (electron-updater, the Sigstore check, the update state), the OS's trusted certificates
 │           ├── preload/            # forwards the rpc and update MessagePorts to the page; exposes one function: a dropped file's path
-│           └── renderer/           # wraps the ports in Transports, createEngineClient and createUpdateClient, mounts @ipaforge/ui
+│           └── renderer/           # wraps the ports in Transports, createEngineClient and createUpdateClient, mounts @signet/ui
 │
 ├── fixtures/                       # golden inputs + Apple codesign outputs (generated on macOS CI)
 └── docs/                           # user and contributor docs; design/ holds architecture, roadmap, conventions and references

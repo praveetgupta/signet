@@ -11,7 +11,7 @@ import type {
   AppIdQuota,
   DevelopmentCertificate
 } from '@apple/domain/types.ts'
-import { compact, ErrorCode } from '@ipaforge/kernel'
+import { compact, ErrorCode } from '@signet/kernel'
 
 /** Feature flag that enables App Groups on an App ID. */
 export const APP_GROUPS_FEATURE = 'APG3427HIY'

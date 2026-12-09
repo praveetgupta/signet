@@ -6,7 +6,7 @@ import {
   parsePlist,
   SignetError,
   utf8DecodeLenient
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const firstMarkup = (bytes: Uint8Array): string => {
   if (

@@ -2,7 +2,7 @@
 
 import type { Pending, PromptQueue } from '@installer/engine/types.ts'
 import type { PromptRequest } from '@installer/pipeline/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const noPrompt = (): SignetError =>
   new SignetError(ErrorCode.Unexpected, { message: 'no prompt is waiting' })

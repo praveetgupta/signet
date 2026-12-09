@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
+import { createTestIdentity } from '@signer/__tests__/identity.ts'
+import { fixtureIpaSource } from '@signer/__tests__/ipa.ts'
+import { makeProfile } from '@signer/__tests__/profile.ts'
+import { applyBundleAdditions } from '@signer/application/bundle-additions.ts'
+import { signIpa } from '@signer/application/sign-ipa.ts'
+import type { BundleAdditions } from '@signer/application/types.ts'
+import { readFile } from '@signer/domain/bundle/tree.ts'
+import type { BundleTree, CodeBundle } from '@signer/domain/bundle/types.ts'
+import { DEFAULT_SIGNER_LIMITS } from '@signer/domain/config.ts'
+import { createHasher } from '@signer/infrastructure/hashing/index.ts'
 import {
   createDict,
   ErrorCode,
@@ -11,17 +21,7 @@ import {
   serializeXmlPlist,
   silentLogger,
   toHex
-} from '@ipaforge/kernel'
-import { createTestIdentity } from '@signer/__tests__/identity.ts'
-import { fixtureIpaSource } from '@signer/__tests__/ipa.ts'
-import { makeProfile } from '@signer/__tests__/profile.ts'
-import { applyBundleAdditions } from '@signer/application/bundle-additions.ts'
-import { signIpa } from '@signer/application/sign-ipa.ts'
-import type { BundleAdditions } from '@signer/application/types.ts'
-import { readFile } from '@signer/domain/bundle/tree.ts'
-import type { BundleTree, CodeBundle } from '@signer/domain/bundle/types.ts'
-import { DEFAULT_SIGNER_LIMITS } from '@signer/domain/config.ts'
-import { createHasher } from '@signer/infrastructure/hashing/index.ts'
+} from '@signet/kernel'
 
 const hasher = createHasher()
 const context = { limits: DEFAULT_SIGNER_LIMITS, logger: silentLogger }

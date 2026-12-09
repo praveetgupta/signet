@@ -1,5 +1,5 @@
-import type { Clock, Logger } from '@ipaforge/kernel'
 import type { Hasher } from '@signer/domain/ports/types.ts'
+import type { Clock, Logger } from '@signet/kernel'
 
 /** Collaborators every public signer operation accepts. */
 export type SignerDeps = {

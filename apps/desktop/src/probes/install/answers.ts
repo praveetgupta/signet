@@ -1,13 +1,13 @@
 // Answers the Engine's prompts in the terminal. An empty or invalid choice declines the prompt.
 import type { Prompt } from '@desktop/probes/shared/types.ts'
-import type { TwoFactorMethod } from '@ipaforge/apple'
+import type { TwoFactorMethod } from '@signet/apple'
 import {
   type PromptData,
   type PromptHandler,
   PromptKind,
   type PromptRequest
-} from '@ipaforge/installer'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+} from '@signet/installer'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const declined = (): SignetError => new SignetError(ErrorCode.PromptCancelled)
 

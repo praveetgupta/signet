@@ -1,10 +1,10 @@
 import * as pkijs from 'pkijs'
 
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import {
   OID_COMMON_NAME,
   OID_ORGANIZATIONAL_UNIT
 } from '@signer/infrastructure/cms/oids.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export const toArrayBuffer = (bytes: Uint8Array): ArrayBuffer =>
   bytes.buffer.slice(

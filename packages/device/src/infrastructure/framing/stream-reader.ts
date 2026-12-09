@@ -1,5 +1,5 @@
 import type { Connection } from '@device/domain/ports/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** Exact-length reads over a chunked connection. */
 export type StreamReader = {

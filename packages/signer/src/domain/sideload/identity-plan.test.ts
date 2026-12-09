@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode } from '@ipaforge/kernel'
 import { planSideloadIdentity } from '@signer/domain/sideload/identity-plan.ts'
 import type { IpaInspection } from '@signer/domain/sideload/types.ts'
+import { ErrorCode } from '@signet/kernel'
 
 const TEAM = 'ABCDE12345'
 const MAIN = 'com.example.app'

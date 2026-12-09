@@ -6,8 +6,8 @@ import type { OpenedAccount } from '@installer/application/types.ts'
 import { PromptKind } from '@installer/domain/prompts.ts'
 import type { StepContext } from '@installer/pipeline/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import type { AppleSession, SavedAccount, SignInResult } from '@ipaforge/apple'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { AppleSession, SavedAccount, SignInResult } from '@signet/apple'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const finish = async (
   deps: InstallerDeps,

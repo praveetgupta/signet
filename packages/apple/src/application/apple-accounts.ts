@@ -1,4 +1,4 @@
-// The public facade of @ipaforge/apple: anisette, sign-in with 2FA, app tokens, saved accounts and preflight.
+// The public facade of @signet/apple: anisette, sign-in with 2FA, app tokens, saved accounts and preflight.
 
 import { createAccountStore } from '@apple/application/accounts.ts'
 import { createAnisetteService } from '@apple/application/anisette.ts'
@@ -21,7 +21,7 @@ import type {
 import { resolveAppleDeps } from '@apple/deps.ts'
 import type { AppleSession } from '@apple/domain/types.ts'
 import type { AppleDepsInput } from '@apple/types.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const findSaved = async (
   accounts: AccountStore,

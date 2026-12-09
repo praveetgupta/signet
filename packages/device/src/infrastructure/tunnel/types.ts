@@ -1,5 +1,5 @@
 import type { Connection } from '@device/domain/ports/types.ts'
-import type { Logger } from '@ipaforge/kernel'
+import type { Logger } from '@signet/kernel'
 
 /** What the device's CDTunnel handshake answers. Fresh for every tunnel: never stored. */
 export type TunnelParameters = {

@@ -1,7 +1,7 @@
 // `device-probe afc-check`: writes, reads back and deletes a file in PublicStaging.
 import type { DeviceProbe } from '@desktop/probes/device/context.ts'
-import type { AfcClient } from '@ipaforge/device'
-import { utf8Decode, utf8Encode } from '@ipaforge/kernel'
+import type { AfcClient } from '@signet/device'
+import { utf8Decode, utf8Encode } from '@signet/kernel'
 
 const STAGING = 'PublicStaging'
 

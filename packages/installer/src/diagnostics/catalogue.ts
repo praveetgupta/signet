@@ -1,7 +1,7 @@
 // Every ErrorCode and what the user can do about it, first choice first (docs/design/failure-catalogue.md). The
 // `satisfies` clause makes a new ErrorCode without an entry a type error.
 import { RecoveryAction as R } from '@installer/diagnostics/recovery.ts'
-import type { ErrorCode } from '@ipaforge/kernel'
+import type { ErrorCode } from '@signet/kernel'
 
 const REPORT = [R.Retry, R.ReportIssue] as const
 const DEVICE_LINK = [R.ReconnectDevice, R.Retry] as const

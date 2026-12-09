@@ -6,7 +6,7 @@ import {
   bodyOf,
   encodeFrame
 } from '@device/infrastructure/remote-pairing/channel.ts'
-import { utf8Decode, utf8Encode } from '@ipaforge/kernel'
+import { utf8Decode, utf8Encode } from '@signet/kernel'
 
 const MAGIC = utf8Encode('RPPairing')
 

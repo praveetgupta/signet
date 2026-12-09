@@ -14,7 +14,7 @@ import {
   createUpdateClient,
   type UpdateSource,
   type UpdateState
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 
 const INSTALLING: UpdateState = {
   phase: 'installing',

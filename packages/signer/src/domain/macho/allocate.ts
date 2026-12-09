@@ -1,4 +1,3 @@
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import { alignUp, alignUpBig } from '@signer/domain/macho/align.ts'
 import {
   LC_CODE_SIGNATURE,
@@ -12,6 +11,7 @@ import type {
   SignatureEstimate,
   Slice
 } from '@signer/domain/macho/types.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** CodeDirectory header size Apple uses for estimates (the v0x20500 header). */
 const CD_ESTIMATE_HEADER = 96

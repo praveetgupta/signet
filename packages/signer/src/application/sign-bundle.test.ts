@@ -12,13 +12,6 @@ import { dirname, join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 
 import {
-  fixedClock,
-  isPlistDict,
-  parseXmlPlist,
-  silentLogger,
-  toHex
-} from '@ipaforge/kernel'
-import {
   FIXTURES_DIR,
   readFixture,
   readTree
@@ -35,6 +28,13 @@ import type {
 } from '@signer/application/types.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import { createHasher } from '@signer/infrastructure/hashing/index.ts'
+import {
+  fixedClock,
+  isPlistDict,
+  parseXmlPlist,
+  silentLogger,
+  toHex
+} from '@signet/kernel'
 
 const hasher = createHasher()
 const deps = {

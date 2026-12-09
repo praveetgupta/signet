@@ -1,4 +1,4 @@
-import { SignetError } from '@ipaforge/kernel'
+import { SignetError } from '@signet/kernel'
 
 /** `code (message) {data}`, leaving out a message that only repeats the code and empty data. */
 export const describeError = (error: unknown): string => {

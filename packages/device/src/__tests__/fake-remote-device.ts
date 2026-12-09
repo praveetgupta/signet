@@ -40,7 +40,7 @@ import {
   toBase64,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export const DEVICE_ID = 'device-identifier'
 export const DEVICE_ALT_IRK = new Uint8Array(16).fill(7)

@@ -1,13 +1,13 @@
+import type {
+  CompiledRule,
+  ResourceRule
+} from '@signer/domain/code-resources/types.ts'
 import {
   createDict,
   type PlistDict,
   type PlistValue,
   real
-} from '@ipaforge/kernel'
-import type {
-  CompiledRule,
-  ResourceRule
-} from '@signer/domain/code-resources/types.ts'
+} from '@signet/kernel'
 
 const rule = (
   pattern: string,

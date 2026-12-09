@@ -1,13 +1,13 @@
 // A run handle like the Engine's, over a scripted list of steps: the same events in the same order (run-started,
 // step-started, progress, prompts, completed/skipped/failed), prompts answered through the handle, cancellation
 // and resume from a checkpoint. It stands in for the installer's pipeline in the fake Engine.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import type {
   PipelineResult,
   PromptRequest,
   RunEvent,
   RunHandle
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 import type {
   PendingPrompt,
   ScriptedRun,

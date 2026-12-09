@@ -8,7 +8,7 @@ import type {
   StepContext,
   StepContextDeps
 } from '@installer/pipeline/types.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const reportProgress =
   <S>(

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { RECOVERY_CATALOGUE } from '@installer/diagnostics/catalogue.ts'
 import { classify } from '@installer/diagnostics/classify.ts'
 import { RecoveryAction } from '@installer/diagnostics/recovery.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const known = new Set<string>(Object.values(RecoveryAction))
 

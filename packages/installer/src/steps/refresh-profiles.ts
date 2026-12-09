@@ -8,8 +8,8 @@ import { StepWeight } from '@installer/domain/step-weights.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
 import { appStepId, required } from '@installer/steps/app-job.ts'
-import type { DeviceProfile } from '@ipaforge/device'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { DeviceProfile } from '@signet/device'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** The app's own profile and its extensions' (`TEAMID.app` and `TEAMID.app.extension`). */
 const profilesOf = (

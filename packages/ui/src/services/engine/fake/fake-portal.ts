@@ -1,8 +1,8 @@
 // The Developer Portal page for the fake Engine (a .p12 imports with the password "sidestore"): the team's certificates (Signet's signs the fake apps), App IDs
 // (one per installed app and extension, plus one nothing uses), app groups, registered devices, and the profiles
 // on the device (one expired that nothing uses). Revoking, deleting and removing change what it answers next.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
-import type { Engine, TeamQuery } from '@ipaforge/rpc'
+import { ErrorCode, SignetError } from '@signet/kernel'
+import type { Engine, TeamQuery } from '@signet/rpc'
 import {
   FAKE_IPHONE,
   fakeCertificates,

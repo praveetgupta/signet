@@ -1,4 +1,4 @@
-import type { RecoveryAction } from '@ipaforge/rpc'
+import type { RecoveryAction } from '@signet/rpc'
 import { fixes } from '@ui/features/install/recovery/constants.ts'
 import type { RecoveryFixes } from '@ui/features/install/recovery/types.ts'
 import type { RunKind } from '@ui/state/active-run/types.ts'

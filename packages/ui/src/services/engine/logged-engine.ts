@@ -1,7 +1,7 @@
 // The host's EngineClient with every query and command logged at debug level (scope `ui.engine`): the method and,
 // for a failed query, the error code. Arguments are never logged; an answer or input may hold a secret.
-import { type Logger, toSignetError } from '@ipaforge/kernel'
-import type { EngineClient } from '@ipaforge/rpc'
+import { type Logger, toSignetError } from '@signet/kernel'
+import type { EngineClient } from '@signet/rpc'
 
 type AnyMethod = (...args: unknown[]) => unknown
 

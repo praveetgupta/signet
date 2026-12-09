@@ -3,7 +3,7 @@
 import { z } from 'zod'
 
 import type { UsbmuxDevice } from '@device/domain/types.ts'
-import { compact } from '@ipaforge/kernel'
+import { compact } from '@signet/kernel'
 
 const integer = z.union([z.number().int(), z.bigint().transform(Number)])
 

@@ -1,5 +1,5 @@
 {
-  "name": "@ipaforge/device",
+  "name": "@signet/device",
   "version": "0.0.0",
   "license": "AGPL-3.0-or-later",
   "private": true,
@@ -12,7 +12,7 @@
     "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@ipaforge/kernel": "workspace:*",
+    "@signet/kernel": "workspace:*",
     "@noble/ciphers": "2.4.0",
     "@noble/curves": "2.4.0",
     "@noble/hashes": "2.4.0",

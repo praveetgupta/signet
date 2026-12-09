@@ -15,13 +15,8 @@ import {
   decodePem,
   type PairRecord,
   tlsCredentials
-} from '@ipaforge/device'
-import {
-  ErrorCode,
-  SignetError,
-  utf8Decode,
-  utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/device'
+import { ErrorCode, SignetError, utf8Decode, utf8Encode } from '@signet/kernel'
 
 const servers: Server[] = []
 afterEach(() => {

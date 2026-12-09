@@ -17,7 +17,7 @@ import type {
   TwoFactorMethods
 } from '@apple/domain/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import type { ErrorCode } from '@ipaforge/kernel'
+import type { ErrorCode } from '@signet/kernel'
 
 export type AccountHealth = {
   readonly lastSuccessAt?: string | undefined

@@ -10,7 +10,7 @@ import {
   toBase64,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const sessionSchema = z.object({
   appleId: z.string(),

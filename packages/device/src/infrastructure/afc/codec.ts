@@ -11,7 +11,7 @@ import {
   equalBytes,
   SignetError,
   utf8Decode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export type AfcPacket = {
   readonly operation: number

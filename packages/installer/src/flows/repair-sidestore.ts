@@ -13,8 +13,8 @@ import { registerDeviceStep } from '@installer/steps/register-device.ts'
 import { sideStorePairingStep } from '@installer/steps/sidestore-pairing.ts'
 import { signInStep } from '@installer/steps/sign-in.ts'
 import { teamStep } from '@installer/steps/team.ts'
-import type { Channel } from '@ipaforge/catalog'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { Channel } from '@signet/catalog'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 export type RepairSideStoreInput = {
   readonly udid: string

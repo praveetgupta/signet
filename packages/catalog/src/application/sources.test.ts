@@ -11,7 +11,7 @@ import {
   type HttpResponse,
   SignetError,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const respond = (status: number, body: string): HttpResponse => ({
   status,

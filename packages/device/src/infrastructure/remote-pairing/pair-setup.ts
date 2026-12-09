@@ -41,7 +41,7 @@ import {
   SignetError,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const ALT_IRK_BYTES = 16
 

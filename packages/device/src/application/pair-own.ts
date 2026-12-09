@@ -12,7 +12,7 @@ import type { UsbmuxDevice } from '@device/domain/types.ts'
 import { withClient } from '@device/infrastructure/closeable.ts'
 import type { LockdownClient } from '@device/infrastructure/lockdown/types.ts'
 import { createPairRecord } from '@device/infrastructure/pairing/certificates.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 type WaitingStage = 'waiting_for_trust' | 'waiting_for_unlock'
 

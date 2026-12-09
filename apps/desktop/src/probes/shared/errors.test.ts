@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { causeChain } from '@desktop/probes/shared/errors.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 describe('causeChain', () => {
   it('lists every cause, outermost first, with Node error codes', () => {

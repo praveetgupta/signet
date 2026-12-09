@@ -1,14 +1,7 @@
 // Wire inputs into Engine inputs: named IPAs become files that remember where they came from (catalog apps stay
 // catalog sources, the flows download them), an installed app becomes its kept IPA (Refresh), and optional fields
 // lose their `undefined`s.
-import type {
-  AppSource,
-  Engine,
-  InstallAppsInput,
-  PlanInstallInput,
-  RefreshAppsInput
-} from '@ipaforge/installer'
-import { compact } from '@ipaforge/kernel'
+
 import type {
   InstallAppsCall,
   PlanInstallCall,
@@ -16,6 +9,14 @@ import type {
 } from '@rpc/application/server/types.ts'
 import type { ResolveIpa } from '@rpc/domain/ports/resolve-ipa.ts'
 import type { IpaSource } from '@rpc/domain/protocol/types.ts'
+import type {
+  AppSource,
+  Engine,
+  InstallAppsInput,
+  PlanInstallInput,
+  RefreshAppsInput
+} from '@signet/installer'
+import { compact } from '@signet/kernel'
 
 /** What turning a named IPA into a source needs: the resolver, the Engine (for kept IPAs) and the device. */
 export type SourceContext = {

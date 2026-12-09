@@ -1,11 +1,11 @@
-import type { Logger, SignetError } from '@ipaforge/kernel'
+import type { Logger, SignetError } from '@signet/kernel'
 import type {
   EngineClient,
   PromptRequest,
   RemoteCheckpoint,
   RunEvent,
   StepDetail as StepReport
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 import type {
   AppSource,
   Channel,

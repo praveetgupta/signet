@@ -31,25 +31,25 @@ import type {
   RegisteredDevice,
   SavedAccount,
   Team
-} from '@ipaforge/apple'
+} from '@signet/apple'
 import type {
   CatalogApp,
   Channel,
   SourceApps,
   SourceInfo,
   SourcePreview
-} from '@ipaforge/catalog'
+} from '@signet/catalog'
 import type {
   CodePairedDevice,
   DeviceCheck,
   PairableEvent,
   UsbmuxDevice
-} from '@ipaforge/device'
+} from '@signet/device'
 import type {
   CompatibilityProblem,
   IpaInspection,
   SideloadIdentityPlan
-} from '@ipaforge/signer'
+} from '@signet/signer'
 
 export type PlanInstallInput = {
   readonly udid: string

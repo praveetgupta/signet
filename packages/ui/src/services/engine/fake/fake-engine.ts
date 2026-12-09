@@ -1,7 +1,7 @@
 // A stand-in Engine for the browser dev host and the UI's tests: scripted devices and accounts, and runs that play
 // a scenario (see fake-scenarios.ts). It is served over the rpc memory transport, so the UI talks to it exactly
 // as it talks to the real Engine over the Electron MessagePort.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import {
   type CommandOptions,
   classify,
@@ -10,7 +10,7 @@ import {
   PromptKind,
   type RunHandle,
   StepLabel
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 import { createFakeAnisette } from '@ui/services/engine/fake/fake-anisette.ts'
 import { fakeAppFor, fakePlanFor } from '@ui/services/engine/fake/fake-apps.ts'
 import { fakeAppsSteps } from '@ui/services/engine/fake/fake-apps-steps.ts'

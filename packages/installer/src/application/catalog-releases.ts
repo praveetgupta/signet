@@ -1,8 +1,8 @@
 // The latest release of a catalog app on each of its channels, for its details: version, the .ipa link, size and
 // date. Each channel is looked up on its own (GitHub releases), so one that can't be read leaves the others.
 import type { InstallerDeps } from '@installer/types.ts'
-import type { Channel, ResolvedRelease } from '@ipaforge/catalog'
-import { compact } from '@ipaforge/kernel'
+import type { Channel, ResolvedRelease } from '@signet/catalog'
+import { compact } from '@signet/kernel'
 
 export type CatalogRelease = {
   readonly channel: Channel

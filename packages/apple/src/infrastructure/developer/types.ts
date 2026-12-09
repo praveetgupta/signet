@@ -1,5 +1,5 @@
 import type { AnisetteData, DevicePlatform } from '@apple/domain/types.ts'
-import type { PlistValue } from '@ipaforge/kernel'
+import type { PlistValue } from '@signet/kernel'
 
 /** `ios/` or `tvos/` resources (devices, certificates, App IDs, …), or team-level actions (`listTeams`). */
 export type DeveloperPlatform = DevicePlatform | 'any'

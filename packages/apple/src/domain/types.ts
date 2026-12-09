@@ -1,4 +1,4 @@
-import type { PlistDict } from '@ipaforge/kernel'
+import type { PlistDict } from '@signet/kernel'
 
 export type AppleEndpoints = {
   /** GrandSlam: SRP sign-in and app tokens. */

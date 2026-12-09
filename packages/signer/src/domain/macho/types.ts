@@ -1,4 +1,4 @@
-import type { ByteReader } from '@ipaforge/kernel'
+import type { ByteReader } from '@signet/kernel'
 
 export type Segment = {
   readonly name: string

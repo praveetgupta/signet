@@ -23,7 +23,7 @@ import type {
 } from '@installer/domain/types.ts'
 import { CATALOG_PAIRING_APPS } from '@installer/flows/constants.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import type { InstalledApp as DeviceApp } from '@ipaforge/device'
+import type { InstalledApp as DeviceApp } from '@signet/device'
 
 export type RefreshPlanQuery = {
   readonly udid: string

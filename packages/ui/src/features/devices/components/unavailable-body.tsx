@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import type { DeviceView } from '@ui/features/devices/types.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
 

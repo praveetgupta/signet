@@ -1,5 +1,5 @@
 // The entitlements a sideloaded executable is signed with: its own profile's, made concrete (signer-spec §8.2).
-import { createDict, type Logger, type PlistDict } from '@ipaforge/kernel'
+
 import { assignKey } from '@signer/domain/dict.ts'
 import { concreteKeychainGroups } from '@signer/domain/entitlements/keychain-groups.ts'
 import {
@@ -8,6 +8,7 @@ import {
 } from '@signer/domain/entitlements/names.ts'
 import { isWildcard } from '@signer/domain/entitlements/pattern.ts'
 import type { ProvisioningProfile } from '@signer/infrastructure/profile/profile.ts'
+import { createDict, type Logger, type PlistDict } from '@signet/kernel'
 
 type EntitlementsContext = {
   readonly bundleId: string

@@ -9,8 +9,8 @@ import {
   assertCanRunSideloadedApps,
   type DeviceCheck,
   shortUdid
-} from '@ipaforge/device'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+} from '@signet/device'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const assertUnlocked = (check: DeviceCheck): void => {
   if (!check.locked) return

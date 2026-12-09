@@ -1,12 +1,12 @@
-// Maintainer tool: exercises @ipaforge/apple against Apple with real accounts. Run it in your own terminal:
+// Maintainer tool: exercises @signet/apple against Apple with real accounts. Run it in your own terminal:
 //
-//   pnpm --filter @ipaforge/desktop apple-probe preflight   # Apple reachable? clock right? anisette servers healthy?
-//   pnpm --filter @ipaforge/desktop apple-probe anisette    # which server works (header names only, never values)
-//   pnpm --filter @ipaforge/desktop apple-probe developer   # interactive sign-in, then READ-ONLY: teams, devices,
+//   pnpm --filter @signet/desktop apple-probe preflight   # Apple reachable? clock right? anisette servers healthy?
+//   pnpm --filter @signet/desktop apple-probe anisette    # which server works (header names only, never values)
+//   pnpm --filter @signet/desktop apple-probe developer   # interactive sign-in, then READ-ONLY: teams, devices,
 //                                                           # certificates (who made them), App IDs and quota
-//   pnpm --filter @ipaforge/desktop apple-probe signin      # sign in one or more Apple IDs (2FA, app token), saved
-//   pnpm --filter @ipaforge/desktop apple-probe accounts    # check every saved account's session
-//   pnpm --filter @ipaforge/desktop apple-probe forget      # delete saved accounts, sessions and passwords
+//   pnpm --filter @signet/desktop apple-probe signin      # sign in one or more Apple IDs (2FA, app token), saved
+//   pnpm --filter @signet/desktop apple-probe accounts    # check every saved account's session
+//   pnpm --filter @signet/desktop apple-probe forget      # delete saved accounts, sessions and passwords
 //
 // Saved between runs (so you do not sign in every time):
 // - the anisette (machine) identity: ~/.ipaforge/dev/anisette.json (0600);

@@ -1,4 +1,4 @@
-import type { TeamQuery } from '@ipaforge/rpc'
+import type { TeamQuery } from '@signet/rpc'
 import type {
   certificateMakerKeys,
   portalTabs,

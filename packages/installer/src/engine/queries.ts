@@ -35,8 +35,8 @@ import { systemCheck } from '@installer/application/system-check.ts'
 import { planInstall } from '@installer/engine/plan.ts'
 import type { EngineQueries } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import type { DeviceCheck } from '@ipaforge/device'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { DeviceCheck } from '@signet/device'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 /** How long reading a device's status may take: past it the answer is an error the user can retry, not a spinner. */
 const STATUS_TIMEOUT_MS = 30_000

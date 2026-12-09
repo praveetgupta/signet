@@ -1,10 +1,3 @@
-import {
-  ErrorCode,
-  type Logger,
-  type PlistDict,
-  SignetError,
-  serializeXmlPlist
-} from '@ipaforge/kernel'
 import { embeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
 import { sideloadEntitlements } from '@signer/application/sideload-entitlements.ts'
 import type {
@@ -45,6 +38,13 @@ import {
   profileContainsCertificate,
   profileCoversBundle
 } from '@signer/infrastructure/profile/profile.ts'
+import {
+  ErrorCode,
+  type Logger,
+  type PlistDict,
+  SignetError,
+  serializeXmlPlist
+} from '@signet/kernel'
 
 const fail = (
   code: ErrorCode,

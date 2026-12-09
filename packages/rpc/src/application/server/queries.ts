@@ -1,10 +1,11 @@
 // Answers a query by calling the Engine method it names.
-import type { Engine } from '@ipaforge/installer'
-import { compact } from '@ipaforge/kernel'
+
 import { toPlanInstallInput } from '@rpc/application/server/inputs.ts'
 import type { QueryHandlers, RunQuery } from '@rpc/application/server/types.ts'
 import type { ResolveIpa } from '@rpc/domain/ports/resolve-ipa.ts'
 import type { QueryCall } from '@rpc/domain/protocol/types.ts'
+import type { Engine } from '@signet/installer'
+import { compact } from '@signet/kernel'
 
 const queryHandlers = (
   engine: Engine,

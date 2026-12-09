@@ -1,4 +1,4 @@
-import type { RemotePlanInstallInput } from '@ipaforge/rpc'
+import type { RemotePlanInstallInput } from '@signet/rpc'
 import { planInput } from '@ui/features/install/utils/plan-input.ts'
 import type { ActiveRun } from '@ui/state/active-run/types.ts'
 

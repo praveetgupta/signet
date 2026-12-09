@@ -7,11 +7,11 @@ import {
 } from '@installer/__tests__/fakes.ts'
 import { createHarness } from '@installer/__tests__/harness.ts'
 import { createCertificateStore } from '@installer/application/certificate-store.ts'
-import { ErrorCode, SignetError, silentLogger } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, silentLogger } from '@signet/kernel'
 
 // The .p12 itself is the signer's (tested there); here it opens with "sidestore" to a key for certificate SERIAL1.
-vi.mock('@ipaforge/signer', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ipaforge/signer')>()),
+vi.mock('@signet/signer', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@signet/signer')>()),
   exportPkcs12: vi.fn(() => new Uint8Array([0x30, 0x01])),
   importPkcs12: vi.fn((_bytes: Uint8Array, password: string) => {
     if (password !== 'sidestore')

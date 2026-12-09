@@ -5,15 +5,6 @@ import { join } from 'node:path'
 
 import { afterAll, describe, expect, it } from 'vitest'
 
-import {
-  ErrorCode,
-  fixedClock,
-  isPlistDict,
-  parseXmlPlist,
-  SignetError,
-  silentLogger,
-  toHex
-} from '@ipaforge/kernel'
 import { readFixture } from '@signer/__tests__/fixtures.ts'
 import {
   createTestIdentity,
@@ -27,6 +18,15 @@ import type {
 } from '@signer/application/types.ts'
 import { parseMachO } from '@signer/domain/macho/parse.ts'
 import { createHasher } from '@signer/infrastructure/hashing/index.ts'
+import {
+  ErrorCode,
+  fixedClock,
+  isPlistDict,
+  parseXmlPlist,
+  SignetError,
+  silentLogger,
+  toHex
+} from '@signet/kernel'
 
 const hasher = createHasher()
 const deps = {

@@ -20,10 +20,10 @@ import {
 } from '@installer/application/installed/marker.ts'
 import { PromptKind } from '@installer/domain/prompts.ts'
 import type { AppSource } from '@installer/domain/types.ts'
-import { createDict, ErrorCode } from '@ipaforge/kernel'
+import { createDict, ErrorCode } from '@signet/kernel'
 
-vi.mock('@ipaforge/signer', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ipaforge/signer')>()),
+vi.mock('@signet/signer', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@signet/signer')>()),
   exportPkcs12: vi.fn(() => new Uint8Array([0x30]))
 }))
 

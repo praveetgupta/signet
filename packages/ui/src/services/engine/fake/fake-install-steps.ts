@@ -1,11 +1,11 @@
 // The fake installSideStore: the Engine's fifteen steps with their ids, labels and weights, playing the
 // scenario's prompts, retries and failure.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import {
   PromptKind,
   StepLabel,
   type StepDetail as StepReport
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 import {
   FAKE_IPA_SIZE,
   FAKE_IPHONE,

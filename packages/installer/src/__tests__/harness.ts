@@ -11,7 +11,7 @@ import {
 } from '@installer/__tests__/fakes.ts'
 import { createEngine } from '@installer/engine.ts'
 import type { PromptHandler, PromptRequest } from '@installer/pipeline/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export type HarnessOptions = {
   readonly device?: FakeDeviceOptions

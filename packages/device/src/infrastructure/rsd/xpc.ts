@@ -23,7 +23,7 @@ import {
   SignetError,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 /** Deepest nesting of arrays and dictionaries accepted from the device. */
 const MAX_DEPTH = 64

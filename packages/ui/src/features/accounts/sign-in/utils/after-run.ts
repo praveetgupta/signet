@@ -1,4 +1,4 @@
-import { ErrorCode } from '@ipaforge/kernel'
+import { ErrorCode } from '@signet/kernel'
 import type {
   SignInResult,
   SignInState

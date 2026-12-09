@@ -16,7 +16,7 @@ import type { UsbmuxDevice } from '@device/domain/types.ts'
 import { closeOnError } from '@device/infrastructure/closeable.ts'
 import { createLink, type Link } from '@device/infrastructure/framing/link.ts'
 import type { LockdownClient } from '@device/infrastructure/lockdown/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export const connectToDevice = async (
   ctx: DeviceContext,

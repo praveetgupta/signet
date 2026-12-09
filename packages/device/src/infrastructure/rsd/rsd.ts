@@ -42,7 +42,7 @@ import {
   isXpcDictionary
 } from '@device/infrastructure/rsd/xpc.ts'
 import { XpcUuid } from '@device/infrastructure/rsd/xpc-uuid.ts'
-import { concatBytes, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { concatBytes, ErrorCode, SignetError } from '@signet/kernel'
 
 export type RsdHandshakeOptions = {
   /** Largest HTTP/2 frame or XPC message accepted from the device. */

@@ -1,38 +1,5 @@
-// Public API of @ipaforge/rpc: the typed channel between the Engine (server) and the UI (EngineClient).
+// Public API of @signet/rpc: the typed channel between the Engine (server) and the UI (EngineClient).
 
-// Installer data and types the UI needs (prompt kinds, recovery actions, step labels, the Engine's shapes for a
-// stand-in Engine) without importing the installer.
-export {
-  type AppIdUsage,
-  type CertificateChoice,
-  type CommandOptions,
-  classify,
-  type DeviceWatchEvent,
-  type Diagnosis,
-  type Engine,
-  type InstallPlan,
-  type InstallState,
-  logRunEvent,
-  logRunResult,
-  type PairingAppChoice,
-  type PipelineResult,
-  type PlannedStep,
-  type PromptAnswer,
-  type PromptData,
-  PromptKind,
-  type PromptRequest,
-  type Prompts,
-  RecoveryAction,
-  type RemovableApp,
-  type RunEvent,
-  type RunHandle,
-  type SignInState,
-  type StepDetail,
-  StepLabel,
-  type TeamCertificates,
-  type TeamQuery,
-  type TwoFactorCodeAnswer
-} from '@ipaforge/installer'
 export { createEngineClient } from '@rpc/application/client.ts'
 export { createRpcServer } from '@rpc/application/server.ts'
 export type {
@@ -80,3 +47,36 @@ export type {
   Wire
 } from '@rpc/domain/types.ts'
 export { createMemoryTransportPair } from '@rpc/infrastructure/memory-transport.ts'
+// Installer data and types the UI needs (prompt kinds, recovery actions, step labels, the Engine's shapes for a
+// stand-in Engine) without importing the installer.
+export {
+  type AppIdUsage,
+  type CertificateChoice,
+  type CommandOptions,
+  classify,
+  type DeviceWatchEvent,
+  type Diagnosis,
+  type Engine,
+  type InstallPlan,
+  type InstallState,
+  logRunEvent,
+  logRunResult,
+  type PairingAppChoice,
+  type PipelineResult,
+  type PlannedStep,
+  type PromptAnswer,
+  type PromptData,
+  PromptKind,
+  type PromptRequest,
+  type Prompts,
+  RecoveryAction,
+  type RemovableApp,
+  type RunEvent,
+  type RunHandle,
+  type SignInState,
+  type StepDetail,
+  StepLabel,
+  type TeamCertificates,
+  type TeamQuery,
+  type TwoFactorCodeAnswer
+} from '@signet/installer'

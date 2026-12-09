@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { sipHash24 } from '@device/domain/remote-pairing/siphash.ts'
-import { toHex } from '@ipaforge/kernel'
+import { toHex } from '@signet/kernel'
 
 // The reference test vectors (key 00 01 … 0f, message 00 01 … n-1), output bytes as the reference code writes them.
 const KEY = Uint8Array.from({ length: 16 }, (_, index) => index)

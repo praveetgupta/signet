@@ -1,6 +1,6 @@
 import { Glasses, Tv } from 'lucide-react'
 
-import { ErrorCode } from '@ipaforge/kernel'
+import { ErrorCode } from '@signet/kernel'
 import type { StatusTone } from '@ui/components/shell/types.ts'
 import type { DeviceKind, DeviceState } from '@ui/features/devices/types.ts'
 

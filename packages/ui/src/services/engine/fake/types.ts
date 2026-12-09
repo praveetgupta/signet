@@ -1,11 +1,11 @@
-import type { ErrorCode } from '@ipaforge/kernel'
+import type { ErrorCode } from '@signet/kernel'
 import type {
   CommandOptions,
   DeviceWatchEvent,
   Engine,
   PromptRequest,
   StepDetail as StepReport
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 import type { fakeScenarioIds } from '@ui/services/engine/fake/fake-scenarios.ts'
 import type {
   Account,

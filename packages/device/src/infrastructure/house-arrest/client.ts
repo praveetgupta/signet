@@ -9,12 +9,7 @@ import {
   receivePlist,
   sendPlist
 } from '@device/infrastructure/framing/plist-frames.ts'
-import {
-  createDict,
-  ErrorCode,
-  type Logger,
-  SignetError
-} from '@ipaforge/kernel'
+import { createDict, ErrorCode, type Logger, SignetError } from '@signet/kernel'
 
 /**
  * `documents`: the app's Documents folder (apps with file sharing).

@@ -4,7 +4,7 @@
 import { getCACertificates, setDefaultCACertificates } from 'node:tls'
 
 import { systemCertificates } from '@desktop/main/adapters/http/trusted-roots.ts'
-import type { Logger } from '@ipaforge/kernel'
+import type { Logger } from '@signet/kernel'
 
 export const trustSystemCertificates = (logger: Logger): void => {
   const system = systemCertificates()

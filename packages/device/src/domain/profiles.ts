@@ -6,7 +6,7 @@ import {
   type PlistLimits,
   parsePlist,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const XML_START = utf8Encode('<?xml')
 const PLIST_END = utf8Encode('</plist>')

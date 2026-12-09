@@ -1,12 +1,4 @@
 import {
-  ErrorCode,
-  isPlistDict,
-  type PlistDict,
-  parsePlist,
-  SignetError,
-  stringAt
-} from '@ipaforge/kernel'
-import {
   BUNDLE_SUFFIXES,
   PROVISIONED_KINDS,
   SIGNABLE_FILETYPES
@@ -35,6 +27,14 @@ import {
 } from '@signer/domain/config.ts'
 import { isMachO, parseMachO } from '@signer/domain/macho/parse.ts'
 import type { SignerLimits } from '@signer/domain/types.ts'
+import {
+  ErrorCode,
+  isPlistDict,
+  type PlistDict,
+  parsePlist,
+  SignetError,
+  stringAt
+} from '@signet/kernel'
 
 export const isProvisioned = (bundle: CodeBundle): boolean =>
   PROVISIONED_KINDS.has(bundle.kind)

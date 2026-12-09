@@ -1,4 +1,4 @@
-import { ErrorCode } from '@ipaforge/kernel'
+import { ErrorCode } from '@signet/kernel'
 import type { PairStep } from '@ui/features/devices/pair/types.ts'
 import type {
   PairableDevice,

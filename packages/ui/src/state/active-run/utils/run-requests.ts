@@ -1,5 +1,5 @@
-import { compact } from '@ipaforge/kernel'
-import type { EngineClient, RemoteCommandOptions } from '@ipaforge/rpc'
+import { compact } from '@signet/kernel'
+import type { EngineClient, RemoteCommandOptions } from '@signet/rpc'
 import type { InstallRun } from '@ui/services/engine/types.ts'
 import type {
   RestartPatch,

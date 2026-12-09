@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import type { CertificateChoice } from '@ipaforge/rpc'
+import type { CertificateChoice } from '@signet/rpc'
 import {
   certificateTitleKeys,
   certificateWarningKeys

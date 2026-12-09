@@ -1,6 +1,6 @@
 import { manualFiles, RELEASES_URL } from '@desktop/main/updates/constants.ts'
 import type { InstallKind } from '@desktop/main/updates/types.ts'
-import type { UpdateState } from '@ipaforge/rpc'
+import type { UpdateState } from '@signet/rpc'
 
 /** A release's page on GitHub. */
 export const releasePage = (version: string): string =>

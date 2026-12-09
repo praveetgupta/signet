@@ -13,7 +13,7 @@ import type {
 } from '@installer/flows/types.ts'
 import { pipeline } from '@installer/pipeline/pipeline.ts'
 import type { Step } from '@installer/pipeline/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export const PAIR_BY_CODE = 'pairByCode'
 

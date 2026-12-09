@@ -4,8 +4,8 @@ import {
 } from '@installer/sidestore/constants.ts'
 import { findSideStoreTarget } from '@installer/sidestore/target.ts'
 import type { CertificateTrust } from '@installer/sidestore/trust.ts'
-import { createDict, ErrorCode, SignetError } from '@ipaforge/kernel'
-import { type BundleAdditions, exportPkcs12 } from '@ipaforge/signer'
+import { createDict, ErrorCode, SignetError } from '@signet/kernel'
+import { type BundleAdditions, exportPkcs12 } from '@signet/signer'
 
 /** The development certificate SideStore should hold, as plain data. */
 export type SideStoreCertificate = {

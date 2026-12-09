@@ -11,8 +11,8 @@ import {
 } from '@installer/application/installed/records.ts'
 import type { InstalledApp, InstalledRecord } from '@installer/domain/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import type { DeviceProfile } from '@ipaforge/device'
-import { compact } from '@ipaforge/kernel'
+import type { DeviceProfile } from '@signet/device'
+import { compact } from '@signet/kernel'
 
 /** The app a team's profile is for: `TEAMID.com.example.app` → `com.example.app` (wildcard profiles are skipped). */
 const profiledApp = (

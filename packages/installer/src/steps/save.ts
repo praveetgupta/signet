@@ -11,7 +11,7 @@ import {
   required,
   updateJob
 } from '@installer/steps/app-job.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** `App 1.2.ipa` from the app's name and version: letters, digits, spaces and `. _ ( ) + @ -`, nothing else. */
 export const signedIpaName = (name: string, version: string | undefined) =>

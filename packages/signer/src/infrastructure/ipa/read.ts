@@ -5,8 +5,6 @@ import {
   ZipReader
 } from '@zip.js/zip.js'
 
-import type { FileSource, Logger } from '@ipaforge/kernel'
-import { utf8Decode } from '@ipaforge/kernel'
 import {
   DEFAULT_FILE_MODE,
   EXECUTABLE_MODE,
@@ -30,6 +28,8 @@ import {
   invalidArchive,
   zipError
 } from '@signer/infrastructure/ipa/zip.ts'
+import type { FileSource, Logger } from '@signet/kernel'
+import { utf8Decode } from '@signet/kernel'
 
 export type ReadIpaOptions = {
   readonly logger: Logger

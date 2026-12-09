@@ -1,5 +1,5 @@
 import type { ProgressTracker } from '@installer/pipeline/progress.ts'
-import type { SignetError } from '@ipaforge/kernel'
+import type { SignetError } from '@signet/kernel'
 
 /** A step as the run announces it up front, so the UI can list every step before it starts. */
 export type PlannedStep = {

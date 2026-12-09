@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { createDeviceWatch } from '@installer/application/device-watch.ts'
 import type { DeviceWatchEvent } from '@installer/application/types.ts'
-import type { DeviceEvent, DeviceManager, UsbmuxDevice } from '@ipaforge/device'
-import { ErrorCode, SignetError, silentLogger } from '@ipaforge/kernel'
+import type { DeviceEvent, DeviceManager, UsbmuxDevice } from '@signet/device'
+import { ErrorCode, SignetError, silentLogger } from '@signet/kernel'
 
 const usb = (udid: string, deviceId: number): UsbmuxDevice => ({
   udid,

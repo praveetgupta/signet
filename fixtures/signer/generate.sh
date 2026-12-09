@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Signer golden fixtures. macOS only (needs Xcode's iOS SDK and Apple `codesign`).
 #
-#   inputs/        unsigned (or previously signed) binaries and bundles we feed to @ipaforge/signer
+#   inputs/        unsigned (or previously signed) binaries and bundles we feed to @signet/signer
 #   expected/      the same inputs ad-hoc signed by Apple `codesign`, the byte-exact oracle
 #   manifest.json  one entry per case + toolchain versions
 #

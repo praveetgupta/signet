@@ -1,4 +1,4 @@
-import type { CertificateChoice } from '@ipaforge/rpc'
+import type { CertificateChoice } from '@signet/rpc'
 import { certificateOriginPatterns } from '@ui/features/install/prompts/constants.ts'
 import type { CertificateOrigin } from '@ui/features/install/prompts/types.ts'
 

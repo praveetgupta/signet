@@ -1,6 +1,6 @@
 import type { RecordType } from '@device/infrastructure/mdns/constants.ts'
 import type { Sleep } from '@device/types.ts'
-import type { Logger } from '@ipaforge/kernel'
+import type { Logger } from '@signet/kernel'
 
 type RecordBase = {
   readonly name: string

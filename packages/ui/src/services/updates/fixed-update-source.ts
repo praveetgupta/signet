@@ -1,4 +1,4 @@
-import type { UpdateSource, UpdateState } from '@ipaforge/rpc'
+import type { UpdateSource, UpdateState } from '@signet/rpc'
 
 /** An updater that stays where it is: idle in a browser and in tests, or a screen's state for its screenshot. */
 export const createFixedUpdateSource = (

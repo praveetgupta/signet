@@ -26,7 +26,7 @@ import { withClient } from '@device/infrastructure/closeable.ts'
 import { createPairingChannel } from '@device/infrastructure/remote-pairing/channel.ts'
 import { pairSetup } from '@device/infrastructure/remote-pairing/pair-setup.ts'
 import { pairVerify } from '@device/infrastructure/remote-pairing/pair-verify.ts'
-import { ErrorCode, SignetError, toHex, toSignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toHex, toSignetError } from '@signet/kernel'
 
 const randomBytes = (length: number): Uint8Array =>
   globalThis.crypto.getRandomValues(new Uint8Array(length))

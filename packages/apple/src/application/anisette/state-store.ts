@@ -11,7 +11,7 @@ import {
   toBase64,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const LAST_GOOD_KEY = 'anisette/last-good'
 const stateKey = (server: AnisetteServer): string =>

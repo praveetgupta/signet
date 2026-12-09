@@ -88,8 +88,8 @@ jobs:
           security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
           security find-identity -p codesigning "$keychain" | grep -qi "$MAC_CERTIFICATE_SHA1"
           echo "SIGNET_CODESIGN_HASH=$MAC_CERTIFICATE_SHA1" >> "$GITHUB_ENV"
-      - run: pnpm --filter @ipaforge/desktop exec electron-vite build
-      - run: pnpm --filter @ipaforge/desktop exec electron-builder ${{ matrix.target }} --publish never
+      - run: pnpm --filter @signet/desktop exec electron-vite build
+      - run: pnpm --filter @signet/desktop exec electron-builder ${{ matrix.target }} --publish never
         env:
           # electron-builder skips signing on pull requests; the macOS app must still get its ad-hoc signature, or
           # it keeps Electron's own one, which no longer matches the bundle, and macOS refuses to start it.

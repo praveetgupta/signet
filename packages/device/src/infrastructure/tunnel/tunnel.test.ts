@@ -41,7 +41,7 @@ import {
   toHex,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const CLIENT = parseIpv6Address('2001:db8:8961::2')
 const DEVICE = parseIpv6Address('2001:db8:8961::1')

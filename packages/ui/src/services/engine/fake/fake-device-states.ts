@@ -1,7 +1,7 @@
 // What the fake Engine's devices answer when their status is read: lock state, Developer Mode and trust. Each
 // scenario starts from its own states; the `devices` scenario shows every state and how each one is fixed (Check
 // again sees the iPad unlocked, Ask again pairs the iPhone SE, whose Developer Mode is still off).
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import {
   FAKE_IPAD,
   FAKE_IPHONE,

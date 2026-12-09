@@ -1,5 +1,5 @@
 {
-  "name": "ipaforge",
+  "name": "signet",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.11.2",
@@ -18,12 +18,12 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "lint:fix": "biome check --write . && eslint --fix packages apps scripts tooling",
     "verify": "pnpm lint && pnpm typecheck && pnpm check:boundaries && pnpm check:locales && pnpm test",
-    "test:browser": "pnpm --filter @ipaforge/ui test:browser"
+    "test:browser": "pnpm --filter @signet/ui test:browser"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
     "@formatjs/icu-messageformat-parser": "3.5.18",
-    "@ipaforge/tooling-eslint": "workspace:*",
+    "@signet/tooling-eslint": "workspace:*",
     "@types/node": "22.20.5",
     "@vitest/coverage-v8": "5.0.5",
     "eslint": "10.11.0",

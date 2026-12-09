@@ -1,5 +1,5 @@
-import { silentLogger, systemClock } from '@ipaforge/kernel'
 import type { SignerDeps } from '@signer/types.ts'
+import { silentLogger, systemClock } from '@signet/kernel'
 
 export const defaultSignerDeps: SignerDeps = {
   logger: silentLogger,

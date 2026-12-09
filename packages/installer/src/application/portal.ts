@@ -11,8 +11,8 @@ import type {
   TeamQuery
 } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import type { DeveloperServices, RegisteredDevice, Team } from '@ipaforge/apple'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { DeveloperServices, RegisteredDevice, Team } from '@signet/apple'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 /** Runs `use` with the account's developer services and the queried team. */
 export const withTeam = async <T>(

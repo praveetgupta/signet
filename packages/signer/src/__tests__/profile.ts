@@ -3,14 +3,10 @@
 import * as asn1js from 'asn1js'
 import * as pkijs from 'pkijs'
 
-import {
-  createDict,
-  type PlistValue,
-  serializeXmlPlist
-} from '@ipaforge/kernel'
 import type { TestIdentity } from '@signer/__tests__/identity.ts'
 import { toArrayBuffer } from '@signer/infrastructure/cms/certificate.ts'
 import { OID_DATA, OID_SIGNED_DATA } from '@signer/infrastructure/cms/oids.ts'
+import { createDict, type PlistValue, serializeXmlPlist } from '@signet/kernel'
 
 export type TestProfileOptions = {
   readonly teamId: string

@@ -17,7 +17,7 @@ import {
   encodeQuery
 } from '@device/infrastructure/mdns/message.ts'
 import type { BrowseEvent } from '@device/infrastructure/mdns/types.ts'
-import { ErrorCode, SignetError, silentLogger } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, silentLogger } from '@signet/kernel'
 
 const ADVERT = {
   mac: '02:00:00:00:00:01',

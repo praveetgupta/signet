@@ -6,8 +6,8 @@ import type {
   SecretRecord,
   SecretRecordStorage
 } from '@desktop/main/adapters/secrets/types.ts'
-import type { SecretStore } from '@ipaforge/kernel'
-import { fromBase64, toBase64 } from '@ipaforge/kernel'
+import type { SecretStore } from '@signet/kernel'
+import { fromBase64, toBase64 } from '@signet/kernel'
 
 export const createRecordSecretStore = ({
   load,

@@ -1,11 +1,5 @@
 // Signs one thin Mach-O slice: reserve room, build the CodeDirectories, sign them, embed the SuperBlob.
-import {
-  compact,
-  ErrorCode,
-  type PlistDict,
-  SignetError,
-  utf8Encode
-} from '@ipaforge/kernel'
+
 import { NSPECIAL } from '@signer/application/constants.ts'
 import {
   carriesEntitlements,
@@ -53,6 +47,13 @@ import { certificateInfo } from '@signer/infrastructure/cms/certificate.ts'
 import { signCodeDirectories } from '@signer/infrastructure/cms/sign.ts'
 import type { SignedCodeDirectory } from '@signer/infrastructure/cms/types.ts'
 import type { SigningDeps } from '@signer/types.ts'
+import {
+  compact,
+  ErrorCode,
+  type PlistDict,
+  SignetError,
+  utf8Encode
+} from '@signet/kernel'
 
 const highestSpecialSlot = (special: SpecialSlotData): number =>
   Math.max(

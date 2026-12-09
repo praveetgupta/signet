@@ -1,4 +1,3 @@
-import { ByteWriter } from '@ipaforge/kernel'
 import { alignUp } from '@signer/domain/macho/align.ts'
 import {
   FAT_ARCH_SIZE,
@@ -6,6 +5,7 @@ import {
   FAT_MAGIC
 } from '@signer/domain/macho/constants.ts'
 import type { FatArch } from '@signer/domain/macho/types.ts'
+import { ByteWriter } from '@signet/kernel'
 
 /**
  * Reassemble a universal binary from independently signed slices, keeping each arch's

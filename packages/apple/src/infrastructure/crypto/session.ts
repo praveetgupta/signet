@@ -1,5 +1,5 @@
 // Decryption of the data GrandSlam returns after sign-in (`spd`) and of app tokens (`et`).
-import { ErrorCode, SignetError, utf8Encode } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, utf8Encode } from '@signet/kernel'
 
 const subtle = () => globalThis.crypto.subtle
 const buffer = (bytes: Uint8Array): Uint8Array<ArrayBuffer> =>

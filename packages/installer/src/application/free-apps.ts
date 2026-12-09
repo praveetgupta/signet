@@ -19,9 +19,9 @@ import type {
   ProfileFacts
 } from '@installer/domain/types.ts'
 import type { StepContext } from '@installer/pipeline/types.ts'
-import type { DeviceHandle, DeviceProfile } from '@ipaforge/device'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
-import { parseProvisioningProfile } from '@ipaforge/signer'
+import type { DeviceHandle, DeviceProfile } from '@signet/device'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
+import { parseProvisioningProfile } from '@signet/signer'
 
 /** misagent's summary has no creation date; the profile itself does. Unreadable profiles just lack it. */
 const creationDate = (raw: Uint8Array): Date | undefined => {

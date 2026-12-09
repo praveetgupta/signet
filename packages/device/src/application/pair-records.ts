@@ -7,7 +7,7 @@ import {
   serializePairRecord
 } from '@device/domain/pairing/pair-record.ts'
 import type { PairRecord } from '@device/domain/pairing/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** Key under which Signet keeps a pair record of its own. */
 export const pairRecordSecretKey = (udid: string): string =>

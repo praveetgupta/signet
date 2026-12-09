@@ -1,6 +1,5 @@
 import { Uint8ArrayReader, ZipWriter } from '@zip.js/zip.js'
 
-import { type Logger, utf8Encode } from '@ipaforge/kernel'
 import {
   DIRECTORY_MODE,
   IPA_PAYLOAD_DIR,
@@ -18,6 +17,7 @@ import {
   type Ipa
 } from '@signer/infrastructure/ipa/ipa.ts'
 import { ensureConfigured } from '@signer/infrastructure/ipa/zip.ts'
+import { type Logger, utf8Encode } from '@signet/kernel'
 
 export type WriteIpaOptions = {
   readonly logger: Logger

@@ -1,11 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import type {
-  DeviceWatchEvent,
-  PairableWatchEvent,
-  RunEvent
-} from '@ipaforge/installer'
-import { bytesFileSource, ErrorCode, SignetError } from '@ipaforge/kernel'
 import {
   createFakeEngine,
   type FakeState,
@@ -18,6 +12,12 @@ import { messageSchema } from '@rpc/domain/protocol/messages.ts'
 import type { ExternalIpa } from '@rpc/domain/protocol/types.ts'
 import type { RemoteRunHandle, Wire } from '@rpc/domain/types.ts'
 import { createMemoryTransportPair } from '@rpc/infrastructure/memory-transport.ts'
+import type {
+  DeviceWatchEvent,
+  PairableWatchEvent,
+  RunEvent
+} from '@signet/installer'
+import { bytesFileSource, ErrorCode, SignetError } from '@signet/kernel'
 
 const IPA_BYTES = new Uint8Array([1, 2, 3, 4])
 const ACCOUNT = { udid: 'UDID1', accountId: 'acct' }

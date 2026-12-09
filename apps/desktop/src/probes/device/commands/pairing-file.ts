@@ -5,7 +5,7 @@ import {
   type DeviceHandle,
   type PairingTarget,
   remotePairingTargets
-} from '@ipaforge/device'
+} from '@signet/device'
 
 const printTargets = (targets: readonly PairingTarget[]) => {
   for (const t of targets)

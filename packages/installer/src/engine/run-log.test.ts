@@ -6,7 +6,7 @@ import {
   createLogger,
   ErrorCode,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const logged = () => {
   const buffer = createLogBuffer()

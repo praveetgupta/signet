@@ -1,4 +1,3 @@
-import { ByteReader, compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 import { DEFAULT_SIGNER_LIMITS } from '@signer/domain/config.ts'
 import {
   FAT_ARCH_SIZE,
@@ -39,6 +38,7 @@ import type {
   Slice
 } from '@signer/domain/macho/types.ts'
 import type { MachOLimits } from '@signer/domain/types.ts'
+import { ByteReader, compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const invalid = (
   message: string,

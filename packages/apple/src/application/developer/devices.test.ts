@@ -10,7 +10,7 @@ import {
   type PlistDict,
   SignetError,
   silentLogger
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const team: Team = { id: 'TEAM1', name: 'Test', isFree: true }
 const UDID = '00008110-000A1B2C3D4E401C'

@@ -13,8 +13,8 @@ import type {
   DeveloperServices,
   EnsureCertificateOptions,
   Team
-} from '@ipaforge/apple'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+} from '@signet/apple'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 export type CertificateOwner = {
   readonly accountId: string

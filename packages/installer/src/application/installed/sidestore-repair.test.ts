@@ -16,15 +16,11 @@ import {
   markerFor
 } from '@installer/application/installed/marker.ts'
 import { CERTIFICATE_ID_KEY } from '@installer/sidestore/constants.ts'
-import type { RemotePairingState } from '@ipaforge/device'
-import {
-  createDict,
-  type PlistValue,
-  serializeXmlPlist
-} from '@ipaforge/kernel'
+import type { RemotePairingState } from '@signet/device'
+import { createDict, type PlistValue, serializeXmlPlist } from '@signet/kernel'
 
-vi.mock('@ipaforge/signer', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ipaforge/signer')>()),
+vi.mock('@signet/signer', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@signet/signer')>()),
   exportPkcs12: vi.fn(() => new Uint8Array([0x30]))
 }))
 

@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { sideStoreCertificateAdditions } from '@installer/sidestore/certificate.ts'
-import { createDict, ErrorCode } from '@ipaforge/kernel'
-import { type CodeBundle, exportPkcs12 } from '@ipaforge/signer'
+import { createDict, ErrorCode } from '@signet/kernel'
+import { type CodeBundle, exportPkcs12 } from '@signet/signer'
 
 const P12 = new Uint8Array([0x30, 0x82])
 
-vi.mock('@ipaforge/signer', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ipaforge/signer')>()),
+vi.mock('@signet/signer', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@signet/signer')>()),
   exportPkcs12: vi.fn(() => P12)
 }))
 

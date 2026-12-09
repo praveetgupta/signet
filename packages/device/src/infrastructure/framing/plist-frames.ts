@@ -9,7 +9,7 @@ import {
   parsePlist,
   SignetError,
   serializeXmlPlist
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export type FrameLimits = {
   readonly maxMessageBytes: number

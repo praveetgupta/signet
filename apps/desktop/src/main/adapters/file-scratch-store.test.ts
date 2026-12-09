@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { createFileScratchStore } from '@desktop/main/adapters/file-scratch-store.ts'
-import { bytesFileSource } from '@ipaforge/kernel'
+import { bytesFileSource } from '@signet/kernel'
 
 const PERMISSION_BITS = 0o777
 const dirs: string[] = []

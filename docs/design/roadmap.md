@@ -23,17 +23,17 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
 ## Milestones
 
 - [x] **0. Foundation**: pnpm + Turborepo monorepo, TS 7 strict config, Biome, Vitest, the `kernel` package (Result, `SignetError`/`ErrorCode`, ports, bytes utils), a boundary checker (no `node:*`/DOM in `packages/`), and GitHub Actions CI on Linux, Windows and macOS (macOS also runs `codesign`)
-- [x] **1. Signer**: production `@ipaforge/signer` built from the spike and the format spec:
+- [x] **1. Signer**: production `@signet/signer` built from the spike and the format spec:
   - binaries: thin and fat, adding `LC_CODE_SIGNATURE` when missing, 4K/16K pages, SHA-1 + SHA-256 dual CDs for minimum iOS below 11;
   - bundles: frameworks, dylibs and appexes signed inner-first, plus streaming IPA read and write;
   - bundle ID, entitlement and profile reconciliation;
   - golden Apple fixtures and checking the CMS against a real Apple Development certificate
-- [x] **2. Device layer**: `@ipaforge/device`:
+- [x] **2. Device layer**: `@signet/device`:
   - usbmux client and lockdown;
   - pairing: read existing pair records and create new ones with a trust prompt;
   - services: TLS sessions, AFC, house_arrest, installation_proxy (install with progress, list apps), misagent (profiles on the device);
   - checks: Developer Mode and locked device. Node adapters are tested on real hardware
-- [x] **3. Apple account**: `@ipaforge/apple`:
+- [x] **3. Apple account**: `@signet/apple`:
   - anisette v3 client with a health-checked server chain and automatic fallback (native anisette on macOS), plus an opt-in **local anisette** provider: a Provision `anisette-server` sidecar that downloads Apple's libraries itself, so no third-party server is needed (reviewed Dadoum/Provision for ideas only: it can't be pure TypeScript and Apple's libraries can't be redistributed; v1 protocol client done, sidecar process management moves to Phase 9);
   - GSA SRP-6a login, 2FA (trusted device and SMS, with non-fatal phone lookup), token refresh;
   - multiple Apple IDs: `SecretStore`-backed saved accounts with switch, sign-out and per-account team/certificate state;
@@ -43,12 +43,12 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
 - [x] **4. Developer services**: teams (team picker remembered per Apple ID), certificate lifecycle (reuse by machine name and key, a revoke picker showing which tool created each certificate, per-type revoke, `.p12` export/import with the `machineId` password), App IDs with budgeting before any write (clamped quota, next free slot, normalised names, conserve mode), app groups, devices, provisioning profiles, defensive parsing of every response, and `provisionApp()`, which yields everything the signer needs for an IPA and its extensions
 - [x] **5. Installer engine and catalog**:
   - the pipeline runner (progress, cancel, resume, idempotent retry);
-  - `@ipaforge/catalog`: a release source catalog resolved through the GitHub API, streamed downloads, cache and checksum, and handling for sources that have gone;
+  - `@signet/catalog`: a release source catalog resolved through the GitHub API, streamed downloads, cache and checksum, and handling for sources that have gone;
   - IPA validation before any Apple call (structure, encryption, extension IDs, and against the device: minimum OS, device family, architecture) and signer reconciliation additions: `Extensions/` and `Watch/` bundles, Watch companion and BGTask identifiers, app and keychain groups, `ALTAppGroups` on every extension;
   - a remote source manifest (SideStore and LiveContainer stable/nightly, mirrors, SHA-256, iOS compatibility table);
   - flows: `installSideStore` (SideStore or LiveContainer + SideStore, including certificate injection: `ALTCertificate.p12` + `ALTCertificateID`, into the SideStore framework for LiveContainer), free-app-limit resolution, `installApps` (any IPA, preload), `placePairing` (several apps from a data-driven list of known apps and their pairing-file locations);
-  - a diagnostics error catalog, the Engine facade, and `@ipaforge/rpc`
-- [x] **6. UI foundation**: `@ipaforge/ui` with HeroUI v3 and Tailwind v4 (no CSS files):
+  - a diagnostics error catalog, the Engine facade, and `@signet/rpc`
+- [x] **6. UI foundation**: `@signet/ui` with HeroUI v3 and Tailwind v4 (no CSS files):
   - palette themes as TS data (Graphite, Ocean, Aurora, Sunset, Forest, Rose), each with light and dark variants;
   - i18n, TanStack Router and Query, `EngineClient`, a layout shell, and the log viewer;
   - translation foundation:
@@ -102,7 +102,7 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
   - days left counted as SideStore counts them (calendar days, so a fresh profile says 7), and Refresh installs SideStore over itself (data kept) at the version on the device, so its own screen shows the new date; a refresh never changes an app's version (the kept copy only when it's that version, else that version downloaded, else Update), and other apps still get a new profile only (#81)
   - an install whose device goes silent (it locked mid-install) stops after 90 seconds with `device.timeout` instead of waiting forever, Cancel stops a run during the install step too, and the Apps page has Cancel refresh while a refresh or update runs (#93)
 - [x] **9. Desktop app**: Electron 44 shell with Node adapters, a hardened preload (`contextIsolation`, typed RPC only), electron-builder packages (Windows NSIS, macOS DMG signed and notarized, Linux AppImage, deb and rpm), and auto-update
-  - status: the shell (one window with `contextIsolation`, `sandbox`, a strict CSP and blocked navigation, rendering `@ipaforge/ui`) runs the real Engine over the rpc MessagePort, CI builds and Sigstore-signs it on Linux, Windows and macOS, and it updates itself (each update's signature checked); Windows code signing and Apple notarisation moved to 1.0
+  - status: the shell (one window with `contextIsolation`, `sandbox`, a strict CSP and blocked navigation, rendering `@signet/ui`) runs the real Engine over the rpc MessagePort, CI builds and Sigstore-signs it on Linux, Windows and macOS, and it updates itself (each update's signature checked); Windows code signing and Apple notarisation moved to 1.0
   - progress:
     - [x] alpha installers with electron-builder: macOS DMG (Apple silicon and Intel, ad-hoc signed), Windows NSIS (x64), Linux AppImage (x64, arm64), deb and rpm; a release workflow that builds them on a version tag and publishes a GitHub release (a pre-release for `-alpha`/`-beta`/`-rc`) with checksums and the notes in `docs/releases/` (#61)
     - [x] the macOS build is signed on pull requests too and its signature checked in CI; the window opens before the keychain is touched, which happens on first use; Accounts says when Apple IDs can't be saved; a credit at the foot of the sidebar; every workflow action pinned to a commit (#62)
@@ -116,7 +116,7 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
     - [x] release 0.1.0-alpha.7: the Developer Portal, pairing files per app, saving signed `.ipa` files, `.p12` export and import, installs that never hang on a locked device, Patreon and the new Discord invite (#94)
     - [x] release 0.1.0-alpha.8: the setup guide and tour, Wi-Fi without usbmuxd, the iOS 17.4+ tunnel over USB and Wi-Fi, Apple TV and Vision Pro pairing, expired apps whose profile iOS removed, and paid teams no longer stopped by the App ID limit (#95-#107)
     - [x] release 0.1.0-alpha.9: the device check no longer hangs when a device is silent on remote pairing, and dependency security updates (#110, #112)
-    - [x] auto-update on launch with electron-updater from the GitHub releases: the window waits behind an update screen while Signet checks, downloads (with progress) and installs the new version, then reopens; offline or a slow check opens the app, a failed download offers Try again, the release page or going on; copies from a .msi, .deb or .rpm, which can't update themselves, name the file to download. The state reaches the UI over its own MessagePort (`serveUpdates`/`createUpdateClient` in `@ipaforge/rpc`). What's new opens once after an update (the notes in New, Changed, Fixed and Removed lists) and the changelog page lists every version; the notes are in English, bundled in the UI (#74)
+    - [x] auto-update on launch with electron-updater from the GitHub releases: the window waits behind an update screen while Signet checks, downloads (with progress) and installs the new version, then reopens; offline or a slow check opens the app, a failed download offers Try again, the release page or going on; copies from a .msi, .deb or .rpm, which can't update themselves, name the file to download. The state reaches the UI over its own MessagePort (`serveUpdates`/`createUpdateClient` in `@signet/rpc`). What's new opens once after an update (the notes in New, Changed, Fixed and Removed lists) and the changelog page lists every version; the notes are in English, bundled in the UI (#74)
     - [x] every update is checked before it installs: its file must carry a Sigstore signature from `release.yml` on that version's own tag (sigstore-js against Sigstore's public logs), else the update screen says it failed; an install that fails before Signet quits says so too. Two small pnpm patches (`patches/`) name SHA-256 where `@sigstore/core` and `@tufjs/models` verify EC and RSA signatures without a hash: OpenSSL assumes it, Electron's BoringSSL refuses (`NO_DEFAULT_DIGEST`) (#74)
     - [x] the certificates the OS trusts (company proxies, self-hosted anisette servers with their own CA) are trusted for Apple and anisette requests and by Node's default, alongside Node's bundled roots and Apple's (`tls.getCACertificates('system')`) (#74)
 - [x] **10. Management tools**: certificate and app-ID management, pairing files per app (place, export, version), certificate and account import/export (`.p12`), and developer portal tools
@@ -149,7 +149,7 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
     - drafts may be machine-assisted, but are marked for review until a native speaker approves them;
   - CI fails on missing or extra keys and broken placeholders, and reports each language's completion; languages below 90 % are labelled "beta" in the picker
   - publishing reusable packages to npm, from this monorepo (no separate repositories):
-    - candidates: `@ipaforge/signer` first (pure-TypeScript iOS code signing), then `@ipaforge/device` (usbmux, lockdown, AFC, installation_proxy and the other device services), and the generic plist codec and byte helpers from `kernel` as a small package of their own;
+    - candidates: `@signet/signer` first (pure-TypeScript iOS code signing), then `@signet/device` (usbmux, lockdown, AFC, installation_proxy and the other device services), and the generic plist codec and byte helpers from `kernel` as a small package of their own;
     - kept private: `catalog`, `installer`, `rpc` and `ui` (Signet's product), and `apple` unless we decide otherwise, because it automates Apple's private endpoints;
     - prerequisites: a build step (compiled JavaScript plus `.d.ts`, internal `@…` aliases resolved), per-package error codes instead of the app-wide catalogue, a semver-stable API with a README per package, and release tooling (e.g. Changesets) that versions and publishes from the monorepo
 

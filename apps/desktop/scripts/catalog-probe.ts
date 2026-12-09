@@ -1,7 +1,7 @@
 // Maintainer tool: checks the catalog against the real manifest and GitHub (no account needed).
 //
-//   pnpm --filter @ipaforge/desktop catalog-probe              # resolve every app and channel
-//   pnpm --filter @ipaforge/desktop catalog-probe download sidestore stable   # also download (to a temp cache)
+//   pnpm --filter @signet/desktop catalog-probe              # resolve every app and channel
+//   pnpm --filter @signet/desktop catalog-probe download sidestore stable   # also download (to a temp cache)
 import { mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -13,8 +13,8 @@ import {
   type Channel,
   createCatalog,
   type DownloadProgress
-} from '@ipaforge/catalog'
-import { SignetError } from '@ipaforge/kernel'
+} from '@signet/catalog'
+import { SignetError } from '@signet/kernel'
 
 const CHANNELS = ['stable', 'nightly'] as const
 

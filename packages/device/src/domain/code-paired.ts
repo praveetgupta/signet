@@ -1,7 +1,7 @@
 // The devices paired by code (Apple TV, Apple Vision Pro): each one's UDID, and the name and model it gave. Kept in
 // the secret store under one key, as a small JSON list, beside each one's remote pairing.
 import type { CodePairedDevice } from '@device/domain/types.ts'
-import { utf8Decode, utf8Encode } from '@ipaforge/kernel'
+import { utf8Decode, utf8Encode } from '@signet/kernel'
 
 /** Key under which the devices paired by code are kept. */
 export const CODE_PAIRED_KEY = 'code-paired-devices'

@@ -21,7 +21,7 @@ import type {
   BrowseEvent,
   WifiAdvert
 } from '@device/infrastructure/mdns/types.ts'
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 
 /** An advert carries one tag per paired computer; more than this is not a real device's. */
 const MAX_AUTH_TAGS = 4

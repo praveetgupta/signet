@@ -6,7 +6,7 @@ import type {
   Prompts,
   RemoteInstallAppsInput,
   RemoteInstallSideStoreInput
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 
 type Resolved<M extends keyof EngineClient> = EngineClient[M] extends (
   ...args: never[]

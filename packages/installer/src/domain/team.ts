@@ -1,6 +1,6 @@
 // Which team to use without asking: the one requested, else the one remembered for the account, else the only one.
-import type { Team } from '@ipaforge/apple'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { Team } from '@signet/apple'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export type TeamPreference = {
   readonly requested?: string | undefined

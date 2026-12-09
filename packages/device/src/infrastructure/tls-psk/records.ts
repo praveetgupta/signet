@@ -15,12 +15,7 @@ import type {
   RecordKeys,
   TlsRecord
 } from '@device/infrastructure/tls-psk/types.ts'
-import {
-  ByteWriter,
-  concatBytes,
-  ErrorCode,
-  SignetError
-} from '@ipaforge/kernel'
+import { ByteWriter, concatBytes, ErrorCode, SignetError } from '@signet/kernel'
 
 export const tlsError = (message: string, data?: Record<string, unknown>) =>
   new SignetError(ErrorCode.DeviceProtocolError, {

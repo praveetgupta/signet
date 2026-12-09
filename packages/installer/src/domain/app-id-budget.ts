@@ -1,7 +1,7 @@
 // The App ID budget for everything a run installs, checked before any App ID is created.
-import type { AppIdPlan } from '@ipaforge/apple'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
-import type { SideloadIdentityPlan } from '@ipaforge/signer'
+import type { AppIdPlan } from '@signet/apple'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
+import type { SideloadIdentityPlan } from '@signet/signer'
 
 /** Every bundle identifier the plans need an App ID for (main apps and their extensions), once each. */
 export const plannedIdentifiers = (

@@ -12,7 +12,7 @@ import type {
   TlvMap
 } from '@device/domain/remote-pairing/types.ts'
 import type { PairingChannel } from '@device/infrastructure/remote-pairing/channel.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** How many unrelated messages may come between two steps before the device is taken to be stuck. */
 const MAX_SKIPPED_MESSAGES = 32

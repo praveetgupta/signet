@@ -134,7 +134,7 @@ const oneTypePerFile = {
 }
 
 export const structure = {
-  meta: { name: '@ipaforge/structure' },
+  meta: { name: '@signet/structure' },
   rules: {
     'no-switch': noSwitch,
     'component-file': componentFile,

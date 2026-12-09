@@ -41,7 +41,7 @@ import {
   type PlistDict,
   SignetError,
   stringAt
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const PROTOCOLS: readonly PasswordProtocol[] = ['s2k', 's2k_fo']
 

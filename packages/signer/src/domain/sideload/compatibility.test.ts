@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import {
   assertCompatible,
   checkCompatibility
@@ -10,6 +9,7 @@ import type {
   IpaInspection,
   TargetDevice
 } from '@signer/domain/sideload/types.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const IPHONE: TargetDevice = { iosVersion: '18.0', deviceClass: 'iPhone' }
 

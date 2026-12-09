@@ -11,7 +11,7 @@ import {
   required,
   updateJob
 } from '@installer/steps/app-job.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 type CatalogSource = Extract<AppSource, { kind: 'catalog' }>
 

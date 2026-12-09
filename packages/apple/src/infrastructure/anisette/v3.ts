@@ -37,7 +37,7 @@ import {
   toBase64,
   trimEndChar,
   utf8Decode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const clientInfoSchema = z.looseObject({
   client_info: z.string().min(1),

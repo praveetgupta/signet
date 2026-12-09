@@ -17,7 +17,7 @@ import {
   readBody,
   SignetError,
   utf8Decode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const MAX_API_BYTES = 8 * 1024 * 1024
 const SHA256_PREFIX = 'sha256:'

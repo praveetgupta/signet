@@ -66,14 +66,14 @@ Formatting happens on save: Biome formats the file and sorts its imports, and ES
 pnpm lint:fix
 ```
 
-`pnpm lint` (part of `pnpm verify` and CI) fails on unformatted code, unsorted imports, missing blank lines, SonarSource findings (`eslint-plugin-sonarjs`: backtracking regexes, overly complex functions, tests without assertions and similar) and the file-structure rules (`@ipaforge/structure`: no `switch`, one component per `.tsx` file with nothing else at top level, at most one type per file outside the folder's `types.ts`). The rules that are off, and how to justify an exception, are in [conventions](design/conventions.md#formatting-and-lint).
+`pnpm lint` (part of `pnpm verify` and CI) fails on unformatted code, unsorted imports, missing blank lines, SonarSource findings (`eslint-plugin-sonarjs`: backtracking regexes, overly complex functions, tests without assertions and similar) and the file-structure rules (`@signet/structure`: no `switch`, one component per `.tsx` file with nothing else at top level, at most one type per file outside the folder's `types.ts`). The rules that are off, and how to justify an exception, are in [conventions](design/conventions.md#formatting-and-lint).
 
 ## Conventions (summary)
 
 - TypeScript strict, ESM only. Files are `kebab-case.ts`.
 - Single quotes, no semicolons, no trailing commas, 80 columns, 2-space indent; `type` rather than `interface`. Biome and ESLint enforce it (see [conventions](design/conventions.md#formatting-and-lint)).
 - Arrow functions only (`const name = () => …`). `function` declarations fail lint through a Biome GritQL plugin.
-- Absolute imports only: `@signer/domain/…` inside a package, `@ipaforge/kernel` across packages. Relative imports fail `pnpm check:boundaries`.
+- Absolute imports only: `@signer/domain/…` inside a package, `@signet/kernel` across packages. Relative imports fail `pnpm check:boundaries`.
 - `packages/*` are platform-free: no `node:*`, `electron` or DOM-only APIs. `pnpm check:boundaries` enforces this.
 - Errors are `SignetError` with an `ErrorCode`. External input is validated with zod.
 - No magic values: format constants go in named constants modules, and tunables go in `domain/config.ts` with overridable defaults.
@@ -101,19 +101,19 @@ Translations are pull requests: the app, the website and the install guide, in a
 |---|---|---|
 | `node-builtin` | `import { readFile } from "node:fs"` | Use a port (`FileSource`), implement it in `apps/*` |
 | `platform-module` | `import { app } from "electron"` | Move it to `apps/desktop` |
-| `deep-import` | `@ipaforge/kernel/src/bytes` | Import `@ipaforge/kernel` |
-| `forbidden-edge` | `signer` importing `@ipaforge/device` | Orchestrate in `installer` |
+| `deep-import` | `@signet/kernel/src/bytes` | Import `@signet/kernel` |
+| `forbidden-edge` | `signer` importing `@signet/device` | Orchestrate in `installer` |
 | `unknown-package` | a new package missing from the edge table | Add it to `scripts/boundaries.config.ts` |
 | `escape` | `../../other-package/src/x.ts` | Import the package by name |
 | `relative-import` | `./sibling.ts` | Use the package alias: `@signer/domain/sibling.ts` |
-| `foreign-subpath` | `@kernel/bytes/index.ts` inside `signer` | Import `@ipaforge/kernel` |
+| `foreign-subpath` | `@kernel/bytes/index.ts` inside `signer` | Import `@signet/kernel` |
 
 Biome's `noRestrictedImports` also flags Node built-ins inside `packages/**` while you edit.
 
 ## Adding a package
 
 1. Create `packages/<name>/` with:
-   - `package.json`: `"name": "@ipaforge/<name>"`, `"type": "module"`, `"exports": { ".": "./src/index.ts" }`, and a `typecheck` script;
+   - `package.json`: `"name": "@signet/<name>"`, `"type": "module"`, `"exports": { ".": "./src/index.ts" }`, and a `typecheck` script;
    - `tsconfig.src.json`: extends `../../tsconfig.base.json` with `"lib": ["ES2023", "WebWorker"]` and `"types": []` (the platform-free baseline), and excludes the tests;
    - `tsconfig.json`: extends `tsconfig.src.json` with `"types": ["node"]` and includes the tests (the editor's project);
    - the `typecheck` script runs `tsc -p tsconfig.src.json && tsc -p tsconfig.json`, so the source is checked without Node types.
@@ -133,7 +133,7 @@ A release is a version tag; CI does the rest (`.github/workflows/release.yml`):
 
 The workflow checks that the tag matches the version, builds the installers on macOS, Windows and Linux, and publishes a GitHub release with them, `SHA256SUMS.txt`, a Sigstore signature for every file (`<file>.sigstore.json`, keyless, from the workflow's identity), the update metadata (`latest*.yml`, `.blockmap`, the macOS `.zip`) and the notes. Installed copies find the release on their next launch and update themselves; each one checks the file's Sigstore signature first, so a release must be published by this workflow on its own tag. A pull request that changes the packaging runs all of it except publishing.
 
-The macOS app is signed with Signet's self-signed certificate (secrets `MAC_CODESIGN_P12` and `MAC_CODESIGN_PASSWORD`; `apps/desktop/build/after-sign.mjs`). Keep using the same certificate: its SHA-1 is pinned in the workflow, and a new one would make every user's keychain ask again. Local builds and forks stay ad-hoc signed. A version with a pre-release part (`-alpha`, `-beta`, `-rc`) is published as a pre-release. To try the installers locally: `pnpm --filter @ipaforge/desktop dist` (this system only; output in `apps/desktop/release/`).
+The macOS app is signed with Signet's self-signed certificate (secrets `MAC_CODESIGN_P12` and `MAC_CODESIGN_PASSWORD`; `apps/desktop/build/after-sign.mjs`). Keep using the same certificate: its SHA-1 is pinned in the workflow, and a new one would make every user's keychain ask again. Local builds and forks stay ad-hoc signed. A version with a pre-release part (`-alpha`, `-beta`, `-rc`) is published as a pre-release. To try the installers locally: `pnpm --filter @signet/desktop dist` (this system only; output in `apps/desktop/release/`).
 
 ### The website
 

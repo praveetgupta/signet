@@ -2,7 +2,7 @@
  * Maintainer tool (macOS): compare Signet's signature with Apple codesign's for a REAL Apple
  * Development certificate. See fixtures/signer/REAL-CERT.md.
  *
- *   pnpm --filter @ipaforge/signer compare-real-cert -- --p12 identity.p12 [--password …]   (or IPAFORGE_P12_PASSWORD)
+ *   pnpm --filter @signet/signer compare-real-cert -- --p12 identity.p12 [--password …]   (or SIGNET_P12_PASSWORD)
  *
  * The .p12 is imported into a temporary keychain that is deleted afterwards; nothing is written
  * to your login keychain. The private key is passed to Signet in memory only.
@@ -22,13 +22,6 @@ import { dirname, join } from 'node:path'
 import * as asn1js from 'asn1js'
 import * as pkijs from 'pkijs'
 
-import {
-  compact,
-  fromBase64,
-  silentLogger,
-  systemClock,
-  toHex
-} from '@ipaforge/kernel'
 import { readTree } from '@signer/__tests__/fixtures.ts'
 import {
   CSSLOT_SIGNATURESLOT,
@@ -49,6 +42,13 @@ import {
   OID_APPLE_CDHASHES2,
   OID_MESSAGE_DIGEST
 } from '@signer/infrastructure/cms/oids.ts'
+import {
+  compact,
+  fromBase64,
+  silentLogger,
+  systemClock,
+  toHex
+} from '@signet/kernel'
 
 const FIXTURES = join(import.meta.dirname, '../../../fixtures/signer')
 
@@ -198,7 +198,7 @@ const pemBody = (pem: string, label: string): Uint8Array =>
   )
 
 const p12 = arg('--p12')
-const password = arg('--password') ?? process.env.IPAFORGE_P12_PASSWORD ?? ''
+const password = arg('--password') ?? process.env.SIGNET_P12_PASSWORD ?? ''
 if (!p12) {
   console.error('usage: compare-real-cert.ts --p12 <file> [--password <pw>]')
   process.exit(2)

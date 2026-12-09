@@ -1,12 +1,4 @@
 import {
-  createDict,
-  ErrorCode,
-  isPlistDict,
-  type PlistDict,
-  type PlistValue,
-  SignetError
-} from '@ipaforge/kernel'
-import {
   ALT_APP_GROUPS,
   BG_TASK_SCHEDULER_PERMITTED_IDENTIFIERS,
   CF_BUNDLE_IDENTIFIER,
@@ -21,6 +13,14 @@ import type {
   ValueUpdate
 } from '@signer/domain/bundle/types.ts'
 import { assignKey, stringsOf } from '@signer/domain/dict.ts'
+import {
+  createDict,
+  ErrorCode,
+  isPlistDict,
+  type PlistDict,
+  type PlistValue,
+  SignetError
+} from '@signet/kernel'
 
 /** The main app's ID itself, or an ID nested under it (`<main>.suffix`). */
 const isUnderId = (value: string, mainId: string): boolean =>

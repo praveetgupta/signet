@@ -73,7 +73,7 @@
               ":BLANK_LINE:",
               [
                 ":PACKAGE:",
-                "!@ipaforge/**",
+                "!@signet/**",
                 "!@kernel/**",
                 "!@signer/**",
                 "!@device/**",
@@ -86,7 +86,7 @@
               ],
               ":BLANK_LINE:",
               [
-                "@ipaforge/**",
+                "@signet/**",
                 "@kernel/**",
                 "@signer/**",
                 "@device/**",

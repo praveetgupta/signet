@@ -12,7 +12,7 @@ Golden fixtures prove byte parity with Apple `codesign` for **ad-hoc** signature
 2. Run:
 
    ```bash
-   IPAFORGE_P12_PASSWORD='…' pnpm --filter @ipaforge/signer compare-real-cert -- --p12 ~/Downloads/identity.p12
+   SIGNET_P12_PASSWORD='…' pnpm --filter @signet/signer compare-real-cert -- --p12 ~/Downloads/identity.p12
    ```
 
 The script:

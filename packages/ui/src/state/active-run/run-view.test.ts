@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
-import type { RunEvent } from '@ipaforge/rpc'
+import { ErrorCode, SignetError } from '@signet/kernel'
+import type { RunEvent } from '@signet/rpc'
 import {
   answeredView,
   brokenView,

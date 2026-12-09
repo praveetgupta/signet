@@ -2,7 +2,7 @@
 
 # Apple Account
 
-`@ipaforge/apple` signs in to an Apple ID the way Apple's own apps do, so Signet can get a free development certificate and provisioning profiles. Your password is only ever sent to Apple. It never leaves the computer in readable form: the sign-in uses SRP, so Apple receives a proof that you know the password, not the password itself.
+`@signet/apple` signs in to an Apple ID the way Apple's own apps do, so Signet can get a free development certificate and provisioning profiles. Your password is only ever sent to Apple. It never leaves the computer in readable form: the sign-in uses SRP, so Apple receives a proof that you know the password, not the password itself.
 
 ## How sign-in works
 
@@ -98,12 +98,12 @@ The **Developer Portal** page shows what the team holds: its certificates (who m
 ## For contributors
 
 ```bash
-pnpm --filter @ipaforge/desktop apple-probe preflight   # Apple reachable, clock, anisette health
-pnpm --filter @ipaforge/desktop apple-probe anisette    # which server works (header names only)
-pnpm --filter @ipaforge/desktop apple-probe signin      # sign in (2FA); the session is saved (macOS Keychain)
-pnpm --filter @ipaforge/desktop apple-probe developer   # READ-ONLY: teams, devices, certificates, App IDs + quota
-pnpm --filter @ipaforge/desktop apple-probe accounts    # check saved sessions
-pnpm --filter @ipaforge/desktop apple-probe forget      # delete saved accounts
+pnpm --filter @signet/desktop apple-probe preflight   # Apple reachable, clock, anisette health
+pnpm --filter @signet/desktop apple-probe anisette    # which server works (header names only)
+pnpm --filter @signet/desktop apple-probe signin      # sign in (2FA); the session is saved (macOS Keychain)
+pnpm --filter @signet/desktop apple-probe developer   # READ-ONLY: teams, devices, certificates, App IDs + quota
+pnpm --filter @signet/desktop apple-probe accounts    # check saved sessions
+pnpm --filter @signet/desktop apple-probe forget      # delete saved accounts
 ```
 
 - Everything Apple-facing is in `packages/apple/src/domain/config.ts` and can be overridden: endpoints, client identity, the URL-bag identity, the `cpd` header list, the Xcode version and the anisette server list. When Apple changes something, the fix is usually there.

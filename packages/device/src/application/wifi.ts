@@ -16,7 +16,7 @@ import {
   WIFI_DEVICES_KEY
 } from '@device/domain/wifi.ts'
 import type { LockdownClient } from '@device/infrastructure/lockdown/types.ts'
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 
 const turnOnWifiConnections = async (
   ctx: DeviceContext,

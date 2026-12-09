@@ -2,7 +2,7 @@
 
 # Talking to the Device
 
-`@ipaforge/device` installs apps, manages provisioning profiles and places pairing files on an iPhone or iPad. It never drives USB itself: it talks to the operating system's **usbmuxd**, which already owns the device, so it works next to Finder, Apple Devices and iTunes. On Wi-Fi it can also reach a device it knows directly, without usbmuxd (see [Wi-Fi without usbmuxd](#wi-fi-without-usbmuxd)). On iOS 17.4 and later it can also open the device's own tunnel (see [The device tunnel](#the-device-tunnel-ios-174-and-later)).
+`@signet/device` installs apps, manages provisioning profiles and places pairing files on an iPhone or iPad. It never drives USB itself: it talks to the operating system's **usbmuxd**, which already owns the device, so it works next to Finder, Apple Devices and iTunes. On Wi-Fi it can also reach a device it knows directly, without usbmuxd (see [Wi-Fi without usbmuxd](#wi-fi-without-usbmuxd)). On iOS 17.4 and later it can also open the device's own tunnel (see [The device tunnel](#the-device-tunnel-ios-174-and-later)).
 
 | OS | How Signet reaches the device | If it's missing |
 |---|---|---|
@@ -145,23 +145,23 @@ iOS 17.4 added a second kind of pairing, remote pairing, which newer SideStore b
 ## For contributors
 
 ```bash
-pnpm --filter @ipaforge/desktop device-probe list              # devices visible to usbmuxd
-pnpm --filter @ipaforge/desktop device-probe info              # identity and checks (read-only)
-pnpm --filter @ipaforge/desktop device-probe pair [--own]      # wait for the OS pairing (tap Trust); --own pairs with Signet's own record
-pnpm --filter @ipaforge/desktop device-probe apps | profiles   # read-only
-pnpm --filter @ipaforge/desktop device-probe pairing-status <TEAMID...>   # classic and remote pairing files (read-only)
-pnpm --filter @ipaforge/desktop device-probe rp-pair            # iOS 17.4+: makes a remote pairing, then verifies it (kept in memory only)
-pnpm --filter @ipaforge/desktop device-probe afc-speed [--mb 32]   # times AFC writes per chunk size (written, then deleted)
-pnpm --filter @ipaforge/desktop device-probe wifi-list [--udid <udid>]   # finds known devices on Wi-Fi, without usbmuxd
-pnpm --filter @ipaforge/desktop device-probe rp-tunnel [--mb 20]   # iOS 17.4+: the tunnel over Wi-Fi, and an upload through it
-pnpm --filter @ipaforge/desktop device-probe install <signed.ipa> --wifi-tunnel   # any device command, in a session inside the Wi-Fi tunnel
-pnpm --filter @ipaforge/desktop device-probe info --direct [--udid <udid>]   # any device command, straight over Wi-Fi only
-pnpm --filter @ipaforge/desktop device-probe rsd-services       # iOS 17.4+: the device's properties and services inside its tunnel
-pnpm --filter @ipaforge/desktop device-probe tunnel-install [<signed.ipa>] [--mb 100] [--compare]   # a timed upload and install through the tunnel
-pnpm --filter @ipaforge/desktop device-probe apps --tunnel      # any device command, with every service through the tunnel
-pnpm --filter @ipaforge/desktop device-probe tv-browse          # Apple TVs and Vision Pros showing their pairing screen
-pnpm --filter @ipaforge/desktop device-probe tv-pair [--name <name>]   # pairs one by its code, then opens a session through its tunnel (this run only)
-IPAFORGE_DEVICE=1 pnpm vitest run apps/desktop/src/main/adapters/device.hardware.test.ts
+pnpm --filter @signet/desktop device-probe list              # devices visible to usbmuxd
+pnpm --filter @signet/desktop device-probe info              # identity and checks (read-only)
+pnpm --filter @signet/desktop device-probe pair [--own]      # wait for the OS pairing (tap Trust); --own pairs with Signet's own record
+pnpm --filter @signet/desktop device-probe apps | profiles   # read-only
+pnpm --filter @signet/desktop device-probe pairing-status <TEAMID...>   # classic and remote pairing files (read-only)
+pnpm --filter @signet/desktop device-probe rp-pair            # iOS 17.4+: makes a remote pairing, then verifies it (kept in memory only)
+pnpm --filter @signet/desktop device-probe afc-speed [--mb 32]   # times AFC writes per chunk size (written, then deleted)
+pnpm --filter @signet/desktop device-probe wifi-list [--udid <udid>]   # finds known devices on Wi-Fi, without usbmuxd
+pnpm --filter @signet/desktop device-probe rp-tunnel [--mb 20]   # iOS 17.4+: the tunnel over Wi-Fi, and an upload through it
+pnpm --filter @signet/desktop device-probe install <signed.ipa> --wifi-tunnel   # any device command, in a session inside the Wi-Fi tunnel
+pnpm --filter @signet/desktop device-probe info --direct [--udid <udid>]   # any device command, straight over Wi-Fi only
+pnpm --filter @signet/desktop device-probe rsd-services       # iOS 17.4+: the device's properties and services inside its tunnel
+pnpm --filter @signet/desktop device-probe tunnel-install [<signed.ipa>] [--mb 100] [--compare]   # a timed upload and install through the tunnel
+pnpm --filter @signet/desktop device-probe apps --tunnel      # any device command, with every service through the tunnel
+pnpm --filter @signet/desktop device-probe tv-browse          # Apple TVs and Vision Pros showing their pairing screen
+pnpm --filter @signet/desktop device-probe tv-pair [--name <name>]   # pairs one by its code, then opens a session through its tunnel (this run only)
+SIGNET_DEVICE=1 pnpm vitest run apps/desktop/src/main/adapters/device.hardware.test.ts
 ```
 
 Unit tests run against an in-memory fake device (`packages/device/src/__tests__/fake-device/`), which simulates usbmuxd, lockdownd and every service, a fake Wi-Fi (direct TCP and mDNS answers) a fake Apple TV showing its pairing screen (pair-setup with a code, `__tests__/fake-remote-device.ts`) and a fake device tunnel (`__tests__/fake-tunnel/`: CDTunnel, a TCP peer written apart from the client that can drop, duplicate or hold back segments and close its window, RSD and the shims), so CI needs no hardware.

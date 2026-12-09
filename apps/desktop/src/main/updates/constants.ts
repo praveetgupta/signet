@@ -1,5 +1,5 @@
 import type { ManualFile } from '@desktop/main/updates/types.ts'
-import type { ManualPackage } from '@ipaforge/rpc'
+import type { ManualPackage } from '@signet/rpc'
 
 /** Signet's releases on GitHub: each one's page, and its files under `download/`. */
 export const RELEASES_URL = 'https://github.com/praveetgupta/signet/releases'

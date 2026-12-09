@@ -1,7 +1,7 @@
 // How the runner reads a step's failure: retry it, treat it as a cancellation, or report it.
 
 import { TRANSIENT } from '@installer/pipeline/constants.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export const isTransient = (error: unknown): boolean =>
   error instanceof SignetError && TRANSIENT.has(error.code)

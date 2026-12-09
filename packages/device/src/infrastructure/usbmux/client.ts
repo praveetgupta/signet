@@ -30,7 +30,7 @@ import {
   ErrorCode,
   type PlistDict,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const resultError = (number: number, what: string): SignetError =>
   new SignetError(RESULT_ERRORS.get(number) ?? ErrorCode.DeviceProtocolError, {

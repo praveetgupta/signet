@@ -1,7 +1,7 @@
 // The fake host's side of named IPAs: there is no file system, so a picked file is an empty file with its name,
 // and a link takes a moment to "download" first, so the Preload page shows it working.
-import { bytesFileSource, type FileSource } from '@ipaforge/kernel'
-import type { ExternalIpa } from '@ipaforge/rpc'
+import { bytesFileSource, type FileSource } from '@signet/kernel'
+import type { ExternalIpa } from '@signet/rpc'
 
 const DOWNLOAD_MS = 600
 

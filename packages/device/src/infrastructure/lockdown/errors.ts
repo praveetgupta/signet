@@ -1,5 +1,5 @@
 import { LOCKDOWN_ERRORS } from '@device/infrastructure/lockdown/constants.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export const lockdownErrorCode = (error: string): ErrorCode =>
   LOCKDOWN_ERRORS[error] ?? ErrorCode.DeviceProtocolError

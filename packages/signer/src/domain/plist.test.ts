@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 
 import { describe, expect, it } from 'vitest'
 
+import { readFixture } from '@signer/__tests__/fixtures.ts'
 import {
   createDict,
   ErrorCode,
@@ -16,8 +17,7 @@ import {
   serializeXmlPlist,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
-import { readFixture } from '@signer/__tests__/fixtures.ts'
+} from '@signet/kernel'
 
 const isMac = process.platform === 'darwin'
 const plutilXml = (bytes: Uint8Array): string =>

@@ -1,10 +1,5 @@
 import { classifyInstallError } from '@device/domain/install-errors.ts'
-import {
-  compact,
-  type PlistDict,
-  SignetError,
-  stringAt
-} from '@ipaforge/kernel'
+import { compact, type PlistDict, SignetError, stringAt } from '@signet/kernel'
 
 /** A failed installation_proxy command, classified into a catalogued error code. */
 export const installProxyError = (

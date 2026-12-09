@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createRemoteServerList } from '@apple/application/anisette/server-list.ts'
 import { resolveAppleDeps } from '@apple/deps.ts'
 import type { AnisetteServer } from '@apple/domain/types.ts'
-import type { HttpClient, SecretStore } from '@ipaforge/kernel'
+import type { HttpClient, SecretStore } from '@signet/kernel'
 
 const HOUR = 60 * 60 * 1000
 const MINUTE = 60 * 1000

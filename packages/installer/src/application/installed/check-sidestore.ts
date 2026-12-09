@@ -22,14 +22,14 @@ import {
   SIDESTORE_BUNDLE_ID
 } from '@installer/sidestore/constants.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import type { DeveloperServices, Team } from '@ipaforge/apple'
-import type { Channel } from '@ipaforge/catalog'
+import type { DeveloperServices, Team } from '@signet/apple'
+import type { Channel } from '@signet/catalog'
 import {
   type AppFileTarget,
   type DeviceHandle,
   PAIRING_APPS
-} from '@ipaforge/device'
-import { compact, stringAt } from '@ipaforge/kernel'
+} from '@signet/device'
+import { compact, stringAt } from '@signet/kernel'
 
 export type CheckSideStoreQuery = {
   readonly udid: string

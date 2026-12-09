@@ -4,7 +4,7 @@
 
 import type { AnisetteService } from '@apple/application/types.ts'
 import type { AnisetteData, AppleSession } from '@apple/domain/types.ts'
-import { compact } from '@ipaforge/kernel'
+import { compact } from '@signet/kernel'
 
 export const anisetteForSession = async (
   anisette: AnisetteService,

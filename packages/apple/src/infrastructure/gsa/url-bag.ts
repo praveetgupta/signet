@@ -7,7 +7,7 @@ import { PLIST_CONTENT_TYPE } from '@apple/infrastructure/apple-headers.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
 import { parseApplePlist } from '@apple/infrastructure/plist-diagnostics.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { ErrorCode, isPlistDict, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, isPlistDict, SignetError } from '@signet/kernel'
 
 export type UrlBag = Readonly<Record<string, string>>
 

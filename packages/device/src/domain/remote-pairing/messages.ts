@@ -6,7 +6,7 @@ import type {
   DeviceMessage,
   PairingDataInput
 } from '@device/domain/remote-pairing/types.ts'
-import { fromBase64, toBase64 } from '@ipaforge/kernel'
+import { fromBase64, toBase64 } from '@signet/kernel'
 
 export const handshakeRequest = () => ({
   request: {

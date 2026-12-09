@@ -23,7 +23,7 @@ import {
   readCdTunnelMessage
 } from '@device/infrastructure/tunnel/cdtunnel.ts'
 import { parseIpv6Address } from '@device/infrastructure/tunnel/ipv6.ts'
-import { createDict } from '@ipaforge/kernel'
+import { createDict } from '@signet/kernel'
 
 export const TUNNEL_CLIENT_ADDRESS = '2001:db8:8961::2'
 export const TUNNEL_SERVER_ADDRESS = '2001:db8:8961::1'

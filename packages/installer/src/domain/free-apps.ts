@@ -6,8 +6,8 @@ import type {
   FreeProfileRules,
   ProfileFacts
 } from '@installer/domain/types.ts'
-import { bundleIdOf } from '@ipaforge/device'
-import { compact } from '@ipaforge/kernel'
+import { bundleIdOf } from '@signet/device'
+import { compact } from '@signet/kernel'
 
 const lifetimeMs = (profile: ProfileFacts): number | undefined =>
   profile.createdAt && profile.expiresAt

@@ -22,7 +22,7 @@ import {
 import { createEncryptedChannel } from '@device/infrastructure/remote-pairing/encrypted-channel.ts'
 import { pairSetup } from '@device/infrastructure/remote-pairing/pair-setup.ts'
 import { pairVerify } from '@device/infrastructure/remote-pairing/pair-verify.ts'
-import { ErrorCode, utf8Decode } from '@ipaforge/kernel'
+import { ErrorCode, utf8Decode } from '@signet/kernel'
 
 const randomBytes = (length: number) =>
   globalThis.crypto.getRandomValues(new Uint8Array(length))

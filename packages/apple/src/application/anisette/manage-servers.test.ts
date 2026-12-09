@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createAnisetteService } from '@apple/application/anisette.ts'
 import { resolveAppleDeps } from '@apple/deps.ts'
 import type { AnisetteServer } from '@apple/domain/types.ts'
-import { ErrorCode, type HttpClient, type SecretStore } from '@ipaforge/kernel'
+import { ErrorCode, type HttpClient, type SecretStore } from '@signet/kernel'
 
 const LIST_URL = 'https://servers.sidestore.io/servers.json'
 

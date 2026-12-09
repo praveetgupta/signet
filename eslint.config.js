@@ -1,7 +1,7 @@
 // ESLint does two things Biome can't: blank lines between statements, and
 // SonarSource's rules (eslint-plugin-sonarjs). Biome does everything else
 // (formatting, imports, lint). Plugins come from tooling/eslint.
-import { parser, sonarjs, structure, stylistic } from '@ipaforge/tooling-eslint'
+import { parser, sonarjs, structure, stylistic } from '@signet/tooling-eslint'
 
 export default [
   {
@@ -37,11 +37,11 @@ export default [
     // .tsx file, at most one type per file outside types.ts.
     files: ['**/*.{ts,tsx}'],
     ignores: ['**/*.test.{ts,tsx}', '**/__tests__/**', '**/*.d.ts'],
-    plugins: { '@ipaforge/structure': structure },
+    plugins: { '@signet/structure': structure },
     rules: {
-      '@ipaforge/structure/no-switch': 'error',
-      '@ipaforge/structure/component-file': 'error',
-      '@ipaforge/structure/one-type-per-file': 'error'
+      '@signet/structure/no-switch': 'error',
+      '@signet/structure/component-file': 'error',
+      '@signet/structure/one-type-per-file': 'error'
     }
   },
   {

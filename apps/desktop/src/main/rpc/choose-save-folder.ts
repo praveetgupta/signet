@@ -1,7 +1,7 @@
 // The folder dialog behind Save signed .ipa instead on the Preload page. It runs here, in the main process: the
 // window is sandboxed and never sees the file system; the RPC server keeps the path and gives the page an id for it.
 import type { ChooseSaveFolderDeps } from '@desktop/main/rpc/types.ts'
-import type { ChooseSaveFolder } from '@ipaforge/rpc'
+import type { ChooseSaveFolder } from '@signet/rpc'
 
 export const createSaveFolderChooser =
   ({ showOpenDialog }: ChooseSaveFolderDeps): ChooseSaveFolder =>

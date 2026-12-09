@@ -1,7 +1,7 @@
 import { Alert } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
-import type { SignetError } from '@ipaforge/kernel'
+import type { SignetError } from '@signet/kernel'
 import { errorBodyKey, errorTitleKey } from '@ui/i18n/required-keys.ts'
 
 type SignInErrorProps = { error: SignetError }

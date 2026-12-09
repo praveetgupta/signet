@@ -1,17 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
 import {
-  bytesFileSource,
-  concatBytes,
-  createDict,
-  ErrorCode,
-  type FileSource,
-  type PlistValue,
-  serializeXmlPlist,
-  silentLogger,
-  withKey
-} from '@ipaforge/kernel'
-import {
   addBundle,
   encrypted,
   fileAt,
@@ -29,6 +18,17 @@ import {
 } from '@signer/domain/macho/constants.ts'
 import { planSideloadIdentity } from '@signer/domain/sideload/identity-plan.ts'
 import { writeIpa } from '@signer/infrastructure/ipa/index.ts'
+import {
+  bytesFileSource,
+  concatBytes,
+  createDict,
+  ErrorCode,
+  type FileSource,
+  type PlistValue,
+  serializeXmlPlist,
+  silentLogger,
+  withKey
+} from '@signet/kernel'
 
 const MAIN = 'com.ipaforge.fixture.app'
 const TEAM = 'ABCDE12345'

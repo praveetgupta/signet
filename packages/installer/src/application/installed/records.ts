@@ -4,7 +4,7 @@ import { z } from 'zod'
 
 import type { InstalledRecord } from '@installer/domain/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import { utf8Decode, utf8Encode } from '@ipaforge/kernel'
+import { utf8Decode, utf8Encode } from '@signet/kernel'
 
 const channel = z.enum(['stable', 'nightly'])
 

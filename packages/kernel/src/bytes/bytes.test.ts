@@ -47,8 +47,8 @@ describe('hex', () => {
 
 describe('base64', () => {
   it('matches known vectors and accepts wrapped input', () => {
-    expect(toBase64(utf8Encode('Signet'))).toBe('SVBBRm9yZ2U=')
-    expect(fromBase64('SVBB\n\tRm9yZ2U=')).toEqual(utf8Encode('Signet'))
+    expect(toBase64(utf8Encode('hello'))).toBe('aGVsbG8=')
+    expect(fromBase64('aGVs\n\tbG8=')).toEqual(utf8Encode('hello'))
   })
 
   it('handles 64 MiB without exhausting the stack', () => {

@@ -7,7 +7,7 @@ import type {
 } from 'electron-updater'
 
 import type { UpdaterPort } from '@desktop/main/updates/types.ts'
-import type { Logger } from '@ipaforge/kernel'
+import type { Logger } from '@signet/kernel'
 
 const toText = (message: unknown): string =>
   message instanceof Error ? message.message : String(message)

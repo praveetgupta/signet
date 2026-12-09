@@ -5,7 +5,7 @@ import type {
   SourceContent,
   SourceInfo
 } from '@catalog/domain/types.ts'
-import type { FileSource } from '@ipaforge/kernel'
+import type { FileSource } from '@signet/kernel'
 
 export type DownloadProgress = {
   readonly received: number

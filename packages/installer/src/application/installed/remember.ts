@@ -8,7 +8,7 @@ import {
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import { jobAt, required } from '@installer/steps/app-job.ts'
-import { compact } from '@ipaforge/kernel'
+import { compact } from '@signet/kernel'
 
 export const rememberInstalled = async (
   runtime: FlowRuntime,

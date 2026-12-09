@@ -21,7 +21,7 @@ import {
   type HttpResponse,
   toHex,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const respond = (
   status: number,

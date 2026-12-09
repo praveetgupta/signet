@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import type {
   ServerDialogTarget,
   ServerFormProblems,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { bytesFileSource } from '@ipaforge/kernel'
 import { toWire } from '@rpc/domain/wire.ts'
+import { bytesFileSource } from '@signet/kernel'
 
 describe('toWire', () => {
   it('drops functions and keeps data a structured clone carries', () => {

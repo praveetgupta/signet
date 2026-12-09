@@ -1,6 +1,12 @@
 // Test-only: the fixture app as a BundleTree, plus helpers to add bundles and shape executables.
 import { join } from 'node:path'
 
+import { FIXTURES_DIR, readTree } from '@signer/__tests__/fixtures.ts'
+import { signBinary } from '@signer/application/sign-binary.ts'
+import { joinPath } from '@signer/domain/bundle/tree.ts'
+import type { BundleTree } from '@signer/domain/bundle/types.ts'
+import { parseMachO } from '@signer/domain/macho/parse.ts'
+import { createHasher } from '@signer/infrastructure/hashing/index.ts'
 import {
   createDict,
   fixedClock,
@@ -9,13 +15,7 @@ import {
   parsePlist,
   serializeXmlPlist,
   silentLogger
-} from '@ipaforge/kernel'
-import { FIXTURES_DIR, readTree } from '@signer/__tests__/fixtures.ts'
-import { signBinary } from '@signer/application/sign-binary.ts'
-import { joinPath } from '@signer/domain/bundle/tree.ts'
-import type { BundleTree } from '@signer/domain/bundle/types.ts'
-import { parseMachO } from '@signer/domain/macho/parse.ts'
-import { createHasher } from '@signer/infrastructure/hashing/index.ts'
+} from '@signet/kernel'
 
 /** An executable that can be copied into new bundles (the fixture's plug-in binary). */
 export const SAMPLE_EXECUTABLE = 'PlugIns/Ext.appex/Ext'

@@ -1,5 +1,5 @@
 // What an IPA declares about its identity, read before any Apple call.
-import { compact, type PlistDict, stringAt } from '@ipaforge/kernel'
+
 import {
   CF_BUNDLE_DISPLAY_NAME,
   CF_BUNDLE_NAME,
@@ -21,6 +21,7 @@ import type {
   IpaInspection,
   NestedBundleKind
 } from '@signer/domain/sideload/types.ts'
+import { compact, type PlistDict, stringAt } from '@signet/kernel'
 
 /** What the user sees: display name, else bundle name, else the executable's name. */
 const bundleName = (bundle: CodeBundle): string =>

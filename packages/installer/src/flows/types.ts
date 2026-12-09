@@ -1,12 +1,12 @@
 import type { AccountState } from '@installer/domain/types.ts'
-import type { SavedAccount } from '@ipaforge/apple'
-import type { Channel } from '@ipaforge/catalog'
+import type { SavedAccount } from '@signet/apple'
+import type { Channel } from '@signet/catalog'
 import type {
   AppFileTarget,
   CodePairedDevice,
   PairableDevice,
   PairingTarget
-} from '@ipaforge/device'
+} from '@signet/device'
 
 export type SideStoreVariant = 'sidestore' | 'livecontainer'
 

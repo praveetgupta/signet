@@ -4,10 +4,10 @@ import type { KeptIpaStore } from '@installer/domain/ports/kept-ipa-store.ts'
 import type { ScratchStore } from '@installer/domain/ports/scratch-store.ts'
 import type { SignedIpaFolder } from '@installer/domain/ports/signed-ipa-folder.ts'
 import type { IpaSigner } from '@installer/domain/ports/types.ts'
-import type { AppleAccounts } from '@ipaforge/apple'
-import type { Catalog } from '@ipaforge/catalog'
-import type { DeviceManager } from '@ipaforge/device'
-import type { Clock, Logger, SecretStore } from '@ipaforge/kernel'
+import type { AppleAccounts } from '@signet/apple'
+import type { Catalog } from '@signet/catalog'
+import type { DeviceManager } from '@signet/device'
+import type { Clock, Logger, SecretStore } from '@signet/kernel'
 
 /** The contexts the installer orchestrates, and what it needs from its host. */
 export type InstallerDeps = {

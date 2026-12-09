@@ -4,8 +4,8 @@ import { waitFor } from '@testing-library/react'
 import axe from 'axe-core'
 import { expect } from 'vitest'
 
-import { compact } from '@ipaforge/kernel'
-import type { UpdateState } from '@ipaforge/rpc'
+import { compact } from '@signet/kernel'
+import type { UpdateState } from '@signet/rpc'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
 import {
   RELEASE_NOTES,

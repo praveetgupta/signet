@@ -3,7 +3,7 @@ import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
 import { manifestSchema } from '@catalog/domain/manifest.ts'
 import type { Manifest } from '@catalog/domain/types.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { readBody, utf8Decode } from '@ipaforge/kernel'
+import { readBody, utf8Decode } from '@signet/kernel'
 
 const MAX_MANIFEST_BYTES = 1024 * 1024
 

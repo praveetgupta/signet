@@ -1,7 +1,7 @@
 // Pairing files for the fake Engine: SideStore with this computer's files, StikDebug with another computer's,
 // LiveContainer with none (its row says so), and two apps of the user's own, one with a pairing file placed.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
-import type { Engine } from '@ipaforge/rpc'
+import { ErrorCode, SignetError } from '@signet/kernel'
+import type { Engine } from '@signet/rpc'
 import { isPairingPath } from '@ui/features/apps/utils/is-pairing-path.ts'
 import type { AppPairing } from '@ui/services/engine/types.ts'
 

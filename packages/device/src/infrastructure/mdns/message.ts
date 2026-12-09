@@ -18,7 +18,7 @@ import {
   SignetError,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const HEADER_BYTES = 12
 const RESPONSE_FLAG = 0x80_00

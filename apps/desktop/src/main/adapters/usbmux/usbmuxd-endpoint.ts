@@ -1,5 +1,5 @@
 // Where the system usbmuxd listens: a Unix socket on macOS/Linux, TCP 27015 on Windows.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export type UsbmuxdEndpoint =
   | { readonly kind: 'unix'; readonly path: string }

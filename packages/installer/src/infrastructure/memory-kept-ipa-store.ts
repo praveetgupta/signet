@@ -1,5 +1,5 @@
 import type { KeptIpaStore } from '@installer/domain/ports/kept-ipa-store.ts'
-import { bytesFileSource, concatBytes, type FileSource } from '@ipaforge/kernel'
+import { bytesFileSource, concatBytes, type FileSource } from '@signet/kernel'
 
 const readAll = async (
   stream: ReadableStream<Uint8Array>

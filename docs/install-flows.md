@@ -2,7 +2,7 @@
 
 # Install Flows
 
-`@ipaforge/installer` puts the other packages together. Each flow is a pipeline: an ordered list of steps over one shared state, with progress, cancellation, retries for read-only steps and resume from a checkpoint. The UI (and the `install-probe` maintainer tool) talk to it only through the Engine facade, `createEngine()` in `packages/installer/src/engine.ts`.
+`@signet/installer` puts the other packages together. Each flow is a pipeline: an ordered list of steps over one shared state, with progress, cancellation, retries for read-only steps and resume from a checkpoint. The UI (and the `install-probe` maintainer tool) talk to it only through the Engine facade, `createEngine()` in `packages/installer/src/engine.ts`.
 
 ## The flows
 
@@ -155,10 +155,10 @@ A failed or cancelled run returns a checkpoint. Passing it back as `resume` skip
 `install-probe` runs the real flows against a real iPhone and Apple account. Sign in first with `apple-probe signin`, and pair the device with `device-probe pair`.
 
 ```bash
-pnpm --filter @ipaforge/desktop install-probe plan <file.ipa|sidestore>   # READ-ONLY preview
-pnpm --filter @ipaforge/desktop install-probe sidestore --yes            # --livecontainer, --channel stable|nightly
-pnpm --filter @ipaforge/desktop install-probe ipa <file.ipa…> --yes
-pnpm --filter @ipaforge/desktop install-probe pairing --yes              # --keep-existing
+pnpm --filter @signet/desktop install-probe plan <file.ipa|sidestore>   # READ-ONLY preview
+pnpm --filter @signet/desktop install-probe sidestore --yes            # --livecontainer, --channel stable|nightly
+pnpm --filter @signet/desktop install-probe ipa <file.ipa…> --yes
+pnpm --filter @signet/desktop install-probe pairing --yes              # --keep-existing
 ```
 
 - `plan` writes nothing to Apple or the device. It prints the IPA inspection, whether the device can run the app (`InstallPlan.compatibility`: the code and data the install would stop with, reported without failing the plan), the version already on the device (`installedVersion`, when it is there), the new identity, the App ID budget against what is needed, the free-app slots and the certificate status.

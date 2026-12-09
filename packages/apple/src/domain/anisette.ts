@@ -1,4 +1,4 @@
-import { toHex, trimEndChar } from '@ipaforge/kernel'
+import { toHex, trimEndChar } from '@signet/kernel'
 
 export const ANISETTE_IDENTIFIER_BYTES = 16
 

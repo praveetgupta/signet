@@ -10,8 +10,8 @@ import type {
   DeviceWatchEvent,
   DeviceWatchListener
 } from '@installer/application/types.ts'
-import type { DeviceEvent, UsbmuxDevice } from '@ipaforge/device'
-import { ErrorCode, SignetError, toSignetError } from '@ipaforge/kernel'
+import type { DeviceEvent, UsbmuxDevice } from '@signet/device'
+import { ErrorCode, SignetError, toSignetError } from '@signet/kernel'
 
 const abortableSleep = (ms: number, signal: AbortSignal): Promise<void> =>
   new Promise((resolve, reject) => {

@@ -19,7 +19,7 @@ import type {
 } from '@catalog/domain/types.ts'
 import { findGithubAsset } from '@catalog/infrastructure/github.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const sourcesOf = (app: CatalogApp, channel: Channel): Source[] => {
   const release = app.channels[channel]

@@ -22,7 +22,7 @@ describe('App', () => {
     await renderApp('/devices')
     await screen.findByRole('main')
     expect(html().style.getPropertyValue('--accent')).toBe(
-      palettes.graphite.light.accent
+      palettes.ocean.light.accent
     )
     expect(html().getAttribute('data-theme')).toBe('light')
   })
@@ -48,7 +48,7 @@ describe('App', () => {
     scheme.change('dark')
     await waitFor(() => expect(html().getAttribute('data-theme')).toBe('dark'))
     expect(html().style.getPropertyValue('--background')).toBe(
-      palettes.graphite.dark.background
+      palettes.ocean.dark.background
     )
   })
 
@@ -57,21 +57,23 @@ describe('App', () => {
     const { services, records } = await renderApp('/settings')
 
     await user.click(
-      await screen.findByRole('radio', { name: t('theme.palette.ocean') })
+      await screen.findByRole('radio', { name: t('theme.palette.graphite') })
     )
     await user.click(screen.getByRole('radio', { name: t('theme.mode.dark') }))
 
     await waitFor(() =>
       expect(html().style.getPropertyValue('--accent')).toBe(
-        palettes.ocean.dark.accent
+        palettes.graphite.dark.accent
       )
     )
-    expect(services.preferences.read(ThemePreferenceKey.Palette)).toBe('ocean')
+    expect(services.preferences.read(ThemePreferenceKey.Palette)).toBe(
+      'graphite'
+    )
     expect(services.preferences.read(ThemePreferenceKey.Mode)).toBe('dark')
     expect(
       (
         screen.getByRole('radio', {
-          name: t('theme.palette.ocean')
+          name: t('theme.palette.graphite')
         }) as HTMLInputElement
       ).checked
     ).toBe(true)

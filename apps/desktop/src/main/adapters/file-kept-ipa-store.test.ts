@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { createFileKeptIpaStore } from '@desktop/main/adapters/file-kept-ipa-store.ts'
-import { utf8Decode, utf8Encode } from '@ipaforge/kernel'
+import { utf8Decode, utf8Encode } from '@signet/kernel'
 
 const dirs: string[] = []
 

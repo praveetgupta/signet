@@ -9,7 +9,7 @@ import type {
 import { errorMessage, nonEmpty } from '@apple/domain/values.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 /** How many anisette servers to probe (they are probed in parallel). */
 const ANISETTE_PROBES = 3

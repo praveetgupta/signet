@@ -14,7 +14,7 @@ import {
   shortUdid,
   type UsbmuxDevice,
   WIFI_DEVICES_KEY
-} from '@ipaforge/device'
+} from '@signet/device'
 
 export type DeviceProbe = {
   readonly manager: DeviceManager

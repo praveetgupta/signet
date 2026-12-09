@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { createHarness } from '@installer/__tests__/harness.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 describe('the setup guide’s computer check', () => {
   it('finds everything ready', async () => {

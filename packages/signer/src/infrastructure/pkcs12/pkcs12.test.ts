@@ -1,6 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 
-import { ErrorCode } from '@ipaforge/kernel'
 import {
   createTestIdentity,
   type TestIdentity
@@ -20,6 +19,7 @@ import {
   keyMatchesCertificate
 } from '@signer/infrastructure/pkcs12/index.ts'
 import type { Asn1 } from '@signer/infrastructure/pkcs12/types.ts'
+import { ErrorCode } from '@signet/kernel'
 
 const PASSWORD = '00000000-1111-2222-3333-444444444444'
 

@@ -1,4 +1,3 @@
-import { ByteReader, ByteWriter, utf8Encode } from '@ipaforge/kernel'
 import {
   CS_CDHASH_LEN,
   CS_SUPPORTSCODELIMIT64,
@@ -16,6 +15,7 @@ import type {
 } from '@signer/domain/blobs/types.ts'
 import { DIGEST_SIZE } from '@signer/domain/ports/constants.ts'
 import type { HashAlgorithm, Hasher } from '@signer/domain/ports/types.ts'
+import { ByteReader, ByteWriter, utf8Encode } from '@signet/kernel'
 
 const UINT32_MAX = 0xffffffff
 

@@ -1,4 +1,4 @@
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import type { PreloadRow, RowProblem } from '@ui/features/preload/home/types.ts'
 import { errorBodyKey, errorTitleKey } from '@ui/i18n/required-keys.ts'
 import type { InstallPlan } from '@ui/services/engine/types.ts'

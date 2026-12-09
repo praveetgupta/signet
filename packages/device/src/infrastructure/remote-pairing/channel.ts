@@ -7,12 +7,7 @@ import {
 } from '@device/domain/remote-pairing/constants.ts'
 import { isRecord } from '@device/domain/remote-pairing/json.ts'
 import type { Link } from '@device/infrastructure/framing/link.ts'
-import {
-  ErrorCode,
-  SignetError,
-  utf8Decode,
-  utf8Encode
-} from '@ipaforge/kernel'
+import { ErrorCode, SignetError, utf8Decode, utf8Encode } from '@signet/kernel'
 
 const MAGIC = utf8Encode(FRAME_MAGIC)
 const LENGTH_BYTES = 2

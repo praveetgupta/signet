@@ -1,7 +1,7 @@
 import { RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import type { UpdateState } from '@ipaforge/rpc'
+import type { UpdateState } from '@signet/rpc'
 import { UpdateChecking } from '@ui/features/updates/components/update-checking.tsx'
 import { UpdateDownloading } from '@ui/features/updates/components/update-downloading.tsx'
 import { UpdateFailed } from '@ui/features/updates/components/update-failed.tsx'

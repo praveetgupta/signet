@@ -13,7 +13,7 @@ import { recommendedChannel } from '@catalog/domain/manifest.ts'
 import type { ResolvedRelease } from '@catalog/domain/release.ts'
 import type { CatalogApp, Channel, Manifest } from '@catalog/domain/types.ts'
 import type { CatalogDepsInput } from '@catalog/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export type {
   DownloadOptions,

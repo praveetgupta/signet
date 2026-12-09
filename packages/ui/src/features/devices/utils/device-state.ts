@@ -1,5 +1,5 @@
 // What a device's status query says about it, as the device picker, the Devices page and the Install page show it.
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import { UNTRUSTED } from '@ui/features/devices/constants.ts'
 import type { DeviceState, StatusQuery } from '@ui/features/devices/types.ts'
 

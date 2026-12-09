@@ -4,7 +4,7 @@ import { StepLabel } from '@installer/domain/labels.ts'
 import { StepWeight } from '@installer/domain/step-weights.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
-import { PAIRING_APPS } from '@ipaforge/device'
+import { PAIRING_APPS } from '@signet/device'
 
 const SIDESTORE_APP_ID = 'sidestore'
 

@@ -14,7 +14,7 @@ import {
   type PlistDict,
   type PlistValue,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const PROFILE_TYPE = 'Provisioning'
 const STATUS_OK = 0

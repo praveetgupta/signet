@@ -9,12 +9,12 @@
 - Event and action handlers start with `on`: props (`onClose`, `onSignedIn`) and the functions a component passes to them or attaches to events (`onAddAppleId`, `onChoose`). When a component's own handler would clash with a prop of the same name, name it after its event (`onFormSubmit` calling the `onSubmit` prop). Helpers that aren't handlers keep plain verbs (`follow`, `respond`).
 - Types, classes, React components: `PascalCase`; no `I` prefix on object types
 - Constants: `camelCase`, except frozen lookup tables, which use `PascalCase` objects with `as const` (e.g. `ErrorCode`)
-- Packages: `@ipaforge/<context>` (`kernel`, `signer`, `device`, `apple`, `catalog`, `installer`, `rpc`, `ui`)
+- Packages: `@signet/<context>` (`kernel`, `signer`, `device`, `apple`, `catalog`, `installer`, `rpc`, `ui`)
 - Binary-format constants keep Apple's names (`CSMAGIC_CODEDIRECTORY`, `LC_CODE_SIGNATURE`) so they stay grep-able against the XNU headers
 
 ## Formatting and lint
 
-Biome formats and lints everything (`biome.json`). ESLint (`eslint.config.js`) does three things Biome can't: blank lines between statements, SonarSource's rules (`eslint-plugin-sonarjs`, the rules SonarQube runs), and the `@ipaforge/structure` rules (see [File Structure](#file-structure)). `pnpm lint` runs both, and `pnpm lint:fix` fixes both. Editors format on save (see [contributing](../contributing.md#editor-setup)).
+Biome formats and lints everything (`biome.json`). ESLint (`eslint.config.js`) does three things Biome can't: blank lines between statements, SonarSource's rules (`eslint-plugin-sonarjs`, the rules SonarQube runs), and the `@signet/structure` rules (see [File Structure](#file-structure)). `pnpm lint` runs both, and `pnpm lint:fix` fixes both. Editors format on save (see [contributing](../contributing.md#editor-setup)).
 
 - **Style** for JS, TS and TSX: single quotes (double quotes in JSX attributes), no semicolons, no trailing commas, 80 columns, 2-space indent.
 
@@ -29,7 +29,7 @@ Biome formats and lints everything (`biome.json`). ESLint (`eslint.config.js`) d
 - **Imports** are sorted by Biome into four groups, separated by a blank line and sorted alphabetically within each:
   1. Node built-ins (`node:fs`);
   2. external packages (`react`, `zod`);
-  3. our own: `@ipaforge/*` and every `@<alias>/*` from `tsconfig.base.json` `paths` (`@kernel/…`, `@ui/…`);
+  3. our own: `@signet/*` and every `@<alias>/*` from `tsconfig.base.json` `paths` (`@kernel/…`, `@ui/…`);
   4. relative paths (rare, since imports are absolute).
 
   When you add an alias to `tsconfig.base.json` `paths`, add it to both lists of the `organizeImports` groups in `biome.json` (the exclusion from external packages and the "our own" group).
@@ -60,7 +60,7 @@ Biome formats and lints everything (`biome.json`). ESLint (`eslint.config.js`) d
 
 ## File Structure
 
-Every file does one job, and the lint (`@ipaforge/structure` in `tooling/eslint/structure.js`) holds the parts a machine can check.
+Every file does one job, and the lint (`@signet/structure` in `tooling/eslint/structure.js`) holds the parts a machine can check.
 
 - **One component per file.** A `.tsx` file holds one component, its imports and, at most, its one type (usually its props). Nothing else lives at its top level: a smaller component gets its own file next to it, a lookup table goes to `constants.ts`, logic to a hook or a utils file (`component-file`).
 - **At most one type per file.** A file that needs one type (a component's props, a function's options) declares it at the top. Two or more go into the folder's **`types.ts`**, one per folder, imported where they're used (`one-type-per-file`). Test files are exempt.
@@ -79,7 +79,7 @@ Every file does one job, and the lint (`@ipaforge/structure` in `tooling/eslint/
 
 ## Imports
 
-- Use absolute imports everywhere: `@<package>/…` inside a package (for example `@signer/domain/blobs/index.ts`), and `@ipaforge/<package>` across packages. Relative `./` or `../` imports are not allowed, and neither is another package's `@alias`. Both are enforced by `pnpm check:boundaries` (`relative-import`, `foreign-subpath`).
+- Use absolute imports everywhere: `@<package>/…` inside a package (for example `@signer/domain/blobs/index.ts`), and `@signet/<package>` across packages. Relative `./` or `../` imports are not allowed, and neither is another package's `@alias`. Both are enforced by `pnpm check:boundaries` (`relative-import`, `foreign-subpath`).
 - Aliases are declared once in `tsconfig.base.json` `paths`. Vite and Vitest read them through `tooling/vite/workspace-aliases.ts`; esbuild and tsx read the tsconfig directly. Package scripts run with `tsx`, because plain `node` doesn't resolve tsconfig paths.
 
 ## Module Structure

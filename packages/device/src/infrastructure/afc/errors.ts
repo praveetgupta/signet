@@ -2,7 +2,7 @@ import {
   AFC_STATUS_NAMES,
   AFC_STATUS_OBJECT_NOT_FOUND
 } from '@device/infrastructure/afc/constants.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const statusName = (status: number): string =>
   AFC_STATUS_NAMES[status] ?? String(status)

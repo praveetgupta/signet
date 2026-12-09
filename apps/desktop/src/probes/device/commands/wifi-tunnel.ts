@@ -3,7 +3,7 @@
 // handshake, the tunnel's TCP client and RSD), and times an upload through the tunnel's AFC (written, then deleted).
 import type { DeviceProbe } from '@desktop/probes/device/context.ts'
 import { createProbeLogger } from '@desktop/probes/shared/logger.ts'
-import { createAfcClient } from '@ipaforge/device'
+import { createAfcClient } from '@signet/device'
 
 const STAGING = 'PublicStaging'
 const MIB = 1024 * 1024

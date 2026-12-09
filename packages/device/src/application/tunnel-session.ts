@@ -14,7 +14,7 @@ import type { UsbmuxDevice } from '@device/domain/types.ts'
 import { closeOnError } from '@device/infrastructure/closeable.ts'
 import { createLockdownClient } from '@device/infrastructure/lockdown/client.ts'
 import { toDeviceInfo } from '@device/infrastructure/lockdown/device-info.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const unavailable = (device: UsbmuxDevice, service: string) =>
   new SignetError(ErrorCode.ServiceUnavailable, {

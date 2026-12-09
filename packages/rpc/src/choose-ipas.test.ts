@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { bytesFileSource } from '@ipaforge/kernel'
 import { createFakeEngine } from '@rpc/__tests__/fake-engine.ts'
 import { createEngineClient } from '@rpc/application/client.ts'
 import { createRpcServer } from '@rpc/application/server.ts'
 import type { ChooseIpas } from '@rpc/domain/ports/choose-ipas.ts'
 import { createMemoryTransportPair } from '@rpc/infrastructure/memory-transport.ts'
+import { bytesFileSource } from '@signet/kernel'
 
 const setup = (chooseIpas?: ChooseIpas) => {
   const [serverEnd, clientEnd] = createMemoryTransportPair()

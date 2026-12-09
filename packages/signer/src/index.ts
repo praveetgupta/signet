@@ -1,15 +1,5 @@
-// Public API of @ipaforge/signer. Everything else is internal.
+// Public API of @signet/signer. Everything else is internal.
 
-export {
-  createDict,
-  isPlistDict,
-  type PlistDict,
-  PlistReal,
-  type PlistValue,
-  parsePlist,
-  real,
-  serializeXmlPlist
-} from '@ipaforge/kernel'
 export { embeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
 export {
   type InspectIpaOptions,
@@ -124,3 +114,13 @@ export {
   parseProvisioningProfile
 } from '@signer/infrastructure/profile/profile.ts'
 export type { SignerDeps } from '@signer/types.ts'
+export {
+  createDict,
+  isPlistDict,
+  type PlistDict,
+  PlistReal,
+  type PlistValue,
+  parsePlist,
+  real,
+  serializeXmlPlist
+} from '@signet/kernel'

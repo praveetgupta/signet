@@ -15,7 +15,7 @@ import {
   toBase64,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const KEY_BYTES = 32
 const NONCE_BYTES = 12

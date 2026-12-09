@@ -7,7 +7,7 @@ import { createMemorySecretStore } from '@desktop/main/adapters/memory-secret-st
 import { createNodeUsbmuxTransport } from '@desktop/main/adapters/usbmux-transport.ts'
 import type { DeviceProbe } from '@desktop/probes/device/context.ts'
 import { createProbeLogger } from '@desktop/probes/shared/logger.ts'
-import { createDeviceManager } from '@ipaforge/device'
+import { createDeviceManager } from '@signet/device'
 
 const STAGING = 'PublicStaging'
 const KIB = 1024

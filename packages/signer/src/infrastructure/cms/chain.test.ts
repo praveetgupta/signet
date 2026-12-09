@@ -1,12 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 
-import {
-  ErrorCode,
-  fromBase64,
-  toBase64,
-  toHex,
-  utf8Encode
-} from '@ipaforge/kernel'
 import { rejection } from '@signer/__tests__/errors.ts'
 import {
   createCertificate,
@@ -19,6 +12,13 @@ import {
   expiringAppleCertificates,
   resolveChain
 } from '@signer/infrastructure/cms/chain.ts'
+import {
+  ErrorCode,
+  fromBase64,
+  toBase64,
+  toHex,
+  utf8Encode
+} from '@signet/kernel'
 
 const URL_INTERMEDIATE = 'http://certs.example.test/intermediate.der'
 

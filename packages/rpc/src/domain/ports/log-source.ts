@@ -1,4 +1,4 @@
-import type { LogBuffer, LogLevelControl } from '@ipaforge/kernel'
+import type { LogBuffer, LogLevelControl } from '@signet/kernel'
 
 /** The host's log buffer and the level its loggers record at, served to the log viewer. */
 export type LogSource = {

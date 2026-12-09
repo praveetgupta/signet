@@ -2,7 +2,7 @@
 import { hmac } from '@noble/hashes/hmac.js'
 import { sha256 } from '@noble/hashes/sha2.js'
 
-import { concatBytes, utf8Encode } from '@ipaforge/kernel'
+import { concatBytes, utf8Encode } from '@signet/kernel'
 
 export const prf = (
   secret: Uint8Array,

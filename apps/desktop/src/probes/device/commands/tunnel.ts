@@ -14,7 +14,7 @@ import {
   type TcpStats,
   XpcUuid,
   type XpcValue
-} from '@ipaforge/device'
+} from '@signet/device'
 
 const STAGING = 'PublicStaging'
 const MIB = 1024 * 1024

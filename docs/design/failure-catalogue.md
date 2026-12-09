@@ -67,7 +67,7 @@
 | 9401 | App ID taken by another team |
 | HTTP 403 listTeams | Account not eligible |
 
-### Device / installd / lockdown (handled in `@ipaforge/device`)
+### Device / installd / lockdown (handled in `@signet/device`)
 | Code | ErrorCode |
 |---|---|
 | `0xe8008015` profile not found | `device.profile_not_found` |

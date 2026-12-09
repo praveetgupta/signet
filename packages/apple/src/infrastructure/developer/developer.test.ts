@@ -22,7 +22,7 @@ import {
   type PlistDict,
   parsePlist,
   serializeXmlPlist
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const anisette: AnisetteData = {
   headers: {

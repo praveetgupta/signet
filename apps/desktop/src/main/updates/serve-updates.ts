@@ -3,7 +3,7 @@
 import { messagePortTransport } from '@desktop/main/rpc/message-port-transport.ts'
 import type { ChannelPair, RendererContents } from '@desktop/main/rpc/types.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
-import { serveUpdates, type UpdateSource } from '@ipaforge/rpc'
+import { serveUpdates, type UpdateSource } from '@signet/rpc'
 
 export const serveUpdateState = <P>(
   contents: RendererContents<P>,

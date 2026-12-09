@@ -1,7 +1,6 @@
 // The runs the UI started, by the id it chose: each run's events and outcome go back over the channel, and answers,
 // declines and cancels reach its handle. A run is forgotten when it ends.
-import type { RunHandle } from '@ipaforge/installer'
-import { compact, toSignetError } from '@ipaforge/kernel'
+
 import type {
   ActiveRun,
   RunRegistry,
@@ -11,6 +10,8 @@ import type {
 import { wireEvent, wireResult } from '@rpc/application/server/wire-run.ts'
 import { runIdInUse, unknownReference } from '@rpc/domain/errors.ts'
 import type { Command } from '@rpc/domain/protocol/types.ts'
+import type { RunHandle } from '@signet/installer'
+import { compact, toSignetError } from '@signet/kernel'
 
 export const createRunRegistry = ({
   startCommand,

@@ -1,5 +1,5 @@
 // Development only: `?update=<phase>` shows the update screen in a browser, as the desktop app would on launch.
-import type { UpdateSource, UpdateState } from '@ipaforge/rpc'
+import type { UpdateSource, UpdateState } from '@signet/rpc'
 import { createFixedUpdateSource } from '@ui/services/updates/fixed-update-source.ts'
 
 const NEXT = '0.1.0-alpha.99'

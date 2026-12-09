@@ -13,8 +13,8 @@ import {
   required,
   updateJob
 } from '@installer/steps/app-job.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
-import { assertCompatible } from '@ipaforge/signer'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
+import { assertCompatible } from '@signet/signer'
 
 export const inspectStep = (
   runtime: FlowRuntime,

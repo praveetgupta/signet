@@ -1,4 +1,4 @@
-import type { PlistDict, PlistValue } from '@ipaforge/kernel'
+import type { PlistDict, PlistValue } from '@signet/kernel'
 
 export type BundleKind = 'app' | 'appex' | 'framework' | 'watch-app' | 'xctest'
 

@@ -40,6 +40,6 @@
 Open a pull request that edits **both** `sources.json` and the built-in copy. CI validates the schema and checks that the two match. Check a change locally with:
 
 ```bash
-pnpm --filter @ipaforge/desktop catalog-probe                      # resolve every app and channel
-pnpm --filter @ipaforge/desktop catalog-probe download sidestore stable
+pnpm --filter @signet/desktop catalog-probe                      # resolve every app and channel
+pnpm --filter @signet/desktop catalog-probe download sidestore stable
 ```

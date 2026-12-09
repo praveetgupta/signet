@@ -4,7 +4,7 @@ import { z } from 'zod'
 
 import type { SourceStore } from '@catalog/domain/ports/source-store.ts'
 import type { SourceContent } from '@catalog/domain/types.ts'
-import { utf8Decode, utf8Encode } from '@ipaforge/kernel'
+import { utf8Decode, utf8Encode } from '@signet/kernel'
 
 const STATE_KEY = 'sources'
 const copyKey = (id: string) => `source/${id}`

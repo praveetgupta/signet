@@ -9,7 +9,7 @@ import {
   isPlistDict,
   type PlistValue,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const deviceInfoSchema = z.looseObject({
   UniqueDeviceID: z.string(),

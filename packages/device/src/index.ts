@@ -1,4 +1,4 @@
-// Public API of @ipaforge/device: talks to iPhones and iPads through the system usbmuxd, straight over Wi-Fi, and
+// Public API of @signet/device: talks to iPhones and iPads through the system usbmuxd, straight over Wi-Fi, and
 // through the iOS 17.4+ device tunnel.
 
 export { assertCanRunSideloadedApps } from '@device/application/checks.ts'

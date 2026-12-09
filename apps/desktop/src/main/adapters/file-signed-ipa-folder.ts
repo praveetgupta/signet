@@ -4,7 +4,7 @@
 import { open, rename, rm } from 'node:fs/promises'
 import { basename, extname, join } from 'node:path'
 
-import type { SignedIpaFolder } from '@ipaforge/installer'
+import type { SignedIpaFolder } from '@signet/installer'
 
 const PARTIAL = '.part'
 const MAX_TRIES = 100

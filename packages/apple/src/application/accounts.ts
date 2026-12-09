@@ -22,7 +22,7 @@ import {
   SignetError,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const sessionKey = (id: string) => `apple/session/${id}`
 const passwordKey = (id: string) => `apple/password/${id}`

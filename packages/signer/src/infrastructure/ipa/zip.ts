@@ -7,7 +7,7 @@ import {
   ErrorCode,
   type FileSource,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 let configured = false
 export const ensureConfigured = (): void => {

@@ -25,7 +25,7 @@ import { LockdownErrorName } from '@device/infrastructure/lockdown/constants.ts'
 import { toDeviceInfo } from '@device/infrastructure/lockdown/device-info.ts'
 import { isLockdownError } from '@device/infrastructure/lockdown/errors.ts'
 import type { LockdownClient } from '@device/infrastructure/lockdown/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const isInvalidPairing = (error: unknown): boolean =>
   error instanceof SignetError && error.code === ErrorCode.InvalidPairRecord

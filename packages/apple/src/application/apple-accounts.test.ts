@@ -9,7 +9,7 @@ import {
   ErrorCode,
   type LogRecord,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const ID = 'someone@example.com'
 const PASSWORD = 'test-password'

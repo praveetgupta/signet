@@ -6,7 +6,7 @@ import { createServer, type Server, type TLSSocket } from 'node:tls'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { connectTcp } from '@desktop/main/adapters/network/tcp-connection.ts'
-import { connectTlsPsk } from '@ipaforge/device'
+import { connectTlsPsk } from '@signet/device'
 
 const PSK = new Uint8Array(32).fill(7)
 

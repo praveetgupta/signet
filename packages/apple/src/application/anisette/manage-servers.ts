@@ -15,7 +15,7 @@ import type {
 import { validateServerUrl } from '@apple/domain/anisette.ts'
 import type { AnisetteServer } from '@apple/domain/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const MAX_NAME_LENGTH = 80
 

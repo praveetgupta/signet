@@ -2,7 +2,7 @@
 // value is split into consecutive records of the same type; reading joins them again.
 import { TLV_FRAGMENT_BYTES } from '@device/domain/remote-pairing/constants.ts'
 import type { TlvEntry, TlvMap } from '@device/domain/remote-pairing/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const fragmentsOf = ([type, value]: TlvEntry): number[] => {
   if (value.byteLength === 0) return [type, 0]

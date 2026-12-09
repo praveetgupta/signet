@@ -16,7 +16,7 @@ import {
   toCertificates,
   toSubmittedCertificate
 } from '@apple/infrastructure/developer/parse.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const isIosCertificate = (certificate: DevelopmentCertificate): boolean =>
   certificate.platform === undefined ||

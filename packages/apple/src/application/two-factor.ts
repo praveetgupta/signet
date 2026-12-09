@@ -43,7 +43,7 @@ import {
   SignetError,
   toBase64,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export type {
   TrustedPhone,

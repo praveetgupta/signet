@@ -3,11 +3,11 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode, parseBinaryPlist, utf8Encode } from '@ipaforge/kernel'
 import { thrownCode } from '@signer/__tests__/errors.ts'
 import { readFixture } from '@signer/__tests__/fixtures.ts'
 import { DEFAULT_SIGNER_LIMITS } from '@signer/domain/config.ts'
 import { findSegment, parseMachO } from '@signer/domain/macho/parse.ts'
+import { ErrorCode, parseBinaryPlist, utf8Encode } from '@signet/kernel'
 
 const MAX_FAT_ARCHES = DEFAULT_SIGNER_LIMITS.machO.maxFatArches
 

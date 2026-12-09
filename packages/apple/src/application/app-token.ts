@@ -24,7 +24,7 @@ import {
   SignetError,
   toSignetError,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export const XCODE_APP = 'com.apple.gs.xcode.auth'
 

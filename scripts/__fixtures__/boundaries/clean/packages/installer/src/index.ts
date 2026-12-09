@@ -1,4 +1,4 @@
-import type { Logger } from "@ipaforge/kernel";
-export * from "@ipaforge/signer";
-export const load = () => import("@ipaforge/kernel");
+import type { Logger } from "@signet/kernel";
+export * from "@signet/signer";
+export const load = () => import("@signet/kernel");
 export type { Logger };

@@ -1,11 +1,5 @@
 // Read-only look at an .ipa: what must be provisioned, and every failure knowable before any Apple call.
-import {
-  compact,
-  ErrorCode,
-  type FileSource,
-  SignetError,
-  toSignetError
-} from '@ipaforge/kernel'
+
 import { embeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
 import { resolveDeps } from '@signer/deps.ts'
 import { discoverBundles } from '@signer/domain/bundle/discover.ts'
@@ -27,6 +21,13 @@ import type { IpaInspection } from '@signer/domain/sideload/types.ts'
 import type { Overrides, SignerLimits } from '@signer/domain/types.ts'
 import { readIpa } from '@signer/infrastructure/ipa/index.ts'
 import type { SignerDeps } from '@signer/types.ts'
+import {
+  compact,
+  ErrorCode,
+  type FileSource,
+  SignetError,
+  toSignetError
+} from '@signet/kernel'
 
 export type InspectIpaOptions = {
   readonly signal?: AbortSignal

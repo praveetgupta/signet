@@ -33,12 +33,7 @@ import type {
   TcpStats,
   TunnelAddresses
 } from '@device/infrastructure/tunnel/types.ts'
-import {
-  ErrorCode,
-  equalBytes,
-  type Logger,
-  SignetError
-} from '@ipaforge/kernel'
+import { ErrorCode, equalBytes, type Logger, SignetError } from '@signet/kernel'
 
 /** The smallest window shift that lets the window field cover `bytes` (RFC 7323 §2.3). */
 export const windowShiftFor = (bytes: number): number => {

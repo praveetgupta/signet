@@ -1,4 +1,4 @@
-import { compact } from '@ipaforge/kernel'
+import { compact } from '@signet/kernel'
 import type { RefreshPlan } from '@ui/features/apps/types.ts'
 import { adoptSource } from '@ui/features/apps/utils/adopt-source.ts'
 import type {

@@ -14,8 +14,8 @@ import {
   type RefreshAppsInput,
   type RunEvent,
   type RunHandle
-} from '@ipaforge/installer'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+} from '@signet/installer'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 export type FakeState = {
   readonly apps: readonly AppSource[]

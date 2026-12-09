@@ -24,9 +24,9 @@ import {
   updateJob
 } from '@installer/steps/app-job.ts'
 import { SIGNED_PREFIX } from '@installer/steps/constants.ts'
-import type { CertificateIdentity } from '@ipaforge/apple'
-import { compact } from '@ipaforge/kernel'
-import type { BundleAdditions } from '@ipaforge/signer'
+import type { CertificateIdentity } from '@signet/apple'
+import { compact } from '@signet/kernel'
+import type { BundleAdditions } from '@signet/signer'
 
 const certificateAdditions = (
   job: AppJob,

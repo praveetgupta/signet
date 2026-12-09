@@ -3,7 +3,7 @@ import {
   type DeviceProbe,
   printPairingProgress
 } from '@desktop/probes/device/context.ts'
-import type { PairMethod } from '@ipaforge/device'
+import type { PairMethod } from '@signet/device'
 
 export const listCommand =
   ({ manager, show }: DeviceProbe) =>

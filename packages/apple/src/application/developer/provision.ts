@@ -24,7 +24,7 @@ import type {
   DevicePlatform,
   Team
 } from '@apple/domain/types.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 /** Counts the requests to Apple and reports each one done, within its task and overall. */
 const progressCounter = (

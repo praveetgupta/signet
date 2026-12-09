@@ -54,7 +54,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @ipaforge/desktop build
+      - run: pnpm --filter @signet/desktop build
 
   # Apple `codesign` is the signer's oracle: fixtures must still match it, and every Apple-verification
   # test (codesign --verify --deep --strict) runs here, plus the real SideStore end-to-end signing.
@@ -77,7 +77,7 @@ jobs:
       - name: Fixtures still match this codesign (toolchain drift check)
         run: fixtures/signer/generate.sh --check
       - name: Signer tests incl. Apple verification
-        run: pnpm vitest run --project @ipaforge/signer
+        run: pnpm vitest run --project @signet/signer
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/e2e
@@ -85,7 +85,7 @@ jobs:
       - name: SideStore end to end
         run: pnpm vitest run packages/signer/src/application/sign-ipa.test.ts
         env:
-          IPAFORGE_E2E: "1"
+          SIGNET_E2E: "1"
 
   # Layout and accessibility tests in a real Chromium (cut-off translations, text out of its box, WCAG), in
   # Playwright's image, so fonts match those the website's screenshots are made with.

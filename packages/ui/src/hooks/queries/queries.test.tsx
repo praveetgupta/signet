@@ -1,7 +1,7 @@
 import { waitFor } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import { renderAppHook } from '@ui/__tests__/hook-wrapper.tsx'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useAccounts } from '@ui/hooks/queries/use-accounts.ts'

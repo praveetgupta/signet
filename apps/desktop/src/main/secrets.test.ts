@@ -10,7 +10,7 @@ import {
   safeStorageKey
 } from '@desktop/main/adapters/secrets/safe-storage-key.ts'
 import { createDesktopSecrets } from '@desktop/main/secrets.ts'
-import { silentLogger, utf8Decode, utf8Encode } from '@ipaforge/kernel'
+import { silentLogger, utf8Decode, utf8Encode } from '@signet/kernel'
 
 const dirs: string[] = []
 const tempDir = async () => {

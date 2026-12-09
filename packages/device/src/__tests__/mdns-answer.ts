@@ -5,7 +5,7 @@ import {
   RecordType,
   WIFI_LOCKDOWN_SERVICE
 } from '@device/infrastructure/mdns/constants.ts'
-import { ByteWriter, utf8Encode } from '@ipaforge/kernel'
+import { ByteWriter, utf8Encode } from '@signet/kernel'
 
 type RecordSpec = {
   readonly name: string

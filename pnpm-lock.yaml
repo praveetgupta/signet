@@ -183,7 +183,7 @@ importers:
       '@formatjs/icu-messageformat-parser':
         specifier: 3.5.18
         version: 3.5.18
-      '@ipaforge/tooling-eslint':
+      '@signet/tooling-eslint':
         specifier: workspace:*
         version: link:tooling/eslint
       '@types/node':
@@ -210,28 +210,28 @@ importers:
 
   apps/desktop:
     devDependencies:
-      '@ipaforge/apple':
+      '@signet/apple':
         specifier: workspace:*
         version: link:../../packages/apple
-      '@ipaforge/catalog':
+      '@signet/catalog':
         specifier: workspace:*
         version: link:../../packages/catalog
-      '@ipaforge/device':
+      '@signet/device':
         specifier: workspace:*
         version: link:../../packages/device
-      '@ipaforge/installer':
+      '@signet/installer':
         specifier: workspace:*
         version: link:../../packages/installer
-      '@ipaforge/kernel':
+      '@signet/kernel':
         specifier: workspace:*
         version: link:../../packages/kernel
-      '@ipaforge/rpc':
+      '@signet/rpc':
         specifier: workspace:*
         version: link:../../packages/rpc
-      '@ipaforge/signer':
+      '@signet/signer':
         specifier: workspace:*
         version: link:../../packages/signer
-      '@ipaforge/ui':
+      '@signet/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tailwindcss/vite':
@@ -276,7 +276,7 @@ importers:
 
   packages/apple:
     dependencies:
-      '@ipaforge/kernel':
+      '@signet/kernel':
         specifier: workspace:*
         version: link:../kernel
       asn1js:
@@ -291,7 +291,7 @@ importers:
 
   packages/catalog:
     dependencies:
-      '@ipaforge/kernel':
+      '@signet/kernel':
         specifier: workspace:*
         version: link:../kernel
       '@noble/hashes':
@@ -303,7 +303,7 @@ importers:
 
   packages/device:
     dependencies:
-      '@ipaforge/kernel':
+      '@signet/kernel':
         specifier: workspace:*
         version: link:../kernel
       '@noble/ciphers':
@@ -327,19 +327,19 @@ importers:
 
   packages/installer:
     dependencies:
-      '@ipaforge/apple':
+      '@signet/apple':
         specifier: workspace:*
         version: link:../apple
-      '@ipaforge/catalog':
+      '@signet/catalog':
         specifier: workspace:*
         version: link:../catalog
-      '@ipaforge/device':
+      '@signet/device':
         specifier: workspace:*
         version: link:../device
-      '@ipaforge/kernel':
+      '@signet/kernel':
         specifier: workspace:*
         version: link:../kernel
-      '@ipaforge/signer':
+      '@signet/signer':
         specifier: workspace:*
         version: link:../signer
       zod:
@@ -350,10 +350,10 @@ importers:
 
   packages/rpc:
     dependencies:
-      '@ipaforge/installer':
+      '@signet/installer':
         specifier: workspace:*
         version: link:../installer
-      '@ipaforge/kernel':
+      '@signet/kernel':
         specifier: workspace:*
         version: link:../kernel
       zod:
@@ -362,7 +362,7 @@ importers:
 
   packages/signer:
     dependencies:
-      '@ipaforge/kernel':
+      '@signet/kernel':
         specifier: workspace:*
         version: link:../kernel
       '@noble/hashes':
@@ -398,10 +398,10 @@ importers:
       '@internationalized/date':
         specifier: 3.12.4
         version: 3.12.4
-      '@ipaforge/kernel':
+      '@signet/kernel':
         specifier: workspace:*
         version: link:../kernel
-      '@ipaforge/rpc':
+      '@signet/rpc':
         specifier: workspace:*
         version: link:../rpc
       '@react-aria/ssr':

@@ -21,13 +21,13 @@ import {
 } from '@installer/steps/app-job.ts'
 import { PERCENT } from '@installer/steps/constants.ts'
 import { signToScratch } from '@installer/steps/sign.ts'
-import type { DeviceHandle, InstallStage } from '@ipaforge/device'
+import type { DeviceHandle, InstallStage } from '@signet/device'
 import {
   compact,
   ErrorCode,
   type FileSource,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const hasCode = (error: unknown, code: ErrorCode): error is SignetError =>
   error instanceof SignetError && error.code === code

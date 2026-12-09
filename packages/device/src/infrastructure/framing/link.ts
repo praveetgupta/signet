@@ -3,7 +3,7 @@ import {
   createStreamReader,
   type StreamReader
 } from '@device/infrastructure/framing/stream-reader.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** A connection plus its read buffer. Protocols that switch framing mid-stream (house_arrest → AFC) share it. */
 export type Link = {

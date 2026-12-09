@@ -1,7 +1,7 @@
 import { Alert, Button, Modal } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import { useSignOut } from '@ui/hooks/queries/use-sign-out.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
 import type { Account } from '@ui/services/engine/types.ts'

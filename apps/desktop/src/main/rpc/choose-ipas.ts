@@ -4,7 +4,7 @@ import { stat } from 'node:fs/promises'
 import { basename } from 'node:path'
 
 import type { ChooseIpasDeps } from '@desktop/main/rpc/types.ts'
-import type { ChooseIpas } from '@ipaforge/rpc'
+import type { ChooseIpas } from '@signet/rpc'
 
 // The file type's name is the same in every language: this process doesn't know the user's.
 const IPA_FILTER = { name: 'IPA', extensions: ['ipa'] }

@@ -3,8 +3,8 @@
 // with both paired (the Vision Pro off the network, its Developer Mode off), `tv-updated` with the TV refusing its
 // pairing (as after a tvOS update), `pairing-backoff` makes the TV wait after one wrong code, and
 // `pairing-screen-closed` closes its screen while the code is asked.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
-import { PromptKind, StepLabel } from '@ipaforge/rpc'
+import { ErrorCode, SignetError } from '@signet/kernel'
+import { PromptKind, StepLabel } from '@signet/rpc'
 import {
   FAKE_PAIRING_CODE,
   fakeCodePaired,

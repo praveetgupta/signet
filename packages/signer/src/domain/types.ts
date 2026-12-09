@@ -1,5 +1,5 @@
-import type { PlistLimits } from '@ipaforge/kernel'
 import type { HashAlgorithm } from '@signer/domain/ports/types.ts'
+import type { PlistLimits } from '@signet/kernel'
 
 export type MachOLimits = {
   /** Maximum slices in a universal binary (real files have at most a handful). */

@@ -40,7 +40,7 @@ import type {
   SignInState
 } from '@installer/flows/types.ts'
 import type { InstallerDepsInput } from '@installer/types.ts'
-import { ErrorCode, SignetError, toSignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toSignetError } from '@signet/kernel'
 
 export type Engine = EngineQueries & {
   installSideStore(

@@ -8,9 +8,9 @@ import { createFileDownloadStore } from '@desktop/main/adapters/file-download-st
 import { portPair } from '@desktop/main/rpc/__tests__/port-pair.ts'
 import { messagePortTransport } from '@desktop/main/rpc/message-port-transport.ts'
 import { createIpaResolver } from '@desktop/main/rpc/resolve-ipa.ts'
-import type { Engine } from '@ipaforge/installer'
-import { ErrorCode, type HttpClient } from '@ipaforge/kernel'
-import { createEngineClient, createRpcServer } from '@ipaforge/rpc'
+import type { Engine } from '@signet/installer'
+import { ErrorCode, type HttpClient } from '@signet/kernel'
+import { createEngineClient, createRpcServer } from '@signet/rpc'
 
 const dirs: string[] = []
 const tempDir = async () => {

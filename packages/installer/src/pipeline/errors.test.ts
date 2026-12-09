@@ -5,7 +5,7 @@ import {
   isAbort,
   isTransient
 } from '@installer/pipeline/errors.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 describe('pipeline errors', () => {
   it('treats only catalogued network and device errors as transient', () => {

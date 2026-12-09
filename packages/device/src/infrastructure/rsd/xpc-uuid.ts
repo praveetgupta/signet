@@ -1,5 +1,5 @@
 import { XPC_UUID_BYTES } from '@device/infrastructure/rsd/constants.ts'
-import { ErrorCode, SignetError, toHex } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toHex } from '@signet/kernel'
 
 /** An XPC UUID: 16 raw bytes, told apart from data (`Uint8Array`) by its class. */
 export class XpcUuid {

@@ -1,6 +1,6 @@
 // What a refused local network send looks like: macOS answers with "no route to host" (or "operation not
 // permitted") when the user hasn't allowed Signet to find devices on the local network.
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const DENIED_CODES = new Set(['EHOSTUNREACH', 'EPERM', 'EACCES'])
 

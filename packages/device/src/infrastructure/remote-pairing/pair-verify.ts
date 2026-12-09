@@ -29,7 +29,7 @@ import {
   SignetError,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export type PairVerifyOptions = {
   readonly record: RemotePairingRecord

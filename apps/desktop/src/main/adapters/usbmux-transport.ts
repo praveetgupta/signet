@@ -11,8 +11,8 @@ import {
   type UsbmuxdEndpoint,
   usbmuxdHint
 } from '@desktop/main/adapters/usbmux/usbmuxd-endpoint.ts'
-import type { DeviceTransport } from '@ipaforge/device'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import type { DeviceTransport } from '@signet/device'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const CONNECT_TIMEOUT_MS = 5000
 

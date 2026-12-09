@@ -1,12 +1,12 @@
 // Maintainer tool: runs the real install flows (the Engine) against a real iPhone/iPad and a real Apple account.
 // Sign in first with `apple-probe signin`; pair the device with `device-probe pair`. Run it in your own terminal:
 //
-//   pnpm --filter @ipaforge/desktop install-probe plan <file.ipa|catalogAppId> [--account <id>] [--team <id>] [--udid <udid>]
+//   pnpm --filter @signet/desktop install-probe plan <file.ipa|catalogAppId> [--account <id>] [--team <id>] [--udid <udid>]
 //       READ-ONLY: the IPA inspection, the new identity, the App ID budget, free-app slots and certificate status
-//   pnpm --filter @ipaforge/desktop install-probe sidestore [--channel stable|nightly] [--livecontainer]
+//   pnpm --filter @signet/desktop install-probe sidestore [--channel stable|nightly] [--livecontainer]
 //       [--account <id>] [--team <id>] [--udid <udid>] --yes
-//   pnpm --filter @ipaforge/desktop install-probe ipa <file.ipa…> [--account <id>] [--team <id>] [--udid <udid>] --yes
-//   pnpm --filter @ipaforge/desktop install-probe pairing [--keep-existing] [--account <id>] [--udid <udid>] --yes
+//   pnpm --filter @signet/desktop install-probe ipa <file.ipa…> [--account <id>] [--team <id>] [--udid <udid>] --yes
+//   pnpm --filter @signet/desktop install-probe pairing [--keep-existing] [--account <id>] [--udid <udid>] --yes
 //
 // The write commands create App IDs, certificates and profiles on Apple's side and install on the device, so they
 // refuse to run without --yes. Prompts (password, 2FA code, team, certificate to revoke, app to remove, sharing the
@@ -24,7 +24,7 @@ import { describeError } from '@desktop/probes/apple/describe-error.ts'
 import { parseInstallProbeArgs } from '@desktop/probes/install/args.ts'
 import { INSTALL_COMMANDS } from '@desktop/probes/install/commands/index.ts'
 import { createInstallProbe } from '@desktop/probes/install/context.ts'
-import { SignetError } from '@ipaforge/kernel'
+import { SignetError } from '@signet/kernel'
 
 const USAGE = `usage: install-probe <command> [options]
   plan <file.ipa|catalogAppId>   read-only preview (identity, App ID budget, free-app slots, certificate)

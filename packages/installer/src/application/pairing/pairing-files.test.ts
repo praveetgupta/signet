@@ -11,7 +11,7 @@ import {
   MARKER_KEY,
   markerFor
 } from '@installer/application/installed/marker.ts'
-import { createDict, ErrorCode, serializeXmlPlist } from '@ipaforge/kernel'
+import { createDict, ErrorCode, serializeXmlPlist } from '@signet/kernel'
 
 const SIDESTORE = `com.SideStore.SideStore.${FREE_TEAM.id}`
 const STIK = `com.stik.stikdebug.${FREE_TEAM.id}`

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode, SignetError, toHex } from '@ipaforge/kernel'
 import { readFixture } from '@signer/__tests__/fixtures.ts'
 import { signedTargets } from '@signer/__tests__/targets.ts'
 import {
@@ -20,6 +19,7 @@ import {
 } from '@signer/domain/macho/allocate.ts'
 import { assembleFat } from '@signer/domain/macho/fat.ts'
 import { parseMachO } from '@signer/domain/macho/parse.ts'
+import { ErrorCode, SignetError, toHex } from '@signet/kernel'
 
 const firstDiff = (a: Uint8Array, b: Uint8Array): number => {
   const n = Math.min(a.length, b.length)

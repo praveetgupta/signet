@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode } from '@ipaforge/kernel'
-import { RecoveryAction, StepLabel } from '@ipaforge/rpc'
+import { ErrorCode } from '@signet/kernel'
+import { RecoveryAction, StepLabel } from '@signet/rpc'
 import { createTestI18n } from '@ui/__tests__/test-i18n.ts'
 import { SOURCE_LANGUAGE } from '@ui/i18n/languages/languages.ts'
 import {

@@ -6,8 +6,8 @@ import {
   connect as tlsConnect
 } from 'node:tls'
 
-import type { TlsCredentials } from '@ipaforge/device'
-import { compact, ErrorCode, equalBytes, SignetError } from '@ipaforge/kernel'
+import type { TlsCredentials } from '@signet/device'
+import { compact, ErrorCode, equalBytes, SignetError } from '@signet/kernel'
 
 /**
  * OpenSSL security level for device TLS. Pair records made by older systems sign certificates with SHA-1,

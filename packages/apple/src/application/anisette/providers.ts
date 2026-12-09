@@ -16,7 +16,7 @@ import {
   provisionV3
 } from '@apple/infrastructure/anisette/v3.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** A rejected state is provisioned again once; a second rejection fails this server. */
 const V3_ATTEMPTS = 2

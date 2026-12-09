@@ -10,8 +10,8 @@ import type {
   TwoFactorChallenge,
   TwoFactorMethod,
   TwoFactorMethods
-} from '@ipaforge/apple'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+} from '@signet/apple'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const offeredMethods = (methods: TwoFactorMethods): TwoFactorMethod[] => [
   ...(methods.trustedDevice ? [{ type: 'trusted_device' as const }] : []),

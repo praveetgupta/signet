@@ -3,7 +3,7 @@
 import { readAltStoreSource } from '@catalog/domain/altstore.ts'
 import type { SourceContent } from '@catalog/domain/types.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { ErrorCode, readBody, SignetError, utf8Decode } from '@ipaforge/kernel'
+import { ErrorCode, readBody, SignetError, utf8Decode } from '@signet/kernel'
 
 const HTTP_OK = 200
 

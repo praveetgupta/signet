@@ -60,7 +60,7 @@ import {
   SignetError,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const LIMITS: FrameLimits = {
   maxMessageBytes: DEFAULT_DEVICE_CONFIG.maxMessageBytes,

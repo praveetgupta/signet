@@ -2,8 +2,8 @@
 // it, and each new entry as a subscription event. Search and filters run in the Engine, next to the buffer.
 import { z } from 'zod'
 
-import { LOG_PAGE_MAX } from '@ipaforge/kernel'
 import { recordSchema } from '@rpc/domain/protocol/common.ts'
+import { LOG_PAGE_MAX } from '@signet/kernel'
 
 const MAX_SEARCH_LENGTH = 200
 const MAX_SCOPES = 32

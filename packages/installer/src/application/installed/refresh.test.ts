@@ -15,10 +15,10 @@ import {
   MARKER_KEY,
   markerFor
 } from '@installer/application/installed/marker.ts'
-import { createDict, ErrorCode, type PlistDict } from '@ipaforge/kernel'
+import { createDict, ErrorCode, type PlistDict } from '@signet/kernel'
 
-vi.mock('@ipaforge/signer', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ipaforge/signer')>()),
+vi.mock('@signet/signer', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@signet/signer')>()),
   exportPkcs12: vi.fn(() => new Uint8Array([0x30]))
 }))
 

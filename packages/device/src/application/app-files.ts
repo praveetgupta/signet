@@ -9,7 +9,7 @@ import type {
 import { shortUdid } from '@device/domain/device.ts'
 import type { AfcClient, AfcStat } from '@device/infrastructure/afc/types.ts'
 import { withClient } from '@device/infrastructure/closeable.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const RETRY_DELAY_MS = 500
 const NS_PER_MS = 1e6

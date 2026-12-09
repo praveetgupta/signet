@@ -8,10 +8,7 @@ import type {
   CertificateStore,
   StoredCertificate
 } from '@installer/application/types.ts'
-import type {
-  CertificateIdentity,
-  DevelopmentCertificate
-} from '@ipaforge/apple'
+import type { CertificateIdentity, DevelopmentCertificate } from '@signet/apple'
 import {
   compact,
   fromBase64,
@@ -20,7 +17,7 @@ import {
   toBase64,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 export const certificateKey = (accountId: string, teamId: string): string =>
   `installer/certificate/${accountId}/${teamId}`

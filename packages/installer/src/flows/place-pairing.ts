@@ -13,12 +13,8 @@ import type { Step, StepContext } from '@installer/pipeline/types.ts'
 import { required } from '@installer/steps/app-job.ts'
 import { devicePreflightStep } from '@installer/steps/device-preflight.ts'
 import { signInStep } from '@installer/steps/sign-in.ts'
-import type {
-  AppFileTarget,
-  DeviceHandle,
-  PairingTarget
-} from '@ipaforge/device'
-import { compact } from '@ipaforge/kernel'
+import type { AppFileTarget, DeviceHandle, PairingTarget } from '@signet/device'
+import { compact } from '@signet/kernel'
 
 export const PLACE_PAIRING = 'placePairing'
 

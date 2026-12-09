@@ -9,11 +9,11 @@ import { createFileSignedIpaFolder } from '@desktop/main/adapters/file-signed-ip
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import { createNodeUsbmuxTransport } from '@desktop/main/adapters/usbmux-transport.ts'
 import { createWebSocketFactory } from '@desktop/main/adapters/web-socket.ts'
-import { createAppleAccounts } from '@ipaforge/apple'
-import { createCatalog } from '@ipaforge/catalog'
-import { createDeviceManager } from '@ipaforge/device'
-import { createEngine, type Engine } from '@ipaforge/installer'
-import { type Logger, type SecretStore, silentLogger } from '@ipaforge/kernel'
+import { createAppleAccounts } from '@signet/apple'
+import { createCatalog } from '@signet/catalog'
+import { createDeviceManager } from '@signet/device'
+import { createEngine, type Engine } from '@signet/installer'
+import { type Logger, type SecretStore, silentLogger } from '@signet/kernel'
 
 export type DesktopEngineOptions = {
   /** Accounts, sessions, certificates and their keys, pair records the OS would not keep. */

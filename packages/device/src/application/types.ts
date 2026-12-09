@@ -9,7 +9,7 @@ import type {
   XpcDictionary
 } from '@device/infrastructure/rsd/types.ts'
 import type { TcpStats } from '@device/infrastructure/tunnel/types.ts'
-import type { PlistValue } from '@ipaforge/kernel'
+import type { PlistValue } from '@signet/kernel'
 
 export type AppFileTarget = {
   readonly bundleId: string

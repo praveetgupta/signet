@@ -1,12 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 
 import {
-  createDict,
-  ErrorCode,
-  type PlistValue,
-  silentLogger
-} from '@ipaforge/kernel'
-import {
   addBundle,
   fileAt,
   fixtureAppTree,
@@ -23,6 +17,12 @@ import { makeProfile } from '@signer/__tests__/profile.ts'
 import { reconcileForSideload } from '@signer/application/reconcile.ts'
 import type { ReconcileOptions } from '@signer/application/types.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
+import {
+  createDict,
+  ErrorCode,
+  type PlistValue,
+  silentLogger
+} from '@signet/kernel'
 
 const now = new Date('2026-10-13T12:00:00Z')
 const TEAM = 'ABCDE12345'

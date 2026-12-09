@@ -7,7 +7,7 @@ import {
 } from '@tanstack/react-router'
 import type { ComponentType } from 'react'
 
-import { compact } from '@ipaforge/kernel'
+import { compact } from '@signet/kernel'
 import { DeviceFeed } from '@ui/components/device-feed.tsx'
 import { AppShell } from '@ui/components/shell/app-shell.tsx'
 import { AccountsPage } from '@ui/features/accounts/accounts-page.tsx'

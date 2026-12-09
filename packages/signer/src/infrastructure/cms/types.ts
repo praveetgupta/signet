@@ -1,7 +1,7 @@
 import type * as pkijs from 'pkijs'
 
-import type { Logger } from '@ipaforge/kernel'
 import type { HashAlgorithm } from '@signer/domain/ports/types.ts'
+import type { Logger } from '@signet/kernel'
 
 /** Downloads a certificate (DER or PEM) from an AIA `caIssuers` URL. Provided by the caller (HttpClient port). */
 export type IssuerFetcher = (

@@ -19,7 +19,7 @@ import { createPairingChannel } from '@device/infrastructure/remote-pairing/chan
 import { createEncryptedChannel } from '@device/infrastructure/remote-pairing/encrypted-channel.ts'
 import { pairVerify } from '@device/infrastructure/remote-pairing/pair-verify.ts'
 import { connectTlsPsk } from '@device/infrastructure/tls-psk/connection.ts'
-import { ErrorCode, SignetError, toBase64 } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toBase64 } from '@signet/kernel'
 
 const listenerSchema = z.object({
   response: z.object({

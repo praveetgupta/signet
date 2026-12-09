@@ -1,7 +1,8 @@
 // Reads `UIDeviceFamily` from an Info.plist: a single integer or an array of them.
-import type { PlistDict, PlistValue } from '@ipaforge/kernel'
+
 import { UI_DEVICE_FAMILY } from '@signer/domain/bundle/info-keys.ts'
 import { DEFAULT_DEVICE_FAMILIES } from '@signer/domain/sideload/compatibility-constants.ts'
+import type { PlistDict, PlistValue } from '@signet/kernel'
 
 /** An integer family, also when a hand-written plist stores it as a string. */
 const familyOf = (value: PlistValue): number | undefined => {

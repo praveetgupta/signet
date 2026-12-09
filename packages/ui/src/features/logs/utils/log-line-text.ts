@@ -1,4 +1,4 @@
-import type { LogEntry } from '@ipaforge/kernel'
+import type { LogEntry } from '@signet/kernel'
 
 const LEVEL_WIDTH = 5
 

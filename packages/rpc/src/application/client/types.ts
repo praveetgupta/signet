@@ -1,10 +1,10 @@
-import type { Logger, SignetError } from '@ipaforge/kernel'
 import type {
   RequestBody,
   WireRunEvent,
   WireRunResult
 } from '@rpc/domain/protocol/types.ts'
 import type { RemoteRunHandle } from '@rpc/domain/types.ts'
+import type { Logger, SignetError } from '@signet/kernel'
 
 export type Waiting = {
   readonly resolve: (value: unknown) => void

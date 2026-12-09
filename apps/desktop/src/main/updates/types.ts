@@ -1,5 +1,5 @@
-import type { Logger } from '@ipaforge/kernel'
-import type { ManualPackage, UpdateSource } from '@ipaforge/rpc'
+import type { Logger } from '@signet/kernel'
+import type { ManualPackage, UpdateSource } from '@signet/rpc'
 
 /** How this copy was installed: one that updates itself (dmg/zip, NSIS, AppImage), or a package that can't. */
 export type InstallKind = 'self' | ManualPackage

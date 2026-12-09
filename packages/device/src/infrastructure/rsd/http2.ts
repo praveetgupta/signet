@@ -12,7 +12,7 @@ import {
   ErrorCode,
   SignetError,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const STREAM_ID_MASK = 0x7f_ff_ff_ff
 

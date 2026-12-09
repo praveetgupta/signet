@@ -1,4 +1,4 @@
-# Installers for the alpha: `pnpm --filter @ipaforge/desktop dist` on each system (CI: .github/workflows/release.yml).
+# Installers for the alpha: `pnpm --filter @signet/desktop dist` on each system (CI: .github/workflows/release.yml).
 # Everything the app runs is bundled into out/ by electron-vite, so no node_modules are packaged.
 # macOS: ad-hoc signed here, then re-signed in the release workflow with Signet's self-signed certificate
 # (build/after-sign.mjs), so the keychain recognises every version. Not notarised: Gatekeeper asks on first open.
@@ -74,7 +74,7 @@ nsis:
   createDesktopShortcut: true
 
 linux:
-  # The package name (@ipaforge/desktop) can't be a file name.
+  # The package name (@signet/desktop) can't be a file name.
   executableName: signet
   icon: build/icon.png
   category: Development

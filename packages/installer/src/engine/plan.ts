@@ -18,13 +18,13 @@ import type {
 } from '@installer/engine/types.ts'
 import { findSideStoreTarget } from '@installer/sidestore/target.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import type { DeveloperServices, Team } from '@ipaforge/apple'
-import { compact, type FileSource } from '@ipaforge/kernel'
+import type { DeveloperServices, Team } from '@signet/apple'
+import { compact, type FileSource } from '@signet/kernel'
 import {
   checkCompatibility,
   planSideloadIdentity,
   type TargetDevice
-} from '@ipaforge/signer'
+} from '@signet/signer'
 
 const sourceFile = async (
   deps: InstallerDeps,

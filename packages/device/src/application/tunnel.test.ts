@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import { createRig } from '@device/__tests__/setup.ts'
 import { CORE_DEVICE_PROXY_SERVICE, Service } from '@device/domain/constants.ts'
-import { bytesFileSource, ErrorCode, utf8Encode } from '@ipaforge/kernel'
+import { bytesFileSource, ErrorCode, utf8Encode } from '@signet/kernel'
 
 const AFC_SHIM = 'com.apple.afc.shim.remote'
 const INSTALL_SHIM = 'com.apple.mobile.installation_proxy.shim.remote'

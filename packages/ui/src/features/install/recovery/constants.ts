@@ -1,4 +1,4 @@
-import { RecoveryAction as R } from '@ipaforge/rpc'
+import { RecoveryAction as R } from '@signet/rpc'
 import type { Fix } from '@ui/features/install/recovery/types.ts'
 
 /** Where problems are reported: Report the problem opens a new issue here, filled in. */

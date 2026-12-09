@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
 
+import { createFakeEngine } from '@rpc/__tests__/fake-engine.ts'
+import { createEngineClient } from '@rpc/application/client.ts'
+import { createRpcServer } from '@rpc/application/server.ts'
+import { createMemoryTransportPair } from '@rpc/infrastructure/memory-transport.ts'
 import {
   bytesFileSource,
   createLogBuffer,
@@ -8,11 +12,7 @@ import {
   ErrorCode,
   type LogEntry,
   type LogRecord
-} from '@ipaforge/kernel'
-import { createFakeEngine } from '@rpc/__tests__/fake-engine.ts'
-import { createEngineClient } from '@rpc/application/client.ts'
-import { createRpcServer } from '@rpc/application/server.ts'
-import { createMemoryTransportPair } from '@rpc/infrastructure/memory-transport.ts'
+} from '@signet/kernel'
 
 const resolveIpa = async () => bytesFileSource('app.ipa', new Uint8Array())
 

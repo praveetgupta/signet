@@ -19,7 +19,7 @@ import { pipeline } from '@installer/pipeline/pipeline.ts'
 import { devicePreflightStep } from '@installer/steps/device-preflight.ts'
 import { installedPairingStep } from '@installer/steps/installed-pairing.ts'
 import { rememberTeamStep } from '@installer/steps/remember-team.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 export type InstallAppsInput = {
   readonly udid: string

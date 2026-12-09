@@ -22,12 +22,7 @@ import {
 } from '@device/infrastructure/pairing/certificates.ts'
 import { preferUsb } from '@device/infrastructure/usbmux/client.ts'
 import { toNetworkPort } from '@device/infrastructure/usbmux/protocol.ts'
-import {
-  createDict,
-  ErrorCode,
-  SignetError,
-  utf8Encode
-} from '@ipaforge/kernel'
+import { createDict, ErrorCode, SignetError, utf8Encode } from '@signet/kernel'
 
 const LIMITS = {
   maxMessageBytes: DEFAULT_DEVICE_CONFIG.maxMessageBytes,

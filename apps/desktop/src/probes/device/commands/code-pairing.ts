@@ -5,7 +5,7 @@
 import { createInterface } from 'node:readline/promises'
 
 import type { DeviceProbe } from '@desktop/probes/device/context.ts'
-import type { PairableDevice } from '@ipaforge/device'
+import type { PairableDevice } from '@signet/device'
 
 const SEARCH_MS = 10_000
 

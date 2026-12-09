@@ -1,5 +1,5 @@
 // Concrete keychain access groups for a re-provisioned executable (signer-spec §8.2).
-import { type PlistDict, stringAt } from '@ipaforge/kernel'
+
 import { stringsOf } from '@signer/domain/dict.ts'
 import {
   APP_IDENTIFIER_PREFIX_VARIABLE,
@@ -11,6 +11,7 @@ import {
   isWildcard,
   matchesPattern
 } from '@signer/domain/entitlements/pattern.ts'
+import { type PlistDict, stringAt } from '@signet/kernel'
 
 export type KeychainGroups = {
   /** The groups to sign with. */

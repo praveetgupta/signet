@@ -14,7 +14,7 @@ import {
   retry,
   SignetError,
   utf8DecodeLenient
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 /** Bytes of an unexpected response body kept in the error, for diagnosis. */
 const ERROR_BODY_PREVIEW_BYTES = 512

@@ -1,7 +1,7 @@
 import { Button, Modal } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
-import type { SignetError } from '@ipaforge/kernel'
+import type { SignetError } from '@signet/kernel'
 import { NoticeBox } from '@ui/features/devices/components/notice-box.tsx'
 import { PairHeader } from '@ui/features/devices/pair/components/pair-header.tsx'
 import { errorBodyKey, errorTitleKey } from '@ui/i18n/required-keys.ts'

@@ -8,7 +8,7 @@ import {
   LockdownDomain
 } from '@device/domain/constants.ts'
 import { parseVersion } from '@device/domain/device.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /**
  * Classifies the AMFI `DeveloperModeStatus` value for a device's OS version. tvOS has no Developer Mode (pairing

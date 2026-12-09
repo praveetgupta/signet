@@ -16,7 +16,7 @@ import { GsaCode } from '@apple/domain/constants.ts'
 import { normalizeAppleId } from '@apple/domain/session.ts'
 import type { AppleSession, SecondFactorRequest } from '@apple/domain/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const isAnisetteNotProvisioned = (error: unknown): boolean =>
   error instanceof SignetError &&

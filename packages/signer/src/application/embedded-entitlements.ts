@@ -1,4 +1,3 @@
-import { isPlistDict, parseXmlPlist } from '@ipaforge/kernel'
 import type { EntitlementsInput } from '@signer/application/types.ts'
 import {
   CSSLOT_ENTITLEMENTS,
@@ -8,6 +7,7 @@ import {
 import { DEFAULT_SIGNER_LIMITS } from '@signer/domain/config.ts'
 import { parseMachO } from '@signer/domain/macho/parse.ts'
 import type { SignerLimits } from '@signer/domain/types.ts'
+import { isPlistDict, parseXmlPlist } from '@signet/kernel'
 
 /**
  * Entitlements currently embedded in a signed executable (slot 5): the exact plist bytes and the

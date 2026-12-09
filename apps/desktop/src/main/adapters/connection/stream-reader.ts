@@ -5,7 +5,7 @@ import type {
   StreamReader,
   Waiter
 } from '@desktop/main/adapters/connection/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** Turns 'data'/'end'/'error' events into pull-based reads, with backpressure via pause/resume. */
 export const attachReader = (stream: Stream): StreamReader => {

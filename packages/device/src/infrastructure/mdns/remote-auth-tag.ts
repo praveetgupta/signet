@@ -3,7 +3,7 @@
 // identifier being the advert's own (it changes now and then). Only a computer paired with the device can tell it's
 // that device.
 import { sipHash24 } from '@device/domain/remote-pairing/siphash.ts'
-import { fromBase64, utf8Encode } from '@ipaforge/kernel'
+import { fromBase64, utf8Encode } from '@signet/kernel'
 
 /** The tag is 6 bytes; any other length is refused, so a short forged one can't match. */
 export const REMOTE_AUTH_TAG_BYTES = 6

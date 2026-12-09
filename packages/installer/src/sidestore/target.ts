@@ -5,7 +5,7 @@ import {
   SIDESTORE_BUNDLE_ID,
   SIDESTORE_FRAMEWORK_NAME
 } from '@installer/sidestore/constants.ts'
-import type { CodeBundle } from '@ipaforge/signer'
+import type { CodeBundle } from '@signet/signer'
 
 const isDirectFramework = (bundle: CodeBundle): boolean =>
   bundle.kind === 'framework' &&

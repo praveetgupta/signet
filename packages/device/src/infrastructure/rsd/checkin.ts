@@ -17,7 +17,7 @@ import {
   ErrorCode,
   type PlistDict,
   SignetError
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 /** Checks that `reply` is the expected `Request` echo, and turns an `Error` into `device.service_unavailable`. */
 const expectReply = (

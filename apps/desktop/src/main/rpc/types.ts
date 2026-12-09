@@ -1,11 +1,11 @@
-import type { Engine } from '@ipaforge/installer'
-import type { Logger } from '@ipaforge/kernel'
+import type { Engine } from '@signet/installer'
+import type { Logger } from '@signet/kernel'
 import type {
   ChooseIpas,
   ChooseSaveFolder,
   LogSource,
   ResolveIpa
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 
 export type MessageListener = (event: { readonly data: unknown }) => void
 

@@ -1,7 +1,7 @@
 // Electron renderer: a sandboxed browser context. It waits for the rpc and update MessagePorts the preload forwards,
 // connects an EngineClient to the Engine in the main process and follows the updater over them, then mounts the UI
 // with the browser services.
-import '@ipaforge/ui/styles.css'
+import '@signet/ui/styles.css'
 
 import { createHashHistory } from '@tanstack/react-router'
 import { StrictMode } from 'react'
@@ -17,9 +17,9 @@ import {
   type FilePaths
 } from '@desktop/shared/file-paths.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
-import type { LogLevel } from '@ipaforge/kernel'
-import { createEngineClient, createUpdateClient } from '@ipaforge/rpc'
-import { App, createBrowserServices, prepareLanguage } from '@ipaforge/ui'
+import type { LogLevel } from '@signet/kernel'
+import { createEngineClient, createUpdateClient } from '@signet/rpc'
+import { App, createBrowserServices, prepareLanguage } from '@signet/ui'
 
 const ROOT_ELEMENT_ID = 'root'
 /** Verbose while developing, quieter in a production build. */

@@ -2,7 +2,7 @@ import { join } from 'node:path'
 
 import { app, BrowserWindow, type WebContents } from 'electron'
 
-import type { Logger } from '@ipaforge/kernel'
+import type { Logger } from '@signet/kernel'
 
 const WINDOW_WIDTH = 1200
 const WINDOW_HEIGHT = 800

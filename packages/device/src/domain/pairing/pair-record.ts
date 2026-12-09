@@ -16,7 +16,7 @@ import {
   parsePlist,
   SignetError,
   serializeXmlPlist
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const bytes = z.instanceof(Uint8Array)
 

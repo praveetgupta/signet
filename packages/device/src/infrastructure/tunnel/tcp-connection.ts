@@ -19,7 +19,7 @@ import type {
   TcpConnectionContext,
   TcpSegment
 } from '@device/infrastructure/tunnel/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 /** Something to send that takes sequence space: data, or a SYN or FIN (one each). */
 type Entry = {

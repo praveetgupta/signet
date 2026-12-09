@@ -42,7 +42,7 @@ import { serveUpdateState } from '@desktop/main/updates/serve-updates.ts'
 import { createSigstoreVerifier } from '@desktop/main/updates/sigstore-verifier.ts'
 import { createUpdateService } from '@desktop/main/updates/update-service.ts'
 import { createMainWindow } from '@desktop/main/window.ts'
-import type { Logger } from '@ipaforge/kernel'
+import type { Logger } from '@signet/kernel'
 
 /** Wires the Engine (needs the app to be ready: safeStorage) and returns how a window connects to it. */
 const createEngineConnector = ({ logger, logs }: MainLogging) => {

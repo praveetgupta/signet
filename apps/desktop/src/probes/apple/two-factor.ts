@@ -4,8 +4,8 @@ import type {
   TwoFactorChallenge,
   TwoFactorMethod,
   TwoFactorMethods
-} from '@ipaforge/apple'
-import { SignetError } from '@ipaforge/kernel'
+} from '@signet/apple'
+import { SignetError } from '@signet/kernel'
 
 type MethodOption = {
   readonly label: string

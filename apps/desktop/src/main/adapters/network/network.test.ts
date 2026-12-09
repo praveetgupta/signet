@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { localNetworkError } from '@desktop/main/adapters/network/local-network-error.ts'
 import { connectTcp } from '@desktop/main/adapters/network/tcp-connection.ts'
-import { ErrorCode } from '@ipaforge/kernel'
+import { ErrorCode } from '@signet/kernel'
 
 const errno = (code: string) => Object.assign(new Error(code), { code })
 

@@ -1,14 +1,5 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  compact,
-  createDict,
-  fromHex,
-  isPlistDict,
-  type PlistDict,
-  parseXmlPlist,
-  toHex
-} from '@ipaforge/kernel'
 import { type FixtureCase, readFixture } from '@signer/__tests__/fixtures.ts'
 import { signedTargets } from '@signer/__tests__/targets.ts'
 import {
@@ -37,6 +28,15 @@ import {
 import { findSegment, parseMachO } from '@signer/domain/macho/parse.ts'
 import type { Slice } from '@signer/domain/macho/types.ts'
 import { createHasher } from '@signer/infrastructure/hashing/index.ts'
+import {
+  compact,
+  createDict,
+  fromHex,
+  isPlistDict,
+  type PlistDict,
+  parseXmlPlist,
+  toHex
+} from '@signet/kernel'
 
 const hasher = createHasher()
 

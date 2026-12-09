@@ -1,13 +1,8 @@
 import {
-  ByteReader,
-  ByteWriter,
-  ErrorCode,
-  SignetError
-} from '@ipaforge/kernel'
-import {
   CSMAGIC_BLOBWRAPPER,
   CSMAGIC_EMBEDDED_SIGNATURE
 } from '@signer/domain/blobs/constants.ts'
+import { ByteReader, ByteWriter, ErrorCode, SignetError } from '@signet/kernel'
 
 export type BlobEntry = {
   readonly slot: number

@@ -1,4 +1,4 @@
-// Public API of @ipaforge/apple: Apple ID sign-in (SRP + 2FA), anisette with failover, app tokens, saved accounts.
+// Public API of @signet/apple: Apple ID sign-in (SRP + 2FA), anisette with failover, app tokens, saved accounts.
 export type {
   AnisetteChoice,
   AnisetteOverview,

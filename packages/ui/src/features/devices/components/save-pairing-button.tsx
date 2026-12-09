@@ -2,7 +2,7 @@ import { Button, Spinner } from '@heroui/react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import { toSignetError } from '@ipaforge/kernel'
+import { toSignetError } from '@signet/kernel'
 import { useEngine } from '@ui/hooks/use-engine.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'

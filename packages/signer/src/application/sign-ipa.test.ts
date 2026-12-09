@@ -12,15 +12,6 @@ import { join } from 'node:path'
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
-import {
-  bytesFileSource,
-  concatBytes,
-  ErrorCode,
-  fixedClock,
-  SignetError,
-  silentLogger,
-  toHex
-} from '@ipaforge/kernel'
 import { FIXTURES_DIR, readTree } from '@signer/__tests__/fixtures.ts'
 import {
   createTestIdentity,
@@ -37,6 +28,15 @@ import {
   signIpa,
   writeIpa
 } from '@signer/index.ts'
+import {
+  bytesFileSource,
+  concatBytes,
+  ErrorCode,
+  fixedClock,
+  SignetError,
+  silentLogger,
+  toHex
+} from '@signet/kernel'
 
 const isMac = process.platform === 'darwin'
 const hasher = createHasher()
@@ -229,8 +229,8 @@ const loadSideStore = async (): Promise<Uint8Array> => {
   return bytes
 }
 
-describe.skipIf(!process.env.IPAFORGE_E2E)(
-  'SideStore end to end (IPAFORGE_E2E=1)',
+describe.skipIf(!process.env.SIGNET_E2E)(
+  'SideStore end to end (SIGNET_E2E=1)',
   () => {
     it('sideload-signs the real SideStore IPA into something Apple verifies', async () => {
       const bytes = await loadSideStore()

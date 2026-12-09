@@ -2,13 +2,13 @@
 
 # The User Interface
 
-`@ipaforge/ui` is the React app the desktop shell renders: React 19, HeroUI v3, Tailwind v4, TanStack Router and Query, and Lucide icons. It is a package like the others. It can import only `@ipaforge/kernel` and `@ipaforge/rpc`, and it never reaches a device, Apple or the file system on its own. The host gives it everything it needs.
+`@signet/ui` is the React app the desktop shell renders: React 19, HeroUI v3, Tailwind v4, TanStack Router and Query, and Lucide icons. It is a package like the others. It can import only `@signet/kernel` and `@signet/rpc`, and it never reaches a device, Apple or the file system on its own. The host gives it everything it needs.
 
 ## Running it in Electron
 
 ```sh
-pnpm --filter @ipaforge/desktop dev      # opens the app in Electron, hot reload
-pnpm --filter @ipaforge/desktop build    # main, preload and renderer into apps/desktop/out
+pnpm --filter @signet/desktop dev      # opens the app in Electron, hot reload
+pnpm --filter @signet/desktop build    # main, preload and renderer into apps/desktop/out
 ```
 
 `apps/desktop/src/renderer/main.tsx` mounts `App` the same way as the browser entry: with `createBrowserServices` and `prepareLanguage` (see [Loading languages](#loading-languages)), since the renderer is a sandboxed browser context, and with a hash history, because a build is loaded from `file://`. The window runs with `contextIsolation`, `sandbox` and no Node integration, under a strict Content-Security-Policy, and it blocks new windows and navigation. A page the UI asks to open (`window.open`) goes to the default browser only when it is on the allowed list in `apps/desktop/src/main/constants.ts` (a new Signet issue on GitHub, Apple's account and developer pages); anything else is blocked and logged. The main process serves the Engine over a `MessageChannelMain` (one per page load); the preload forwards the other end of it to the page, which wraps it in a `Transport` for `createEngineClient`. The preload gives the page one function besides (`window.ipaforgeFiles.pathOf`, `apps/desktop/src/preload/expose-file-paths.ts`): the path of a file the user dropped on the window, from Electron's `webUtils.getPathForFile`, for the Preload page. It opens and reads nothing, and returns nothing for any other file. Nothing else is exposed to the page.
@@ -18,9 +18,9 @@ pnpm --filter @ipaforge/desktop build    # main, preload and renderer into apps/
 The UI also runs without Electron. The package is a plain Vite app: `index.html` and `vite.config.ts` sit at the package root, and `src/main.tsx` mounts `App` with the browser services once `prepareLanguage` has loaded the language.
 
 ```sh
-pnpm --filter @ipaforge/ui dev      # http://localhost:5180, hot reload
-pnpm --filter @ipaforge/ui build    # production build into packages/ui/dist
-pnpm --filter @ipaforge/ui preview  # serve the build
+pnpm --filter @signet/ui dev      # http://localhost:5180, hot reload
+pnpm --filter @signet/ui build    # production build into packages/ui/dist
+pnpm --filter @signet/ui preview  # serve the build
 ```
 
 In development it logs at debug level to the browser console; a production build logs from `info` up. Preferences are kept in `localStorage`. Without Electron there is no real Engine: `src/main.tsx` connects a fake one (`src/services/engine/fake/`) over the rpc memory transport. In development `?scenario=<id>` picks what it plays (`happy`, `hot-plug`, `devices`, `accounts`, `code-needed` (like `accounts`, the expired Apple ID with a saved password, so **Sign in again** asks only for the code), `no-accounts`, `sign-in-no-2fa`, `wrong-password`, `two-factor`, `two-teams`, `certificate-limit`, `free-app-limit`, `retry`, and the failures `device-locked`, `app-id-quota`, `profile-banned`, `offline`, `checksum`, `unsupported-ios`, `anisette`, and `logs`, which fills the log buffer with 3,000 lines to try paging, search and the virtual list); tests use the same fake. The fake keeps its own log buffer, and logs its runs and devices the way the real Engine does. The `hot-plug` scenario plugs the fake iPad in and out every 5 s. The `devices` scenario shows every device state: the iPhone on USB and Wi-Fi (ready, with `studio@` blocked on it), a locked iPad (unlocked on a later read), and an iPhone SE that doesn't trust this computer (**Ask again** pairs it, then its Developer Mode is off).
@@ -56,7 +56,7 @@ packages/ui/
     └── i18n/           # setup/, languages/, loading/, provider/, plus formatters, pseudo-locale, required keys
 ```
 
-The package exports `App`, the service types and factories, the palettes and the theme types from `@ipaforge/ui`, and the stylesheet from `@ipaforge/ui/styles.css`.
+The package exports `App`, the service types and factories, the palettes and the theme types from `@signet/ui`, and the stylesheet from `@signet/ui/styles.css`.
 
 ## What a host provides
 
@@ -218,7 +218,7 @@ The first Tab stop is a **Skip to content** link, which is visible only when foc
 - **Nothing is loaded whole.** The Engine keeps the last 5,000 records in memory (`createLogBuffer`, already redacted by the logger). The page asks for the newest 200 that match (`engine.logs.page`), and the next 200 up when the list nears the top. The list is virtual (`@tanstack/react-virtual`): only the rows on screen and a few around them are rendered, and a row that opens its details is measured as it renders.
 - **Filters and search run in the Engine**, next to the buffer: the level (All, Info, Warnings, Errors, each with its count), the area, the text (in the message, the scope and the fields, once typing pauses for 250 ms; matches are marked), and an install run's time span. Active filters show as chips, each removable. The filters live in a store kept by `App` (`state/log-view/`), so they stay when the user leaves Logs and comes back.
 - **New lines are pushed** (`engine.logs.watch`), never polled. While the list is at the bottom it follows them; scrolled up, it stays put and counts them, with **N new lines · Jump to latest**. Older pages added above keep the view still.
-- **Copy** puts the lines the filters show on the clipboard; **Save…** writes every line kept this session to `ipaforge-logs-<date>-<time>.log`. Both read the lines from the Engine first and say how many, and that the logs name the device, apps and team. **Clear** empties the view only.
+- **Copy** puts the lines the filters show on the clipboard; **Save…** writes every line kept this session to `signet-logs-<date>-<time>.log`. Both read the lines from the Engine first and say how many, and that the logs name the device, apps and team. **Clear** empties the view only.
 - **Include debug details** has the Engine record debug lines too (`engine.logs.setLevel`), until the app restarts.
 - **Ctrl+L** (⌘L on macOS) opens Logs from any section, and goes back from Logs (`features/logs/hooks/use-logs-shortcut.ts`, mounted by the shell); <kbd>/</kbd> focuses the search.
 
@@ -278,7 +278,7 @@ English is bundled; every other language is its own chunk, loaded on demand (see
 3. Add the key to every other locale file, translated if you can. Otherwise leave it as an empty string: it shows English and counts as untranslated until a translator fills it in.
 4. Run `pnpm check:locales`.
 
-`t()` is typed against `en.json`, so a typo or a key missing from it is a type error. The keys for the Engine's data are required: every `ErrorCode` has `errors.<code>.title` and `errors.<code>.body`, every recovery action `recovery.<id>`, and every step label (`install.steps.*`, `pairing.steps.*`) its key. `src/i18n/required-keys.ts` turns a missing one into a type error that names it, and a test checks the same keys in every shipped language. A new `ErrorCode` therefore fails `pnpm typecheck` until it has English text. `ErrorCode` comes from `@ipaforge/kernel`; `RecoveryAction` and `StepLabel` come through `@ipaforge/rpc`.
+`t()` is typed against `en.json`, so a typo or a key missing from it is a type error. The keys for the Engine's data are required: every `ErrorCode` has `errors.<code>.title` and `errors.<code>.body`, every recovery action `recovery.<id>`, and every step label (`install.steps.*`, `pairing.steps.*`) its key. `src/i18n/required-keys.ts` turns a missing one into a type error that names it, and a test checks the same keys in every shipped language. A new `ErrorCode` therefore fails `pnpm typecheck` until it has English text. `ErrorCode` comes from `@signet/kernel`; `RecoveryAction` and `StepLabel` come through `@signet/rpc`.
 
 ### Adding a language
 
@@ -325,7 +325,7 @@ The active locale sets `<html lang dir>`; Arabic, Hebrew, Persian and Urdu are `
 
 ### The pseudo-locale
 
-Development builds (`pnpm --filter @ipaforge/ui dev`, `pnpm --filter @ipaforge/desktop dev`, and tests) also offer `en-XA` in the language picker. It is generated from `en.json` when it is first chosen: every letter accented, the text padded to about 40 % longer and wrapped in brackets, `[Îñšţåļļ~~~]`. ICU arguments, plural branches and `#` are left intact. Text without accents is hard-coded; text without its closing bracket is truncated. Production builds don't include it.
+Development builds (`pnpm --filter @signet/ui dev`, `pnpm --filter @signet/desktop dev`, and tests) also offer `en-XA` in the language picker. It is generated from `en.json` when it is first chosen: every letter accented, the text padded to about 40 % longer and wrapped in brackets, `[Îñšţåļļ~~~]`. ICU arguments, plural branches and `#` are left intact. Text without accents is hard-coded; text without its closing bracket is truncated. Production builds don't include it.
 
 ### Loading languages
 
@@ -345,7 +345,7 @@ The `*.browser.test.tsx` files run the whole app in a real Chromium (Vitest's br
 
 ```sh
 pnpm test:browser                          # the checks
-pnpm --filter @ipaforge/ui screenshots     # the website's screenshots, in Docker (any system)
+pnpm --filter @signet/ui screenshots     # the website's screenshots, in Docker (any system)
 ```
 
 - **Every main screen** (`src/__tests__/screen-table.ts`, checked by `src/screens.browser.test.tsx`): Install, a failed run with its recovery box, Preload and its sources, the Devices checklist, Apps with Pairing files, the Developer Portal, Repair SideStore, Logs, Settings, What's new and the update screens, in English, German (long words), Arabic (right to left), Japanese and the pseudo-locale. The clock is fixed and animations are off.
@@ -353,7 +353,7 @@ pnpm --filter @ipaforge/ui screenshots     # the website's screenshots, in Docke
 - **Accessibility:** axe checks every screen against WCAG 2.2 AA, in light and dark and right to left (contrast, names, roles, lists, target sizes).
 - **Keyboard** (`src/keyboard.browser.test.tsx`): the skip link shows on the first Tab and moves focus to the page, Tab walks the top bar and the sidebar in order with a visible focus ring, a picker opens with Enter and closes with Escape back on its button, and Ctrl+L opens Logs.
 
-**The website's screenshots** (`src/website-screens.browser.test.tsx`, skipped in every other run) are the screens github.com/praveetgupta/signet shows, in English, light and dark. `pnpm --filter @ipaforge/ui screenshots` takes them in Playwright's Docker image (`mcr.microsoft.com/playwright:v1.63.0-noble`, the one CI runs these tests in, so fonts match) and leaves them in `packages/ui/website-screenshots/`, which git ignores; the website keeps them as WebP.
+**The website's screenshots** (`src/website-screens.browser.test.tsx`, skipped in every other run) are the screens github.com/praveetgupta/signet shows, in English, light and dark. `pnpm --filter @signet/ui screenshots` takes them in Playwright's Docker image (`mcr.microsoft.com/playwright:v1.63.0-noble`, the one CI runs these tests in, so fonts match) and leaves them in `packages/ui/website-screenshots/`, which git ignores; the website keeps them as WebP.
 
 ## Styling rules
 

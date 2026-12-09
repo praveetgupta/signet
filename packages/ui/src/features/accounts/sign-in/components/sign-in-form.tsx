@@ -10,7 +10,7 @@ import {
 import { type SubmitEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import type { SignetError } from '@ipaforge/kernel'
+import type { SignetError } from '@signet/kernel'
 import { SignInError } from '@ui/features/accounts/sign-in/components/sign-in-error.tsx'
 
 type SignInFormProps = {

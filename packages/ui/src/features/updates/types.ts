@@ -1,4 +1,4 @@
-import type { UpdateState } from '@ipaforge/rpc'
+import type { UpdateState } from '@signet/rpc'
 
 export type UpdatePhase = UpdateState['phase']
 

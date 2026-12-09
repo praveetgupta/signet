@@ -4,7 +4,7 @@ import { chacha20poly1305 } from '@noble/ciphers/chacha.js'
 import { hkdf } from '@noble/hashes/hkdf.js'
 import { sha512 } from '@noble/hashes/sha2.js'
 
-import { utf8Encode } from '@ipaforge/kernel'
+import { utf8Encode } from '@signet/kernel'
 
 const KEY_BYTES = 32
 const NONCE_PREFIX_BYTES = 4

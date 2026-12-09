@@ -16,7 +16,7 @@ import {
   SignetError,
   toHex,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 /** Size of the client's secret exponent. */
 const SECRET_BYTES = 32

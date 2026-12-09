@@ -24,7 +24,7 @@ import {
   serializeXmlPlist,
   stringAt,
   toBase64
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 /** `Header.Version` of every GsService2 request. */
 const GSA_PROTOCOL_VERSION = '1.0.1'

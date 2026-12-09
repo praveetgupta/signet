@@ -8,8 +8,8 @@ import {
   isPlistDict,
   type PlistDict,
   type PlistValue
-} from '@ipaforge/kernel'
-import type { BundleAddition, BundleAdditions } from '@ipaforge/signer'
+} from '@signet/kernel'
+import type { BundleAddition, BundleAdditions } from '@signet/signer'
 
 export const MARKER_KEY = 'Signet'
 const MARKER_VERSION = 1

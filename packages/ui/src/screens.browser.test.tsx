@@ -1,7 +1,7 @@
 // Every main screen in a real browser, in every language checked (English, German for long words, Arabic right to
 // left, Japanese, and the pseudo-locale for cut-off text): no translated text clipped, no text running out of its
 // box, and no WCAG 2.2 AA violation that axe can find, in light and dark mode. No images are kept: the website's
-// screenshots are made on demand (website-screens.browser.test.tsx, `pnpm --filter @ipaforge/ui screenshots`).
+// screenshots are made on demand (website-screens.browser.test.tsx, `pnpm --filter @signet/ui screenshots`).
 import { describe, expect, it } from 'vitest'
 
 import { screens } from '@ui/__tests__/screen-table.ts'

@@ -4,9 +4,9 @@
 // its own CA, that its user has added to the system's store.
 import { getCACertificates, rootCertificates } from 'node:tls'
 
-import { encodePem } from '@ipaforge/device'
-import { fromBase64 } from '@ipaforge/kernel'
-import { APPLE_CERTIFICATES } from '@ipaforge/signer'
+import { encodePem } from '@signet/device'
+import { fromBase64 } from '@signet/kernel'
+import { APPLE_CERTIFICATES } from '@signet/signer'
 
 const appleRoots = APPLE_CERTIFICATES.filter(
   (certificate) => certificate.kind === 'root'

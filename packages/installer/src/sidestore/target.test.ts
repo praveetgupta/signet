@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { findSideStoreTarget } from '@installer/sidestore/target.ts'
-import { createDict } from '@ipaforge/kernel'
-import type { CodeBundle } from '@ipaforge/signer'
+import { createDict } from '@signet/kernel'
+import type { CodeBundle } from '@signet/signer'
 
 const bundle = (
   path: string,

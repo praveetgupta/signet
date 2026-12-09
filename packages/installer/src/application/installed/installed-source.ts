@@ -6,7 +6,7 @@ import {
 } from '@installer/application/installed/records.ts'
 import type { AppSource } from '@installer/domain/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export const installedSource = async (
   deps: InstallerDeps,

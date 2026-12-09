@@ -20,7 +20,7 @@ import type {
   ResourceRecord,
   WifiAdvert
 } from '@device/infrastructure/mdns/types.ts'
-import { ErrorCode, SignetError, toSignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toSignetError } from '@signet/kernel'
 
 const ROUNDS_BEFORE_LOST = 3
 

@@ -16,7 +16,7 @@ import {
   SignetError,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 const responseSchema = z.looseObject({
   type: z.literal(CDTUNNEL_RESPONSE),

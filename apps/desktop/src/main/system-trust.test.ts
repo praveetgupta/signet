@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import { systemCertificates } from '@desktop/main/adapters/http/trusted-roots.ts'
 import { trustSystemCertificates } from '@desktop/main/system-trust.ts'
-import { silentLogger } from '@ipaforge/kernel'
+import { silentLogger } from '@signet/kernel'
 
 /** A certificate's base64 alone: Node gives them back re-encoded (other line lengths, a final newline). */
 const pem = (certificate: string) =>

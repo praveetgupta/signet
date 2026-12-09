@@ -11,7 +11,7 @@ import {
   toBase64,
   utf8Decode,
   utf8Encode
-} from '@ipaforge/kernel'
+} from '@signet/kernel'
 
 /** Where a device's remote pairing is kept in the secret store (encrypted, like the pair record). */
 export const remotePairingSecretKey = (udid: string): string =>

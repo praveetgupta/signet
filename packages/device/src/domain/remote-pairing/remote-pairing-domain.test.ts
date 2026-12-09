@@ -10,7 +10,7 @@ import {
   serializeRemotePairing
 } from '@device/domain/remote-pairing/record.ts'
 import type { RemotePairingRecord } from '@device/domain/remote-pairing/types.ts'
-import { isPlistDict, parsePlist } from '@ipaforge/kernel'
+import { isPlistDict, parsePlist } from '@signet/kernel'
 
 const record: RemotePairingRecord = {
   identifier: 'EA08DE29-B7BA-A633-2EED-5E3F2F381862',

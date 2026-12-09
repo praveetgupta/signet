@@ -45,7 +45,7 @@ import type {
   UsbmuxDevice
 } from '@device/domain/types.ts'
 import type { DeviceDepsInput } from '@device/types.ts'
-import { ErrorCode, SignetError, toSignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toSignetError } from '@signet/kernel'
 
 export type DeviceManager = {
   listDevices(): Promise<UsbmuxDevice[]>

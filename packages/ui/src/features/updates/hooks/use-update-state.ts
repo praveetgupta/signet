@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-import type { UpdateState } from '@ipaforge/rpc'
+import type { UpdateState } from '@signet/rpc'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 
 /** Where updating Signet is, as the host reports it. */

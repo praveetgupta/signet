@@ -25,7 +25,7 @@ import {
   supportsRemotePairing
 } from '@device/domain/pairing-apps.ts'
 import { remotePairingFile } from '@device/domain/remote-pairing/record.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 /** Pairing-file locations of the known pairing apps installed on the device (sideloaded copies only from `teamIds`). */
 export const pairingTargets = async (

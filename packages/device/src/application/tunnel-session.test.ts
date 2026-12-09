@@ -8,7 +8,7 @@ import { createDeviceHandle } from '@device/application/handle.ts'
 import { openTunnelSession } from '@device/application/tunnel-session.ts'
 import { resolveDeviceDeps } from '@device/deps.ts'
 import { LOCKDOWN_REMOTE_SERVICE } from '@device/domain/constants.ts'
-import { bytesFileSource, ErrorCode, utf8Encode } from '@ipaforge/kernel'
+import { bytesFileSource, ErrorCode, utf8Encode } from '@signet/kernel'
 
 const ADDRESS = '192.0.2.10'
 const AFC_SHIM = 'com.apple.afc.shim.remote'

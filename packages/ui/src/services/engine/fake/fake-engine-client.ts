@@ -1,13 +1,13 @@
 // An EngineClient backed by the fake Engine, over the rpc memory transport: the real server and client, so
 // every message is validated and structured-cloned as it would be over the Electron MessagePort.
-import { type Logger, silentLogger } from '@ipaforge/kernel'
+import { type Logger, silentLogger } from '@signet/kernel'
 import {
   createEngineClient,
   createMemoryTransportPair,
   createRpcServer,
   type Engine,
   type EngineClient
-} from '@ipaforge/rpc'
+} from '@signet/rpc'
 import {
   createFakeEngine,
   DEFAULT_DELAY_MS

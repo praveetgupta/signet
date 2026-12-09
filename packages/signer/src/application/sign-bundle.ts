@@ -1,4 +1,3 @@
-import { compact, type Logger } from '@ipaforge/kernel'
 import { hashAlgorithmsFor } from '@signer/application/policy.ts'
 import { signBinary } from '@signer/application/sign-binary.ts'
 import type {
@@ -42,6 +41,7 @@ import {
 import { resolveLimits, resolvePolicy } from '@signer/domain/config.ts'
 import { parseMachO } from '@signer/domain/macho/parse.ts'
 import type { SigningDeps } from '@signer/types.ts'
+import { compact, type Logger } from '@signet/kernel'
 
 /**
  * codesign's canonical identifier for a file: drop the directory and the last extension unless

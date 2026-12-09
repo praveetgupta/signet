@@ -1,4 +1,4 @@
-import type { HttpMethod } from '@ipaforge/kernel'
+import type { HttpMethod } from '@signet/kernel'
 
 export type FetchOptions = {
   readonly method?: HttpMethod

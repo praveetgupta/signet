@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import type { CertificateChoice } from '@ipaforge/rpc'
+import type { CertificateChoice } from '@signet/rpc'
 import { certificateOrigin } from '@ui/features/install/prompts/utils/certificate-origin.ts'
 
 const made = (machineName?: string) =>

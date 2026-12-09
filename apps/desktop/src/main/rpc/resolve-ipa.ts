@@ -3,14 +3,14 @@
 import { createHash } from 'node:crypto'
 
 import { nodeFileSource } from '@desktop/main/adapters/file-source.ts'
-import type { DownloadStore } from '@ipaforge/catalog'
+import type { DownloadStore } from '@signet/catalog'
 import {
   ErrorCode,
   type FileSource,
   type HttpClient,
   SignetError
-} from '@ipaforge/kernel'
-import type { ResolveIpa } from '@ipaforge/rpc'
+} from '@signet/kernel'
+import type { ResolveIpa } from '@signet/rpc'
 
 export type IpaResolverDeps = {
   readonly http: HttpClient

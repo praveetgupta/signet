@@ -16,8 +16,8 @@ import type {
   Team,
   TwoFactorChallenge,
   TwoFactorMethod
-} from '@ipaforge/apple'
-import type { Catalog, ResolvedRelease } from '@ipaforge/catalog'
+} from '@signet/apple'
+import type { Catalog, ResolvedRelease } from '@signet/catalog'
 import type {
   AppFileTarget,
   DeviceCheck,
@@ -28,8 +28,8 @@ import type {
   InstallIpaOptions,
   PairingTarget,
   RemotePairingState
-} from '@ipaforge/device'
-import { remotePairingTargets } from '@ipaforge/device'
+} from '@signet/device'
+import { remotePairingTargets } from '@signet/device'
 import {
   bytesFileSource,
   createDict,
@@ -39,8 +39,8 @@ import {
   type SecretStore,
   SignetError,
   serializeXmlPlist
-} from '@ipaforge/kernel'
-import type { CodeBundle, IpaInspection } from '@ipaforge/signer'
+} from '@signet/kernel'
+import type { CodeBundle, IpaInspection } from '@signet/signer'
 
 export const UDID = '00008110-000A1B2C3D4E5F60'
 export const ACCOUNT = 'someone@example.com'

@@ -1,5 +1,5 @@
 // WebSocketFactory over the standard WebSocket that Node 22+ and Electron provide.
-import type { WebSocketFactory, WebSocketLike } from '@ipaforge/apple'
+import type { WebSocketFactory, WebSocketLike } from '@signet/apple'
 
 export const createWebSocketFactory = (): WebSocketFactory => (url) => {
   const Socket = globalThis.WebSocket

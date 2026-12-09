@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { createHarness, scripted } from '@installer/__tests__/harness.ts'
 import { PromptKind } from '@installer/domain/prompts.ts'
-import { ErrorCode } from '@ipaforge/kernel'
+import { ErrorCode } from '@signet/kernel'
 
 const target = {
   id: 'tv._remotepairing-manual-pairing._tcp.local',

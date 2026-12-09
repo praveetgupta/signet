@@ -1,7 +1,7 @@
 // GrandSlam status codes → catalogued errors (see docs/design/failure-catalogue.md §2).
 import { GSA_ERROR_BY_EC, GsaCode, GsaHsc } from '@apple/domain/constants.ts'
 import { nonEmpty } from '@apple/domain/values.ts'
-import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const LOCKED_MESSAGE = /locked for security reasons/i
 const HTTP_TOO_MANY_REQUESTS = 429

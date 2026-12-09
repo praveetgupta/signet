@@ -1,4 +1,4 @@
-import { ErrorCode, SignetError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export const MAX_REDIRECTS = 5
 

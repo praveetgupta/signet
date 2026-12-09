@@ -10,8 +10,8 @@ import {
   required,
   updateJob
 } from '@installer/steps/app-job.ts'
-import type { ProvisionProgress } from '@ipaforge/apple'
-import { compact } from '@ipaforge/kernel'
+import type { ProvisionProgress } from '@signet/apple'
+import { compact } from '@signet/kernel'
 
 /** App IDs, the app group and a profile for every bundle of the app, reporting each request to Apple. */
 export const provisionStep = (
