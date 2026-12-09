@@ -62,8 +62,8 @@ export const SourceAppDetails = ({
             {entry.sourceApp.description}
           </p>
         ) : null}
-        <dl className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3">
-          <div className="flex flex-col gap-1">
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="flex flex-col gap-1 sm:col-span-2">
             <dt className="text-muted text-xs">
               {t('preload.detail.version')}
             </dt>
@@ -136,6 +136,7 @@ export const SourceAppDetails = ({
             <DetailFact
               label={t('preload.detail.downloadSource')}
               value={downloadSourceLabel(version.downloadUrl)}
+              className="sm:col-span-2"
             />
           ) : null}
         </dl>
