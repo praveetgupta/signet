@@ -5,9 +5,12 @@ import { createHash } from 'node:crypto'
 import { nodeFileSource } from '@desktop/main/adapters/file-source.ts'
 import { DEFAULT_CATALOG_CONFIG, type DownloadStore } from '@signet/catalog'
 import {
+  compact,
   ErrorCode,
   type FileSource,
   type HttpClient,
+  isTransientHttpStatus,
+  retry,
   SignetError
 } from '@signet/kernel'
 import type { ResolveIpa } from '@signet/rpc'
@@ -17,6 +20,8 @@ export type IpaResolverDeps = {
   readonly store: DownloadStore
   /** Largest direct IPA download accepted; catalog downloads enforce the same limit. */
   readonly maxBytes?: number
+  /** Test hook for retry backoff; production uses the kernel default. */
+  readonly sleep?: (ms: number, signal?: AbortSignal) => Promise<void>
 }
 
 const openFile = async (path: string): Promise<FileSource> => {
@@ -78,7 +83,7 @@ const hashed = (
     })
   )
 
-const download = async (
+const downloadOnce = async (
   {
     http,
     store,
@@ -117,6 +122,27 @@ const download = async (
     }
   )
 }
+
+const retryableDownloadFailure = (error: unknown): boolean => {
+  if (!(error instanceof SignetError)) return false
+  if (error.code === ErrorCode.Offline) return true
+  if (error.code !== ErrorCode.DownloadFailed) return false
+
+  const status = error.data?.status
+
+  return typeof status === 'number' && isTransientHttpStatus(status)
+}
+
+const download = async (
+  deps: IpaResolverDeps,
+  ipa: Extract<Parameters<ResolveIpa>[0], { kind: 'url' }>,
+  signal: AbortSignal
+): Promise<FileSource> =>
+  retry(() => downloadOnce(deps, ipa, signal), {
+    retryOn: retryableDownloadFailure,
+    signal,
+    ...compact({ sleep: deps.sleep })
+  })
 
 export const createIpaResolver =
   (deps: IpaResolverDeps): ResolveIpa =>

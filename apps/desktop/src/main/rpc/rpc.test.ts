@@ -9,7 +9,7 @@ import { portPair } from '@desktop/main/rpc/__tests__/port-pair.ts'
 import { messagePortTransport } from '@desktop/main/rpc/message-port-transport.ts'
 import { createIpaResolver } from '@desktop/main/rpc/resolve-ipa.ts'
 import type { Engine } from '@signet/installer'
-import { ErrorCode, type HttpClient } from '@signet/kernel'
+import { ErrorCode, type HttpClient, SignetError } from '@signet/kernel'
 import { createEngineClient, createRpcServer } from '@signet/rpc'
 
 const dirs: string[] = []
@@ -99,6 +99,57 @@ describe('createIpaResolver', () => {
       code: ErrorCode.DownloadFailed,
       data: { status: 404 }
     })
+  })
+
+  it('starts a temporary direct-download failure again, but never a missing file', async () => {
+    let temporaryAnswers = 0
+    const temporaryHttp: HttpClient = {
+      request: async () => {
+        temporaryAnswers += 1
+        if (temporaryAnswers === 1)
+          return { status: 503, headers: {}, body: bodyOf('') }
+        if (temporaryAnswers === 2)
+          throw new SignetError(ErrorCode.Offline, {
+            data: { host: 'example.com' }
+          })
+        return { status: 200, headers: {}, body: bodyOf('downloaded') }
+      }
+    }
+    const temporary = createIpaResolver({
+      http: temporaryHttp,
+      store: createFileDownloadStore(await tempDir()),
+      sleep: async () => {}
+    })
+    const signal = new AbortController().signal
+
+    const file = await temporary(
+      { kind: 'url', url: 'https://example.com/apps/Thing.ipa' },
+      signal
+    )
+
+    expect(new TextDecoder().decode(await file.slice(0, file.size))).toBe(
+      'downloaded'
+    )
+    expect(temporaryAnswers).toBe(3)
+
+    let missingAnswers = 0
+    const missing = createIpaResolver({
+      http: {
+        request: async () => {
+          missingAnswers += 1
+          return { status: 404, headers: {}, body: bodyOf('') }
+        }
+      },
+      store: createFileDownloadStore(await tempDir()),
+      sleep: async () => {}
+    })
+    await expect(
+      missing({ kind: 'url', url: 'https://example.com/gone.ipa' }, signal)
+    ).rejects.toMatchObject({
+      code: ErrorCode.DownloadFailed,
+      data: { status: 404 }
+    })
+    expect(missingAnswers).toBe(1)
   })
 
   it('verifies an optional SHA-256 before keeping a direct download', async () => {
