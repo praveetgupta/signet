@@ -147,6 +147,9 @@ def resolve_source(source: str) -> str:
                 with requests.get(source, stream=True, timeout=(10, 60), allow_redirects=True) as response:
                     if response.status_code != 200:
                         raise IpaError(f"Could not download the IPA: the server returned HTTP {response.status_code}.")
+                    content_type = (response.headers.get("content-type") or "").split(";", 1)[0].strip().lower()
+                    if content_type in {"text/html", "application/xhtml+xml"}:
+                        raise IpaError("That URL returned a web page, not an .ipa file. Use the direct download link.")
                     length = response.headers.get("content-length")
                     if length and int(length) > MAX_IPA_DOWNLOAD_BYTES:
                         raise IpaError("That IPA is larger than Signet's 2 GB download safety limit.")

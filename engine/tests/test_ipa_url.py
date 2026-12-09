@@ -85,3 +85,20 @@ def test_ipa_cache_status_and_clean():
     assert cleaned["partials_removed"] == 1
     assert not package.exists()
     assert not partial.exists()
+
+
+def test_html_download_urls_are_explained(tmp_path):
+    source_dir = tmp_path / "public"
+    source_dir.mkdir()
+    (source_dir / "download.html").write_text("<html>release page</html>", encoding="utf-8")
+    server = serve_directory(source_dir)
+    try:
+        try:
+            ipa.resolve_source(f"http://127.0.0.1:{server.server_port}/download.html")
+        except ipa.IpaError as exc:
+            assert "web page" in str(exc)
+        else:
+            raise AssertionError("HTML downloads should be refused before inspection")
+    finally:
+        server.shutdown()
+        server.server_close()

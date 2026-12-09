@@ -20,7 +20,12 @@ async function optional<T>(operation: () => Promise<T>): Promise<T | undefined> 
 
 export default function App() {
   const [page, setPage] = useState<Page>("home");
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(() => {
+    const stored = window.localStorage.getItem("signet-theme");
+    if (stored === "dark") return true;
+    if (stored === "light") return false;
+    return window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? true;
+  });
   const [doctor, setDoctor] = useState<DoctorReport>();
   const [appleSupport, setAppleSupport] = useState<AppleSupportStatus>();
   const [settings, setSettings] = useState<SignetSettings>();
@@ -42,6 +47,14 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
+
+  const toggleTheme = useCallback(() => {
+    setDark((value) => {
+      const next = !value;
+      window.localStorage.setItem("signet-theme", next ? "dark" : "light");
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     function showGuide() {
@@ -157,7 +170,7 @@ export default function App() {
         deviceName={deviceName}
         connected={connected}
         dark={dark}
-        onToggleTheme={() => setDark((value) => !value)}
+        onToggleTheme={toggleTheme}
       />
       <main className="main">
         {!isDesktopRuntime() && (
