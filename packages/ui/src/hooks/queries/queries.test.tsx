@@ -41,6 +41,8 @@ describe('query hooks over the fake Engine', () => {
       'sidestore',
       'livecontainer-sidestore',
       'livecontainer',
+      'ish',
+      'utm',
       'stikdebug',
       'feather'
     ])

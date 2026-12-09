@@ -38,7 +38,7 @@ The main process creates one `MessageChannelMain` per page load (`serveEngine`) 
 
 ### The update channel
 
-Updating Signet has a channel of its own beside the Engine's, posted the same way under `ipaforge:updates` (`apps/desktop/src/main/updates/serve-updates.ts`). `serveUpdates(source, transport)` sends the host's `UpdateState` at once and on every change. `createUpdateClient(transport)` is the UI's end: an `UpdateSource` that is `checking` until the first state arrives, with `retry()` as the only message back. Both ends validate with zod (`updateStateSchema`), and links in a state must be HTTPS. The states:
+Updating Signet has a channel of its own beside the Engine's, posted the same way under `signet:updates` (`apps/desktop/src/main/updates/serve-updates.ts`). `serveUpdates(source, transport)` sends the host's `UpdateState` at once and on every change. `createUpdateClient(transport)` is the UI's end: an `UpdateSource` that is `checking` until the first state arrives, with `retry()` as the only message back. Both ends validate with zod (`updateStateSchema`), and links in a state must be HTTPS. The states:
 
 | `phase` | Meaning |
 |---|---|

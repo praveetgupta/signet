@@ -1,6 +1,6 @@
 {
   "name": "@signet/desktop",
-  "version": "0.1.0-alpha.9",
+  "version": "0.1.0-alpha.1",
   "license": "AGPL-3.0-or-later",
   "private": true,
   "type": "module",
@@ -41,7 +41,7 @@
     "vite": "8.3.4"
   },
   "productName": "Signet",
-  "description": "Install SideStore and preload your apps onto iPhone and iPad.",
+  "description": "Install open apps and your own IPA packages onto iPhone and iPad.",
   "author": "Signet contributors",
   "homepage": "https://github.com/praveetgupta/signet",
   "desktopName": "signet.desktop"

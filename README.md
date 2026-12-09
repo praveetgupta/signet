@@ -8,7 +8,7 @@ Signet is built for Windows and macOS first, with Linux support as well. It uses
 
 ## What it does
 
-- Installs SideStore, LiveContainer, and user-selected `.ipa` packages with a free or paid Apple ID.
+- Installs SideStore, LiveContainer, iSH, UTM, other catalog apps, and user-selected `.ipa` packages with a free or paid Apple ID.
 - Works from Windows, macOS, and Linux; Windows uses Apple's Apple Devices/iTunes device-service components without redistributing them.
 - Handles Apple ID sign-in, two-factor authentication, anisette-server failover, developer-team state, certificates, App IDs, profiles, pairing, and installation progress.
 - Shows free-account limits before acting: seven-day profiles, three free-profile apps per device, and Apple's App ID quota.

@@ -28,21 +28,7 @@ cosign verify-blob Signet-<version>-mac-arm64.dmg \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
-Releases up to 0.1.0-alpha.4 were made before the repository moved to the Signet organization: for those, the identity starts with `https://github.com/SirReaDy/ipaforge/`.
-
-The macOS app itself is signed with Signet's own certificate. To check the app you installed:
-
-```sh
-codesign -d -r- /Applications/Signet.app
-```
-
-It must print exactly:
-
-```
-designated => identifier "io.github.praveetgupta.signet" and certificate root = H"72fc71d719dcb0c2bf3caf939a41d6c3afb1da63"
-```
-
-(The certificate's SHA-256 fingerprint is `34:91:A0:2E:C9:E5:2B:B7:A1:70:73:12:BA:B2:91:D8:9B:75:D8:A9:5B:B3:01:F4:50:3A:CB:4D:9D:67:DE:BD`.)
+The macOS app is code-signed locally during the release build. Until Signet has a stable release signing certificate, treat the Sigstore signature above as the release-authenticity check; `codesign` is only an integrity check that the app bundle was not corrupted after packaging.
 
 Neither check replaces Apple's notarisation, so your system still asks before the first open (below).
 
@@ -59,13 +45,13 @@ Signet isn't notarised by Apple or signed with a Windows certificate yet, so you
 
 From Terminal, `xattr -dr com.apple.quarantine /Applications/Signet.app` skips steps 2 and 3.
 
-**The keychain.** The first time you sign in, macOS asks whether Signet may use *Signet Safe Storage*, the keychain item of its own that protects your saved Apple IDs (Chrome, VS Code and Slack keep theirs the same way). Click **Always Allow**. Every Signet release is signed with the same Signet certificate, so updates don't ask again. With **Deny**, Signet still works but keeps Apple IDs only until it quits, and **Accounts** says so.
+**The keychain.** The first time you sign in, macOS may ask whether Signet may use *Signet Safe Storage*, the keychain item that protects your saved Apple IDs. Click **Always Allow** if you want Signet to keep accounts between launches. With **Deny**, Signet still works but keeps Apple IDs only until it quits, and **Accounts** says so.
 
 **Windows.** SmartScreen says it protected your PC: click **More info › Run anyway**.
 
 **Linux** doesn't check signatures; make the AppImage executable (below).
 
-From 0.1.0-alpha.4 on, Signet updates itself: see [Updating and uninstalling](#updating-and-uninstalling).
+Signet checks for updates when it opens: see [Updating and uninstalling](#updating-and-uninstalling).
 
 ## Before you start
 
@@ -98,7 +84,7 @@ From 0.1.0-alpha.4 on, Signet updates itself: see [Updating and uninstalling](#u
 
 ## First run
 
-Start on **Install**: it says what to fix first, one thing at a time (a guided first-run setup comes in a later release):
+Start on **Install**. On a first run, the setup guide checks the same things one at a time:
 
 1. **Connect your device** and tap **Trust** on it. Unlock it first.
 2. **Developer Mode** (iOS 16 and later): Signet makes the switch appear in **Settings › Privacy & Security**. Turn it on, and the device restarts.
