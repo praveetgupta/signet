@@ -1,0 +1,86 @@
+export type CheckStatus = "ok" | "warn" | "fail";
+
+export interface DoctorCheck {
+  name: string;
+  status: CheckStatus;
+  detail: string;
+}
+
+export interface DoctorReport {
+  overall: CheckStatus;
+  checks: DoctorCheck[];
+}
+
+export interface DeviceSummary {
+  serial?: string;
+  udid?: string;
+  device_id?: number;
+  connection_type?: string;
+  name?: string;
+  product_type?: string;
+  product_version?: string;
+}
+
+export interface DeviceInfo {
+  DeviceName?: string;
+  ProductType?: string;
+  ProductVersion?: string;
+  UniqueDeviceID?: string;
+  SerialNumber?: string;
+  [key: string]: unknown;
+}
+
+export interface AccountStatus {
+  authenticated: boolean;
+  email?: string;
+  adsid?: string;
+  account_count?: number;
+}
+
+export interface AccountsState {
+  active?: string;
+  accounts: Array<{
+    email: string;
+    active: boolean;
+    team_id?: string;
+  }>;
+}
+
+export interface IpaInspection {
+  bundle_id?: string;
+  bundleId?: string;
+  name?: string;
+  display_name?: string;
+  version?: string;
+  minimum_os?: string;
+  encrypted?: boolean;
+  extensions?: string[];
+  icon?: string;
+  [key: string]: unknown;
+}
+
+export interface InstallRecord {
+  bundle_id: string;
+  name?: string;
+  version?: string;
+  expires?: string;
+  days_left?: number;
+  account?: string;
+  original_ipa?: string;
+  [key: string]: unknown;
+}
+
+export interface InstalledApps {
+  [bundleId: string]: {
+    name?: string;
+    version?: string;
+    [key: string]: unknown;
+  };
+}
+
+export type Page = "home" | "sideload" | "library" | "account" | "diagnostics" | "settings";
+
+export interface ProgressItem {
+  time: string;
+  line: string;
+}

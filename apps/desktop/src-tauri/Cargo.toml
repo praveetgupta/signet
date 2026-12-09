@@ -1,0 +1,25 @@
+[package]
+name = "signet-desktop"
+version = "0.1.0"
+description = "A polished open-source iOS sideloading studio"
+authors = ["Signet contributors"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/praveetgupta/signet"
+edition = "2021"
+rust-version = "1.85"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "sync", "time", "rt-multi-thread"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

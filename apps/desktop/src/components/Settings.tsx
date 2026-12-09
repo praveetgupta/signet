@@ -1,0 +1,85 @@
+import { useState } from "react";
+import { ShieldCheck } from "lucide-react";
+
+export function Settings() {
+  const [autoRefresh, setAutoRefresh] = useState(true);
+  const [keepSigned, setKeepSigned] = useState(false);
+  const [preferUsb, setPreferUsb] = useState(true);
+  const [redactLogs, setRedactLogs] = useState(true);
+
+  return (
+    <div className="page">
+      <header className="page-header">
+        <div>
+          <p className="eyebrow">Settings</p>
+          <h1>Quiet defaults. Explicit control.</h1>
+          <p className="subtitle">The safest choice should also be the easiest one. Advanced behavior stays visible, reversible, and explained.</p>
+        </div>
+      </header>
+
+      <div className="grid two">
+        <section className="card pad">
+          <div className="card-title">
+            <div>
+              <h2>Renewal</h2>
+              <p>How Signet keeps development-signed apps alive.</p>
+            </div>
+          </div>
+          <div className="settings-group">
+            <div className="setting-row">
+              <div className="setting-copy">
+                <strong>Automatic refresh</strong>
+                <span>Renew apps near expiry when the device is reachable. Apple may still require user verification; Signet should ask rather than fail silently.</span>
+              </div>
+              <button className={`switch ${autoRefresh ? "on" : ""}`} type="button" onClick={() => setAutoRefresh(!autoRefresh)} aria-label="Toggle automatic refresh" />
+            </div>
+            <div className="setting-row">
+              <div className="setting-copy">
+                <strong>Keep signed packages</strong>
+                <span>Useful for reinstalling without signing again, at the cost of local disk space.</span>
+              </div>
+              <button className={`switch ${keepSigned ? "on" : ""}`} type="button" onClick={() => setKeepSigned(!keepSigned)} aria-label="Toggle keeping signed packages" />
+            </div>
+          </div>
+        </section>
+
+        <section className="card pad">
+          <div className="card-title">
+            <div>
+              <h2>Connection</h2>
+              <p>How Signet reaches your devices.</p>
+            </div>
+          </div>
+          <div className="settings-group">
+            <div className="setting-row">
+              <div className="setting-copy">
+                <strong>Prefer USB</strong>
+                <span>Use the cable when available and fall back to previously paired Wi-Fi only when appropriate.</span>
+              </div>
+              <button className={`switch ${preferUsb ? "on" : ""}`} type="button" onClick={() => setPreferUsb(!preferUsb)} aria-label="Toggle preferring USB" />
+            </div>
+            <div className="setting-row">
+              <div className="setting-copy">
+                <strong>Redact diagnostics</strong>
+                <span>Remove account, device, key, token, and pairing identifiers from logs intended for sharing.</span>
+              </div>
+              <button className={`switch ${redactLogs ? "on" : ""}`} type="button" onClick={() => setRedactLogs(!redactLogs)} aria-label="Toggle diagnostic redaction" />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section className="card pad" style={{ marginTop: 18 }}>
+        <div className="card-title"><h2>Security commitment</h2></div>
+        <div className="notice info">
+          <ShieldCheck size={18} />
+          <div>
+            These controls are currently product-shell state while the settings backend is implemented. They define the intended behavior: no telemetry, no hidden background authentication, no unverified updates, and no unredacted sensitive data in shareable diagnostics.
+          </div>
+        </div>
+      </section>
+
+      <p className="footer-note">Signet is an independent open-source project and is not affiliated with Apple Inc.</p>
+    </div>
+  );
+}

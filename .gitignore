@@ -1,0 +1,25 @@
+# Desktop dependencies and build output
+node_modules/
+dist/
+target/
+src-tauri/target/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+# Local signing/device state — never commit credentials or device identity material
+*.pairing
+*.mobileprovision
+*.p12
+*.key
+*private*.pem
+secrets.json
