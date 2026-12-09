@@ -7,6 +7,7 @@
 import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
 import type {
   CatalogApp,
+  Channel,
   Manifest,
   Release,
   ReleaseLocation
@@ -18,6 +19,8 @@ type TrustedApp = {
   readonly license: CatalogApp['license']
   readonly githubRepos: ReadonlySet<string>
   readonly urls: ReadonlySet<string>
+  /** A pinned channel has one file; every mirror of it must carry the same checksum. */
+  readonly pinnedChecksums: ReadonlyMap<Channel, string>
 }
 
 const releaseLocations = (release: Release): readonly ReleaseLocation[] => [
@@ -25,19 +28,29 @@ const releaseLocations = (release: Release): readonly ReleaseLocation[] => [
   ...(release.mirrors ?? [])
 ]
 
-const channelReleases = (app: CatalogApp): readonly Release[] =>
-  [app.channels.stable, app.channels.nightly].filter(
-    (release): release is Release => release !== undefined
+const channelReleases = (
+  app: CatalogApp
+): readonly (readonly [Channel, Release])[] =>
+  (
+    [
+      ['stable', app.channels.stable],
+      ['nightly', app.channels.nightly]
+    ] as const
+  ).filter(
+    (entry): entry is readonly [Channel, Release] => entry[1] !== undefined
   )
 
 const trustedApp = (app: CatalogApp): TrustedApp => {
   const githubRepos = new Set<string>()
   const urls = new Set<string>()
+  const pinnedChecksums = new Map<Channel, string>()
 
-  for (const release of channelReleases(app)) {
+  for (const [channel, release] of channelReleases(app)) {
     for (const location of releaseLocations(release)) {
       if ('github' in location) githubRepos.add(location.github.repo)
       else urls.add(location.url)
+      if (location.sha256 && !pinnedChecksums.has(channel))
+        pinnedChecksums.set(channel, location.sha256)
     }
   }
 
@@ -46,7 +59,8 @@ const trustedApp = (app: CatalogApp): TrustedApp => {
     kind: app.kind,
     license: app.license,
     githubRepos,
-    urls
+    urls,
+    pinnedChecksums
   }
 }
 
@@ -70,6 +84,17 @@ const checkLocation = (
     throw new Error(`remote catalog uses an untrusted URL for ${app.id}`)
 }
 
+const checkPinnedChecksum = (
+  app: CatalogApp,
+  trusted: TrustedApp,
+  channel: Channel,
+  location: ReleaseLocation
+): void => {
+  const pinned = trusted.pinnedChecksums.get(channel)
+  if (pinned && location.sha256 !== pinned)
+    throw new Error(`remote catalog changes the pinned file of ${app.id}`)
+}
+
 /**
  * Returns the remote manifest when every app and download location stays inside the built-in trust boundary.
  * Throws otherwise; callers fall back to the last trusted or built-in manifest.
@@ -91,9 +116,11 @@ export const validateRemoteManifest = (
     if (app.license !== baselineApp.license)
       throw new Error(`remote catalog changes the license review of ${app.id}`)
 
-    for (const release of channelReleases(app)) {
-      for (const location of releaseLocations(release))
+    for (const [channel, release] of channelReleases(app)) {
+      for (const location of releaseLocations(release)) {
         checkLocation(app, baselineApp, location)
+        checkPinnedChecksum(app, baselineApp, channel, location)
+      }
     }
   }
 

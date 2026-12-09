@@ -2,7 +2,7 @@
 
 `sources.json` lists what Signet can install and where each release comes from. The app downloads this file from `main`, so a change merged here reaches every user **without an app release**. That's how Signet keeps working when a release moves inside a project or a mirror disappears. A built-in copy (`packages/catalog/src/domain/default-manifest.ts`, which must stay identical; a test checks this) is used when the file cannot be fetched.
 
-The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, but it cannot add an app, move an app to another repository, change its bundle ID or install kind, or introduce a new direct-download URL. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
+The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, but it cannot add an app, move an app to another repository, change its bundle ID or install kind, or introduce a new direct-download URL. It also cannot change or remove the checksum of a channel that pins one file; every mirror of that channel must pin the same file. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
 
 ## Format
 
