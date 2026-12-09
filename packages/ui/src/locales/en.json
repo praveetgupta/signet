@@ -346,6 +346,7 @@
         "notice": "Attribution",
         "privacy": "Privacy",
         "security": "Security review",
+        "validation": "Validation",
         "signing": "Code signing"
       }
     },

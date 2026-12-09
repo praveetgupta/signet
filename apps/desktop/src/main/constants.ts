@@ -26,6 +26,10 @@ export const allowedExternalLinks = [
   },
   {
     origin: 'https://github.com',
+    path: '/praveetgupta/signet/blob/main/docs/validation.md'
+  },
+  {
+    origin: 'https://github.com',
     path: '/praveetgupta/signet/blob/main/docs/code-signing-policy.md'
   },
   { origin: 'https://account.apple.com', path: '/' },

@@ -30,6 +30,10 @@ export const aboutLinks = [
     url: 'https://github.com/praveetgupta/signet/blob/main/docs/security-review.md'
   },
   {
+    id: 'validation',
+    url: 'https://github.com/praveetgupta/signet/blob/main/docs/validation.md'
+  },
+  {
     id: 'signing',
     url: 'https://github.com/praveetgupta/signet/blob/main/docs/code-signing-policy.md'
   }

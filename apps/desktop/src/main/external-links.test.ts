@@ -15,6 +15,7 @@ describe('isAllowedExternalLink', () => {
       '/praveetgupta/signet/blob/main/NOTICE',
       '/praveetgupta/signet/blob/main/docs/privacy.md',
       '/praveetgupta/signet/blob/main/docs/security-review.md',
+      '/praveetgupta/signet/blob/main/docs/validation.md',
       '/praveetgupta/signet/blob/main/docs/code-signing-policy.md'
     ])
       expect(isAllowedExternalLink(`https://github.com${path}`), path).toBe(
