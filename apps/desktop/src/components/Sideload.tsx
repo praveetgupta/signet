@@ -44,7 +44,7 @@ export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProp
   const encrypted = Boolean(inspection?.encrypted || inspection?.has_sc_info);
   const deviceIos = typeof deviceInfo?.ProductVersion === "string" ? deviceInfo.ProductVersion : undefined;
   const minimumOs = typeof inspection?.minimum_os === "string" ? inspection.minimum_os : undefined;
-  const compatibility = useMemo(() => {
+  const osCompatibility = useMemo(() => {
     if (!minimumOs || !deviceIos) return "unknown";
     const parse = (value: string) => value.split(".").map((part) => Number.parseInt(part, 10) || 0);
     const device = parse(deviceIos);
@@ -57,6 +57,27 @@ export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProp
     }
     return "compatible";
   }, [deviceIos, minimumOs]);
+  const deviceCpu = typeof deviceInfo?.CPUArchitecture === "string" ? deviceInfo.CPUArchitecture.toLowerCase() : undefined;
+  const architectures = Array.isArray(inspection?.architectures) ? inspection.architectures.map((item) => item.toLowerCase()) : [];
+  const cpuCompatibility = useMemo(() => {
+    if (!deviceCpu || !architectures.length) return "unknown";
+    const iosMajor = Number.parseInt(deviceIos || "", 10);
+    const legacy32Bit = iosMajor > 0 && iosMajor <= 10;
+    const runnable: Record<string, string[]> = {
+      armv7: ["armv7"],
+      armv7s: ["armv7s", "armv7"],
+      arm64: legacy32Bit ? ["arm64", "armv7s", "armv7"] : ["arm64"],
+      arm64e: legacy32Bit ? ["arm64e", "arm64", "armv7s", "armv7"] : ["arm64e", "arm64"]
+    };
+    const supported = runnable[deviceCpu];
+    if (!supported) return "unknown";
+    return architectures.some((item) => supported.includes(item)) ? "compatible" : "incompatible";
+  }, [architectures, deviceCpu, deviceIos]);
+  const compatibility = osCompatibility === "incompatible" || cpuCompatibility === "incompatible"
+    ? "incompatible"
+    : osCompatibility === "compatible" && cpuCompatibility === "compatible"
+      ? "compatible"
+      : "unknown";
 
   function choosePackage(selectedPath: string) {
     setPath(selectedPath);
@@ -216,7 +237,7 @@ export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProp
             <button className="button secondary" type="button" disabled={!effectivePath || busy !== null} onClick={inspect}>
               <ScanSearch size={16} /> {busy === "inspect" ? "Inspecting…" : "Inspect"}
             </button>
-            <button className="button" type="button" disabled={!effectivePath || busy !== null || encrypted || compatibility === "incompatible"} onClick={install}>
+            <button className="button" type="button" disabled={!effectivePath || !inspection || busy !== null || encrypted || compatibility === "incompatible"} onClick={install}>
               <Play size={16} /> {busy === "install" ? "Installing…" : "Sign & install"}
             </button>
             {busy === "install" && installRequestId && (
@@ -225,6 +246,10 @@ export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProp
               </button>
             )}
           </div>
+
+          {effectivePath && !inspection && (
+            <p className="quota-note" style={{ marginTop: 12 }}>Inspect first so Signet can stop encrypted or incompatible packages before spending Apple provisioning quota.</p>
+          )}
 
           {error && (
             <div className="notice" style={{ marginTop: 16 }}>
@@ -289,13 +314,14 @@ export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProp
               <div className="metric"><span className="metric-label">Extensions</span><span className="metric-value">{extensionCount}</span></div>
               <div className="metric"><span className="metric-label">Architectures</span><span className="metric-value">{Array.isArray(inspection.architectures) && inspection.architectures.length ? inspection.architectures.join(", ") : "—"}</span></div>
               <div className="metric"><span className="metric-label">Estimated App IDs</span><span className="metric-value">{estimatedAppIds ?? "—"}</span></div>
-              <div className="metric"><span className="metric-label">Device fit</span><span className="metric-value">{compatibility === "compatible" ? "Compatible" : compatibility === "incompatible" ? `Requires iOS ${minimumOs}` : "Connect a device to check"}</span></div>
+              <div className="metric"><span className="metric-label">Device fit</span><span className="metric-value">{compatibility === "compatible" ? "Compatible" : compatibility === "incompatible" ? (osCompatibility === "incompatible" ? `Requires iOS ${minimumOs}` : "CPU incompatible") : "Connect a device to check"}</span></div>
               {(encrypted || compatibility === "incompatible" || (!removeExtensions && extensionCount > 0)) && (
                 <div className="notice" style={{ marginTop: 12 }}>
                   <ShieldAlert size={18} />
                   <div>
                     {encrypted && <p>Encrypted App Store packages cannot be signed or installed. Use an open-source or otherwise unencrypted IPA you are entitled to install.</p>}
-                    {compatibility === "incompatible" && <p>This package requires iOS {minimumOs}; the connected device reports iOS {deviceIos}.</p>}
+                    {compatibility === "incompatible" && osCompatibility === "incompatible" && <p>This package requires iOS {minimumOs}; the connected device reports iOS {deviceIos}.</p>}
+                    {compatibility === "incompatible" && cpuCompatibility === "incompatible" && <p>This package does not contain code for the device's {deviceCpu || "CPU"} architecture.</p>}
                     {!removeExtensions && extensionCount > 0 && <p>Keeping {extensionCount} extension{extensionCount === 1 ? "" : "s"} may require {estimatedAppIds} App IDs. Free Apple IDs can register only about 10 new identifiers per rolling week.</p>}
                   </div>
                 </div>

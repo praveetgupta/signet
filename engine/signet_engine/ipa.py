@@ -319,6 +319,27 @@ def _extract_icon(
 _DEVICE_ARCHES = {"armv7", "armv7s", "arm64", "arm64e", "arm64_32"}
 
 
+def _executable_encryption_state(
+    zf: zipfile.ZipFile, names: list[str], app: str, info: dict[str, Any]
+) -> bool | None:
+    """Read the main executable's FairPlay bit directly from the IPA.
+
+    ``SC_Info`` is only a distribution hint; an encrypted executable can exist without
+    it. Provisioning before discovering that bit wastes one of Apple's weekly App IDs.
+    """
+    executable = info.get("CFBundleExecutable")
+    if not isinstance(executable, str) or "/" in executable or "\\" in executable:
+        return None
+    entry = f"{app}/{executable}"
+    if entry not in names:
+        return None
+    try:
+        with zf.open(entry) as fh:
+            return encryption_state_from_bytes(fh.read(1 << 20))
+    except (OSError, zipfile.BadZipFile, zlib.error):
+        return None
+
+
 def _executable_arches(zf: zipfile.ZipFile, names: list[str], app: str, info: dict[str, Any]) -> list[str]:
     """CPU architectures of the app's main executable, read from its header only.
 
@@ -354,6 +375,7 @@ def inspect(ipa_path: str) -> dict[str, Any]:
             info = plistlib.loads(zf.read(f"{app}/Info.plist"))
             icon = _extract_icon(zf, names, app, info)
             architectures = _executable_arches(zf, names, app, info)
+            encrypted = _executable_encryption_state(zf, names, app, info)
     except IpaError:
         raise  # already phrased for a person
     except FileNotFoundError:
@@ -389,6 +411,7 @@ def inspect(ipa_path: str) -> dict[str, Any]:
         "platform": _platform(info),
         "has_embedded_provision": f"{app}/embedded.mobileprovision" in names,
         "has_sc_info": has_sc_info,
+        "encrypted": encrypted,
         "frameworks": frameworks,
         "extensions": extensions,
         "has_watch_app": has_watch,
@@ -551,6 +574,37 @@ def _read_thin_cryptid(data: bytes, base: int) -> bool | None:
     return False
 
 
+def encryption_state_from_bytes(data: bytes) -> bool | None:
+    """FairPlay encryption state for the bytes of one Mach-O, or ``None`` if unknown."""
+    if len(data) < 8:
+        return None
+    magic = struct.unpack_from(">I", data, 0)[0]
+    if magic in _FAT_MAGICS:
+        is64 = magic in (0xCAFEBABF, 0xBFBAFECA)
+        nfat = struct.unpack_from(">I", data, 4)[0]
+        entry_size = 32 if is64 else 20
+        results: list[bool] = []
+        for index in range(nfat):
+            entry = 8 + index * entry_size
+            if entry + entry_size > len(data):
+                break
+            if is64:
+                slice_off = struct.unpack_from(">Q", data, entry + 8)[0]
+            else:
+                slice_off = struct.unpack_from(">I", data, entry + 8)[0]
+            if slice_off + 8 <= len(data):
+                result = _read_thin_cryptid(data, slice_off)
+                if result is not None:
+                    results.append(result)
+        if not results:
+            return None
+        return any(results)
+    if magic in _THIN_MAGICS:
+        return _read_thin_cryptid(data, 0)
+    return None
+
+
+
 def is_encrypted(macho_path: Path) -> bool | None:
     """Return True/False if a Mach-O is FairPlay-encrypted, or None if unknown.
 
@@ -561,31 +615,7 @@ def is_encrypted(macho_path: Path) -> bool | None:
             data = fh.read(1 << 20)  # 1 MiB is far more than header + load commands
     except OSError:
         return None
-    if len(data) < 8:
-        return None
-
-    magic = struct.unpack_from(">I", data, 0)[0]
-    if magic in _FAT_MAGICS:
-        is64 = magic in (0xCAFEBABF, 0xBFBAFECA)
-        nfat = struct.unpack_from(">I", data, 4)[0]
-        entry_size = 32 if is64 else 20
-        results: list[bool] = []
-        for i in range(nfat):
-            entry = 8 + i * entry_size
-            if is64:
-                slice_off = struct.unpack_from(">Q", data, entry + 8)[0]
-            else:
-                slice_off = struct.unpack_from(">I", data, entry + 8)[0]
-            if slice_off + 8 <= len(data):
-                res = _read_thin_cryptid(data, slice_off)
-                if res is not None:
-                    results.append(res)
-        if not results:
-            return None
-        return any(results)
-    if magic in _THIN_MAGICS:
-        return _read_thin_cryptid(data, 0)
-    return None
+    return encryption_state_from_bytes(data)
 
 
 def _zip_dir(source: Path, output: str, compresslevel: int) -> None:

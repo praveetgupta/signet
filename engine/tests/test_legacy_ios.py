@@ -316,3 +316,11 @@ def test_the_free_app_limit_message_passes_through_untouched(harness) -> None:
 
     with pytest.raises(apps.InstallLimitError, match="most apps a free Apple ID"):
         run(OLD_IPAD, {"minimum_os": "15.0", "architectures": ["arm64"]}, limit)
+
+
+def test_inspect_reports_fairplay_without_an_sc_info_directory(tmp_path: Path) -> None:
+    encrypted = make_ipa(tmp_path / "encrypted.ipa", executable=thin32(cryptid=1))
+    clear = make_ipa(tmp_path / "clear.ipa", executable=thin32(cryptid=0))
+    assert ipa.inspect(str(encrypted))["encrypted"] is True
+    assert ipa.inspect(str(encrypted))["has_sc_info"] is False
+    assert ipa.inspect(str(clear))["encrypted"] is False
