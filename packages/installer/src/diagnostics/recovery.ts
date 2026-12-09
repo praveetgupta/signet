@@ -32,7 +32,7 @@ export const RecoveryAction = {
   ChooseAnotherIpa: 'choose-another-ipa',
   ChooseAnotherChannel: 'choose-another-channel',
   ImportIpa: 'import-ipa',
-  UpdateSignet: 'update-ipaforge',
+  UpdateSignet: 'update-signet',
   ReportIssue: 'report-issue'
 } as const
 

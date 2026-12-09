@@ -811,7 +811,7 @@
     "choose-another-ipa": "選擇另一個 IPA",
     "choose-another-channel": "選擇另一個頻道",
     "import-ipa": "匯入 IPA",
-    "update-ipaforge": "更新 Signet",
+    "update-signet": "更新 Signet",
     "report-issue": "回報問題",
     "or": "或",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "撤銷憑證？",
       "body": "此團隊的開發憑證已達上限，因此 Signet 需要撤銷一個才能建立自己的憑證。以被撤銷的憑證簽署的應用程式將停止刷新。",
-      "ipaforge": "由另一部電腦上的 Signet 建立",
+      "signet": "由另一部電腦上的 Signet 建立",
       "sidestore": "由 SideStore 建立",
       "machine": "在「{machine}」上建立（通常是 Xcode）",
       "unknown": "由未知工具建立",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, other {# 個憑證}}",
       "maker": {
         "thisComputer": "此電腦上的 Signet",
-        "ipaforge": "另一部電腦上的 Signet",
+        "signet": "另一部電腦上的 Signet",
         "sidestore": "SideStore",
         "machine": "「{machine}」（通常是 Xcode）",
         "unknown": "未知工具"

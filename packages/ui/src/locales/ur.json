@@ -811,7 +811,7 @@
     "choose-another-ipa": "کوئی دوسرا IPA چنیں",
     "choose-another-channel": "کوئی دوسرا چینل چنیں",
     "import-ipa": "IPA امپورٹ کریں",
-    "update-ipaforge": "Signet اپ ڈیٹ کریں",
+    "update-signet": "Signet اپ ڈیٹ کریں",
     "report-issue": "مسئلے کی رپورٹ کریں",
     "or": "یا",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "سرٹیفکیٹ منسوخ کریں؟",
       "body": "اس ٹیم کے پاس ڈیولپمنٹ سرٹیفکیٹس کی زیادہ سے زیادہ تعداد پہلے ہی موجود ہے، اس لیے Signet کو اپنا بنانے کے لیے ایک منسوخ کرنا ہوگا۔ جو ایپس منسوخ ہونے والے سرٹیفکیٹ سے سائن ہوئی ہیں وہ ریفریش ہونا بند ہو جائیں گی۔",
-      "ipaforge": "کسی دوسرے کمپیوٹر پر Signet نے بنایا",
+      "signet": "کسی دوسرے کمپیوٹر پر Signet نے بنایا",
       "sidestore": "SideStore نے بنایا",
       "machine": "“{machine}” پر بنایا گیا (عموماً Xcode)",
       "unknown": "کسی نامعلوم ٹول نے بنایا",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# سرٹیفکیٹ} other {# سرٹیفکیٹس}}",
       "maker": {
         "thisComputer": "اس کمپیوٹر پر Signet",
-        "ipaforge": "کسی دوسرے کمپیوٹر پر Signet",
+        "signet": "کسی دوسرے کمپیوٹر پر Signet",
         "sidestore": "SideStore",
         "machine": "“{machine}” (عموماً Xcode)",
         "unknown": "ایک نامعلوم ٹول"

@@ -811,7 +811,7 @@
     "choose-another-ipa": "IPA دیگری انتخاب کنید",
     "choose-another-channel": "کانال دیگری انتخاب کنید",
     "import-ipa": "یک IPA وارد کنید",
-    "update-ipaforge": "Signet را به‌روزرسانی کنید",
+    "update-signet": "Signet را به‌روزرسانی کنید",
     "report-issue": "مشکل را گزارش دهید",
     "or": "یا",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "یک گواهی باطل شود؟",
       "body": "این تیم از قبل به حداکثر گواهی‌های توسعه رسیده است، بنابراین Signet باید یکی را باطل کند تا گواهی خودش را بسازد. برنامه‌هایی که با گواهی باطل‌شده امضا شده‌اند دیگر تازه‌سازی نمی‌شوند.",
-      "ipaforge": "ساخته‌ی Signet روی رایانه‌ی دیگر",
+      "signet": "ساخته‌ی Signet روی رایانه‌ی دیگر",
       "sidestore": "ساخته‌ی SideStore",
       "machine": "ساخته‌شده روی «{machine}» (معمولاً Xcode)",
       "unknown": "ساخته‌ی ابزاری ناشناخته",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# گواهی} other {# گواهی}}",
       "maker": {
         "thisComputer": "Signet روی این رایانه",
-        "ipaforge": "Signet روی رایانه‌ی دیگر",
+        "signet": "Signet روی رایانه‌ی دیگر",
         "sidestore": "SideStore",
         "machine": "«{machine}» (معمولاً Xcode)",
         "unknown": "ابزاری ناشناخته"

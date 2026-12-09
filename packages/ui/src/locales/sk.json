@@ -811,7 +811,7 @@
     "choose-another-ipa": "Vybrať iný IPA",
     "choose-another-channel": "Vybrať iný kanál",
     "import-ipa": "Importovať IPA",
-    "update-ipaforge": "Aktualizovať Signet",
+    "update-signet": "Aktualizovať Signet",
     "report-issue": "Nahlásiť problém",
     "or": "Alebo",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Zrušiť certifikát?",
       "body": "Tento tím už má maximálny počet vývojárskych certifikátov, takže Signet musí jeden zrušiť, aby si vytvoril vlastný. Aplikácie podpísané zrušeným prestanú sa obnovovať.",
-      "ipaforge": "Vytvoril Signet na inom počítači",
+      "signet": "Vytvoril Signet na inom počítači",
       "sidestore": "Vytvoril SideStore",
       "machine": "Vytvorený na „{machine}“ (zvyčajne Xcode)",
       "unknown": "Vytvoril neznámy nástroj",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# certifikát} few {# certifikáty} other {# certifikátov}}",
       "maker": {
         "thisComputer": "Signet v tomto počítači",
-        "ipaforge": "Signet na inom počítači",
+        "signet": "Signet na inom počítači",
         "sidestore": "SideStore",
         "machine": "„{machine}“ (zvyčajne Xcode)",
         "unknown": "Neznámy nástroj"

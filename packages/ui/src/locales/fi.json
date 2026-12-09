@@ -811,7 +811,7 @@
     "choose-another-ipa": "Valitse toinen IPA",
     "choose-another-channel": "Valitse toinen kanava",
     "import-ipa": "Tuo IPA",
-    "update-ipaforge": "Päivitä Signet",
+    "update-signet": "Päivitä Signet",
     "report-issue": "Ilmoita ongelmasta",
     "or": "Tai",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Mitätöidäänkö varmenne?",
       "body": "Tiimillä on jo kehitysvarmenteiden enimmäismäärä, joten Signetn täytyy mitätöidä yksi tehdäkseen omansa. Mitätöidyllä allekirjoitetut sovellukset lakkaavat uudistumasta.",
-      "ipaforge": "Signetn tekemä toisella tietokoneella",
+      "signet": "Signetn tekemä toisella tietokoneella",
       "sidestore": "SideStoren tekemä",
       "machine": "Tehty koneella “{machine}” (yleensä Xcode)",
       "unknown": "Tuntemattoman työkalun tekemä",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# varmenne} other {# varmennetta}}",
       "maker": {
         "thisComputer": "Signet tällä tietokoneella",
-        "ipaforge": "Signet toisella tietokoneella",
+        "signet": "Signet toisella tietokoneella",
         "sidestore": "SideStore",
         "machine": "“{machine}” (yleensä Xcode)",
         "unknown": "Tuntematon työkalu"

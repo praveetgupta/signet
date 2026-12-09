@@ -811,7 +811,7 @@
     "choose-another-ipa": "เลือก IPA อื่น",
     "choose-another-channel": "เลือกช่องทางอื่น",
     "import-ipa": "นำเข้า IPA",
-    "update-ipaforge": "อัปเดต Signet",
+    "update-signet": "อัปเดต Signet",
     "report-issue": "รายงานปัญหา",
     "or": "หรือ",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "เพิกถอนใบรับรองหรือไม่",
       "body": "ทีมนี้มีใบรับรองสำหรับการพัฒนาถึงจำนวนสูงสุดแล้ว Signet จึงต้องเพิกถอนหนึ่งใบเพื่อสร้างใบของตัวเอง แอปที่เซ็นด้วยใบที่ถูกเพิกถอนจะรีเฟรชไม่ได้อีก",
-      "ipaforge": "สร้างโดย Signet บนคอมพิวเตอร์เครื่องอื่น",
+      "signet": "สร้างโดย Signet บนคอมพิวเตอร์เครื่องอื่น",
       "sidestore": "สร้างโดย SideStore",
       "machine": "สร้างบน “{machine}” (มักเป็น Xcode)",
       "unknown": "สร้างโดยเครื่องมือที่ไม่รู้จัก",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, other {# ใบรับรอง}}",
       "maker": {
         "thisComputer": "Signet บนคอมพิวเตอร์เครื่องนี้",
-        "ipaforge": "Signet บนคอมพิวเตอร์เครื่องอื่น",
+        "signet": "Signet บนคอมพิวเตอร์เครื่องอื่น",
         "sidestore": "SideStore",
         "machine": "“{machine}” (มักเป็น Xcode)",
         "unknown": "เครื่องมือที่ไม่รู้จัก"

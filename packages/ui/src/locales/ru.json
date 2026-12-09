@@ -811,7 +811,7 @@
     "choose-another-ipa": "Выбрать другой IPA",
     "choose-another-channel": "Выбрать другой канал",
     "import-ipa": "Импортировать IPA",
-    "update-ipaforge": "Обновить Signet",
+    "update-signet": "Обновить Signet",
     "report-issue": "Сообщить о проблеме",
     "or": "Или",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Отозвать сертификат?",
       "body": "В этой команде уже максимум сертификатов разработчика, поэтому Signet нужно отозвать один, чтобы создать свой. Приложения, подписанные отозванным сертификатом, больше не удастся продлить.",
-      "ipaforge": "Создан Signet на другом компьютере",
+      "signet": "Создан Signet на другом компьютере",
       "sidestore": "Создан SideStore",
       "machine": "Создан на «{machine}» (обычно Xcode)",
       "unknown": "Создан неизвестным инструментом",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# сертификат} few {# сертификата} many {# сертификатов} other {# сертификата}}",
       "maker": {
         "thisComputer": "Signet на этом компьютере",
-        "ipaforge": "Signet на другом компьютере",
+        "signet": "Signet на другом компьютере",
         "sidestore": "SideStore",
         "machine": "«{machine}» (обычно Xcode)",
         "unknown": "Неизвестная программа"

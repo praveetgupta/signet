@@ -811,7 +811,7 @@
     "choose-another-ipa": "Başka bir IPA seçin",
     "choose-another-channel": "Başka bir kanal seçin",
     "import-ipa": "Bir IPA içe aktarın",
-    "update-ipaforge": "Signet’u güncelleyin",
+    "update-signet": "Signet’u güncelleyin",
     "report-issue": "Sorunu bildirin",
     "or": "Ya da",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Bir sertifika iptal edilsin mi?",
       "body": "Bu takım en fazla sayıda geliştirme sertifikasına zaten sahip, bu yüzden Signet kendi sertifikasını yapmak için birini iptal etmeli. İptal edilenle imzalanan uygulamalar yenilenmez.",
-      "ipaforge": "Signet tarafından başka bir bilgisayarda yapıldı",
+      "signet": "Signet tarafından başka bir bilgisayarda yapıldı",
       "sidestore": "SideStore tarafından yapıldı",
       "machine": "“{machine}” üzerinde yapıldı (genellikle Xcode)",
       "unknown": "Bilinmeyen bir araç tarafından yapıldı",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# sertifika} other {# sertifika}}",
       "maker": {
         "thisComputer": "Bu bilgisayardaki Signet",
-        "ipaforge": "Başka bir bilgisayardaki Signet",
+        "signet": "Başka bir bilgisayardaki Signet",
         "sidestore": "SideStore",
         "machine": "“{machine}” (genellikle Xcode)",
         "unknown": "Bilinmeyen bir araç"

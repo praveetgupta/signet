@@ -811,7 +811,7 @@
     "choose-another-ipa": "Kies een andere IPA",
     "choose-another-channel": "Kies een ander kanaal",
     "import-ipa": "Importeer een IPA",
-    "update-ipaforge": "Werk Signet bij",
+    "update-signet": "Werk Signet bij",
     "report-issue": "Meld het probleem",
     "or": "Of",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Een certificaat intrekken?",
       "body": "Dit team heeft al het maximale aantal ontwikkelaarscertificaten, dus Signet moet er een intrekken om zijn eigen te maken. Apps die met het ingetrokken certificaat zijn ondertekend, worden niet meer vernieuwd.",
-      "ipaforge": "Gemaakt door Signet op een andere computer",
+      "signet": "Gemaakt door Signet op een andere computer",
       "sidestore": "Gemaakt door SideStore",
       "machine": "Gemaakt op “{machine}” (meestal Xcode)",
       "unknown": "Gemaakt door een onbekende tool",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# certificaat} other {# certificaten}}",
       "maker": {
         "thisComputer": "Signet op deze computer",
-        "ipaforge": "Signet op een andere computer",
+        "signet": "Signet op een andere computer",
         "sidestore": "SideStore",
         "machine": "“{machine}” (meestal Xcode)",
         "unknown": "Een onbekende tool"

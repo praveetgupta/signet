@@ -811,7 +811,7 @@
     "choose-another-ipa": "Alege alt IPA",
     "choose-another-channel": "Alege alt canal",
     "import-ipa": "Importă un IPA",
-    "update-ipaforge": "Actualizează Signet",
+    "update-signet": "Actualizează Signet",
     "report-issue": "Raportează problema",
     "or": "Sau",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Revoci un certificat?",
       "body": "Această echipă are deja numărul maxim de certificate de dezvoltare, așa că Signet trebuie să revoce unul pentru a-și face unul propriu. Aplicațiile semnate cu cel revocat nu se mai reîmprospătează.",
-      "ipaforge": "Creat de Signet pe alt computer",
+      "signet": "Creat de Signet pe alt computer",
       "sidestore": "Creat de SideStore",
       "machine": "Creat pe „{machine}” (de obicei Xcode)",
       "unknown": "Creat de un instrument necunoscut",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# certificat} few {# certificate} other {# de certificate}}",
       "maker": {
         "thisComputer": "Signet pe acest computer",
-        "ipaforge": "Signet pe alt computer",
+        "signet": "Signet pe alt computer",
         "sidestore": "SideStore",
         "machine": "„{machine}” (de obicei Xcode)",
         "unknown": "Un program necunoscut"

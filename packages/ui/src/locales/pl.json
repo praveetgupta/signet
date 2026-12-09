@@ -811,7 +811,7 @@
     "choose-another-ipa": "Wybierz inny plik IPA",
     "choose-another-channel": "Wybierz inny kanał",
     "import-ipa": "Zaimportuj plik IPA",
-    "update-ipaforge": "Zaktualizuj Signet",
+    "update-signet": "Zaktualizuj Signet",
     "report-issue": "Zgłoś problem",
     "or": "Albo",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Unieważnić certyfikat?",
       "body": "Ten zespół ma już maksymalną liczbę certyfikatów deweloperskich, więc Signet musi unieważnić jeden, aby utworzyć własny. Aplikacje podpisane unieważnionym przestaną się odświeżać.",
-      "ipaforge": "Utworzony przez Signet na innym komputerze",
+      "signet": "Utworzony przez Signet na innym komputerze",
       "sidestore": "Utworzony przez SideStore",
       "machine": "Utworzony na „{machine}” (zwykle Xcode)",
       "unknown": "Utworzony przez nieznane narzędzie",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# certyfikat} few {# certyfikaty} many {# certyfikatów} other {# certyfikatu}}",
       "maker": {
         "thisComputer": "Signet na tym komputerze",
-        "ipaforge": "Signet na innym komputerze",
+        "signet": "Signet na innym komputerze",
         "sidestore": "SideStore",
         "machine": "„{machine}” (zwykle Xcode)",
         "unknown": "Nieznane narzędzie"

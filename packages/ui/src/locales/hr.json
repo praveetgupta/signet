@@ -811,7 +811,7 @@
     "choose-another-ipa": "Odaberi drugi IPA",
     "choose-another-channel": "Odaberi drugi kanal",
     "import-ipa": "Uvezi IPA",
-    "update-ipaforge": "Ažuriraj Signet",
+    "update-signet": "Ažuriraj Signet",
     "report-issue": "Prijavi problem",
     "or": "Ili",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Opozvati certifikat?",
       "body": "Ovaj tim već ima najveći dopušteni broj razvojnih certifikata pa Signet mora opozvati jedan da bi izradio vlastiti. Aplikacije potpisane opozvanim certifikatom prestaju se osvježavati.",
-      "ipaforge": "Izradio Signet na drugom računalu",
+      "signet": "Izradio Signet na drugom računalu",
       "sidestore": "Izradio SideStore",
       "machine": "Izrađen na “{machine}” (obično Xcode)",
       "unknown": "Izradio nepoznati alat",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# certifikat} few {# certifikata} other {# certifikata}}",
       "maker": {
         "thisComputer": "Signet na ovom računalu",
-        "ipaforge": "Signet na drugom računalu",
+        "signet": "Signet na drugom računalu",
         "sidestore": "SideStore",
         "machine": "“{machine}” (obično Xcode)",
         "unknown": "Nepoznati alat"

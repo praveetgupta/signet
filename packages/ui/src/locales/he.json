@@ -811,7 +811,7 @@
     "choose-another-ipa": "בחר IPA אחר",
     "choose-another-channel": "בחר ערוץ אחר",
     "import-ipa": "ייבא IPA",
-    "update-ipaforge": "עדכן את Signet",
+    "update-signet": "עדכן את Signet",
     "report-issue": "דווח על הבעיה",
     "or": "או",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "לבטל תעודה?",
       "body": "בצוות הזה כבר יש את המספר המרבי של תעודות פיתוח, ולכן Signet צריך לבטל אחת כדי ליצור תעודה משלו. אפליקציות שנחתמו בתעודה שתבוטל יפסיקו להתרענן.",
-      "ipaforge": "נוצרה על ידי Signet במחשב אחר",
+      "signet": "נוצרה על ידי Signet במחשב אחר",
       "sidestore": "נוצרה על ידי SideStore",
       "machine": "נוצרה ב-“{machine}” (בדרך כלל Xcode)",
       "unknown": "נוצרה על ידי כלי לא מוכר",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {תעודה אחת} two {שתי תעודות} other {# תעודות}}",
       "maker": {
         "thisComputer": "Signet במחשב הזה",
-        "ipaforge": "Signet במחשב אחר",
+        "signet": "Signet במחשב אחר",
         "sidestore": "SideStore",
         "machine": "“{machine}” (בדרך כלל Xcode)",
         "unknown": "כלי לא מוכר"

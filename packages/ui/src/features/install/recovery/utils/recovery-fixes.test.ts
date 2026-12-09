@@ -23,7 +23,7 @@ describe('recoveryFixes', () => {
       first: 'check-network',
       others: []
     })
-    expect(recoveryFixes(['update-ipaforge', 'report-issue'])).toEqual({
+    expect(recoveryFixes(['update-signet', 'report-issue'])).toEqual({
       first: undefined,
       others: []
     })

@@ -9,7 +9,7 @@ export const certificateOriginPatterns = [
 
 /** A certificate's name in the revoke list, by who made it. */
 export const certificateTitleKeys = {
-  signet: 'prompts.revoke.ipaforge',
+  signet: 'prompts.revoke.signet',
   sidestore: 'prompts.revoke.sidestore',
   machine: 'prompts.revoke.machine',
   unknown: 'prompts.revoke.unknown'

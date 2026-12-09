@@ -34,7 +34,7 @@ export const tagClasses = {
 /** A certificate's maker, by who made it; Signet's own on this computer is told apart by its stored key. */
 export const certificateMakerKeys = {
   thisComputer: 'portal.certificates.maker.thisComputer',
-  signet: 'portal.certificates.maker.ipaforge',
+  signet: 'portal.certificates.maker.signet',
   sidestore: 'portal.certificates.maker.sidestore',
   machine: 'portal.certificates.maker.machine',
   unknown: 'portal.certificates.maker.unknown'

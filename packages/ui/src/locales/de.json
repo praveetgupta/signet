@@ -811,7 +811,7 @@
     "choose-another-ipa": "Andere IPA wählen",
     "choose-another-channel": "Anderen Kanal wählen",
     "import-ipa": "IPA importieren",
-    "update-ipaforge": "Signet aktualisieren",
+    "update-signet": "Signet aktualisieren",
     "report-issue": "Problem melden",
     "or": "Oder",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Ein Zertifikat widerrufen?",
       "body": "Dieses Team hat bereits die maximale Anzahl an Entwicklungszertifikaten, daher muss Signet eines widerrufen, um ein eigenes zu erstellen. Mit dem widerrufenen signierte Apps können nicht mehr erneuert werden.",
-      "ipaforge": "Von Signet auf einem anderen Computer erstellt",
+      "signet": "Von Signet auf einem anderen Computer erstellt",
       "sidestore": "Von SideStore erstellt",
       "machine": "Auf „{machine}“ erstellt (meist Xcode)",
       "unknown": "Von einem unbekannten Tool erstellt",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# Zertifikat} other {# Zertifikate}}",
       "maker": {
         "thisComputer": "Signet auf diesem Computer",
-        "ipaforge": "Signet auf einem anderen Computer",
+        "signet": "Signet auf einem anderen Computer",
         "sidestore": "SideStore",
         "machine": "„{machine}“ (meist Xcode)",
         "unknown": "Ein unbekanntes Programm"

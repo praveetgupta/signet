@@ -811,7 +811,7 @@
     "choose-another-ipa": "اختر ملف IPA آخر",
     "choose-another-channel": "اختر قناة أخرى",
     "import-ipa": "استورد ملف IPA",
-    "update-ipaforge": "حدّث Signet",
+    "update-signet": "حدّث Signet",
     "report-issue": "أبلغ عن المشكلة",
     "or": "أو",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "إبطال شهادة؟",
       "body": "لدى هذا الفريق الحد الأقصى من شهادات التطوير، لذا يحتاج Signet إلى إبطال واحدة لإنشاء شهادته. تتوقف التطبيقات الموقّعة بالشهادة المُبطَلة عن التجديد.",
-      "ipaforge": "أنشأها Signet على كمبيوتر آخر",
+      "signet": "أنشأها Signet على كمبيوتر آخر",
       "sidestore": "أنشأها SideStore",
       "machine": "أُنشئت على «{machine}» (عادةً Xcode)",
       "unknown": "أنشأتها أداة غير معروفة",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, zero {لا شهادات} one {شهادة واحدة} two {شهادتان} few {# شهادات} many {# شهادة} other {# شهادة}}",
       "maker": {
         "thisComputer": "Signet على هذا الحاسوب",
-        "ipaforge": "Signet على حاسوب آخر",
+        "signet": "Signet على حاسوب آخر",
         "sidestore": "SideStore",
         "machine": "«{machine}» (غالبًا Xcode)",
         "unknown": "أداة غير معروفة"

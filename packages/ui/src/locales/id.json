@@ -811,7 +811,7 @@
     "choose-another-ipa": "Pilih IPA lain",
     "choose-another-channel": "Pilih kanal lain",
     "import-ipa": "Impor IPA",
-    "update-ipaforge": "Perbarui Signet",
+    "update-signet": "Perbarui Signet",
     "report-issue": "Laporkan masalah",
     "or": "Atau",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Cabut sertifikat?",
       "body": "Tim ini sudah mencapai jumlah maksimum sertifikat pengembangan, jadi Signet perlu mencabut satu untuk membuat miliknya sendiri. Aplikasi yang ditandatangani dengan yang dicabut berhenti diperbarui.",
-      "ipaforge": "Dibuat oleh Signet di komputer lain",
+      "signet": "Dibuat oleh Signet di komputer lain",
       "sidestore": "Dibuat oleh SideStore",
       "machine": "Dibuat di “{machine}” (biasanya Xcode)",
       "unknown": "Dibuat oleh alat yang tidak dikenal",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, other {# sertifikat}}",
       "maker": {
         "thisComputer": "Signet di komputer ini",
-        "ipaforge": "Signet di komputer lain",
+        "signet": "Signet di komputer lain",
         "sidestore": "SideStore",
         "machine": "“{machine}” (biasanya Xcode)",
         "unknown": "Alat yang tidak dikenal"

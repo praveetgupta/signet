@@ -811,7 +811,7 @@
     "choose-another-ipa": "Chọn IPA khác",
     "choose-another-channel": "Chọn kênh khác",
     "import-ipa": "Nhập một IPA",
-    "update-ipaforge": "Cập nhật Signet",
+    "update-signet": "Cập nhật Signet",
     "report-issue": "Báo lỗi",
     "or": "Hoặc",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Thu hồi một chứng chỉ?",
       "body": "Nhóm này đã đạt số chứng chỉ phát triển tối đa, nên Signet cần thu hồi một chứng chỉ để tạo chứng chỉ riêng. Các ứng dụng được ký bằng chứng chỉ bị thu hồi sẽ ngừng được làm mới.",
-      "ipaforge": "Do Signet tạo trên máy tính khác",
+      "signet": "Do Signet tạo trên máy tính khác",
       "sidestore": "Do SideStore tạo",
       "machine": "Tạo trên “{machine}” (thường là Xcode)",
       "unknown": "Do một công cụ không xác định tạo",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, other {# chứng chỉ}}",
       "maker": {
         "thisComputer": "Signet trên máy tính này",
-        "ipaforge": "Signet trên máy tính khác",
+        "signet": "Signet trên máy tính khác",
         "sidestore": "SideStore",
         "machine": "“{machine}” (thường là Xcode)",
         "unknown": "Một công cụ không xác định"

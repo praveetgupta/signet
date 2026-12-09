@@ -204,7 +204,7 @@ if (!p12) {
   process.exit(2)
 }
 
-const work = mkdtempSync(join(tmpdir(), 'ipaforge-realcert-'))
+const work = mkdtempSync(join(tmpdir(), 'signet-realcert-'))
 const keychain = join(work, 'compare.keychain-db')
 const report: string[] = []
 let originalSearchList: string[] | undefined
@@ -256,8 +256,8 @@ try {
   )
 
   // 2. temporary keychain with the identity and its Apple chain, for codesign
-  run('security', ['create-keychain', '-p', 'ipaforge', keychain])
-  run('security', ['unlock-keychain', '-p', 'ipaforge', keychain])
+  run('security', ['create-keychain', '-p', 'signet', keychain])
+  run('security', ['unlock-keychain', '-p', 'signet', keychain])
   run('security', ['set-keychain-settings', keychain]) // no auto-lock while the comparison runs
   run('security', [
     'import',
@@ -281,7 +281,7 @@ try {
     'apple-tool:,apple:',
     '-s',
     '-k',
-    'ipaforge',
+    'signet',
     keychain
   ])
   // macOS builds the trust chain from the user keychain search list, so add the temporary keychain to it

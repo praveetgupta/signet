@@ -811,7 +811,7 @@
     "choose-another-ipa": "Válassz másik IPA-t",
     "choose-another-channel": "Válassz másik csatornát",
     "import-ipa": "Importálj egy IPA-t",
-    "update-ipaforge": "Az Signet frissítése",
+    "update-signet": "Az Signet frissítése",
     "report-issue": "A probléma jelentése",
     "or": "Vagy",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Visszavonsz egy tanúsítványt?",
       "body": "Ez a csapat már elérte a fejlesztői tanúsítványok maximumát, ezért az Signet-nak vissza kell vonnia egyet, hogy sajátot készíthessen. A visszavont tanúsítvánnyal aláírt alkalmazások nem frissülnek tovább.",
-      "ipaforge": "Az Signet készítette egy másik számítógépen",
+      "signet": "Az Signet készítette egy másik számítógépen",
       "sidestore": "A SideStore készítette",
       "machine": "Itt készült: „{machine}” (általában Xcode)",
       "unknown": "Ismeretlen eszköz készítette",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# tanúsítvány} other {# tanúsítvány}}",
       "maker": {
         "thisComputer": "Signet ezen a számítógépen",
-        "ipaforge": "Signet másik számítógépen",
+        "signet": "Signet másik számítógépen",
         "sidestore": "SideStore",
         "machine": "„{machine}” (általában Xcode)",
         "unknown": "Ismeretlen eszköz"

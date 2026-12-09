@@ -811,7 +811,7 @@
     "choose-another-ipa": "Velg en annen IPA",
     "choose-another-channel": "Velg en annen kanal",
     "import-ipa": "Importer en IPA",
-    "update-ipaforge": "Oppdater Signet",
+    "update-signet": "Oppdater Signet",
     "report-issue": "Rapporter problemet",
     "or": "Eller",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Oppheve et sertifikat?",
       "body": "Dette teamet har allerede maksimalt antall utviklingssertifikater, så Signet må oppheve ett for å lage sitt eget. Apper signert med det opphevede slutter å bli fornyet.",
-      "ipaforge": "Laget av Signet på en annen datamaskin",
+      "signet": "Laget av Signet på en annen datamaskin",
       "sidestore": "Laget av SideStore",
       "machine": "Laget på «{machine}» (vanligvis Xcode)",
       "unknown": "Laget av et ukjent verktøy",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# sertifikat} other {# sertifikater}}",
       "maker": {
         "thisComputer": "Signet på denne datamaskinen",
-        "ipaforge": "Signet på en annen datamaskin",
+        "signet": "Signet på en annen datamaskin",
         "sidestore": "SideStore",
         "machine": "«{machine}» (vanligvis Xcode)",
         "unknown": "Et ukjent verktøy"

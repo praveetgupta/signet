@@ -811,7 +811,7 @@
     "choose-another-ipa": "कोई दूसरी IPA चुनें",
     "choose-another-channel": "कोई दूसरा चैनल चुनें",
     "import-ipa": "IPA इम्पोर्ट करें",
-    "update-ipaforge": "Signet अपडेट करें",
+    "update-signet": "Signet अपडेट करें",
     "report-issue": "समस्या की रिपोर्ट करें",
     "or": "या",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "कोई सर्टिफ़िकेट रद्द करें?",
       "body": "इस टीम के पास डेवलपमेंट सर्टिफ़िकेट की अधिकतम संख्या पहले से है, इसलिए अपना बनाने के लिए Signet को एक रद्द करना होगा। रद्द किए गए सर्टिफ़िकेट से साइन हुए ऐप रिफ़्रेश होना बंद कर देते हैं।",
-      "ipaforge": "किसी दूसरे कंप्यूटर पर Signet ने बनाया",
+      "signet": "किसी दूसरे कंप्यूटर पर Signet ने बनाया",
       "sidestore": "SideStore ने बनाया",
       "machine": "“{machine}” पर बना (आमतौर पर Xcode)",
       "unknown": "किसी अज्ञात टूल ने बनाया",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# सर्टिफ़िकेट} other {# सर्टिफ़िकेट}}",
       "maker": {
         "thisComputer": "इस कंप्यूटर पर Signet",
-        "ipaforge": "किसी दूसरे कंप्यूटर पर Signet",
+        "signet": "किसी दूसरे कंप्यूटर पर Signet",
         "sidestore": "SideStore",
         "machine": "“{machine}” (आमतौर पर Xcode)",
         "unknown": "एक अज्ञात टूल"

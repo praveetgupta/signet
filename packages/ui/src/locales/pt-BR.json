@@ -811,7 +811,7 @@
     "choose-another-ipa": "Escolher outro IPA",
     "choose-another-channel": "Escolher outro canal",
     "import-ipa": "Importar um IPA",
-    "update-ipaforge": "Atualizar o Signet",
+    "update-signet": "Atualizar o Signet",
     "report-issue": "Relatar o problema",
     "or": "Ou",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Revogar um certificado?",
       "body": "Esta equipe já tem o máximo de certificados de desenvolvimento, então o Signet precisa revogar um para criar o seu. Apps assinados com o revogado param de ser renovados.",
-      "ipaforge": "Criado pelo Signet em outro computador",
+      "signet": "Criado pelo Signet em outro computador",
       "sidestore": "Criado pelo SideStore",
       "machine": "Criado em “{machine}” (geralmente o Xcode)",
       "unknown": "Criado por uma ferramenta desconhecida",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# certificado} other {# certificados}}",
       "maker": {
         "thisComputer": "Signet neste computador",
-        "ipaforge": "Signet em outro computador",
+        "signet": "Signet em outro computador",
         "sidestore": "SideStore",
         "machine": "“{machine}” (geralmente o Xcode)",
         "unknown": "Uma ferramenta desconhecida"

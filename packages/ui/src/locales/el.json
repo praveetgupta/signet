@@ -811,7 +811,7 @@
     "choose-another-ipa": "Διάλεξε άλλο IPA",
     "choose-another-channel": "Διάλεξε άλλο κανάλι",
     "import-ipa": "Εισήγαγε ένα IPA",
-    "update-ipaforge": "Ενημέρωσε το Signet",
+    "update-signet": "Ενημέρωσε το Signet",
     "report-issue": "Ανάφερε το πρόβλημα",
     "or": "Ή",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Ανάκληση πιστοποιητικού;",
       "body": "Αυτή η ομάδα έχει ήδη το μέγιστο πλήθος πιστοποιητικών ανάπτυξης, οπότε το Signet πρέπει να ανακαλέσει ένα για να φτιάξει δικό του. Οι εφαρμογές που υπογράφηκαν με το ανακληθέν σταματούν να ανανεώνονται.",
-      "ipaforge": "Φτιάχτηκε από το Signet σε άλλον υπολογιστή",
+      "signet": "Φτιάχτηκε από το Signet σε άλλον υπολογιστή",
       "sidestore": "Φτιάχτηκε από το SideStore",
       "machine": "Φτιάχτηκε στο «{machine}» (συνήθως Xcode)",
       "unknown": "Φτιάχτηκε από άγνωστο εργαλείο",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# πιστοποιητικό} other {# πιστοποιητικά}}",
       "maker": {
         "thisComputer": "Το Signet σε αυτόν τον υπολογιστή",
-        "ipaforge": "Το Signet σε άλλον υπολογιστή",
+        "signet": "Το Signet σε άλλον υπολογιστή",
         "sidestore": "SideStore",
         "machine": "«{machine}» (συνήθως Xcode)",
         "unknown": "Ένα άγνωστο εργαλείο"

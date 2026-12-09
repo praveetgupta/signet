@@ -811,7 +811,7 @@
     "choose-another-ipa": "Vælg en anden IPA",
     "choose-another-channel": "Vælg en anden kanal",
     "import-ipa": "Importér en IPA",
-    "update-ipaforge": "Opdater Signet",
+    "update-signet": "Opdater Signet",
     "report-issue": "Rapportér problemet",
     "or": "Eller",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Tilbagekald et certifikat?",
       "body": "Dette hold har allerede det maksimale antal udviklingscertifikater, så Signet skal tilbagekalde et for at lave sit eget. Apps signeret med det tilbagekaldte holder op med at blive fornyet.",
-      "ipaforge": "Lavet af Signet på en anden computer",
+      "signet": "Lavet af Signet på en anden computer",
       "sidestore": "Lavet af SideStore",
       "machine": "Lavet på “{machine}” (normalt Xcode)",
       "unknown": "Lavet af et ukendt værktøj",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, one {# certifikat} other {# certifikater}}",
       "maker": {
         "thisComputer": "Signet på denne computer",
-        "ipaforge": "Signet på en anden computer",
+        "signet": "Signet på en anden computer",
         "sidestore": "SideStore",
         "machine": "“{machine}” (normalt Xcode)",
         "unknown": "Et ukendt værktøj"

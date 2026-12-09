@@ -811,7 +811,7 @@
     "choose-another-ipa": "Pilih IPA lain",
     "choose-another-channel": "Pilih saluran lain",
     "import-ipa": "Import IPA",
-    "update-ipaforge": "Kemas kini Signet",
+    "update-signet": "Kemas kini Signet",
     "report-issue": "Laporkan masalah",
     "or": "Atau",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "Batalkan sijil?",
       "body": "Pasukan ini sudah mencapai maksimum sijil pembangunan, jadi Signet perlu membatalkan satu untuk membuat sijilnya sendiri. Apl yang ditandatangani dengan sijil yang dibatalkan akan berhenti disegarkan semula.",
-      "ipaforge": "Dibuat oleh Signet pada komputer lain",
+      "signet": "Dibuat oleh Signet pada komputer lain",
       "sidestore": "Dibuat oleh SideStore",
       "machine": "Dibuat pada “{machine}” (biasanya Xcode)",
       "unknown": "Dibuat oleh alat yang tidak diketahui",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, other {# sijil}}",
       "maker": {
         "thisComputer": "Signet pada komputer ini",
-        "ipaforge": "Signet pada komputer lain",
+        "signet": "Signet pada komputer lain",
         "sidestore": "SideStore",
         "machine": "“{machine}” (biasanya Xcode)",
         "unknown": "Alat yang tidak diketahui"

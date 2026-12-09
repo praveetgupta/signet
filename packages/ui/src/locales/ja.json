@@ -811,7 +811,7 @@
     "choose-another-ipa": "別のIPAを選択",
     "choose-another-channel": "別のチャンネルを選択",
     "import-ipa": "IPAを読み込む",
-    "update-ipaforge": "Signetをアップデート",
+    "update-signet": "Signetをアップデート",
     "report-issue": "問題を報告",
     "or": "または",
     "switchAccount": {
@@ -1061,7 +1061,7 @@
     "revoke": {
       "title": "証明書を失効させますか？",
       "body": "このチームは開発用証明書の上限に達しているため、Signetが自分の証明書を作るには1つ失効させる必要があります。失効させた証明書で署名したアプリはリフレッシュされなくなります。",
-      "ipaforge": "別のコンピュータのSignetが作成",
+      "signet": "別のコンピュータのSignetが作成",
       "sidestore": "SideStoreが作成",
       "machine": "「{machine}」で作成（通常はXcode）",
       "unknown": "不明なツールが作成",
@@ -1901,7 +1901,7 @@
       "usedPaid": "{count, plural, other {#個の証明書}}",
       "maker": {
         "thisComputer": "このコンピュータのSignet",
-        "ipaforge": "別のコンピュータのSignet",
+        "signet": "別のコンピュータのSignet",
         "sidestore": "SideStore",
         "machine": "「{machine}」（通常はXcode）",
         "unknown": "不明なツール"
