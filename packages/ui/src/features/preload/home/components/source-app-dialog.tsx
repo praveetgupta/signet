@@ -30,9 +30,8 @@ export const SourceAppDialog = ({
 }: SourceAppDialogProps) => {
   const { t } = useTranslation()
   const versions = entry.sourceApp?.versions ?? []
-  const [picked, setPicked] = useState(versions[0]?.version)
-  const version =
-    versions.find((candidate) => candidate.version === picked) ?? versions[0]
+  const [picked, setPicked] = useState('0')
+  const version = versions[Number(picked)] ?? versions[0]
   const onOpenChange = (isOpen: boolean) => {
     if (!isOpen) onClose()
   }

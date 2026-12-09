@@ -18,6 +18,7 @@ export const catalogEntry = (
     ...(description ? { description } : {}),
     versions: releases.map((release) => ({
       version: release.version,
+      channel: release.channel,
       downloadUrl: release.downloadUrl,
       ...(release.size === undefined ? {} : { size: release.size }),
       ...(release.publishedAt ? { date: date(release.publishedAt) } : {}),

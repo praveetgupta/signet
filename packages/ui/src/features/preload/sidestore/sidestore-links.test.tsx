@@ -210,7 +210,9 @@ describe('SideStore links', () => {
       })
     )
     await user.click(
-      await screen.findByRole('option', { name: 'nightly-20261018' })
+      await screen.findByRole('option', {
+        name: `Nightly · nightly-20261018`
+      })
     )
     await user.click(
       within(details).getByRole('button', { name: t('preload.detail.add') })

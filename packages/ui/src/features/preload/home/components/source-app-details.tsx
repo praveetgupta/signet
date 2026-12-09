@@ -38,6 +38,20 @@ export const SourceAppDetails = ({
 }: SourceAppDetailsProps) => {
   const { t } = useTranslation()
   const { fileSize } = useFormat()
+  const selectedIndex = version ? versions.indexOf(version) : 0
+
+  const labelFor = (candidate: SourceAppVersion, index: number): string => {
+    const version =
+      index === 0
+        ? t('preload.detail.latest', { version: candidate.version })
+        : candidate.version
+    let channel: string | undefined
+    if (candidate.channel === 'stable') channel = t('install.channel.stable')
+    else if (candidate.channel === 'nightly')
+      channel = t('install.channel.nightly')
+
+    return channel ? `${channel} · ${version}` : version
+  }
 
   return (
     <>
@@ -55,7 +69,9 @@ export const SourceAppDetails = ({
             <dd>
               <Select
                 aria-label={t('preload.detail.version')}
-                value={version?.version ?? null}
+                value={
+                  versions.length ? String(Math.max(0, selectedIndex)) : null
+                }
                 onChange={onVersion}
               >
                 <Select.Trigger>
@@ -64,20 +80,20 @@ export const SourceAppDetails = ({
                 </Select.Trigger>
                 <Select.Popover>
                   <ListBox>
-                    {versions.map((candidate, index) => (
-                      <ListBox.Item
-                        key={candidate.version}
-                        id={candidate.version}
-                        textValue={candidate.version}
-                      >
-                        {index === 0
-                          ? t('preload.detail.latest', {
-                              version: candidate.version
-                            })
-                          : candidate.version}
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                    ))}
+                    {versions.map((candidate, index) => {
+                      const label = labelFor(candidate, index)
+
+                      return (
+                        <ListBox.Item
+                          key={String(index)}
+                          id={String(index)}
+                          textValue={label}
+                        >
+                          {label}
+                          <ListBox.ItemIndicator />
+                        </ListBox.Item>
+                      )
+                    })}
                   </ListBox>
                 </Select.Popover>
               </Select>

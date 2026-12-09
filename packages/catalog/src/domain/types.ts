@@ -22,6 +22,8 @@ export type AppKind = (typeof appKinds)[number]
 /** One installable version of an app in an app source. */
 export type SourceAppVersion = {
   readonly version: string
+  /** The catalog channel this synthetic source version came from; AltStore sources don't have one. */
+  readonly channel?: Channel
   /** As the source wrote it (ISO 8601, sometimes loosely); shown, never computed with. */
   readonly date?: string
   /** https, and the path ends in `.ipa`. */
