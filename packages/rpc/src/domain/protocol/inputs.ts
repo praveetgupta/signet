@@ -23,6 +23,7 @@ const fileIpaSchema = z.object({
 export const publicHttpsUrlSchema = z.url({ protocol: /^https$/ }).refine(
   (value) => {
     const url = new URL(value)
+
     return !url.username && !url.password
   },
   { message: 'user names and passwords are not allowed in links' }

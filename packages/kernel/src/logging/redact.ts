@@ -37,6 +37,18 @@ const errorToJson = (error: Error): unknown =>
     ? error.toJSON()
     : errorShape(error)
 
+const fieldForLog = (
+  key: string,
+  item: unknown,
+  pattern: RegExp,
+  walkChild: (child: unknown) => unknown
+): unknown => {
+  if (pattern.test(key)) return REDACTED
+  const clean = URL_FIELD.test(key) ? urlValue(item) : item
+
+  return walkChild(clean)
+}
+
 const walk = (
   value: unknown,
   pattern: RegExp,
@@ -61,9 +73,7 @@ const walk = (
 
   const out: Record<string, unknown> = {}
   for (const [key, item] of Object.entries(value))
-    out[key] = pattern.test(key)
-      ? REDACTED
-      : walkChild(URL_FIELD.test(key) ? urlValue(item) : item)
+    out[key] = fieldForLog(key, item, pattern, walkChild)
   return out
 }
 

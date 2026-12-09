@@ -186,15 +186,39 @@ jobs:
       - name: Signatures
         working-directory: dist
         run: |
+          sign_file() {
+            local file="$1" output attempt
+            for attempt in 1 2 3; do
+              output="$(mktemp)"
+              if cosign sign-blob --yes --bundle "${file}.sigstore.json" "$file" > /dev/null 2>"$output"; then
+                rm "$output"
+                return 0
+              fi
+              # Rekor can create the entry but lose the response; the retry then reports a conflict for that entry.
+              # A fresh ephemeral certificate makes the next attempt independent instead of weakening the tlog check.
+              if ! grep -q createLogEntryConflict "$output" || [ "$attempt" = 3 ]; then
+                cat "$output"
+                rm "$output"
+                return 1
+              fi
+              cat "$output"
+              rm "$output" "${file}.sigstore.json"
+              sleep $((attempt * 5))
+            done
+          }
           for file in *; do
-            cosign sign-blob --yes --bundle "${file}.sigstore.json" "$file" > /dev/null
+            sign_file "$file"
           done
       - name: The signatures verify
         working-directory: dist
         run: |
+          identity_args=(--certificate-identity-regexp "^https://github.com/${GITHUB_REPOSITORY}/.github/workflows/release.yml@")
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            identity_args=(--certificate-identity "https://github.com/${GITHUB_REPOSITORY}/.github/workflows/release.yml@${GITHUB_REF}")
+          fi
           for bundle in *.sigstore.json; do
             cosign verify-blob --bundle "$bundle" \
-              --certificate-identity-regexp "^https://github.com/${GITHUB_REPOSITORY}/.github/workflows/release.yml@" \
+              "${identity_args[@]}" \
               --certificate-oidc-issuer https://token.actions.githubusercontent.com \
               "${bundle%.sigstore.json}"
           done
