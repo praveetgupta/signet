@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountOverview, AccountStatus, AutoRefreshStatus, AccountsState, SignedStatus, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord, UpdateCheck } from "./types";
+import type { CatalogEntry, AccountOverview, AccountStatus, AutoRefreshStatus, AccountsState, SignedStatus, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord, UpdateCheck } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -42,6 +42,37 @@ function mockResponse(args: string[]): unknown {
         device_id: 2,
         name: "Avery’s iPad",
         product_type: "iPad14,1"
+      }
+    ];
+  }
+  if (command === "catalog") {
+    return [
+      {
+        id: "ish",
+        name: "iSH",
+        tagline: "A Linux shell for your iPhone or iPad.",
+        description: "Run a lightweight Alpine Linux environment locally through iSH's user-space x86 emulator.",
+        repository: "https://github.com/ish-app/ish",
+        url: "https://github.com/ish-app/ish/releases/latest/download/iSH.ipa",
+        caution: "Terminal emulation is intentionally slow compared with native code; that is normal."
+      },
+      {
+        id: "utm",
+        name: "UTM",
+        tagline: "Virtual machines and system emulation.",
+        description: "Run desktop operating systems or emulate other CPU architectures using the open-source UTM project.",
+        repository: "https://github.com/utmapp/UTM",
+        url: "https://github.com/utmapp/UTM/releases/latest/download/UTM.ipa",
+        caution: "Large download. Some operating systems and acceleration features need additional device capabilities or setup."
+      },
+      {
+        id: "sidestore",
+        name: "SideStore",
+        tagline: "An on-device companion for refreshing supported apps.",
+        description: "SideStore can complement Signet for people who want an on-device refresh workflow after pairing material is configured.",
+        repository: "https://github.com/SideStore/SideStore",
+        url: "https://github.com/SideStore/SideStore/releases/latest/download/SideStore.ipa",
+        caution: "On-device refresh has additional pairing and local-network setup. Signet's Diagnostics screen can create and place pairing material."
       }
     ];
   }
@@ -366,6 +397,18 @@ export function validateDoctorReport(value: unknown): DoctorReport {
 export function validateDevices(value: unknown): DeviceSummary[] {
   requireArray(value, "device list").forEach((item, index) => requireRecord(item, `device ${index + 1}`));
   return value as DeviceSummary[];
+}
+
+
+export function validateCatalogEntries(value: unknown): CatalogEntry[] {
+  const entries = requireArray(value, "catalog entries");
+  entries.forEach((entry, index) => {
+    const item = requireRecord(entry, `catalog entry ${index + 1}`);
+    for (const key of ["id", "name", "tagline", "description", "repository", "url"]) {
+      if (typeof item[key] !== "string" || !item[key]) throw new Error(`Signet engine returned invalid catalog ${key}`);
+    }
+  });
+  return entries as unknown as CatalogEntry[];
 }
 
 export function validateDeviceInfo(value: unknown): DeviceInfo {

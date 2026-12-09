@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Account } from "./components/Account";
+import { Catalog } from "./components/Catalog";
 import { Diagnostics } from "./components/Diagnostics";
 import { Home } from "./components/Home";
 import { Library } from "./components/Library";
@@ -39,6 +40,7 @@ export default function App() {
   const [progress, setProgress] = useState<ProgressItem[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [bridgeError, setBridgeError] = useState("");
+  const [requestedIpaSource, setRequestedIpaSource] = useState("");
   const [showOnboarding, setShowOnboarding] = useState(() => window.localStorage.getItem("signet-onboarded") !== "yes");
 
   const closeOnboarding = useCallback(() => {
@@ -166,6 +168,15 @@ export default function App() {
     };
   }, [addProgress, refresh, settings?.auto_refresh]);
 
+  const consumeRequestedIpaSource = useCallback(() => {
+    setRequestedIpaSource("");
+  }, []);
+
+  const installFromCatalog = useCallback((url: string) => {
+    setRequestedIpaSource(url);
+    setPage("sideload");
+  }, []);
+
   const deviceName = useMemo(() => {
     const name = deviceInfo?.DeviceName;
     return typeof name === "string" ? name : undefined;
@@ -201,7 +212,8 @@ export default function App() {
           </div>
         )}
         {page === "home" && <Home doctor={doctor} deviceInfo={deviceInfo} account={account} installs={installs} onNavigate={setPage} onRefresh={refresh} />}
-        {page === "sideload" && <Sideload progress={progress} deviceInfo={deviceInfo} targetUdid={selectedDeviceId} onProgressClear={() => setProgress([])} />}
+        {page === "sideload" && <Sideload progress={progress} deviceInfo={deviceInfo} targetUdid={selectedDeviceId} requestedSource={requestedIpaSource} onRequestedSourceConsumed={consumeRequestedIpaSource} onProgressClear={() => setProgress([])} />}
+        {page === "catalog" && <Catalog onInstall={installFromCatalog} />}
         {page === "library" && <Library installs={installs} onChanged={refresh} />}
         {page === "account" && <Account status={account} accounts={accounts} overview={accountOverview} onChanged={refresh} />}
         {page === "diagnostics" && <Diagnostics doctor={doctor} appleSupport={appleSupport} deviceInfo={deviceInfo} onRun={refresh} />}

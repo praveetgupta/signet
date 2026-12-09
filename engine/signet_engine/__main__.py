@@ -25,6 +25,7 @@ from . import (
     apple_support,
     apps,
     autorefresh,
+    catalog,
     developer,
     developer_mode,
     device,
@@ -1037,6 +1038,17 @@ def _cmd_update_check(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_catalog(args: argparse.Namespace) -> int:
+    result = catalog.entries()
+    if args.json:
+        _emit(args, result)
+    else:
+        for item in result:
+            print(f"{item['name']}  {item['tagline']}")
+            print(f"  {item['url']}")
+    return 0
+
+
 def _cmd_version(args: argparse.Namespace) -> int:
     if args.json:
         _emit(args, {"version": __version__})
@@ -1321,6 +1333,7 @@ def _cmd_pairing(args: argparse.Namespace) -> int:
 
 
 _HANDLERS = {
+    "catalog": _cmd_catalog,
     "doctor": _cmd_doctor,
     "devices": _cmd_devices,
     "device-info": _cmd_device_info,
@@ -1417,6 +1430,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     doctor_parser = sub.add_parser("doctor", parents=[common], help="check the environment for sideloading readiness")
     doctor_parser.add_argument("--redacted", action="store_true", help="force device identifiers to be masked in this report")
+    sub.add_parser("catalog", parents=[common], help="list curated open-source apps with official IPA downloads")
     sub.add_parser("devices", parents=[common], help="list connected iOS devices")
     sub.add_parser("device-info", parents=[common, target], help="show details for one device")
     sub.add_parser("version", parents=[common], help="print the engine version")

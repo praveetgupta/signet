@@ -1332,3 +1332,64 @@ select:focus-visible,
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 350px;
+}
+
+.catalog-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.catalog-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  color: white;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(145deg, #5e5ce6, #0a84ff);
+  box-shadow: 0 12px 28px rgba(10, 132, 255, 0.22);
+}
+
+.catalog-card h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.catalog-tagline {
+  margin: 0 0 14px;
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
+.catalog-description {
+  flex: 1;
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.catalog-actions {
+  margin-top: 18px;
+}
+
+@media (max-width: 1120px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}

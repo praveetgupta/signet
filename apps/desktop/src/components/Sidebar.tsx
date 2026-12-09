@@ -7,6 +7,7 @@ import {
   PenTool,
   Settings,
   Smartphone,
+  Store,
   Stethoscope,
   Sun,
   UserRound
@@ -28,6 +29,7 @@ interface SidebarProps {
 const items: Array<{ id: Page; label: string; icon: typeof Home }> = [
   { id: "home", label: "Home", icon: Home },
   { id: "sideload", label: "Sideload", icon: PackagePlus },
+  { id: "catalog", label: "Open apps", icon: Store },
   { id: "library", label: "Library", icon: LibraryBig },
   { id: "account", label: "Apple ID", icon: UserRound },
   { id: "diagnostics", label: "Diagnostics", icon: Stethoscope },

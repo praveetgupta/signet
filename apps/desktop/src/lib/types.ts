@@ -13,6 +13,17 @@ export interface DoctorReport {
   checks: DoctorCheck[];
 }
 
+
+export interface CatalogEntry {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  repository: string;
+  url: string;
+  caution?: string;
+}
+
 export interface DeviceSummary {
   serial?: string;
   udid?: string;
@@ -204,7 +215,7 @@ export interface InstalledApps {
   };
 }
 
-export type Page = "home" | "sideload" | "library" | "account" | "diagnostics" | "settings";
+export type Page = "home" | "sideload" | "catalog" | "library" | "account" | "diagnostics" | "settings";
 
 export interface ProgressItem {
   time: string;

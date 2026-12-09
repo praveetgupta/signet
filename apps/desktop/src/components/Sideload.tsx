@@ -8,10 +8,12 @@ interface SideloadProps {
   progress: ProgressItem[];
   deviceInfo?: DeviceInfo;
   targetUdid?: string;
+  requestedSource?: string;
+  onRequestedSourceConsumed: () => void;
   onProgressClear: () => void;
 }
 
-export function Sideload({ progress, deviceInfo, targetUdid, onProgressClear }: SideloadProps) {
+export function Sideload({ progress, deviceInfo, targetUdid, requestedSource, onRequestedSourceConsumed, onProgressClear }: SideloadProps) {
   const [path, setPath] = useState("");
   const [manualPath, setManualPath] = useState("");
   const [inspection, setInspection] = useState<IpaInspection | null>(null);
@@ -23,6 +25,14 @@ export function Sideload({ progress, deviceInfo, targetUdid, onProgressClear }: 
   const [displayName, setDisplayName] = useState("");
   const [removeExtensions, setRemoveExtensions] = useState(true);
   const [fileSharing, setFileSharing] = useState(false);
+
+  useEffect(() => {
+    if (!requestedSource) return;
+    setManualPath(requestedSource);
+    setPath("");
+    setInspection(null);
+    onRequestedSourceConsumed();
+  }, [requestedSource, onRequestedSourceConsumed]);
 
   useEffect(() => {
     let unlisten: (() => void) | null = null;
