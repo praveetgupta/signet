@@ -332,6 +332,23 @@
         "save": "Save"
       }
     },
+    "about": {
+      "title": "About Signet",
+      "version": "Version {version}",
+      "description": "Signet installs open-source apps on iPhone and iPad without Xcode or a paid Apple Developer account.",
+      "legal": "Open source and attribution",
+      "legalBody": "Signet is AGPL-3.0-or-later. It is derived from IPAForge and preserves upstream attribution; source, license and notices ship with every installer.",
+      "trust": "Release trust",
+      "trustBody": "Installers are built by the public release workflow and can be verified with Sigstore. macOS notarisation and Windows publisher signing are still alpha limitations.",
+      "links": {
+        "source": "Source code",
+        "license": "License",
+        "notice": "Attribution",
+        "privacy": "Privacy",
+        "security": "Security review",
+        "signing": "Code signing"
+      }
+    },
     "guide": {
       "title": "Setup guide",
       "text": "The computer, iPhone and Apple ID checks again.",
@@ -343,7 +360,8 @@
     "tabs": {
       "label": "Settings",
       "general": "General",
-      "anisette": "Anisette servers"
+      "anisette": "Anisette servers",
+      "about": "About"
     },
     "modeHint": "Light, dark, or as your system is.",
     "paletteHint": "The colours of the whole app, in light and dark."

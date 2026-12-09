@@ -3,12 +3,23 @@ import { describe, expect, it } from 'vitest'
 import { isAllowedExternalLink } from '@desktop/main/external-links.ts'
 
 describe('isAllowedExternalLink', () => {
-  it('allows a new Signet issue and Apple’s account and developer pages', () => {
+  it('allows Signet support/trust pages and Apple’s account and developer pages', () => {
     expect(
       isAllowedExternalLink(
         'https://github.com/praveetgupta/signet/issues/new?title=x&body=y'
       )
     ).toBe(true)
+    for (const path of [
+      '/praveetgupta/signet/tree/main',
+      '/praveetgupta/signet/blob/main/LICENSE',
+      '/praveetgupta/signet/blob/main/NOTICE',
+      '/praveetgupta/signet/blob/main/docs/privacy.md',
+      '/praveetgupta/signet/blob/main/docs/security-review.md',
+      '/praveetgupta/signet/blob/main/docs/code-signing-policy.md'
+    ])
+      expect(isAllowedExternalLink(`https://github.com${path}`), path).toBe(
+        true
+      )
     expect(isAllowedExternalLink('https://account.apple.com')).toBe(true)
     expect(isAllowedExternalLink('https://developer.apple.com/account')).toBe(
       true
