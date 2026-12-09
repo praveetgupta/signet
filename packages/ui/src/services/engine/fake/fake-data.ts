@@ -160,6 +160,42 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'code',
+    name: 'Code',
+    bundleId: 'thebaselab.VS-Code',
+    kind: 'app',
+    minimumIos: '16.0',
+    channels: {
+      stable: {
+        github: { repo: 'thebaselab/codeapp', asset: 'Code.ipa' }
+      }
+    }
+  },
+  {
+    id: 'reynard',
+    name: 'Reynard',
+    bundleId: 'com.minh-ton.Reynard',
+    kind: 'app',
+    minimumIos: '13.0',
+    channels: {
+      stable: {
+        github: { repo: 'minh-ton/reynard-browser', asset: 'Reynard.ipa' }
+      }
+    }
+  },
+  {
+    id: 'fladder',
+    name: 'Fladder',
+    bundleId: 'nl.jknaapen.fladder',
+    kind: 'app',
+    minimumIos: '15.0',
+    channels: {
+      stable: {
+        github: { repo: 'DonutWare/Fladder', asset: 'Fladder-iOS-*.ipa' }
+      }
+    }
+  },
+  {
     id: 'ish',
     name: 'iSH',
     bundleId: 'app.ish.iSH',
