@@ -100,6 +100,28 @@ describe('the Apps page', () => {
     )
   })
 
+  it('calls cancelling an update cancelling the install, not the refresh', async () => {
+    // With two teams the run stops to ask which one: it's still going when Cancel is pressed.
+    const user = await open({ scenario: 'two-teams' })
+
+    await user.click(
+      within(await rowOf(LIVECONTAINER)).getByRole('button', {
+        name: t('apps.update')
+      })
+    )
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('install.run.cancelInstall')
+      })
+    )
+
+    await waitFor(() =>
+      expect(
+        screen.queryByRole('button', { name: t('install.run.cancelInstall') })
+      ).toBeNull()
+    )
+  })
+
   it('installs SideStore again on Refresh, saying why, so its own screen shows the new date', async () => {
     const user = await open()
 

@@ -20,6 +20,12 @@ const seedStartup = (logger: Logger): void => {
   logger
     .child({ scope: 'apple' })
     .info('anisette server picked', { server: 'ani.example.net', ms: 341 })
+  // The fake secrets make the logger's redaction visible in the browser demo without using a real credential.
+  logger.child({ scope: 'apple' }).info('credential fields redacted', {
+    password: 'fake-password',
+    sessionToken: 'fake-token',
+    udid: 'fake-udid'
+  })
 }
 
 const fill = (logger: Logger): void => {

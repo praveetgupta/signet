@@ -302,7 +302,10 @@ export const createFakeEngine = ({
         .filter((channel) => app?.channels[channel])
         .map((channel) => ({
           channel,
-          version: channel === 'stable' ? '1.4.0' : 'nightly-20261018',
+          version:
+            channel === 'stable'
+              ? fakeAppFor({ kind: 'catalog', appId }).version
+              : 'nightly-20261018',
           downloadUrl: `https://example.com/${appId}/${channel}/${appId}.ipa`,
           size: 24_000_000,
           publishedAt: new Date('2026-10-12T10:00:00Z')

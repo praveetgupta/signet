@@ -35,7 +35,12 @@ export const AppsPage = () => {
   const runStates = useAppRunStates()
   const { run, cancel } = useRun()
   // A refresh or update going on: it can be cancelled from here, where its progress shows on each row.
-  const isRefreshing = run?.kind === 'apps' && isRunActive(run.view)
+  const isAppsRun = run?.kind === 'apps' && isRunActive(run.view)
+  const isUpdateRun =
+    run?.kind === 'apps' && run.apps.every((app) => !app.refresh)
+  const cancelKey = isUpdateRun
+    ? 'install.run.cancelInstall'
+    : 'apps.cancelRefresh'
   const [removing, setRemoving] = useState<AppView>()
   // Open with the app it was opened for (its row's tag), or null for the button at the top.
   const [pairingFocus, setPairingFocus] = useState<string | null>()
@@ -63,9 +68,9 @@ export const AppsPage = () => {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <PageHeader titleKey="nav.apps" descriptionKey="apps.description" />
         <div className="flex flex-wrap gap-2">
-          {isRefreshing ? (
+          {isAppsRun ? (
             <Button variant="danger-soft" onPress={cancel}>
-              {t('apps.cancelRefresh')}
+              {t(cancelKey)}
             </Button>
           ) : null}
           <Button

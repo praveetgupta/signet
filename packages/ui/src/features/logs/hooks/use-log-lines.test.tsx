@@ -17,10 +17,10 @@ describe('useLogLines', () => {
     expect(result.current.entries).toHaveLength(LOG_PAGE_SIZE)
     expect(result.current.hasOlder).toBe(true)
     const newest = result.current.entries.at(-1)?.seq ?? 0
-    // 3,000 filler lines (a fifth debug, three fifths info, a fifth warnings) and 3 from startup.
+    // 3,000 filler lines (a fifth debug, three fifths info, a fifth warnings) and 4 from startup.
     expect(result.current.counts).toEqual({
       debug: 600,
-      info: 1803,
+      info: 1804,
       warn: 600,
       error: 0
     })

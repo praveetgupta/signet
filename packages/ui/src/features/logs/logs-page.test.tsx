@@ -60,7 +60,7 @@ describe('the Logs page', () => {
     const user = userEvent.setup()
     await renderApp('/logs')
 
-    await waitFor(async () => expect(await messages()).toHaveLength(3))
+    await waitFor(async () => expect(await messages()).toHaveLength(4))
     const [, , anisette] = await lineButtons()
     expect(anisette?.textContent).toContain('anisette server picked')
     expect(anisette?.textContent).toContain(t('logs.area.apple'))
@@ -74,7 +74,7 @@ describe('the Logs page', () => {
   it('searches in the Engine and marks what matched', async () => {
     const user = userEvent.setup()
     await renderApp('/logs')
-    await waitFor(async () => expect(await messages()).toHaveLength(3))
+    await waitFor(async () => expect(await messages()).toHaveLength(4))
 
     await user.type(
       screen.getByRole('searchbox', { name: t('logs.search.label') }),
@@ -94,20 +94,20 @@ describe('the Logs page', () => {
   it('narrows by level and area, and says when nothing matches', async () => {
     const user = userEvent.setup()
     await renderApp('/logs')
-    await waitFor(async () => expect(await messages()).toHaveLength(3))
+    await waitFor(async () => expect(await messages()).toHaveLength(4))
 
     await user.click(screen.getByRole('radio', { name: /^Errors/ }))
     expect(await screen.findByText(t('logs.empty.noMatch.title'))).toBeDefined()
     await user.click(
       screen.getByRole('button', { name: t('logs.empty.noMatch.showAll') })
     )
-    await waitFor(async () => expect(await messages()).toHaveLength(3))
+    await waitFor(async () => expect(await messages()).toHaveLength(4))
   })
 
   it('adds new lines as the Engine pushes them', async () => {
     const devices = createFakeDeviceFeed(false, [])
     await renderApp('/logs', { devices })
-    await waitFor(async () => expect(await messages()).toHaveLength(3))
+    await waitFor(async () => expect(await messages()).toHaveLength(4))
 
     const ipad = fakeDevices.find((device) => device.udid === FAKE_IPAD)
     if (!ipad) throw new Error('the fake data has an iPad')
@@ -120,19 +120,23 @@ describe('the Logs page', () => {
   it('copies the lines shown after saying how many, and saves every line to a file', async () => {
     const user = userEvent.setup()
     const { clipboard, files } = await renderApp('/logs')
-    await waitFor(async () => expect(await messages()).toHaveLength(3))
+    await waitFor(async () => expect(await messages()).toHaveLength(4))
 
     await user.click(screen.getByRole('button', { name: t('logs.copy') }))
     const copy = await screen.findByRole('alertdialog', {
-      name: t('logs.export.copyTitle', { count: 3 })
+      name: t('logs.export.copyTitle', { count: 4 })
     })
     await user.click(
       within(copy).getByRole('button', { name: t('logs.export.confirmCopy') })
     )
     await waitFor(() => expect(clipboard.written).toHaveLength(1))
     const lines = clipboard.written[0]?.split('\n') ?? []
-    expect(lines).toHaveLength(3)
+    expect(lines).toHaveLength(4)
     expect(lines[2]).toMatch(/Z INFO {2}apple anisette server picked \{/)
+    expect(lines[3]).toContain('[redacted]')
+    expect(lines[3]).not.toContain('fake-password')
+    expect(lines[3]).not.toContain('fake-token')
+    expect(lines[3]).not.toContain('fake-udid')
 
     await user.click(screen.getByRole('button', { name: t('logs.save') }))
     const save = await screen.findByRole('alertdialog')
@@ -148,7 +152,7 @@ describe('the Logs page', () => {
   it('clears the view without losing what Save writes', async () => {
     const user = userEvent.setup()
     await renderApp('/logs')
-    await waitFor(async () => expect(await messages()).toHaveLength(3))
+    await waitFor(async () => expect(await messages()).toHaveLength(4))
 
     await user.click(screen.getByRole('button', { name: t('logs.clear') }))
     expect(await screen.findByText(t('logs.empty.cleared.title'))).toBeDefined()
