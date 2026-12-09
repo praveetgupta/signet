@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 
 import { DetailFact } from '@ui/features/preload/home/components/detail-fact.tsx'
 import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
+import { downloadSourceLabel } from '@ui/features/preload/home/utils/download-source-label.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
 import type { SourceAppVersion } from '@ui/services/engine/types.ts'
 
@@ -125,6 +126,12 @@ export const SourceAppDetails = ({
               entry.builtin ? 'preload.detail.builtin' : 'preload.detail.added'
             )}
           />
+          {version ? (
+            <DetailFact
+              label={t('preload.detail.downloadSource')}
+              value={downloadSourceLabel(version.downloadUrl)}
+            />
+          ) : null}
         </dl>
         {entry.builtin ? null : (
           <p className="text-muted text-xs">{t('preload.detail.untrusted')}</p>

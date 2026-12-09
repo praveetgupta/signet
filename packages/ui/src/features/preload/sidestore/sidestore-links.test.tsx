@@ -128,6 +128,10 @@ describe('SideStore links', () => {
 
     const details = await screen.findByRole('dialog')
 
+    expect(
+      within(details).getByText(t('preload.detail.downloadSource'))
+    ).toBeDefined()
+    expect(within(details).getByText('example.com')).toBeDefined()
     await user.click(
       within(details).getByRole('button', {
         name: new RegExp(t('preload.detail.version'))
