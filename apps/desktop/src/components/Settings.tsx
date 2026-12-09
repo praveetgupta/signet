@@ -1,11 +1,95 @@
-import { useState } from "react";
-import { ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ShieldAlert, ShieldCheck } from "lucide-react";
+import { engine, validateSettings } from "../lib/engine";
+import type { SignetSettings } from "../lib/types";
+
+const labels: Array<{
+  key: keyof SignetSettings;
+  title: string;
+  copy: string;
+  group: "renewal" | "connection";
+}> = [
+  {
+    key: "auto_refresh",
+    title: "Automatic refresh",
+    copy: "Renew apps near expiry while Signet is open and the device is reachable. Apple may still require verification; Signet asks rather than failing silently.",
+    group: "renewal"
+  },
+  {
+    key: "keep_signed",
+    title: "Keep signed packages",
+    copy: "Useful for reinstalling without signing again, at the cost of local disk space.",
+    group: "renewal"
+  },
+  {
+    key: "prefer_usb",
+    title: "Prefer USB",
+    copy: "Use the cable when available and fall back to previously paired Wi-Fi only when appropriate. Turn off to prefer Wi-Fi.",
+    group: "connection"
+  },
+  {
+    key: "redact_diagnostics",
+    title: "Redact diagnostics",
+    copy: "Remove account, device, key, token, and pairing identifiers from logs intended for sharing. Authentication secrets are always redacted.",
+    group: "connection"
+  }
+];
 
 export function Settings() {
-  const [autoRefresh, setAutoRefresh] = useState(true);
-  const [keepSigned, setKeepSigned] = useState(false);
-  const [preferUsb, setPreferUsb] = useState(true);
-  const [redactLogs, setRedactLogs] = useState(true);
+  const [settings, setSettings] = useState<SignetSettings>();
+  const [busyKey, setBusyKey] = useState<keyof SignetSettings | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+    engine<SignetSettings>(["settings"], undefined, { validate: validateSettings })
+      .then((value) => {
+        if (!cancelled) setSettings(value);
+      })
+      .catch((cause) => setError(cause instanceof Error ? cause.message : String(cause)));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function toggle(key: keyof SignetSettings) {
+    if (!settings) return;
+    const next = !settings[key];
+    setBusyKey(key);
+    setError("");
+    try {
+      const updated = await engine<SignetSettings>(
+        ["settings", "--set", `${key.replaceAll("_", "-")}=${next}`],
+        undefined,
+        { validate: validateSettings }
+      );
+      setSettings(updated);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusyKey(null);
+    }
+  }
+
+  function row(key: keyof SignetSettings, title: string, copy: string) {
+    const on = settings?.[key] ?? false;
+    return (
+      <div className="setting-row" key={key}>
+        <div className="setting-copy">
+          <strong>{title}</strong>
+          <span>{copy}</span>
+        </div>
+        <button
+          className={`switch ${on ? "on" : ""}`}
+          type="button"
+          disabled={!settings || busyKey !== null}
+          onClick={() => toggle(key)}
+          aria-label={`Toggle ${title}`}
+          aria-pressed={on}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="page">
@@ -17,6 +101,8 @@ export function Settings() {
         </div>
       </header>
 
+      {error && <div className="notice" style={{ marginBottom: 18 }}><ShieldAlert size={18} /><div><strong>Settings issue.</strong><br />{error}</div></div>}
+
       <div className="grid two">
         <section className="card pad">
           <div className="card-title">
@@ -26,20 +112,7 @@ export function Settings() {
             </div>
           </div>
           <div className="settings-group">
-            <div className="setting-row">
-              <div className="setting-copy">
-                <strong>Automatic refresh</strong>
-                <span>Renew apps near expiry when the device is reachable. Apple may still require user verification; Signet should ask rather than fail silently.</span>
-              </div>
-              <button className={`switch ${autoRefresh ? "on" : ""}`} type="button" onClick={() => setAutoRefresh(!autoRefresh)} aria-label="Toggle automatic refresh" />
-            </div>
-            <div className="setting-row">
-              <div className="setting-copy">
-                <strong>Keep signed packages</strong>
-                <span>Useful for reinstalling without signing again, at the cost of local disk space.</span>
-              </div>
-              <button className={`switch ${keepSigned ? "on" : ""}`} type="button" onClick={() => setKeepSigned(!keepSigned)} aria-label="Toggle keeping signed packages" />
-            </div>
+            {labels.filter((item) => item.group === "renewal").map((item) => row(item.key, item.title, item.copy))}
           </div>
         </section>
 
@@ -51,20 +124,7 @@ export function Settings() {
             </div>
           </div>
           <div className="settings-group">
-            <div className="setting-row">
-              <div className="setting-copy">
-                <strong>Prefer USB</strong>
-                <span>Use the cable when available and fall back to previously paired Wi-Fi only when appropriate.</span>
-              </div>
-              <button className={`switch ${preferUsb ? "on" : ""}`} type="button" onClick={() => setPreferUsb(!preferUsb)} aria-label="Toggle preferring USB" />
-            </div>
-            <div className="setting-row">
-              <div className="setting-copy">
-                <strong>Redact diagnostics</strong>
-                <span>Remove account, device, key, token, and pairing identifiers from logs intended for sharing.</span>
-              </div>
-              <button className={`switch ${redactLogs ? "on" : ""}`} type="button" onClick={() => setRedactLogs(!redactLogs)} aria-label="Toggle diagnostic redaction" />
-            </div>
+            {labels.filter((item) => item.group === "connection").map((item) => row(item.key, item.title, item.copy))}
           </div>
         </section>
       </div>
@@ -74,7 +134,7 @@ export function Settings() {
         <div className="notice info">
           <ShieldCheck size={18} />
           <div>
-            These controls are currently product-shell state while the settings backend is implemented. They define the intended behavior: no telemetry, no hidden background authentication, no unverified updates, and no unredacted sensitive data in shareable diagnostics.
+            Preferences are stored locally in Signet's per-user data directory and shared by the CLI and desktop app. No telemetry, no hidden background authentication, no unverified updates, and no authentication secret is ever intentionally written to diagnostics.
           </div>
         </div>
       </section>

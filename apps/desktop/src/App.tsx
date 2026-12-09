@@ -6,8 +6,8 @@ import { Library } from "./components/Library";
 import { Settings } from "./components/Settings";
 import { Sidebar } from "./components/Sidebar";
 import { Sideload } from "./components/Sideload";
-import { engine, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateAppleSupportStatus, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
-import type { AccountStatus, AccountsState, AppleSupportStatus, DeviceInfo, DeviceSummary, DoctorReport, InstallRecord, Page, ProgressItem } from "./lib/types";
+import { engine, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateAppleSupportStatus, validateSettings, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
+import type { AccountStatus, AccountsState, AppleSupportStatus, DeviceInfo, SignetSettings, DeviceSummary, DoctorReport, InstallRecord, Page, ProgressItem } from "./lib/types";
 
 async function optional<T>(operation: () => Promise<T>): Promise<T | undefined> {
   try {
@@ -22,6 +22,7 @@ export default function App() {
   const [dark, setDark] = useState(true);
   const [doctor, setDoctor] = useState<DoctorReport>();
   const [appleSupport, setAppleSupport] = useState<AppleSupportStatus>();
+  const [settings, setSettings] = useState<SignetSettings>();
   const [deviceInfo, setDeviceInfo] = useState<DeviceInfo>();
   const [account, setAccount] = useState<AccountStatus>();
   const [accounts, setAccounts] = useState<AccountsState>();
@@ -41,17 +42,19 @@ export default function App() {
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      const [doctorReport, devices, accountStatus, accountList, installList, support] = await Promise.all([
+      const [doctorReport, devices, accountStatus, accountList, installList, support, preferenceState] = await Promise.all([
         optional(() => engine<DoctorReport>(["doctor"], undefined, { validate: validateDoctorReport })),
         optional(() => engine<DeviceSummary[]>(["devices"], undefined, { validate: validateDevices })),
         optional(() => engine<AccountStatus>(["login", "--status"], undefined, { validate: validateAccountStatus })),
         optional(() => engine<AccountsState>(["login", "--accounts"], undefined, { validate: validateAccountsState })),
         optional(() => engine<InstallRecord[]>(["installs"], undefined, { validate: validateInstalls })),
-        optional(() => engine<AppleSupportStatus>(["apple-support"], undefined, { validate: validateAppleSupportStatus }))
+        optional(() => engine<AppleSupportStatus>(["apple-support"], undefined, { validate: validateAppleSupportStatus })),
+        optional(() => engine<SignetSettings>(["settings"], undefined, { validate: validateSettings }))
       ]);
 
       if (doctorReport) setDoctor(doctorReport);
       if (support) setAppleSupport(support);
+      if (preferenceState) setSettings(preferenceState);
       if (accountStatus) setAccount(accountStatus);
       if (accountList) setAccounts(accountList);
       if (Array.isArray(installList)) setInstalls(installList);
@@ -85,6 +88,33 @@ export default function App() {
       disposeEvents?.();
     };
   }, [addProgress, refresh]);
+
+  useEffect(() => {
+    if (!settings?.auto_refresh) return;
+    let running = false;
+    let disposed = false;
+
+    async function refreshDueApps() {
+      if (running || disposed) return;
+      running = true;
+      try {
+        const result = await engine<{ count?: number }>(["refresh"], undefined, { timeoutMs: 30 * 60_000 });
+        if ((result.count || 0) > 0) await refresh();
+      } catch (cause) {
+        addProgress(`Automatic refresh could not run: ${cause instanceof Error ? cause.message : String(cause)}`);
+      } finally {
+        running = false;
+      }
+    }
+
+    const firstRun = window.setTimeout(() => void refreshDueApps(), 30_000);
+    const interval = window.setInterval(() => void refreshDueApps(), 6 * 60 * 60_000);
+    return () => {
+      disposed = true;
+      window.clearTimeout(firstRun);
+      window.clearInterval(interval);
+    };
+  }, [addProgress, refresh, settings?.auto_refresh]);
 
   const deviceName = useMemo(() => {
     const name = deviceInfo?.DeviceName;

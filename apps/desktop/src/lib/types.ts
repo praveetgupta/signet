@@ -31,6 +31,14 @@ export interface DeviceInfo {
 }
 
 
+
+export interface SignetSettings {
+  auto_refresh: boolean;
+  keep_signed: boolean;
+  prefer_usb: boolean;
+  redact_diagnostics: boolean;
+}
+
 export interface AppleSupportStatus {
   state: "running" | "stopped" | "missing" | "unsupported";
   service_name?: string;

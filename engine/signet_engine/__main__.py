@@ -37,6 +37,7 @@ from . import (
     provision,
     refresh,
     sideload,
+    settings as settings_store,
     signing,
     tweak,
 )
@@ -410,6 +411,14 @@ _SIDELOAD_ERRORS = (
 )
 
 
+
+def _keep_signed_preference(value: bool | None) -> bool:
+    """CLI flags win; otherwise the user's stored preference decides."""
+    if value is not None:
+        return value
+    return settings_store.load().get("keep_signed", False)
+
+
 def _cmd_sideload(args: argparse.Namespace) -> int:
     """One-shot: provision -> sign -> install, streaming phases/progress on stderr."""
     try:
@@ -429,7 +438,7 @@ def _cmd_sideload(args: argparse.Namespace) -> int:
             substrate_provider=args.substrate,
             remove_uisd=args.remove_device_restrictions,
             enable_file_sharing=args.enable_file_sharing,
-            keep_signed=args.keep_signed,
+            keep_signed=_keep_signed_preference(args.keep_signed),
             signed_dir=args.signed_dir,
             on_progress=_progress_to_stderr(),
         )
@@ -640,7 +649,7 @@ def _cmd_jailbreak(args: argparse.Namespace) -> int:
             result = jailbreak.install(
                 resolved_udid,
                 ipa_path=args.ipa,
-                keep_signed=args.keep_signed,
+                keep_signed=_keep_signed_preference(args.keep_signed),
                 signed_dir=args.signed_dir,
                 on_progress=_progress_to_stderr(),
             )
@@ -734,6 +743,23 @@ def _cmd_refresh(args: argparse.Namespace) -> int:
 
 def _mb(count: int) -> str:
     return f"{count / (1 << 20):.1f} MB"
+
+
+
+def _cmd_settings(args: argparse.Namespace) -> int:
+    if args.reset:
+        result = settings_store.save(dict(settings_store.DEFAULTS))
+    elif args.set:
+        changes = dict(settings_store.parse_assignment(item) for item in args.set)
+        result = settings_store.update(changes)
+    else:
+        result = settings_store.load()
+    if args.json:
+        _emit(args, result)
+    else:
+        for key, value in sorted(result.items()):
+            print(f"{key}: {'on' if value else 'off'}")
+    return 0
 
 
 def _cmd_signed(args: argparse.Namespace) -> int:
@@ -1335,6 +1361,7 @@ _HANDLERS = {
     "jailbreak": _cmd_jailbreak,
     "installs": _cmd_installs,
     "refresh": _cmd_refresh,
+    "settings": _cmd_settings,
     "signed": _cmd_signed,
     "forget": _cmd_forget,
     "slots": _cmd_slots,
@@ -1358,6 +1385,8 @@ def dispatch(args: argparse.Namespace) -> int:
     # lot of plumbing for one policy. The app sets the same variable per request,
     # which serve saves and restores around each command.
     connection = getattr(args, "connection", None)
+    if connection is None and not settings_store.load().get("prefer_usb", True):
+        connection = "wifi"
     if connection:
         os.environ[lockdown.CONNECTION_ENV] = connection
     return _HANDLERS[args.command](args)
@@ -1391,8 +1420,8 @@ def build_parser() -> argparse.ArgumentParser:
     # auto-refresh run honours the same setting the UI sideloads with.
     signed_output = argparse.ArgumentParser(add_help=False)
     signed_output.add_argument(
-        "--keep-signed", action=argparse.BooleanOptionalAction, default=False,
-        help="keep the signed .ipa after installing instead of deleting it",
+        "--keep-signed", action=argparse.BooleanOptionalAction, default=None,
+        help="keep the signed .ipa after installing (default: the keep-signed preference)",
     )
     signed_output.add_argument(
         "--signed-dir", default=None,
@@ -1678,6 +1707,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--within", type=float, default=2.0,
         help="with neither --all nor --bundle-id, refresh apps expiring within N days",
     )
+
+    settings_parser = sub.add_parser(
+        "settings", parents=[common], help="show or change local Signet preferences"
+    )
+    settings_parser.add_argument(
+        "--set", action="append", default=[], metavar="NAME=BOOL",
+        help="set a preference (repeatable): auto-refresh, keep-signed, prefer-usb, redact-diagnostics",
+    )
+    settings_parser.add_argument("--reset", action="store_true", help="restore the default preferences")
 
     signed_parser = sub.add_parser(
         "signed", parents=[common], help="show or clean up the signed IPAs Signet has kept"

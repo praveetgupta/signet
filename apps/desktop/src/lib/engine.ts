@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, DeviceSummary, DoctorReport, InstallRecord } from "./types";
+import type { AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, DeviceSummary, DoctorReport, SignetSettings, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -42,6 +42,9 @@ function mockResponse(args: string[]): unknown {
       ProductVersion: "26.5.1",
       UniqueDeviceID: "00008030-001A2B3C4D5E6F7A"
     };
+  }
+  if (command === "settings") {
+    return { auto_refresh: true, keep_signed: false, prefer_usb: true, redact_diagnostics: true };
   }
   if (command === "apple-support") {
     return {
@@ -171,6 +174,17 @@ function requireStatus(value: unknown, name: string): void {
   }
 }
 
+
+
+export function validateSettings(value: unknown): SignetSettings {
+  const settings = requireRecord(value, "settings");
+  for (const key of ["auto_refresh", "keep_signed", "prefer_usb", "redact_diagnostics"]) {
+    if (typeof settings[key] !== "boolean") {
+      throw new Error(`Signet engine returned an invalid ${key} setting`);
+    }
+  }
+  return settings as unknown as SignetSettings;
+}
 
 export function validateAppleSupportStatus(value: unknown): AppleSupportStatus {
   const status = requireRecord(value, "Apple support status");

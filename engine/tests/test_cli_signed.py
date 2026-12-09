@@ -18,7 +18,7 @@ def _parse(argv):
 
 def test_sideload_neither_keeps_nor_redirects_by_default():
     args = _parse(["sideload", "app.ipa"])
-    assert args.keep_signed is False
+    assert args.keep_signed is None
     assert args.signed_dir is None
 
 
@@ -34,7 +34,7 @@ def test_refresh_takes_the_same_two_options():
     assert args.keep_signed is True
     assert args.signed_dir == "out"
     default = _parse(["refresh"])
-    assert default.keep_signed is False
+    assert default.keep_signed is None
     assert default.signed_dir is None
 
 
@@ -71,6 +71,42 @@ def test_refresh_command_forwards_both_options(monkeypatch, capsys):
     assert json.loads(capsys.readouterr().out)["refreshed"][0]["status"] == "installed"
     assert seen["keep_signed"] is True
     assert seen["signed_dir"] == "out"
+
+
+def test_keep_signed_preference_is_used_when_no_flag_is_passed(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(
+        cli.settings_store,
+        "load",
+        lambda: {**cli.settings_store.DEFAULTS, "keep_signed": True},
+    )
+    monkeypatch.setattr(
+        cli.sideload,
+        "run_sideload",
+        lambda ipa, _udid, **kwargs: seen.update(kwargs)
+        or {"name": "Example", "bundle_id": "com.example.app"},
+    )
+
+    assert cli.dispatch(_parse(["sideload", "app.ipa", "--json"])) == 0
+    assert seen["keep_signed"] is True
+
+
+def test_no_keep_signed_flag_overrides_the_preference(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(
+        cli.settings_store,
+        "load",
+        lambda: {**cli.settings_store.DEFAULTS, "keep_signed": True},
+    )
+    monkeypatch.setattr(
+        cli.sideload,
+        "run_sideload",
+        lambda ipa, _udid, **kwargs: seen.update(kwargs)
+        or {"name": "Example", "bundle_id": "com.example.app"},
+    )
+
+    assert cli.dispatch(_parse(["sideload", "app.ipa", "--no-keep-signed", "--json"])) == 0
+    assert seen["keep_signed"] is False
 
 
 def test_signed_reports_by_default(monkeypatch, capsys):
