@@ -41,6 +41,23 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.4',
+    date: '2026-12-09',
+    lead: 'A catalog expansion release with three more official open-source apps.',
+    items: [
+      {
+        kind: 'new',
+        title: 'Code, Reynard and Fladder',
+        text: 'The curated catalog now includes a desktop-like code editor, a Gecko-based browser and a Jellyfin client, all resolved from official upstream releases.'
+      },
+      {
+        kind: 'changed',
+        title: 'A clearer public catalog story',
+        text: 'The website, catalog screenshot and engineering roadmap now describe the current catalog and inherited upstream history more accurately.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.3',
     date: '2026-12-09',
     lead: 'A catalog-trust and transparency release for the public alpha.',
