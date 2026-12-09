@@ -1,5 +1,5 @@
 import { Button } from '@heroui/react'
-import { QrCode as QrCodeIcon } from 'lucide-react'
+import { ExternalLink, QrCode as QrCodeIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -11,7 +11,11 @@ import { AddToSideStoreDialog } from '@ui/features/preload/sidestore/components/
 import { isSideStoreSource } from '@ui/features/preload/sidestore/utils/sidestore-sources.ts'
 import { useSourceActions } from '@ui/hooks/queries/use-source-actions.ts'
 import { useSources } from '@ui/hooks/queries/use-sources.ts'
+import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import type { SourceInfo } from '@ui/services/engine/types.ts'
+
+const SUGGEST_CATALOG_APP_URL =
+  'https://github.com/praveetgupta/signet/issues/new?template=catalog-app.yml'
 
 /**
  * The Sources tab: what it's for, then Add source, Refresh all and Add all to SideStore; every source with On/Off,
@@ -19,6 +23,7 @@ import type { SourceInfo } from '@ui/services/engine/types.ts'
  */
 export const SourcesPanel = () => {
   const { t } = useTranslation()
+  const { links } = useUiServices()
   const sources = useSources().data ?? []
   const sourceName = useSourceName()
   const { refresh } = useSourceActions()
@@ -33,6 +38,7 @@ export const SourcesPanel = () => {
   const onAddToSideStore = (source: SourceInfo) => setSharing([source])
   const onAddAllToSideStore = () => setSharing(toSideStore)
   const onCloseSharing = () => setSharing(undefined)
+  const onSuggest = () => links.open(SUGGEST_CATALOG_APP_URL)
 
   return (
     <section className="flex flex-col gap-3">
@@ -52,6 +58,10 @@ export const SourcesPanel = () => {
             {t('sidestore.addAll')}
           </Button>
         ) : null}
+        <Button variant="ghost" onPress={onSuggest}>
+          {t('preload.sources.suggest')}
+          <ExternalLink aria-hidden="true" className="size-3.5" />
+        </Button>
       </div>
       <ul
         aria-label={t('preload.sources.list')}

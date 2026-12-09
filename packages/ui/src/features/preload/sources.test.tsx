@@ -103,6 +103,23 @@ describe('Browse apps', () => {
 })
 
 describe('the Sources tab', () => {
+  it('opens the reviewed catalog-app suggestion form', async () => {
+    const user = userEvent.setup()
+    const { links } = await renderApp('/preload')
+    await screen.findByRole('article', { name: 'StikDebug' })
+
+    await sourcesTab(user)
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.sources.suggest')
+      })
+    )
+
+    expect(links.opened).toEqual([
+      'https://github.com/praveetgupta/signet/issues/new?template=catalog-app.yml'
+    ])
+  })
+
   it('lists the built-in sources, trusted, without Remove', async () => {
     const user = await open()
 

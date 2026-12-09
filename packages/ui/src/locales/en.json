@@ -1466,6 +1466,7 @@
     "sources": {
       "description": "Where Browse apps finds apps. Built-in sources are kept by Signet; add others by their link (AltStore format).",
       "add": "Add source…",
+      "suggest": "Suggest a catalog app",
       "refreshAll": "Refresh all",
       "list": "Sources",
       "builtin": "Built in · trusted",
