@@ -13,7 +13,12 @@ IMAGE="mcr.microsoft.com/playwright:v1.63.0-noble"
 ROOT="$(git rev-parse --show-toplevel)"
 OUT="packages/ui/website-screenshots"
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
+# Docker runs as root, so clean the copy from inside a container before the host removes it.
+cleanup() {
+  docker run --rm -v "$WORK:/work" --entrypoint bash "$IMAGE" -c 'rm -rf /work/* /work/.[!.]* /work/..?*' >/dev/null 2>&1 || true
+  rm -rf "$WORK"
+}
+trap cleanup EXIT
 
 cd "$ROOT"
 git ls-files -co --exclude-standard -z | rsync -a --from0 --files-from=- ./ "$WORK/"
