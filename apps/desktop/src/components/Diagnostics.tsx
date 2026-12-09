@@ -103,14 +103,16 @@ export function Diagnostics({ doctor, appleSupport, deviceInfo, onRun }: Diagnos
 
   async function copyReport() {
     if (!doctor) return;
+    if (doctor.redacted !== true) {
+      setError("This diagnostics report was produced before redaction was verified. Run checks again before copying it for sharing.");
+      return;
+    }
     const lines = [
       `Signet diagnostics: ${doctor.overall}`,
       "",
       ...doctor.checks.map((check) => `${check.status.toUpperCase()}  ${check.name}: ${check.detail}`),
       "",
-      doctor.redacted
-        ? "Sensitive device identifiers were redacted before this report was copied."
-        : "Diagnostic redaction is off in Settings; review this report before sharing it."
+      "Sensitive device identifiers were redacted before this report was copied."
     ];
     await navigator.clipboard.writeText(lines.join("\n"));
     setCopied(true);
