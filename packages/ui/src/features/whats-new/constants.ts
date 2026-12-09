@@ -51,6 +51,11 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
         text: 'Remote catalog metadata can repair existing trusted release locations, but it cannot add apps, move them elsewhere, change their identity or introduce new download locations without an app release.'
       },
       {
+        kind: 'changed',
+        title: 'Clearer LiveContainer wording',
+        text: "LiveContainer is described as running multiple apps inside one installed container, not as a way around Apple's free-app limit."
+      },
+      {
         kind: 'new',
         title: 'About Signet in Settings',
         text: 'The running version, license, IPAForge attribution, privacy notice, security review and code-signing policy are now linked inside the app.'
