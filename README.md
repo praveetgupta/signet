@@ -2,14 +2,14 @@
 
 **A polished open-source desktop companion for installing open apps on your own iPhone or iPad — without Xcode, a Mac, or a paid Apple Developer Program membership.**
 
-Signet is built for Windows and macOS first, with Linux support as well. It uses a mature TypeScript device/signing engine and focuses on a calm, trustworthy, first-party-quality user experience.
+Signet is built for Windows and macOS first, with Linux support as well. Its TypeScript device/signing engine is extensively tested in CI, and the fork focuses on a calm, trustworthy, first-party-quality user experience.
 
 
 ![Signet's open-app catalog and preload screen](docs/assets/app-catalog.png)
 
 ![Signet's guided first-run setup](docs/assets/setup-guide.png)
 
-> **Status:** alpha foundation. Signet is a license-compliant hard fork of [IPAForge](https://github.com/IPAForge/ipaforge), keeping its proven engine and feature depth while evolving the product identity, onboarding, visual design, catalog, release process, and support model. Real-device validation for the Signet fork remains ongoing and is tracked honestly in the [validation matrix](docs/validation.md).
+> **Status:** alpha foundation. Signet is a license-compliant hard fork of [IPAForge](https://github.com/IPAForge/ipaforge), keeping its extensively tested engine and feature depth while evolving the product identity, onboarding, visual design, catalog, release process, and support model. Real-device validation for the Signet fork remains ongoing and is tracked honestly in the [validation matrix](docs/validation.md).
 
 ## Download
 
