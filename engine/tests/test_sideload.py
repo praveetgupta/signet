@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from signet_engine import ipa as ipa_module, sideload
+from signet_engine import ipa as ipa_module, sideload, signing
 
 MB = 1 << 20
 
@@ -169,6 +169,23 @@ def sideload_harness(tmp_path, monkeypatch):
         return sideload.run_sideload(str(source or source_ipa), "UDID", record=False, **options)
 
     return run, signer, signed_dir
+
+
+def test_an_encrypted_binary_is_refused_before_provisioning(sideload_harness, monkeypatch):
+    run, _signer, _signed_dir = sideload_harness
+    monkeypatch.setattr(
+        sideload.ipa_module,
+        "inspect",
+        lambda _p: {"bundle_id": "com.example.app", "display_name": "Example", "encrypted": True, "has_sc_info": False},
+    )
+    monkeypatch.setattr(
+        sideload.provision,
+        "ensure_signing_assets",
+        lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("provisioning must not start")),
+    )
+
+    with pytest.raises(signing.SigningError, match="FairPlay"):
+        run(_install_ok)
 
 
 def test_sideloading_a_vanished_ipa_reads_as_a_sentence(tmp_path, monkeypatch):
