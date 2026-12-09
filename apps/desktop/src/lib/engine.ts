@@ -49,6 +49,17 @@ function mockResponse(args: string[]): unknown {
   if (command === "settings") {
     return { auto_refresh: true, keep_signed: false, prefer_usb: true, redact_diagnostics: true };
   }
+  if (command === "signed") {
+    if (args.includes("--clean")) return { removed: 2, bytes_freed: 164_000_000 };
+    return { directory: "/demo/Signet/signed", count: 2, bytes: 164_000_000, files: [] };
+  }
+  if (command === "ipa-cache") {
+    if (args.includes("--clean")) return { removed: 1, bytes_freed: 92_000_000, partials_removed: 0 };
+    return { directory: "/demo/Signet/downloads/ipa-cache", count: 1, bytes: 92_000_000, files: [] };
+  }
+  if (command === "update-check") {
+    return { status: "none", current: "0.1.0", update_available: false, detail: "No public Signet release has been published yet." };
+  }
   if (command === "apple-support") {
     return {
       state: "missing",

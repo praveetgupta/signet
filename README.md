@@ -8,10 +8,10 @@ Signet is being built as the desktop companion Sideloadly users deserved: transp
 
 ## What Signet does
 
-- Signs `.ipa` files with a free or paid Apple ID using Apple's developer provisioning flow.
+- Signs local `.ipa` files or direct HTTPS `.ipa` downloads with a free or paid Apple ID using Apple's developer provisioning flow.
 - Installs apps to a trusted iPhone or iPad over USB, with Wi-Fi device support where the platform allows it.
 - Explains Apple's free-account limits instead of hiding them: 7-day profiles, 3 sideloaded apps per device, and about 10 App IDs per rolling week.
-- Tracks expiry and supports refresh before apps stop opening, including optional OS-native background renewal.
+- Tracks expiry and supports refresh before apps stop opening, including optional OS-native background renewal. Direct-URL downloads are content-addressed so renewal uses the exact package bytes that were installed.
 - Provides diagnostics for pairing, trust, Developer Mode, drivers, signing material, and install failures.
 - Keeps credentials on the user's machine, using the operating system credential store when one is available.
 - Checks for application updates only when the user explicitly asks; it never auto-downloads or auto-installs them.

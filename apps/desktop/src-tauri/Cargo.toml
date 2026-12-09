@@ -19,6 +19,7 @@ sha2 = "0.11"
 tokio = { version = "1", features = ["process", "io-util", "sync", "time", "rt-multi-thread", "macros"] }
 uuid = { version = "1", features = ["v4"] }
 tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
 
 [profile.release]
 lto = true

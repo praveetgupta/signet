@@ -71,6 +71,52 @@ def _ipa_cache_dir() -> Path:
     return directory
 
 
+def cache_status() -> dict[str, Any]:
+    """Disk use by content-addressed IPAs downloaded from direct URLs."""
+    directory = _ipa_cache_dir()
+    files: list[dict[str, Any]] = []
+    total = 0
+    for item in sorted(directory.glob("*.ipa")):
+        try:
+            size = item.stat().st_size
+        except OSError:
+            continue
+        total += size
+        files.append({"name": item.name, "bytes": size, "path": str(item)})
+    return {"directory": str(directory), "count": len(files), "bytes": total, "files": files}
+
+
+def clean_cache() -> dict[str, Any]:
+    """Delete downloaded source IPAs and interrupted partial downloads.
+
+    URL-installed records keep their original source URL, so they can download the
+    package again on a later refresh. This is manual because the network may not be
+    available at renewal time.
+    """
+    before = cache_status()
+    removed = before["count"]
+    freed = before["bytes"]
+    for item in before["files"]:
+        try:
+            Path(item["path"]).unlink()
+        except OSError:
+            removed -= 1
+            freed -= int(item["bytes"])
+    partials = 0
+    for item in Path(before["directory"]).glob("*.partial"):
+        try:
+            item.unlink()
+            partials += 1
+        except OSError:
+            pass
+    return {
+        "directory": before["directory"],
+        "removed": removed,
+        "bytes_freed": freed,
+        "partials_removed": partials,
+    }
+
+
 def resolve_source(source: str) -> str:
     """Resolve a local path or HTTPS URL to the local IPA Signet will inspect.
 
@@ -87,6 +133,8 @@ def resolve_source(source: str) -> str:
     loopback = host in {"localhost", "127.0.0.1", "::1"}
     if parsed.scheme == "http" and not loopback:
         raise IpaError("Use an https:// URL so the IPA cannot be modified in transit.")
+    if parsed.username or parsed.password:
+        raise IpaError("Do not put credentials in the IPA URL; use a sign-in flow or a pre-authorized link instead.")
 
     cache = _ipa_cache_dir()
     fd, temporary_name = tempfile.mkstemp(prefix="download-", suffix=".partial", dir=cache)

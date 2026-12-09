@@ -56,3 +56,32 @@ def test_non_loopback_http_is_refused():
         assert "https://" in str(exc)
     else:
         raise AssertionError("non-loopback HTTP should be refused")
+
+
+
+def test_credentials_in_urls_are_refused():
+    try:
+        ipa.resolve_source("https://user:secret@example.com/app.ipa")
+    except ipa.IpaError as exc:
+        assert "credentials" in str(exc)
+    else:
+        raise AssertionError("credential-bearing URLs should be refused")
+
+
+def test_ipa_cache_status_and_clean():
+    cache = ipa._ipa_cache_dir()
+    package = cache / ("a" * 64 + ".ipa")
+    package.write_bytes(b"ipa-bytes")
+    partial = cache / "interrupted.partial"
+    partial.write_bytes(b"partial")
+
+    status = ipa.cache_status()
+    assert status["count"] == 1
+    assert status["bytes"] == len(b"ipa-bytes")
+
+    cleaned = ipa.clean_cache()
+    assert cleaned["removed"] == 1
+    assert cleaned["bytes_freed"] == len(b"ipa-bytes")
+    assert cleaned["partials_removed"] == 1
+    assert not package.exists()
+    assert not partial.exists()

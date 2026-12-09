@@ -716,6 +716,23 @@ def _cmd_signed(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_ipa_cache(args: argparse.Namespace) -> int:
+    if args.clean:
+        result = ipa.clean_cache()
+        if args.json:
+            _emit(args, result)
+        else:
+            print(f"Removed {result['removed']} downloaded IPA(s), freeing {_mb(result['bytes_freed'])}.")
+        return 0
+    report = ipa.cache_status()
+    if args.json:
+        _emit(args, report)
+    else:
+        print(f"Downloaded IPAs cached: {report['count']} ({_mb(report['bytes'])})")
+        print(f"  {report['directory']}")
+    return 0
+
+
 def _cmd_forget(args: argparse.Namespace) -> int:
     removed = refresh.forget(args.bundle_id)
     if args.json:
@@ -1315,6 +1332,7 @@ _HANDLERS = {
     "settings": _cmd_settings,
     "autorefresh": _cmd_autorefresh,
     "signed": _cmd_signed,
+    "ipa-cache": _cmd_ipa_cache,
     "forget": _cmd_forget,
     "slots": _cmd_slots,
     "delete-app-id": _cmd_delete_app_id,
@@ -1669,6 +1687,16 @@ def build_parser() -> argparse.ArgumentParser:
     signed_parser.add_argument(
         "--dir", default=None,
         help="folder to report on or clean (default: the app's signed folder)",
+    )
+
+
+    ipa_cache_parser = sub.add_parser(
+        "ipa-cache", parents=[common],
+        help="show or clean direct-URL IPA downloads kept for renewal",
+    )
+    ipa_cache_parser.add_argument(
+        "--clean", action="store_true",
+        help="delete downloaded source IPAs; URL installs may need network for their next renewal",
     )
 
     forget_parser = sub.add_parser(

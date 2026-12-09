@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
-import { engine, validateAutoRefreshStatus, validateSettings, validateSignedStatus, validateUpdateCheck } from "../lib/engine";
+import { openUrl } from "@tauri-apps/plugin-opener";
+import { engine, isDesktopRuntime, validateAutoRefreshStatus, validateSettings, validateSignedStatus, validateUpdateCheck } from "../lib/engine";
 import type { AutoRefreshStatus, SignedStatus, SignetSettings, UpdateCheck } from "../lib/types";
 
 const labels: Array<{
@@ -35,6 +36,14 @@ const labels: Array<{
   }
 ];
 
+async function openExternal(url: string) {
+  if (isDesktopRuntime()) {
+    await openUrl(url);
+  } else {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+}
+
 export function Settings() {
   const [settings, setSettings] = useState<SignetSettings>();
   const [busyKey, setBusyKey] = useState<keyof SignetSettings | null>(null);
@@ -43,6 +52,8 @@ export function Settings() {
   const [backgroundBusy, setBackgroundBusy] = useState(false);
   const [signedStorage, setSignedStorage] = useState<SignedStatus>();
   const [signedBusy, setSignedBusy] = useState(false);
+  const [ipaCache, setIpaCache] = useState<SignedStatus>();
+  const [ipaCacheBusy, setIpaCacheBusy] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateCheck>();
   const [updateBusy, setUpdateBusy] = useState(false);
   const [notice, setNotice] = useState("");
@@ -57,6 +68,11 @@ export function Settings() {
     engine<SignedStatus>(["signed"], undefined, { validate: validateSignedStatus })
       .then((value) => {
         if (!cancelled) setSignedStorage(value);
+      })
+      .catch(() => {});
+    engine<SignedStatus>(["ipa-cache"], undefined, { validate: validateSignedStatus })
+      .then((value) => {
+        if (!cancelled) setIpaCache(value);
       })
       .catch(() => {});
     engine<AutoRefreshStatus>(["autorefresh"], undefined, { validate: validateAutoRefreshStatus })
@@ -143,6 +159,23 @@ export function Settings() {
     }
   }
 
+  async function cleanIpaCache() {
+    setIpaCacheBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const result = await engine<{ removed?: number; bytes_freed?: number }>(["ipa-cache", "--clean"], undefined, { timeoutMs: 2 * 60_000 });
+      const mb = typeof result.bytes_freed === "number" ? `, freeing ${(result.bytes_freed / 1024 / 1024).toFixed(1)} MB` : "";
+      setNotice(`Removed ${result.removed ?? 0} downloaded source package${result.removed === 1 ? "" : "s"}${mb}. Future renewals of URL installs may need network access.`);
+      const updated = await engine<SignedStatus>(["ipa-cache"], undefined, { validate: validateSignedStatus });
+      setIpaCache(updated);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setIpaCacheBusy(false);
+    }
+  }
+
   function row(key: keyof SignetSettings, title: string, copy: string) {
     const on = settings?.[key] ?? false;
     return (
@@ -200,6 +233,20 @@ export function Settings() {
               </div>
             </div>
           )}
+          {ipaCache && ipaCache.count > 0 && (
+            <div className="background-renewal">
+              <div className="setting-copy">
+                <strong>Downloaded source packages</strong>
+                <span>{ipaCache.count} direct-URL package{ipaCache.count === 1 ? "" : "s"} cached for renewal, about {(ipaCache.bytes / 1024 / 1024).toFixed(1)} MB.</span>
+              </div>
+              <div className="header-actions" style={{ marginTop: 10 }}>
+                <button className="button secondary" type="button" disabled={ipaCacheBusy} onClick={() => void cleanIpaCache()}>
+                  {ipaCacheBusy ? "Cleaning…" : "Clean downloaded packages"}
+                </button>
+              </div>
+              <p className="quota-note">Cleaning is safe, but a URL-installed app may need network access to download its package again before its next renewal.</p>
+            </div>
+          )}
           <div className="background-renewal">
             <div className="setting-copy">
               <strong>Background renewal</strong>
@@ -245,7 +292,7 @@ export function Settings() {
             {updateBusy ? "Checking…" : "Check for updates"}
           </button>
           {updateInfo?.update_available && updateInfo.url && (
-            <a className="button" href={updateInfo.url} target="_blank" rel="noreferrer">Download Signet {updateInfo.latest}</a>
+            <button className="button" type="button" onClick={() => void openExternal(updateInfo.url || "")}>Download Signet {updateInfo.latest}</button>
           )}
         </div>
         {updateInfo && <p className="quota-note">{updateInfo.detail} Current version {updateInfo.current}{updateInfo.latest ? ` · latest ${updateInfo.latest}` : ""}.</p>}

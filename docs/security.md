@@ -57,3 +57,8 @@ Deletion must never be ambiguous because revocation or loss of signing material 
 ## Reporting vulnerabilities
 
 Do not open public issues for vulnerabilities. Use GitHub private vulnerability reporting when enabled, and never attach credentials, pairing files, certificates, private keys, or unredacted device identifiers.
+
+
+## Direct URL downloads
+
+Direct package URLs are streamed to disk with TLS verification, a hard size cap, and no support for embedded URL credentials. Non-loopback plain HTTP is refused. Downloaded packages are stored by the SHA-256 digest of their exact bytes, which prevents a changed upstream URL from silently replacing the package a previously installed app will renew from. Users can clear that cache manually in Settings; a later renewal may need network access to download the original package again.
