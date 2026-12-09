@@ -99,6 +99,15 @@ export interface PairingStatus {
   device_error?: string | null;
 }
 
+export interface AutoRefreshStatus {
+  supported?: boolean;
+  platform?: string;
+  installed?: boolean;
+  enabled?: boolean;
+  detail?: string;
+  command?: string[];
+}
+
 export interface SignetSettings {
   auto_refresh: boolean;
   keep_signed: boolean;

@@ -1051,6 +1051,13 @@ h1 {
   margin-bottom: 0;
 }
 
+
+.background-renewal {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--separator);
+}
+
 .certificate-list {
   display: grid;
   gap: 8px;

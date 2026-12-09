@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
-import { engine, validateSettings } from "../lib/engine";
-import type { SignetSettings } from "../lib/types";
+import { engine, validateAutoRefreshStatus, validateSettings } from "../lib/engine";
+import type { AutoRefreshStatus, SignetSettings } from "../lib/types";
 
 const labels: Array<{
   key: keyof SignetSettings;
@@ -39,6 +39,8 @@ export function Settings() {
   const [settings, setSettings] = useState<SignetSettings>();
   const [busyKey, setBusyKey] = useState<keyof SignetSettings | null>(null);
   const [error, setError] = useState("");
+  const [background, setBackground] = useState<AutoRefreshStatus>();
+  const [backgroundBusy, setBackgroundBusy] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -47,6 +49,13 @@ export function Settings() {
         if (!cancelled) setSettings(value);
       })
       .catch((cause) => setError(cause instanceof Error ? cause.message : String(cause)));
+    engine<AutoRefreshStatus>(["autorefresh"], undefined, { validate: validateAutoRefreshStatus })
+      .then((value) => {
+        if (!cancelled) setBackground(value);
+      })
+      .catch(() => {
+        if (!cancelled) setBackground({ supported: false, enabled: false, detail: "Background renewal status is unavailable." });
+      });
     return () => {
       cancelled = true;
     };
@@ -68,6 +77,24 @@ export function Settings() {
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
       setBusyKey(null);
+    }
+  }
+
+
+  async function setBackgroundEnabled(enabled: boolean) {
+    setBackgroundBusy(true);
+    setError("");
+    try {
+      const updated = await engine<AutoRefreshStatus>(
+        ["autorefresh", enabled ? "--enable" : "--disable"],
+        undefined,
+        { timeoutMs: 2 * 60_000, validate: validateAutoRefreshStatus }
+      );
+      setBackground(updated);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBackgroundBusy(false);
     }
   }
 
@@ -113,6 +140,24 @@ export function Settings() {
           </div>
           <div className="settings-group">
             {labels.filter((item) => item.group === "renewal").map((item) => row(item.key, item.title, item.copy))}
+          </div>
+          <div className="background-renewal">
+            <div className="setting-copy">
+              <strong>Background renewal</strong>
+              <span>{background?.detail || "Checking whether this platform supports a per-user renewal scheduler…"}</span>
+            </div>
+            <div className="header-actions" style={{ marginTop: 10 }}>
+              {background?.enabled ? (
+                <button className="button secondary" type="button" disabled={backgroundBusy || background.supported === false} onClick={() => void setBackgroundEnabled(false)}>
+                  {backgroundBusy ? "Removing…" : "Turn background renewal off"}
+                </button>
+              ) : (
+                <button className="button secondary" type="button" disabled={backgroundBusy || background?.supported === false} onClick={() => void setBackgroundEnabled(true)}>
+                  {backgroundBusy ? "Installing…" : "Enable background renewal"}
+                </button>
+              )}
+            </div>
+            <p className="quota-note">Uses the operating system's per-user scheduler — no administrator access, no always-visible background app. The device still has to be reachable when a renewal runs.</p>
           </div>
         </section>
 

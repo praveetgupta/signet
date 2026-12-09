@@ -24,6 +24,7 @@ from . import (
     anisette,
     apple_support,
     apps,
+    autorefresh,
     developer,
     developer_mode,
     device,
@@ -671,6 +672,28 @@ def _cmd_settings(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_autorefresh(args: argparse.Namespace) -> int:
+    try:
+        if args.enable:
+            result = autorefresh.enable()
+        elif args.disable:
+            result = autorefresh.disable()
+        else:
+            result = autorefresh.status()
+    except autorefresh.AutoRefreshError as exc:
+        if args.json:
+            _emit(args, {"status": "error", "error": str(exc)})
+        else:
+            print(f"Background renewal error: {exc}")
+        return 1
+    if args.json:
+        _emit(args, result)
+    else:
+        print(result.get("detail") or ("enabled" if result.get("enabled") else "disabled"))
+    return 0
+
+
+
 def _cmd_signed(args: argparse.Namespace) -> int:
     if args.clean:
         result = sideload.clean_signed(args.dir)
@@ -1274,6 +1297,7 @@ _HANDLERS = {
     "installs": _cmd_installs,
     "refresh": _cmd_refresh,
     "settings": _cmd_settings,
+    "autorefresh": _cmd_autorefresh,
     "signed": _cmd_signed,
     "forget": _cmd_forget,
     "slots": _cmd_slots,
@@ -1608,6 +1632,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="set a preference (repeatable): auto-refresh, keep-signed, prefer-usb, redact-diagnostics",
     )
     settings_parser.add_argument("--reset", action="store_true", help="restore the default preferences")
+
+
+    autorefresh_parser = sub.add_parser(
+        "autorefresh", parents=[common],
+        help="inspect or control OS-native background renewal",
+    )
+    autorefresh_actions = autorefresh_parser.add_mutually_exclusive_group()
+    autorefresh_actions.add_argument("--enable", action="store_true", help="install and enable the per-user renewal scheduler")
+    autorefresh_actions.add_argument("--disable", action="store_true", help="remove the per-user renewal scheduler")
 
     signed_parser = sub.add_parser(
         "signed", parents=[common], help="show or clean up the signed IPAs Signet has kept"

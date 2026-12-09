@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountOverview, AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord } from "./types";
+import type { AccountOverview, AccountStatus, AutoRefreshStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -62,6 +62,16 @@ function mockResponse(args: string[]): unknown {
   if (command === "login" && args.includes("--status")) {
     return { authenticated: false, account_count: 0 };
   }
+  if (command === "autorefresh") {
+    return {
+      supported: true,
+      platform: "linux",
+      installed: args.includes("--enable"),
+      enabled: args.includes("--enable"),
+      detail: args.includes("--enable") ? "Runs every 6 hours in the background." : "Not installed."
+    };
+  }
+
   if (command === "pairing") {
     return {
       udid: "demo-device",
@@ -222,6 +232,17 @@ export function validateInspection(value: unknown): IpaInspection {
   return inspection as unknown as IpaInspection;
 }
 
+
+
+export function validateAutoRefreshStatus(value: unknown): AutoRefreshStatus {
+  const status = requireRecord(value, "background renewal status");
+  for (const key of ["supported", "installed", "enabled"] as const) {
+    if (status[key] !== undefined && typeof status[key] !== "boolean") {
+      throw new Error(`Signet engine returned invalid background renewal ${key}`);
+    }
+  }
+  return status as unknown as AutoRefreshStatus;
+}
 
 export function validatePairingStatus(value: unknown): PairingStatus {
   const status = requireRecord(value, "pairing status");
