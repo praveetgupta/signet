@@ -17,7 +17,7 @@ These assets must never appear in logs, screenshots, telemetry, examples, commit
 ## Rules
 
 1. Passwords and 2FA codes are used in memory for authentication and are not written to disk.
-2. Apple session tokens use the operating system credential store when one is available (macOS Keychain, Windows Credential Manager, or Linux Secret Service). If no unlocked OS store exists, they fall back to Signet's owner-only per-user data directory and Diagnostics warns about that state. Signing keys are likewise confined to that per-user directory; moving signing keys into platform keychains remains required before v1.
+2. Apple session tokens and signing private keys use the operating system credential store when one is available (macOS Keychain, Windows Credential Manager, or Linux Secret Service). If no unlocked OS store exists, they fall back to Signet's owner-only per-user data directory and Diagnostics warns about that state.
 3. Network traffic for account authentication goes only to Apple endpoints required for authentication and provisioning.
 4. Anisette providers never receive Apple ID credentials, passwords, verification codes, session tokens, pairing files, certificates, or private keys.
 5. TLS verification is never disabled.

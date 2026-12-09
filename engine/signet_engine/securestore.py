@@ -9,6 +9,7 @@ is protected.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from typing import Any
 
@@ -25,6 +26,9 @@ def _backend() -> Any | None:
         return _BACKEND
     # Do not cache failure forever: a Linux keyring can be unlocked after Signet starts.
     _BACKEND_CHECKED = True
+    if os.environ.get("SIGNET_DISABLE_KEYCHAIN") == "1":
+        _BACKEND = None
+        return None
     try:
         import keyring
         from keyring.errors import KeyringError
@@ -96,4 +100,39 @@ def delete_account_session(email: str) -> None:
     except Exception:
         # Deleting a nonexistent item is backend-specific; logout should still remove
         # the metadata file even when the platform store has already forgotten it.
+        pass
+
+
+def write_signing_material(account_slug: str, payload: dict[str, Any]) -> None:
+    """Write signing secrets for one account to the OS credential store."""
+    backend = _backend()
+    if backend is None:
+        raise RuntimeError("OS credential store is unavailable")
+    backend.set_password(_SERVICE, _username("signing", account_slug), json.dumps(payload))
+
+
+def read_signing_material(account_slug: str) -> dict[str, Any] | None:
+    backend = _backend()
+    if backend is None:
+        return None
+    try:
+        raw = backend.get_password(_SERVICE, _username("signing", account_slug))
+    except Exception:
+        return None
+    if not raw:
+        return None
+    try:
+        payload = json.loads(raw)
+    except ValueError:
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def delete_signing_material(account_slug: str) -> None:
+    backend = _backend()
+    if backend is None:
+        return
+    try:
+        backend.delete_password(_SERVICE, _username("signing", account_slug))
+    except Exception:
         pass

@@ -60,8 +60,7 @@ def test_linux_install_surfaces_systemd_failure(monkeypatch, tmp_path):
 
 
 def test_linux_status_reports_installed_state(monkeypatch, tmp_path):
-    monkeypatch.setattr(autorefresh.sys, "platform", "linux")
-    monkeypatch.setattr(autorefresh.os, "name", "posix")
+    monkeypatch.setattr(autorefresh, "_platform", lambda: "linux")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     service, timer = autorefresh._linux_paths()
     assert autorefresh.status()["installed"] is False
@@ -78,8 +77,7 @@ def test_linux_status_reports_installed_state(monkeypatch, tmp_path):
 
 
 def test_unsupported_platform_is_an_honest_error(monkeypatch):
-    monkeypatch.setattr(autorefresh.sys, "platform", "freebsd")
-    monkeypatch.setattr(autorefresh.os, "name", "posix")
+    monkeypatch.setattr(autorefresh, "_platform", lambda: "unsupported")
     with pytest.raises(autorefresh.AutoRefreshError, match="supported per-user scheduler"):
         autorefresh.enable()
 

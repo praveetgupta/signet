@@ -28,6 +28,9 @@ def isolated_app_data(tmp_path_factory, monkeypatch):
     """
     root = tmp_path_factory.mktemp("appdata")
     monkeypatch.setenv("LOCALAPPDATA", str(root))
+    # Tests must never write to a real macOS/Windows/Linux credential store. Keychain
+    # behavior itself is covered with explicit fake stores.
+    monkeypatch.setenv("SIGNET_DISABLE_KEYCHAIN", "1")
     return root
 
 

@@ -18,13 +18,14 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import secrets
 import shutil
 from typing import Any, Callable
 
 from cryptography import x509
 from cryptography.hazmat.primitives import serialization
 
-from . import developer, gsa, paths, signing
+from . import developer, gsa, paths, securestore, signing
 
 log = logging.getLogger(__name__)
 
@@ -42,6 +43,80 @@ _PROFILE = "profile.mobileprovision"
 CERTIFICATE_MACHINE_NAME = "Signet"
 
 
+def _certificate_cache_path(account_slug: str | None) -> Any:
+    return paths.signing_dir(account_slug) / _CERT_CACHE
+
+
+def _write_certificate_cache(account_slug: str | None, data: dict[str, Any]) -> None:
+    """Persist a certificate cache, moving private-key material into the OS store when usable."""
+    slug = account_slug or "default"
+    public = {key: value for key, value in data.items() if key not in {"key_pem", "secret_store"}}
+    key_pem = data.get("key_pem")
+    if key_pem and securestore.available():
+        try:
+            existing = securestore.read_signing_material(slug) or {}
+            payload = {**existing, "key_pem": key_pem}
+            payload.setdefault("p12_password", secrets.token_urlsafe(36))
+            securestore.write_signing_material(slug, payload)
+            public["secret_store"] = "os-keychain"
+        except Exception:
+            public.pop("secret_store", None)
+            public["key_pem"] = key_pem
+    elif key_pem:
+        public["key_pem"] = key_pem
+    _certificate_cache_path(account_slug).write_text(json.dumps(public), encoding="utf-8")
+
+
+def _read_certificate_cache(account_slug: str | None) -> dict[str, Any] | None:
+    """Read a certificate cache, migrating plaintext private keys opportunistically."""
+    path = _certificate_cache_path(account_slug)
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    slug = account_slug or "default"
+    if data.get("secret_store") == "os-keychain":
+        secret = securestore.read_signing_material(slug)
+        if secret is None or not secret.get("key_pem"):
+            raise gsa.GsaError(
+                "Signet's signing key is not available in this computer's credential store; provision again."
+            )
+        public = {key: value for key, value in data.items() if key != "secret_store"}
+        return {**public, "key_pem": secret["key_pem"]}
+    if securestore.available() and data.get("key_pem"):
+        try:
+            migrated = dict(data)
+            _write_certificate_cache(account_slug, migrated)
+            return migrated
+        except Exception:
+            return data
+    return data
+
+
+def _signing_material(account_slug: str | None) -> dict[str, Any]:
+    return securestore.read_signing_material(account_slug or "default") or {}
+
+
+def _p12_password(account_slug: str | None) -> str:
+    """The PKCS#12 password for new signing bundles.
+
+    With a usable OS credential store this is a random per-account secret. Without one,
+    Signet keeps the legacy documented password rather than pretending a plaintext random
+    password in bundle.json is meaningful protection.
+    """
+    material = _signing_material(account_slug)
+    password = material.get("p12_password")
+    if isinstance(password, str) and password:
+        return password
+    if securestore.available():
+        password = secrets.token_urlsafe(36)
+        try:
+            securestore.write_signing_material(account_slug or "default", {**material, "p12_password": password})
+            return password
+        except Exception:
+            pass
+    return signing.P12_PASSWORD
+
+
 def _account_slug(email: str | None) -> str | None:
     """The per-account signing folder name, or None before anyone has signed in."""
     return paths.account_slug(email) if email else None
@@ -55,10 +130,23 @@ def load_bundle() -> dict[str, Any]:
     in a way that looks like a bug in signing rather than a stale cache.
     """
     session = gsa.load_session()
-    path = paths.signing_dir(_account_slug(session.get("email"))) / _BUNDLE_CACHE
+    account_slug = _account_slug(session.get("email"))
+    path = paths.signing_dir(account_slug) / _BUNDLE_CACHE
     if not path.exists():
         raise gsa.GsaError("no signing bundle; run 'provision' first")
-    return json.loads(path.read_text(encoding="utf-8"))
+    bundle = json.loads(path.read_text(encoding="utf-8"))
+    if "p12_password" not in bundle:
+        protection = bundle.get("p12_protection")
+        if protection == "os-keychain":
+            password = _signing_material(account_slug).get("p12_password")
+            if not password:
+                raise gsa.GsaError(
+                    "Signet's signing identity password is not available in this computer's credential store; provision again."
+                )
+            bundle["p12_password"] = password
+        else:
+            bundle["p12_password"] = signing.P12_PASSWORD
+    return bundle
 
 
 def signing_identity() -> tuple[bytes, bytes, str]:
@@ -70,10 +158,10 @@ def signing_identity() -> tuple[bytes, bytes, str]:
     not a re-issue.
     """
     session = gsa.load_session()
-    cache = paths.signing_dir(_account_slug(session.get("email"))) / _CERT_CACHE
-    if not cache.exists():
+    account_slug = _account_slug(session.get("email"))
+    cached = _read_certificate_cache(account_slug)
+    if cached is None:
         raise gsa.GsaError("no signing certificate cached; run 'provision' first")
-    cached = json.loads(cache.read_text(encoding="utf-8"))
     return (
         base64.b64decode(cached["key_pem"]),
         base64.b64decode(cached["cert_der"]),
@@ -195,8 +283,8 @@ def _ensure_certificate(team_id: str, account_slug: str | None) -> tuple[bytes, 
     """
     cache_path = paths.signing_dir(account_slug) / _CERT_CACHE
     server_certs = developer.list_certificates(team_id)
-    if cache_path.exists():
-        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+    cached = _read_certificate_cache(account_slug)
+    if cached is not None:
         serial = cached.get("serial")
         if any(c.get("serialNumber") == serial for c in server_certs):
             return (
@@ -254,15 +342,13 @@ def _ensure_certificate(team_id: str, account_slug: str | None) -> tuple[bytes, 
     if cert_der is None:
         raise gsa.GsaError("could not obtain certificate content from Apple")
 
-    cache_path.write_text(
-        json.dumps(
-            {
-                "serial": serial,
-                "key_pem": base64.b64encode(key_pem).decode(),
-                "cert_der": base64.b64encode(cert_der).decode(),
-            }
-        ),
-        encoding="utf-8",
+    _write_certificate_cache(
+        account_slug,
+        {
+            "serial": serial,
+            "key_pem": base64.b64encode(key_pem).decode(),
+            "cert_der": base64.b64encode(cert_der).decode(),
+        },
     )
     return key_pem, cert_der, serial
 
@@ -434,7 +520,8 @@ def ensure_signing_assets(
     signing_dir = paths.signing_dir(_account_slug(account))
     p12_path = signing_dir / _IDENTITY_P12
     profile_path = signing_dir / _PROFILE
-    p12_path.write_bytes(signing.build_p12(cert_der, key_pem))
+    p12_password = _p12_password(_account_slug(account))
+    p12_path.write_bytes(signing.build_p12(cert_der, key_pem, password=p12_password))
     profile_path.write_bytes(bytes(profile_data))
 
     extension_profiles: dict[str, str] = {}
@@ -472,7 +559,7 @@ def ensure_signing_assets(
         "certificate_serial": serial,
         "udid": udid,
         "p12_path": str(p12_path),
-        "p12_password": signing.P12_PASSWORD,
+        "p12_protection": "os-keychain" if p12_password != signing.P12_PASSWORD else "legacy-password",
         "profile_path": str(profile_path),
         "app_groups": app_groups or [],
         "app_group_ids": group_ids,
