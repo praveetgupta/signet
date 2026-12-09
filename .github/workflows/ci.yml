@@ -29,7 +29,11 @@ jobs:
           cache-dependency-path: engine/requirements.txt
       - name: Install dependencies
         shell: bash
-        run: python -m pip install -r engine/requirements.txt pytest
+        run: python -m pip install -r engine/requirements.txt pytest ruff
+      - name: Check for undefined engine names
+        shell: bash
+        working-directory: engine
+        run: python -m ruff check --select F821 signet_engine tests
       - name: Run engine tests
         shell: bash
         working-directory: engine

@@ -100,6 +100,15 @@ def _json_default(obj: Any) -> str:
     return str(obj)
 
 
+def _fail(args: argparse.Namespace, exc: Exception) -> int:
+    """Report an expected command failure in the output shape the caller asked for."""
+    if getattr(args, "json", False):
+        _emit(args, {"status": "error", "error": str(exc)})
+    else:
+        print(f"error: {exc}")
+    return 1
+
+
 def _emit(args: argparse.Namespace, payload: Any) -> None:
     """Print a JSON payload (only used on the --json path)."""
     print(json.dumps(payload, indent=2, default=_json_default))

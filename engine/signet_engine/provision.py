@@ -281,7 +281,6 @@ def _ensure_certificate(team_id: str, account_slug: str | None) -> tuple[bytes, 
     Re-issuing only ever revokes a certificate Signet itself registered; see
     :data:`CERTIFICATE_MACHINE_NAME`.
     """
-    cache_path = paths.signing_dir(account_slug) / _CERT_CACHE
     server_certs = developer.list_certificates(team_id)
     cached = _read_certificate_cache(account_slug)
     if cached is not None:

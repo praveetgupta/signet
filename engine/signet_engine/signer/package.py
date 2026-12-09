@@ -146,7 +146,7 @@ def _sign_tree(scratch, source, output_path, original_names, app_root, **opt) ->
             extra_executables=extras,
             weak=bool(opt["weak_dylibs"]),
         )
-    except macho.MachOError as exc:
+    except MachOError as exc:
         raise SignError(str(exc)) from exc
 
     paths = _paths.get() or set()
