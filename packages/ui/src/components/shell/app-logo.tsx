@@ -36,27 +36,22 @@ export const AppLogo = () => {
         x="100"
         y="100"
       />
-      <rect
+      <path
+        d="M278 620 L420 360 L545 570 L686 300"
         fill="none"
-        height="560"
-        rx="72"
         stroke={logoColors.phone}
-        strokeWidth="44"
-        width="424"
-        x="300"
-        y="250"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="58"
       />
+      <circle cx="686" cy="300" fill={logoColors.phone} r="50" />
       <rect
         fill={logoColors.phone}
-        height="34"
-        rx="17"
-        width="144"
-        x="440"
+        height="42"
+        rx="21"
+        width="132"
+        x="278"
         y="700"
-      />
-      <path
-        d="M512 330 L560 452 L682 500 L560 548 L512 670 L464 548 L342 500 L464 452 Z"
-        fill={`url(#${spark})`}
       />
     </svg>
   )

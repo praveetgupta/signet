@@ -10,7 +10,7 @@ export const Sidebar = () => {
   const { t } = useTranslation()
 
   return (
-    <div className="flex w-56 shrink-0 flex-col border-border border-e p-3">
+    <div className="flex w-60 shrink-0 flex-col border-border/70 border-e bg-surface-secondary/55 p-4 backdrop-blur-xl">
       <nav
         aria-label={t('shell.navigation')}
         className="flex-1 overflow-y-auto"

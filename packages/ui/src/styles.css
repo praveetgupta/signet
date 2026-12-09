@@ -14,3 +14,24 @@
     overflow-wrap: anywhere;
   }
 }
+
+@layer base {
+  html {
+    font-size: 17px;
+  }
+
+  body {
+    font-family:
+      ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui,
+      sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  .signet-shell {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(circle at top left, color-mix(in oklch, var(--accent) 12%, transparent), transparent 42rem),
+      linear-gradient(135deg, color-mix(in oklch, var(--accent) 4%, transparent), transparent 45%);
+    background-attachment: fixed;
+  }
+}

@@ -21,7 +21,7 @@ describe('createThemeStore', () => {
   it('starts with Graphite following the system scheme', () => {
     const { store } = setup()
     expect(store.getState()).toEqual({
-      palette: 'graphite',
+      palette: 'ocean',
       mode: 'system',
       scheme: 'light'
     })
@@ -40,7 +40,7 @@ describe('createThemeStore', () => {
         [ThemePreferenceKey.Mode]: 'dim'
       }).store.getState()
     ).toEqual({
-      palette: 'graphite',
+      palette: 'ocean',
       mode: 'system',
       scheme: 'light'
     })
@@ -68,7 +68,7 @@ describe('createThemeStore', () => {
     const { store } = setup()
     const listener = vi.fn()
     store.subscribe(listener)
-    store.setPalette('graphite')
+    store.setPalette('ocean')
     store.setMode('system')
     expect(listener).not.toHaveBeenCalled()
   })

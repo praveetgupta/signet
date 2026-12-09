@@ -1,6 +1,6 @@
 import type { ColorMode, PaletteId } from '@ui/theme/types.ts'
 
-export const defaultPalette: PaletteId = 'graphite'
+export const defaultPalette: PaletteId = 'ocean'
 export const defaultColorMode: ColorMode = 'system'
 
 /** `PreferencesStore` keys the theme persists under. */

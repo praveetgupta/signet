@@ -20,7 +20,7 @@ export const PAIR_BY_CODE = 'pair-by-code'
 
 // The router marks the current route with `aria-current="page"`; the styling keys off that attribute.
 export const LINK_CLASSES = [
-  'flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted outline-none',
+  'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted outline-none',
   'hover:bg-default hover:text-foreground',
   'focus-visible:ring-2 focus-visible:ring-focus',
   'aria-[current=page]:bg-accent-soft aria-[current=page]:font-medium aria-[current=page]:text-accent-soft-foreground'
@@ -43,15 +43,15 @@ export const statusTextClasses = {
 } as const satisfies Record<StatusTone, string>
 
 export const PICKER_TRIGGER_CLASSES = [
-  'flex min-w-0 items-center gap-2 rounded-lg border border-border bg-surface-secondary px-2.5 py-1.5 text-sm outline-none',
+  'flex min-w-0 items-center gap-2 rounded-full border border-border/80 bg-surface-secondary/80 px-3 py-2 text-sm shadow-sm outline-none',
   'hover:bg-surface-tertiary focus-visible:ring-2 focus-visible:ring-focus'
 ].join(' ')
 
 /** The app icon's colours (`apps/desktop/build/icon.svg`), for the mark in the top bar. */
 export const logoColors = {
-  tileFrom: '#312e81',
-  tileTo: '#0f172a',
-  sparkFrom: '#fde68a',
-  sparkTo: '#f97316',
-  phone: '#e0e7ff'
+  tileFrom: '#0a84ff',
+  tileTo: '#bf5af2',
+  sparkFrom: '#ffffff',
+  sparkTo: '#ffffff',
+  phone: '#ffffff'
 } as const

@@ -2,16 +2,12 @@
   <title>Signet</title>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#312e81"/>
-      <stop offset="1" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fde68a"/>
-      <stop offset="1" stop-color="#f97316"/>
+      <stop offset="0" stop-color="#0a84ff"/>
+      <stop offset="1" stop-color="#bf5af2"/>
     </linearGradient>
   </defs>
-  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
-  <rect x="300" y="250" width="424" height="560" rx="72" fill="none" stroke="#e0e7ff" stroke-width="44"/>
-  <rect x="440" y="700" width="144" height="34" rx="17" fill="#e0e7ff"/>
-  <path d="M512 330 L560 452 L682 500 L560 548 L512 670 L464 548 L342 500 L464 452 Z" fill="url(#spark)"/>
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#bg)"/>
+  <path d="M278 620 L420 360 L545 570 L686 300" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="686" cy="300" r="50" fill="#fff"/>
+  <rect x="278" y="700" width="132" height="42" rx="21" fill="#fff"/>
 </svg>

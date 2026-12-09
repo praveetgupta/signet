@@ -10,8 +10,8 @@ export const TopBar = () => {
   const { t } = useTranslation()
 
   return (
-    <header className="flex flex-wrap items-center gap-3 border-border border-b bg-surface px-4 py-2">
-      <span className="me-auto flex items-center gap-2 font-semibold">
+    <header className="flex flex-wrap items-center gap-3 border-border/70 border-b bg-surface/75 px-5 py-3 backdrop-blur-xl">
+      <span className="me-auto flex items-center gap-2.5 font-semibold tracking-tight">
         <AppLogo />
         {t('app.name')}
       </span>

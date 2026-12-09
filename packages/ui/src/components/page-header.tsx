@@ -12,10 +12,12 @@ export const PageHeader = ({ titleKey, descriptionKey }: PageHeaderProps) => {
   const { t } = useTranslation()
 
   return (
-    <div className="flex flex-col gap-1">
-      <h1 className="font-semibold text-2xl">{t(titleKey)}</h1>
+    <div className="flex max-w-4xl flex-col gap-2">
+      <h1 className="font-semibold text-4xl tracking-[-0.045em]">
+        {t(titleKey)}
+      </h1>
       {descriptionKey ? (
-        <p className="text-muted">{t(descriptionKey)}</p>
+        <p className="text-lg text-muted">{t(descriptionKey)}</p>
       ) : null}
     </div>
   )

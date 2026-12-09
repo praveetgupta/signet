@@ -26,7 +26,7 @@ export const AppShell = ({ children }: AppShellProps) => {
   const { guide } = useGuide()
 
   return (
-    <div className="flex h-dvh flex-col bg-background text-foreground">
+    <div className="signet-shell flex h-dvh flex-col bg-background text-foreground">
       <SkipLink targetId={MAIN_CONTENT_ID} />
       <TopBar />
       {guide.status === 'open' ? (
@@ -39,7 +39,7 @@ export const AppShell = ({ children }: AppShellProps) => {
             <main
               id={MAIN_CONTENT_ID}
               tabIndex={-1}
-              className="min-w-0 flex-1 overflow-y-auto p-6 outline-none"
+              className="min-w-0 flex-1 overflow-y-auto p-6 outline-none lg:p-10"
             >
               {children}
             </main>
