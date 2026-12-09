@@ -60,6 +60,8 @@ def test_linux_install_surfaces_systemd_failure(monkeypatch, tmp_path):
 
 
 def test_linux_status_reports_installed_state(monkeypatch, tmp_path):
+    monkeypatch.setattr(autorefresh.sys, "platform", "linux")
+    monkeypatch.setattr(autorefresh.os, "name", "posix")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     service, timer = autorefresh._linux_paths()
     assert autorefresh.status()["installed"] is False
