@@ -37,7 +37,7 @@ See [Checking a download](installing.md#checking-a-download) for the exact verif
 
 Alpha releases are signed with Signet's stable self-signed certificate. That gives versions a consistent local code-signing identity, which helps the keychain recognise the app across updates. It is **not** Apple notarisation and does not prove release authenticity; use the Sigstore check above for that.
 
-Apple notarisation requires a Developer ID certificate from the Apple Developer Program. It is planned, but it is not in place during the alpha.
+Apple notarisation requires a Developer ID certificate from the Apple Developer Program. It is **not active yet**. The release workflow is already prepared to switch automatically when these five repository secrets are all present: `APPLE_DEVELOPER_ID_P12`, `APPLE_DEVELOPER_ID_PASSWORD`, `APPLE_NOTARY_KEY_P8`, `APPLE_NOTARY_KEY_ID`, and `APPLE_NOTARY_ISSUER`. When active, electron-builder signs with the Developer ID certificate, notarises and staples the app, and CI validates the stapled result. Pull-request packaging never uses those trusted secrets.
 
 ### Windows
 

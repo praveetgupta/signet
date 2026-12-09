@@ -135,6 +135,8 @@ The workflow checks that the tag matches the version, builds the installers on m
 
 The macOS app is signed with Signet's self-signed certificate (secrets `MAC_CODESIGN_P12` and `MAC_CODESIGN_PASSWORD`; `apps/desktop/build/after-sign.mjs`). Keep using the same certificate: its SHA-1 is pinned in the workflow, and a new one would make every user's keychain ask again. If it ever has to be regenerated, export the `.p12` with the traditional SHA-1/3DES PKCS#12 algorithms (`-keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES`); macOS `security import` rejects OpenSSL 3's default PBES2/AES PKCS#12 as a wrong password. Local builds and forks stay ad-hoc signed. A version with a pre-release part (`-alpha`, `-beta`, `-rc`) is published as a pre-release. To try the installers locally: `pnpm --filter @signet/desktop dist` (this system only; output in `apps/desktop/release/`).
 
+Trusted Apple signing is prepared but inactive until the maintainer adds five repository secrets: `APPLE_DEVELOPER_ID_P12` (base64 Developer ID Application `.p12`), `APPLE_DEVELOPER_ID_PASSWORD`, `APPLE_NOTARY_KEY_P8` (base64 App Store Connect API `.p8`), `APPLE_NOTARY_KEY_ID`, and `APPLE_NOTARY_ISSUER`. On a tag or manual release build, the workflow then signs with Developer ID, notarises and staples the app, and verifies the stapled installer. Pull-request packaging always uses the unsigned-trust alpha path even if those secrets exist.
+
 ## Clean-room policy
 
 Signet is an AGPL-3.0-or-later derivative of IPAForge; preserve upstream attribution and license notices. Use public specs and other projects as **references**, but do not copy code unless its license is compatible with AGPL-3.0-or-later and the required attribution is added. Never copy proprietary-licensed code.
