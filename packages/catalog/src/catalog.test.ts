@@ -19,6 +19,7 @@ import {
   type FileSource,
   type HttpRequest,
   type HttpResponse,
+  SignetError,
   toHex,
   utf8Encode
 } from '@signet/kernel'
@@ -424,16 +425,81 @@ describe('downloads', () => {
     await expect(tampered.download(release)).rejects.toMatchObject({
       code: ErrorCode.ChecksumMismatch
     })
+    const truncatedHttp = fakeHttp({
+      'SideStore.ipa': () => respond(200, ipa.subarray(0, 4))
+    })
     const truncated = createCatalog({
-      http: fakeHttp({
-        'SideStore.ipa': () => respond(200, ipa.subarray(0, 4))
-      }).client,
-      store
+      http: truncatedHttp.client,
+      store,
+      sleep: async () => {}
     })
     await expect(truncated.download(release)).rejects.toMatchObject({
       code: ErrorCode.DownloadFailed
     })
+    expect(
+      truncatedHttp.requested.filter((url) => url.endsWith('SideStore.ipa'))
+    ).toHaveLength(4)
     expect(store.entries.size).toBe(0)
+  })
+
+  it('starts an interrupted download again and keeps only the verified file', async () => {
+    let attempts = 0
+    const catalog = createCatalog({
+      http: {
+        request: async () => {
+          attempts += 1
+          return respond(200, attempts < 3 ? ipa.subarray(0, 5) : ipa)
+        }
+      },
+      store: memoryStore(),
+      sleep: async () => {}
+    })
+
+    await expect(catalog.download(release)).resolves.toMatchObject({
+      sha256: ipaSha,
+      cached: false
+    })
+    expect(attempts).toBe(3)
+  })
+
+  it('retries a temporary server answer or dropped connection, never a missing file', async () => {
+    let serverAnswers = 0
+    const temporary = createCatalog({
+      http: {
+        request: async () => {
+          serverAnswers += 1
+          if (serverAnswers === 1) return respond(503, 'busy')
+          if (serverAnswers === 2)
+            throw new SignetError(ErrorCode.Offline, {
+              data: { host: 'github.com' }
+            })
+          return respond(200, ipa)
+        }
+      },
+      store: memoryStore(),
+      sleep: async () => {}
+    })
+
+    await expect(temporary.download(release)).resolves.toMatchObject({
+      sha256: ipaSha
+    })
+    expect(serverAnswers).toBe(3)
+
+    let missingAnswers = 0
+    const missing = createCatalog({
+      http: {
+        request: async () => {
+          missingAnswers += 1
+          return respond(404, 'missing')
+        }
+      },
+      store: memoryStore(),
+      sleep: async () => {}
+    })
+    await expect(missing.download(release)).rejects.toMatchObject({
+      code: ErrorCode.ReleaseSourceGone
+    })
+    expect(missingAnswers).toBe(1)
   })
 
   it('refuses to download a release without a known checksum (fails closed)', async () => {

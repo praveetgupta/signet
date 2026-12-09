@@ -10,6 +10,8 @@ export type CatalogDeps = {
   readonly sourceStore: SourceStore
   readonly logger: Logger
   readonly clock: Clock
+  /** Test hook for retry backoff; production uses the kernel default. */
+  readonly sleep?: (ms: number, signal?: AbortSignal) => Promise<void>
   readonly config: CatalogConfig
 }
 

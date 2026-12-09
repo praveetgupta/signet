@@ -18,6 +18,15 @@ import {
 } from '@signet/device'
 import { ErrorCode, SignetError, utf8Decode, utf8Encode } from '@signet/kernel'
 
+const readBodyLength = async (
+  body: ReadableStream<Uint8Array>
+): Promise<number> => {
+  let bytes = 0
+  for await (const chunk of body) bytes += chunk.byteLength
+
+  return bytes
+}
+
 const servers: Server[] = []
 afterEach(() => {
   for (const server of servers.splice(0)) server.close()
@@ -274,6 +283,55 @@ describe('file secret store', () => {
 })
 
 describe('HTTP client decompression', () => {
+  it('reports a response body whose connection drops as offline', async () => {
+    const { createNodeHttpClient } = await import(
+      '@desktop/main/adapters/http-client.ts'
+    )
+    const { createServer: createHttpServer } = await import('node:http')
+    const server = createHttpServer((_request, response) => {
+      response.writeHead(200, { 'Content-Length': '100' })
+      response.write('short')
+      setTimeout(() => response.socket?.destroy(), 10)
+    })
+    servers.push(server)
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error('no port')
+    const response = await createNodeHttpClient().request({
+      method: 'GET',
+      url: `http://127.0.0.1:${address.port}/`
+    })
+    await expect(readBodyLength(response.body)).rejects.toMatchObject({
+      code: ErrorCode.Offline
+    })
+  })
+
+  it('keeps cancellation as cancellation when a response body stops', async () => {
+    const { createNodeHttpClient } = await import(
+      '@desktop/main/adapters/http-client.ts'
+    )
+    const { createServer: createHttpServer } = await import('node:http')
+    const server = createHttpServer((_request, response) => {
+      response.writeHead(200, { 'Content-Length': '100' })
+      response.write('short')
+    })
+    servers.push(server)
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error('no port')
+    const controller = new AbortController()
+    const response = await createNodeHttpClient().request({
+      method: 'GET',
+      url: `http://127.0.0.1:${address.port}/`,
+      signal: controller.signal
+    })
+    setTimeout(() => controller.abort(), 20)
+
+    await expect(readBodyLength(response.body)).rejects.toMatchObject({
+      name: 'AbortError'
+    })
+  })
+
   it('decompresses gzip bodies the server sends', async () => {
     const { gzipSync } = await import('node:zlib')
     const { createNodeHttpClient } = await import(

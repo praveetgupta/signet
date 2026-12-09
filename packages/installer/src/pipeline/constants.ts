@@ -1,7 +1,7 @@
 import { ErrorCode } from '@signet/kernel'
 
 /** Errors worth retrying for an idempotent step: the network, rate limits, busy services, dropped devices.
- * (Catalog download errors join this list when the install flows use the catalog.) */
+ * Catalog downloads retry inside the catalog itself, where complete/incomplete bytes and checksums can be told apart. */
 export const TRANSIENT: ReadonlySet<string> = new Set([
   ErrorCode.Offline,
   ErrorCode.RateLimited,

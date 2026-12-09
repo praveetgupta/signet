@@ -9,5 +9,6 @@ export const resolveCatalogDeps = (input: CatalogDepsInput): CatalogDeps => ({
   sourceStore: input.sourceStore ?? createMemorySourceStore(),
   logger: (input.logger ?? silentLogger).child({ scope: 'catalog' }),
   clock: input.clock ?? systemClock,
+  ...(input.sleep ? { sleep: input.sleep } : {}),
   config: { ...DEFAULT_CATALOG_CONFIG, ...input.config }
 })

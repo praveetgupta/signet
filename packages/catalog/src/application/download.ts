@@ -1,5 +1,5 @@
 // Downloading a resolved release: refuse what cannot be verified, stream it into the download store while hashing,
-// and keep it only when the length and SHA-256 match. The store never holds an unverified file.
+// and keep it only when the length and SHA-256 match. Temporary network/server failures start over; the store never holds an unverified file.
 
 import { sha256 } from '@noble/hashes/sha2.js'
 
@@ -14,6 +14,8 @@ import {
   compact,
   ErrorCode,
   type FileSource,
+  isTransientHttpStatus,
+  retry,
   SignetError,
   toHex
 } from '@signet/kernel'
@@ -57,7 +59,7 @@ const assertDownloadable = (
   }
 }
 
-const requestBody = async (
+const requestBodyOnce = async (
   deps: CatalogDeps,
   release: ResolvedRelease,
   signal?: AbortSignal
@@ -83,6 +85,20 @@ const requestBody = async (
   )
 }
 
+const retryableDownloadFailure = (error: unknown): boolean => {
+  if (!(error instanceof SignetError)) return false
+  if (error.code === ErrorCode.Offline) return true
+  if (error.code !== ErrorCode.DownloadFailed) return false
+
+  const { status, received } = error.data ?? {}
+
+  return (
+    (typeof status === 'number' && isTransientHttpStatus(status)) ||
+    // A connection that ends cleanly early otherwise looks final; the verified file is never kept, so start again.
+    typeof received === 'number'
+  )
+}
+
 /** Passes bytes through while counting and hashing them, and checks the result at the end. */
 const verifier = (
   deps: CatalogDeps,
@@ -95,7 +111,10 @@ const verifier = (
     transform: (chunk, controller) => {
       received += chunk.byteLength
       if (received > deps.config.maxDownloadBytes)
-        throw new Error('download exceeds the size limit')
+        throw new SignetError(ErrorCode.DownloadFailed, {
+          message: 'download exceeds the size limit',
+          data: { size: deps.config.maxDownloadBytes }
+        })
       hash.update(chunk)
       onProgress?.(compact({ received, total: release.size }))
       controller.enqueue(chunk)
@@ -172,18 +191,36 @@ export const downloadRelease = async (
   if (cached) return { file: cached, sha256: release.sha256, cached: true }
 
   assertDownloadable(deps, release)
-  const body = await requestBody(deps, release, options.signal)
-  const check = verifier(deps, release, options.onProgress)
-  const file = await deps.store.put(
-    key,
-    body.pipeThrough(check.stream),
-    check.verify
+
+  return retry(
+    async () => {
+      const body = await requestBodyOnce(deps, release, options.signal)
+      const check = verifier(deps, release, options.onProgress)
+      const file = await deps.store.put(
+        key,
+        body.pipeThrough(check.stream),
+        check.verify
+      )
+      deps.logger.info('downloaded', {
+        appId: release.appId,
+        version: release.version,
+        bytes: check.received(),
+        from: release.from
+      })
+      return { file, sha256: release.sha256, cached: false }
+    },
+    compact({
+      retryOn: retryableDownloadFailure,
+      sleep: deps.sleep,
+      signal: options.signal,
+      onRetry: (error: unknown, attempt: number, delayMs: number) =>
+        deps.logger.warn('retrying catalog download', {
+          appId: release.appId,
+          version: release.version,
+          attempt,
+          delayMs,
+          cause: error
+        })
+    })
   )
-  deps.logger.info('downloaded', {
-    appId: release.appId,
-    version: release.version,
-    bytes: check.received(),
-    from: release.from
-  })
-  return { file, sha256: release.sha256, cached: false }
 }
