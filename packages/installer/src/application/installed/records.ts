@@ -4,7 +4,7 @@ import { z } from 'zod'
 
 import type { InstalledRecord } from '@installer/domain/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import { utf8Decode, utf8Encode } from '@signet/kernel'
+import { urlWithoutSecrets, utf8Decode, utf8Encode } from '@signet/kernel'
 
 const channel = z.enum(['stable', 'nightly'])
 
@@ -45,6 +45,19 @@ const listKey = (udid: string) => `installed/${udid}`
 export const keptKeyFor = (udid: string, bundleId: string) =>
   `${udid}/${bundleId}.ipa`
 
+const withoutUrlSecrets = (record: InstalledRecord): InstalledRecord => {
+  if (record.origin.kind !== 'url') return record
+  try {
+    const url = urlWithoutSecrets(record.origin.url)
+
+    return url === record.origin.url
+      ? record
+      : { ...record, origin: { ...record.origin, url } }
+  } catch {
+    return record
+  }
+}
+
 export const readRecords = async (
   deps: Pick<InstallerDeps, 'installed'>,
   udid: string
@@ -57,7 +70,19 @@ export const readRecords = async (
       .array(recordSchema)
       .safeParse(JSON.parse(utf8Decode(bytes)))
 
-    return parsed.success ? (parsed.data as InstalledRecord[]) : []
+    if (!parsed.success) return []
+
+    const records = parsed.data as InstalledRecord[]
+    const cleaned = records.map(withoutUrlSecrets)
+    if (cleaned.some((record, index) => record !== records[index])) {
+      try {
+        await writeRecords(deps, udid, cleaned)
+      } catch {
+        // A read must not fail because the one-time migration could not be written.
+      }
+    }
+
+    return cleaned
   } catch {
     return []
   }

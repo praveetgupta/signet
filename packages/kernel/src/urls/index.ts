@@ -1,1 +1,4 @@
-export { urlWithoutSecrets } from '@kernel/urls/public-url.ts'
+export {
+  urlWithoutCredentials,
+  urlWithoutSecrets
+} from '@kernel/urls/public-url.ts'

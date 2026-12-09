@@ -10,6 +10,7 @@ import {
   type HttpRequest,
   type HttpResponse,
   SignetError,
+  utf8Decode,
   utf8Encode
 } from '@signet/kernel'
 
@@ -245,5 +246,91 @@ describe('app sources', () => {
       'signet',
       'sidestore'
     ])
+  })
+
+  it('migrates credentials out of a saved source link and moves its copy', async () => {
+    const store = createMemorySourceStore()
+    const credentialed = 'https://user:secret@example.com/apps.json'
+    const copy = {
+      fetchedAt: '2026-12-09T10:00:00.000Z',
+      content: {
+        name: 'Community',
+        skipped: 0,
+        apps: [
+          {
+            bundleId: 'com.example.Feather',
+            name: 'Feather',
+            versions: [
+              {
+                version: '1.0',
+                downloadUrl: 'https://example.com/Feather.ipa'
+              }
+            ]
+          }
+        ]
+      }
+    }
+    await store.set(
+      'sources',
+      utf8Encode(
+        JSON.stringify({ added: [{ url: credentialed }], disabled: [] })
+      )
+    )
+    await store.set(`source/${credentialed}`, utf8Encode(JSON.stringify(copy)))
+
+    const { sources } = setup({}, store)
+    const list = await sources.list()
+
+    expect(list.at(-1)).toMatchObject({
+      id: COMMUNITY_URL,
+      name: 'Community',
+      appCount: 1
+    })
+    expect(await store.get(`source/${credentialed}`)).toBeUndefined()
+    expect(await store.get(`source/${COMMUNITY_URL}`)).toBeDefined()
+    const saved = utf8Decode((await store.get('sources')) ?? new Uint8Array())
+    expect(saved).toContain(COMMUNITY_URL)
+    expect(saved).not.toContain('user:secret')
+  })
+
+  it('drops credentialed downloads from a saved source copy', async () => {
+    const store = createMemorySourceStore()
+    const copy = {
+      fetchedAt: '2026-12-09T10:00:00.000Z',
+      content: {
+        name: 'Community',
+        skipped: 0,
+        apps: [
+          {
+            bundleId: 'com.example.Feather',
+            name: 'Feather',
+            versions: [
+              {
+                version: '1.0',
+                downloadUrl:
+                  'https://user:secret@example.com/Feather.ipa?token=secret'
+              }
+            ]
+          }
+        ]
+      }
+    }
+    await store.set(
+      'sources',
+      utf8Encode(
+        JSON.stringify({ added: [{ url: COMMUNITY_URL }], disabled: [] })
+      )
+    )
+    await store.set(`source/${COMMUNITY_URL}`, utf8Encode(JSON.stringify(copy)))
+
+    const { sources } = setup({}, store)
+    const list = await sources.list()
+
+    expect(list.at(-1)).toMatchObject({ appCount: 0, skipped: 1 })
+    const saved = utf8Decode(
+      (await store.get(`source/${COMMUNITY_URL}`)) ?? new Uint8Array()
+    )
+    expect(saved).not.toContain('user:secret')
+    expect(saved).not.toContain('token=secret')
   })
 })
