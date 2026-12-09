@@ -7,7 +7,8 @@ import {
   createDict,
   isPlistDict,
   type PlistDict,
-  type PlistValue
+  type PlistValue,
+  urlWithoutSecrets
 } from '@signet/kernel'
 import type { BundleAddition, BundleAdditions } from '@signet/signer'
 
@@ -85,7 +86,14 @@ const readOrigin = (dict: PlistDict): AppOrigin | undefined => {
     return channel === 'stable' || channel === 'nightly'
       ? { kind: 'catalog', appId, channel }
       : { kind: 'catalog', appId }
-  if (kind === 'url' && url) return { kind: 'url', url }
+  if (kind === 'url' && url) {
+    try {
+      // Marks written before query strings were dropped may still hold a signed token; do not carry it forward.
+      return { kind: 'url', url: urlWithoutSecrets(url) }
+    } catch {
+      return undefined
+    }
+  }
   if (kind === 'file' && name) return { kind: 'file', name }
 
   return undefined

@@ -1570,7 +1570,8 @@
       "checksumLabel": "SHA-256 checksum (optional)",
       "checksumPlaceholder": "64 hexadecimal characters",
       "checksumInvalid": "A SHA-256 checksum is 64 hexadecimal characters.",
-      "checksumHint": "When the app publisher provides a checksum, paste it here and Signet will refuse a download that does not match."
+      "checksumHint": "When the app publisher provides a checksum, paste it here and Signet will refuse a download that does not match.",
+      "queryHint": "A link's query string is used only for this download; query strings and fragments are not kept with the app, so signed-link tokens are not stored."
     },
     "elsewhere": {
       "apps": "Apps are being installed",

@@ -96,6 +96,9 @@ export const LinkDialog = ({ onAdd, onClose }: LinkDialogProps) => {
                 <p className="text-muted text-xs">
                   {t('preload.link.checksumHint')}
                 </p>
+                <p className="text-muted text-xs">
+                  {t('preload.link.queryHint')}
+                </p>
               </Modal.Body>
               <Modal.Footer className="flex justify-end gap-2">
                 <Button variant="tertiary" onPress={onClose}>

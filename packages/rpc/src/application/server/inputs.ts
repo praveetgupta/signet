@@ -16,7 +16,7 @@ import type {
   PlanInstallInput,
   RefreshAppsInput
 } from '@signet/installer'
-import { compact } from '@signet/kernel'
+import { compact, urlWithoutSecrets } from '@signet/kernel'
 
 /** What turning a named IPA into a source needs: the resolver, the Engine (for kept IPAs) and the device. */
 export type SourceContext = {
@@ -47,7 +47,7 @@ export const toAppSource = async (
     file,
     origin:
       source.kind === 'url'
-        ? { kind: 'url' as const, url: source.url }
+        ? { kind: 'url' as const, url: urlWithoutSecrets(source.url) }
         : { kind: 'file' as const, name: file.name },
     replaces: source.replaces,
     version: source.kind === 'url' ? source.version : undefined

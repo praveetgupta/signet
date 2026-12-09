@@ -80,6 +80,26 @@ describe('installed apps', () => {
     })
   })
 
+  it('drops signed-link query strings read from older app marks', () => {
+    const marked = markerFor(
+      'com.example.app',
+      {
+        kind: 'url',
+        url: 'https://example.com/one.ipa?token=secret#fragment'
+      },
+      'AA'
+    )
+    const marker = readMarker(createDict([[MARKER_KEY, marked]]), {
+      bundleId: APP,
+      teamId: FREE_TEAM.id
+    })
+
+    expect(marker?.origin).toEqual({
+      kind: 'url',
+      url: 'https://example.com/one.ipa'
+    })
+  })
+
   it('lists apps signed with the team by another tool, without a record', async () => {
     const harness = createHarness({ device: deviceWith('com.other.tool') })
 
