@@ -35,6 +35,21 @@ describe('Devices page', () => {
     expect(await card('Studio iPad')).toBeDefined()
   })
 
+  it('masks the UDID on screen and copies the whole identifier only deliberately', async () => {
+    const user = userEvent.setup()
+    const { clipboard } = await renderApp('/devices', { scenario: 'devices' })
+    const iphone = await card('iPhone')
+
+    expect(within(iphone).queryByText(FAKE_IPHONE)).toBeNull()
+    expect(within(iphone).getByText('0000…6677')).toBeDefined()
+    await user.click(
+      within(iphone).getByRole('button', { name: t('guide.copy') })
+    )
+
+    await waitFor(() => expect(clipboard.written).toContain(FAKE_IPHONE))
+    expect(within(iphone).queryByText(FAKE_IPHONE)).toBeNull()
+  })
+
   it('asks an untrusted device to trust this computer, then says what is left (Developer Mode)', async () => {
     const user = userEvent.setup()
     await renderApp('/devices', { scenario: 'devices' })

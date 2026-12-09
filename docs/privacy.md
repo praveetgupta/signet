@@ -44,7 +44,7 @@ Signet contacts network services only for the feature being used:
 | `apps.sidestore.io` | Reads the built-in SideStore app source | A normal HTTPS request; no account data |
 | User-added app sources and direct `.ipa` links | Reads and downloads apps you explicitly choose | Whatever HTTPS request is needed for that source or file; the source operator can see its normal request metadata |
 
-Device communication happens locally over USB or your local network. Pairing records and device trust state remain on the computer and device.
+Device communication happens locally over USB or your local network. Pairing records and device trust state remain on the computer and device. The Devices screen abbreviates the UDID so it is not exposed in casual screenshots; copying the whole identifier is a separate deliberate action.
 
 ## Third parties
 

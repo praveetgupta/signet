@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next'
 
 import { StatusDot } from '@ui/components/shell/status-dot.tsx'
 import { CheckAgain } from '@ui/features/devices/components/check-again.tsx'
+import { CopyUdidButton } from '@ui/features/devices/components/copy-udid-button.tsx'
 import { DeviceFact } from '@ui/features/devices/components/device-fact.tsx'
 import { DeviceNotice } from '@ui/features/devices/components/device-notice.tsx'
 import { SavePairingButton } from '@ui/features/devices/components/save-pairing-button.tsx'
 import { deviceStateClasses } from '@ui/features/devices/constants.ts'
 import { useDeviceView } from '@ui/features/devices/hooks/use-device-view.ts'
+import { maskUdid } from '@ui/features/devices/utils/mask-udid.ts'
 import { modelName } from '@ui/features/devices/utils/model-name.ts'
 import type { ListedDevice } from '@ui/hooks/queries/use-devices.ts'
 
@@ -78,8 +80,9 @@ export const DeviceCard = ({
           <DeviceFact
             label={t('devices.facts.udid')}
             className="col-span-2 sm:col-span-4"
+            action={<CopyUdidButton udid={udid} />}
           >
-            {udid}
+            {maskUdid(udid)}
           </DeviceFact>
         </dl>
         <DeviceNotice udid={udid} view={view} showCheckAgain={false} />
