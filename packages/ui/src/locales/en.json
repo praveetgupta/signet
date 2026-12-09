@@ -234,7 +234,8 @@
       "title": "{app} is on {device}.",
       "trust": "On the device: Settings › General › VPN & Device Management › trust {appleId}.",
       "open": "Open SideStore: the pairing file and your certificate are already inside.",
-      "done": "Done"
+      "done": "Done",
+    "validation": "Share device validation"
     },
     "cancelled": {
       "title": "Stopped at “{step}”.",
@@ -1191,7 +1192,8 @@
     "run": {
       "checking": "Checking with Apple…",
       "waiting": "Waiting for its turn",
-      "done": "Done"
+      "done": "Done",
+    "validation": "Share device validation"
     },
     "failed": {
       "title": "Refresh didn't finish: {reason}",
@@ -1276,6 +1278,7 @@
       "removeOne": "Remove the pairing file from {name}",
       "newRemote": "New remote pairing",
       "done": "Done",
+    "validation": "Share device validation",
       "addTitle": "Add a pairing file to {name}",
       "addBody": "Signet writes this computer’s pairing file into the app’s folder on your device. Whoever holds it can use the device: add it only to apps you trust.",
       "pathLabel": "Path inside the app",
@@ -1586,6 +1589,7 @@
       "group": {
         "failed": "Failed",
         "done": "Done",
+    "validation": "Share device validation",
         "active": "In progress",
         "pending": "Waiting"
       }
@@ -1756,6 +1760,7 @@
     "step": "Source {at} of {count}",
     "back": "Back",
     "done": "Done",
+    "validation": "Share device validation",
     "offer": "{count, plural, one {Add the source you added here to SideStore too, so it shows its apps on the iPhone.} other {Add the # sources you added here to SideStore too, so it shows their apps on the iPhone.}}"
   },
   "checklist": {
@@ -2146,6 +2151,7 @@
     "back": "Back",
     "next": "Next",
     "done": "Done",
+    "validation": "Share device validation",
     "install": {
       "title": "Install",
       "text": "Install SideStore, or LiveContainer with SideStore, in one click. Start here on a new iPhone."

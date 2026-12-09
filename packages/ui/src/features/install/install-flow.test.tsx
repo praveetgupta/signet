@@ -62,7 +62,7 @@ describe('the install home', () => {
 
 describe('installing SideStore', () => {
   it('runs every step and ends with what to do on the device', async () => {
-    await startInstall()
+    const { user, links } = await startInstall()
 
     expect(await completedTitle()).toBeDefined()
     const steps = screen.getByRole('list', { name: t('install.run.steps') })
@@ -74,6 +74,13 @@ describe('installing SideStore', () => {
     expect(
       screen.getByText(t('install.done.title', { app: APP, device: 'iPhone' }))
     ).toBeDefined()
+
+    await user.click(
+      screen.getByRole('button', { name: t('install.done.validation') })
+    )
+    expect(links.opened).toEqual([
+      'https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml'
+    ])
   })
 
   it('asks for the password and the second factor during the run', async () => {
