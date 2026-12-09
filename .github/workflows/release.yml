@@ -53,7 +53,7 @@ jobs:
     env:
       HAVE_MAC_CERTIFICATE: ${{ secrets.MAC_CODESIGN_P12 != '' }}
       # The certificate's SHA-1, as codesign reports it in the app's designated requirement.
-      MAC_CERTIFICATE_SHA1: 8fbfb114e4319c833b420ff22f98eecb20e1f67f
+      MAC_CERTIFICATE_SHA1: 83251e2965c0d4814cc74ec0536f00003bf858cf
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
