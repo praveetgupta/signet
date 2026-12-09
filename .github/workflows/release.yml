@@ -99,10 +99,15 @@ jobs:
           echo "SIGNET_CODESIGN_HASH=$MAC_CERTIFICATE_SHA1" >> "$GITHUB_ENV"
       - run: pnpm --filter @signet/desktop exec electron-vite build
       - name: Package the installers
+        if: runner.os != 'macOS'
+        run: pnpm --filter @signet/desktop exec electron-builder ${{ matrix.target }} --publish never
+        env:
+          CSC_FOR_PULL_REQUEST: 'true'
+      - name: Package the alpha macOS installers
         # Until trusted Apple secrets exist, macOS is ad-hoc signed here and the afterSign hook applies Signet's
-        # stable self-signed identity. The explicit identity is also harmless on Windows and Linux.
-        if: runner.os != 'macOS' || env.HAVE_TRUSTED_MAC_SIGNING != 'true'
-        run: pnpm --filter @signet/desktop exec electron-builder ${{ matrix.target }} --publish never -c.mac.identity=-
+        # stable self-signed identity.
+        if: runner.os == 'macOS' && env.HAVE_TRUSTED_MAC_SIGNING != 'true'
+        run: pnpm --filter @signet/desktop exec electron-builder ${{ matrix.target }} --publish never '-c.mac.identity=-'
         env:
           # electron-builder skips signing on pull requests; the macOS app must still get its ad-hoc signature, or
           # it keeps Electron's own one, which no longer matches the bundle, and macOS refuses to start it.

@@ -15,7 +15,7 @@
     "apple-probe": "tsx scripts/apple-probe.ts",
     "catalog-probe": "tsx scripts/catalog-probe.ts",
     "install-probe": "tsx scripts/install-probe.ts",
-    "dist": "electron-vite build && electron-builder --publish never -c.mac.identity=-"
+    "dist": "electron-vite build && electron-builder --publish never '-c.mac.identity=-'"
   },
   "devDependencies": {
     "@signet/apple": "workspace:*",
