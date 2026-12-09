@@ -1,1 +1,11 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Installation guide
+    url: https://github.com/praveetgupta/signet/blob/main/docs/installing.md
+    about: First-run requirements, operating-system warnings, update behavior and setup steps.
+  - name: Validation status
+    url: https://github.com/praveetgupta/signet/blob/main/docs/validation.md
+    about: What is automated, what is hardware-tested, and what remains unknown.
+  - name: Security policy
+    url: https://github.com/praveetgupta/signet/blob/main/docs/SECURITY.md
+    about: Report vulnerabilities privately; never post credentials, pairing files or device identifiers.

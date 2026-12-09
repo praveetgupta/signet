@@ -1,0 +1,49 @@
+name: Catalog app suggestion
+description: Suggest an open-source app for Signet's curated catalog
+labels: [catalog]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The catalog is deliberately small and reviewed. An app must be open-source, maintained, legally distributable, and published from its own official release page. Signet does not catalog piracy, DRM removal, enterprise-certificate abuse, or tools whose purpose is bypassing platform security.
+  - type: input
+    id: project
+    attributes:
+      label: Project repository
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Official iOS release asset
+      description: Link the upstream release that publishes the .ipa. Builds uploaded by unrelated mirrors are not accepted.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: GPLv3, AGPLv3, MIT, Apache-2.0, ...
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Why it belongs in the catalog
+      description: Who is it for, and why is it useful enough to review and maintain?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Review checks
+      options:
+        - label: The release asset comes from the upstream project's own repository or official release infrastructure.
+          required: true
+        - label: The project appears maintained and its license permits the distribution being suggested.
+          required: true
+        - label: The app is not piracy, DRM removal, enterprise-certificate abuse, or a security bypass tool.
+          required: true
+        - label: I understand inclusion is not guaranteed; checksum, iOS compatibility, signing behavior and maintenance all need review.
+          required: true

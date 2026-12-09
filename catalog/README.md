@@ -50,7 +50,7 @@ The built-in catalog is curated. An app belongs in it only when all of these are
 
 Mirrors are for availability, not for substituting a different build. A mirror must publish the identical file and fail checksum verification if it does not.
 
-Signet's catalog infrastructure provides downloads; it does not mean the maintainer endorses every use of an app. Users remain responsible for having the right to install the apps they choose. To report a catalog entry that violates this policy, open a GitHub issue. To report a security problem privately, use [SECURITY.md](../docs/SECURITY.md).
+Signet's catalog infrastructure provides downloads; it does not mean the maintainer endorses every use of an app. Users remain responsible for having the right to install the apps they choose. To report a catalog entry that violates this policy, open a GitHub issue. To suggest an app, use the [catalog app suggestion](https://github.com/praveetgupta/signet/issues/new?template=catalog-app.yml) form; inclusion is a review decision, not a promise. To report a security problem privately, use [SECURITY.md](../docs/SECURITY.md).
 
 ### Current review baseline
 
