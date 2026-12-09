@@ -41,6 +41,33 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.2',
+    date: '2026-12-09',
+    lead: 'A trust and transparency release for the first public alpha foundation.',
+    items: [
+      {
+        kind: 'new',
+        title: 'A public product website',
+        text: 'The Signet website explains the app, platform requirements, privacy posture, release verification and download choices before you install.'
+      },
+      {
+        kind: 'new',
+        title: 'Privacy in plain words',
+        text: 'A full privacy notice documents what Signet stores locally, which network services it contacts, and what it never collects.'
+      },
+      {
+        kind: 'changed',
+        title: 'Clearer catalog versions',
+        text: 'Version choices now label stable and nightly channels when the same app offers both.'
+      },
+      {
+        kind: 'changed',
+        title: 'Stronger release supply chain',
+        text: 'Installers and release downloads now include license and third-party notices, while dependency security checks run in CI.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.1',
     date: '2026-12-09',
     lead: 'The first public Signet alpha: a polished, open-source sideloading foundation for Windows, macOS and Linux.',
