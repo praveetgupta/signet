@@ -1,5 +1,5 @@
 import { Button, Chip } from '@heroui/react'
-import { Check } from 'lucide-react'
+import { Check, TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { AppIcon } from '@ui/components/app-icon.tsx'
@@ -9,10 +9,15 @@ import {
 } from '@ui/features/preload/home/constants.ts'
 import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
 import { browseMeta } from '@ui/features/preload/home/utils/browse-meta.ts'
+import {
+  minimumOsOf,
+  unmetMinimumOs
+} from '@ui/features/preload/home/utils/minimum-os.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
 
 type BrowseCardProps = {
   entry: BrowseEntry
+  deviceIosVersion?: string | undefined
   isAdded: boolean
   onAdd: (entry: BrowseEntry) => void
   onDetails: (entry: BrowseEntry) => void
@@ -26,6 +31,7 @@ type BrowseCardProps = {
  */
 export const BrowseCard = ({
   entry,
+  deviceIosVersion,
   isAdded,
   onAdd,
   onDetails
@@ -57,6 +63,7 @@ export const BrowseCard = ({
       })
     : entry.sourceName
 
+  const unmetMinimum = unmetMinimumOs(minimumOsOf(entry), deviceIosVersion)
   const onAddPress = () => onAdd(entry)
   const onDetailsPress = () => onDetails(entry)
 
@@ -91,6 +98,15 @@ export const BrowseCard = ({
       <p className="line-clamp-2 min-h-[2lh] text-muted text-sm">
         {description}
       </p>
+      {unmetMinimum && deviceIosVersion ? (
+        <p className="flex items-center gap-1.5 text-warning-soft-foreground text-xs">
+          <TriangleAlert aria-hidden="true" className="size-3.5 shrink-0" />
+          {t('preload.problem.needsIos', {
+            needs: unmetMinimum,
+            has: deviceIosVersion
+          })}
+        </p>
+      ) : null}
       <div className="relative mt-auto flex items-center justify-between gap-3 border-border border-t pt-3">
         <div className="flex min-w-0 flex-col text-xs">
           <span className="tabular-nums">{meta}</span>

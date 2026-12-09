@@ -16,6 +16,7 @@ import type { Channel, SourceAppVersion } from '@ui/services/engine/types.ts'
 
 type CatalogAppDialogProps = {
   entry: BrowseEntry
+  deviceIosVersion?: string | undefined
   isAdded: boolean
   onAdd: (entry: BrowseEntry, version: undefined, channel: Channel) => void
   onClose: () => void
@@ -27,6 +28,7 @@ type CatalogAppDialogProps = {
  */
 export const CatalogAppDialog = ({
   entry,
+  deviceIosVersion,
   isAdded,
   onAdd,
   onClose
@@ -64,15 +66,12 @@ export const CatalogAppDialog = ({
   if (releases.data && releases.data.length > 0) {
     const data = releases.data
     const onAddVersion = (_entry: BrowseEntry, version: SourceAppVersion) => {
-      const release = data.find(
-        (candidate) => candidate.version === version.version
-      )
-
-      onAdd(entry, undefined, release?.channel ?? 'stable')
+      onAdd(entry, undefined, version.channel ?? 'stable')
     }
 
     return (
       <SourceAppDialog
+        deviceIosVersion={deviceIosVersion}
         entry={catalogEntry(
           entry,
           data,

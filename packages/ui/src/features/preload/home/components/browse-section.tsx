@@ -15,6 +15,8 @@ import type { PreloadItem } from '@ui/state/preload/types.ts'
 
 type BrowseSectionProps = {
   items: readonly PreloadItem[]
+  /** The selected device's OS, when it is connected and readable; used only to warn before adding. */
+  deviceIosVersion?: string | undefined
   onAdd: (
     entry: BrowseEntry,
     version?: SourceAppVersion,
@@ -26,6 +28,7 @@ type BrowseSectionProps = {
 /** Browse apps: every source's apps, one card each, with a source filter, search and each app's details. */
 export const BrowseSection = ({
   items,
+  deviceIosVersion,
   onAdd,
   onManage
 }: BrowseSectionProps) => {
@@ -67,6 +70,7 @@ export const BrowseSection = ({
           <BrowseCard
             key={entry.key}
             entry={entry}
+            deviceIosVersion={deviceIosVersion}
             isAdded={isAdded(entry)}
             onAdd={onAddEntry}
             onDetails={setDetails}
@@ -107,6 +111,7 @@ export const BrowseSection = ({
       {details?.catalogApp ? (
         <CatalogAppDialog
           entry={details}
+          deviceIosVersion={deviceIosVersion}
           isAdded={isAdded(details)}
           onAdd={onAdd}
           onClose={onCloseDetails}
@@ -115,6 +120,7 @@ export const BrowseSection = ({
       {details && !details.catalogApp ? (
         <SourceAppDialog
           entry={details}
+          deviceIosVersion={deviceIosVersion}
           isAdded={isAdded(details)}
           onAdd={onAdd}
           onClose={onCloseDetails}

@@ -10,6 +10,7 @@ import type { SourceAppVersion } from '@ui/services/engine/types.ts'
 
 type SourceAppDialogProps = {
   entry: BrowseEntry
+  deviceIosVersion?: string | undefined
   isAdded: boolean
   onAdd: (entry: BrowseEntry, version: SourceAppVersion) => void
   onClose: () => void
@@ -23,6 +24,7 @@ type SourceAppDialogProps = {
  */
 export const SourceAppDialog = ({
   entry,
+  deviceIosVersion,
   isAdded,
   onAdd,
   onClose,
@@ -73,6 +75,7 @@ export const SourceAppDialog = ({
             ) : (
               <SourceAppDetails
                 entry={entry}
+                deviceIosVersion={deviceIosVersion}
                 versions={versions}
                 version={version}
                 isAdded={isAdded}

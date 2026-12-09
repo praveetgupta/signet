@@ -26,10 +26,16 @@ export const usePlanTarget = () => {
   const target: PlanTarget | undefined = canPlan
     ? { udid: inUse.udid, accountId: account.id }
     : undefined
+  const info = deviceView.check?.info
+  // Catalog minimum-iOS metadata is meaningful only for a device that itself runs iOS/iPadOS; tvOS and
+  // visionOS compatibility is more specific and is left to the Engine's plan.
+  const iosDevice =
+    info?.deviceClass === 'iPhone' || info?.deviceClass === 'iPad'
 
   return {
     target,
     deviceState,
-    accountState: accountView.state
+    accountState: accountView.state,
+    iosVersion: iosDevice ? info?.productVersion : undefined
   }
 }

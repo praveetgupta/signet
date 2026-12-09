@@ -36,7 +36,7 @@ export const PreloadHome = () => {
   const { items, remove, setSave, clear } = usePreloadList()
   const engine = useEngine()
   const { run, startApps } = useRun()
-  const { target, deviceState, accountState } = usePlanTarget()
+  const { target, deviceState, accountState, iosVersion } = usePlanTarget()
   const { addFiles, choose, isChoosing, addLink, addBrowsed } = useAddApps()
   const isOver = useFileDrop(addFiles)
   const [isLinkOpen, setLinkOpen] = useState(false)
@@ -97,6 +97,7 @@ export const PreloadHome = () => {
             />
             <BrowseSection
               items={items}
+              deviceIosVersion={iosVersion}
               onAdd={addBrowsed}
               onManage={onManageSources}
             />

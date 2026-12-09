@@ -1,16 +1,18 @@
 import { Button, ListBox, Modal, Select } from '@heroui/react'
-import { Check, QrCode } from 'lucide-react'
+import { Check, QrCode, TriangleAlert } from 'lucide-react'
 import type { Key } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { DetailFact } from '@ui/features/preload/home/components/detail-fact.tsx'
 import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
 import { downloadSourceLabel } from '@ui/features/preload/home/utils/download-source-label.ts'
+import { unmetMinimumOs } from '@ui/features/preload/home/utils/minimum-os.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
 import type { SourceAppVersion } from '@ui/services/engine/types.ts'
 
 type SourceAppDetailsProps = {
   entry: BrowseEntry
+  deviceIosVersion?: string | undefined
   versions: readonly SourceAppVersion[]
   version: SourceAppVersion | undefined
   isAdded: boolean
@@ -28,6 +30,7 @@ type SourceAppDetailsProps = {
  */
 export const SourceAppDetails = ({
   entry,
+  deviceIosVersion,
   versions,
   version,
   isAdded,
@@ -40,6 +43,7 @@ export const SourceAppDetails = ({
   const { t } = useTranslation()
   const { fileSize } = useFormat()
   const selectedIndex = version ? versions.indexOf(version) : 0
+  const unmetMinimum = unmetMinimumOs(version?.minOsVersion, deviceIosVersion)
 
   const labelFor = (candidate: SourceAppVersion, index: number): string => {
     const version =
@@ -140,6 +144,15 @@ export const SourceAppDetails = ({
             />
           ) : null}
         </dl>
+        {unmetMinimum && deviceIosVersion ? (
+          <p className="flex items-center gap-2 rounded-xl bg-warning-soft px-3 py-2 text-warning-soft-foreground text-sm">
+            <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />
+            {t('preload.problem.needsIos', {
+              needs: unmetMinimum,
+              has: deviceIosVersion
+            })}
+          </p>
+        ) : null}
         {entry.builtin ? null : (
           <p className="text-muted text-xs">{t('preload.detail.untrusted')}</p>
         )}
