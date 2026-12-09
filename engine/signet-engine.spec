@@ -13,6 +13,7 @@ a = Analysis(
     binaries=[],
     datas=[
         (str(PACKAGE / "certs" / "apple_gsa_ca.pem"), "signet_engine/certs"),
+        (str(PACKAGE / "vendor"), "signet_engine/vendor"),
     ],
     hiddenimports=[
         "wsproto",
