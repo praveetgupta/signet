@@ -20,14 +20,14 @@ export const DeviceFact = ({
 }: DeviceFactProps) => (
   <div className={`flex min-w-0 flex-col ${className}`}>
     <dt className="text-muted text-xs">{label}</dt>
-    <div className="flex min-w-0 items-center gap-2">
-      <dd
-        className={`${wrap ? 'break-words' : 'truncate'} text-sm`}
+    <dd className="flex min-w-0 items-center gap-2 text-sm">
+      <span
+        className={wrap ? 'min-w-0 break-words' : 'min-w-0 truncate'}
         title={children}
       >
         {children}
-      </dd>
+      </span>
       {action}
-    </div>
+    </dd>
   </div>
 )
