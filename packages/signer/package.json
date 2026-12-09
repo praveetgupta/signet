@@ -14,11 +14,11 @@
     "update-apple-certificates": "tsx scripts/update-apple-certificates.ts"
   },
   "dependencies": {
-    "@signet/kernel": "workspace:*",
     "@noble/hashes": "2.4.0",
+    "@signet/kernel": "workspace:*",
     "@zip.js/zip.js": "2.23.0",
     "asn1js": "3.0.10",
-    "node-forge": "1.4.3",
+    "node-forge": "1.4.4",
     "pkijs": "3.4.1",
     "zod": "4.6.6"
   }

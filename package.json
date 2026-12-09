@@ -20,7 +20,8 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "lint:fix": "biome check --write . && eslint --fix packages apps scripts tooling",
     "verify": "pnpm lint && pnpm typecheck && pnpm check:boundaries && pnpm check:locales && pnpm check:licenses && pnpm test",
-    "test:browser": "pnpm --filter @signet/ui test:browser"
+    "test:browser": "pnpm --filter @signet/ui test:browser",
+    "audit:security": "pnpm audit --prod --audit-level=moderate"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",

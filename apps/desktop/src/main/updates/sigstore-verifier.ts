@@ -1,5 +1,5 @@
-// An update installs only if its file carries a Sigstore signature from Signet's release workflow (under the
-// repository's current name or its earlier one) for that very version: the release workflow signs every file it publishes (`cosign sign-blob`, keyless, with GitHub's OIDC
+// An update installs only if its file carries a Sigstore signature from Signet's release workflow for that very
+// version: the release workflow signs every file it publishes (`cosign sign-blob`, keyless, with GitHub's OIDC
 // identity), and the signature is checked here against Sigstore's public logs. A file changed after the release,
 // or published by anything other than `release.yml` on the version's own tag, is refused.
 import { Buffer } from 'node:buffer'

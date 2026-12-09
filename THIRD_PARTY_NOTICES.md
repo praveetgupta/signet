@@ -8140,7 +8140,7 @@ OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE
 USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## minimatch 11.0.1
+## minimatch 11.0.10
 
 License: BlueOak-1.0.0
 Copyright: Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
@@ -8552,7 +8552,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## node-forge 1.4.3
+## node-forge 1.4.4
 
 License: (BSD-3-Clause OR GPL-2.0)
 Copyright: Digital Bazaar, Inc.
@@ -10112,7 +10112,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## semver 7.8.5
+## semver 7.8.6
 
 License: ISC
 Copyright: GitHub Inc.

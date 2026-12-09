@@ -19,4 +19,6 @@ overrides:
   fast-uri@<3.1.9: 3.1.9
   seroval@<1.6.11: 1.6.11
   glob@>=9 <14.0.2: 14.0.2
-  minimatch@>=7 <11.0.1: 11.0.1
+  # minimatch: ReDoS and incorrect escaping advisories; cross-spawn: Windows argument/command injection advisories.
+  minimatch@>=7 <11.0.10: 11.0.10
+  cross-spawn@>=7 <7.1.2: 7.1.2

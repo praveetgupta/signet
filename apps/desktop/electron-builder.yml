@@ -13,7 +13,11 @@ files:
   - out/**
   - package.json
 extraResources:
-  # Third-party notices ship beside the executable on every platform.
+  # License, attribution and third-party notices ship beside the executable on every platform.
+  - from: ../../LICENSE
+    to: LICENSE
+  - from: ../../NOTICE
+    to: NOTICE
   - from: ../../THIRD_PARTY_NOTICES.md
     to: THIRD_PARTY_NOTICES.md
 asar: true
