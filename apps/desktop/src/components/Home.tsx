@@ -17,9 +17,22 @@ function productName(deviceInfo?: DeviceInfo): string {
 function iosVersion(deviceInfo?: DeviceInfo): string {
   return deviceInfo?.ProductVersion ? `iOS ${deviceInfo.ProductVersion}` : "Not connected";
 }
+function nearestRenewal(installs: InstallRecord[]): string {
+  if (!installs.length) return "—";
+  const days = Math.min(...installs.map((item) => item.days_left ?? 7));
+  if (days <= 0) return "Expired";
+  if (days < 1) return "Today";
+  if (days < 2) return "1 day";
+  return `${Math.ceil(days)} days`;
+}
+
 
 export function Home({ doctor, deviceInfo, account, installs, onNavigate, onRefresh }: HomeProps) {
-  const expiringSoon = installs.filter((item) => (item.days_left ?? 99) <= 2).length;
+  const deviceUdid = typeof deviceInfo?.UniqueDeviceID === "string" ? deviceInfo.UniqueDeviceID : "";
+  const deviceInstalls = deviceUdid
+    ? installs.filter((item) => typeof item.udid !== "string" || item.udid === deviceUdid)
+    : installs;
+  const expiringSoon = deviceInstalls.filter((item) => (item.days_left ?? 99) <= 2).length;
   const connected = Boolean(deviceInfo?.UniqueDeviceID || deviceInfo?.SerialNumber || deviceInfo?.DeviceName);
   const doctorWarn = doctor?.overall !== "ok";
   const deviceServiceReady = doctor?.checks.some((check) => (check.id === "device_service" || check.name === "Apple Mobile Device Service" || check.name === "usbmuxd device service") && check.status === "ok") ?? false;
@@ -91,8 +104,8 @@ export function Home({ doctor, deviceInfo, account, installs, onNavigate, onRefr
                 {account?.authenticated ? <CheckCircle2 className="check-icon" size={18} /> : <CircleDashed className="check-icon pending" size={18} />}
                 Sign in with an Apple ID using two-factor authentication.
               </div>
-              <div className="check-item">
-                <CircleDashed className="check-icon pending" size={18} />
+              <div className={`check-item ${deviceInstalls.length ? "done" : ""}`}>
+                {deviceInstalls.length ? <CheckCircle2 className="check-icon" size={18} /> : <CircleDashed className="check-icon pending" size={18} />}
                 Install once, then let Signet track the seven-day renewal window.
               </div>
             </div>
@@ -130,9 +143,9 @@ export function Home({ doctor, deviceInfo, account, installs, onNavigate, onRefr
       <div className="grid three" style={{ marginTop: 18 }}>
         <section className="card pad">
           <div className="metric-list">
-            <div className="metric"><span className="metric-label">Sideloaded apps</span><span className="metric-value">{installs.length}</span></div>
-            <div className="metric"><span className="metric-label">Free app slots</span><span className="metric-value">{Math.max(0, 3 - installs.length)} of 3</span></div>
-            <div className="metric"><span className="metric-label">Nearest renewal</span><span className="metric-value">{installs.length ? `${Math.min(...installs.map((i) => i.days_left ?? 7))} days` : "—"}</span></div>
+            <div className="metric"><span className="metric-label">Sideloaded apps</span><span className="metric-value">{deviceInstalls.length}</span></div>
+            <div className="metric"><span className="metric-label">Free app slots</span><span className="metric-value">{Math.max(0, 3 - deviceInstalls.length)} of 3</span></div>
+            <div className="metric"><span className="metric-label">Nearest renewal</span><span className="metric-value">{nearestRenewal(deviceInstalls)}</span></div>
           </div>
         </section>
         <section className="card pad">
