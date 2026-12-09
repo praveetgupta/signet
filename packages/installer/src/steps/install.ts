@@ -26,15 +26,15 @@ import {
   compact,
   ErrorCode,
   type FileSource,
-  IPAForgeError
+  SignetError
 } from '@ipaforge/kernel'
 
-const hasCode = (error: unknown, code: ErrorCode): error is IPAForgeError =>
-  error instanceof IPAForgeError && error.code === code
+const hasCode = (error: unknown, code: ErrorCode): error is SignetError =>
+  error instanceof SignetError && error.code === code
 
 /** The apps installd says hold the free-profile slots, other than the one being installed. */
 const listedFreeApps = (
-  error: IPAForgeError,
+  error: SignetError,
   installing: string
 ): { bundleId: string }[] => {
   const listed = error.data?.freeProfileApps
@@ -95,7 +95,7 @@ const retryAfterRemoval = async (
     error,
     file,
     installing
-  }: { error: IPAForgeError; file: FileSource; installing: string }
+  }: { error: SignetError; file: FileSource; installing: string }
 ): Promise<void> => {
   const apps = listedFreeApps(error, installing)
   if (apps.length === 0) throw error

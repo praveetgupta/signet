@@ -14,8 +14,8 @@ import {
   compact,
   ErrorCode,
   type HttpResponse,
-  IPAForgeError,
   readBody,
+  SignetError,
   utf8Decode
 } from '@ipaforge/kernel'
 
@@ -64,18 +64,18 @@ const fetchRelease = async (
     headers: {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'IPAForge'
+      'User-Agent': 'Signet'
     },
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout
   })
   const body = await readBody(response, MAX_API_BYTES)
   if (response.status === 404) return undefined
   if (isRateLimited(response))
-    throw new IPAForgeError(ErrorCode.GithubRateLimited, {
+    throw new SignetError(ErrorCode.GithubRateLimited, {
       data: { repo: query.repo }
     })
   if (response.status !== 200) {
-    throw new IPAForgeError(ErrorCode.CatalogUnavailable, {
+    throw new SignetError(ErrorCode.CatalogUnavailable, {
       message: `GitHub answered HTTP ${response.status} for ${query.repo}`,
       data: { repo: query.repo, status: response.status }
     })

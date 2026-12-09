@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { guideSteps } from '@ui/features/guide/constants.ts'
 import { useGuide } from '@ui/hooks/use-guide.ts'
 
-/** After Finish later: how far the guide got, Continue the guide, and Not now (until IPAForge opens again). */
+/** After Finish later: how far the guide got, Continue the guide, and Not now (until Signet opens again). */
 export const GuideBanner = () => {
   const { t } = useTranslation()
   const { guide, open, hideBanner } = useGuide()

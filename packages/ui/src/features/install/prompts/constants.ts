@@ -15,7 +15,7 @@ export const certificateTitleKeys = {
   unknown: 'prompts.revoke.unknown'
 } as const satisfies Record<CertificateOrigin, TranslationKey>
 
-/** What revoking it breaks, said before it is picked; IPAForge's own and unknown ones break nothing known. */
+/** What revoking it breaks, said before it is picked; Signet's own and unknown ones break nothing known. */
 export const certificateWarningKeys = {
   sidestore: 'prompts.revoke.sidestoreWarning',
   machine: 'prompts.revoke.machineWarning'

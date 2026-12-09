@@ -8,7 +8,7 @@ import {
   LockdownDomain
 } from '@device/domain/constants.ts'
 import { parseVersion } from '@device/domain/device.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /**
  * Classifies the AMFI `DeveloperModeStatus` value for a device's OS version. tvOS has no Developer Mode (pairing
@@ -55,7 +55,7 @@ export const checkDevice = async (
 /** Throws the catalogued error that blocks running sideloaded apps, if any. */
 export const assertCanRunSideloadedApps = (check: DeviceCheck): void => {
   if (check.developerMode === 'off') {
-    throw new IPAForgeError(ErrorCode.DeveloperModeOff, {
+    throw new SignetError(ErrorCode.DeveloperModeOff, {
       data: { iosVersion: check.info.productVersion }
     })
   }

@@ -1,8 +1,8 @@
 import { ErrorCode } from '@kernel/errors/codes.ts'
-import { IPAForgeError } from '@kernel/errors/ipaforge-error.ts'
+import { SignetError } from '@kernel/errors/ipaforge-error.ts'
 
 export const failXmlPlist = (message: string, position: number): never => {
-  throw new IPAForgeError(ErrorCode.InvalidPlist, {
+  throw new SignetError(ErrorCode.InvalidPlist, {
     message: `XML plist: ${message}`,
     data: { position }
   })

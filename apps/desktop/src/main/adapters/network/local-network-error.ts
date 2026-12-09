@@ -1,6 +1,6 @@
 // What a refused local network send looks like: macOS answers with "no route to host" (or "operation not
-// permitted") when the user hasn't allowed IPAForge to find devices on the local network.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+// permitted") when the user hasn't allowed Signet to find devices on the local network.
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const DENIED_CODES = new Set(['EHOSTUNREACH', 'EPERM', 'EACCES'])
 
@@ -8,12 +8,12 @@ const DENIED_CODES = new Set(['EHOSTUNREACH', 'EPERM', 'EACCES'])
 export const localNetworkError = (
   cause: unknown,
   platform: NodeJS.Platform = process.platform
-): IPAForgeError => {
+): SignetError => {
   const code = (cause as { code?: unknown } | undefined)?.code
   const isDenied =
     platform === 'darwin' && typeof code === 'string' && DENIED_CODES.has(code)
 
-  return new IPAForgeError(
+  return new SignetError(
     isDenied ? ErrorCode.LocalNetworkDenied : ErrorCode.DeviceDisconnected,
     { cause, data: { code } }
   )

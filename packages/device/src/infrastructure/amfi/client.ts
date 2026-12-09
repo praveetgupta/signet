@@ -8,8 +8,8 @@ import {
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
-  type Logger
+  type Logger,
+  SignetError
 } from '@ipaforge/kernel'
 
 /** Makes Settings › Privacy & Security › Developer Mode visible (it is hidden until a developer tool asks). */
@@ -26,7 +26,7 @@ export const revealDeveloperModeOption = async (
   if (response.success !== true) {
     const error =
       typeof response.Error === 'string' ? response.Error : 'unknown'
-    throw new IPAForgeError(ErrorCode.ServiceUnavailable, {
+    throw new SignetError(ErrorCode.ServiceUnavailable, {
       message: `amfi: could not reveal the Developer Mode option: ${error}`,
       data: { amfiError: error }
     })

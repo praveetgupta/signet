@@ -10,7 +10,7 @@ import {
   ByteReader,
   ByteWriter,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Encode
 } from '@ipaforge/kernel'
 
@@ -41,7 +41,7 @@ export const readHttp2Frame = async (
   const flags = header.u8()
   const streamId = header.u32be() & STREAM_ID_MASK
   if (length > maxPayloadBytes)
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
       message: `HTTP/2: a ${length}-byte frame exceeds the ${maxPayloadBytes}-byte limit`
     })
 

@@ -46,7 +46,7 @@ describe('appUpdate', () => {
     ).toBeUndefined()
   })
 
-  it("takes it from IPAForge's own sources, for the same app only", () => {
+  it("takes it from Signet's own sources, for the same app only", () => {
     expect(
       appUpdate(installed('catalog'), [source('sidestore', true, ['2.5.0'])])
     ).toEqual({

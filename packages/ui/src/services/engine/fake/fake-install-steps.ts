@@ -1,6 +1,6 @@
 // The fake installSideStore: the Engine's fifteen steps with their ids, labels and weights, playing the
 // scenario's prompts, retries and failure.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import {
   PromptKind,
   StepLabel,
@@ -69,7 +69,7 @@ export const checkDevice =
   (world: FakeWorld): StepBody =>
   async (state, context) => {
     if (state.udid !== FAKE_IPHONE)
-      throw new IPAForgeError(ErrorCode.DeviceNotPaired, {
+      throw new SignetError(ErrorCode.DeviceNotPaired, {
         data: { udid: state.udid }
       })
     context.detail({

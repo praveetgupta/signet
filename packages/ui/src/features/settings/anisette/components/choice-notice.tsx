@@ -10,7 +10,7 @@ type ChoiceNoticeProps = {
 }
 
 /**
- * When the user picks servers: none picked yet (IPAForge still picks by itself), or the picked one didn't answer
+ * When the user picks servers: none picked yet (Signet still picks by itself), or the picked one didn't answer
  * its test (signing in fails until it's back, another is picked, or Automatic is on again).
  */
 export const ChoiceNotice = ({ choice, tests }: ChoiceNoticeProps) => {

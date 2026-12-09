@@ -3,10 +3,10 @@
 // refuses sign-in when it's far off), and which anisette server sign-in would use (the first, in order, that answers).
 import type { SystemCheck } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const isServiceMissing = (error: unknown): boolean =>
-  error instanceof IPAForgeError && error.code === ErrorCode.UsbmuxdUnavailable
+  error instanceof SignetError && error.code === ErrorCode.UsbmuxdUnavailable
 
 export const systemCheck = async (
   deps: InstallerDeps

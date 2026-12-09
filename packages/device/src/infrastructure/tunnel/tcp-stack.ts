@@ -36,8 +36,8 @@ import type {
 import {
   ErrorCode,
   equalBytes,
-  IPAForgeError,
-  type Logger
+  type Logger,
+  SignetError
 } from '@ipaforge/kernel'
 
 /** The smallest window shift that lets the window field cover `bytes` (RFC 7323 §2.3). */
@@ -119,7 +119,7 @@ export const createTcpStack = (
   }
 
   const linkLost = (cause: unknown) =>
-    new IPAForgeError(ErrorCode.DeviceDisconnected, {
+    new SignetError(ErrorCode.DeviceDisconnected, {
       message: 'tunnel: the link to the device ended',
       cause
     })
@@ -172,7 +172,7 @@ export const createTcpStack = (
     } catch (error) {
       if (!ended) logger.debug('tunnel ended', { cause: error })
       end(
-        error instanceof IPAForgeError &&
+        error instanceof SignetError &&
           error.code === ErrorCode.DeviceProtocolError
           ? error
           : linkLost(error)
@@ -188,7 +188,7 @@ export const createTcpStack = (
       const port = EPHEMERAL_PORT_FIRST + ((start + step) % span)
       if (!connections.has(port)) return port
     }
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
       message: 'tunnel: no free local port'
     })
   }
@@ -230,7 +230,7 @@ export const createTcpStack = (
     stats,
     close: async () => {
       end(
-        new IPAForgeError(ErrorCode.DeviceDisconnected, {
+        new SignetError(ErrorCode.DeviceDisconnected, {
           message: 'tunnel: closed'
         })
       )

@@ -17,10 +17,10 @@ import {
   compact,
   createDict,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
   type PlistValue,
+  SignetError,
   serializeXmlPlist,
   stringAt,
   toBase64
@@ -126,7 +126,7 @@ export const gsaRequest = async (
       ? value.Response
       : undefined
   if (!response)
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: 'GSA answered without a Response'
     })
   return compact({

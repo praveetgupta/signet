@@ -10,7 +10,7 @@ import {
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import { SourcePreview } from '@ui/features/preload/home/components/source-preview.tsx'
 import { sourceUrlProblem } from '@ui/features/preload/home/utils/source-url-problem.ts'
 import { useSourceActions } from '@ui/hooks/queries/use-source-actions.ts'
@@ -30,7 +30,7 @@ export const AddSourceDialog = ({ onClose }: AddSourceDialogProps) => {
   const [problemKey, setProblemKey] = useState<TranslationKey>()
   const preview = check.data
   const errorKey = check.error
-    ? errorTitleKey(toIPAForgeError(check.error).code)
+    ? errorTitleKey(toSignetError(check.error).code)
     : undefined
   const shownKey = problemKey ?? errorKey
   const isBusy = check.isPending || add.isPending

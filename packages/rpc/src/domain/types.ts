@@ -12,12 +12,12 @@ import type {
   SignInState
 } from '@ipaforge/installer'
 import type {
-  IPAForgeError,
   LogEntry,
   LogLevel,
   LogPage,
   LogPageQuery,
-  LogRecord
+  LogRecord,
+  SignetError
 } from '@ipaforge/kernel'
 import type {
   RemoteCheckpoint,
@@ -38,7 +38,7 @@ export type RemoteResult<S> =
   | { readonly status: 'completed'; readonly state: S }
   | {
       readonly status: 'failed'
-      readonly error: IPAForgeError
+      readonly error: SignetError
       readonly failedStep: string
       readonly checkpoint: RemoteCheckpoint
     }
@@ -133,7 +133,7 @@ export type EngineClient = Omit<EngineQueries, 'planInstall'> & {
   ): RemoteRunHandle<Wire<PairByCodeState>>
   /** Forgets a saved Apple ID (account, session, saved password); its certificates stay for the next sign-in. */
   signOut(accountId: string): Promise<void>
-  /** Runs locally: errors arrive as IPAForgeErrors with their code, data and cause chain intact. */
+  /** Runs locally: errors arrive as SignetErrors with their code, data and cause chain intact. */
   classify(error: unknown): Diagnosis
   readonly logs: EngineLogs
   /** Opens the host's file dialog for IPAs (none when cancelled, or when the host has no dialog). */

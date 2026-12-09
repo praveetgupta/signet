@@ -233,7 +233,7 @@ describe('the Developer Portal', () => {
     await user.click(save)
 
     await waitFor(() => expect(files.saved).toHaveLength(1))
-    expect(files.saved[0]?.name).toBe('IPAForge-FAKECERT01.p12')
+    expect(files.saved[0]?.name).toBe('Signet-FAKECERT01.p12')
     expect(files.saved[0]?.bytes?.[0]).toBe(0x30)
   })
 

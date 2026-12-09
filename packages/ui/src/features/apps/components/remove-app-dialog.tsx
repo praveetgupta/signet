@@ -1,7 +1,7 @@
 import { Alert, Button, Modal } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import type { AppView } from '@ui/features/apps/types.ts'
 import { useRemoveApp } from '@ui/hooks/queries/use-remove-app.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
@@ -47,7 +47,7 @@ export const RemoveAppDialog = ({
                   <Alert.Indicator />
                   <Alert.Content>
                     <Alert.Title>
-                      {t(errorTitleKey(toIPAForgeError(remove.error).code))}
+                      {t(errorTitleKey(toSignetError(remove.error).code))}
                     </Alert.Title>
                   </Alert.Content>
                 </Alert>

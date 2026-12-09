@@ -19,11 +19,11 @@ import {
   ByteWriter,
   concatBytes,
   ErrorCode,
-  IPAForgeError
+  SignetError
 } from '@ipaforge/kernel'
 
 export const tlsError = (message: string, data?: Record<string, unknown>) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `TLS-PSK: ${message}`,
     ...(data ? { data } : {})
   })
@@ -46,7 +46,7 @@ export const createRecordReader = (connection: Connection) => {
       header = await reader.readExact(RECORD_HEADER_BYTES)
     } catch (error) {
       if (
-        error instanceof IPAForgeError &&
+        error instanceof SignetError &&
         error.code === ErrorCode.DeviceDisconnected
       )
         return null

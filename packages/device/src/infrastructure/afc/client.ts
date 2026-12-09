@@ -35,7 +35,7 @@ import {
   compact,
   concatBytes,
   ErrorCode,
-  IPAForgeError
+  SignetError
 } from '@ipaforge/kernel'
 
 const fileType = (ifmt: string | undefined): AfcFileType =>
@@ -102,7 +102,7 @@ export const createAfcClient = (
     const handle =
       operation === AfcOperation.FileOpenResult ? readU64(payload) : undefined
     if (handle === undefined) {
-      throw new IPAForgeError(ErrorCode.AfcError, {
+      throw new SignetError(ErrorCode.AfcError, {
         message: 'FileOpen returned no handle',
         data: { path }
       })

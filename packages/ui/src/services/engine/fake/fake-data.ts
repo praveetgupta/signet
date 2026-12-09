@@ -145,7 +145,7 @@ export const fakeCatalogApps: CatalogApp[] = [
 export const fakeCertificates = [
   {
     serialNumber: 'FAKECERT01',
-    machineName: 'IPAForge',
+    machineName: 'Signet',
     expiresAt: '2027-05-10T00:00:00.000Z'
   },
   {

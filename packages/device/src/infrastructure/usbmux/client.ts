@@ -28,18 +28,15 @@ import {
   compact,
   createDict,
   ErrorCode,
-  IPAForgeError,
-  type PlistDict
+  type PlistDict,
+  SignetError
 } from '@ipaforge/kernel'
 
-const resultError = (number: number, what: string): IPAForgeError =>
-  new IPAForgeError(
-    RESULT_ERRORS.get(number) ?? ErrorCode.DeviceProtocolError,
-    {
-      message: `usbmuxd ${what} failed with result ${number}`,
-      data: { result: number }
-    }
-  )
+const resultError = (number: number, what: string): SignetError =>
+  new SignetError(RESULT_ERRORS.get(number) ?? ErrorCode.DeviceProtocolError, {
+    message: `usbmuxd ${what} failed with result ${number}`,
+    data: { result: number }
+  })
 
 const expectOk = (response: PlistDict, what: string): void => {
   const parsed = resultSchema.safeParse(response)
@@ -72,8 +69,8 @@ export const createUsbmuxClient = (
     try {
       return createLink(await transport.connectUsbmux())
     } catch (error) {
-      if (error instanceof IPAForgeError) throw error
-      throw new IPAForgeError(ErrorCode.UsbmuxdUnavailable, { cause: error })
+      if (error instanceof SignetError) throw error
+      throw new SignetError(ErrorCode.UsbmuxdUnavailable, { cause: error })
     }
   }
 

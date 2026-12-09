@@ -168,7 +168,7 @@ export type InstalledRecord = {
   readonly keptKey: string
 }
 
-/** IPAForge's mark on an app it installed, read from the app on the device (so any computer knows it). */
+/** Signet's mark on an app it installed, read from the app on the device (so any computer knows it). */
 export type AppMarker = {
   readonly originalBundleId: string
   readonly origin: AppOrigin
@@ -183,7 +183,7 @@ export type RefreshDecision =
       readonly bundleId: string
       readonly kind: 'reinstall'
       /**
-       * Its certificate was revoked or replaced, it carries no IPAForge mark saying which one signed it, Apple has
+       * Its certificate was revoked or replaced, it carries no Signet mark saying which one signed it, Apple has
        * removed its App ID (a free team's go after 7 days), so no new profile can be made for it, or it is
        * SideStore, which shows the expiry of the profile inside its own files (a new profile alone leaves its date
        * as it was).
@@ -201,9 +201,9 @@ export type InstalledApp = {
   readonly expiresAt?: Date
   /** No profile for it on the device: iOS removes a profile once it expires, so the app won't open. */
   readonly profileGone?: true
-  /** Installed by IPAForge on this computer, which keeps its IPA: it can be refreshed from that copy. */
+  /** Installed by Signet on this computer, which keeps its IPA: it can be refreshed from that copy. */
   readonly record?: InstalledRecord
-  /** Installed by IPAForge (on this computer or another): where it came from, read from the app itself. */
+  /** Installed by Signet (on this computer or another): where it came from, read from the app itself. */
   readonly marker?: AppMarker
 }
 
@@ -212,7 +212,7 @@ export type SideStoreSigner = 'team' | 'other-team' | 'other-apple-id'
 
 /**
  * SideStore on a device, checked for what keeps it from refreshing apps by itself. `signing` is `unknown` when the
- * app has no IPAForge mark (installed by another tool), so the certificate that signed it can't be told.
+ * app has no Signet mark (installed by another tool), so the certificate that signed it can't be told.
  */
 export type SideStoreHealth = {
   readonly bundleId: string

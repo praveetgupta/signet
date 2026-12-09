@@ -17,7 +17,7 @@ import { PromptKind } from '@installer/domain/prompts.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { RunEvent } from '@installer/engine/types.ts'
 import type { PipelineResult } from '@installer/pipeline/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import { exportPkcs12 } from '@ipaforge/signer'
 
 vi.mock('@ipaforge/signer', async (importOriginal) => ({
@@ -292,7 +292,7 @@ describe('installSideStore', () => {
   })
 
   it('recovers once when installd still refuses for the free-app limit', async () => {
-    const refusal = new IPAForgeError(ErrorCode.FreeAppLimit, {
+    const refusal = new SignetError(ErrorCode.FreeAppLimit, {
       data: { freeProfileApps: ['com.hidden', SIDESTORE_ID] }
     })
     const h = createHarness({ device: { installErrors: [refusal] } })
@@ -309,7 +309,7 @@ describe('installSideStore', () => {
 
   it('marks the account banned on this device when Apple bans the profile', async () => {
     const h = createHarness({
-      device: { installErrors: [new IPAForgeError(ErrorCode.ProfileBanned)] }
+      device: { installErrors: [new SignetError(ErrorCode.ProfileBanned)] }
     })
     const result = await h.engine.installSideStore(input, {
       onPrompt: scripted()
@@ -336,7 +336,7 @@ describe('installSideStore', () => {
 
   it('deletes the signed IPA when the install fails, and signs again on resume', async () => {
     const h = createHarness({
-      device: { installErrors: [new IPAForgeError(ErrorCode.InstallFailed)] }
+      device: { installErrors: [new SignetError(ErrorCode.InstallFailed)] }
     })
     const failed = await h.engine.installSideStore(input).result
     expect(failed.status).toBe('failed')

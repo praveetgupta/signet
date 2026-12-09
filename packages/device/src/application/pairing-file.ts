@@ -25,7 +25,7 @@ import {
   supportsRemotePairing
 } from '@device/domain/pairing-apps.ts'
 import { remotePairingFile } from '@device/domain/remote-pairing/record.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** Pairing-file locations of the known pairing apps installed on the device (sideloaded copies only from `teamIds`). */
 export const pairingTargets = async (
@@ -45,7 +45,7 @@ const withWifiMacAddress = async (
   const { pairRecord } = session
   // A device paired by code (Apple TV, Vision Pro) has no classic pairing to write.
   if (!pairRecord)
-    throw new IPAForgeError(ErrorCode.DeviceNotPaired, {
+    throw new SignetError(ErrorCode.DeviceNotPaired, {
       message: 'this device has no classic pairing to write'
     })
   if (pairRecord.wifiMacAddress) return pairRecord

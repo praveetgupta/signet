@@ -1,6 +1,6 @@
-// Updating IPAForge on launch: check, and if a newer version is out, download it, quit, install it and open it
+// Updating Signet on launch: check, and if a newer version is out, download it, quit, install it and open it
 // again, while the window shows how far along it is. A check that fails or takes too long (offline) opens this
-// version; a failed download, or a file whose signature isn't IPAForge's release's, lets the user try again or go
+// version; a failed download, or a file whose signature isn't Signet's release's, lets the user try again or go
 // on. A package that can't update itself only says which file to download.
 import {
   CHECK_TIMEOUT_MS,
@@ -73,7 +73,7 @@ export const createUpdateService = ({
         set({ phase: 'downloading', version, ...progress })
       )
       await verifier.verify(file, version)
-      log.info("the update is signed by IPAForge's release", { version })
+      log.info("the update is signed by Signet's release", { version })
     } catch (error) {
       log.warn('the update did not download or is not signed by its release', {
         version,

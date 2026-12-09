@@ -1,5 +1,5 @@
 // Repair SideStore's check: what keeps SideStore on a device from refreshing apps by itself. It reads the device (its
-// lock and Developer Mode, the installed SideStore with its profile, IPAForge mark and the certificate inside it,
+// lock and Developer Mode, the installed SideStore with its profile, Signet mark and the certificate inside it,
 // and the pairing files in its Documents, the remote one checked with the device) and asks Apple which of the team's
 // certificates still sign.
 import { listInstalledApps } from '@installer/application/installed/list-installed.ts'

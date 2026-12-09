@@ -1,10 +1,10 @@
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
-  type PlistValue
+  type PlistValue,
+  SignetError
 } from '@ipaforge/kernel'
 import {
   ALT_APP_GROUPS,
@@ -34,7 +34,7 @@ const replacePrefix = (value: string, rewrite: IdentityRewrite): string =>
 /** installd rejects an extension or watch app whose ID is not prefixed by its app's ID. */
 export const assertNestedId = (nestedId: string, mainId: string): void => {
   if (isUnderId(nestedId, mainId)) return
-  throw new IPAForgeError(ErrorCode.ExtensionPrefix, {
+  throw new SignetError(ErrorCode.ExtensionPrefix, {
     message: `bundle ID "${nestedId}" is not prefixed by its app's ID "${mainId}"`,
     data: { bundleId: nestedId, appId: mainId }
   })

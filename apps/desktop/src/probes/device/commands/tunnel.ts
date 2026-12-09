@@ -86,7 +86,7 @@ export const rsdServicesCommand =
       )
       for (const service of services) console.log(describeService(service))
 
-      console.log("\nIPAForge's services through the tunnel:")
+      console.log("\nSignet's services through the tunnel:")
       for (const name of Object.values(Service)) {
         const shim = `${name}${SHIM_SUFFIX}`
         console.log(`  ${tunnel.services.has(shim) ? 'yes' : 'NO '}  ${shim}`)

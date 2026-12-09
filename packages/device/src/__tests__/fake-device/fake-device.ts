@@ -1,4 +1,4 @@
-// Test-only: a scriptable iPhone behind a fake usbmuxd (usbmux, lockdownd and the services IPAForge uses).
+// Test-only: a scriptable iPhone behind a fake usbmuxd (usbmux, lockdownd and the services Signet uses).
 
 import * as pkijs from 'pkijs'
 
@@ -53,11 +53,11 @@ import {
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
   type PlistValue,
   type SecretStore,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -95,8 +95,8 @@ export type FakeDeviceOptions = {
 }
 
 /** What the host's TLS adapter throws when the handshake fails (`tlsHandshakeFails`). */
-const tlsHandshakeFailure = (): IPAForgeError =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+const tlsHandshakeFailure = (): SignetError =>
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: 'TLS handshake with the device failed: fake'
   })
 
@@ -817,7 +817,7 @@ export const createFakeUsbmuxd = (
             ? 'lockdown'
             : device && portsOf(device).get(port)
         if (!device || !service)
-          throw new IPAForgeError(ErrorCode.DeviceDisconnected, {
+          throw new SignetError(ErrorCode.DeviceDisconnected, {
             data: { host, port }
           })
         fake.requests.push(`tcp:${host}:${port}`)
@@ -831,7 +831,7 @@ export const createFakeUsbmuxd = (
         return {
           send: async () => {
             if (fake.localNetworkDenied)
-              throw new IPAForgeError(ErrorCode.LocalNetworkDenied)
+              throw new SignetError(ErrorCode.LocalNetworkDenied)
             for (const [address, device] of fake.onWifi) {
               const bytes = lockdownAdvert({
                 mac: WIFI_MAC,

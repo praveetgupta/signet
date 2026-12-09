@@ -1,9 +1,9 @@
 import {
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
   parsePlist,
+  SignetError,
   stringAt
 } from '@ipaforge/kernel'
 import {
@@ -107,7 +107,7 @@ export const discoverBundles = (
 ): CodeBundle[] => {
   const main = describeBundle(tree, '', 'app', limits.plist)
   if (!main) {
-    throw new IPAForgeError(ErrorCode.InvalidBundle, {
+    throw new SignetError(ErrorCode.InvalidBundle, {
       message:
         'app bundle has no Info.plist with CFBundleExecutable/CFBundleIdentifier, or its executable is missing'
     })

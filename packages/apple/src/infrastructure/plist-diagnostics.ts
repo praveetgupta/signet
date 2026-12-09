@@ -2,9 +2,9 @@
 // only the first tag name and the byte length, never content (these documents carry tokens).
 import {
   ErrorCode,
-  IPAForgeError,
   type PlistValue,
   parsePlist,
+  SignetError,
   utf8DecodeLenient
 } from '@ipaforge/kernel'
 
@@ -30,7 +30,7 @@ export const parseApplePlist = (
   try {
     return parsePlist(bytes)
   } catch (error) {
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: `${step}: Apple's response is not a readable plist`,
       cause: error,
       data: { step, startsWith: firstMarkup(bytes), bytes: bytes.byteLength }

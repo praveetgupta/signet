@@ -19,7 +19,7 @@ import { pipeline } from '@installer/pipeline/pipeline.ts'
 import { devicePreflightStep } from '@installer/steps/device-preflight.ts'
 import { installedPairingStep } from '@installer/steps/installed-pairing.ts'
 import { rememberTeamStep } from '@installer/steps/remember-team.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export type InstallAppsInput = {
   readonly udid: string
@@ -71,7 +71,7 @@ const pairingTargets = (apps: readonly AppSource[]) =>
 
 const assertSomethingToInstall = (input: InstallAppsInput): void => {
   if (input.apps.length > 0) return
-  throw new IPAForgeError(ErrorCode.Unexpected, {
+  throw new SignetError(ErrorCode.Unexpected, {
     message: 'installApps needs at least one app'
   })
 }

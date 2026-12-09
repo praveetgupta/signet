@@ -38,14 +38,14 @@ The main process creates one `MessageChannelMain` per page load (`serveEngine`) 
 
 ### The update channel
 
-Updating IPAForge has a channel of its own beside the Engine's, posted the same way under `ipaforge:updates` (`apps/desktop/src/main/updates/serve-updates.ts`). `serveUpdates(source, transport)` sends the host's `UpdateState` at once and on every change. `createUpdateClient(transport)` is the UI's end: an `UpdateSource` that is `checking` until the first state arrives, with `retry()` as the only message back. Both ends validate with zod (`updateStateSchema`), and links in a state must be HTTPS. The states:
+Updating Signet has a channel of its own beside the Engine's, posted the same way under `ipaforge:updates` (`apps/desktop/src/main/updates/serve-updates.ts`). `serveUpdates(source, transport)` sends the host's `UpdateState` at once and on every change. `createUpdateClient(transport)` is the UI's end: an `UpdateSource` that is `checking` until the first state arrives, with `retry()` as the only message back. Both ends validate with zod (`updateStateSchema`), and links in a state must be HTTPS. The states:
 
 | `phase` | Meaning |
 |---|---|
 | `idle` | Nothing to do: up to date, offline, or no updater (a browser, a development build) |
 | `checking` | Asking GitHub for a newer version |
 | `downloading` | `version`, `transferred`, `total`, `bytesPerSecond` |
-| `installing` | Downloaded; IPAForge quits, installs it and opens again |
+| `installing` | Downloaded; Signet quits, installs it and opens again |
 | `failed` | The download failed: `version`, the updater's `reason`, and the release page `url` |
 | `manual` | A newer `version` is out but this copy can't install it (`packageType`: `msi`, `deb`, `rpm` or `other`), with the `fileName` to download when known and its `url` |
 
@@ -90,7 +90,7 @@ Engine to UI:
 
 ## Live feeds
 
-`client.watchDevices(listener)` subscribes to connected devices under an id the client picks and returns the function that unsubscribes. The listener gets `{ type: 'devices', devices }` first, then `attached` / `detached` events, each followed by the new list. Devices found on Wi-Fi by IPAForge itself come the same way (negative device ids). `{ type: 'network', denied }` says when the OS refuses local network access (macOS Local Network), and is sent again to a listener that subscribes later. Events are validated with zod on both sides, like every other message; an event for a subscription the client no longer has is dropped. Subscribing twice under one id is `rpc.invalid_message`; unsubscribing twice is harmless.
+`client.watchDevices(listener)` subscribes to connected devices under an id the client picks and returns the function that unsubscribes. The listener gets `{ type: 'devices', devices }` first, then `attached` / `detached` events, each followed by the new list. Devices found on Wi-Fi by Signet itself come the same way (negative device ids). `{ type: 'network', denied }` says when the OS refuses local network access (macOS Local Network), and is sent again to a listener that subscribes later. Events are validated with zod on both sides, like every other message; an event for a subscription the client no longer has is dropped. Subscribing twice under one id is `rpc.invalid_message`; unsubscribing twice is harmless.
 
 `client.watchPairableDevices(listener)` is the pairing dialog's search: `{ type: 'pairable', event }` for each Apple TV or Vision Pro that opens or closes its pairing screen (`found` with its name, model, address and pairing port; `lost`), `denied` when the OS refuses local network access, and `failed` when the search stops. The search runs only while someone subscribes. Devices paired by code come in the device feed with `pairedByCode: true`.
 
@@ -117,7 +117,7 @@ Save signed .ipa instead works the same way the other direction: `choose-save-fo
 
 ## Errors
 
-Errors cross as serialized `IPAForgeError`s (`toJSON()`) and come back through `IPAForgeError.fromJSON()` with the same code, data and cause chain. `engine.classify(error)` therefore works on the UI side too. The RPC layer adds three codes of its own:
+Errors cross as serialized `SignetError`s (`toJSON()`) and come back through `SignetError.fromJSON()` with the same code, data and cause chain. `engine.classify(error)` therefore works on the UI side too. The RPC layer adds three codes of its own:
 
 | Code | When |
 |---|---|

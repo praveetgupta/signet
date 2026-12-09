@@ -8,10 +8,10 @@ import {
   IPV6_HOP_LIMIT,
   IPV6_VERSION
 } from '@device/infrastructure/tunnel/constants.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const malformed = (message: string) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `tunnel: ${message}`
   })
 

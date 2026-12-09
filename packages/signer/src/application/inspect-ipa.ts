@@ -3,8 +3,8 @@ import {
   compact,
   ErrorCode,
   type FileSource,
-  IPAForgeError,
-  toIPAForgeError
+  SignetError,
+  toSignetError
 } from '@ipaforge/kernel'
 import { embeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
 import { resolveDeps } from '@signer/deps.ts'
@@ -56,7 +56,7 @@ const assertDecrypted = (
     signal?.throwIfAborted()
     if (entry.kind !== 'file' || !isMachO(entry.data)) continue
     if (!isEncryptedMachO(entry.data, limits)) continue
-    throw new IPAForgeError(ErrorCode.EncryptedBinary, {
+    throw new SignetError(ErrorCode.EncryptedBinary, {
       message:
         'binary is FairPlay-encrypted (App Store build); a decrypted IPA is required',
       data: { path }
@@ -108,7 +108,7 @@ export const inspectIpa = async (
     })
     return inspection
   } catch (error) {
-    const failure = toIPAForgeError(error)
+    const failure = toSignetError(error)
     logger.error('inspection failed', { code: failure.code, error: failure })
     throw failure
   }

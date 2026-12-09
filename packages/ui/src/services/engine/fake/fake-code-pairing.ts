@@ -3,7 +3,7 @@
 // with both paired (the Vision Pro off the network, its Developer Mode off), `tv-updated` with the TV refusing its
 // pairing (as after a tvOS update), `pairing-backoff` makes the TV wait after one wrong code, and
 // `pairing-screen-closed` closes its screen while the code is asked.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import { PromptKind, StepLabel } from '@ipaforge/rpc'
 import {
   FAKE_PAIRING_CODE,
@@ -90,7 +90,7 @@ export const createFakeCodePairing = ({
                   // The question is left unanswered: the screen closed under it.
                   code.catch(() => undefined)
                   await wait()
-                  throw new IPAForgeError(ErrorCode.PairingScreenClosed)
+                  throw new SignetError(ErrorCode.PairingScreenClosed)
                 }
                 const typed = await code
                 // The device checks it.
@@ -104,7 +104,7 @@ export const createFakeCodePairing = ({
                 const limit =
                   scenario === 'pairing-backoff' ? 1 : TRIES_BEFORE_BACKOFF
                 if (wrong >= limit)
-                  throw new IPAForgeError(ErrorCode.PairingBackoff, {
+                  throw new SignetError(ErrorCode.PairingBackoff, {
                     data: { seconds: BACKOFF_SECONDS }
                   })
               }

@@ -73,7 +73,7 @@ describe("What's new", () => {
     expect(screen.queryByRole('dialog', dialogTitle)).toBeNull()
   })
 
-  it('goes to every version from the dialog, the one IPAForge runs marked', async () => {
+  it('goes to every version from the dialog, the one Signet runs marked', async () => {
     const user = userEvent.setup()
     const { history } = await renderApp('/install', {
       appVersion: latest,

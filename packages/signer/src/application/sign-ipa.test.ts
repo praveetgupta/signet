@@ -17,7 +17,7 @@ import {
   concatBytes,
   ErrorCode,
   fixedClock,
-  IPAForgeError,
+  SignetError,
   silentLogger,
   toHex
 } from '@ipaforge/kernel'
@@ -192,14 +192,14 @@ describe('signIpa', () => {
     await expect(promise).rejects.toMatchObject({ code: ErrorCode.Aborted })
   })
 
-  it('wraps unreadable input in an IPAForgeError', async () => {
+  it('wraps unreadable input in an SignetError', async () => {
     await expect(
       signIpa(
         bytesFileSource('x.ipa', new Uint8Array(100)),
         { signing: { kind: 'adhoc' } },
         deps
       )
-    ).rejects.toBeInstanceOf(IPAForgeError)
+    ).rejects.toBeInstanceOf(SignetError)
   })
 })
 

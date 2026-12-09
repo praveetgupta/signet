@@ -1,4 +1,4 @@
-// The devices IPAForge knows, so one found on the network can be told apart: each one's UDID and, when known,
+// The devices Signet knows, so one found on the network can be told apart: each one's UDID and, when known,
 // its real Wi-Fi MAC address. Kept in the secret store under one key, as a small JSON list.
 import type { KnownWifiDevice } from '@device/domain/types.ts'
 import { utf8Decode, utf8Encode } from '@ipaforge/kernel'

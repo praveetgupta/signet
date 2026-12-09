@@ -19,7 +19,7 @@ import type {
   TcpConfig,
   TcpStack
 } from '@device/infrastructure/tunnel/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const tcpConfig = (ctx: DeviceContext, tunnelMtu: number): TcpConfig => {
   const { config } = ctx.deps
@@ -35,7 +35,7 @@ const tcpConfig = (ctx: DeviceContext, tunnelMtu: number): TcpConfig => {
 }
 
 const isServiceUnavailable = (error: unknown): boolean =>
-  error instanceof IPAForgeError && error.code === ErrorCode.ServiceUnavailable
+  error instanceof SignetError && error.code === ErrorCode.ServiceUnavailable
 
 /** Starts CoreDeviceProxy; a device that doesn't know it has no tunnel (before iOS 17.4). */
 const startProxy = async (
@@ -46,7 +46,7 @@ const startProxy = async (
     return await startService(CORE_DEVICE_PROXY_SERVICE)
   } catch (error) {
     if (!isServiceUnavailable(error)) throw error
-    throw new IPAForgeError(ErrorCode.TunnelUnavailable, {
+    throw new SignetError(ErrorCode.TunnelUnavailable, {
       message: 'the device has no tunnel service (iOS 17.4 or later is needed)',
       cause: error,
       data: { device: shortUdid(device.udid) }
@@ -72,7 +72,7 @@ const discoverServices = async (
   // Defence in depth: the tunnel came over this device's own session, so it must answer for this device.
   const udid = handshake.properties.UniqueDeviceID
   if (typeof udid === 'string' && udid !== device.udid)
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
       message: 'the tunnel answered for another device',
       data: { device: shortUdid(device.udid) }
     })

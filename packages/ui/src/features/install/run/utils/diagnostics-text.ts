@@ -12,7 +12,7 @@ export const diagnosticsText = ({
   device
 }: DiagnosticsFacts): string =>
   [
-    'IPAForge diagnostics',
+    'Signet diagnostics',
     `version: ${appVersion}`,
     `code: ${code}`,
     `step: ${step}`,

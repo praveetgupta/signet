@@ -13,7 +13,7 @@ type WhatsNewDialogProps = {
   onClose: () => void
 }
 
-/** What's new in the version IPAForge just updated to: the version in a sentence, its highlights, its other changes. */
+/** What's new in the version Signet just updated to: the version in a sentence, its highlights, its other changes. */
 export const WhatsNewDialog = ({ notes, onClose }: WhatsNewDialogProps) => {
   const { t } = useTranslation()
   const navigate = useNavigate()

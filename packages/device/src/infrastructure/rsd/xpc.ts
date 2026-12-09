@@ -20,7 +20,7 @@ import {
   ByteWriter,
   concatBytes,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -30,7 +30,7 @@ const MAX_DEPTH = 64
 const NANOSECONDS_PER_MS = 1_000_000n
 
 const malformed = (message: string, cause?: unknown) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `XPC: ${message}`,
     ...(cause === undefined ? {} : { cause })
   })
@@ -252,7 +252,7 @@ export const decodeXpcBody = (body: Uint8Array): XpcValue => {
     reader.u32le() // version: 5 everywhere so far, and nothing depends on it
     return readObject(reader, 0)
   } catch (error) {
-    if (error instanceof IPAForgeError && error.code !== ErrorCode.Unexpected)
+    if (error instanceof SignetError && error.code !== ErrorCode.Unexpected)
       throw error
     throw malformed('object runs past its message', error)
   }

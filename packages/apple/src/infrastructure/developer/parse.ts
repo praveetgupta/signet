@@ -16,10 +16,10 @@ import { nonEmpty } from '@apple/domain/values.ts'
 import {
   compact,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
-  type PlistValue
+  type PlistValue,
+  SignetError
 } from '@ipaforge/kernel'
 
 const text = z.string()
@@ -101,7 +101,7 @@ const parseList = <S extends z.ZodType, T>(
 
 const required = <T>(value: T | undefined, what: string): T => {
   if (value === undefined)
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: `response has no ${what}`
     })
   return value
@@ -248,7 +248,7 @@ export const toSubmittedCertificate = (
 ): { serialNumber?: string; id?: string } => {
   const request = response.certRequest
   if (!isPlistDict(request))
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: 'no certRequest'
     })
   const serial = request.serialNum ?? request.serialNumber

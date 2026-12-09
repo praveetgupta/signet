@@ -1,4 +1,4 @@
-import type { IPAForgeError } from '@ipaforge/kernel'
+import type { SignetError } from '@ipaforge/kernel'
 import type {
   CodePairedDevice,
   PairableDevice
@@ -29,7 +29,7 @@ export type PairStep =
   | {
       readonly phase: 'failed'
       readonly target: PairableDevice
-      readonly error: IPAForgeError
+      readonly error: SignetError
     }
   | { readonly phase: 'done'; readonly paired: CodePairedDevice }
 

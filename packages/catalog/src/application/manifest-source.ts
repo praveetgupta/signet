@@ -17,7 +17,7 @@ const fetchManifest = async (
   const response = await deps.http.request({
     method: 'GET',
     url: deps.config.manifestUrl,
-    headers: { Accept: 'application/json', 'User-Agent': 'IPAForge' },
+    headers: { Accept: 'application/json', 'User-Agent': 'Signet' },
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout
   })
   const body = await readBody(response, MAX_MANIFEST_BYTES)

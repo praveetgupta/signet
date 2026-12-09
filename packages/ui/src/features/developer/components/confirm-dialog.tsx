@@ -2,7 +2,7 @@ import { Alert, Button, Modal, Spinner } from '@heroui/react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
 
 type ConfirmDialogProps = {
@@ -45,7 +45,7 @@ export const ConfirmDialog = ({
                   <Alert.Indicator />
                   <Alert.Content>
                     <Alert.Title>
-                      {t(errorTitleKey(toIPAForgeError(error).code))}
+                      {t(errorTitleKey(toSignetError(error).code))}
                     </Alert.Title>
                   </Alert.Content>
                 </Alert>

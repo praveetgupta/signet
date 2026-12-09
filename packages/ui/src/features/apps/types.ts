@@ -38,7 +38,7 @@ export type AppView = {
  */
 export type RefreshPlan =
   | { readonly kind: 'kept' }
-  /** Marked by IPAForge elsewhere with nothing to install it from: a new profile only, if its certificate holds. */
+  /** Marked by Signet elsewhere with nothing to install it from: a new profile only, if its certificate holds. */
   | { readonly kind: 'profile' }
   | {
       readonly kind: 'source'

@@ -1,8 +1,8 @@
 import {
   ErrorCode,
-  IPAForgeError,
   type Logger,
   type PlistDict,
+  SignetError,
   serializeXmlPlist
 } from '@ipaforge/kernel'
 import { embeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
@@ -51,7 +51,7 @@ const fail = (
   message: string,
   data: Record<string, unknown>
 ): never => {
-  throw new IPAForgeError(code, { message, data })
+  throw new SignetError(code, { message, data })
 }
 
 const provisionsDevice = (

@@ -1,4 +1,4 @@
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import type { PreloadRow, RowProblem } from '@ui/features/preload/home/types.ts'
 import { errorBodyKey, errorTitleKey } from '@ui/i18n/required-keys.ts'
 import type { InstallPlan } from '@ui/services/engine/types.ts'
@@ -47,7 +47,7 @@ export const rowOf = (
     return { item, status: 'problem', problem: REFUSALS[item.refused] }
   if (!canPlan) return { item, status: 'waiting' }
   if (plan.error) {
-    const { code } = toIPAForgeError(plan.error)
+    const { code } = toSignetError(plan.error)
 
     return {
       item,

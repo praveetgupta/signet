@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "IPAForge"
+    "name": "Signet"
   },
   "shell": {
     "skipToContent": "跳到主要內容",
@@ -66,7 +66,7 @@
     },
     "signInNeeded": {
       "title": "您的 Apple ID 需要重新登入",
-      "body": "{appleId} 已儲存的工作階段已過期。您仍可繼續安裝：屆時 IPAForge 會詢問密碼。"
+      "body": "{appleId} 已儲存的工作階段已過期。您仍可繼續安裝：屆時 Signet 會詢問密碼。"
     },
     "blocked": {
       "title": "Apple 已在 {device} 上封鎖 {appleId}",
@@ -112,7 +112,7 @@
       "certificateNew": "將建立新的憑證",
       "certificatesOnTeam": "{count, plural, =0 {團隊尚無憑證} other {團隊中有 # 個}}",
       "team": "團隊",
-      "certificateNewWhy": "IPAForge 在此團隊中尚無自己的憑證。{count, plural, =0 {} other {團隊中已有的 # 個憑證屬於其他工具，私密金鑰由該工具保管。}}"
+      "certificateNewWhy": "Signet 在此團隊中尚無自己的憑證。{count, plural, =0 {} other {團隊中已有的 # 個憑證屬於其他工具，私密金鑰由該工具保管。}}"
     },
     "readiness": {
       "noDevice": "請先連接裝置。",
@@ -176,11 +176,11 @@
       },
       "wifi": {
         "title": "此裝置透過 Wi-Fi 連線",
-        "body": "大型 App 使用傳輸線安裝會快得多。透過 Wi-Fi 時，IPAForge 會壓縮後再傳送以節省時間。"
+        "body": "大型 App 使用傳輸線安裝會快得多。透過 Wi-Fi 時，Signet 會壓縮後再傳送以節省時間。"
       },
       "unsupportedPrompt": {
         "title": "此步驟需要您回答",
-        "body": "IPAForge 需要您回答一個此版本無法顯示的問題。請取消安裝並更新 IPAForge。"
+        "body": "Signet 需要您回答一個此版本無法顯示的問題。請取消安裝並更新 Signet。"
       },
       "backToInstall": "返回「安裝」",
       "report": {
@@ -261,15 +261,15 @@
     "language": {
       "title": "語言",
       "system": "系統（{language}）",
-      "hint": "除非您在此選擇語言，否則 IPAForge 會跟隨系統語言。",
+      "hint": "除非您在此選擇語言，否則 Signet 會跟隨系統語言。",
       "draft": "草稿"
     },
     "anisette": {
       "title": "Anisette 伺服器",
-      "hint": "登入 Apple 需要 anisette 伺服器，它會告訴 Apple 是哪台電腦在登入。IPAForge 會自動使用可用的伺服器；若您偏好特定伺服器，可在此選擇，或新增自己的伺服器。",
+      "hint": "登入 Apple 需要 anisette 伺服器，它會告訴 Apple 是哪台電腦在登入。Signet 會自動使用可用的伺服器；若您偏好特定伺服器，可在此選擇，或新增自己的伺服器。",
       "add": "新增伺服器",
       "loading": "正在載入伺服器…",
-      "modeLabel": "IPAForge 如何挑選伺服器",
+      "modeLabel": "Signet 如何挑選伺服器",
       "mode": {
         "automatic": "自動",
         "chosen": "自選伺服器"
@@ -277,9 +277,9 @@
       "modeHint": {
         "automatic": "依此順序嘗試各伺服器，失敗時換下一個。",
         "chosen": "一律使用 {name}。",
-        "none": "請選擇 IPAForge 一律使用的伺服器。"
+        "none": "請選擇 Signet 一律使用的伺服器。"
       },
-      "noneChosen": "尚未選擇伺服器：在您選擇之前，IPAForge 會自行挑選。",
+      "noneChosen": "尚未選擇伺服器：在您選擇之前，Signet 會自行挑選。",
       "chosenDown": "{name} 沒有回應。在它恢復、或您選擇其他伺服器、或切換為自動之前，無法登入。",
       "count": "{count, plural, other {# 個伺服器}}",
       "sources": "{custom, plural, =0 {} other {您新增了 # 個，}}{list} 個來自 SideStore 的清單，{backup} 個作為備援 ·",
@@ -368,7 +368,7 @@
     "device": {
       "locked": {
         "title": "請解鎖您的裝置",
-        "body": "裝置已鎖定，IPAForge 無法與它通訊。請解鎖並保持解鎖，直到安裝完成。"
+        "body": "裝置已鎖定，Signet 無法與它通訊。請解鎖並保持解鎖，直到安裝完成。"
       },
       "developer_mode_off": {
         "title": "開發者模式已關閉",
@@ -380,7 +380,7 @@
       },
       "usbmuxd_unavailable": {
         "title": "裝置支援服務未執行",
-        "body": "IPAForge 無法連上與 iPhone、iPad 通訊的系統服務。請安裝或啟動它，然後再試一次。"
+        "body": "Signet 無法連上與 iPhone、iPad 通訊的系統服務。請安裝或啟動它，然後再試一次。"
       },
       "not_found": {
         "title": "找不到裝置",
@@ -404,11 +404,11 @@
       },
       "service_unavailable": {
         "title": "裝置服務未啟動",
-        "body": "裝置拒絕啟動 IPAForge 所需的服務。請解鎖裝置、重新連接後再試一次。"
+        "body": "裝置拒絕啟動 Signet 所需的服務。請解鎖裝置、重新連接後再試一次。"
       },
       "protocol_error": {
         "title": "裝置傳回非預期的回應",
-        "body": "裝置傳來 IPAForge 無法理解的內容。請重新連接；若再次發生，請更新 IPAForge 或回報問題。"
+        "body": "裝置傳來 Signet 無法理解的內容。請重新連接；若再次發生，請更新 Signet 或回報問題。"
       },
       "install_failed": {
         "title": "安裝失敗",
@@ -447,12 +447,12 @@
         "body": "請使用 App 的 Documents 或 Library 中、以 .plist 或 .mobiledevicepairing 結尾的路徑。"
       },
       "local_network_denied": {
-        "title": "IPAForge 無法在您的網路上尋找裝置",
-        "body": "macOS 尚未允許 IPAForge 尋找區域網路上的裝置，因此無法透過 Wi-Fi 連上 iPhone。以傳輸線連接的裝置仍可使用。"
+        "title": "Signet 無法在您的網路上尋找裝置",
+        "body": "macOS 尚未允許 Signet 尋找區域網路上的裝置，因此無法透過 Wi-Fi 連上 iPhone。以傳輸線連接的裝置仍可使用。"
       },
       "tunnel_unavailable": {
         "title": "裝置的通道未開啟",
-        "body": "IPAForge 無法開啟 iOS 17.4 以上版本透過傳輸線提供的安全通道。請確認裝置執行 iOS 17.4 或更新版本，重新連接後再試一次。"
+        "body": "Signet 無法開啟 iOS 17.4 以上版本透過傳輸線提供的安全通道。請確認裝置執行 iOS 17.4 或更新版本，重新連接後再試一次。"
       },
       "pairing_code_wrong": {
         "title": "代碼不符",
@@ -518,7 +518,7 @@
       },
       "two_factor_unsupported": {
         "title": "不支援此登入方式",
-        "body": "此 Apple ID 使用 IPAForge 尚無法處理的雙重認證方式，例如安全金鑰。請改用其他 Apple ID。"
+        "body": "此 Apple ID 使用 Signet 尚無法處理的雙重認證方式，例如安全金鑰。請改用其他 Apple ID。"
       },
       "sms_unavailable": {
         "title": "無法使用簡訊接收驗證碼",
@@ -530,7 +530,7 @@
       },
       "protocol_error": {
         "title": "Apple 傳回非預期的回應",
-        "body": "Apple 傳來 IPAForge 無法理解的內容。請更新 IPAForge；若持續發生，請回報問題。"
+        "body": "Apple 傳來 Signet 無法理解的內容。請更新 Signet；若持續發生，請回報問題。"
       },
       "session_expired": {
         "title": "您的工作階段已過期",
@@ -538,7 +538,7 @@
       },
       "account_not_found": {
         "title": "找不到 Apple ID",
-        "body": "IPAForge 沒有此 Apple ID 儲存的工作階段。請重新登入。"
+        "body": "Signet 沒有此 Apple ID 儲存的工作階段。請重新登入。"
       },
       "not_eligible": {
         "title": "此 Apple ID 無法用於開發",
@@ -566,7 +566,7 @@
       },
       "invalid_app_id_name": {
         "title": "Apple 拒絕了 App ID 名稱",
-        "body": "Apple 不接受 IPAForge 為 App ID 選的名稱。請更新 IPAForge，或回報問題。"
+        "body": "Apple 不接受 Signet 為 App ID 選的名稱。請更新 Signet，或回報問題。"
       },
       "certificate_not_revocable": {
         "title": "無法在此撤銷此憑證",
@@ -596,11 +596,11 @@
     "catalog": {
       "source_gone": {
         "title": "此版本已無法取得",
-        "body": "此 App 的下載來源已消失。請選擇其他通道、匯入 IPA，或更新 IPAForge。"
+        "body": "此 App 的下載來源已消失。請選擇其他通道、匯入 IPA，或更新 Signet。"
       },
       "unavailable": {
         "title": "無法載入 App 清單",
-        "body": "IPAForge 無法取得 App 清單。請檢查網路後再試一次。"
+        "body": "Signet 無法取得 App 清單。請檢查網路後再試一次。"
       },
       "download_failed": {
         "title": "下載失敗",
@@ -612,7 +612,7 @@
       },
       "checksum_missing": {
         "title": "無法驗證下載內容",
-        "body": "此版本沒有檢查碼，IPAForge 無法驗證。請選擇其他通道，或自行匯入 IPA。"
+        "body": "此版本沒有檢查碼，Signet 無法驗證。請選擇其他通道，或自行匯入 IPA。"
       },
       "rate_limited": {
         "title": "對 GitHub 的要求次數過多",
@@ -640,7 +640,7 @@
     "net": {
       "offline": {
         "title": "您目前離線",
-        "body": "IPAForge 無法連上網際網路。請檢查網路連線後再試一次。"
+        "body": "Signet 無法連上網際網路。請檢查網路連線後再試一次。"
       }
     },
     "signer": {
@@ -674,15 +674,15 @@
       },
       "zip_slip": {
         "title": "此 IPA 不安全",
-        "body": "此 IPA 試圖將檔案寫到自己的資料夾之外，因此 IPAForge 拒絕了它。請選擇其他 IPA。"
+        "body": "此 IPA 試圖將檔案寫到自己的資料夾之外，因此 Signet 拒絕了它。請選擇其他 IPA。"
       },
       "invalid_certificate": {
         "title": "憑證無效",
-        "body": "無法使用此簽署憑證。請撤銷它讓 IPAForge 建立新的，然後再試一次。"
+        "body": "無法使用此簽署憑證。請撤銷它讓 Signet 建立新的，然後再試一次。"
       },
       "unknown_issuer": {
         "title": "未知的憑證簽發者",
-        "body": "IPAForge 無法辨識此憑證的簽發者。請更新 IPAForge 並檢查網路。"
+        "body": "Signet 無法辨識此憑證的簽發者。請更新 Signet 並檢查網路。"
       },
       "invalid_bundle": {
         "title": "App 套件無效",
@@ -728,7 +728,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "無法共用此憑證",
-        "body": "此憑證缺少 SideStore 開啟它所需的資料。請撤銷它讓 IPAForge 建立新的，然後再試一次。"
+        "body": "此憑證缺少 SideStore 開啟它所需的資料。請撤銷它讓 Signet 建立新的，然後再試一次。"
       },
       "team_required": {
         "title": "選擇團隊",
@@ -736,7 +736,7 @@
       },
       "kept_ipa_missing": {
         "title": "無法在此更新此 App",
-        "body": "IPAForge 並未將它安裝到此裝置上，或其保留的副本已不存在。請在「預載」中加入其 .ipa 以重新安裝。"
+        "body": "Signet 並未將它安裝到此裝置上，或其保留的副本已不存在。請在「預載」中加入其 .ipa 以重新安裝。"
       },
       "wrong_app": {
         "title": "此連結提供的是不同的 App",
@@ -748,7 +748,7 @@
       },
       "pairing_app_not_found": {
         "title": "裝置上沒有該 App",
-        "body": "它已被移除，或已不是 IPAForge 安裝的 App。請關閉「配對檔案」後再重新開啟。"
+        "body": "它已被移除，或已不是 Signet 安裝的 App。請關閉「配對檔案」後再重新開啟。"
       },
       "certificate_not_stored": {
         "title": "此電腦上尚無憑證",
@@ -758,15 +758,15 @@
     "rpc": {
       "invalid_message": {
         "title": "內部通訊錯誤",
-        "body": "IPAForge 的各部分無法互相理解。請更新 IPAForge，或回報問題。"
+        "body": "Signet 的各部分無法互相理解。請更新 Signet，或回報問題。"
       },
       "disconnected": {
         "title": "與引擎失去連線",
-        "body": "IPAForge 的引擎沒有回應。請再試一次；若持續發生，請回報問題。"
+        "body": "Signet 的引擎沒有回應。請再試一次；若持續發生，請回報問題。"
       },
       "timeout": {
         "title": "引擎沒有回應",
-        "body": "IPAForge 的引擎回應逾時。請再試一次；若持續發生，請回報問題。"
+        "body": "Signet 的引擎回應逾時。請再試一次；若持續發生，請回報問題。"
       }
     },
     "internal": {
@@ -810,7 +810,7 @@
     "choose-another-ipa": "選擇其他 IPA",
     "choose-another-channel": "選擇其他通道",
     "import-ipa": "匯入 IPA",
-    "update-ipaforge": "更新 IPAForge",
+    "update-ipaforge": "更新 Signet",
     "report-issue": "回報問題",
     "or": "或",
     "switchAccount": {
@@ -883,7 +883,7 @@
         "how": "請在裝置的「設定 › Face ID 與密碼」中設定密碼，然後再試一次。"
       },
       "installDeviceSupport": {
-        "how": "在 Windows 上，請從 Microsoft Store 安裝 Apple 裝置（或 iTunes），然後重新啟動 IPAForge。"
+        "how": "在 Windows 上，請從 Microsoft Store 安裝 Apple 裝置（或 iTunes），然後重新啟動 Signet。"
       },
       "reinstallApp": {
         "how": "請從裝置上刪除該 App，然後再試一次。"
@@ -901,7 +901,7 @@
         "button": "開啟 anisette 伺服器"
       },
       "allowLocalNetwork": {
-        "how": "開啟「系統設定 › 隱私權與安全性 › 區域網路」，開啟 IPAForge，然後再試一次。或改用傳輸線連接裝置。"
+        "how": "開啟「系統設定 › 隱私權與安全性 › 區域網路」，開啟 Signet，然後再試一次。或改用傳輸線連接裝置。"
       }
     },
     "reportHint": "會開啟填入診斷資訊的新 GitHub issue。在您提交之前不會傳送任何內容。",
@@ -1010,7 +1010,7 @@
     "forget": {
       "action": "移除…",
       "title": "要移除 {name} 嗎？",
-      "body": "IPAForge 會移除此電腦的配對。裝置上已有的 App 會保留。若要再次使用，請重新配對。",
+      "body": "Signet 會移除此電腦的配對。裝置上已有的 App 會保留。若要再次使用，請重新配對。",
       "confirm": "移除"
     }
   },
@@ -1052,15 +1052,15 @@
     "suggested": "建議",
     "team": {
       "title": "哪個團隊要簽署此 App？",
-      "body": "此 Apple ID 屬於多個團隊。IPAForge 會為此 Apple ID 記住您的選擇。",
+      "body": "此 Apple ID 屬於多個團隊。Signet 會為此 Apple ID 記住您的選擇。",
       "free": "免費：App 7 天後過期，每台裝置 3 個 App",
       "paid": "付費：App 有效一年，無 App 數量上限",
       "checking": "正在使用此團隊…"
     },
     "revoke": {
       "title": "要撤銷憑證嗎？",
-      "body": "此團隊的開發憑證已達上限，因此 IPAForge 需要撤銷一個才能建立自己的憑證。以被撤銷憑證簽署的 App 將無法再更新。",
-      "ipaforge": "由另一台電腦上的 IPAForge 建立",
+      "body": "此團隊的開發憑證已達上限，因此 Signet 需要撤銷一個才能建立自己的憑證。以被撤銷憑證簽署的 App 將無法再更新。",
+      "ipaforge": "由另一台電腦上的 Signet 建立",
       "sidestore": "由 SideStore 建立",
       "machine": "建立於「{machine}」（通常是 Xcode）",
       "unknown": "由未知的工具建立",
@@ -1102,7 +1102,7 @@
   },
   "signIn": {
     "title": "新增 Apple ID",
-    "body": "IPAForge 以它來簽署 App。您的密碼只會傳給 Apple。",
+    "body": "Signet 以它來簽署 App。您的密碼只會傳給 Apple。",
     "appleId": "Apple ID",
     "password": "密碼",
     "submit": "登入",
@@ -1113,20 +1113,20 @@
       "close": "完成"
     },
     "rememberPassword": "將我的密碼儲存在系統鑰匙圈",
-    "rememberPasswordHint": "讓 IPAForge 能在工作階段過期時自行重新登入。",
+    "rememberPasswordHint": "讓 Signet 能在工作階段過期時自行重新登入。",
     "resuming": {
       "title": "正在重新登入",
-      "body": "正在使用 IPAForge 儲存的資料登入 {appleId}…",
+      "body": "正在使用 Signet 儲存的資料登入 {appleId}…",
       "cancel": "取消"
     }
   },
   "accounts": {
-    "description": "IPAForge 用來簽署 App 的 Apple ID。使用中的 Apple ID 會顯示在頂端列。",
+    "description": "Signet 用來簽署 App 的 Apple ID。使用中的 Apple ID 會顯示在頂端列。",
     "list": "已儲存的 Apple ID",
     "empty": "尚無 Apple ID。請新增一個以安裝 SideStore。",
     "notSaved": {
       "title": "Apple ID 未被儲存",
-      "body": "IPAForge 無法使用系統鑰匙圈（存取可能已被拒絕），因此您的 Apple ID 只會保留到結束為止。若要儲存，請重新開啟 IPAForge，並在詢問時允許存取鑰匙圈。"
+      "body": "Signet 無法使用系統鑰匙圈（存取可能已被拒絕），因此您的 Apple ID 只會保留到結束為止。若要儲存，請重新開啟 Signet，並在詢問時允許存取鑰匙圈。"
     },
     "freeTeam": "{name}（免費）",
     "withState": "{line} · {state}",
@@ -1143,13 +1143,13 @@
     "signOut": {
       "action": "登出",
       "title": "要登出 {appleId} 嗎？",
-      "forgets": "IPAForge 會忘記此 Apple ID、其工作階段與已儲存的密碼。",
+      "forgets": "Signet 會忘記此 Apple ID、其工作階段與已儲存的密碼。",
       "keeps": "其簽署憑證會留在此電腦上，因此重新登入時會重複使用。已安裝的 App 在過期前仍可繼續使用。",
       "confirm": "登出"
     }
   },
   "apps": {
-    "description": "IPAForge 安裝在此裝置上的 App。「更新」會在 App 過期前重新簽署，並保留其資料。",
+    "description": "Signet 安裝在此裝置上的 App。「更新」會在 App 過期前重新簽署，並保留其資料。",
     "refreshAll": "{count, plural, =0 {全部更新} other {全部更新（#）}}",
     "updateAll": "{count, plural, other {全部升級（#）}}",
     "refresh": "更新",
@@ -1158,7 +1158,7 @@
     "removeApp": "移除 {name}",
     "updateTo": "升級至：{version}",
     "from": "來自 {source}",
-    "needsIpa": "由 IPAForge 從另一台電腦上的 .ipa 安裝。請先在「預載」中加入該 .ipa，才能在此更新。",
+    "needsIpa": "由 Signet 從另一台電腦上的 .ipa 安裝。請先在「預載」中加入該 .ipa，才能在此更新。",
     "thisDevice": "此裝置",
     "badge": "{count, plural, other {# 個 App 即將需要更新}}",
     "expiry": {
@@ -1199,22 +1199,22 @@
       "autoOff": "關閉"
     },
     "list": {
-      "title": "由 IPAForge 安裝",
+      "title": "由 Signet 安裝",
       "count": "{count, plural, other {# 個 App · 最快到期的在前}}",
       "empty": "尚無 App。安裝 SideStore 或預載 App 後，就會顯示在這裡。"
     },
     "others": {
-      "title": "尚未由 IPAForge 保管",
-      "hint": "在此版 IPAForge 之前安裝，或由其他工具安裝",
-      "found": "在 {source} 中找到。「更新」會從那裡安裝它並保留其資料，之後 IPAForge 會持續為它更新。",
-      "foundMany": "在 {source} 與{count, plural, other {其他 # 個來源}}中找到。「更新」會從下方選定的來源安裝它並保留其資料，之後 IPAForge 會持續為它更新。",
+      "title": "尚未由 Signet 保管",
+      "hint": "在此版 Signet 之前安裝，或由其他工具安裝",
+      "found": "在 {source} 中找到。「更新」會從那裡安裝它並保留其資料，之後 Signet 會持續為它更新。",
+      "foundMany": "在 {source} 與{count, plural, other {其他 # 個來源}}中找到。「更新」會從下方選定的來源安裝它並保留其資料，之後 Signet 會持續為它更新。",
       "pickSource": "從此處安裝",
       "choice": "{source} · {version}",
-      "how": "請先在「預載」中加入其 .ipa，之後 IPAForge 會持續為它更新。"
+      "how": "請先在「預載」中加入其 .ipa，之後 Signet 會持續為它更新。"
     },
     "auto": {
       "title": "自動更新 App",
-      "body": "在 IPAForge 開啟且裝置已連接時，App 會在過期前自動更新。",
+      "body": "在 Signet 開啟且裝置已連接時，App 會在過期前自動更新。",
       "toggle": "自動更新",
       "when": "在 App 剩餘以下時間時更新",
       "days": "{count, plural, other {剩 # 天}}"
@@ -1228,7 +1228,7 @@
       "title": "配對檔案",
       "hint": "配對檔案可讓 App 自行連上您的裝置，以更新與安裝 App。持有它的人都能使用該裝置，因此只有在 App 的說明要求時，才提供給您自己的 App。",
       "reading": "正在讀取配對檔案…",
-      "empty": "此裝置上沒有需要配對的 App，也沒有由 IPAForge 安裝的 App。",
+      "empty": "此裝置上沒有需要配對的 App，也沒有由 Signet 安裝的 App。",
       "classic": {
         "thisComputer": "配對：此電腦的",
         "otherComputer": "配對：另一台電腦的",
@@ -1257,14 +1257,14 @@
       "newRemote": "新的遠端配對",
       "done": "完成",
       "addTitle": "為 {name} 加入配對檔案",
-      "addBody": "IPAForge 會將此電腦的配對檔案寫入 App 在您裝置上的資料夾。持有它的人都能使用該裝置：只加入您信任的 App。",
+      "addBody": "Signet 會將此電腦的配對檔案寫入 App 在您裝置上的資料夾。持有它的人都能使用該裝置：只加入您信任的 App。",
       "pathLabel": "App 內的路徑",
-      "pathHint": "請見 App 的說明；通常在 Documents 中。IPAForge 會為此 App 記住它。",
+      "pathHint": "請見 App 的說明；通常在 Documents 中。Signet 會為此 App 記住它。",
       "pathInvalid": "請使用 Documents 或 Library 中、以 .plist 或 .mobiledevicepairing 結尾的路徑。",
       "removeTitle": "要移除 {name} 的配對檔案嗎？",
       "removeBody": "在再次放置配對檔案之前，它無法自行連上您的裝置（更新、安裝）。",
       "newRemoteTitle": "要建立新的遠端配對嗎？",
-      "newRemoteBody": "IPAForge 會與您的裝置建立新的遠端配對，並放入 SideStore。裝置可能會詢問您是否信任此電腦。舊的遠端配對將失效。",
+      "newRemoteBody": "Signet 會與您的裝置建立新的遠端配對，並放入 SideStore。裝置可能會詢問您是否信任此電腦。舊的遠端配對將失效。",
       "newRemoteConfirm": "建立新的",
       "newRemoteWaiting": "若您的裝置詢問，請點一下「信任」並輸入其密碼。",
       "tag": "沒有配對檔案",
@@ -1274,7 +1274,7 @@
   },
   "logs": {
     "title": "記錄",
-    "lede": "IPAForge 做了什麼，逐行記錄。隨處皆可開啟，只要按",
+    "lede": "Signet 做了什麼，逐行記錄。隨處皆可開啟，只要按",
     "shortcut": {
       "control": "Ctrl+",
       "command": "⌘",
@@ -1343,7 +1343,7 @@
     "empty": {
       "none": {
         "title": "尚無記錄",
-        "body": "IPAForge 運作時，這裡會出現記錄：連接裝置、登入、安裝。"
+        "body": "Signet 運作時，這裡會出現記錄：連接裝置、登入、安裝。"
       },
       "noMatch": {
         "title": "沒有相符的行",
@@ -1427,7 +1427,7 @@
       "from": "來源",
       "builtin": "內建 · 受信任",
       "added": "您新增的來源",
-      "untrusted": "來自您新增的來源：IPAForge 不會審查其中的 App。",
+      "untrusted": "來自您新增的來源：Signet 不會審查其中的 App。",
       "add": "加入清單",
       "inList": "已在清單中",
       "close": "關閉",
@@ -1435,13 +1435,13 @@
       "noReleases": "目前無法讀取其版本。請檢查連線後再重新開啟。"
     },
     "sources": {
-      "description": "「瀏覽 App」尋找 App 的來源。內建來源由 IPAForge 維護；其他來源可用連結新增（AltStore 格式）。",
+      "description": "「瀏覽 App」尋找 App 的來源。內建來源由 Signet 維護；其他來源可用連結新增（AltStore 格式）。",
       "add": "新增來源…",
       "refreshAll": "全部更新",
       "list": "來源",
       "builtin": "內建 · 受信任",
       "added": "由您新增",
-      "catalogName": "IPAForge 目錄",
+      "catalogName": "Signet 目錄",
       "apps": "{count, plural, other {# 個 App}}",
       "updated": "已於 {when}更新",
       "notRead": "尚未讀取",
@@ -1454,7 +1454,7 @@
       "remove": "移除 {name}",
       "on": "開",
       "off": "關",
-      "note": "IPAForge 不會審查您新增之來源中的 App。請只新增您信任的來源。",
+      "note": "Signet 不會審查您新增之來源中的 App。請只新增您信任的來源。",
       "refreshOne": "更新",
       "removeOne": "移除"
     },
@@ -1466,12 +1466,12 @@
       "check": "檢查",
       "checking": "正在檢查來源…",
       "notLink": "請輸入以 https:// 開頭的連結",
-      "notHttps": "請使用 https:// 連結：IPAForge 只會透過安全連線讀取來源。",
+      "notHttps": "請使用 https:// 連結：Signet 只會透過安全連線讀取來源。",
       "previewTitle": "要新增此來源嗎？",
       "includes": "{count, plural, other {# 個 App，包括：}}",
       "skipped": "{count, plural, other {另有 # 個未列出：其下載不是 .ipa。}}",
       "warningTitle": "請只新增您信任的來源",
-      "warningBody": "IPAForge 不會審查您新增之來源中的 App。每個 App 在安裝前仍會經過檢查。",
+      "warningBody": "Signet 不會審查您新增之來源中的 App。每個 App 在安裝前仍會經過檢查。",
       "back": "返回",
       "confirm": "新增來源"
     },
@@ -1503,7 +1503,7 @@
     },
     "problem": {
       "notIpa": "只能安裝 .ipa 檔案。",
-      "unreadable": "IPAForge 無法讀取此檔案。請改用「選擇檔案…」新增。",
+      "unreadable": "Signet 無法讀取此檔案。請改用「選擇檔案…」新增。",
       "needsIos": "需要 iOS {needs}；此裝置為 iOS {has}。"
     },
     "summary": {
@@ -1523,7 +1523,7 @@
     },
     "link": {
       "title": "從連結新增",
-      "body": "指向 .ipa 檔案的直接連結。IPAForge 會下載它，然後像其他 App 一樣檢查。",
+      "body": "指向 .ipa 檔案的直接連結。Signet 會下載它，然後像其他 App 一樣檢查。",
       "label": "連結",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "新增",
@@ -1548,7 +1548,7 @@
       "refresh": {
         "profile": "僅新增描述檔，不重新安裝任何項目",
         "certificate": "已重新安裝：簽署它的憑證已失效",
-        "unmarked": "已重新安裝：IPAForge 無法判斷是哪個憑證簽署的",
+        "unmarked": "已重新安裝：Signet 無法判斷是哪個憑證簽署的",
         "appId": "已重新安裝：Apple 在其過期後移除了它的 App ID",
         "sidestore": "已重新安裝並保留其資料，因此 SideStore 本身會顯示新的日期"
       },
@@ -1568,7 +1568,7 @@
   },
   "repair": {
     "title": "修復 SideStore",
-    "description": "IPAForge 會檢查 {device} 上的 SideStore，並修正讓它無法自行更新您 App 的問題。",
+    "description": "Signet 會檢查 {device} 上的 SideStore，並修正讓它無法自行更新您 App 的問題。",
     "checkAgain": "再次檢查",
     "checking": "正在檢查 SideStore…",
     "checks": "檢查項目",
@@ -1619,7 +1619,7 @@
       "ok": "在 Apple 端仍然有效。",
       "revoked": "它已被撤銷或已過期。SideStore 在下次啟動時將無法開啟。",
       "revokedTag": "已撤銷",
-      "unknown": "由其他工具安裝，因此 IPAForge 看不出是哪個憑證簽署的。修復可重新安裝它以確保無誤。"
+      "unknown": "由其他工具安裝，因此 Signet 看不出是哪個憑證簽署的。修復可重新安裝它以確保無誤。"
     },
     "own": {
       "title": "SideStore 可以自行簽署 App",
@@ -1638,7 +1638,7 @@
       "otherTag": "另一台電腦"
     },
     "manual": {
-      "title": "在您的 iPhone 上 · IPAForge 無法檢查這些項目",
+      "title": "在您的 iPhone 上 · Signet 無法檢查這些項目",
       "tag": "請自行檢查",
       "vpn": {
         "title": "更新時 SideStore 的 VPN 已開啟",
@@ -1652,7 +1652,7 @@
     "plan": {
       "title": "修復將會",
       "reinstall": "重新安裝 SideStore",
-      "reinstallBody": "從 IPAForge 目錄安裝，以有效的憑證簽署，並將該憑證一併放入。其資料與您的 App 會保留。",
+      "reinstallBody": "從 Signet 目錄安裝，以有效的憑證簽署，並將該憑證一併放入。其資料與您的 App 會保留。",
       "profile": "給 SideStore 新的描述檔",
       "profileBody": "不會重新安裝任何項目。",
       "pairing": "放置此電腦的配對檔案",
@@ -1696,7 +1696,7 @@
       "missingTag": "缺少",
       "rejected": "{device} 不再接受它（其信任已被重設）。放置此電腦的配對檔案會建立新的。",
       "rejectedTag": "未被接受",
-      "other": "它是另一台電腦的，因此 IPAForge 無法檢查。放置此電腦的配對檔案會取代它。",
+      "other": "它是另一台電腦的，因此 Signet 無法檢查。放置此電腦的配對檔案會取代它。",
       "otherTag": "另一台電腦",
       "notNeeded": "iOS 17.4 以下不需要。",
       "notNeededTag": "不需要"
@@ -1709,7 +1709,7 @@
     "sourceTitle": "將 {name} 加入 SideStore",
     "sourceBody": "SideStore 也會顯示其 App，並在 iPhone 上保持更新。SideStore 同樣不審查來源中的 App：請只新增您信任的來源。",
     "installTitle": "用 SideStore 安裝 {name}",
-    "installBody": "SideStore 會下載 {name} {version}，以您的 Apple ID 簽署，並自行安裝到 iPhone 上。使用免費的 Apple ID 時，它會計入 3 個 App 的上限。IPAForge 更新後，它會顯示在「App」中。",
+    "installBody": "SideStore 會下載 {name} {version}，以您的 Apple ID 簽署，並自行安裝到 iPhone 上。使用免費的 Apple ID 時，它會計入 3 個 App 的上限。Signet 更新後，它會顯示在「App」中。",
     "qrLabel": "下方連結的 QR 碼",
     "steps": {
       "camera": "在 {device} 上開啟相機並對準此代碼。",
@@ -1753,7 +1753,7 @@
       "title": "解鎖它",
       "locked": "已鎖定",
       "unlocked": "已解鎖",
-      "how": "IPAForge 安裝期間請保持解鎖。"
+      "how": "Signet 安裝期間請保持解鎖。"
     },
     "trust": {
       "title": "信任此電腦",
@@ -1810,20 +1810,20 @@
   },
   "updates": {
     "screen": {
-      "label": "正在更新 IPAForge"
+      "label": "正在更新 Signet"
     },
     "checking": {
       "title": "正在檢查更新…"
     },
     "downloading": {
-      "title": "正在更新 IPAForge",
-      "body": "版本 {version} 已推出。現在開始下載並安裝，完成後 IPAForge 會自動重新開啟。",
+      "title": "正在更新 Signet",
+      "body": "版本 {version} 已推出。現在開始下載並安裝，完成後 Signet 會自動重新開啟。",
       "starting": "正在開始下載…",
       "percent": "{fraction, number, percent}"
     },
     "installing": {
       "title": "正在安裝 {version}…",
-      "body": "IPAForge 即將重新開啟。"
+      "body": "Signet 即將重新開啟。"
     },
     "failed": {
       "title": "更新未完成",
@@ -1833,15 +1833,15 @@
       "skip": "暫時使用此版本"
     },
     "manual": {
-      "title": "IPAForge {version} 已推出",
+      "title": "Signet {version} 已推出",
       "body": "此副本是從{package, select, msi {.msi 安裝程式} deb {.deb 套件} rpm {.rpm 套件} other {套件}}安裝的，無法自行更新。請下載新版本並直接覆蓋安裝：您的 Apple ID、App 與設定都會保留。",
       "download": "下載 {version}",
       "later": "稍後"
     },
     "nativeBuild": {
       "title": "這是 Intel 版本",
-      "body": "您的 Mac 採用 Apple 晶片，因此此副本的 IPAForge 是透過 Rosetta 執行，一切都會比較慢。請下載 Apple 晶片版本並直接覆蓋安裝；您的 Apple ID、裝置與 App 都會保留。",
-      "file": "IPAForge-…-mac-arm64.dmg",
+      "body": "您的 Mac 採用 Apple 晶片，因此此副本的 Signet 是透過 Rosetta 執行，一切都會比較慢。請下載 Apple 晶片版本並直接覆蓋安裝；您的 Apple ID、裝置與 App 都會保留。",
+      "file": "Signet-…-mac-arm64.dmg",
       "later": "稍後",
       "download": "下載 Apple 晶片版本"
     }
@@ -1857,13 +1857,13 @@
       "removed": "移除"
     },
     "dialog": {
-      "title": "IPAForge 的新功能",
+      "title": "Signet 的新功能",
       "everyVersion": "所有版本",
       "close": "知道了"
     },
     "page": {
       "title": "新功能",
-      "lede": "IPAForge 的所有變更，最新的在前。",
+      "lede": "Signet 的所有變更，最新的在前。",
       "current": "此版本",
       "release": "GitHub 上的發行版本"
     }
@@ -1897,8 +1897,8 @@
       "usedFree": "已使用 {count}／{max}（免費團隊最多可持有 {max} 個）",
       "usedPaid": "{count, plural, other {# 個憑證}}",
       "maker": {
-        "thisComputer": "此電腦上的 IPAForge",
-        "ipaforge": "另一台電腦上的 IPAForge",
+        "thisComputer": "此電腦上的 Signet",
+        "ipaforge": "另一台電腦上的 Signet",
         "sidestore": "SideStore",
         "machine": "「{machine}」（通常是 Xcode）",
         "unknown": "未知的工具"
@@ -1908,7 +1908,7 @@
       "signsNothing": "未簽署 {device} 上的任何項目",
       "revoke": "撤銷",
       "revokeOne": "撤銷 {name}",
-      "empty": "團隊尚無憑證。IPAForge 會在第一次安裝時建立一個。",
+      "empty": "團隊尚無憑證。Signet 會在第一次安裝時建立一個。",
       "import": "匯入 .p12…",
       "export": "匯出 .p12"
     },
@@ -1917,7 +1917,7 @@
       "apps": "在重新簽署之前，這些項目將無法在 {device} 上開啟（「App」中的「更新」可以做到）：",
       "none": "{device} 上沒有以它簽署的項目。",
       "noDevice": "請連接您的裝置，以查看此憑證簽署了其中哪些 App。",
-      "thisComputer": "IPAForge 會在下次安裝或更新時建立新的憑證。",
+      "thisComputer": "Signet 會在下次安裝或更新時建立新的憑證。",
       "sidestore": "SideStore 為了自行更新而建立了它：下次您在那裡登入時，它會建立新的憑證。",
       "machine": "該電腦上的 Xcode 會在下次簽署時建立新憑證。",
       "exportedToo": "從它匯出的 .p12 也會失效。"
@@ -1954,7 +1954,7 @@
       "body": "{count, plural, other {已從 {device} 移除。裝置上沒有 App 需要它們。}}"
     },
     "groups": {
-      "hint": "同一群組中的 App 會共用檔案（例如 SideStore 與其小工具）。IPAForge 會在 App 需要時建立群組。",
+      "hint": "同一群組中的 App 會共用檔案（例如 SideStore 與其小工具）。Signet 會在 App 需要時建立群組。",
       "empty": "團隊尚無 App 群組。"
     },
     "devices": {
@@ -1963,7 +1963,7 @@
       "used": "今年已使用 {count}／{max}",
       "connected": "已連接",
       "unnamed": "未命名的裝置",
-      "empty": "尚無已註冊的裝置。IPAForge 會在第一次安裝時註冊您的裝置。"
+      "empty": "尚無已註冊的裝置。Signet 會在第一次安裝時註冊您的裝置。"
     },
     "exportDialog": {
       "title": "匯出此電腦的憑證",
@@ -1976,7 +1976,7 @@
     },
     "importDialog": {
       "title": "匯入憑證",
-      "body": "來自另一台電腦或 SideStore 的 .p12。IPAForge 會確認 Apple 仍為此團隊列出它，然後在這裡用它簽署：不會建立新憑證，也不佔用名額。",
+      "body": "來自另一台電腦或 SideStore 的 .p12。Signet 會確認 Apple 仍為此團隊列出它，然後在這裡用它簽署：不會建立新憑證，也不佔用名額。",
       "noFile": "尚未選擇檔案",
       "choose": "選擇…",
       "password": "其密碼",
@@ -2005,7 +2005,7 @@
     "copy": "複製",
     "copied": "已複製",
     "welcome": {
-      "title": "歡迎使用 IPAForge",
+      "title": "歡迎使用 Signet",
       "lead": "只要幾個步驟，就能讓您的電腦、iPhone 與 Apple ID 準備就緒，然後就可以安裝 SideStore。請先選擇語言。",
       "needTitle": "您需要準備",
       "needDevice": "一台 iOS 15 或以上版本的 iPhone 或 iPad，以及它的 USB 傳輸線",
@@ -2016,7 +2016,7 @@
     },
     "computer": {
       "title": "此電腦",
-      "lead": "IPAForge 會檢查此電腦能否登入 Apple：Apple 的伺服器、時鐘與 anisette 伺服器。若它無法與 iPhone 通訊，也會說明如何修正。",
+      "lead": "Signet 會檢查此電腦能否登入 Apple：Apple 的伺服器、時鐘與 anisette 伺服器。若它無法與 iPhone 通訊，也會說明如何修正。",
       "failed": "檢查未執行。請再檢查一次，或略過此步驟。",
       "service": {
         "title": "iPhone 連線服務",
@@ -2028,7 +2028,7 @@
       "apple": {
         "title": "Apple 的伺服器",
         "ok": "可連上。",
-        "fix": "IPAForge 無法連上 Apple。請檢查您的網際網路連線、VPN 或防火牆。"
+        "fix": "Signet 無法連上 Apple。請檢查您的網際網路連線、VPN 或防火牆。"
       },
       "clock": {
         "title": "時鐘",
@@ -2050,7 +2050,7 @@
     "appleid": {
       "title": "您的 Apple ID",
       "lead": "Apple 以您的 Apple ID 簽署您安裝的 App。您的密碼只會傳給 Apple，並保存在此電腦的鑰匙圈中。",
-      "freeNote": "免費的 Apple ID 即可：其 App 可使用 7 天，IPAForge 可為它們更新。付費的開發者帳號則可使用一年。",
+      "freeNote": "免費的 Apple ID 即可：其 App 可使用 7 天，Signet 可為它們更新。付費的開發者帳號則可使用一年。",
       "signIn": "以 Apple ID 登入",
       "signedIn": "已登入。",
       "team": "簽署 App 的團隊",
@@ -2059,13 +2059,13 @@
     },
     "banner": {
       "label": "設定導覽",
-      "text": "完成 IPAForge 的設定：已完成 {done}／{total} 個步驟。",
+      "text": "完成 Signet 的設定：已完成 {done}／{total} 個步驟。",
       "continue": "繼續導覽",
       "notNow": "現在不要"
     },
     "install": {
       "title": "安裝 SideStore",
-      "lead": "SideStore 會自行在 iPhone 上更新您的 App，並安裝更多 App。IPAForge 會提供它所需的配對檔案與憑證。",
+      "lead": "SideStore 會自行在 iPhone 上更新您的 App，並安裝更多 App。Signet 會提供它所需的配對檔案與憑證。",
       "notNow": "現在不要"
     },
     "onphone": {
@@ -2074,7 +2074,7 @@
     },
     "around": {
       "title": "設定完成",
-      "lead": "所有功能都在這裡。IPAForge 開啟時，會在 App 過期前為它們更新。",
+      "lead": "所有功能都在這裡。Signet 開啟時，會在 App 過期前為它們更新。",
       "again": "您隨時可從「設定」再次執行此導覽。",
       "showMe": "帶我逛逛",
       "apps": {
@@ -2125,7 +2125,7 @@
     },
     "apps": {
       "title": "App",
-      "text": "每個 App 的到期時間，以及「更新」與「升級」。IPAForge 開啟時會自動為它們更新。配對檔案也在這裡。"
+      "text": "每個 App 的到期時間，以及「更新」與「升級」。Signet 開啟時會自動為它們更新。配對檔案也在這裡。"
     },
     "devices": {
       "title": "裝置",
@@ -2137,11 +2137,11 @@
     },
     "pickers": {
       "title": "裝置與 Apple ID",
-      "text": "隨時切換 IPAForge 在這裡使用的 iPhone 或 Apple ID。"
+      "text": "隨時切換 Signet 在這裡使用的 iPhone 或 Apple ID。"
     },
     "logs": {
       "title": "記錄",
-      "text": "IPAForge 的每一個步驟。可附在錯誤回報中（⌘L / Ctrl+L）。"
+      "text": "Signet 的每一個步驟。可附在錯誤回報中（⌘L / Ctrl+L）。"
     },
     "settings": {
       "title": "設定",
@@ -2181,8 +2181,8 @@
       "screen": "請保持配對畫面開啟：裝置只有在顯示它時才能被找到。",
       "network": "與此電腦在同一個 Wi-Fi：不是訪客網路，且雙方都沒有使用 VPN。",
       "ipv6": "路由器已開啟 IPv6（Apple 配對需要它）。",
-      "macos": "macOS：系統設定 → 隱私權與安全性 → 區域網路 → 開啟 IPAForge。",
-      "windows": "Windows：防火牆詢問時，請允許 IPAForge 使用私人網路。"
+      "macos": "macOS：系統設定 → 隱私權與安全性 → 區域網路 → 開啟 Signet。",
+      "windows": "Windows：防火牆詢問時，請允許 Signet 使用私人網路。"
     },
     "failed": "在您網路上的搜尋已停止。請關閉此視窗後再重新開啟。",
     "code": {

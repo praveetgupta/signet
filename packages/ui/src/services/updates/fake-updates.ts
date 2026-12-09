@@ -3,7 +3,7 @@ import type { UpdateSource, UpdateState } from '@ipaforge/rpc'
 import { createFixedUpdateSource } from '@ui/services/updates/fixed-update-source.ts'
 
 const NEXT = '0.1.0-alpha.99'
-const RELEASE = `https://github.com/IPAForge/ipaforge/releases/tag/v${NEXT}`
+const RELEASE = `https://github.com/Signet/ipaforge/releases/tag/v${NEXT}`
 
 /** A sample state for each phase. */
 const sampleStates: Readonly<Record<string, UpdateState>> = {
@@ -26,13 +26,13 @@ const sampleStates: Readonly<Record<string, UpdateState>> = {
     phase: 'manual',
     version: NEXT,
     packageType: 'msi',
-    fileName: `IPAForge-${NEXT}-win-x64.msi`,
+    fileName: `Signet-${NEXT}-win-x64.msi`,
     url: RELEASE
   },
   // The Intel build running under Rosetta on an Apple silicon Mac.
   rosetta: {
     phase: 'idle',
-    nativeBuild: { url: 'https://github.com/IPAForge/ipaforge/releases/latest' }
+    nativeBuild: { url: 'https://github.com/Signet/ipaforge/releases/latest' }
   }
 }
 

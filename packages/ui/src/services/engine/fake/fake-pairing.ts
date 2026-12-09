@@ -1,6 +1,6 @@
 // Pairing files for the fake Engine: SideStore with this computer's files, StikDebug with another computer's,
 // LiveContainer with none (its row says so), and two apps of the user's own, one with a pairing file placed.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { Engine } from '@ipaforge/rpc'
 import { isPairingPath } from '@ui/features/apps/utils/is-pairing-path.ts'
 import type { AppPairing } from '@ui/services/engine/types.ts'
@@ -61,7 +61,7 @@ export const createFakePairing = (
     change: (app: AppPairing) => AppPairing
   ) => {
     if (!apps.some((app) => app.bundleId === bundleId))
-      throw new IPAForgeError(ErrorCode.PairingAppNotFound)
+      throw new SignetError(ErrorCode.PairingAppNotFound)
     apps = apps.map((app) => (app.bundleId === bundleId ? change(app) : app))
   }
 
@@ -69,7 +69,7 @@ export const createFakePairing = (
     pairingFiles: async () => apps,
     placeAppPairing: async ({ bundleId, path }) => {
       if (path !== undefined && !isPairingPath(path))
-        throw new IPAForgeError(ErrorCode.PairingPathInvalid)
+        throw new SignetError(ErrorCode.PairingPathInvalid)
       await wait()
       update(bundleId, (app) => ({
         ...app,

@@ -3,7 +3,7 @@
 import type { InstallerDeps } from '@installer/types.ts'
 import type { AppleSession, DeveloperServices } from '@ipaforge/apple'
 import type { DeviceHandle } from '@ipaforge/device'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export type FlowRuntime = {
   readonly deps: InstallerDeps
@@ -26,7 +26,7 @@ const savedSession = async (
 ): Promise<AppleSession> => {
   const resumed = await deps.apple.resume(accountId, { interactive: false })
   if (resumed.kind === 'signed_in') return resumed.session
-  throw new IPAForgeError(ErrorCode.SessionExpired, {
+  throw new SignetError(ErrorCode.SessionExpired, {
     message: 'sign in again',
     data: { account: accountId, needs: resumed.kind }
   })

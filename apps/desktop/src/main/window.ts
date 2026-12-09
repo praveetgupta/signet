@@ -8,7 +8,7 @@ const WINDOW_WIDTH = 1200
 const WINDOW_HEIGHT = 800
 const WINDOW_MIN_WIDTH = 900
 const WINDOW_MIN_HEIGHT = 600
-const WINDOW_TITLE = 'IPAForge'
+const WINDOW_TITLE = 'Signet'
 
 /** Built by electron-vite next to `out/main`: the CommonJS preload and the renderer's index.html. */
 const PRELOAD_PATH = join(import.meta.dirname, '../preload/index.cjs')

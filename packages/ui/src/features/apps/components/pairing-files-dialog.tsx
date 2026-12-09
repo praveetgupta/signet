@@ -20,7 +20,7 @@ type PairingFilesDialogProps = {
 }
 
 /**
- * Pairing files: every pairing app and other app IPAForge installed on the device, with whose pairing files each
+ * Pairing files: every pairing app and other app Signet installed on the device, with whose pairing files each
  * holds, and Place, Remove and a new remote pairing for SideStore. Adding one to your own app asks where; removing
  * and a new remote pairing ask first; each comes back to the list.
  */

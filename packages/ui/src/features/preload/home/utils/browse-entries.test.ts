@@ -28,7 +28,7 @@ const input = (overrides: Partial<BrowseInput> = {}): BrowseInput => ({
       'com.kdt.livecontainer'
     )
   ],
-  catalogName: 'IPAForge catalog',
+  catalogName: 'Signet catalog',
   sources: [
     {
       sourceId: 'sidestore',

@@ -1,5 +1,5 @@
 // Regression tests for hostile inputs (security review 2026-10-13): every case must fail fast with a
-// IPAForgeError instead of exhausting memory or CPU.
+// SignetError instead of exhausting memory or CPU.
 
 import { describe, expect, it } from 'vitest'
 

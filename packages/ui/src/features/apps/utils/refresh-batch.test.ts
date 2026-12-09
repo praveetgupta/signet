@@ -18,7 +18,7 @@ const marked = view('marked', { kind: 'profile' })
 const fromCatalog = view('catalog', {
   kind: 'source',
   source: { kind: 'catalog', appId: 'sidestore' },
-  from: 'IPAForge catalog'
+  from: 'Signet catalog'
 })
 
 describe('refreshBatch', () => {

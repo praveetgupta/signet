@@ -3,11 +3,11 @@ import type { Link } from '@device/infrastructure/framing/link.ts'
 import {
   ByteWriter,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
   type PlistLimits,
   parsePlist,
+  SignetError,
   serializeXmlPlist
 } from '@ipaforge/kernel'
 
@@ -24,7 +24,7 @@ export const decodeDict = (
 ): PlistDict => {
   const value = parsePlist(payload, limits)
   if (!isPlistDict(value)) {
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
       message: `${what}: expected a dict`
     })
   }
@@ -37,7 +37,7 @@ export const checkLength = (
   what: string
 ): void => {
   if (length > limits.maxMessageBytes) {
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
       message: `${what}: ${length}-byte message exceeds the ${limits.maxMessageBytes}-byte limit`
     })
   }

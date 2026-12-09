@@ -42,7 +42,7 @@ export type SourceApp = {
   readonly versions: readonly SourceAppVersion[]
 }
 
-/** What an app source holds once read: the apps IPAForge can install, and how many it left out. */
+/** What an app source holds once read: the apps Signet can install, and how many it left out. */
 export type SourceContent = {
   readonly name: string
   readonly subtitle?: string
@@ -52,7 +52,7 @@ export type SourceContent = {
   readonly skipped: number
 }
 
-/** `catalog` is IPAForge's own catalog (GitHub releases); `altstore` an app source in the AltStore format. */
+/** `catalog` is Signet's own catalog (GitHub releases); `altstore` an app source in the AltStore format. */
 export type SourceKind = 'catalog' | 'altstore'
 
 /** A source as the user manages it: which one, where, and whether its apps are shown. */
@@ -65,7 +65,7 @@ export type SourceEntry = {
   readonly enabled: boolean
 }
 
-/** A source with what IPAForge last read from it. */
+/** A source with what Signet last read from it. */
 export type SourceInfo = SourceEntry & {
   readonly name: string
   readonly appCount: number

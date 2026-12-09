@@ -8,7 +8,7 @@ import {
 } from '@desktop/main/adapters/connection/stream-reader.ts'
 import type { Stream } from '@desktop/main/adapters/connection/types.ts'
 import type { Connection } from '@ipaforge/device'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const CLOSE_TIMEOUT_MS = 1000
 
@@ -37,7 +37,7 @@ export const createNodeConnection = (socket: Socket): Connection => {
     write: (bytes) => writeTo(stream, bytes),
     startTls: async (credentials) => {
       if (stream !== socket)
-        throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+        throw new SignetError(ErrorCode.DeviceProtocolError, {
           message: 'TLS already active'
         })
       reader.detach()

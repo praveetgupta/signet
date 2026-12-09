@@ -1,5 +1,5 @@
 import { XPC_UUID_BYTES } from '@device/infrastructure/rsd/constants.ts'
-import { ErrorCode, IPAForgeError, toHex } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toHex } from '@ipaforge/kernel'
 
 /** An XPC UUID: 16 raw bytes, told apart from data (`Uint8Array`) by its class. */
 export class XpcUuid {
@@ -7,7 +7,7 @@ export class XpcUuid {
 
   constructor(bytes: Uint8Array) {
     if (bytes.length !== XPC_UUID_BYTES)
-      throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+      throw new SignetError(ErrorCode.DeviceProtocolError, {
         message: `XPC: a UUID is ${XPC_UUID_BYTES} bytes, not ${bytes.length}`
       })
     this.bytes = bytes.slice()

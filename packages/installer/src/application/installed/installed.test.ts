@@ -177,7 +177,7 @@ describe('installed apps', () => {
     })
   })
 
-  it('marks the app itself with where it came from, so IPAForge on another computer knows it', async () => {
+  it('marks the app itself with where it came from, so Signet on another computer knows it', async () => {
     const harness = createHarness({ device: deviceWith(APP) })
 
     await install(harness, [

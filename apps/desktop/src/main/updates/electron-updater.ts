@@ -1,5 +1,5 @@
 // electron-updater behind the update service's port: it never downloads or installs on its own, it takes
-// prereleases (every alpha is one) but never an older version, and it logs into IPAForge's log.
+// prereleases (every alpha is one) but never an older version, and it logs into Signet's log.
 import type {
   AppUpdater,
   ProgressInfo,
@@ -62,7 +62,7 @@ export const electronUpdaterPort = (
         updater.downloadUpdate().catch(onError)
       }),
     // Silent on Windows (no installer wizard), and opens the new version afterwards. It never settles when it works
-    // (IPAForge quits); an error before then, Squirrel refusing the update on macOS say, rejects.
+    // (Signet quits); an error before then, Squirrel refusing the update on macOS say, rejects.
     install: () =>
       new Promise((_resolve, reject) => {
         updater.once('error', reject)

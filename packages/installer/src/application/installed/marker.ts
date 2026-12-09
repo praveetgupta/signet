@@ -1,5 +1,5 @@
-// IPAForge's mark on an app it installs: an `IPAForge` dictionary in the app's Info.plist with its original bundle id
-// and where it came from. It travels with the app, so IPAForge on any computer can tell its apps apart and refresh
+// Signet's mark on an app it installs: an `Signet` dictionary in the app's Info.plist with its original bundle id
+// and where it came from. It travels with the app, so Signet on any computer can tell its apps apart and refresh
 // them from where they came from (the catalog, a source link), even without the IPA it kept on the first computer.
 import type { AppJob, AppMarker, AppOrigin } from '@installer/domain/types.ts'
 import {
@@ -11,7 +11,7 @@ import {
 } from '@ipaforge/kernel'
 import type { BundleAddition, BundleAdditions } from '@ipaforge/signer'
 
-export const MARKER_KEY = 'IPAForge'
+export const MARKER_KEY = 'Signet'
 const MARKER_VERSION = 1
 const MAIN_BUNDLE = ''
 
@@ -92,9 +92,9 @@ const readOrigin = (dict: PlistDict): AppOrigin | undefined => {
 }
 
 /**
- * IPAForge's mark on an installed app (its Info.plist as the device returned it), if it has one. The mark comes from
+ * Signet's mark on an installed app (its Info.plist as the device returned it), if it has one. The mark comes from
  * the app itself, so it counts only when it names the app it's in: installed as its original bundle id plus the team
- * (as IPAForge names sideloaded apps). A mark claiming another app is ignored.
+ * (as Signet names sideloaded apps). A mark claiming another app is ignored.
  */
 export const readMarker = (
   raw: PlistDict,

@@ -9,7 +9,7 @@ import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
 import { appStepId, required } from '@installer/steps/app-job.ts'
 import type { DeviceProfile } from '@ipaforge/device'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** The app's own profile and its extensions' (`TEAMID.app` and `TEAMID.app.extension`). */
 const profilesOf = (
@@ -54,7 +54,7 @@ export const refreshProfilesStep = (
     )
 
     if (wanted.length === 0)
-      throw new IPAForgeError(ErrorCode.KeptIpaMissing, {
+      throw new SignetError(ErrorCode.KeptIpaMissing, {
         message: 'no App ID left for this app',
         data: { bundleId }
       })

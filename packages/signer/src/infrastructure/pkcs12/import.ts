@@ -1,7 +1,7 @@
 // Reads a .p12 (PKCS#12) file: the certificate and private key inside, for signing with a certificate made on another
 // computer or by SideStore. node-forge does the reading: the legacy encryptions iOS and Keychain Access use (3DES,
 // RC2), the newer PBES2 with AES that OpenSSL 3 writes, and the MAC (SHA-1 or SHA-2) that proves the password.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import { fromBinary, toBinary } from '@signer/infrastructure/pkcs12/asn1.ts'
 import {
   OID_CERT_BAG,
@@ -18,8 +18,8 @@ import type {
 /** A file bigger than any certificate and key could make is refused before it's read. */
 const MAX_P12_BYTES = 256 * 1024
 
-const invalid = (message: string, cause?: unknown): IPAForgeError =>
-  new IPAForgeError(ErrorCode.InvalidCertificate, { message, cause })
+const invalid = (message: string, cause?: unknown): SignetError =>
+  new SignetError(ErrorCode.InvalidCertificate, { message, cause })
 
 /** The same RSA key: modulus and exponent. */
 const sameKey = (a: RsaModulus, b: RsaModulus): boolean =>
@@ -40,7 +40,7 @@ const readPfx = (bytes: Uint8Array, password: string) => {
     return forge.pkcs12.pkcs12FromAsn1(asn1, false, password)
   } catch (error) {
     // A wrong password fails the MAC, or (without one) decrypts to bytes that aren't a key.
-    throw new IPAForgeError(ErrorCode.Pkcs12Password, {
+    throw new SignetError(ErrorCode.Pkcs12Password, {
       message: 'the .p12 did not open with this password',
       cause: error
     })

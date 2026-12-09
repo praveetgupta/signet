@@ -11,7 +11,7 @@ import {
   required,
   updateJob
 } from '@installer/steps/app-job.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** `App 1.2.ipa` from the app's name and version: letters, digits, spaces and `. _ ( ) + @ -`, nothing else. */
 export const signedIpaName = (name: string, version: string | undefined) =>
@@ -35,7 +35,7 @@ export const saveSignedStep = (
   run: async (state, context) => {
     const output = runtime.deps.signedIpaFolder
     if (!output)
-      throw new IPAForgeError(ErrorCode.Unexpected, {
+      throw new SignetError(ErrorCode.Unexpected, {
         message: 'this host cannot save signed IPAs'
       })
     const job = jobAt(state, index)

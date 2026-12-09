@@ -25,7 +25,7 @@ import { toNetworkPort } from '@device/infrastructure/usbmux/protocol.ts'
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Encode
 } from '@ipaforge/kernel'
 
@@ -40,7 +40,7 @@ const errorCode = async (
   promise.then(
     () => undefined,
     (error: unknown) =>
-      error instanceof IPAForgeError ? error.code : String(error)
+      error instanceof SignetError ? error.code : String(error)
   )
 
 describe('framing', () => {

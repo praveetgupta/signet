@@ -1,7 +1,7 @@
 import {
   ErrorCode,
   fromBase64,
-  IPAForgeError,
+  SignetError,
   toBase64,
   utf8Decode,
   utf8Encode
@@ -20,7 +20,7 @@ export const decodePem = (pem: string | Uint8Array): PemBlock => {
   const text = typeof pem === 'string' ? pem : utf8Decode(pem)
   const match = PEM_BLOCK.exec(text)
   if (!match?.[1] || match[2] === undefined) {
-    throw new IPAForgeError(ErrorCode.InvalidPairRecord, {
+    throw new SignetError(ErrorCode.InvalidPairRecord, {
       message: 'expected a PEM block'
     })
   }

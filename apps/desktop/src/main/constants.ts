@@ -1,12 +1,12 @@
 /**
- * The only pages the UI may open, in the user's default browser: a new IPAForge issue (Report the problem),
- * IPAForge's releases (an update to download by hand), Apple's account and developer pages (fixes such as
+ * The only pages the UI may open, in the user's default browser: a new Signet issue (Report the problem),
+ * Signet's releases (an update to download by hand), Apple's account and developer pages (fixes such as
  * verifying the email or accepting the agreement) and Apple Devices in the Microsoft Store (the setup guide's fix
  * for Windows). Each entry is an origin and the path the page must start with.
  */
 export const allowedExternalLinks = [
-  { origin: 'https://github.com', path: '/IPAForge/ipaforge/issues/new' },
-  { origin: 'https://github.com', path: '/IPAForge/ipaforge/releases' },
+  { origin: 'https://github.com', path: '/Signet/ipaforge/issues/new' },
+  { origin: 'https://github.com', path: '/Signet/ipaforge/releases' },
   { origin: 'https://account.apple.com', path: '/' },
   { origin: 'https://developer.apple.com', path: '/account' },
   { origin: 'https://apps.microsoft.com', path: '/detail/9np83lwlpz9k' }

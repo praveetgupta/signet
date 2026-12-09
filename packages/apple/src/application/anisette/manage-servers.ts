@@ -15,7 +15,7 @@ import type {
 import { validateServerUrl } from '@apple/domain/anisette.ts'
 import type { AnisetteServer } from '@apple/domain/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const MAX_NAME_LENGTH = 80
 
@@ -68,8 +68,8 @@ export const overview = async (
   }
 }
 
-const invalid = (reason: string): IPAForgeError =>
-  new IPAForgeError(ErrorCode.AnisetteServerInvalid, {
+const invalid = (reason: string): SignetError =>
+  new SignetError(ErrorCode.AnisetteServerInvalid, {
     message: reason,
     data: { reason }
   })
@@ -91,7 +91,7 @@ const checkedServer = async (
       !(replacing !== undefined && sameAddress(server.address, replacing))
   )
   if (taken)
-    throw new IPAForgeError(ErrorCode.AnisetteServerExists, {
+    throw new SignetError(ErrorCode.AnisetteServerExists, {
       data: { address: url.url }
     })
 
@@ -145,7 +145,7 @@ export const updateServer = async (
   })
 }
 
-/** Forgets a server the user added; when it was the chosen one, nothing is chosen (IPAForge picks by itself). */
+/** Forgets a server the user added; when it was the chosen one, nothing is chosen (Signet picks by itself). */
 export const removeServer = async (
   catalog: ServerCatalog,
   address: string

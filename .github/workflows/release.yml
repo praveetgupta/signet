@@ -4,7 +4,7 @@ name: Release
 # pushed (v0.1.0-alpha.5). A tag with a pre-release part (-alpha, -beta, -rc) becomes a pre-release. The release
 # notes come from docs/releases/<version>.md. Every file gets a Sigstore signature (<file>.sigstore.json) made with
 # this workflow's GitHub identity, so anyone can check it was built here from that tag. The macOS app is signed with
-# IPAForge's self-signed certificate (secrets MAC_CODESIGN_P12 and MAC_CODESIGN_PASSWORD), so the keychain
+# Signet's self-signed certificate (secrets MAC_CODESIGN_P12 and MAC_CODESIGN_PASSWORD), so the keychain
 # recognises every version. A pull request that changes the packaging builds them too, without publishing, so a
 # release never finds out first.
 on:
@@ -41,7 +41,7 @@ jobs:
             target: --linux
     runs-on: ${{ matrix.os }}
     # macOS signing certificate, from two repository secrets (Settings › Secrets and variables › Actions):
-    #   MAC_CODESIGN_P12       the self-signed "IPAForge Self-Signed Code Signing" certificate with its private key,
+    #   MAC_CODESIGN_P12       the self-signed "Signet Self-Signed Code Signing" certificate with its private key,
     #                          a .p12 file encoded with `base64 -i ipaforge-codesign.p12` (RSA 3072, valid until 2036)
     #   MAC_CODESIGN_PASSWORD  the .p12's password
     # The maintainer keeps the .p12 and its password offline; GitHub never shows a secret's value. To set them again:
@@ -99,10 +99,10 @@ jobs:
         run: |
           for dmg in apps/desktop/release/*.dmg; do
             mount="$(hdiutil attach -nobrowse -readonly "$dmg" | tail -1 | cut -f3)"
-            codesign --verify --deep --strict --verbose=2 "$mount/IPAForge.app"
-            codesign -dv "$mount/IPAForge.app" 2>&1 | grep -q '^Identifier=io.github.sirready.ipaforge$'
+            codesign --verify --deep --strict --verbose=2 "$mount/Signet.app"
+            codesign -dv "$mount/Signet.app" 2>&1 | grep -q '^Identifier=io.github.sirready.ipaforge$'
             if [ "$HAVE_MAC_CERTIFICATE" = true ]; then
-              codesign -d -r- "$mount/IPAForge.app" 2>&1 | grep -qi "certificate root = H\"$MAC_CERTIFICATE_SHA1\""
+              codesign -d -r- "$mount/Signet.app" 2>&1 | grep -qi "certificate root = H\"$MAC_CERTIFICATE_SHA1\""
             fi
             hdiutil detach "$mount"
           done
@@ -172,7 +172,7 @@ jobs:
             notes="docs/releases/${version}.md"
             test -f "$notes" || { echo "missing $notes"; exit 1; }
             gh release create "$GITHUB_REF_NAME" dist/* \
-              --title "IPAForge ${version}" \
+              --title "Signet ${version}" \
               --notes-file "$notes" \
               $prerelease
           fi
@@ -187,4 +187,4 @@ jobs:
             echo "::warning::SITE_DISPATCH_TOKEN is not set: ipaforge.com was not asked to rebuild."
             exit 0
           fi
-          gh api repos/IPAForge/ipaforge.github.io/dispatches -f event_type=app-released
+          gh api repos/Signet/ipaforge.github.io/dispatches -f event_type=app-released

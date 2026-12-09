@@ -1,4 +1,4 @@
-import type { IPAForgeError, Logger } from '@ipaforge/kernel'
+import type { Logger, SignetError } from '@ipaforge/kernel'
 import type {
   EngineClient,
   PromptRequest,
@@ -74,7 +74,7 @@ export type RunStatus =
   | 'cancelled'
 
 export type RunFailure = {
-  readonly error: IPAForgeError
+  readonly error: SignetError
   readonly stepId: string
 }
 

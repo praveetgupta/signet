@@ -35,9 +35,9 @@ import {
   createDict,
   ErrorCode,
   type FileSource,
-  IPAForgeError,
   readBody,
   type SecretStore,
+  SignetError,
   serializeXmlPlist
 } from '@ipaforge/kernel'
 import type { CodeBundle, IpaInspection } from '@ipaforge/signer'
@@ -107,7 +107,7 @@ export type FakeDeviceOptions = {
   profiles?: DeviceProfile[]
   installed?: Map<string, InstalledApp>
   /** Errors thrown by successive installs (undefined = success). */
-  installErrors?: (IPAForgeError | undefined)[]
+  installErrors?: (SignetError | undefined)[]
   pairingTargets?: PairingTarget[]
   /** Files in apps' containers, by `<bundle id>/<path>`. */
   files?: Map<string, Uint8Array>
@@ -249,7 +249,7 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
     readAppFile: async (target: AppFileTarget) => {
       const data = files.get(fileKey(target))
 
-      if (!data) throw new IPAForgeError(ErrorCode.Unexpected)
+      if (!data) throw new SignetError(ErrorCode.Unexpected)
 
       return data
     },
@@ -273,14 +273,14 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
       const shown = options.pairingCodes?.[pairingTries]
       pairingTries++
       if (shown === undefined)
-        throw new IPAForgeError(ErrorCode.PairingScreenClosed)
+        throw new SignetError(ErrorCode.PairingScreenClosed)
       if ((await askPin()) === shown)
         return { udid: 'TV-UDID', name: target.name, model: 'AppleTV14,1' }
       if (pairingTries >= (options.pairingBackoffAfter ?? Infinity))
-        throw new IPAForgeError(ErrorCode.PairingBackoff, {
+        throw new SignetError(ErrorCode.PairingBackoff, {
           data: { seconds: 30 }
         })
-      throw new IPAForgeError(ErrorCode.PairingCodeWrong)
+      throw new SignetError(ErrorCode.PairingCodeWrong)
     },
     open: async (_udid: string, openOptions?: unknown) => {
       calls.opened++
@@ -326,7 +326,7 @@ export const certificateFor = (
   serialNumber: string
 ): DevelopmentCertificate => ({
   serialNumber,
-  machineName: 'IPAForge',
+  machineName: 'Signet',
   machineId: `machine-${serialNumber}`,
   content: new Uint8Array([0x30, serialNumber.length])
 })
@@ -359,13 +359,13 @@ export const twoFactorChallenge = (
     requestCode: async (method) => {
       sent.push(method)
       if (refuseRequests)
-        throw new IPAForgeError(ErrorCode.RateLimited, { message: 'too many' })
+        throw new SignetError(ErrorCode.RateLimited, { message: 'too many' })
     },
     submitCode: async (method, code) => {
       submittedWith.push(method)
       codes.push(code)
       if (code !== acceptedCode)
-        throw new IPAForgeError(ErrorCode.TwoFactorInvalidCode)
+        throw new SignetError(ErrorCode.TwoFactorInvalidCode)
       return session
     }
   }
@@ -411,7 +411,7 @@ export const fakeApple = (options: FakeAppleOptions = {}) => {
     if (stored && reused)
       return { certificate: reused, privateKey: stored.privateKey }
     if (certificates.length >= (options.maxCertificates ?? 2)) {
-      throw new IPAForgeError(ErrorCode.CertificateLimit, {
+      throw new SignetError(ErrorCode.CertificateLimit, {
         data: {
           certificates: certificates.map((c) => ({
             serialNumber: c.serialNumber,
@@ -676,7 +676,7 @@ export const fakeSigner = (
   return { signer, calls, idOf }
 }
 
-/** Whether a sign request gives SideStore the certificate (every request also carries IPAForge's mark). */
+/** Whether a sign request gives SideStore the certificate (every request also carries Signet's mark). */
 export const sharesCertificate = (request: SignRequest | undefined): boolean =>
   (request?.additions?.(bundlesFor('com.SideStore.SideStore')) ?? []).some(
     (addition) => addition.files?.has(CERTIFICATE_FILE) ?? false

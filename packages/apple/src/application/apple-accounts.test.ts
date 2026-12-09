@@ -7,8 +7,8 @@ import type { AppleDeps } from '@apple/types.ts'
 import {
   createLogger,
   ErrorCode,
-  IPAForgeError,
-  type LogRecord
+  type LogRecord,
+  SignetError
 } from '@ipaforge/kernel'
 
 const ID = 'someone@example.com'
@@ -23,7 +23,7 @@ const session: AppleSession = {
   anisetteServer: 'Example'
 }
 
-const expired = new IPAForgeError(ErrorCode.SessionExpired, {
+const expired = new SignetError(ErrorCode.SessionExpired, {
   data: { request: 'apptokens', gsaCode: -22406, hsc: 401 }
 })
 
@@ -157,7 +157,7 @@ describe('resumeAccount', () => {
 
   it('passes on a failure that is not an expired session', async () => {
     const { services } = setup({
-      tokenError: new IPAForgeError(ErrorCode.AnisetteUnavailable)
+      tokenError: new SignetError(ErrorCode.AnisetteUnavailable)
     })
     await expect(resumeAccount(services, ID)).rejects.toMatchObject({
       code: ErrorCode.AnisetteUnavailable

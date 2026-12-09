@@ -4,7 +4,7 @@ import { certificateOrigin } from '@ui/features/install/prompts/utils/certificat
 import type { TeamCertificate } from '@ui/services/engine/types.ts'
 
 /**
- * Who made a certificate: IPAForge here (this computer keeps its key), IPAForge elsewhere, SideStore, Xcode, or
+ * Who made a certificate: Signet here (this computer keeps its key), Signet elsewhere, SideStore, Xcode, or
  * unknown. One made elsewhere and imported here keeps its maker; it's tagged as this computer's instead.
  */
 export const certificateMaker = (

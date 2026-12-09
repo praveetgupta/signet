@@ -9,7 +9,7 @@ import {
   ErrorCode,
   type HttpRequest,
   type HttpResponse,
-  IPAForgeError,
+  SignetError,
   utf8Encode
 } from '@ipaforge/kernel'
 
@@ -55,7 +55,7 @@ const setup = (
 
       if (route) return route()
       if (request.url.includes('catalog/sources.json')) return respond(404, '')
-      throw new IPAForgeError(ErrorCode.Offline, { message: 'offline' })
+      throw new SignetError(ErrorCode.Offline, { message: 'offline' })
     }
   }
   const catalog = createCatalog({
@@ -80,7 +80,7 @@ const sidestoreRoute = {
 }
 
 describe('app sources', () => {
-  it('lists the IPAForge catalog and SideStore, built in and on', async () => {
+  it('lists the Signet catalog and SideStore, built in and on', async () => {
     const { sources } = setup(sidestoreRoute)
     const list = await sources.list()
 
@@ -95,7 +95,7 @@ describe('app sources', () => {
       { id: 'ipaforge', kind: 'catalog', builtin: true, enabled: true },
       { id: 'sidestore', kind: 'altstore', builtin: true, enabled: true }
     ])
-    expect(list[0]?.name).toBe('IPAForge catalog')
+    expect(list[0]?.name).toBe('Signet catalog')
     expect(list[0]?.appCount).toBeGreaterThan(0)
   })
 

@@ -45,7 +45,7 @@ import type {
   UsbmuxDevice
 } from '@device/domain/types.ts'
 import type { DeviceDepsInput } from '@device/types.ts'
-import { ErrorCode, IPAForgeError, toIPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toSignetError } from '@ipaforge/kernel'
 
 export type DeviceManager = {
   listDevices(): Promise<UsbmuxDevice[]>
@@ -99,7 +99,7 @@ export type DeviceManager = {
 }
 
 const isUsbmuxdMissing = (error: unknown): boolean =>
-  error instanceof IPAForgeError && error.code === ErrorCode.UsbmuxdUnavailable
+  error instanceof SignetError && error.code === ErrorCode.UsbmuxdUnavailable
 
 /** usbmuxd's devices, or none when there is no usbmuxd (devices on Wi-Fi can still be reached directly). */
 const usbmuxDevices = async (ctx: DeviceContext): Promise<UsbmuxDevice[]> => {
@@ -116,7 +116,7 @@ const usbmuxDevices = async (ctx: DeviceContext): Promise<UsbmuxDevice[]> => {
  * 16–18 against 6.4 MiB/s), then usbmuxd over Wi-Fi. When none is known, a short search of the network looks for it.
  */
 const notFound = (udid: string) =>
-  new IPAForgeError(ErrorCode.DeviceNotFound, {
+  new SignetError(ErrorCode.DeviceNotFound, {
     data: { device: shortUdid(udid) }
   })
 
@@ -164,7 +164,7 @@ const UNREACHABLE: ReadonlySet<string> = new Set([
 ])
 
 const isUnreachable = (error: unknown): boolean =>
-  error instanceof IPAForgeError && UNREACHABLE.has(error.code)
+  error instanceof SignetError && UNREACHABLE.has(error.code)
 
 /** A session inside the Wi-Fi tunnel, opened with the saved remote pairing; the classic record serves pairing files. */
 const openOverWifiTunnel = async (ctx: DeviceContext, udid: string) => {
@@ -251,7 +251,7 @@ export const createDeviceManager = (input: DeviceDepsInput): DeviceManager => {
             'the Wi-Fi tunnel did not open; trying lockdown',
             {
               device: shortUdid(udid),
-              code: toIPAForgeError(error).code
+              code: toSignetError(error).code
             }
           )
         }

@@ -12,7 +12,7 @@ import { useActiveAccount } from '@ui/hooks/use-selection.ts'
 const NO_TEAMS: readonly string[] = []
 
 /**
- * A device's checklist: its lines from what IPAForge sees (its status, the apps your teams signed, LocalDevVPN)
+ * A device's checklist: its lines from what Signet sees (its status, the apps your teams signed, LocalDevVPN)
  * and what you ticked, how far along it is, and how to tick.
  */
 export const useDeviceChecklist = (

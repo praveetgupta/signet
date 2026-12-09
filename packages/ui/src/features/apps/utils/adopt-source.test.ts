@@ -43,7 +43,7 @@ describe('adoptSource', () => {
         source('foxster', ['9.2.0', '9.0.1']),
         source('driftywinds', ['9.1.0', '9.0.1'])
       ],
-      'IPAForge catalog'
+      'Signet catalog'
     )
 
     expect(plan).toMatchObject({
@@ -70,17 +70,17 @@ describe('adoptSource', () => {
         app,
         [],
         [source('foxster', ['9.2.0']), source('driftywinds', ['9.0.0'])],
-        'IPAForge catalog'
+        'Signet catalog'
       )
     ).toBeUndefined()
   })
 
-  it("prefers IPAForge's own sources among those that list the version", () => {
+  it("prefers Signet's own sources among those that list the version", () => {
     const plan = adoptSource(
       app,
       [],
       [source('foxster', ['9.0.1']), source('SideStore', ['9.0.1'], true)],
-      'IPAForge catalog'
+      'Signet catalog'
     )
 
     expect(plan).toMatchObject({ from: 'SideStore' })
@@ -97,12 +97,12 @@ describe('adoptSource', () => {
           } as unknown as CatalogApp
         ],
         [],
-        'IPAForge catalog'
+        'Signet catalog'
       )
     ).toEqual({
       kind: 'source',
       source: { kind: 'catalog', appId: 'spotify', version: '9.0.1' },
-      from: 'IPAForge catalog'
+      from: 'Signet catalog'
     })
   })
 })

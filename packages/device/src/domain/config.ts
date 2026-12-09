@@ -31,7 +31,7 @@ export type DeviceConfig = {
   /** How often a running search asks again; a device not heard from for three rounds is gone. */
   readonly networkQueryIntervalMs: number
   /**
-   * The largest packet IPAForge sends through the iOS 17.4+ tunnel (asked for in the handshake, and a cap on every
+   * The largest packet Signet sends through the iOS 17.4+ tunnel (asked for in the handshake, and a cap on every
    * packet). Packets of 8 KB and more stall connections to the device.
    */
   readonly tunnelMtu: number

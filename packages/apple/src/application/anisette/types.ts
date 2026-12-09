@@ -17,7 +17,7 @@ export type RemoteServerList = {
 }
 
 /**
- * How IPAForge picks an anisette server: by itself (`automatic`: the servers in order, moving on when one fails),
+ * How Signet picks an anisette server: by itself (`automatic`: the servers in order, moving on when one fails),
  * or always the one the user chose. Choosing without a server yet still picks by itself.
  */
 export type AnisetteChoice =
@@ -30,7 +30,7 @@ export type AnisetteSettings = {
   readonly custom: readonly AnisetteServer[]
 }
 
-/** Where a server comes from: added by the user, SideStore's list, or IPAForge's built-in backup. */
+/** Where a server comes from: added by the user, SideStore's list, or Signet's built-in backup. */
 export type AnisetteServerSource = 'custom' | 'list' | 'backup'
 
 export type AnisetteServerEntry = AnisetteServer & {

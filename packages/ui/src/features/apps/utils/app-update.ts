@@ -15,7 +15,7 @@ const isOriginOf = (app: InstalledApp, source: SourceApps): boolean => {
 }
 
 /**
- * A newer version of an installed app, by its original bundle id; the newest one. Only IPAForge's own sources and
+ * A newer version of an installed app, by its original bundle id; the newest one. Only Signet's own sources and
  * the source the app came from count: an update keeps the app's data, so a source you added for other apps can't
  * replace it.
  */

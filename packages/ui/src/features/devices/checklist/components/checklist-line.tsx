@@ -15,7 +15,7 @@ type ChecklistLineProps = {
 
 /**
  * One step: its mark, what it is and how it stands; what to do (the taps on the iPhone) until it's done, and what
- * IPAForge can do for it. A step only you can see has a box to tick.
+ * Signet can do for it. A step only you can see has a box to tick.
  */
 export const ChecklistLine = ({
   item,

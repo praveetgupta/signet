@@ -11,14 +11,14 @@ import {
   required,
   updateJob
 } from '@installer/steps/app-job.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 type CatalogSource = Extract<AppSource, { kind: 'catalog' }>
 
 const catalogSource = (state: InstallState, index: number): CatalogSource => {
   const { source } = jobAt(state, index)
   if (source.kind === 'catalog') return source
-  throw new IPAForgeError(ErrorCode.Unexpected, {
+  throw new SignetError(ErrorCode.Unexpected, {
     message: 'only catalog apps are downloaded'
   })
 }

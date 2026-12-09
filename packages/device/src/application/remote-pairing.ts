@@ -26,18 +26,13 @@ import { withClient } from '@device/infrastructure/closeable.ts'
 import { createPairingChannel } from '@device/infrastructure/remote-pairing/channel.ts'
 import { pairSetup } from '@device/infrastructure/remote-pairing/pair-setup.ts'
 import { pairVerify } from '@device/infrastructure/remote-pairing/pair-verify.ts'
-import {
-  ErrorCode,
-  IPAForgeError,
-  toHex,
-  toIPAForgeError
-} from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toHex, toSignetError } from '@ipaforge/kernel'
 
 const randomBytes = (length: number): Uint8Array =>
   globalThis.crypto.getRandomValues(new Uint8Array(length))
 
-/** How this computer is named on the device: IPAForge and a short tag, the same for the pairing's life. */
-const HOST_NAME_PREFIX = 'IPAForge'
+/** How this computer is named on the device: Signet and a short tag, the same for the pairing's life. */
+const HOST_NAME_PREFIX = 'Signet'
 const HOST_MODEL = 'computer'
 
 const uuidOf = (bytes: Uint8Array): string => {
@@ -85,7 +80,7 @@ const withChannel = async <T>(
   )
 
 const isRefusal = (error: unknown): boolean =>
-  error instanceof IPAForgeError && error.code === ErrorCode.PairingDenied
+  error instanceof SignetError && error.code === ErrorCode.PairingDenied
 
 /** The remote pairing saved for `udid`, when one was made. */
 export const savedRecord = async (ctx: DeviceContext, udid: string) =>
@@ -199,7 +194,7 @@ export const prepareRemotePairing = async (
   } catch (error) {
     logger.warn('remote pairing for Wi-Fi skipped', {
       device: shortUdid(device.udid),
-      code: toIPAForgeError(error).code
+      code: toSignetError(error).code
     })
   } finally {
     stop.abort()
@@ -266,7 +261,7 @@ const make = async (
     return
   await ensureRemotePairing(ctx, session, {
     onAwaitingConsent: () => {
-      throw new IPAForgeError(ErrorCode.PairingDenied, {
+      throw new SignetError(ErrorCode.PairingDenied, {
         message: 'the device asks the user first'
       })
     }

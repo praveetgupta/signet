@@ -7,10 +7,9 @@ import {
   PromptKind,
   type PromptRequest
 } from '@ipaforge/installer'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
-const declined = (): IPAForgeError =>
-  new IPAForgeError(ErrorCode.PromptCancelled)
+const declined = (): SignetError => new SignetError(ErrorCode.PromptCancelled)
 
 /** Lists `labels` and returns the index picked (1-based on screen). */
 const choose = async (

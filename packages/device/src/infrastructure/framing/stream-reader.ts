@@ -1,5 +1,5 @@
 import type { Connection } from '@device/domain/ports/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** Exact-length reads over a chunked connection. */
 export type StreamReader = {
@@ -16,7 +16,7 @@ export const createStreamReader = (connection: Connection): StreamReader => {
     while (buffered < length) {
       const chunk = await connection.read()
       if (chunk === null) {
-        throw new IPAForgeError(ErrorCode.DeviceDisconnected, {
+        throw new SignetError(ErrorCode.DeviceDisconnected, {
           message: `connection closed with ${buffered} of ${length} bytes received`
         })
       }

@@ -1,4 +1,4 @@
-// The sources IPAForge ships with, trusted: its own catalog and SideStore's official source. They can be turned off,
+// The sources Signet ships with, trusted: its own catalog and SideStore's official source. They can be turned off,
 // not removed. Ids are stable: they're saved with the user's choices.
 import type { SourceEntry } from '@catalog/domain/types.ts'
 

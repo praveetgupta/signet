@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "IPAForge"
+    "name": "Signet"
   },
   "shell": {
     "skipToContent": "Langkau ke kandungan",
@@ -66,7 +66,7 @@
     },
     "signInNeeded": {
       "title": "Apple ID anda perlu log masuk semula",
-      "body": "Sesi tersimpan untuk {appleId} telah tamat tempoh. Anda masih boleh memasang: IPAForge akan meminta kata laluan apabila tiba masanya."
+      "body": "Sesi tersimpan untuk {appleId} telah tamat tempoh. Anda masih boleh memasang: Signet akan meminta kata laluan apabila tiba masanya."
     },
     "blocked": {
       "title": "Apple menyekat {appleId} pada {device}",
@@ -112,7 +112,7 @@
       "certificateNew": "Satu yang baharu dibuat",
       "certificatesOnTeam": "{count, plural, =0 {Belum ada dalam pasukan} other {# dalam pasukan}}",
       "team": "Pasukan",
-      "certificateNewWhy": "IPAForge belum mempunyai sijil sendiri dalam pasukan ini. {count, plural, =0 {} other {Yang sedia ada milik alat lain, yang menyimpan kunci peribadinya.}}"
+      "certificateNewWhy": "Signet belum mempunyai sijil sendiri dalam pasukan ini. {count, plural, =0 {} other {Yang sedia ada milik alat lain, yang menyimpan kunci peribadinya.}}"
     },
     "readiness": {
       "noDevice": "Sambungkan peranti dahulu.",
@@ -176,11 +176,11 @@
       },
       "wifi": {
         "title": "Peranti ini disambungkan melalui Wi-Fi",
-        "body": "Apl besar dipasang jauh lebih pantas dengan kabel. Melalui Wi-Fi, IPAForge menghantarnya dalam bentuk termampat untuk menjimatkan masa."
+        "body": "Apl besar dipasang jauh lebih pantas dengan kabel. Melalui Wi-Fi, Signet menghantarnya dalam bentuk termampat untuk menjimatkan masa."
       },
       "unsupportedPrompt": {
         "title": "Langkah ini memerlukan jawapan",
-        "body": "IPAForge memerlukan jawapan kepada soalan yang tidak dapat dipaparkan oleh versi ini. Batalkan pemasangan dan kemas kini IPAForge."
+        "body": "Signet memerlukan jawapan kepada soalan yang tidak dapat dipaparkan oleh versi ini. Batalkan pemasangan dan kemas kini Signet."
       },
       "backToInstall": "Kembali ke Pasang",
       "report": {
@@ -261,15 +261,15 @@
     "language": {
       "title": "Bahasa",
       "system": "Sistem ({language})",
-      "hint": "IPAForge mengikut bahasa sistem anda melainkan anda memilih satu di sini.",
+      "hint": "Signet mengikut bahasa sistem anda melainkan anda memilih satu di sini.",
       "draft": "draf"
     },
     "anisette": {
       "title": "Pelayan anisette",
-      "hint": "Log masuk ke Apple memerlukan pelayan anisette, yang memberitahu Apple komputer mana yang sedang log masuk. IPAForge menggunakan yang berfungsi dengan sendirinya; pilih satu di sini jika anda mahukan pelayan tertentu, atau tambah pelayan anda sendiri.",
+      "hint": "Log masuk ke Apple memerlukan pelayan anisette, yang memberitahu Apple komputer mana yang sedang log masuk. Signet menggunakan yang berfungsi dengan sendirinya; pilih satu di sini jika anda mahukan pelayan tertentu, atau tambah pelayan anda sendiri.",
       "add": "Tambah pelayan",
       "loading": "Memuatkan pelayan…",
-      "modeLabel": "Cara IPAForge memilih pelayan",
+      "modeLabel": "Cara Signet memilih pelayan",
       "mode": {
         "automatic": "Automatik",
         "chosen": "Pilih pelayan"
@@ -277,9 +277,9 @@
       "modeHint": {
         "automatic": "Mencuba pelayan mengikut susunan ini dan beralih apabila satu gagal.",
         "chosen": "Sentiasa menggunakan {name}.",
-        "none": "Pilih pelayan yang sentiasa digunakan oleh IPAForge."
+        "none": "Pilih pelayan yang sentiasa digunakan oleh Signet."
       },
-      "noneChosen": "Belum ada pelayan dipilih: selagi anda tidak memilih satu, IPAForge terus memilih dengan sendirinya.",
+      "noneChosen": "Belum ada pelayan dipilih: selagi anda tidak memilih satu, Signet terus memilih dengan sendirinya.",
       "chosenDown": "{name} tidak bertindak balas. Log masuk tidak akan berfungsi sehingga ia pulih, atau sehingga anda memilih pelayan lain atau beralih ke Automatik.",
       "count": "{count, plural, other {# pelayan}}",
       "sources": "{custom, plural, =0 {} other {# ditambah oleh anda, }}{list} daripada senarai SideStore, {backup} sebagai sandaran ·",
@@ -368,7 +368,7 @@
     "device": {
       "locked": {
         "title": "Buka kunci peranti anda",
-        "body": "Peranti dikunci, jadi IPAForge tidak dapat berhubung dengannya. Buka kuncinya dan biarkan tidak berkunci sehingga pemasangan selesai."
+        "body": "Peranti dikunci, jadi Signet tidak dapat berhubung dengannya. Buka kuncinya dan biarkan tidak berkunci sehingga pemasangan selesai."
       },
       "developer_mode_off": {
         "title": "Mod Pembangun dimatikan",
@@ -380,7 +380,7 @@
       },
       "usbmuxd_unavailable": {
         "title": "Sokongan peranti tidak berjalan",
-        "body": "IPAForge tidak dapat mencapai perkhidmatan sistem yang berhubung dengan iPhone dan iPad. Pasang atau mulakannya, kemudian cuba lagi."
+        "body": "Signet tidak dapat mencapai perkhidmatan sistem yang berhubung dengan iPhone dan iPad. Pasang atau mulakannya, kemudian cuba lagi."
       },
       "not_found": {
         "title": "Tiada peranti ditemui",
@@ -404,11 +404,11 @@
       },
       "service_unavailable": {
         "title": "Perkhidmatan peranti tidak bermula",
-        "body": "Peranti enggan memulakan perkhidmatan yang diperlukan IPAForge. Buka kuncinya, sambung semula dan cuba lagi."
+        "body": "Peranti enggan memulakan perkhidmatan yang diperlukan Signet. Buka kuncinya, sambung semula dan cuba lagi."
       },
       "protocol_error": {
         "title": "Jawapan tidak dijangka daripada peranti",
-        "body": "Peranti menghantar sesuatu yang IPAForge tidak fahami. Sambung semula; jika ia berlaku lagi, kemas kini IPAForge atau laporkannya."
+        "body": "Peranti menghantar sesuatu yang Signet tidak fahami. Sambung semula; jika ia berlaku lagi, kemas kini Signet atau laporkannya."
       },
       "install_failed": {
         "title": "Pemasangan gagal",
@@ -447,12 +447,12 @@
         "body": "Gunakan laluan dalam Documents atau Library apl yang berakhir dengan .plist atau .mobiledevicepairing."
       },
       "local_network_denied": {
-        "title": "IPAForge tidak dapat mencari peranti pada rangkaian anda",
-        "body": "macOS belum membenarkan IPAForge mencari peranti pada rangkaian setempat anda, jadi ia tidak dapat mencapai iPhone melalui Wi-Fi. Peranti yang menggunakan kabel masih berfungsi."
+        "title": "Signet tidak dapat mencari peranti pada rangkaian anda",
+        "body": "macOS belum membenarkan Signet mencari peranti pada rangkaian setempat anda, jadi ia tidak dapat mencapai iPhone melalui Wi-Fi. Peranti yang menggunakan kabel masih berfungsi."
       },
       "tunnel_unavailable": {
         "title": "Terowong peranti tidak dibuka",
-        "body": "IPAForge tidak dapat membuka terowong selamat yang ditawarkan iOS 17.4 dan ke atas melalui kabel. Pastikan peranti menjalankan iOS 17.4 atau lebih baharu, sambung semula dan cuba lagi."
+        "body": "Signet tidak dapat membuka terowong selamat yang ditawarkan iOS 17.4 dan ke atas melalui kabel. Pastikan peranti menjalankan iOS 17.4 atau lebih baharu, sambung semula dan cuba lagi."
       },
       "pairing_code_wrong": {
         "title": "Kod tidak sepadan",
@@ -518,7 +518,7 @@
       },
       "two_factor_unsupported": {
         "title": "Kaedah log masuk ini tidak disokong",
-        "body": "Apple ID ini menggunakan kaedah dua faktor yang belum dapat dikendalikan IPAForge, seperti kunci keselamatan. Gunakan Apple ID lain."
+        "body": "Apple ID ini menggunakan kaedah dua faktor yang belum dapat dikendalikan Signet, seperti kunci keselamatan. Gunakan Apple ID lain."
       },
       "sms_unavailable": {
         "title": "Kod melalui mesej teks tidak tersedia",
@@ -530,7 +530,7 @@
       },
       "protocol_error": {
         "title": "Jawapan tidak dijangka daripada Apple",
-        "body": "Apple menghantar sesuatu yang IPAForge tidak fahami. Kemas kini IPAForge, atau laporkannya jika ia terus berlaku."
+        "body": "Apple menghantar sesuatu yang Signet tidak fahami. Kemas kini Signet, atau laporkannya jika ia terus berlaku."
       },
       "session_expired": {
         "title": "Sesi anda tamat tempoh",
@@ -538,7 +538,7 @@
       },
       "account_not_found": {
         "title": "Apple ID tidak ditemui",
-        "body": "IPAForge tidak mempunyai sesi tersimpan untuk Apple ID ini. Log masuk semula."
+        "body": "Signet tidak mempunyai sesi tersimpan untuk Apple ID ini. Log masuk semula."
       },
       "not_eligible": {
         "title": "Apple ID ini tidak boleh digunakan untuk pembangunan",
@@ -566,7 +566,7 @@
       },
       "invalid_app_id_name": {
         "title": "Apple menolak nama App ID",
-        "body": "Apple tidak menerima nama yang dipilih IPAForge untuk App ID. Kemas kini IPAForge, atau laporkannya."
+        "body": "Apple tidak menerima nama yang dipilih Signet untuk App ID. Kemas kini Signet, atau laporkannya."
       },
       "certificate_not_revocable": {
         "title": "Sijil ini tidak boleh dibatalkan di sini",
@@ -596,11 +596,11 @@
     "catalog": {
       "source_gone": {
         "title": "Keluaran tidak lagi tersedia",
-        "body": "Tempat apl ini dimuat turun sudah tiada. Pilih saluran lain, import IPA, atau kemas kini IPAForge."
+        "body": "Tempat apl ini dimuat turun sudah tiada. Pilih saluran lain, import IPA, atau kemas kini Signet."
       },
       "unavailable": {
         "title": "Tidak dapat memuatkan senarai apl",
-        "body": "IPAForge tidak dapat mengambil senarai apl. Semak rangkaian anda dan cuba lagi."
+        "body": "Signet tidak dapat mengambil senarai apl. Semak rangkaian anda dan cuba lagi."
       },
       "download_failed": {
         "title": "Muat turun gagal",
@@ -612,7 +612,7 @@
       },
       "checksum_missing": {
         "title": "Muat turun tidak dapat disahkan",
-        "body": "Keluaran ini tiada cap semak, jadi IPAForge tidak dapat menyemaknya. Pilih saluran lain, atau import IPA sendiri."
+        "body": "Keluaran ini tiada cap semak, jadi Signet tidak dapat menyemaknya. Pilih saluran lain, atau import IPA sendiri."
       },
       "rate_limited": {
         "title": "Terlalu banyak permintaan kepada GitHub",
@@ -640,7 +640,7 @@
     "net": {
       "offline": {
         "title": "Anda di luar talian",
-        "body": "IPAForge tidak dapat mencapai internet. Semak sambungan rangkaian anda dan cuba lagi."
+        "body": "Signet tidak dapat mencapai internet. Semak sambungan rangkaian anda dan cuba lagi."
       }
     },
     "signer": {
@@ -674,15 +674,15 @@
       },
       "zip_slip": {
         "title": "IPA tidak selamat",
-        "body": "IPA cuba menulis fail di luar folder sendiri, jadi IPAForge menolaknya. Pilih IPA lain."
+        "body": "IPA cuba menulis fail di luar folder sendiri, jadi Signet menolaknya. Pilih IPA lain."
       },
       "invalid_certificate": {
         "title": "Sijil tidak sah",
-        "body": "Sijil tandatangan tidak dapat digunakan. Batalkannya supaya IPAForge boleh membuat yang baharu, kemudian cuba lagi."
+        "body": "Sijil tandatangan tidak dapat digunakan. Batalkannya supaya Signet boleh membuat yang baharu, kemudian cuba lagi."
       },
       "unknown_issuer": {
         "title": "Pengeluar sijil tidak dikenali",
-        "body": "IPAForge tidak mengenali siapa yang mengeluarkan sijil. Kemas kini IPAForge dan semak rangkaian anda."
+        "body": "Signet tidak mengenali siapa yang mengeluarkan sijil. Kemas kini Signet dan semak rangkaian anda."
       },
       "invalid_bundle": {
         "title": "Bundle apl tidak sah",
@@ -728,7 +728,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Sijil tidak dapat dikongsi",
-        "body": "Sijil ini tidak mempunyai data yang diperlukan SideStore untuk membukanya. Batalkannya supaya IPAForge boleh membuat yang baharu, kemudian cuba lagi."
+        "body": "Sijil ini tidak mempunyai data yang diperlukan SideStore untuk membukanya. Batalkannya supaya Signet boleh membuat yang baharu, kemudian cuba lagi."
       },
       "team_required": {
         "title": "Pilih pasukan",
@@ -736,7 +736,7 @@
       },
       "kept_ipa_missing": {
         "title": "Apl ini tidak dapat disegar semula di sini",
-        "body": "IPAForge tidak memasangnya pada peranti ini, atau salinan yang disimpan sudah tiada. Tambah .ipa-nya dalam Pramuat untuk memasangnya semula."
+        "body": "Signet tidak memasangnya pada peranti ini, atau salinan yang disimpan sudah tiada. Tambah .ipa-nya dalam Pramuat untuk memasangnya semula."
       },
       "wrong_app": {
         "title": "Pautan ini memberikan apl yang berbeza",
@@ -748,7 +748,7 @@
       },
       "pairing_app_not_found": {
         "title": "Apl itu tiada pada peranti",
-        "body": "Ia telah dibuang, atau ia bukan lagi apl yang dipasang oleh IPAForge. Tutup Fail pemasangan dan buka semula."
+        "body": "Ia telah dibuang, atau ia bukan lagi apl yang dipasang oleh Signet. Tutup Fail pemasangan dan buka semula."
       },
       "certificate_not_stored": {
         "title": "Belum ada sijil pada komputer ini",
@@ -758,15 +758,15 @@
     "rpc": {
       "invalid_message": {
         "title": "Ralat komunikasi dalaman",
-        "body": "Bahagian-bahagian IPAForge tidak dapat memahami satu sama lain. Kemas kini IPAForge, atau laporkannya."
+        "body": "Bahagian-bahagian Signet tidak dapat memahami satu sama lain. Kemas kini Signet, atau laporkannya."
       },
       "disconnected": {
         "title": "Sambungan ke enjin terputus",
-        "body": "Enjin IPAForge berhenti bertindak balas. Cuba lagi, dan laporkannya jika ia terus berlaku."
+        "body": "Enjin Signet berhenti bertindak balas. Cuba lagi, dan laporkannya jika ia terus berlaku."
       },
       "timeout": {
         "title": "Enjin tidak menjawab",
-        "body": "Enjin IPAForge mengambil masa terlalu lama untuk menjawab. Cuba lagi, dan laporkannya jika ia terus berlaku."
+        "body": "Enjin Signet mengambil masa terlalu lama untuk menjawab. Cuba lagi, dan laporkannya jika ia terus berlaku."
       }
     },
     "internal": {
@@ -810,7 +810,7 @@
     "choose-another-ipa": "Pilih IPA lain",
     "choose-another-channel": "Pilih saluran lain",
     "import-ipa": "Import IPA",
-    "update-ipaforge": "Kemas kini IPAForge",
+    "update-ipaforge": "Kemas kini Signet",
     "report-issue": "Laporkan masalah",
     "or": "Atau",
     "switchAccount": {
@@ -883,7 +883,7 @@
         "how": "Tetapkan kod laluan pada peranti di Tetapan › Face ID & Kod Laluan, kemudian cuba lagi."
       },
       "installDeviceSupport": {
-        "how": "Pada Windows, pasang Apple Devices (atau iTunes) daripada Microsoft Store, kemudian mulakan semula IPAForge."
+        "how": "Pada Windows, pasang Apple Devices (atau iTunes) daripada Microsoft Store, kemudian mulakan semula Signet."
       },
       "reinstallApp": {
         "how": "Padamkan apl daripada peranti, kemudian cuba lagi."
@@ -901,7 +901,7 @@
         "button": "Buka pelayan anisette"
       },
       "allowLocalNetwork": {
-        "how": "Buka Tetapan Sistem › Privasi & Keselamatan › Rangkaian Setempat, hidupkan IPAForge, kemudian cuba lagi. Atau sambungkan peranti dengan kabel."
+        "how": "Buka Tetapan Sistem › Privasi & Keselamatan › Rangkaian Setempat, hidupkan Signet, kemudian cuba lagi. Atau sambungkan peranti dengan kabel."
       }
     },
     "reportHint": "Membuka isu GitHub baharu dengan diagnostik yang sudah diisi. Tiada apa-apa dihantar sehingga anda menyerahkannya.",
@@ -1010,7 +1010,7 @@
     "forget": {
       "action": "Lupakan…",
       "title": "Lupakan {name}?",
-      "body": "IPAForge membuang pemasangan komputer ini. Apl yang sudah ada padanya kekal. Untuk menggunakannya semula, pasangkannya semula.",
+      "body": "Signet membuang pemasangan komputer ini. Apl yang sudah ada padanya kekal. Untuk menggunakannya semula, pasangkannya semula.",
       "confirm": "Lupakan"
     }
   },
@@ -1052,15 +1052,15 @@
     "suggested": "Dicadangkan",
     "team": {
       "title": "Pasukan mana yang patut menandatangani apl?",
-      "body": "Apple ID ini tergolong dalam lebih daripada satu pasukan. IPAForge mengingati pilihan anda untuk Apple ID ini.",
+      "body": "Apple ID ini tergolong dalam lebih daripada satu pasukan. Signet mengingati pilihan anda untuk Apple ID ini.",
       "free": "Percuma: apl tamat tempoh selepas 7 hari, 3 apl bagi setiap peranti",
       "paid": "Berbayar: apl bertahan setahun, tiada had apl",
       "checking": "Menggunakan pasukan ini…"
     },
     "revoke": {
       "title": "Batalkan sijil?",
-      "body": "Pasukan ini sudah mencapai maksimum sijil pembangunan, jadi IPAForge perlu membatalkan satu untuk membuat sijilnya sendiri. Apl yang ditandatangani dengan sijil yang dibatalkan akan berhenti disegarkan semula.",
-      "ipaforge": "Dibuat oleh IPAForge pada komputer lain",
+      "body": "Pasukan ini sudah mencapai maksimum sijil pembangunan, jadi Signet perlu membatalkan satu untuk membuat sijilnya sendiri. Apl yang ditandatangani dengan sijil yang dibatalkan akan berhenti disegarkan semula.",
+      "ipaforge": "Dibuat oleh Signet pada komputer lain",
       "sidestore": "Dibuat oleh SideStore",
       "machine": "Dibuat pada “{machine}” (biasanya Xcode)",
       "unknown": "Dibuat oleh alat yang tidak diketahui",
@@ -1102,7 +1102,7 @@
   },
   "signIn": {
     "title": "Tambah Apple ID",
-    "body": "IPAForge menandatangani apl dengannya. Kata laluan anda hanya dihantar kepada Apple.",
+    "body": "Signet menandatangani apl dengannya. Kata laluan anda hanya dihantar kepada Apple.",
     "appleId": "Apple ID",
     "password": "Kata laluan",
     "submit": "Log masuk",
@@ -1113,20 +1113,20 @@
       "close": "Selesai"
     },
     "rememberPassword": "Simpan kata laluan saya dalam rantai kunci sistem",
-    "rememberPasswordHint": "Membolehkan IPAForge log masuk semula dengan sendirinya apabila sesi tamat tempoh.",
+    "rememberPasswordHint": "Membolehkan Signet log masuk semula dengan sendirinya apabila sesi tamat tempoh.",
     "resuming": {
       "title": "Log masuk semula",
-      "body": "Log masuk ke {appleId} dengan apa yang telah disimpan IPAForge…",
+      "body": "Log masuk ke {appleId} dengan apa yang telah disimpan Signet…",
       "cancel": "Batal"
     }
   },
   "accounts": {
-    "description": "Apple ID yang digunakan IPAForge untuk menandatangani apl. Yang sedang digunakan dipaparkan dalam bar atas.",
+    "description": "Apple ID yang digunakan Signet untuk menandatangani apl. Yang sedang digunakan dipaparkan dalam bar atas.",
     "list": "Apple ID tersimpan",
     "empty": "Belum ada Apple ID. Tambah satu untuk memasang SideStore.",
     "notSaved": {
       "title": "Apple ID tidak disimpan",
-      "body": "IPAForge tidak dapat menggunakan rantai kunci sistem (akses mungkin telah ditolak), jadi Apple ID anda hanya disimpan sehingga ia ditutup. Untuk menyimpannya, buka IPAForge semula dan benarkan akses rantai kunci apabila diminta."
+      "body": "Signet tidak dapat menggunakan rantai kunci sistem (akses mungkin telah ditolak), jadi Apple ID anda hanya disimpan sehingga ia ditutup. Untuk menyimpannya, buka Signet semula dan benarkan akses rantai kunci apabila diminta."
     },
     "freeTeam": "{name} (percuma)",
     "withState": "{line} · {state}",
@@ -1143,13 +1143,13 @@
     "signOut": {
       "action": "Log keluar",
       "title": "Log keluar daripada {appleId}?",
-      "forgets": "IPAForge melupakan Apple ID ini, sesinya dan kata laluan tersimpannya.",
+      "forgets": "Signet melupakan Apple ID ini, sesinya dan kata laluan tersimpannya.",
       "keeps": "Sijil tandatangannya kekal pada komputer ini, jadi log masuk semula akan menggunakannya semula. Apl yang sudah dipasang terus berfungsi sehingga tamat tempoh.",
       "confirm": "Log keluar"
     }
   },
   "apps": {
-    "description": "Apl yang dipasang IPAForge pada peranti ini. Segar semula menandatangani satu semula sebelum ia tamat tempoh, dengan mengekalkan datanya.",
+    "description": "Apl yang dipasang Signet pada peranti ini. Segar semula menandatangani satu semula sebelum ia tamat tempoh, dengan mengekalkan datanya.",
     "refreshAll": "{count, plural, =0 {Segar semula semua} other {Segar semula semua (#)}}",
     "updateAll": "{count, plural, other {Kemas kini semua (#)}}",
     "refresh": "Segar semula",
@@ -1158,7 +1158,7 @@
     "removeApp": "Buang {name}",
     "updateTo": "Kemas kini: {version}",
     "from": "Daripada {source}",
-    "needsIpa": "Dipasang oleh IPAForge daripada .ipa pada komputer lain. Tambah .ipa itu dalam Pramuat sekali untuk menyegar semulanya di sini.",
+    "needsIpa": "Dipasang oleh Signet daripada .ipa pada komputer lain. Tambah .ipa itu dalam Pramuat sekali untuk menyegar semulanya di sini.",
     "thisDevice": "peranti ini",
     "badge": "{count, plural, other {# apl akan disegar semula tidak lama lagi}}",
     "expiry": {
@@ -1199,22 +1199,22 @@
       "autoOff": "Mati"
     },
     "list": {
-      "title": "Dipasang oleh IPAForge",
+      "title": "Dipasang oleh Signet",
       "count": "{count, plural, other {# apl · yang paling awal dahulu}}",
       "empty": "Belum ada apl. Pasang SideStore, atau pramuat apl, dan ia akan dipaparkan di sini."
     },
     "others": {
-      "title": "Belum dikekalkan oleh IPAForge",
-      "hint": "Dipasang sebelum versi IPAForge ini, atau oleh alat lain",
-      "found": "Ditemui dalam {source}. Segar semula memasangnya dari sana, dengan mengekalkan datanya, dan IPAForge akan terus menyegarkannya selepas itu.",
-      "foundMany": "Ditemui dalam {source} dan {count, plural, other {# sumber lain}}. Segar semula memasangnya daripada yang dipilih di bawah, dengan mengekalkan datanya, dan IPAForge akan terus menyegarkannya selepas itu.",
+      "title": "Belum dikekalkan oleh Signet",
+      "hint": "Dipasang sebelum versi Signet ini, atau oleh alat lain",
+      "found": "Ditemui dalam {source}. Segar semula memasangnya dari sana, dengan mengekalkan datanya, dan Signet akan terus menyegarkannya selepas itu.",
+      "foundMany": "Ditemui dalam {source} dan {count, plural, other {# sumber lain}}. Segar semula memasangnya daripada yang dipilih di bawah, dengan mengekalkan datanya, dan Signet akan terus menyegarkannya selepas itu.",
       "pickSource": "Pasang daripada",
       "choice": "{source} · {version}",
-      "how": "Tambah .ipa-nya dalam Pramuat sekali, dan IPAForge akan terus menyegarkannya selepas itu."
+      "how": "Tambah .ipa-nya dalam Pramuat sekali, dan Signet akan terus menyegarkannya selepas itu."
     },
     "auto": {
       "title": "Segar semula apl secara automatik",
-      "body": "Semasa IPAForge dibuka dan peranti disambungkan, apl disegar semula dengan sendirinya sebelum tamat tempoh.",
+      "body": "Semasa Signet dibuka dan peranti disambungkan, apl disegar semula dengan sendirinya sebelum tamat tempoh.",
       "toggle": "Segar semula secara automatik",
       "when": "Segar semula apabila apl tinggal",
       "days": "{count, plural, other {# hari lagi}}"
@@ -1228,7 +1228,7 @@
       "title": "Fail pemasangan",
       "hint": "Fail pemasangan membolehkan apl mencapai peranti anda dengan sendirinya, untuk menyegar semula dan memasang apl. Sesiapa yang memegangnya boleh menggunakan peranti, jadi berikan satu kepada apl anda sendiri hanya apabila arahannya memintanya.",
       "reading": "Membaca fail pemasangan…",
-      "empty": "Tiada apl pemasangan atau apl yang dipasang oleh IPAForge pada peranti ini.",
+      "empty": "Tiada apl pemasangan atau apl yang dipasang oleh Signet pada peranti ini.",
       "classic": {
         "thisComputer": "Pemasangan: milik komputer ini",
         "otherComputer": "Pemasangan: milik komputer lain",
@@ -1257,14 +1257,14 @@
       "newRemote": "Pemasangan jauh baharu",
       "done": "Selesai",
       "addTitle": "Tambah fail pemasangan pada {name}",
-      "addBody": "IPAForge menulis fail pemasangan komputer ini ke dalam folder apl pada peranti anda. Sesiapa yang memegangnya boleh menggunakan peranti: tambah hanya pada apl yang anda percayai.",
+      "addBody": "Signet menulis fail pemasangan komputer ini ke dalam folder apl pada peranti anda. Sesiapa yang memegangnya boleh menggunakan peranti: tambah hanya pada apl yang anda percayai.",
       "pathLabel": "Laluan di dalam apl",
-      "pathHint": "Daripada arahan apl; biasanya dalam Documents. IPAForge mengingatinya untuk apl ini.",
+      "pathHint": "Daripada arahan apl; biasanya dalam Documents. Signet mengingatinya untuk apl ini.",
       "pathInvalid": "Gunakan laluan dalam Documents atau Library yang berakhir dengan .plist atau .mobiledevicepairing.",
       "removeTitle": "Buang fail pemasangan {name}?",
       "removeBody": "Ia tidak lagi dapat mencapai peranti anda dengan sendirinya (menyegar semula, memasang) sehingga fail pemasangan diletakkan semula.",
       "newRemoteTitle": "Buat pemasangan jauh baharu?",
-      "newRemoteBody": "IPAForge membuat pemasangan jauh baharu dengan peranti anda dan meletakkannya dalam SideStore. Peranti mungkin meminta anda mempercayai komputer ini. Pemasangan jauh yang lama berhenti berfungsi.",
+      "newRemoteBody": "Signet membuat pemasangan jauh baharu dengan peranti anda dan meletakkannya dalam SideStore. Peranti mungkin meminta anda mempercayai komputer ini. Pemasangan jauh yang lama berhenti berfungsi.",
       "newRemoteConfirm": "Buat yang baharu",
       "newRemoteWaiting": "Jika peranti anda bertanya, ketik Percayai dan masukkan kod laluannya.",
       "tag": "Tiada fail pemasangan",
@@ -1274,7 +1274,7 @@
   },
   "logs": {
     "title": "Log",
-    "lede": "Apa yang dilakukan IPAForge, baris demi baris. Bukanya dari mana-mana dengan",
+    "lede": "Apa yang dilakukan Signet, baris demi baris. Bukanya dari mana-mana dengan",
     "shortcut": {
       "control": "Ctrl+",
       "command": "⌘",
@@ -1343,7 +1343,7 @@
     "empty": {
       "none": {
         "title": "Belum ada yang dilog",
-        "body": "Baris muncul di sini semasa IPAForge bekerja: menyambung peranti, log masuk, memasang."
+        "body": "Baris muncul di sini semasa Signet bekerja: menyambung peranti, log masuk, memasang."
       },
       "noMatch": {
         "title": "Tiada baris yang sepadan",
@@ -1427,7 +1427,7 @@
       "from": "Daripada",
       "builtin": "Terbina dalam · dipercayai",
       "added": "Sumber yang anda tambah",
-      "untrusted": "Daripada sumber yang anda tambah: IPAForge tidak menyemak apl-aplnya.",
+      "untrusted": "Daripada sumber yang anda tambah: Signet tidak menyemak apl-aplnya.",
       "add": "Tambah ke senarai",
       "inList": "Dalam senarai",
       "close": "Tutup",
@@ -1435,13 +1435,13 @@
       "noReleases": "Keluarannya tidak dapat dibaca sekarang. Semak sambungan dan buka semula."
     },
     "sources": {
-      "description": "Tempat Semak imbas apl menemui apl. Sumber terbina dalam dikekalkan oleh IPAForge; tambah yang lain melalui pautannya (format AltStore).",
+      "description": "Tempat Semak imbas apl menemui apl. Sumber terbina dalam dikekalkan oleh Signet; tambah yang lain melalui pautannya (format AltStore).",
       "add": "Tambah sumber…",
       "refreshAll": "Segar semula semua",
       "list": "Sumber",
       "builtin": "Terbina dalam · dipercayai",
       "added": "Ditambah oleh anda",
-      "catalogName": "Katalog IPAForge",
+      "catalogName": "Katalog Signet",
       "apps": "{count, plural, other {# apl}}",
       "updated": "dikemas kini {when}",
       "notRead": "Belum dibaca",
@@ -1454,7 +1454,7 @@
       "remove": "Buang {name}",
       "on": "Hidup",
       "off": "Mati",
-      "note": "IPAForge tidak menyemak apl dalam sumber yang anda tambah. Tambah hanya sumber yang anda percayai.",
+      "note": "Signet tidak menyemak apl dalam sumber yang anda tambah. Tambah hanya sumber yang anda percayai.",
       "refreshOne": "Segar semula",
       "removeOne": "Buang"
     },
@@ -1466,12 +1466,12 @@
       "check": "Semak",
       "checking": "Menyemak sumber…",
       "notLink": "Masukkan pautan yang bermula dengan https://",
-      "notHttps": "Gunakan pautan https://: IPAForge hanya membaca sumber melalui sambungan selamat.",
+      "notHttps": "Gunakan pautan https://: Signet hanya membaca sumber melalui sambungan selamat.",
       "previewTitle": "Tambah sumber ini?",
       "includes": "{count, plural, other {# apl, termasuk:}}",
       "skipped": "{count, plural, other {# lagi ditinggalkan: muat turunnya bukan .ipa.}}",
       "warningTitle": "Tambah hanya sumber yang anda percayai",
-      "warningBody": "IPAForge tidak menyemak apl dalam sumber yang anda tambah. Setiap apl tetap disemak sebelum dipasang.",
+      "warningBody": "Signet tidak menyemak apl dalam sumber yang anda tambah. Setiap apl tetap disemak sebelum dipasang.",
       "back": "Kembali",
       "confirm": "Tambah sumber"
     },
@@ -1503,7 +1503,7 @@
     },
     "problem": {
       "notIpa": "Hanya fail .ipa boleh dipasang.",
-      "unreadable": "IPAForge tidak dapat membaca fail ini. Tambahkannya dengan Pilih fail… sebaliknya.",
+      "unreadable": "Signet tidak dapat membaca fail ini. Tambahkannya dengan Pilih fail… sebaliknya.",
       "needsIos": "Memerlukan iOS {needs}; peranti ini mempunyai iOS {has}."
     },
     "summary": {
@@ -1523,7 +1523,7 @@
     },
     "link": {
       "title": "Tambah daripada pautan",
-      "body": "Pautan terus ke fail .ipa. IPAForge memuat turunnya, kemudian menyemaknya seperti apl lain.",
+      "body": "Pautan terus ke fail .ipa. Signet memuat turunnya, kemudian menyemaknya seperti apl lain.",
       "label": "Pautan",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Tambah",
@@ -1548,7 +1548,7 @@
       "refresh": {
         "profile": "Profil baharu sahaja, tiada apa dipasang semula",
         "certificate": "Dipasang semula: sijil yang menandatanganinya tidak lagi sah",
-        "unmarked": "Dipasang semula: IPAForge tidak dapat mengetahui sijil mana yang menandatanganinya",
+        "unmarked": "Dipasang semula: Signet tidak dapat mengetahui sijil mana yang menandatanganinya",
         "appId": "Dipasang semula: Apple membuang App ID-nya setelah ia tamat tempoh",
         "sidestore": "Dipasang semula, datanya dikekalkan, supaya SideStore sendiri menunjukkan tarikh baharu"
       },
@@ -1568,7 +1568,7 @@
   },
   "repair": {
     "title": "Baiki SideStore",
-    "description": "IPAForge menyemak SideStore pada {device} dan membetulkan apa yang menghalangnya daripada menyegar semula apl anda dengan sendirinya.",
+    "description": "Signet menyemak SideStore pada {device} dan membetulkan apa yang menghalangnya daripada menyegar semula apl anda dengan sendirinya.",
     "checkAgain": "Semak semula",
     "checking": "Menyemak SideStore…",
     "checks": "Semakan",
@@ -1619,7 +1619,7 @@
       "ok": "Masih sah di pihak Apple.",
       "revoked": "Ia dibatalkan atau telah tamat tempoh. SideStore berhenti dibuka pada pelancaran seterusnya.",
       "revokedTag": "Dibatalkan",
-      "unknown": "Dipasang oleh alat lain, jadi IPAForge tidak dapat melihat sijil mana yang menandatanganinya. Baiki boleh memasangnya semula untuk memastikan."
+      "unknown": "Dipasang oleh alat lain, jadi Signet tidak dapat melihat sijil mana yang menandatanganinya. Baiki boleh memasangnya semula untuk memastikan."
     },
     "own": {
       "title": "SideStore boleh menandatangani apl dengan sendirinya",
@@ -1638,7 +1638,7 @@
       "otherTag": "Komputer lain"
     },
     "manual": {
-      "title": "Pada iPhone anda · IPAForge tidak dapat menyemak ini",
+      "title": "Pada iPhone anda · Signet tidak dapat menyemak ini",
       "tag": "Semak sendiri",
       "vpn": {
         "title": "VPN SideStore hidup apabila ia menyegar semula",
@@ -1652,7 +1652,7 @@
     "plan": {
       "title": "Baiki akan",
       "reinstall": "Pasang SideStore semula",
-      "reinstallBody": "Daripada katalog IPAForge, ditandatangani dengan sijil sah yang turut diletakkan di dalamnya. Datanya dan apl anda kekal.",
+      "reinstallBody": "Daripada katalog Signet, ditandatangani dengan sijil sah yang turut diletakkan di dalamnya. Datanya dan apl anda kekal.",
       "profile": "Beri SideStore profil baharu",
       "profileBody": "Tiada apa dipasang semula.",
       "pairing": "Letakkan fail pemasangan komputer ini",
@@ -1696,7 +1696,7 @@
       "missingTag": "Tiada",
       "rejected": "{device} tidak lagi menerimanya (Percayainya telah ditetapkan semula). Meletakkan fail pemasangan komputer ini akan membuat yang baharu.",
       "rejectedTag": "Tidak diterima",
-      "other": "Ia milik komputer lain, jadi IPAForge tidak dapat menyemaknya. Meletakkan fail pemasangan komputer ini akan menggantikannya.",
+      "other": "Ia milik komputer lain, jadi Signet tidak dapat menyemaknya. Meletakkan fail pemasangan komputer ini akan menggantikannya.",
       "otherTag": "Komputer lain",
       "notNeeded": "Tidak diperlukan di bawah iOS 17.4.",
       "notNeededTag": "Tidak diperlukan"
@@ -1709,7 +1709,7 @@
     "sourceTitle": "Tambah {name} ke SideStore",
     "sourceBody": "SideStore turut menunjukkan apl-aplnya, dan mengekalkannya terkini pada iPhone. SideStore juga tidak menyemak apl dalam sumber: tambah hanya sumber yang anda percayai.",
     "installTitle": "Pasang {name} dengan SideStore",
-    "installBody": "SideStore memuat turun {name} {version}, menandatanganinya dengan Apple ID anda dan memasangnya pada iPhone sendiri. Pada Apple ID percuma, ia dikira dalam 3 apl. Ia dipaparkan dalam Apl setelah IPAForge menyegar semulanya.",
+    "installBody": "SideStore memuat turun {name} {version}, menandatanganinya dengan Apple ID anda dan memasangnya pada iPhone sendiri. Pada Apple ID percuma, ia dikira dalam 3 apl. Ia dipaparkan dalam Apl setelah Signet menyegar semulanya.",
     "qrLabel": "Kod QR pautan di bawah",
     "steps": {
       "camera": "Buka Kamera pada {device} dan halakan pada kod.",
@@ -1753,7 +1753,7 @@
       "title": "Buka kuncinya",
       "locked": "Dikunci",
       "unlocked": "Tidak berkunci",
-      "how": "Biarkan tidak berkunci semasa IPAForge memasang."
+      "how": "Biarkan tidak berkunci semasa Signet memasang."
     },
     "trust": {
       "title": "Percayai komputer ini",
@@ -1810,20 +1810,20 @@
   },
   "updates": {
     "screen": {
-      "label": "Mengemas kini IPAForge"
+      "label": "Mengemas kini Signet"
     },
     "checking": {
       "title": "Menyemak kemas kini…"
     },
     "downloading": {
-      "title": "Mengemas kini IPAForge",
-      "body": "Versi {version} sudah keluar. Ia dimuat turun dan dipasang sekarang, kemudian IPAForge dibuka semula dengan sendirinya.",
+      "title": "Mengemas kini Signet",
+      "body": "Versi {version} sudah keluar. Ia dimuat turun dan dipasang sekarang, kemudian Signet dibuka semula dengan sendirinya.",
       "starting": "Memulakan muat turun…",
       "percent": "{fraction, number, percent}"
     },
     "installing": {
       "title": "Memasang {version}…",
-      "body": "IPAForge dibuka semula sebentar lagi."
+      "body": "Signet dibuka semula sebentar lagi."
     },
     "failed": {
       "title": "Kemas kini tidak selesai",
@@ -1833,15 +1833,15 @@
       "skip": "Gunakan versi ini buat masa ini"
     },
     "manual": {
-      "title": "IPAForge {version} sudah keluar",
+      "title": "Signet {version} sudah keluar",
       "body": "Salinan ini dipasang daripada {package, select, msi {pemasang .msi} deb {pakej .deb} rpm {pakej .rpm} other {sebuah pakej}}, yang tidak dapat mengemas kini dirinya. Muat turun versi baharu dan pasang di atas yang ini: Apple ID, apl dan tetapan anda kekal.",
       "download": "Muat turun {version}",
       "later": "Kemudian"
     },
     "nativeBuild": {
       "title": "Ini ialah binaan Intel",
-      "body": "Mac anda menggunakan silikon Apple, jadi salinan IPAForge ini berjalan melalui Rosetta dan segalanya lebih perlahan. Muat turun binaan silikon Apple dan pasang di atas yang ini; Apple ID, peranti dan apl anda kekal.",
-      "file": "IPAForge-…-mac-arm64.dmg",
+      "body": "Mac anda menggunakan silikon Apple, jadi salinan Signet ini berjalan melalui Rosetta dan segalanya lebih perlahan. Muat turun binaan silikon Apple dan pasang di atas yang ini; Apple ID, peranti dan apl anda kekal.",
+      "file": "Signet-…-mac-arm64.dmg",
       "later": "Kemudian",
       "download": "Muat turun untuk silikon Apple"
     }
@@ -1857,13 +1857,13 @@
       "removed": "Dibuang"
     },
     "dialog": {
-      "title": "Apa yang baharu dalam IPAForge",
+      "title": "Apa yang baharu dalam Signet",
       "everyVersion": "Setiap versi",
       "close": "Faham"
     },
     "page": {
       "title": "Apa yang baharu",
-      "lede": "Semua yang berubah dalam IPAForge, yang terbaharu dahulu.",
+      "lede": "Semua yang berubah dalam Signet, yang terbaharu dahulu.",
       "current": "Versi ini",
       "release": "Keluaran di GitHub"
     }
@@ -1897,8 +1897,8 @@
       "usedFree": "{count} daripada {max} digunakan (pasukan percuma boleh menyimpan {max})",
       "usedPaid": "{count, plural, other {# sijil}}",
       "maker": {
-        "thisComputer": "IPAForge pada komputer ini",
-        "ipaforge": "IPAForge pada komputer lain",
+        "thisComputer": "Signet pada komputer ini",
+        "ipaforge": "Signet pada komputer lain",
         "sidestore": "SideStore",
         "machine": "“{machine}” (biasanya Xcode)",
         "unknown": "Alat yang tidak diketahui"
@@ -1908,7 +1908,7 @@
       "signsNothing": "Tidak menandatangani apa-apa pada {device}",
       "revoke": "Batalkan",
       "revokeOne": "Batalkan {name}",
-      "empty": "Pasukan belum mempunyai sijil. IPAForge membuatnya kali pertama ia memasang.",
+      "empty": "Pasukan belum mempunyai sijil. Signet membuatnya kali pertama ia memasang.",
       "import": "Import .p12…",
       "export": "Eksport .p12"
     },
@@ -1917,7 +1917,7 @@
       "apps": "Ini berhenti dibuka pada {device} sehingga ditandatangani semula (Segar semula pada Apl melakukannya):",
       "none": "Tiada apa pada {device} yang ditandatangani dengannya.",
       "noDevice": "Sambungkan peranti anda untuk melihat apl mana yang ditandatangani sijil ini.",
-      "thisComputer": "IPAForge membuat yang baharu pada kali berikutnya ia memasang atau menyegar semula.",
+      "thisComputer": "Signet membuat yang baharu pada kali berikutnya ia memasang atau menyegar semula.",
       "sidestore": "SideStore membuatnya untuk menyegar semula dengan sendirinya: ia membuat yang baharu pada kali berikutnya anda log masuk di sana.",
       "machine": "Xcode pada komputer itu membuat yang baharu pada kali berikutnya ia menandatangani.",
       "exportedToo": ".p12 yang dieksport daripadanya juga berhenti berfungsi."
@@ -1954,7 +1954,7 @@
       "body": "{count, plural, other {Ia dibuang daripada {device}. Tiada apl di sana memerlukannya.}}"
     },
     "groups": {
-      "hint": "Apl dalam kumpulan yang sama berkongsi fail (SideStore dan widgetnya, contohnya). IPAForge membuatnya apabila apl memerlukan satu.",
+      "hint": "Apl dalam kumpulan yang sama berkongsi fail (SideStore dan widgetnya, contohnya). Signet membuatnya apabila apl memerlukan satu.",
       "empty": "Pasukan belum mempunyai kumpulan apl."
     },
     "devices": {
@@ -1963,7 +1963,7 @@
       "used": "{count} daripada {max} tahun ini",
       "connected": "Disambungkan",
       "unnamed": "Peranti tanpa nama",
-      "empty": "Belum ada peranti didaftarkan. IPAForge mendaftarkan peranti anda kali pertama ia memasang."
+      "empty": "Belum ada peranti didaftarkan. Signet mendaftarkan peranti anda kali pertama ia memasang."
     },
     "exportDialog": {
       "title": "Eksport sijil komputer ini",
@@ -1976,7 +1976,7 @@
     },
     "importDialog": {
       "title": "Import sijil",
-      "body": ".p12 daripada komputer lain atau SideStore. IPAForge menyemak Apple masih menyenaraikannya untuk pasukan ini, kemudian menandatangani dengannya di sini: tiada sijil baharu, tiada slot digunakan.",
+      "body": ".p12 daripada komputer lain atau SideStore. Signet menyemak Apple masih menyenaraikannya untuk pasukan ini, kemudian menandatangani dengannya di sini: tiada sijil baharu, tiada slot digunakan.",
       "noFile": "Tiada fail dipilih",
       "choose": "Pilih…",
       "password": "Kata laluannya",
@@ -2005,7 +2005,7 @@
     "copy": "Salin",
     "copied": "Disalin",
     "welcome": {
-      "title": "Selamat datang ke IPAForge",
+      "title": "Selamat datang ke Signet",
       "lead": "Beberapa langkah menyediakan komputer, iPhone dan Apple ID anda, kemudian anda boleh memasang SideStore. Pilih bahasa anda dahulu.",
       "needTitle": "Apa yang anda perlukan",
       "needDevice": "iPhone atau iPad dengan iOS 15 atau lebih baharu, dan kabel USB-nya",
@@ -2016,7 +2016,7 @@
     },
     "computer": {
       "title": "Komputer ini",
-      "lead": "IPAForge menyemak sama ada komputer ini boleh log masuk ke Apple: pelayan Apple, jam dan pelayan anisette. Jika ia tidak dapat berhubung dengan iPhone, ia juga memberitahu cara membetulkannya.",
+      "lead": "Signet menyemak sama ada komputer ini boleh log masuk ke Apple: pelayan Apple, jam dan pelayan anisette. Jika ia tidak dapat berhubung dengan iPhone, ia juga memberitahu cara membetulkannya.",
       "failed": "Semakan tidak berjalan. Semak semula, atau langkau langkah ini.",
       "service": {
         "title": "Perkhidmatan sambungan iPhone",
@@ -2028,7 +2028,7 @@
       "apple": {
         "title": "Pelayan Apple",
         "ok": "Dapat dicapai.",
-        "fix": "IPAForge tidak dapat mencapai Apple. Semak sambungan internet, VPN atau tembok api anda."
+        "fix": "Signet tidak dapat mencapai Apple. Semak sambungan internet, VPN atau tembok api anda."
       },
       "clock": {
         "title": "Jam",
@@ -2050,7 +2050,7 @@
     "appleid": {
       "title": "Apple ID anda",
       "lead": "Apple menandatangani apl yang anda pasang dengan Apple ID anda. Kata laluan anda hanya dihantar kepada Apple dan kekal dalam rantai kunci komputer ini.",
-      "freeNote": "Apple ID percuma boleh digunakan: aplnya bertahan 7 hari dan IPAForge boleh menyegar semulanya. Akaun pembangun berbayar bertahan setahun.",
+      "freeNote": "Apple ID percuma boleh digunakan: aplnya bertahan 7 hari dan Signet boleh menyegar semulanya. Akaun pembangun berbayar bertahan setahun.",
       "signIn": "Log masuk dengan Apple ID",
       "signedIn": "Telah log masuk.",
       "team": "Pasukan yang menandatangani apl",
@@ -2059,13 +2059,13 @@
     },
     "banner": {
       "label": "Panduan persediaan",
-      "text": "Selesaikan penyediaan IPAForge: {done} daripada {total} langkah selesai.",
+      "text": "Selesaikan penyediaan Signet: {done} daripada {total} langkah selesai.",
       "continue": "Teruskan panduan",
       "notNow": "Bukan sekarang"
     },
     "install": {
       "title": "Pasang SideStore",
-      "lead": "SideStore menyegar semula apl anda pada iPhone dengan sendirinya dan memasang lebih banyak lagi. IPAForge memberinya fail pemasangan dan sijil yang diperlukannya.",
+      "lead": "SideStore menyegar semula apl anda pada iPhone dengan sendirinya dan memasang lebih banyak lagi. Signet memberinya fail pemasangan dan sijil yang diperlukannya.",
       "notNow": "Bukan sekarang"
     },
     "onphone": {
@@ -2074,7 +2074,7 @@
     },
     "around": {
       "title": "Anda sudah bersedia",
-      "lead": "Inilah lokasi segala-galanya. Semasa IPAForge dibuka, ia menyegar semula apl anda sebelum tamat tempoh.",
+      "lead": "Inilah lokasi segala-galanya. Semasa Signet dibuka, ia menyegar semula apl anda sebelum tamat tempoh.",
       "again": "Jalankan panduan ini semula pada bila-bila masa daripada Tetapan.",
       "showMe": "Tunjukkan saya sekeliling",
       "apps": {
@@ -2125,7 +2125,7 @@
     },
     "apps": {
       "title": "Apl",
-      "text": "Bila setiap apl tamat tempoh, dengan Segar semula dan Kemas kini. IPAForge menyegar semulanya sendiri semasa dibuka. Fail pemasangan juga ada di sini."
+      "text": "Bila setiap apl tamat tempoh, dengan Segar semula dan Kemas kini. Signet menyegar semulanya sendiri semasa dibuka. Fail pemasangan juga ada di sini."
     },
     "devices": {
       "title": "Peranti",
@@ -2137,11 +2137,11 @@
     },
     "pickers": {
       "title": "Peranti dan Apple ID",
-      "text": "Tukar iPhone atau Apple ID yang digunakan IPAForge di sini, pada bila-bila masa."
+      "text": "Tukar iPhone atau Apple ID yang digunakan Signet di sini, pada bila-bila masa."
     },
     "logs": {
       "title": "Log",
-      "text": "Setiap langkah yang diambil IPAForge. Lampirkannya pada laporan pepijat (⌘L / Ctrl+L)."
+      "text": "Setiap langkah yang diambil Signet. Lampirkannya pada laporan pepijat (⌘L / Ctrl+L)."
     },
     "settings": {
       "title": "Tetapan",
@@ -2181,8 +2181,8 @@
       "screen": "Biarkan skrin pemasangan terbuka: peranti hanya dapat ditemui semasa ia memaparkannya.",
       "network": "Wi-Fi yang sama dengan komputer ini: bukan rangkaian tetamu, dan tiada VPN di kedua-dua belah.",
       "ipv6": "IPv6 dihidupkan pada penghala (Apple memerlukannya untuk pemasangan).",
-      "macos": "macOS: Tetapan Sistem → Privasi & Keselamatan → Rangkaian Setempat → IPAForge dihidupkan.",
-      "windows": "Windows: benarkan IPAForge pada rangkaian peribadi apabila tembok api bertanya."
+      "macos": "macOS: Tetapan Sistem → Privasi & Keselamatan → Rangkaian Setempat → Signet dihidupkan.",
+      "windows": "Windows: benarkan Signet pada rangkaian peribadi apabila tembok api bertanya."
     },
     "failed": "Carian pada rangkaian anda berhenti. Tutup ini dan buka semula.",
     "code": {

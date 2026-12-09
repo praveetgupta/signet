@@ -2,8 +2,8 @@ import { LINK_CLASSES } from '@ui/components/shell/constants.ts'
 import type { NoteKind, ReleaseNotes } from '@ui/features/whats-new/types.ts'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
-/** IPAForge's releases on GitHub, each version's under `tag/v<version>`. */
-export const RELEASES_URL = 'https://github.com/IPAForge/ipaforge/releases'
+/** Signet's releases on GitHub, each version's under `tag/v<version>`. */
+export const RELEASES_URL = 'https://github.com/Signet/ipaforge/releases'
 
 /** The changelog page. */
 export const WHATS_NEW_PATH = '/whats-new'
@@ -141,7 +141,7 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
       {
         kind: 'new',
         title: 'Anisette servers',
-        text: 'In Settings: IPAForge picks a working server by itself, or you choose one, test them, and add your own.'
+        text: 'In Settings: Signet picks a working server by itself, or you choose one, test them, and add your own.'
       },
       {
         kind: 'new',
@@ -162,7 +162,7 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
       },
       {
         kind: 'fixed',
-        text: 'After a refused keychain prompt, IPAForge asks again next time, so your Apple IDs are saved once you allow it.'
+        text: 'After a refused keychain prompt, Signet asks again next time, so your Apple IDs are saved once you allow it.'
       },
       {
         kind: 'fixed',
@@ -173,32 +173,32 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
     version: '0.1.0-alpha.5',
     date: '2026-10-20',
-    lead: 'IPAForge has a home of its own, and stays open source for good.',
+    lead: 'Signet has a home of its own, and stays open source for good.',
     items: [
       {
         kind: 'new',
         title: 'A website',
-        text: 'ipaforge.com: what IPAForge does, the downloads, and a Discord to ask for help.'
+        text: 'ipaforge.com: what Signet does, the downloads, and a Discord to ask for help.'
       },
       {
         kind: 'changed',
-        text: 'IPAForge moves to github.com/IPAForge/ipaforge, and updates itself from there. Old links still work.'
+        text: 'Signet moves to github.com/Signet/ipaforge, and updates itself from there. Old links still work.'
       },
       {
         kind: 'changed',
-        text: 'IPAForge is now under the GNU AGPL-3.0: free to use, change and share, and anything built from it must stay open source too.'
+        text: 'Signet is now under the GNU AGPL-3.0: free to use, change and share, and anything built from it must stay open source too.'
       }
     ]
   },
   {
     version: '0.1.0-alpha.4',
     date: '2026-10-20',
-    lead: 'SideStore looks after itself better, IPAForge keeps itself up to date, and installing over Wi-Fi is faster.',
+    lead: 'SideStore looks after itself better, Signet keeps itself up to date, and installing over Wi-Fi is faster.',
     items: [
       {
         kind: 'new',
         title: 'Repair SideStore',
-        text: "From SideStore's row in Apps: IPAForge checks what keeps it from refreshing your apps by itself (its certificate, its pairing file, when it expires) and fixes it in one go."
+        text: "From SideStore's row in Apps: Signet checks what keeps it from refreshing your apps by itself (its certificate, its pairing file, when it expires) and fixes it in one go."
       },
       {
         kind: 'new',
@@ -213,7 +213,7 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
       {
         kind: 'new',
         title: 'Automatic updates',
-        text: "IPAForge updates itself when it opens, then tells you what's new. Copies installed from a .msi, .deb or .rpm say when a new version is out."
+        text: "Signet updates itself when it opens, then tells you what's new. Copies installed from a .msi, .deb or .rpm say when a new version is out."
       },
       {
         kind: 'changed',
@@ -221,15 +221,15 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
       },
       {
         kind: 'changed',
-        text: "Every app in Browse apps opens its details when you click its card, the IPAForge catalog's too."
+        text: "Every app in Browse apps opens its details when you click its card, the Signet catalog's too."
       },
       {
         kind: 'changed',
-        text: 'When an app is in several sources, IPAForge picks the one with the version on your iPhone, never an older one.'
+        text: 'When an app is in several sources, Signet picks the one with the version on your iPhone, never an older one.'
       },
       {
         kind: 'fixed',
-        text: "LiveContainer's apps can use its keychain again after installing it with IPAForge."
+        text: "LiveContainer's apps can use its keychain again after installing it with Signet."
       },
       {
         kind: 'fixed',
@@ -245,7 +245,7 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
       {
         kind: 'new',
         title: 'Apps',
-        text: 'Every app on your iPhone signed with your Apple ID, when it expires, and Refresh, Update and Remove. IPAForge refreshes them by itself before they expire.'
+        text: 'Every app on your iPhone signed with your Apple ID, when it expires, and Refresh, Update and Remove. Signet refreshes them by itself before they expire.'
       },
       {
         kind: 'new',

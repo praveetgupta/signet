@@ -1,7 +1,7 @@
 import type { UpdateState } from '@rpc/domain/protocol/types.ts'
 
 /**
- * Updating IPAForge, on either end of the update channel: the host's updater (the Electron main process), and what
+ * Updating Signet, on either end of the update channel: the host's updater (the Electron main process), and what
  * the UI gets from it (`createUpdateClient`), or a fixed or scripted one in a browser and in tests.
  */
 export type UpdateSource = {

@@ -1,4 +1,4 @@
-// Apple developer-account resources as IPAForge uses them, plus the rules that keep free accounts within Apple's
+// Apple developer-account resources as Signet uses them, plus the rules that keep free accounts within Apple's
 // limits (10 App IDs per 7 days, few development certificates).
 
 import {

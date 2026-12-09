@@ -6,7 +6,7 @@ import {
 } from '@installer/application/installed/records.ts'
 import type { AppSource } from '@installer/domain/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export const installedSource = async (
   deps: InstallerDeps,
@@ -21,7 +21,7 @@ export const installedSource = async (
   )
 
   if (!(record && file))
-    throw new IPAForgeError(ErrorCode.KeptIpaMissing, {
+    throw new SignetError(ErrorCode.KeptIpaMissing, {
       message: 'no kept IPA for this app',
       data: { bundleId }
     })

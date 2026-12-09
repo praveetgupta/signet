@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "IPAForge"
+    "name": "Signet"
   },
   "shell": {
     "skipToContent": "Siirry sisältöön",
@@ -66,7 +66,7 @@
     },
     "signInNeeded": {
       "title": "Apple ID vaatii uuden kirjautumisen",
-      "body": "Tilin {appleId} tallennettu istunto on vanhentunut. Voit silti asentaa: IPAForge kysyy salasanaa, kun sen aika tulee."
+      "body": "Tilin {appleId} tallennettu istunto on vanhentunut. Voit silti asentaa: Signet kysyy salasanaa, kun sen aika tulee."
     },
     "blocked": {
       "title": "Apple esti tilin {appleId} laitteella {device}",
@@ -112,7 +112,7 @@
       "certificateNew": "Tehdään uusi",
       "certificatesOnTeam": "{count, plural, =0 {Tiimillä ei vielä ole} one {# tiimillä} other {# tiimillä}}",
       "team": "Tiimi",
-      "certificateNewWhy": "IPAForgella ei ole vielä omaa varmennetta tällä tiimillä. {count, plural, =0 {} one {Siellä jo oleva kuuluu toiselle työkalulle, joka säilyttää sen yksityisen avaimen.} other {Siellä jo olevat # kuuluvat muille työkaluille, jotka säilyttävät niiden yksityiset avaimet.}}"
+      "certificateNewWhy": "Signetlla ei ole vielä omaa varmennetta tällä tiimillä. {count, plural, =0 {} one {Siellä jo oleva kuuluu toiselle työkalulle, joka säilyttää sen yksityisen avaimen.} other {Siellä jo olevat # kuuluvat muille työkaluille, jotka säilyttävät niiden yksityiset avaimet.}}"
     },
     "readiness": {
       "noDevice": "Yhdistä ensin laite.",
@@ -176,11 +176,11 @@
       },
       "wifi": {
         "title": "Tämä laite on yhdistetty Wi-Fillä",
-        "body": "Suuret sovellukset asentuvat paljon nopeammin kaapelilla. Wi-Fillä IPAForge lähettää ne pakattuina ajan säästämiseksi."
+        "body": "Suuret sovellukset asentuvat paljon nopeammin kaapelilla. Wi-Fillä Signet lähettää ne pakattuina ajan säästämiseksi."
       },
       "unsupportedPrompt": {
         "title": "Tämä vaihe tarvitsee vastauksen",
-        "body": "IPAForge tarvitsee vastauksen kysymykseen, jota tämä versio ei osaa näyttää. Peruuta asennus ja päivitä IPAForge."
+        "body": "Signet tarvitsee vastauksen kysymykseen, jota tämä versio ei osaa näyttää. Peruuta asennus ja päivitä Signet."
       },
       "backToInstall": "Takaisin Asennukseen",
       "report": {
@@ -261,15 +261,15 @@
     "language": {
       "title": "Kieli",
       "system": "Järjestelmä ({language})",
-      "hint": "IPAForge noudattaa järjestelmäsi kieltä, ellet valitse tässä toista.",
+      "hint": "Signet noudattaa järjestelmäsi kieltä, ellet valitse tässä toista.",
       "draft": "luonnos"
     },
     "anisette": {
       "title": "Anisette-palvelimet",
-      "hint": "Appleen kirjautuminen vaatii anisette-palvelimen, joka kertoo Applelle, mikä tietokone kirjautuu. IPAForge käyttää toimivaa itse; valitse tässä haluamasi palvelin tai lisää oma.",
+      "hint": "Appleen kirjautuminen vaatii anisette-palvelimen, joka kertoo Applelle, mikä tietokone kirjautuu. Signet käyttää toimivaa itse; valitse tässä haluamasi palvelin tai lisää oma.",
       "add": "Lisää palvelin",
       "loading": "Ladataan palvelimia…",
-      "modeLabel": "Miten IPAForge valitsee palvelimen",
+      "modeLabel": "Miten Signet valitsee palvelimen",
       "mode": {
         "automatic": "Automaattinen",
         "chosen": "Valitse palvelin"
@@ -277,9 +277,9 @@
       "modeHint": {
         "automatic": "Kokeilee palvelimia tässä järjestyksessä ja siirtyy seuraavaan, kun yksi epäonnistuu.",
         "chosen": "Käyttää aina palvelinta {name}.",
-        "none": "Valitse palvelin, jota IPAForgen tulee aina käyttää."
+        "none": "Valitse palvelin, jota Signetn tulee aina käyttää."
       },
-      "noneChosen": "Palvelinta ei ole vielä valittu: kunnes valitset, IPAForge jatkaa valintaa itse.",
+      "noneChosen": "Palvelinta ei ole vielä valittu: kunnes valitset, Signet jatkaa valintaa itse.",
       "chosenDown": "{name} ei vastaa. Kirjautuminen ei toimi, ennen kuin se palaa tai valitset toisen palvelimen tai vaihdat Automaattiseen.",
       "count": "{count, plural, one {# palvelin} other {# palvelinta}}",
       "sources": "{custom, plural, =0 {} other {# lisännyt sinä, }}{list} SideStoren listalta, {backup} varalta ·",
@@ -368,7 +368,7 @@
     "device": {
       "locked": {
         "title": "Avaa laitteesi lukitus",
-        "body": "Laite on lukittu, joten IPAForge ei voi keskustella sen kanssa. Avaa lukitus ja pidä se auki, kunnes asennus on valmis."
+        "body": "Laite on lukittu, joten Signet ei voi keskustella sen kanssa. Avaa lukitus ja pidä se auki, kunnes asennus on valmis."
       },
       "developer_mode_off": {
         "title": "Kehittäjätila on pois päältä",
@@ -380,7 +380,7 @@
       },
       "usbmuxd_unavailable": {
         "title": "Laitetuki ei ole käynnissä",
-        "body": "IPAForge ei tavoita järjestelmäpalvelua, joka keskustelee iPhonien ja iPadien kanssa. Asenna tai käynnistä se ja yritä uudelleen."
+        "body": "Signet ei tavoita järjestelmäpalvelua, joka keskustelee iPhonien ja iPadien kanssa. Asenna tai käynnistä se ja yritä uudelleen."
       },
       "not_found": {
         "title": "Laitetta ei löytynyt",
@@ -404,11 +404,11 @@
       },
       "service_unavailable": {
         "title": "Laitteen palvelu ei käynnistynyt",
-        "body": "Laite kieltäytyi käynnistämästä palvelua, jota IPAForge tarvitsee. Avaa lukitus, kytke laite uudelleen ja yritä uudelleen."
+        "body": "Laite kieltäytyi käynnistämästä palvelua, jota Signet tarvitsee. Avaa lukitus, kytke laite uudelleen ja yritä uudelleen."
       },
       "protocol_error": {
         "title": "Odottamaton vastaus laitteelta",
-        "body": "Laite lähetti jotain, mitä IPAForge ei ymmärtänyt. Kytke se uudelleen; jos tämä toistuu, päivitä IPAForge tai ilmoita siitä."
+        "body": "Laite lähetti jotain, mitä Signet ei ymmärtänyt. Kytke se uudelleen; jos tämä toistuu, päivitä Signet tai ilmoita siitä."
       },
       "install_failed": {
         "title": "Asennus epäonnistui",
@@ -447,12 +447,12 @@
         "body": "Käytä sovelluksen Documents- tai Library-kansiossa olevaa polkua, joka päättyy .plist tai .mobiledevicepairing."
       },
       "local_network_denied": {
-        "title": "IPAForge ei voi etsiä laitteita verkostasi",
-        "body": "macOS ei ole sallinut IPAForgen löytää laitteita paikallisverkosta, joten se ei tavoita iPhoneja Wi-Fillä. Kaapelilla kytketyt laitteet toimivat silti."
+        "title": "Signet ei voi etsiä laitteita verkostasi",
+        "body": "macOS ei ole sallinut Signetn löytää laitteita paikallisverkosta, joten se ei tavoita iPhoneja Wi-Fillä. Kaapelilla kytketyt laitteet toimivat silti."
       },
       "tunnel_unavailable": {
         "title": "Laitteen tunneli ei avautunut",
-        "body": "IPAForge ei voinut avata suojattua tunnelia, jota iOS 17.4 ja uudemmat tarjoavat kaapelin yli. Tarkista, että laitteessa on iOS 17.4 tai uudempi, kytke se uudelleen ja yritä uudelleen."
+        "body": "Signet ei voinut avata suojattua tunnelia, jota iOS 17.4 ja uudemmat tarjoavat kaapelin yli. Tarkista, että laitteessa on iOS 17.4 tai uudempi, kytke se uudelleen ja yritä uudelleen."
       },
       "pairing_code_wrong": {
         "title": "Koodi ei täsmännyt",
@@ -518,7 +518,7 @@
       },
       "two_factor_unsupported": {
         "title": "Tätä kirjautumistapaa ei tueta",
-        "body": "Tämä Apple ID käyttää kaksivaiheista todennustapaa, jota IPAForge ei vielä osaa käsitellä, kuten suojausavainta. Käytä toista Apple ID:tä."
+        "body": "Tämä Apple ID käyttää kaksivaiheista todennustapaa, jota Signet ei vielä osaa käsitellä, kuten suojausavainta. Käytä toista Apple ID:tä."
       },
       "sms_unavailable": {
         "title": "Koodit tekstiviestillä eivät ole käytettävissä",
@@ -530,7 +530,7 @@
       },
       "protocol_error": {
         "title": "Odottamaton vastaus Applelta",
-        "body": "Apple lähetti jotain, mitä IPAForge ei ymmärtänyt. Päivitä IPAForge tai ilmoita siitä, jos tämä toistuu."
+        "body": "Apple lähetti jotain, mitä Signet ei ymmärtänyt. Päivitä Signet tai ilmoita siitä, jos tämä toistuu."
       },
       "session_expired": {
         "title": "Istuntosi vanheni",
@@ -538,7 +538,7 @@
       },
       "account_not_found": {
         "title": "Apple ID:tä ei löytynyt",
-        "body": "IPAForgella ei ole tallennettua istuntoa tälle Apple ID:lle. Kirjaudu uudelleen."
+        "body": "Signetlla ei ole tallennettua istuntoa tälle Apple ID:lle. Kirjaudu uudelleen."
       },
       "not_eligible": {
         "title": "Tätä Apple ID:tä ei voi käyttää kehitykseen",
@@ -566,7 +566,7 @@
       },
       "invalid_app_id_name": {
         "title": "Apple hylkäsi App ID:n nimen",
-        "body": "Apple ei hyväksynyt nimeä, jonka IPAForge valitsi App ID:lle. Päivitä IPAForge tai ilmoita siitä."
+        "body": "Apple ei hyväksynyt nimeä, jonka Signet valitsi App ID:lle. Päivitä Signet tai ilmoita siitä."
       },
       "certificate_not_revocable": {
         "title": "Tätä varmennetta ei voi mitätöidä täällä",
@@ -596,11 +596,11 @@
     "catalog": {
       "source_gone": {
         "title": "Julkaisu ei ole enää saatavilla",
-        "body": "Paikka, josta tämä sovellus ladattiin, on poissa. Valitse toinen kanava, tuo IPA tai päivitä IPAForge."
+        "body": "Paikka, josta tämä sovellus ladattiin, on poissa. Valitse toinen kanava, tuo IPA tai päivitä Signet."
       },
       "unavailable": {
         "title": "Sovelluslistaa ei voitu ladata",
-        "body": "IPAForge ei voinut hakea sovelluslistaa. Tarkista verkkosi ja yritä uudelleen."
+        "body": "Signet ei voinut hakea sovelluslistaa. Tarkista verkkosi ja yritä uudelleen."
       },
       "download_failed": {
         "title": "Lataus epäonnistui",
@@ -612,7 +612,7 @@
       },
       "checksum_missing": {
         "title": "Latausta ei voi vahvistaa",
-        "body": "Tällä julkaisulla ei ole tarkistussummaa, joten IPAForge ei voi tarkistaa sitä. Valitse toinen kanava tai tuo IPA itse."
+        "body": "Tällä julkaisulla ei ole tarkistussummaa, joten Signet ei voi tarkistaa sitä. Valitse toinen kanava tai tuo IPA itse."
       },
       "rate_limited": {
         "title": "Liian monta pyyntöä GitHubiin",
@@ -640,7 +640,7 @@
     "net": {
       "offline": {
         "title": "Olet offline-tilassa",
-        "body": "IPAForge ei tavoita internetiä. Tarkista verkkoyhteytesi ja yritä uudelleen."
+        "body": "Signet ei tavoita internetiä. Tarkista verkkoyhteytesi ja yritä uudelleen."
       }
     },
     "signer": {
@@ -674,15 +674,15 @@
       },
       "zip_slip": {
         "title": "IPA ei ole turvallinen",
-        "body": "IPA yrittää kirjoittaa tiedostoja oman kansionsa ulkopuolelle, joten IPAForge hylkäsi sen. Valitse toinen IPA."
+        "body": "IPA yrittää kirjoittaa tiedostoja oman kansionsa ulkopuolelle, joten Signet hylkäsi sen. Valitse toinen IPA."
       },
       "invalid_certificate": {
         "title": "Varmenne on virheellinen",
-        "body": "Allekirjoitusvarmennetta ei voitu käyttää. Mitätöi se, jotta IPAForge voi luoda uuden, ja yritä uudelleen."
+        "body": "Allekirjoitusvarmennetta ei voitu käyttää. Mitätöi se, jotta Signet voi luoda uuden, ja yritä uudelleen."
       },
       "unknown_issuer": {
         "title": "Tuntematon varmenteen myöntäjä",
-        "body": "IPAForge ei tunnista, kuka varmenteen myönsi. Päivitä IPAForge ja tarkista verkkosi."
+        "body": "Signet ei tunnista, kuka varmenteen myönsi. Päivitä Signet ja tarkista verkkosi."
       },
       "invalid_bundle": {
         "title": "Sovelluspaketti on virheellinen",
@@ -728,7 +728,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Varmennetta ei voi jakaa",
-        "body": "Tästä varmenteesta puuttuu tieto, jota SideStore tarvitsee sen avaamiseen. Mitätöi se, jotta IPAForge voi luoda uuden, ja yritä uudelleen."
+        "body": "Tästä varmenteesta puuttuu tieto, jota SideStore tarvitsee sen avaamiseen. Mitätöi se, jotta Signet voi luoda uuden, ja yritä uudelleen."
       },
       "team_required": {
         "title": "Valitse tiimi",
@@ -736,7 +736,7 @@
       },
       "kept_ipa_missing": {
         "title": "Tätä sovellusta ei voi uudistaa täällä",
-        "body": "IPAForge ei asentanut sitä tälle laitteelle tai sen säilytetty kopio on poissa. Lisää sen .ipa Esilatauksessa asentaaksesi sen uudelleen."
+        "body": "Signet ei asentanut sitä tälle laitteelle tai sen säilytetty kopio on poissa. Lisää sen .ipa Esilatauksessa asentaaksesi sen uudelleen."
       },
       "wrong_app": {
         "title": "Tämä linkki antaa eri sovelluksen",
@@ -748,7 +748,7 @@
       },
       "pairing_app_not_found": {
         "title": "Sovellus ei ole laitteella",
-        "body": "Se poistettiin tai se ei ole enää sovellus, jonka IPAForge asensi. Sulje Pariliitostiedostot ja avaa se uudelleen."
+        "body": "Se poistettiin tai se ei ole enää sovellus, jonka Signet asensi. Sulje Pariliitostiedostot ja avaa se uudelleen."
       },
       "certificate_not_stored": {
         "title": "Tällä tietokoneella ei ole vielä varmennetta",
@@ -758,15 +758,15 @@
     "rpc": {
       "invalid_message": {
         "title": "Sisäinen viestintävirhe",
-        "body": "IPAForgen osat eivät ymmärtäneet toisiaan. Päivitä IPAForge tai ilmoita siitä."
+        "body": "Signetn osat eivät ymmärtäneet toisiaan. Päivitä Signet tai ilmoita siitä."
       },
       "disconnected": {
         "title": "Yhteys moottoriin katkesi",
-        "body": "IPAForgen moottori lakkasi vastaamasta. Yritä uudelleen ja ilmoita siitä, jos se toistuu."
+        "body": "Signetn moottori lakkasi vastaamasta. Yritä uudelleen ja ilmoita siitä, jos se toistuu."
       },
       "timeout": {
         "title": "Moottori ei vastannut",
-        "body": "IPAForgen moottorin vastaus kesti liian kauan. Yritä uudelleen ja ilmoita siitä, jos se toistuu."
+        "body": "Signetn moottorin vastaus kesti liian kauan. Yritä uudelleen ja ilmoita siitä, jos se toistuu."
       }
     },
     "internal": {
@@ -810,7 +810,7 @@
     "choose-another-ipa": "Valitse toinen IPA",
     "choose-another-channel": "Valitse toinen kanava",
     "import-ipa": "Tuo IPA",
-    "update-ipaforge": "Päivitä IPAForge",
+    "update-ipaforge": "Päivitä Signet",
     "report-issue": "Ilmoita ongelmasta",
     "or": "Tai",
     "switchAccount": {
@@ -883,7 +883,7 @@
         "how": "Aseta laitteelle pääsykoodi kohdassa Asetukset › Face ID ja pääsykoodi ja yritä uudelleen."
       },
       "installDeviceSupport": {
-        "how": "Asenna Windowsissa Apple Devices (tai iTunes) Microsoft Storesta ja käynnistä IPAForge uudelleen."
+        "how": "Asenna Windowsissa Apple Devices (tai iTunes) Microsoft Storesta ja käynnistä Signet uudelleen."
       },
       "reinstallApp": {
         "how": "Poista sovellus laitteelta ja yritä uudelleen."
@@ -901,7 +901,7 @@
         "button": "Avaa anisette-palvelimet"
       },
       "allowLocalNetwork": {
-        "how": "Avaa Järjestelmäasetukset › Tietosuoja ja turvallisuus › Paikallisverkko, kytke IPAForge päälle ja yritä uudelleen. Tai yhdistä laite kaapelilla."
+        "how": "Avaa Järjestelmäasetukset › Tietosuoja ja turvallisuus › Paikallisverkko, kytke Signet päälle ja yritä uudelleen. Tai yhdistä laite kaapelilla."
       }
     },
     "reportHint": "Avaa uuden GitHub-issuen, johon diagnostiikka on valmiiksi täytetty. Mitään ei lähetetä, ennen kuin lähetät sen.",
@@ -1010,7 +1010,7 @@
     "forget": {
       "action": "Unohda…",
       "title": "Unohdetaanko {name}?",
-      "body": "IPAForge poistaa tämän tietokoneen pariliitoksen. Siellä jo olevat sovellukset säilyvät. Käyttääksesi sitä uudelleen muodosta pari uudelleen.",
+      "body": "Signet poistaa tämän tietokoneen pariliitoksen. Siellä jo olevat sovellukset säilyvät. Käyttääksesi sitä uudelleen muodosta pari uudelleen.",
       "confirm": "Unohda"
     }
   },
@@ -1052,15 +1052,15 @@
     "suggested": "Ehdotettu",
     "team": {
       "title": "Minkä tiimin pitäisi allekirjoittaa sovellus?",
-      "body": "Tämä Apple ID kuuluu useampaan kuin yhteen tiimiin. IPAForge muistaa valintasi tälle Apple ID:lle.",
+      "body": "Tämä Apple ID kuuluu useampaan kuin yhteen tiimiin. Signet muistaa valintasi tälle Apple ID:lle.",
       "free": "Ilmainen: sovellukset vanhenevat 7 päivässä, 3 sovellusta laitetta kohti",
       "paid": "Maksullinen: sovellukset kestävät vuoden, ei sovellusrajaa",
       "checking": "Otetaan tämä tiimi käyttöön…"
     },
     "revoke": {
       "title": "Mitätöidäänkö varmenne?",
-      "body": "Tiimillä on jo kehitysvarmenteiden enimmäismäärä, joten IPAForgen täytyy mitätöidä yksi tehdäkseen omansa. Mitätöidyllä allekirjoitetut sovellukset lakkaavat uudistumasta.",
-      "ipaforge": "IPAForgen tekemä toisella tietokoneella",
+      "body": "Tiimillä on jo kehitysvarmenteiden enimmäismäärä, joten Signetn täytyy mitätöidä yksi tehdäkseen omansa. Mitätöidyllä allekirjoitetut sovellukset lakkaavat uudistumasta.",
+      "ipaforge": "Signetn tekemä toisella tietokoneella",
       "sidestore": "SideStoren tekemä",
       "machine": "Tehty koneella “{machine}” (yleensä Xcode)",
       "unknown": "Tuntemattoman työkalun tekemä",
@@ -1102,7 +1102,7 @@
   },
   "signIn": {
     "title": "Lisää Apple ID",
-    "body": "IPAForge allekirjoittaa sovellukset sillä. Salasanasi menee vain Applelle.",
+    "body": "Signet allekirjoittaa sovellukset sillä. Salasanasi menee vain Applelle.",
     "appleId": "Apple ID",
     "password": "Salasana",
     "submit": "Kirjaudu",
@@ -1113,20 +1113,20 @@
       "close": "Valmis"
     },
     "rememberPassword": "Tallenna salasanani järjestelmän avainnippuun",
-    "rememberPasswordHint": "Antaa IPAForgen kirjautua itse uudelleen, kun istunto vanhenee.",
+    "rememberPasswordHint": "Antaa Signetn kirjautua itse uudelleen, kun istunto vanhenee.",
     "resuming": {
       "title": "Kirjaudutaan uudelleen",
-      "body": "Kirjaudutaan tilille {appleId} IPAForgen tallentamilla tiedoilla…",
+      "body": "Kirjaudutaan tilille {appleId} Signetn tallentamilla tiedoilla…",
       "cancel": "Peruuta"
     }
   },
   "accounts": {
-    "description": "Apple ID:t, joilla IPAForge allekirjoittaa sovelluksia. Käytössä oleva näkyy yläpalkissa.",
+    "description": "Apple ID:t, joilla Signet allekirjoittaa sovelluksia. Käytössä oleva näkyy yläpalkissa.",
     "list": "Tallennetut Apple ID:t",
     "empty": "Ei vielä Apple ID:itä. Lisää yksi asentaaksesi SideStoren.",
     "notSaved": {
       "title": "Apple ID:itä ei tallenneta",
-      "body": "IPAForge ei voi käyttää järjestelmän avainnippua (pääsy on voitu evätä), joten Apple ID:si säilyvät vain, kunnes se suljetaan. Tallentaaksesi ne avaa IPAForge uudelleen ja salli avainnipun käyttö, kun sitä kysytään."
+      "body": "Signet ei voi käyttää järjestelmän avainnippua (pääsy on voitu evätä), joten Apple ID:si säilyvät vain, kunnes se suljetaan. Tallentaaksesi ne avaa Signet uudelleen ja salli avainnipun käyttö, kun sitä kysytään."
     },
     "freeTeam": "{name} (ilmainen)",
     "withState": "{line} · {state}",
@@ -1143,13 +1143,13 @@
     "signOut": {
       "action": "Kirjaudu ulos",
       "title": "Kirjaudutaanko ulos tililtä {appleId}?",
-      "forgets": "IPAForge unohtaa tämän Apple ID:n, sen istunnon ja tallennetun salasanan.",
+      "forgets": "Signet unohtaa tämän Apple ID:n, sen istunnon ja tallennetun salasanan.",
       "keeps": "Sen allekirjoitusvarmenteet säilyvät tällä tietokoneella, joten uudelleenkirjautuminen käyttää niitä uudelleen. Jo asennetut sovellukset toimivat, kunnes ne vanhenevat.",
       "confirm": "Kirjaudu ulos"
     }
   },
   "apps": {
-    "description": "Sovellukset, jotka IPAForge asensi tälle laitteelle. Uudista allekirjoittaa sovelluksen uudelleen ennen sen vanhenemista ja säilyttää sen tiedot.",
+    "description": "Sovellukset, jotka Signet asensi tälle laitteelle. Uudista allekirjoittaa sovelluksen uudelleen ennen sen vanhenemista ja säilyttää sen tiedot.",
     "refreshAll": "{count, plural, =0 {Uudista kaikki} other {Uudista kaikki (#)}}",
     "updateAll": "{count, plural, other {Päivitä kaikki (#)}}",
     "refresh": "Uudista",
@@ -1158,7 +1158,7 @@
     "removeApp": "Poista {name}",
     "updateTo": "Päivitys: {version}",
     "from": "Lähde: {source}",
-    "needsIpa": "IPAForgen toisella tietokoneella .ipa-tiedostosta asentama. Lisää tuo .ipa kerran Esilatauksessa, niin voit uudistaa sen täällä.",
+    "needsIpa": "Signetn toisella tietokoneella .ipa-tiedostosta asentama. Lisää tuo .ipa kerran Esilatauksessa, niin voit uudistaa sen täällä.",
     "thisDevice": "tämä laite",
     "badge": "{count, plural, one {# sovellus uudistettava pian} other {# sovellusta uudistettava pian}}",
     "expiry": {
@@ -1199,22 +1199,22 @@
       "autoOff": "Pois"
     },
     "list": {
-      "title": "IPAForgen asentamat",
+      "title": "Signetn asentamat",
       "count": "{count, plural, one {# sovellus · pian vanhenevat ensin} other {# sovellusta · pian vanhenevat ensin}}",
       "empty": "Ei vielä sovelluksia. Asenna SideStore tai esilataa sovelluksia, niin ne näkyvät tässä."
     },
     "others": {
-      "title": "IPAForge ei vielä pidä näitä yllä",
-      "hint": "Asennettu ennen tätä IPAForgen versiota tai toisella työkalulla",
-      "found": "Löytyi lähteestä {source}. Uudista asentaa sen sieltä säilyttäen sen tiedot, ja IPAForge pitää sen siitä lähtien uudistettuna.",
-      "foundMany": "Löytyi lähteestä {source} ja {count, plural, one {# muusta lähteestä} other {# muusta lähteestä}}. Uudista asentaa sen alla valitusta lähteestä säilyttäen sen tiedot, ja IPAForge pitää sen siitä lähtien uudistettuna.",
+      "title": "Signet ei vielä pidä näitä yllä",
+      "hint": "Asennettu ennen tätä Signetn versiota tai toisella työkalulla",
+      "found": "Löytyi lähteestä {source}. Uudista asentaa sen sieltä säilyttäen sen tiedot, ja Signet pitää sen siitä lähtien uudistettuna.",
+      "foundMany": "Löytyi lähteestä {source} ja {count, plural, one {# muusta lähteestä} other {# muusta lähteestä}}. Uudista asentaa sen alla valitusta lähteestä säilyttäen sen tiedot, ja Signet pitää sen siitä lähtien uudistettuna.",
       "pickSource": "Asenna lähteestä",
       "choice": "{source} · {version}",
-      "how": "Lisää sen .ipa kerran Esilatauksessa, niin IPAForge pitää sen siitä lähtien uudistettuna."
+      "how": "Lisää sen .ipa kerran Esilatauksessa, niin Signet pitää sen siitä lähtien uudistettuna."
     },
     "auto": {
       "title": "Uudista sovellukset automaattisesti",
-      "body": "Kun IPAForge on auki ja laite yhdistetty, sovellukset uudistetaan itsestään ennen vanhenemista.",
+      "body": "Kun Signet on auki ja laite yhdistetty, sovellukset uudistetaan itsestään ennen vanhenemista.",
       "toggle": "Uudista automaattisesti",
       "when": "Uudista, kun sovelluksella on jäljellä",
       "days": "{count, plural, one {# päivä} other {# päivää}}"
@@ -1228,7 +1228,7 @@
       "title": "Pariliitostiedostot",
       "hint": "Pariliitostiedoston avulla sovellus tavoittaa laitteesi itse sovellusten uudistamista ja asentamista varten. Sen haltija voi käyttää laitetta, joten anna sellainen omille sovelluksillesi vain, kun niiden ohjeet sitä pyytävät.",
       "reading": "Luetaan pariliitostiedostoja…",
-      "empty": "Tällä laitteella ei ole pariliitossovelluksia eikä IPAForgen asentamia sovelluksia.",
+      "empty": "Tällä laitteella ei ole pariliitossovelluksia eikä Signetn asentamia sovelluksia.",
       "classic": {
         "thisComputer": "Pariliitos: tämän tietokoneen",
         "otherComputer": "Pariliitos: toisen tietokoneen",
@@ -1257,14 +1257,14 @@
       "newRemote": "Uusi etäpariliitos",
       "done": "Valmis",
       "addTitle": "Lisää pariliitostiedosto sovellukseen {name}",
-      "addBody": "IPAForge kirjoittaa tämän tietokoneen pariliitostiedoston sovelluksen kansioon laitteellasi. Sen haltija voi käyttää laitetta: lisää se vain sovelluksille, joihin luotat.",
+      "addBody": "Signet kirjoittaa tämän tietokoneen pariliitostiedoston sovelluksen kansioon laitteellasi. Sen haltija voi käyttää laitetta: lisää se vain sovelluksille, joihin luotat.",
       "pathLabel": "Polku sovelluksen sisällä",
-      "pathHint": "Sovelluksen ohjeista; yleensä kansiossa Documents. IPAForge muistaa sen tälle sovellukselle.",
+      "pathHint": "Sovelluksen ohjeista; yleensä kansiossa Documents. Signet muistaa sen tälle sovellukselle.",
       "pathInvalid": "Käytä polkua kansiossa Documents tai Library, joka päättyy .plist tai .mobiledevicepairing.",
       "removeTitle": "Poistetaanko sovelluksen {name} pariliitostiedosto?",
       "removeBody": "Se ei voi enää tavoittaa laitettasi itse (uudistaminen, asentaminen), ennen kuin pariliitostiedosto sijoitetaan uudelleen.",
       "newRemoteTitle": "Tehdäänkö uusi etäpariliitos?",
-      "newRemoteBody": "IPAForge tekee uuden etäpariliitoksen laitteesi kanssa ja sijoittaa sen SideStoreen. Laite voi pyytää sinua luottamaan tähän tietokoneeseen. Vanha etäpariliitos lakkaa toimimasta.",
+      "newRemoteBody": "Signet tekee uuden etäpariliitoksen laitteesi kanssa ja sijoittaa sen SideStoreen. Laite voi pyytää sinua luottamaan tähän tietokoneeseen. Vanha etäpariliitos lakkaa toimimasta.",
       "newRemoteConfirm": "Tee uusi",
       "newRemoteWaiting": "Jos laitteesi kysyy, napauta Luota ja syötä sen pääsykoodi.",
       "tag": "Ei pariliitostiedostoa",
@@ -1274,7 +1274,7 @@
   },
   "logs": {
     "title": "Lokit",
-    "lede": "Mitä IPAForge teki, rivi riviltä. Avaa se mistä tahansa näppäinyhdistelmällä",
+    "lede": "Mitä Signet teki, rivi riviltä. Avaa se mistä tahansa näppäinyhdistelmällä",
     "shortcut": {
       "control": "Ctrl+",
       "command": "⌘",
@@ -1343,7 +1343,7 @@
     "empty": {
       "none": {
         "title": "Mitään ei ole vielä kirjattu",
-        "body": "Rivejä ilmestyy tähän IPAForgen työskennellessä: laitteen yhdistäminen, kirjautuminen, asennus."
+        "body": "Rivejä ilmestyy tähän Signetn työskennellessä: laitteen yhdistäminen, kirjautuminen, asennus."
       },
       "noMatch": {
         "title": "Mikään rivi ei täsmää",
@@ -1427,7 +1427,7 @@
       "from": "Lähde",
       "builtin": "Sisäänrakennettu · luotettu",
       "added": "Lisäämäsi lähde",
-      "untrusted": "Lisäämästäsi lähteestä: IPAForge ei tarkista sen sovelluksia.",
+      "untrusted": "Lisäämästäsi lähteestä: Signet ei tarkista sen sovelluksia.",
       "add": "Lisää listalle",
       "inList": "Listalla",
       "close": "Sulje",
@@ -1435,13 +1435,13 @@
       "noReleases": "Sen julkaisuja ei voi nyt lukea. Tarkista yhteys ja avaa se uudelleen."
     },
     "sources": {
-      "description": "Mistä Selaa sovelluksia löytää sovelluksia. Sisäänrakennettuja lähteitä ylläpitää IPAForge; lisää muita niiden linkillä (AltStore-muoto).",
+      "description": "Mistä Selaa sovelluksia löytää sovelluksia. Sisäänrakennettuja lähteitä ylläpitää Signet; lisää muita niiden linkillä (AltStore-muoto).",
       "add": "Lisää lähde…",
       "refreshAll": "Päivitä kaikki",
       "list": "Lähteet",
       "builtin": "Sisäänrakennettu · luotettu",
       "added": "Lisännyt sinä",
-      "catalogName": "IPAForgen katalogi",
+      "catalogName": "Signetn katalogi",
       "apps": "{count, plural, one {# sovellus} other {# sovellusta}}",
       "updated": "päivitetty {when}",
       "notRead": "Ei vielä luettu",
@@ -1454,7 +1454,7 @@
       "remove": "Poista {name}",
       "on": "Päällä",
       "off": "Pois",
-      "note": "IPAForge ei tarkista lisäämiesi lähteiden sovelluksia. Lisää vain lähteitä, joihin luotat.",
+      "note": "Signet ei tarkista lisäämiesi lähteiden sovelluksia. Lisää vain lähteitä, joihin luotat.",
       "refreshOne": "Päivitä",
       "removeOne": "Poista"
     },
@@ -1466,12 +1466,12 @@
       "check": "Tarkista",
       "checking": "Tarkistetaan lähdettä…",
       "notLink": "Anna linkki, joka alkaa https://",
-      "notHttps": "Käytä https://-linkkiä: IPAForge lukee lähteitä vain suojatun yhteyden yli.",
+      "notHttps": "Käytä https://-linkkiä: Signet lukee lähteitä vain suojatun yhteyden yli.",
       "previewTitle": "Lisätäänkö tämä lähde?",
       "includes": "{count, plural, one {# sovellus, mukaan lukien:} other {# sovellusta, mukaan lukien:}}",
       "skipped": "{count, plural, one {# lisää jätetty pois: sen lataus ei ole .ipa.} other {# lisää jätetty pois: niiden lataus ei ole .ipa.}}",
       "warningTitle": "Lisää vain lähteitä, joihin luotat",
-      "warningBody": "IPAForge ei tarkista lisäämiesi lähteiden sovelluksia. Jokainen sovellus tarkistetaan silti ennen asennusta.",
+      "warningBody": "Signet ei tarkista lisäämiesi lähteiden sovelluksia. Jokainen sovellus tarkistetaan silti ennen asennusta.",
       "back": "Takaisin",
       "confirm": "Lisää lähde"
     },
@@ -1503,7 +1503,7 @@
     },
     "problem": {
       "notIpa": "Vain .ipa-tiedostoja voi asentaa.",
-      "unreadable": "IPAForge ei voi lukea tätä tiedostoa. Lisää se sen sijaan toiminnolla Valitse tiedostoja….",
+      "unreadable": "Signet ei voi lukea tätä tiedostoa. Lisää se sen sijaan toiminnolla Valitse tiedostoja….",
       "needsIos": "Vaatii iOS {needs}; tällä laitteella on iOS {has}."
     },
     "summary": {
@@ -1523,7 +1523,7 @@
     },
     "link": {
       "title": "Lisää linkistä",
-      "body": "Suora linkki .ipa-tiedostoon. IPAForge lataa sen ja tarkistaa sen kuten minkä tahansa muun sovelluksen.",
+      "body": "Suora linkki .ipa-tiedostoon. Signet lataa sen ja tarkistaa sen kuten minkä tahansa muun sovelluksen.",
       "label": "Linkki",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Lisää",
@@ -1548,7 +1548,7 @@
       "refresh": {
         "profile": "Vain uusi profiili, mitään ei asenneta uudelleen",
         "certificate": "Asennettu uudelleen: sen allekirjoittanut varmenne ei ole enää voimassa",
-        "unmarked": "Asennettu uudelleen: IPAForge ei tiedä, mikä varmenne sen allekirjoitti",
+        "unmarked": "Asennettu uudelleen: Signet ei tiedä, mikä varmenne sen allekirjoitti",
         "appId": "Asennettu uudelleen: Apple poisti sen App ID:n sen vanhennuttua",
         "sidestore": "Asennettu uudelleen, tiedot säilytetty, joten SideStore itse näyttää uuden päivämäärän"
       },
@@ -1568,7 +1568,7 @@
   },
   "repair": {
     "title": "Korjaa SideStore",
-    "description": "IPAForge tarkistaa SideStoren laitteella {device} ja korjaa sen, mikä estää sitä uudistamasta sovelluksiasi itse.",
+    "description": "Signet tarkistaa SideStoren laitteella {device} ja korjaa sen, mikä estää sitä uudistamasta sovelluksiasi itse.",
     "checkAgain": "Tarkista uudelleen",
     "checking": "Tarkistetaan SideStorea…",
     "checks": "Tarkistukset",
@@ -1619,7 +1619,7 @@
       "ok": "Yhä voimassa Applen päässä.",
       "revoked": "Se on mitätöity tai vanhentunut. SideStore lakkaa aukeamasta seuraavalla käynnistyksellä.",
       "revokedTag": "Mitätöity",
-      "unknown": "Toisen työkalun asentama, joten IPAForge ei näe, mikä varmenne sen allekirjoitti. Korjaus voi asentaa sen uudelleen varmuuden vuoksi."
+      "unknown": "Toisen työkalun asentama, joten Signet ei näe, mikä varmenne sen allekirjoitti. Korjaus voi asentaa sen uudelleen varmuuden vuoksi."
     },
     "own": {
       "title": "SideStore voi allekirjoittaa sovelluksia itse",
@@ -1638,7 +1638,7 @@
       "otherTag": "Toinen tietokone"
     },
     "manual": {
-      "title": "iPhonessasi · IPAForge ei voi tarkistaa näitä",
+      "title": "iPhonessasi · Signet ei voi tarkistaa näitä",
       "tag": "Tarkista itse",
       "vpn": {
         "title": "SideStoren VPN on päällä uudistettaessa",
@@ -1652,7 +1652,7 @@
     "plan": {
       "title": "Korjaus tekee seuraavaa",
       "reinstall": "Asentaa SideStoren uudelleen",
-      "reinstallBody": "IPAForgen katalogista, allekirjoitettuna voimassa olevalla varmenteella, joka laitetaan myös sen sisään. Sen tiedot ja sovelluksesi säilyvät.",
+      "reinstallBody": "Signetn katalogista, allekirjoitettuna voimassa olevalla varmenteella, joka laitetaan myös sen sisään. Sen tiedot ja sovelluksesi säilyvät.",
       "profile": "Antaa SideStorelle uuden profiilin",
       "profileBody": "Mitään ei asenneta uudelleen.",
       "pairing": "Sijoittaa tämän tietokoneen pariliitostiedoston",
@@ -1696,7 +1696,7 @@
       "missingTag": "Puuttuu",
       "rejected": "{device} ei enää hyväksy sitä (sen luottamus nollattiin). Tämän tietokoneen pariliitostiedoston sijoittaminen tekee uuden.",
       "rejectedTag": "Ei hyväksytty",
-      "other": "Se on toisen tietokoneen, joten IPAForge ei voi tarkistaa sitä. Tämän tietokoneen pariliitostiedoston sijoittaminen korvaa sen.",
+      "other": "Se on toisen tietokoneen, joten Signet ei voi tarkistaa sitä. Tämän tietokoneen pariliitostiedoston sijoittaminen korvaa sen.",
       "otherTag": "Toinen tietokone",
       "notNeeded": "Ei tarvita iOS 17.4:ää vanhemmilla.",
       "notNeededTag": "Ei tarvita"
@@ -1709,7 +1709,7 @@
     "sourceTitle": "Lisää {name} SideStoreen",
     "sourceBody": "SideStore näyttää myös sen sovellukset ja pitää ne ajan tasalla iPhonessa. SideStorekaan ei tarkista lähteen sovelluksia: lisää vain lähteitä, joihin luotat.",
     "installTitle": "Asenna {name} SideStorella",
-    "installBody": "SideStore lataa sovelluksen {name} {version}, allekirjoittaa sen Apple ID:lläsi ja asentaa sen iPhoneen itse. Ilmaisella Apple ID:llä se lasketaan mukaan 3 sovelluksen rajaan. Se näkyy kohdassa Sovellukset, kun IPAForge on uudistanut sen.",
+    "installBody": "SideStore lataa sovelluksen {name} {version}, allekirjoittaa sen Apple ID:lläsi ja asentaa sen iPhoneen itse. Ilmaisella Apple ID:llä se lasketaan mukaan 3 sovelluksen rajaan. Se näkyy kohdassa Sovellukset, kun Signet on uudistanut sen.",
     "qrLabel": "Alla olevan linkin QR-koodi",
     "steps": {
       "camera": "Avaa laitteen {device} Kamera ja osoita sillä koodia.",
@@ -1753,7 +1753,7 @@
       "title": "Avaa sen lukitus",
       "locked": "Lukittu",
       "unlocked": "Lukitus avattu",
-      "how": "Pidä lukitus avattuna, kun IPAForge asentaa."
+      "how": "Pidä lukitus avattuna, kun Signet asentaa."
     },
     "trust": {
       "title": "Luota tähän tietokoneeseen",
@@ -1810,20 +1810,20 @@
   },
   "updates": {
     "screen": {
-      "label": "Päivitetään IPAForgea"
+      "label": "Päivitetään Signeta"
     },
     "checking": {
       "title": "Tarkistetaan päivityksiä…"
     },
     "downloading": {
-      "title": "Päivitetään IPAForgea",
-      "body": "Versio {version} on ulkona. Se ladataan ja asennetaan nyt, sitten IPAForge avautuu uudelleen itsestään.",
+      "title": "Päivitetään Signeta",
+      "body": "Versio {version} on ulkona. Se ladataan ja asennetaan nyt, sitten Signet avautuu uudelleen itsestään.",
       "starting": "Aloitetaan lataus…",
       "percent": "{fraction, number, percent}"
     },
     "installing": {
       "title": "Asennetaan versiota {version}…",
-      "body": "IPAForge avautuu uudelleen hetken kuluttua."
+      "body": "Signet avautuu uudelleen hetken kuluttua."
     },
     "failed": {
       "title": "Päivitys ei valmistunut",
@@ -1833,15 +1833,15 @@
       "skip": "Käytä tätä versiota toistaiseksi"
     },
     "manual": {
-      "title": "IPAForge {version} on ulkona",
+      "title": "Signet {version} on ulkona",
       "body": "Tämä kopio asennettiin {package, select, msi {.msi-asennusohjelmasta} deb {.deb-paketista} rpm {.rpm-paketista} other {paketista}}, joka ei voi päivittää itseään. Lataa uusi versio ja asenna se tämän päälle: Apple ID:si, sovelluksesi ja asetuksesi säilyvät.",
       "download": "Lataa {version}",
       "later": "Myöhemmin"
     },
     "nativeBuild": {
       "title": "Tämä on Intel-versio",
-      "body": "Macissasi on Apple-piiri, joten tämä IPAForgen kopio toimii Rosetta-käännöksen kautta ja kaikki on hitaampaa. Lataa Apple-piirin versio ja asenna se tämän päälle; Apple ID:si, laitteesi ja sovelluksesi säilyvät.",
-      "file": "IPAForge-…-mac-arm64.dmg",
+      "body": "Macissasi on Apple-piiri, joten tämä Signetn kopio toimii Rosetta-käännöksen kautta ja kaikki on hitaampaa. Lataa Apple-piirin versio ja asenna se tämän päälle; Apple ID:si, laitteesi ja sovelluksesi säilyvät.",
+      "file": "Signet-…-mac-arm64.dmg",
       "later": "Myöhemmin",
       "download": "Lataa Apple-piirille"
     }
@@ -1857,13 +1857,13 @@
       "removed": "Poistettu"
     },
     "dialog": {
-      "title": "Mitä uutta IPAForgessa",
+      "title": "Mitä uutta Signetssa",
       "everyVersion": "Kaikki versiot",
       "close": "Selvä"
     },
     "page": {
       "title": "Mitä uutta",
-      "lede": "Kaikki IPAForgessa muuttunut, uusin ensin.",
+      "lede": "Kaikki Signetssa muuttunut, uusin ensin.",
       "current": "Tämä versio",
       "release": "Julkaisu GitHubissa"
     }
@@ -1897,8 +1897,8 @@
       "usedFree": "{count} / {max} käytössä (ilmaisilla tiimeillä voi olla {max})",
       "usedPaid": "{count, plural, one {# varmenne} other {# varmennetta}}",
       "maker": {
-        "thisComputer": "IPAForge tällä tietokoneella",
-        "ipaforge": "IPAForge toisella tietokoneella",
+        "thisComputer": "Signet tällä tietokoneella",
+        "ipaforge": "Signet toisella tietokoneella",
         "sidestore": "SideStore",
         "machine": "“{machine}” (yleensä Xcode)",
         "unknown": "Tuntematon työkalu"
@@ -1908,7 +1908,7 @@
       "signsNothing": "Ei allekirjoita mitään laitteella {device}",
       "revoke": "Mitätöi",
       "revokeOne": "Mitätöi {name}",
-      "empty": "Tiimillä ei ole vielä varmenteita. IPAForge tekee yhden ensimmäisellä asennuksella.",
+      "empty": "Tiimillä ei ole vielä varmenteita. Signet tekee yhden ensimmäisellä asennuksella.",
       "import": "Tuo .p12…",
       "export": "Vie .p12"
     },
@@ -1917,7 +1917,7 @@
       "apps": "Nämä lakkaavat aukeamasta laitteella {device}, kunnes ne allekirjoitetaan uudelleen (Uudista kohdassa Sovellukset tekee sen):",
       "none": "Mikään laitteella {device} ei ole allekirjoitettu sillä.",
       "noDevice": "Yhdistä laitteesi nähdäksesi, mitkä sen sovellukset tämä varmenne allekirjoittaa.",
-      "thisComputer": "IPAForge tekee uuden seuraavalla asennuksella tai uudistuksella.",
+      "thisComputer": "Signet tekee uuden seuraavalla asennuksella tai uudistuksella.",
       "sidestore": "SideStore teki sen uudistaakseen itse: se tekee uuden, kun kirjaudut siellä seuraavan kerran.",
       "machine": "Xcode kyseisellä tietokoneella tekee uuden, kun se seuraavan kerran allekirjoittaa.",
       "exportedToo": "Siitä viety .p12 lakkaa myös toimimasta."
@@ -1954,7 +1954,7 @@
       "body": "{count, plural, one {Se poistetaan laitteelta {device}. Mikään siellä oleva sovellus ei tarvitse sitä.} other {Ne poistetaan laitteelta {device}. Mikään siellä oleva sovellus ei tarvitse niitä.}}"
     },
     "groups": {
-      "hint": "Samassa ryhmässä olevat sovellukset jakavat tiedostoja (esimerkiksi SideStore ja sen widget). IPAForge tekee ryhmät, kun sovellus tarvitsee sellaisen.",
+      "hint": "Samassa ryhmässä olevat sovellukset jakavat tiedostoja (esimerkiksi SideStore ja sen widget). Signet tekee ryhmät, kun sovellus tarvitsee sellaisen.",
       "empty": "Tiimillä ei ole vielä sovellusryhmiä."
     },
     "devices": {
@@ -1963,7 +1963,7 @@
       "used": "{count} / {max} tänä vuonna",
       "connected": "Yhdistetty",
       "unnamed": "Nimeämätön laite",
-      "empty": "Laitteita ei ole vielä rekisteröity. IPAForge rekisteröi omasi ensimmäisellä asennuksella."
+      "empty": "Laitteita ei ole vielä rekisteröity. Signet rekisteröi omasi ensimmäisellä asennuksella."
     },
     "exportDialog": {
       "title": "Vie tämän tietokoneen varmenne",
@@ -1976,7 +1976,7 @@
     },
     "importDialog": {
       "title": "Tuo varmenne",
-      "body": "Toiselta tietokoneelta tai SideStoresta peräisin oleva .p12. IPAForge tarkistaa, että Apple yhä listaa sen tälle tiimille, ja allekirjoittaa sitten sillä täällä: ei uutta varmennetta, ei käytettyä paikkaa.",
+      "body": "Toiselta tietokoneelta tai SideStoresta peräisin oleva .p12. Signet tarkistaa, että Apple yhä listaa sen tälle tiimille, ja allekirjoittaa sitten sillä täällä: ei uutta varmennetta, ei käytettyä paikkaa.",
       "noFile": "Tiedostoa ei valittu",
       "choose": "Valitse…",
       "password": "Sen salasana",
@@ -2005,7 +2005,7 @@
     "copy": "Kopioi",
     "copied": "Kopioitu",
     "welcome": {
-      "title": "Tervetuloa IPAForgeen",
+      "title": "Tervetuloa Signeten",
       "lead": "Muutamalla vaiheella tietokoneesi, iPhonesi ja Apple ID:si saadaan valmiiksi, ja sitten voit asentaa SideStoren. Valitse ensin kielesi.",
       "needTitle": "Mitä tarvitset",
       "needDevice": "iPhone tai iPad, jossa on iOS 15 tai uudempi, ja sen USB-kaapeli",
@@ -2016,7 +2016,7 @@
     },
     "computer": {
       "title": "Tämä tietokone",
-      "lead": "IPAForge tarkistaa, että tämä tietokone voi kirjautua Appleen: Applen palvelimet, kello ja anisette-palvelin. Jos se ei voi keskustella iPhonien kanssa, se kertoo myös, miten sen voi korjata.",
+      "lead": "Signet tarkistaa, että tämä tietokone voi kirjautua Appleen: Applen palvelimet, kello ja anisette-palvelin. Jos se ei voi keskustella iPhonien kanssa, se kertoo myös, miten sen voi korjata.",
       "failed": "Tarkistuksia ei suoritettu. Tarkista uudelleen tai ohita tämä vaihe.",
       "service": {
         "title": "iPhone-yhteyspalvelu",
@@ -2028,7 +2028,7 @@
       "apple": {
         "title": "Applen palvelimet",
         "ok": "Tavoitettavissa.",
-        "fix": "IPAForge ei tavoita Appleä. Tarkista internetyhteytesi, VPN tai palomuuri."
+        "fix": "Signet ei tavoita Appleä. Tarkista internetyhteytesi, VPN tai palomuuri."
       },
       "clock": {
         "title": "Kello",
@@ -2050,7 +2050,7 @@
     "appleid": {
       "title": "Apple ID:si",
       "lead": "Apple allekirjoittaa asentamasi sovellukset Apple ID:lläsi. Salasanasi menee vain Applelle ja pysyy tämän tietokoneen avainnipussa.",
-      "freeNote": "Ilmainen Apple ID käy: sen sovellukset kestävät 7 päivää ja IPAForge voi uudistaa ne. Maksullinen kehittäjätili kestää vuoden.",
+      "freeNote": "Ilmainen Apple ID käy: sen sovellukset kestävät 7 päivää ja Signet voi uudistaa ne. Maksullinen kehittäjätili kestää vuoden.",
       "signIn": "Kirjaudu Apple ID:llä",
       "signedIn": "Kirjauduttu.",
       "team": "Sovellukset allekirjoittava tiimi",
@@ -2059,13 +2059,13 @@
     },
     "banner": {
       "label": "Käyttöönotto-opas",
-      "text": "Viimeistele IPAForgen käyttöönotto: {done} / {total} vaihetta tehty.",
+      "text": "Viimeistele Signetn käyttöönotto: {done} / {total} vaihetta tehty.",
       "continue": "Jatka opasta",
       "notNow": "Ei nyt"
     },
     "install": {
       "title": "Asenna SideStore",
-      "lead": "SideStore uudistaa sovelluksesi iPhonessa itse ja asentaa lisää. IPAForge antaa sille tarvitsemansa pariliitostiedoston ja varmenteen.",
+      "lead": "SideStore uudistaa sovelluksesi iPhonessa itse ja asentaa lisää. Signet antaa sille tarvitsemansa pariliitostiedoston ja varmenteen.",
       "notNow": "Ei nyt"
     },
     "onphone": {
@@ -2074,7 +2074,7 @@
     },
     "around": {
       "title": "Kaikki on valmista",
-      "lead": "Tässä on kaikki paikat. Kun IPAForge on auki, se uudistaa sovelluksesi ennen niiden vanhenemista.",
+      "lead": "Tässä on kaikki paikat. Kun Signet on auki, se uudistaa sovelluksesi ennen niiden vanhenemista.",
       "again": "Suorita tämä opas uudelleen milloin tahansa Asetuksista.",
       "showMe": "Näytä ympäristö",
       "apps": {
@@ -2125,7 +2125,7 @@
     },
     "apps": {
       "title": "Sovellukset",
-      "text": "Milloin kukin sovellus vanhenee, sekä Uudista ja Päivitä. IPAForge uudistaa ne itse, kun se on auki. Pariliitostiedostot ovat täällä myös."
+      "text": "Milloin kukin sovellus vanhenee, sekä Uudista ja Päivitä. Signet uudistaa ne itse, kun se on auki. Pariliitostiedostot ovat täällä myös."
     },
     "devices": {
       "title": "Laitteet",
@@ -2137,11 +2137,11 @@
     },
     "pickers": {
       "title": "Laite ja Apple ID",
-      "text": "Vaihda IPAForgen täällä käyttämää iPhonea tai Apple ID:tä milloin tahansa."
+      "text": "Vaihda Signetn täällä käyttämää iPhonea tai Apple ID:tä milloin tahansa."
     },
     "logs": {
       "title": "Lokit",
-      "text": "Jokainen IPAForgen ottama askel. Liitä ne virheilmoitukseen (⌘L / Ctrl+L)."
+      "text": "Jokainen Signetn ottama askel. Liitä ne virheilmoitukseen (⌘L / Ctrl+L)."
     },
     "settings": {
       "title": "Asetukset",
@@ -2181,8 +2181,8 @@
       "screen": "Pidä pariliitosnäyttö auki: laite löytyy vain, kun se näkyy.",
       "network": "Sama Wi-Fi kuin tällä tietokoneella: ei vierasverkko eikä VPN kummallakaan puolella.",
       "ipv6": "IPv6 on kytketty päälle reitittimessä (Apple tarvitsee sitä pariliitokseen).",
-      "macos": "macOS: Järjestelmäasetukset → Tietosuoja ja turvallisuus → Paikallisverkko → IPAForge päällä.",
-      "windows": "Windows: salli IPAForge yksityisissä verkoissa, kun palomuuri kysyy."
+      "macos": "macOS: Järjestelmäasetukset → Tietosuoja ja turvallisuus → Paikallisverkko → Signet päällä.",
+      "windows": "Windows: salli Signet yksityisissä verkoissa, kun palomuuri kysyy."
     },
     "failed": "Verkon etsintä pysähtyi. Sulje tämä ja avaa se uudelleen.",
     "code": {

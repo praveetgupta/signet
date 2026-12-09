@@ -1,6 +1,6 @@
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
-/** How a check came out: fine, worth a look, a problem, something IPAForge can't see, or not in yet. */
+/** How a check came out: fine, worth a look, a problem, something Signet can't see, or not in yet. */
 export type CheckState = 'ok' | 'warn' | 'bad' | 'unknown' | 'checking'
 
 /** One line of the checks, in words. */

@@ -16,7 +16,7 @@ type AppsListProps = {
   onPairing: (bundleId: string) => void
 }
 
-/** The apps IPAForge installed, soonest to expire first, or what to do when there are none yet. */
+/** The apps Signet installed, soonest to expire first, or what to do when there are none yet. */
 export const AppsList = ({
   views,
   runStates,

@@ -2,7 +2,7 @@
 
 # Contributing
 
-Thanks for helping. IPAForge is an open-source desktop app (Windows, macOS, Linux) that installs SideStore and other apps on iPhone and iPad.
+Thanks for helping. Signet is an open-source desktop app (Windows, macOS, Linux) that installs SideStore and other apps on iPhone and iPad.
 
 ## How changes get in
 
@@ -32,7 +32,7 @@ Thanks for helping. IPAForge is an open-source desktop app (Windows, macOS, Linu
 
 ## Scope
 
-IPAForge helps people install apps they already have, on their own devices, within Apple's free and paid developer account rules. Changes that decrypt App Store apps, circumvent Apple's limits or security measures, or target other people's devices are out of scope and will be closed.
+Signet helps people install apps they already have, on their own devices, within Apple's free and paid developer account rules. Changes that decrypt App Store apps, circumvent Apple's limits or security measures, or target other people's devices are out of scope and will be closed.
 
 ## Licence
 
@@ -75,7 +75,7 @@ pnpm lint:fix
 - Arrow functions only (`const name = () => …`). `function` declarations fail lint through a Biome GritQL plugin.
 - Absolute imports only: `@signer/domain/…` inside a package, `@ipaforge/kernel` across packages. Relative imports fail `pnpm check:boundaries`.
 - `packages/*` are platform-free: no `node:*`, `electron` or DOM-only APIs. `pnpm check:boundaries` enforces this.
-- Errors are `IPAForgeError` with an `ErrorCode`. External input is validated with zod.
+- Errors are `SignetError` with an `ErrorCode`. External input is validated with zod.
 - No magic values: format constants go in named constants modules, and tunables go in `domain/config.ts` with overridable defaults.
 - Binary code always states its endianness: Mach-O is little-endian, signature blobs are big-endian.
 - UI uses HeroUI components and Tailwind utilities only. No CSS files, and every string goes through i18next (a Biome plugin rejects text in JSX).
@@ -133,11 +133,11 @@ A release is a version tag; CI does the rest (`.github/workflows/release.yml`):
 
 The workflow checks that the tag matches the version, builds the installers on macOS, Windows and Linux, and publishes a GitHub release with them, `SHA256SUMS.txt`, a Sigstore signature for every file (`<file>.sigstore.json`, keyless, from the workflow's identity), the update metadata (`latest*.yml`, `.blockmap`, the macOS `.zip`) and the notes. Installed copies find the release on their next launch and update themselves; each one checks the file's Sigstore signature first, so a release must be published by this workflow on its own tag. A pull request that changes the packaging runs all of it except publishing.
 
-The macOS app is signed with IPAForge's self-signed certificate (secrets `MAC_CODESIGN_P12` and `MAC_CODESIGN_PASSWORD`; `apps/desktop/build/after-sign.mjs`). Keep using the same certificate: its SHA-1 is pinned in the workflow, and a new one would make every user's keychain ask again. Local builds and forks stay ad-hoc signed. A version with a pre-release part (`-alpha`, `-beta`, `-rc`) is published as a pre-release. To try the installers locally: `pnpm --filter @ipaforge/desktop dist` (this system only; output in `apps/desktop/release/`).
+The macOS app is signed with Signet's self-signed certificate (secrets `MAC_CODESIGN_P12` and `MAC_CODESIGN_PASSWORD`; `apps/desktop/build/after-sign.mjs`). Keep using the same certificate: its SHA-1 is pinned in the workflow, and a new one would make every user's keychain ask again. Local builds and forks stay ad-hoc signed. A version with a pre-release part (`-alpha`, `-beta`, `-rc`) is published as a pre-release. To try the installers locally: `pnpm --filter @ipaforge/desktop dist` (this system only; output in `apps/desktop/release/`).
 
 ### The website
 
-[ipaforge.com](https://ipaforge.com) is built in its own repository (`IPAForge/ipaforge.github.io`) from this one's `docs/installing.md`, `docs/releases/` and the error texts in `packages/ui/src/locales/en.json`. It rebuilds by itself: a change to those on `main` runs `.github/workflows/website.yml`, and a published release asks from `release.yml`'s last step. Both send the site repository a `repository_dispatch` event with the secret `SITE_DISPATCH_TOKEN`: a fine-grained token, resource owner IPAForge, for `IPAForge/ipaforge.github.io` only, with Contents read and write. Without it they log a warning and the site waits for its own next change, or a manual run of its Deploy workflow.
+[ipaforge.com](https://ipaforge.com) is built in its own repository (`Signet/ipaforge.github.io`) from this one's `docs/installing.md`, `docs/releases/` and the error texts in `packages/ui/src/locales/en.json`. It rebuilds by itself: a change to those on `main` runs `.github/workflows/website.yml`, and a published release asks from `release.yml`'s last step. Both send the site repository a `repository_dispatch` event with the secret `SITE_DISPATCH_TOKEN`: a fine-grained token, resource owner Signet, for `Signet/ipaforge.github.io` only, with Contents read and write. Without it they log a warning and the site waits for its own next change, or a manual run of its Deploy workflow.
 
 ## Clean-room policy
 

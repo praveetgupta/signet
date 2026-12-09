@@ -20,7 +20,7 @@ import type {
 } from '@installer/domain/types.ts'
 import type { StepContext } from '@installer/pipeline/types.ts'
 import type { DeviceHandle, DeviceProfile } from '@ipaforge/device'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 import { parseProvisioningProfile } from '@ipaforge/signer'
 
 /** misagent's summary has no creation date; the profile itself does. Unreadable profiles just lack it. */
@@ -78,7 +78,7 @@ export const chooseAppToRemove = async (
     apps
   })
   if (apps.some((app) => app.bundleId === chosen)) return chosen
-  throw new IPAForgeError(ErrorCode.FreeAppLimit, {
+  throw new SignetError(ErrorCode.FreeAppLimit, {
     message: 'no app was chosen to make room',
     data: { limit: request.limit, apps: apps.map((app) => app.bundleId) }
   })

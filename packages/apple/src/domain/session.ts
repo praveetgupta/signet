@@ -2,7 +2,7 @@ import type {
   SecondFactorAu,
   SecondFactorRequest
 } from '@apple/domain/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** Normalises what the user typed as an Apple ID: emails are trimmed and lowercased; phone numbers keep `+`. */
 export const normalizeAppleId = (input: string): string => {
@@ -18,7 +18,7 @@ const HSC_CODE_ALREADY_SENT = 409
 
 /**
  * What the `complete` status asks for:
- * - `au = trustedDeviceSecondaryAuth` → trusted-device code, which IPAForge asks Apple to push (whatever `hsc`
+ * - `au = trustedDeviceSecondaryAuth` → trusted-device code, which Signet asks Apple to push (whatever `hsc`
  *   says: Apple answers `hsc 409` with this `au` too, and then sends nothing until asked);
  * - `au = secondaryAuth` → SMS;
  * - `hsc = 409` without `au` → a trusted-device code was already sent (Apple pushes it on its own);
@@ -49,7 +49,7 @@ export const secondFactorFromStatus = (status: {
       ? { kind: 'trusted_device', codeAlreadySent: true }
       : undefined
   if (isKnownAu(status.au)) return SECOND_FACTOR_BY_AU[status.au](status.hsc)
-  throw new IPAForgeError(ErrorCode.TwoFactorUnsupported, {
+  throw new SignetError(ErrorCode.TwoFactorUnsupported, {
     message: `Apple asked for an unknown sign-in step: ${status.au}`,
     data: { au: status.au }
   })

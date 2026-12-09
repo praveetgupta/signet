@@ -13,7 +13,7 @@ import {
   concatBytes,
   ErrorCode,
   fromHex,
-  IPAForgeError,
+  SignetError,
   toHex,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -70,7 +70,7 @@ export type SrpClient = {
 }
 
 const refused = (message: string) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `remote pairing: ${message}`
   })
 

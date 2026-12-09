@@ -9,7 +9,7 @@ import { isRecord } from '@device/domain/remote-pairing/json.ts'
 import type { Link } from '@device/infrastructure/framing/link.ts'
 import {
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -30,7 +30,7 @@ export type PairingChannel = {
 }
 
 const malformed = (message: string) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `remote pairing: ${message}`
   })
 

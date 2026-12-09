@@ -10,7 +10,7 @@ import { isRunActive } from '@ui/state/active-run/run-view.ts'
 const MAX_TIMER_MS = 2_147_483_647
 
 /**
- * Refreshes apps by themselves while IPAForge is open: when automatic refresh is on, the device and Apple ID are
+ * Refreshes apps by themselves while Signet is open: when automatic refresh is on, the device and Apple ID are
  * there and no install runs, the apps inside the refresh window are refreshed in one run. No polling: one timer
  * wakes it when the next app enters the window, and new data (a device plugged in, a run ended) wakes it too.
  * Each app is tried once per expiry date, so a failure doesn't loop.

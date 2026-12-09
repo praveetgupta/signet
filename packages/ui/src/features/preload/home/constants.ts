@@ -19,7 +19,7 @@ export const pairingCatalogApps: ReadonlySet<string> = new Set([
 /** The catalog app the card marks as recommended. */
 export const RECOMMENDED_CATALOG_APP = 'sidestore'
 
-/** The id of IPAForge's own catalog among the sources. */
+/** The id of Signet's own catalog among the sources. */
 export const CATALOG_SOURCE_ID = 'ipaforge'
 
 /** The source filter's value for "All sources". */

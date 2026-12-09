@@ -11,7 +11,7 @@ import type { PairingChannel } from '@device/infrastructure/remote-pairing/chann
 import {
   ErrorCode,
   fromBase64,
-  IPAForgeError,
+  SignetError,
   toBase64,
   utf8Decode,
   utf8Encode
@@ -39,7 +39,7 @@ const nonceFor = (counter: number): Uint8Array => {
 }
 
 const malformed = (message: string) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `remote pairing: ${message}`
   })
 

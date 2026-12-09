@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest'
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
   isBinaryPlist,
   type PlistDict,
   PlistReal,
@@ -13,6 +12,7 @@ import {
   parsePlist,
   parseXmlPlist,
   real,
+  SignetError,
   serializeXmlPlist,
   utf8Decode,
   utf8Encode
@@ -82,11 +82,11 @@ describe('XML round-trip with CoreFoundation formatting', () => {
     ['trailing content', '<plist><true/></plist><plist/>'],
     ['unknown entity', '<plist><string>&nope;</string></plist>']
   ])('rejects %s', (_label, xml) => {
-    expect(() => parseXmlPlist(xml)).toThrow(IPAForgeError)
+    expect(() => parseXmlPlist(xml)).toThrow(SignetError)
     try {
       parseXmlPlist(xml)
     } catch (error) {
-      expect((error as IPAForgeError).code).toBe(ErrorCode.InvalidPlist)
+      expect((error as SignetError).code).toBe(ErrorCode.InvalidPlist)
     }
   })
 })
@@ -147,9 +147,7 @@ describe('binary plists', () => {
   it('rejects corrupt binary plists', () => {
     const corrupt = binaryInfo.slice()
     corrupt.fill(0xff, corrupt.length - 8) // offset table offset → nonsense
-    expect(() => parseBinaryPlist(corrupt)).toThrow(IPAForgeError)
-    expect(() => parseBinaryPlist(utf8Encode('bplist00'))).toThrow(
-      IPAForgeError
-    )
+    expect(() => parseBinaryPlist(corrupt)).toThrow(SignetError)
+    expect(() => parseBinaryPlist(utf8Encode('bplist00'))).toThrow(SignetError)
   })
 })

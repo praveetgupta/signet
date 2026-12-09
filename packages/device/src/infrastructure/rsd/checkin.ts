@@ -15,8 +15,8 @@ import {
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
-  type PlistDict
+  type PlistDict,
+  SignetError
 } from '@ipaforge/kernel'
 
 /** Checks that `reply` is the expected `Request` echo, and turns an `Error` into `device.service_unavailable`. */
@@ -26,12 +26,12 @@ const expectReply = (
   service: string
 ): void => {
   if (typeof reply.Error === 'string')
-    throw new IPAForgeError(ErrorCode.ServiceUnavailable, {
+    throw new SignetError(ErrorCode.ServiceUnavailable, {
       message: `${service} refused the check-in: ${reply.Error}`,
       data: { service, error: reply.Error }
     })
   if (reply.Request !== request)
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
       message: `${service}: expected ${request} during the check-in, got ${String(reply.Request)}`,
       data: { service }
     })

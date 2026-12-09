@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-IPAForge is an open-source desktop tool (Windows, macOS, Linux) for installing SideStore and preloading other apps onto iOS devices, built on a pure-TypeScript engine. Details: `docs/design/overview.md`.
+Signet is an open-source desktop tool (Windows, macOS, Linux) for installing SideStore and preloading other apps onto iOS devices, built on a pure-TypeScript engine. Details: `docs/design/overview.md`.
 
 ## Tech Stack
 
@@ -20,7 +20,7 @@ IPAForge is an open-source desktop tool (Windows, macOS, Linux) for installing S
 ```
 ipaforge/
 ├── packages/
-│   ├── kernel/       # IPAForgeError/ErrorCode, ports (Logger, HttpClient, SecretStore, FileSource), bytes and text utils, plist
+│   ├── kernel/       # SignetError/ErrorCode, ports (Logger, HttpClient, SecretStore, FileSource), bytes and text utils, plist
 │   ├── signer/       # Mach-O code signing (CodeDirectory, CodeResources, entitlements, CMS, fat, bundles, IPA)
 │   ├── device/       # usbmux, lockdown, pairing (classic, iOS 17.4+ remote, Apple TV/Vision Pro by code), AFC, house_arrest, installation_proxy, Wi-Fi without usbmuxd (mDNS), the iOS 17.4+ device tunnel (own TCP, RSD, shims)
 │   ├── apple/        # GSA auth + 2FA, anisette provider chain, developer services API
@@ -83,7 +83,7 @@ ipaforge/
 | `packages/ui/scripts/website-screenshots.sh` | Takes the website's screenshots in Playwright's Docker image (`pnpm --filter @ipaforge/ui screenshots`), into the git-ignored `packages/ui/website-screenshots/` |
 | `packages/ui/src/main.tsx` | Browser entry for the UI (`pnpm --filter @ipaforge/ui dev` / `build`) |
 | `pnpm-workspace.yaml` / `turbo.json` | Workspace and task graph |
-| `packages/kernel/src/index.ts` | IPAForgeError/ErrorCode, ports, logger, byte utilities |
+| `packages/kernel/src/index.ts` | SignetError/ErrorCode, ports, logger, byte utilities |
 | `scripts/check-boundaries.ts` | Architecture dependency-rule checker |
 | `biome.json` / `eslint.config.js` | Code style: Biome formats and lints; ESLint adds blank lines, the SonarJS rules and the `@ipaforge/structure` file-structure rules (`tooling/eslint/structure.js`) |
 | `scripts/check-locales.ts` | Locale checker: keys, ICU syntax and placeholders vs `en.json`, completion per language |
@@ -119,7 +119,7 @@ ipaforge/
 | docs/design/architecture.md | Architecture decisions and dependency rules |
 | docs/design/roadmap.md | Milestones |
 | docs/design/conventions.md | Coding conventions |
-| docs/design/failure-catalogue.md | What breaks sideloading installers in practice, and how IPAForge handles each failure |
+| docs/design/failure-catalogue.md | What breaks sideloading installers in practice, and how Signet handles each failure |
 | docs/design/js-libs.md | Library research for the pure-TypeScript re-signer (versions, licenses, benchmarks) |
 
 ## Agent Rules

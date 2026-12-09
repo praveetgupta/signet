@@ -28,11 +28,11 @@ export type UpdaterPort = {
   check(): Promise<string | undefined>
   /** Downloads it, reporting progress; settles with the downloaded file once it is ready to install. */
   download(onProgress: (progress: DownloadProgress) => void): Promise<string>
-  /** Quits, installs it and opens the new version; rejects if installing fails before IPAForge quits. */
+  /** Quits, installs it and opens the new version; rejects if installing fails before Signet quits. */
   install(): Promise<void>
 }
 
-/** Checks a downloaded update came from IPAForge's release of that version; rejects if not. */
+/** Checks a downloaded update came from Signet's release of that version; rejects if not. */
 export type UpdateVerifier = {
   verify(file: string, version: string): Promise<void>
 }

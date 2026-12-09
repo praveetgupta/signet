@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "IPAForge"
+    "name": "Signet"
   },
   "shell": {
     "skipToContent": "İçeriğe geç",
@@ -66,7 +66,7 @@
     },
     "signInNeeded": {
       "title": "Apple ID’nizle yeniden oturum açmanız gerekiyor",
-      "body": "{appleId} için kayıtlı oturumun süresi doldu. Yine de yükleyebilirsiniz: IPAForge sırası gelince parolayı sorar."
+      "body": "{appleId} için kayıtlı oturumun süresi doldu. Yine de yükleyebilirsiniz: Signet sırası gelince parolayı sorar."
     },
     "blocked": {
       "title": "Apple, {device} üzerinde {appleId} hesabını engelledi",
@@ -112,7 +112,7 @@
       "certificateNew": "Yenisi oluşturulur",
       "certificatesOnTeam": "{count, plural, =0 {Takımda henüz yok} one {Takımda #} other {Takımda #}}",
       "team": "Takım",
-      "certificateNewWhy": "IPAForge’un bu takımda henüz kendine ait bir sertifikası yok. {count, plural, =0 {} one {Orada zaten bulunan sertifika, özel anahtarını kendisi saklayan başka bir araca ait.} other {Orada zaten bulunan # sertifika, özel anahtarlarını kendileri saklayan başka araçlara ait.}}"
+      "certificateNewWhy": "Signet’un bu takımda henüz kendine ait bir sertifikası yok. {count, plural, =0 {} one {Orada zaten bulunan sertifika, özel anahtarını kendisi saklayan başka bir araca ait.} other {Orada zaten bulunan # sertifika, özel anahtarlarını kendileri saklayan başka araçlara ait.}}"
     },
     "readiness": {
       "noDevice": "Önce bir cihaz bağlayın.",
@@ -176,11 +176,11 @@
       },
       "wifi": {
         "title": "Bu cihaz Wi-Fi üzerinden bağlı",
-        "body": "Büyük uygulamalar kabloyla çok daha hızlı yüklenir. Wi-Fi’de IPAForge, zaman kazanmak için uygulamaları sıkıştırarak gönderir."
+        "body": "Büyük uygulamalar kabloyla çok daha hızlı yüklenir. Wi-Fi’de Signet, zaman kazanmak için uygulamaları sıkıştırarak gönderir."
       },
       "unsupportedPrompt": {
         "title": "Bu adım bir yanıt gerektiriyor",
-        "body": "IPAForge’un, bu sürümün gösteremediği bir soruya yanıta ihtiyacı var. Yüklemeyi iptal edin ve IPAForge’u güncelleyin."
+        "body": "Signet’un, bu sürümün gösteremediği bir soruya yanıta ihtiyacı var. Yüklemeyi iptal edin ve Signet’u güncelleyin."
       },
       "backToInstall": "Yükle’ye dön",
       "report": {
@@ -261,15 +261,15 @@
     "language": {
       "title": "Dil",
       "system": "Sistem ({language})",
-      "hint": "Burada bir dil seçmezseniz IPAForge sistem dilinizi izler.",
+      "hint": "Burada bir dil seçmezseniz Signet sistem dilinizi izler.",
       "draft": "taslak"
     },
     "anisette": {
       "title": "Anisette sunucuları",
-      "hint": "Apple’da oturum açmak, Apple’a hangi bilgisayarın oturum açtığını bildiren bir anisette sunucusu gerektirir. IPAForge çalışan birini kendiliğinden kullanır; belirli bir sunucuyu tercih ediyorsanız burada seçin ya da kendi sunucunuzu ekleyin.",
+      "hint": "Apple’da oturum açmak, Apple’a hangi bilgisayarın oturum açtığını bildiren bir anisette sunucusu gerektirir. Signet çalışan birini kendiliğinden kullanır; belirli bir sunucuyu tercih ediyorsanız burada seçin ya da kendi sunucunuzu ekleyin.",
       "add": "Sunucu ekle",
       "loading": "Sunucular yükleniyor…",
-      "modeLabel": "IPAForge’un sunucuyu seçme biçimi",
+      "modeLabel": "Signet’un sunucuyu seçme biçimi",
       "mode": {
         "automatic": "Otomatik",
         "chosen": "Bir sunucu seç"
@@ -277,9 +277,9 @@
       "modeHint": {
         "automatic": "Sunucuları bu sırayla dener, biri başarısız olunca sonrakine geçer.",
         "chosen": "Her zaman {name} kullanılır.",
-        "none": "IPAForge’un her zaman kullanacağı sunucuyu seçin."
+        "none": "Signet’un her zaman kullanacağı sunucuyu seçin."
       },
-      "noneChosen": "Henüz sunucu seçilmedi: siz seçene kadar IPAForge kendisi seçmeyi sürdürür.",
+      "noneChosen": "Henüz sunucu seçilmedi: siz seçene kadar Signet kendisi seçmeyi sürdürür.",
       "chosenDown": "{name} yanıt vermiyor. Geri gelene, başka bir sunucu seçene ya da Otomatik’e geçene kadar oturum açma çalışmaz.",
       "count": "{count, plural, one {# sunucu} other {# sunucu}}",
       "sources": "{custom, plural, =0 {} other {sizin eklediğiniz #, }}SideStore listesinden {list}, yedek olarak {backup} ·",
@@ -368,7 +368,7 @@
     "device": {
       "locked": {
         "title": "Cihazınızın kilidini açın",
-        "body": "Cihaz kilitli olduğundan IPAForge onunla konuşamıyor. Kilidini açın ve yükleme bitene kadar açık tutun."
+        "body": "Cihaz kilitli olduğundan Signet onunla konuşamıyor. Kilidini açın ve yükleme bitene kadar açık tutun."
       },
       "developer_mode_off": {
         "title": "Geliştirici Modu kapalı",
@@ -380,7 +380,7 @@
       },
       "usbmuxd_unavailable": {
         "title": "Cihaz desteği çalışmıyor",
-        "body": "IPAForge, iPhone ve iPad’lerle konuşan sistem hizmetine ulaşamıyor. Hizmeti kurun veya başlatın, sonra yeniden deneyin."
+        "body": "Signet, iPhone ve iPad’lerle konuşan sistem hizmetine ulaşamıyor. Hizmeti kurun veya başlatın, sonra yeniden deneyin."
       },
       "not_found": {
         "title": "Cihaz bulunamadı",
@@ -404,11 +404,11 @@
       },
       "service_unavailable": {
         "title": "Bir cihaz hizmeti başlamadı",
-        "body": "Cihaz, IPAForge’un ihtiyaç duyduğu bir hizmeti başlatmayı reddetti. Kilidini açın, yeniden bağlayın ve yeniden deneyin."
+        "body": "Cihaz, Signet’un ihtiyaç duyduğu bir hizmeti başlatmayı reddetti. Kilidini açın, yeniden bağlayın ve yeniden deneyin."
       },
       "protocol_error": {
         "title": "Cihazdan beklenmedik yanıt",
-        "body": "Cihaz, IPAForge’un anlamadığı bir şey gönderdi. Yeniden bağlayın; yine olursa IPAForge’u güncelleyin veya bildirin."
+        "body": "Cihaz, Signet’un anlamadığı bir şey gönderdi. Yeniden bağlayın; yine olursa Signet’u güncelleyin veya bildirin."
       },
       "install_failed": {
         "title": "Yükleme başarısız oldu",
@@ -447,12 +447,12 @@
         "body": "Uygulamanın Documents veya Library klasöründe, .plist ya da .mobiledevicepairing ile biten bir yol kullanın."
       },
       "local_network_denied": {
-        "title": "IPAForge ağınızdaki cihazları arayamıyor",
-        "body": "macOS, IPAForge’un yerel ağınızdaki cihazları bulmasına izin vermedi; bu yüzden iPhone’lara Wi-Fi üzerinden ulaşamıyor. Kabloyla bağlı cihazlar yine çalışır."
+        "title": "Signet ağınızdaki cihazları arayamıyor",
+        "body": "macOS, Signet’un yerel ağınızdaki cihazları bulmasına izin vermedi; bu yüzden iPhone’lara Wi-Fi üzerinden ulaşamıyor. Kabloyla bağlı cihazlar yine çalışır."
       },
       "tunnel_unavailable": {
         "title": "Cihazın tüneli açılmadı",
-        "body": "IPAForge, iOS 17.4 ve sonrasının kablo üzerinden sunduğu güvenli tüneli açamadı. Cihazın iOS 17.4 veya üstünü çalıştırdığını denetleyin, yeniden bağlayın ve yeniden deneyin."
+        "body": "Signet, iOS 17.4 ve sonrasının kablo üzerinden sunduğu güvenli tüneli açamadı. Cihazın iOS 17.4 veya üstünü çalıştırdığını denetleyin, yeniden bağlayın ve yeniden deneyin."
       },
       "pairing_code_wrong": {
         "title": "Kod eşleşmedi",
@@ -518,7 +518,7 @@
       },
       "two_factor_unsupported": {
         "title": "Bu oturum açma yöntemi desteklenmiyor",
-        "body": "Bu Apple ID, IPAForge’un henüz işleyemediği bir iki faktörlü yöntem, örneğin güvenlik anahtarı kullanıyor. Başka bir Apple ID kullanın."
+        "body": "Bu Apple ID, Signet’un henüz işleyemediği bir iki faktörlü yöntem, örneğin güvenlik anahtarı kullanıyor. Başka bir Apple ID kullanın."
       },
       "sms_unavailable": {
         "title": "Kısa mesajla kod gönderilemiyor",
@@ -530,7 +530,7 @@
       },
       "protocol_error": {
         "title": "Apple’dan beklenmedik yanıt",
-        "body": "Apple, IPAForge’un anlamadığı bir şey gönderdi. IPAForge’u güncelleyin; sürekli olursa bildirin."
+        "body": "Apple, Signet’un anlamadığı bir şey gönderdi. Signet’u güncelleyin; sürekli olursa bildirin."
       },
       "session_expired": {
         "title": "Oturumunuzun süresi doldu",
@@ -538,7 +538,7 @@
       },
       "account_not_found": {
         "title": "Apple ID bulunamadı",
-        "body": "IPAForge’un bu Apple ID için kayıtlı oturumu yok. Yeniden oturum açın."
+        "body": "Signet’un bu Apple ID için kayıtlı oturumu yok. Yeniden oturum açın."
       },
       "not_eligible": {
         "title": "Bu Apple ID geliştirme için kullanılamaz",
@@ -566,7 +566,7 @@
       },
       "invalid_app_id_name": {
         "title": "Apple App ID adını reddetti",
-        "body": "Apple, IPAForge’un App ID için seçtiği adı kabul etmedi. IPAForge’u güncelleyin veya bildirin."
+        "body": "Apple, Signet’un App ID için seçtiği adı kabul etmedi. Signet’u güncelleyin veya bildirin."
       },
       "certificate_not_revocable": {
         "title": "Bu sertifika buradan iptal edilemez",
@@ -596,11 +596,11 @@
     "catalog": {
       "source_gone": {
         "title": "Sürüm artık mevcut değil",
-        "body": "Bu uygulamanın indirildiği yer kalmamış. Başka bir kanal seçin, bir IPA içe aktarın veya IPAForge’u güncelleyin."
+        "body": "Bu uygulamanın indirildiği yer kalmamış. Başka bir kanal seçin, bir IPA içe aktarın veya Signet’u güncelleyin."
       },
       "unavailable": {
         "title": "Uygulama listesi yüklenemedi",
-        "body": "IPAForge uygulama listesini alamadı. Ağınızı denetleyin ve yeniden deneyin."
+        "body": "Signet uygulama listesini alamadı. Ağınızı denetleyin ve yeniden deneyin."
       },
       "download_failed": {
         "title": "İndirme başarısız oldu",
@@ -612,7 +612,7 @@
       },
       "checksum_missing": {
         "title": "İndirilen dosya doğrulanamıyor",
-        "body": "Bu sürümün sağlama toplamı yok, bu yüzden IPAForge denetleyemiyor. Başka bir kanal seçin veya IPA’yı kendiniz içe aktarın."
+        "body": "Bu sürümün sağlama toplamı yok, bu yüzden Signet denetleyemiyor. Başka bir kanal seçin veya IPA’yı kendiniz içe aktarın."
       },
       "rate_limited": {
         "title": "GitHub’a çok fazla istek",
@@ -640,7 +640,7 @@
     "net": {
       "offline": {
         "title": "Çevrimdışısınız",
-        "body": "IPAForge internete ulaşamıyor. Ağ bağlantınızı denetleyin ve yeniden deneyin."
+        "body": "Signet internete ulaşamıyor. Ağ bağlantınızı denetleyin ve yeniden deneyin."
       }
     },
     "signer": {
@@ -674,15 +674,15 @@
       },
       "zip_slip": {
         "title": "IPA güvenli değil",
-        "body": "IPA, kendi klasörünün dışına dosya yazmaya çalışıyor, bu yüzden IPAForge onu reddetti. Başka bir IPA seçin."
+        "body": "IPA, kendi klasörünün dışına dosya yazmaya çalışıyor, bu yüzden Signet onu reddetti. Başka bir IPA seçin."
       },
       "invalid_certificate": {
         "title": "Sertifika geçersiz",
-        "body": "İmzalama sertifikası kullanılamadı. IPAForge’un yenisini oluşturabilmesi için onu iptal edin, sonra yeniden deneyin."
+        "body": "İmzalama sertifikası kullanılamadı. Signet’un yenisini oluşturabilmesi için onu iptal edin, sonra yeniden deneyin."
       },
       "unknown_issuer": {
         "title": "Bilinmeyen sertifika vereni",
-        "body": "IPAForge sertifikayı kimin verdiğini tanımıyor. IPAForge’u güncelleyin ve ağınızı denetleyin."
+        "body": "Signet sertifikayı kimin verdiğini tanımıyor. Signet’u güncelleyin ve ağınızı denetleyin."
       },
       "invalid_bundle": {
         "title": "Uygulama paketi geçersiz",
@@ -728,7 +728,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Sertifika paylaşılamıyor",
-        "body": "Bu sertifikada SideStore’un onu açmak için ihtiyaç duyduğu veri yok. IPAForge’un yenisini oluşturabilmesi için onu iptal edin, sonra yeniden deneyin."
+        "body": "Bu sertifikada SideStore’un onu açmak için ihtiyaç duyduğu veri yok. Signet’un yenisini oluşturabilmesi için onu iptal edin, sonra yeniden deneyin."
       },
       "team_required": {
         "title": "Bir takım seçin",
@@ -736,7 +736,7 @@
       },
       "kept_ipa_missing": {
         "title": "Bu uygulama buradan yenilenemiyor",
-        "body": "IPAForge bunu bu cihaza yüklemedi ya da saklanan kopyası kayıp. Yeniden yüklemek için .ipa dosyasını Ön yükleme’de ekleyin."
+        "body": "Signet bunu bu cihaza yüklemedi ya da saklanan kopyası kayıp. Yeniden yüklemek için .ipa dosyasını Ön yükleme’de ekleyin."
       },
       "wrong_app": {
         "title": "Bu bağlantı farklı bir uygulama veriyor",
@@ -748,7 +748,7 @@
       },
       "pairing_app_not_found": {
         "title": "Bu uygulama cihazda yok",
-        "body": "Kaldırılmış ya da artık IPAForge’un yüklediği bir uygulama değil. Eşleştirme dosyaları penceresini kapatıp yeniden açın."
+        "body": "Kaldırılmış ya da artık Signet’un yüklediği bir uygulama değil. Eşleştirme dosyaları penceresini kapatıp yeniden açın."
       },
       "certificate_not_stored": {
         "title": "Bu bilgisayarda henüz sertifika yok",
@@ -758,15 +758,15 @@
     "rpc": {
       "invalid_message": {
         "title": "Dahili iletişim hatası",
-        "body": "IPAForge’un parçaları birbirini anlayamadı. IPAForge’u güncelleyin veya bildirin."
+        "body": "Signet’un parçaları birbirini anlayamadı. Signet’u güncelleyin veya bildirin."
       },
       "disconnected": {
         "title": "Motorla bağlantı kesildi",
-        "body": "IPAForge’un motoru yanıt vermeyi bıraktı. Yeniden deneyin; sürekli olursa bildirin."
+        "body": "Signet’un motoru yanıt vermeyi bıraktı. Yeniden deneyin; sürekli olursa bildirin."
       },
       "timeout": {
         "title": "Motor yanıt vermedi",
-        "body": "IPAForge’un motorunun yanıtı çok uzun sürdü. Yeniden deneyin; sürekli olursa bildirin."
+        "body": "Signet’un motorunun yanıtı çok uzun sürdü. Yeniden deneyin; sürekli olursa bildirin."
       }
     },
     "internal": {
@@ -810,7 +810,7 @@
     "choose-another-ipa": "Başka bir IPA seçin",
     "choose-another-channel": "Başka bir kanal seçin",
     "import-ipa": "Bir IPA içe aktarın",
-    "update-ipaforge": "IPAForge’u güncelleyin",
+    "update-ipaforge": "Signet’u güncelleyin",
     "report-issue": "Sorunu bildirin",
     "or": "Ya da",
     "switchAccount": {
@@ -883,7 +883,7 @@
         "how": "Cihazda Ayarlar › Face ID ve Parola’dan bir parola belirleyin, sonra yeniden deneyin."
       },
       "installDeviceSupport": {
-        "how": "Windows’ta Microsoft Store’dan Apple Cihazlar’ı (veya iTunes’u) kurun, sonra IPAForge’u yeniden başlatın."
+        "how": "Windows’ta Microsoft Store’dan Apple Cihazlar’ı (veya iTunes’u) kurun, sonra Signet’u yeniden başlatın."
       },
       "reinstallApp": {
         "how": "Uygulamayı cihazdan silin, sonra yeniden deneyin."
@@ -901,7 +901,7 @@
         "button": "Anisette sunucularını aç"
       },
       "allowLocalNetwork": {
-        "how": "Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ’ı açın, IPAForge’u etkinleştirin, sonra yeniden deneyin. Ya da cihazı kabloyla bağlayın."
+        "how": "Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ’ı açın, Signet’u etkinleştirin, sonra yeniden deneyin. Ya da cihazı kabloyla bağlayın."
       }
     },
     "reportHint": "Tanılama bilgileri doldurulmuş yeni bir GitHub sorunu açar. Siz göndermeden hiçbir şey gönderilmez.",
@@ -1010,7 +1010,7 @@
     "forget": {
       "action": "Unut…",
       "title": "{name} unutulsun mu?",
-      "body": "IPAForge bu bilgisayarın eşleştirmesini kaldırır. İçindeki uygulamalar kalır. Yeniden kullanmak için yeniden eşleştirin.",
+      "body": "Signet bu bilgisayarın eşleştirmesini kaldırır. İçindeki uygulamalar kalır. Yeniden kullanmak için yeniden eşleştirin.",
       "confirm": "Unut"
     }
   },
@@ -1052,15 +1052,15 @@
     "suggested": "Önerilen",
     "team": {
       "title": "Uygulamayı hangi takım imzalasın?",
-      "body": "Bu Apple ID birden fazla takıma ait. IPAForge seçiminizi bu Apple ID için hatırlar.",
+      "body": "Bu Apple ID birden fazla takıma ait. Signet seçiminizi bu Apple ID için hatırlar.",
       "free": "Ücretsiz: uygulamaların süresi 7 günde dolar, cihaz başına 3 uygulama",
       "paid": "Ücretli: uygulamalar bir yıl geçerlidir, uygulama sınırı yok",
       "checking": "Bu takım kullanılıyor…"
     },
     "revoke": {
       "title": "Bir sertifika iptal edilsin mi?",
-      "body": "Bu takım en fazla sayıda geliştirme sertifikasına zaten sahip, bu yüzden IPAForge kendi sertifikasını yapmak için birini iptal etmeli. İptal edilenle imzalanan uygulamalar yenilenmez.",
-      "ipaforge": "IPAForge tarafından başka bir bilgisayarda yapıldı",
+      "body": "Bu takım en fazla sayıda geliştirme sertifikasına zaten sahip, bu yüzden Signet kendi sertifikasını yapmak için birini iptal etmeli. İptal edilenle imzalanan uygulamalar yenilenmez.",
+      "ipaforge": "Signet tarafından başka bir bilgisayarda yapıldı",
       "sidestore": "SideStore tarafından yapıldı",
       "machine": "“{machine}” üzerinde yapıldı (genellikle Xcode)",
       "unknown": "Bilinmeyen bir araç tarafından yapıldı",
@@ -1102,7 +1102,7 @@
   },
   "signIn": {
     "title": "Apple ID ekle",
-    "body": "IPAForge uygulamaları onunla imzalar. Parolanız yalnızca Apple’a gider.",
+    "body": "Signet uygulamaları onunla imzalar. Parolanız yalnızca Apple’a gider.",
     "appleId": "Apple ID",
     "password": "Parola",
     "submit": "Oturum aç",
@@ -1113,20 +1113,20 @@
       "close": "Bitti"
     },
     "rememberPassword": "Parolamı sistem anahtar zincirine kaydet",
-    "rememberPasswordHint": "Oturumun süresi dolduğunda IPAForge’un kendiliğinden yeniden oturum açmasını sağlar.",
+    "rememberPasswordHint": "Oturumun süresi dolduğunda Signet’un kendiliğinden yeniden oturum açmasını sağlar.",
     "resuming": {
       "title": "Yeniden oturum açılıyor",
-      "body": "IPAForge’un kaydettikleriyle {appleId} hesabında oturum açılıyor…",
+      "body": "Signet’un kaydettikleriyle {appleId} hesabında oturum açılıyor…",
       "cancel": "İptal"
     }
   },
   "accounts": {
-    "description": "IPAForge’un uygulamaları imzalamak için kullandığı Apple ID’ler. Kullanımda olan, üst çubukta gösterilir.",
+    "description": "Signet’un uygulamaları imzalamak için kullandığı Apple ID’ler. Kullanımda olan, üst çubukta gösterilir.",
     "list": "Kayıtlı Apple ID’ler",
     "empty": "Henüz Apple ID yok. SideStore’u yüklemek için bir tane ekleyin.",
     "notSaved": {
       "title": "Apple ID’ler kaydedilmiyor",
-      "body": "IPAForge sistem anahtar zincirini kullanamıyor (erişim reddedilmiş olabilir), bu yüzden Apple ID’leriniz yalnızca IPAForge kapanana kadar tutulur. Kaydetmek için IPAForge’u yeniden açın ve sorulduğunda anahtar zinciri erişimine izin verin."
+      "body": "Signet sistem anahtar zincirini kullanamıyor (erişim reddedilmiş olabilir), bu yüzden Apple ID’leriniz yalnızca Signet kapanana kadar tutulur. Kaydetmek için Signet’u yeniden açın ve sorulduğunda anahtar zinciri erişimine izin verin."
     },
     "freeTeam": "{name} (ücretsiz)",
     "withState": "{line} · {state}",
@@ -1143,13 +1143,13 @@
     "signOut": {
       "action": "Oturumu kapat",
       "title": "{appleId} oturumu kapatılsın mı?",
-      "forgets": "IPAForge bu Apple ID’yi, oturumunu ve kayıtlı parolasını unutur.",
+      "forgets": "Signet bu Apple ID’yi, oturumunu ve kayıtlı parolasını unutur.",
       "keeps": "İmzalama sertifikaları bu bilgisayarda kalır, bu yüzden yeniden oturum açmak onları yeniden kullanır. Zaten yüklü uygulamalar süreleri dolana kadar çalışmayı sürdürür.",
       "confirm": "Oturumu kapat"
     }
   },
   "apps": {
-    "description": "IPAForge’un bu cihaza yüklediği uygulamalar. Yenile, süresi dolmadan bir uygulamayı verilerini koruyarak yeniden imzalar.",
+    "description": "Signet’un bu cihaza yüklediği uygulamalar. Yenile, süresi dolmadan bir uygulamayı verilerini koruyarak yeniden imzalar.",
     "refreshAll": "{count, plural, =0 {Tümünü yenile} other {Tümünü yenile (#)}}",
     "updateAll": "{count, plural, other {Tümünü güncelle (#)}}",
     "refresh": "Yenile",
@@ -1158,7 +1158,7 @@
     "removeApp": "{name} kaldır",
     "updateTo": "Güncelle: {version}",
     "from": "Kaynak: {source}",
-    "needsIpa": "IPAForge tarafından başka bir bilgisayardaki bir .ipa’dan yüklendi. Burada yenilemek için o .ipa’yı bir kez Ön yükleme’de ekleyin.",
+    "needsIpa": "Signet tarafından başka bir bilgisayardaki bir .ipa’dan yüklendi. Burada yenilemek için o .ipa’yı bir kez Ön yükleme’de ekleyin.",
     "thisDevice": "bu cihaz",
     "badge": "{count, plural, one {Yakında yenilenecek # uygulama} other {Yakında yenilenecek # uygulama}}",
     "expiry": {
@@ -1199,22 +1199,22 @@
       "autoOff": "Kapalı"
     },
     "list": {
-      "title": "IPAForge ile yüklenenler",
+      "title": "Signet ile yüklenenler",
       "count": "{count, plural, one {# uygulama · en yakın bitiş önce} other {# uygulama · en yakın bitiş önce}}",
       "empty": "Henüz uygulama yok. SideStore’u yükleyin ya da uygulamaları ön yükleyin, burada görünürler."
     },
     "others": {
-      "title": "IPAForge henüz yenilemiyor",
-      "hint": "IPAForge’un bu sürümünden önce ya da başka bir araçla yüklendi",
-      "found": "{source} içinde bulundu. Yenile, onu oradan verilerini koruyarak yükler ve IPAForge o andan sonra yenilemeyi sürdürür.",
-      "foundMany": "{source} ve {count, plural, one {# başka kaynakta} other {# başka kaynakta}} bulundu. Yenile, onu aşağıda seçilen kaynaktan verilerini koruyarak yükler ve IPAForge o andan sonra yenilemeyi sürdürür.",
+      "title": "Signet henüz yenilemiyor",
+      "hint": "Signet’un bu sürümünden önce ya da başka bir araçla yüklendi",
+      "found": "{source} içinde bulundu. Yenile, onu oradan verilerini koruyarak yükler ve Signet o andan sonra yenilemeyi sürdürür.",
+      "foundMany": "{source} ve {count, plural, one {# başka kaynakta} other {# başka kaynakta}} bulundu. Yenile, onu aşağıda seçilen kaynaktan verilerini koruyarak yükler ve Signet o andan sonra yenilemeyi sürdürür.",
       "pickSource": "Şuradan yükle",
       "choice": "{source} · {version}",
-      "how": ".ipa dosyasını bir kez Ön yükleme’de ekleyin, IPAForge o andan sonra yenilemeyi sürdürür."
+      "how": ".ipa dosyasını bir kez Ön yükleme’de ekleyin, Signet o andan sonra yenilemeyi sürdürür."
     },
     "auto": {
       "title": "Uygulamaları otomatik yenile",
-      "body": "IPAForge açıkken ve cihaz bağlıyken uygulamalar süreleri dolmadan kendiliğinden yenilenir.",
+      "body": "Signet açıkken ve cihaz bağlıyken uygulamalar süreleri dolmadan kendiliğinden yenilenir.",
       "toggle": "Otomatik yenile",
       "when": "Bir uygulamanın kalan süresi",
       "days": "{count, plural, one {# gün kaldığında} other {# gün kaldığında}}"
@@ -1228,7 +1228,7 @@
       "title": "Eşleştirme dosyaları",
       "hint": "Eşleştirme dosyası, bir uygulamanın uygulamaları yenilemek ve yüklemek için cihazınıza kendi kendine ulaşmasını sağlar. Ona sahip olan cihazı kullanabilir; bu yüzden kendi uygulamalarınıza yalnızca talimatları istediğinde verin.",
       "reading": "Eşleştirme dosyaları okunuyor…",
-      "empty": "Bu cihazda eşleştirme uygulaması ya da IPAForge ile yüklenmiş uygulama yok.",
+      "empty": "Bu cihazda eşleştirme uygulaması ya da Signet ile yüklenmiş uygulama yok.",
       "classic": {
         "thisComputer": "Eşleştirme: bu bilgisayarınki",
         "otherComputer": "Eşleştirme: başka bir bilgisayarınki",
@@ -1257,14 +1257,14 @@
       "newRemote": "Yeni uzak eşleştirme",
       "done": "Bitti",
       "addTitle": "{name} için eşleştirme dosyası ekle",
-      "addBody": "IPAForge, bu bilgisayarın eşleştirme dosyasını cihazınızdaki uygulamanın klasörüne yazar. Ona sahip olan cihazı kullanabilir: yalnızca güvendiğiniz uygulamalara ekleyin.",
+      "addBody": "Signet, bu bilgisayarın eşleştirme dosyasını cihazınızdaki uygulamanın klasörüne yazar. Ona sahip olan cihazı kullanabilir: yalnızca güvendiğiniz uygulamalara ekleyin.",
       "pathLabel": "Uygulama içindeki yol",
-      "pathHint": "Uygulamanın talimatlarından; genellikle Documents içinde. IPAForge bunu bu uygulama için hatırlar.",
+      "pathHint": "Uygulamanın talimatlarından; genellikle Documents içinde. Signet bunu bu uygulama için hatırlar.",
       "pathInvalid": "Documents veya Library içinde, .plist ya da .mobiledevicepairing ile biten bir yol kullanın.",
       "removeTitle": "{name} uygulamasının eşleştirme dosyası kaldırılsın mı?",
       "removeBody": "Eşleştirme dosyası yeniden yerleştirilene kadar cihazınıza kendi kendine ulaşamaz (yenileme, yükleme).",
       "newRemoteTitle": "Yeni bir uzak eşleştirme yapılsın mı?",
-      "newRemoteBody": "IPAForge cihazınızla yeni bir uzak eşleştirme yapar ve SideStore içine yerleştirir. Cihaz bu bilgisayara güvenmenizi isteyebilir. Eski uzak eşleştirme çalışmayı bırakır.",
+      "newRemoteBody": "Signet cihazınızla yeni bir uzak eşleştirme yapar ve SideStore içine yerleştirir. Cihaz bu bilgisayara güvenmenizi isteyebilir. Eski uzak eşleştirme çalışmayı bırakır.",
       "newRemoteConfirm": "Yenisini yap",
       "newRemoteWaiting": "Cihazınız isterse Güven’e dokunun ve parolasını girin.",
       "tag": "Eşleştirme dosyası yok",
@@ -1274,7 +1274,7 @@
   },
   "logs": {
     "title": "Günlük",
-    "lede": "IPAForge’un yaptıkları, satır satır. Her yerden şununla açın:",
+    "lede": "Signet’un yaptıkları, satır satır. Her yerden şununla açın:",
     "shortcut": {
       "control": "Ctrl+",
       "command": "⌘",
@@ -1343,7 +1343,7 @@
     "empty": {
       "none": {
         "title": "Henüz günlük kaydı yok",
-        "body": "IPAForge çalıştıkça satırlar burada görünür: cihaz bağlama, oturum açma, yükleme."
+        "body": "Signet çalıştıkça satırlar burada görünür: cihaz bağlama, oturum açma, yükleme."
       },
       "noMatch": {
         "title": "Eşleşen satır yok",
@@ -1427,7 +1427,7 @@
       "from": "Kaynak",
       "builtin": "Yerleşik · güvenilir",
       "added": "Sizin eklediğiniz kaynak",
-      "untrusted": "Sizin eklediğiniz bir kaynaktan: IPAForge uygulamalarını incelemez.",
+      "untrusted": "Sizin eklediğiniz bir kaynaktan: Signet uygulamalarını incelemez.",
       "add": "Listeye ekle",
       "inList": "Listede",
       "close": "Kapat",
@@ -1435,13 +1435,13 @@
       "noReleases": "Sürümleri şu anda okunamıyor. Bağlantıyı denetleyin ve yeniden açın."
     },
     "sources": {
-      "description": "Uygulamalara göz at’ın uygulamaları bulduğu yerler. Yerleşik kaynakları IPAForge yönetir; diğerlerini bağlantılarıyla ekleyin (AltStore biçimi).",
+      "description": "Uygulamalara göz at’ın uygulamaları bulduğu yerler. Yerleşik kaynakları Signet yönetir; diğerlerini bağlantılarıyla ekleyin (AltStore biçimi).",
       "add": "Kaynak ekle…",
       "refreshAll": "Tümünü yenile",
       "list": "Kaynaklar",
       "builtin": "Yerleşik · güvenilir",
       "added": "Sizin eklediğiniz",
-      "catalogName": "IPAForge kataloğu",
+      "catalogName": "Signet kataloğu",
       "apps": "{count, plural, one {# uygulama} other {# uygulama}}",
       "updated": "{when} güncellendi",
       "notRead": "Henüz okunmadı",
@@ -1454,7 +1454,7 @@
       "remove": "{name} kaldır",
       "on": "Açık",
       "off": "Kapalı",
-      "note": "IPAForge, eklediğiniz kaynaklardaki uygulamaları incelemez. Yalnızca güvendiğiniz kaynakları ekleyin.",
+      "note": "Signet, eklediğiniz kaynaklardaki uygulamaları incelemez. Yalnızca güvendiğiniz kaynakları ekleyin.",
       "refreshOne": "Yenile",
       "removeOne": "Kaldır"
     },
@@ -1466,12 +1466,12 @@
       "check": "Denetle",
       "checking": "Kaynak denetleniyor…",
       "notLink": "https:// ile başlayan bir bağlantı girin",
-      "notHttps": "https:// bağlantısı kullanın: IPAForge kaynakları yalnızca güvenli bağlantıyla okur.",
+      "notHttps": "https:// bağlantısı kullanın: Signet kaynakları yalnızca güvenli bağlantıyla okur.",
       "previewTitle": "Bu kaynak eklensin mi?",
       "includes": "{count, plural, one {# uygulama, şunlar dahil:} other {# uygulama, şunlar dahil:}}",
       "skipped": "{count, plural, one {# tane daha dışarıda bırakıldı: indirmesi bir .ipa değil.} other {# tane daha dışarıda bırakıldı: indirmeleri bir .ipa değil.}}",
       "warningTitle": "Yalnızca güvendiğiniz kaynakları ekleyin",
-      "warningBody": "IPAForge, eklediğiniz kaynaklardaki uygulamaları incelemez. Yine de her uygulama yüklenmeden önce denetlenir.",
+      "warningBody": "Signet, eklediğiniz kaynaklardaki uygulamaları incelemez. Yine de her uygulama yüklenmeden önce denetlenir.",
       "back": "Geri",
       "confirm": "Kaynak ekle"
     },
@@ -1503,7 +1503,7 @@
     },
     "problem": {
       "notIpa": "Yalnızca .ipa dosyaları yüklenebilir.",
-      "unreadable": "IPAForge bu dosyayı okuyamıyor. Bunun yerine Dosya seç… ile ekleyin.",
+      "unreadable": "Signet bu dosyayı okuyamıyor. Bunun yerine Dosya seç… ile ekleyin.",
       "needsIos": "iOS {needs} gerekiyor; bu cihazda iOS {has} var."
     },
     "summary": {
@@ -1523,7 +1523,7 @@
     },
     "link": {
       "title": "Bağlantıdan ekle",
-      "body": "Bir .ipa dosyasına doğrudan bağlantı. IPAForge onu indirir, sonra diğer uygulamalar gibi denetler.",
+      "body": "Bir .ipa dosyasına doğrudan bağlantı. Signet onu indirir, sonra diğer uygulamalar gibi denetler.",
       "label": "Bağlantı",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Ekle",
@@ -1548,7 +1548,7 @@
       "refresh": {
         "profile": "Yalnızca yeni profil, hiçbir şey yeniden yüklenmedi",
         "certificate": "Yeniden yüklendi: onu imzalayan sertifika artık geçerli değil",
-        "unmarked": "Yeniden yüklendi: IPAForge onu hangi sertifikanın imzaladığını bilemiyor",
+        "unmarked": "Yeniden yüklendi: Signet onu hangi sertifikanın imzaladığını bilemiyor",
         "appId": "Yeniden yüklendi: Apple, süresi dolunca App ID’sini kaldırdı",
         "sidestore": "Yeniden yüklendi, verileri korundu; böylece SideStore’un kendisi yeni tarihi gösterir"
       },
@@ -1568,7 +1568,7 @@
   },
   "repair": {
     "title": "SideStore’u onar",
-    "description": "IPAForge, {device} üzerindeki SideStore’u denetler ve uygulamalarınızı kendi kendine yenilemesini engelleyenleri düzeltir.",
+    "description": "Signet, {device} üzerindeki SideStore’u denetler ve uygulamalarınızı kendi kendine yenilemesini engelleyenleri düzeltir.",
     "checkAgain": "Yeniden denetle",
     "checking": "SideStore denetleniyor…",
     "checks": "Denetimler",
@@ -1619,7 +1619,7 @@
       "ok": "Apple tarafında hâlâ geçerli.",
       "revoked": "İptal edilmiş ya da süresi dolmuş. SideStore bir sonraki açılışında açılmayı bırakır.",
       "revokedTag": "İptal edildi",
-      "unknown": "Başka bir araçla yüklendi, bu yüzden IPAForge onu hangi sertifikanın imzaladığını göremiyor. Onar, emin olmak için yeniden yükleyebilir."
+      "unknown": "Başka bir araçla yüklendi, bu yüzden Signet onu hangi sertifikanın imzaladığını göremiyor. Onar, emin olmak için yeniden yükleyebilir."
     },
     "own": {
       "title": "SideStore uygulamaları kendi kendine imzalayabilir",
@@ -1638,7 +1638,7 @@
       "otherTag": "Başka bilgisayar"
     },
     "manual": {
-      "title": "iPhone’unuzda · IPAForge bunları denetleyemez",
+      "title": "iPhone’unuzda · Signet bunları denetleyemez",
       "tag": "Kendiniz denetleyin",
       "vpn": {
         "title": "SideStore’un VPN’i yenilerken açık",
@@ -1652,7 +1652,7 @@
     "plan": {
       "title": "Onar şunları yapacak",
       "reinstall": "SideStore’u yeniden yükle",
-      "reinstallBody": "IPAForge kataloğundan, içine de konan geçerli bir sertifikayla imzalanarak. Verileri ve uygulamalarınız kalır.",
+      "reinstallBody": "Signet kataloğundan, içine de konan geçerli bir sertifikayla imzalanarak. Verileri ve uygulamalarınız kalır.",
       "profile": "SideStore’a yeni bir profil ver",
       "profileBody": "Hiçbir şey yeniden yüklenmez.",
       "pairing": "Bu bilgisayarın eşleştirme dosyasını yerleştir",
@@ -1696,7 +1696,7 @@
       "missingTag": "Yok",
       "rejected": "{device} artık kabul etmiyor (Güven’i sıfırlanmış). Bu bilgisayarın eşleştirme dosyasını yerleştirmek yenisini yapar.",
       "rejectedTag": "Kabul edilmiyor",
-      "other": "Başka bir bilgisayarınki, bu yüzden IPAForge denetleyemiyor. Bu bilgisayarın eşleştirme dosyasını yerleştirmek onun yerine geçer.",
+      "other": "Başka bir bilgisayarınki, bu yüzden Signet denetleyemiyor. Bu bilgisayarın eşleştirme dosyasını yerleştirmek onun yerine geçer.",
       "otherTag": "Başka bilgisayar",
       "notNeeded": "iOS 17.4’ün altında gerekmez.",
       "notNeededTag": "Gerekmez"
@@ -1709,7 +1709,7 @@
     "sourceTitle": "{name} kaynağını SideStore’a ekle",
     "sourceBody": "SideStore da bunun uygulamalarını gösterir ve iPhone’da güncel tutar. SideStore da bir kaynaktaki uygulamaları incelemez: yalnızca güvendiğiniz kaynakları ekleyin.",
     "installTitle": "{name} uygulamasını SideStore ile yükle",
-    "installBody": "SideStore, {name} {version} sürümünü indirir, Apple ID’nizle imzalar ve iPhone’a kendisi yükler. Ücretsiz bir Apple ID’de 3 uygulama sınırından sayılır. IPAForge onu yenileyince Uygulamalar’da görünür.",
+    "installBody": "SideStore, {name} {version} sürümünü indirir, Apple ID’nizle imzalar ve iPhone’a kendisi yükler. Ücretsiz bir Apple ID’de 3 uygulama sınırından sayılır. Signet onu yenileyince Uygulamalar’da görünür.",
     "qrLabel": "Aşağıdaki bağlantının QR kodu",
     "steps": {
       "camera": "{device} üzerinde Kamera’yı açın ve koda doğrultun.",
@@ -1753,7 +1753,7 @@
       "title": "Kilidini açın",
       "locked": "Kilitli",
       "unlocked": "Kilidi açık",
-      "how": "IPAForge yüklerken kilidini açık tutun."
+      "how": "Signet yüklerken kilidini açık tutun."
     },
     "trust": {
       "title": "Bu bilgisayara güvenin",
@@ -1810,20 +1810,20 @@
   },
   "updates": {
     "screen": {
-      "label": "IPAForge güncelleniyor"
+      "label": "Signet güncelleniyor"
     },
     "checking": {
       "title": "Güncellemeler denetleniyor…"
     },
     "downloading": {
-      "title": "IPAForge güncelleniyor",
-      "body": "{version} sürümü çıktı. Şimdi indirilip yüklenir, sonra IPAForge kendiliğinden yeniden açılır.",
+      "title": "Signet güncelleniyor",
+      "body": "{version} sürümü çıktı. Şimdi indirilip yüklenir, sonra Signet kendiliğinden yeniden açılır.",
       "starting": "İndirme başlıyor…",
       "percent": "{fraction, number, percent}"
     },
     "installing": {
       "title": "{version} yükleniyor…",
-      "body": "IPAForge birazdan yeniden açılır."
+      "body": "Signet birazdan yeniden açılır."
     },
     "failed": {
       "title": "Güncelleme tamamlanmadı",
@@ -1833,15 +1833,15 @@
       "skip": "Şimdilik bu sürümü kullan"
     },
     "manual": {
-      "title": "IPAForge {version} çıktı",
+      "title": "Signet {version} çıktı",
       "body": "Bu kopya {package, select, msi {bir .msi yükleyicisinden} deb {bir .deb paketinden} rpm {bir .rpm paketinden} other {bir paketten}} yüklendi ve kendini güncelleyemez. Yeni sürümü indirip bunun üzerine yükleyin: Apple ID’leriniz, uygulamalarınız ve ayarlarınız kalır.",
       "download": "{version} indir",
       "later": "Sonra"
     },
     "nativeBuild": {
       "title": "Bu, Intel sürümü",
-      "body": "Mac’iniz Apple silikon içeriyor, bu yüzden bu IPAForge kopyası Rosetta üzerinden çalışır ve her şey daha yavaştır. Apple silikon sürümünü indirip bunun üzerine yükleyin; Apple ID’leriniz, cihazlarınız ve uygulamalarınız kalır.",
-      "file": "IPAForge-…-mac-arm64.dmg",
+      "body": "Mac’iniz Apple silikon içeriyor, bu yüzden bu Signet kopyası Rosetta üzerinden çalışır ve her şey daha yavaştır. Apple silikon sürümünü indirip bunun üzerine yükleyin; Apple ID’leriniz, cihazlarınız ve uygulamalarınız kalır.",
+      "file": "Signet-…-mac-arm64.dmg",
       "later": "Sonra",
       "download": "Apple silikon için indir"
     }
@@ -1857,13 +1857,13 @@
       "removed": "Kaldırıldı"
     },
     "dialog": {
-      "title": "IPAForge’da yenilikler",
+      "title": "Signet’da yenilikler",
       "everyVersion": "Tüm sürümler",
       "close": "Anladım"
     },
     "page": {
       "title": "Yenilikler",
-      "lede": "IPAForge’da değişen her şey, en yenisi başta.",
+      "lede": "Signet’da değişen her şey, en yenisi başta.",
       "current": "Bu sürüm",
       "release": "GitHub’da sürüm"
     }
@@ -1897,8 +1897,8 @@
       "usedFree": "{max} içinden {count} kullanıldı (ücretsiz takımlar {max} tutabilir)",
       "usedPaid": "{count, plural, one {# sertifika} other {# sertifika}}",
       "maker": {
-        "thisComputer": "Bu bilgisayardaki IPAForge",
-        "ipaforge": "Başka bir bilgisayardaki IPAForge",
+        "thisComputer": "Bu bilgisayardaki Signet",
+        "ipaforge": "Başka bir bilgisayardaki Signet",
         "sidestore": "SideStore",
         "machine": "“{machine}” (genellikle Xcode)",
         "unknown": "Bilinmeyen bir araç"
@@ -1908,7 +1908,7 @@
       "signsNothing": "{device} üzerinde hiçbir şey imzalamaz",
       "revoke": "İptal et",
       "revokeOne": "{name} iptal et",
-      "empty": "Takımın henüz sertifikası yok. IPAForge ilk yüklemede bir tane yapar.",
+      "empty": "Takımın henüz sertifikası yok. Signet ilk yüklemede bir tane yapar.",
       "import": ".p12 içe aktar…",
       "export": ".p12 dışa aktar"
     },
@@ -1917,7 +1917,7 @@
       "apps": "Şunlar, yeniden imzalanana kadar {device} üzerinde açılmaz (Uygulamalar’daki Yenile bunu yapar):",
       "none": "{device} üzerinde bununla imzalanmış hiçbir şey yok.",
       "noDevice": "Bu sertifikanın hangi uygulamalarını imzaladığını görmek için cihazınızı bağlayın.",
-      "thisComputer": "IPAForge bir sonraki yüklemede veya yenilemede yenisini yapar.",
+      "thisComputer": "Signet bir sonraki yüklemede veya yenilemede yenisini yapar.",
       "sidestore": "SideStore bunu kendi kendine yenilemek için yaptı: orada bir sonraki oturum açışınızda yenisini yapar.",
       "machine": "O bilgisayardaki Xcode bir sonraki imzalayışında yenisini yapar.",
       "exportedToo": "Ondan dışa aktarılan bir .p12 de çalışmaz olur."
@@ -1954,7 +1954,7 @@
       "body": "{count, plural, one {{device} üzerinden kaldırılır. Orada hiçbir uygulamanın buna ihtiyacı yok.} other {{device} üzerinden kaldırılırlar. Orada hiçbir uygulamanın bunlara ihtiyacı yok.}}"
     },
     "groups": {
-      "hint": "Aynı gruptaki uygulamalar dosyaları paylaşır (örneğin SideStore ve widget’ı). IPAForge, bir uygulama gerektirdiğinde bunları yapar.",
+      "hint": "Aynı gruptaki uygulamalar dosyaları paylaşır (örneğin SideStore ve widget’ı). Signet, bir uygulama gerektirdiğinde bunları yapar.",
       "empty": "Takımın henüz uygulama grubu yok."
     },
     "devices": {
@@ -1963,7 +1963,7 @@
       "used": "Bu yıl {max} içinden {count}",
       "connected": "Bağlı",
       "unnamed": "Adsız cihaz",
-      "empty": "Henüz kayıtlı cihaz yok. IPAForge ilk yüklemede sizinkini kaydeder."
+      "empty": "Henüz kayıtlı cihaz yok. Signet ilk yüklemede sizinkini kaydeder."
     },
     "exportDialog": {
       "title": "Bu bilgisayarın sertifikasını dışa aktar",
@@ -1976,7 +1976,7 @@
     },
     "importDialog": {
       "title": "Sertifika içe aktar",
-      "body": "Başka bir bilgisayardan ya da SideStore’dan bir .p12. IPAForge, Apple’ın bunu hâlâ bu takım için listelediğini denetler, sonra burada onunla imzalar: yeni sertifika yok, yuva kullanılmaz.",
+      "body": "Başka bir bilgisayardan ya da SideStore’dan bir .p12. Signet, Apple’ın bunu hâlâ bu takım için listelediğini denetler, sonra burada onunla imzalar: yeni sertifika yok, yuva kullanılmaz.",
       "noFile": "Dosya seçilmedi",
       "choose": "Seç…",
       "password": "Parolası",
@@ -2005,7 +2005,7 @@
     "copy": "Kopyala",
     "copied": "Kopyalandı",
     "welcome": {
-      "title": "IPAForge’a hoş geldiniz",
+      "title": "Signet’a hoş geldiniz",
       "lead": "Birkaç adım bilgisayarınızı, iPhone’unuzu ve Apple ID’nizi hazırlar, sonra SideStore’u yükleyebilirsiniz. Önce dilinizi seçin.",
       "needTitle": "Neye ihtiyacınız var",
       "needDevice": "iOS 15 veya üstünü çalıştıran bir iPhone ya da iPad ve USB kablosu",
@@ -2016,7 +2016,7 @@
     },
     "computer": {
       "title": "Bu bilgisayar",
-      "lead": "IPAForge, bu bilgisayarın Apple’da oturum açıp açamayacağını denetler: Apple’ın sunucuları, saat ve bir anisette sunucusu. iPhone’larla konuşamıyorsa bunu nasıl düzelteceğinizi de söyler.",
+      "lead": "Signet, bu bilgisayarın Apple’da oturum açıp açamayacağını denetler: Apple’ın sunucuları, saat ve bir anisette sunucusu. iPhone’larla konuşamıyorsa bunu nasıl düzelteceğinizi de söyler.",
       "failed": "Denetimler çalışmadı. Yeniden denetleyin ya da bu adımı atlayın.",
       "service": {
         "title": "iPhone bağlantı hizmeti",
@@ -2028,7 +2028,7 @@
       "apple": {
         "title": "Apple’ın sunucuları",
         "ok": "Erişilebilir.",
-        "fix": "IPAForge Apple’a ulaşamıyor. İnternet bağlantınızı, VPN’inizi veya güvenlik duvarınızı denetleyin."
+        "fix": "Signet Apple’a ulaşamıyor. İnternet bağlantınızı, VPN’inizi veya güvenlik duvarınızı denetleyin."
       },
       "clock": {
         "title": "Saat",
@@ -2050,7 +2050,7 @@
     "appleid": {
       "title": "Apple ID’niz",
       "lead": "Apple, yüklediğiniz uygulamaları Apple ID’nizle imzalar. Parolanız yalnızca Apple’a gider ve bu bilgisayarın anahtar zincirinde kalır.",
-      "freeNote": "Ücretsiz bir Apple ID de çalışır: uygulamaları 7 gün geçerlidir ve IPAForge bunları yenileyebilir. Ücretli bir geliştirici hesabı bir yıl geçerlidir.",
+      "freeNote": "Ücretsiz bir Apple ID de çalışır: uygulamaları 7 gün geçerlidir ve Signet bunları yenileyebilir. Ücretli bir geliştirici hesabı bir yıl geçerlidir.",
       "signIn": "Apple ID ile oturum aç",
       "signedIn": "Oturum açıldı.",
       "team": "Uygulamaları imzalayan takım",
@@ -2059,13 +2059,13 @@
     },
     "banner": {
       "label": "Kurulum rehberi",
-      "text": "IPAForge kurulumunu bitirin: {total} adımdan {done} tamam.",
+      "text": "Signet kurulumunu bitirin: {total} adımdan {done} tamam.",
       "continue": "Rehbere devam et",
       "notNow": "Şimdi değil"
     },
     "install": {
       "title": "SideStore’u yükle",
-      "lead": "SideStore iPhone’daki uygulamalarınızı kendi kendine yeniler ve daha fazlasını yükler. IPAForge ona ihtiyaç duyduğu eşleştirme dosyasını ve sertifikayı verir.",
+      "lead": "SideStore iPhone’daki uygulamalarınızı kendi kendine yeniler ve daha fazlasını yükler. Signet ona ihtiyaç duyduğu eşleştirme dosyasını ve sertifikayı verir.",
       "notNow": "Şimdi değil"
     },
     "onphone": {
@@ -2074,7 +2074,7 @@
     },
     "around": {
       "title": "Kurulum tamam",
-      "lead": "Her şeyin yeri burada. IPAForge açıkken uygulamalarınızı süreleri dolmadan yeniler.",
+      "lead": "Her şeyin yeri burada. Signet açıkken uygulamalarınızı süreleri dolmadan yeniler.",
       "again": "Bu rehberi istediğiniz zaman Ayarlar’dan yeniden çalıştırın.",
       "showMe": "Bana etrafı göster",
       "apps": {
@@ -2125,7 +2125,7 @@
     },
     "apps": {
       "title": "Uygulamalar",
-      "text": "Her uygulamanın ne zaman sona ereceği, Yenile ve Güncelle ile. IPAForge açıkken bunları kendiliğinden yeniler. Eşleştirme dosyaları da burada."
+      "text": "Her uygulamanın ne zaman sona ereceği, Yenile ve Güncelle ile. Signet açıkken bunları kendiliğinden yeniler. Eşleştirme dosyaları da burada."
     },
     "devices": {
       "title": "Cihazlar",
@@ -2137,11 +2137,11 @@
     },
     "pickers": {
       "title": "Cihaz ve Apple ID",
-      "text": "IPAForge’un burada kullandığı iPhone’u ya da Apple ID’yi istediğiniz zaman değiştirin."
+      "text": "Signet’un burada kullandığı iPhone’u ya da Apple ID’yi istediğiniz zaman değiştirin."
     },
     "logs": {
       "title": "Günlük",
-      "text": "IPAForge’un attığı her adım. Hata bildirimine ekleyin (⌘L / Ctrl+L)."
+      "text": "Signet’un attığı her adım. Hata bildirimine ekleyin (⌘L / Ctrl+L)."
     },
     "settings": {
       "title": "Ayarlar",
@@ -2181,8 +2181,8 @@
       "screen": "Eşleştirme ekranını açık tutun: cihaz yalnızca bu ekranı gösterirken bulunabilir.",
       "network": "Bu bilgisayarla aynı Wi-Fi: konuk ağı olmasın ve iki tarafta da VPN olmasın.",
       "ipv6": "Yönlendiricide IPv6 açık (Apple eşleştirme için buna ihtiyaç duyar).",
-      "macos": "macOS: Sistem Ayarları → Gizlilik ve Güvenlik → Yerel Ağ → IPAForge açık.",
-      "windows": "Windows: güvenlik duvarı sorduğunda IPAForge’a özel ağlarda izin verin."
+      "macos": "macOS: Sistem Ayarları → Gizlilik ve Güvenlik → Yerel Ağ → Signet açık.",
+      "windows": "Windows: güvenlik duvarı sorduğunda Signet’a özel ağlarda izin verin."
     },
     "failed": "Ağınızdaki arama durdu. Bunu kapatıp yeniden açın.",
     "code": {

@@ -1,26 +1,26 @@
 // Test-only: what a call failed with, for the test body to assert on.
 
-import { IPAForgeError } from '@ipaforge/kernel'
+import { SignetError } from '@ipaforge/kernel'
 
-/** The code of the IPAForgeError `run` throws; `undefined` when it returns. Other errors propagate. */
+/** The code of the SignetError `run` throws; `undefined` when it returns. Other errors propagate. */
 export const thrownCode = (run: () => unknown): string | undefined => {
   try {
     run()
   } catch (error) {
-    if (error instanceof IPAForgeError) return error.code
+    if (error instanceof SignetError) return error.code
     throw error
   }
   return undefined
 }
 
-/** The IPAForgeError `run` rejects or throws with; `undefined` when it succeeds. Other errors propagate. */
+/** The SignetError `run` rejects or throws with; `undefined` when it succeeds. Other errors propagate. */
 export const rejection = async (
   run: Promise<unknown> | (() => unknown)
-): Promise<IPAForgeError | undefined> => {
+): Promise<SignetError | undefined> => {
   try {
     await (typeof run === 'function' ? run() : run)
   } catch (error) {
-    if (error instanceof IPAForgeError) return error
+    if (error instanceof SignetError) return error
     throw error
   }
   return undefined

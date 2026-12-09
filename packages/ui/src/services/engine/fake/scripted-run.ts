@@ -1,7 +1,7 @@
 // A run handle like the Engine's, over a scripted list of steps: the same events in the same order (run-started,
 // step-started, progress, prompts, completed/skipped/failed), prompts answered through the handle, cancellation
 // and resume from a checkpoint. It stands in for the installer's pipeline in the fake Engine.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type {
   PipelineResult,
   PromptRequest,
@@ -59,7 +59,7 @@ const createPrompts = (emit: (event: RunEvent) => void) => {
   const take = (): PendingPrompt => {
     const current = waiting
     if (!current)
-      throw new IPAForgeError(ErrorCode.Unexpected, {
+      throw new SignetError(ErrorCode.Unexpected, {
         message: 'no prompt is waiting'
       })
     waiting = undefined
@@ -77,14 +77,14 @@ const createPrompts = (emit: (event: RunEvent) => void) => {
       }),
     pending: () => waiting?.request,
     answer: (answer: unknown) => take().resolve(answer),
-    decline: () => take().reject(new IPAForgeError(ErrorCode.PromptCancelled))
+    decline: () => take().reject(new SignetError(ErrorCode.PromptCancelled))
   }
 }
 
-const asError = (error: unknown): IPAForgeError =>
-  error instanceof IPAForgeError
+const asError = (error: unknown): SignetError =>
+  error instanceof SignetError
     ? error
-    : new IPAForgeError(ErrorCode.Unexpected, { cause: error })
+    : new SignetError(ErrorCode.Unexpected, { cause: error })
 
 export const startScriptedRun = <S>({
   pipelineId,

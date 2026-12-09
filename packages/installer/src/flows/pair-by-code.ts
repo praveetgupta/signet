@@ -13,7 +13,7 @@ import type {
 } from '@installer/flows/types.ts'
 import { pipeline } from '@installer/pipeline/pipeline.ts'
 import type { Step } from '@installer/pipeline/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export const PAIR_BY_CODE = 'pairByCode'
 
@@ -21,7 +21,7 @@ export const PAIR_BY_CODE = 'pairByCode'
 const CODE_LENGTH = 6
 
 const isWrongCode = (error: unknown): boolean =>
-  error instanceof IPAForgeError && error.code === ErrorCode.PairingCodeWrong
+  error instanceof SignetError && error.code === ErrorCode.PairingCodeWrong
 
 const pairStep = (runtime: FlowRuntime): Step<PairByCodeState> => ({
   id: 'pair-by-code',

@@ -40,7 +40,7 @@ import type {
   SignInState
 } from '@installer/flows/types.ts'
 import type { InstallerDepsInput } from '@installer/types.ts'
-import { ErrorCode, IPAForgeError, toIPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toSignetError } from '@ipaforge/kernel'
 
 export type Engine = EngineQueries & {
   installSideStore(
@@ -146,16 +146,16 @@ export const createEngine = (input: InstallerDepsInput): Engine => {
         .catch((error: unknown) => {
           if (controller.signal.aborted) return
           const denied =
-            error instanceof IPAForgeError &&
+            error instanceof SignetError &&
             error.code === ErrorCode.LocalNetworkDenied
           if (!denied)
             deps.logger.warn('the search for devices to pair stopped', {
-              code: toIPAForgeError(error).code
+              code: toSignetError(error).code
             })
           listener(
             denied
               ? { kind: 'denied' }
-              : { kind: 'failed', code: toIPAForgeError(error).code }
+              : { kind: 'failed', code: toSignetError(error).code }
           )
         })
 

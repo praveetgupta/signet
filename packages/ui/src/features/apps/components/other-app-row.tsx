@@ -22,8 +22,8 @@ type OtherAppRowProps = {
 }
 
 /**
- * An app IPAForge has no copy of (installed before it kept copies, or by another tool): when it expires, and either
- * Refresh (installed again from where IPAForge found it, keeping its data) or how to make it refreshable here.
+ * An app Signet has no copy of (installed before it kept copies, or by another tool): when it expires, and either
+ * Refresh (installed again from where Signet found it, keeping its data) or how to make it refreshable here.
  */
 export const OtherAppRow = ({
   view,

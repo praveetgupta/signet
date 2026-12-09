@@ -1,11 +1,11 @@
 /**
- * Maintainer tool (macOS): compare IPAForge's signature with Apple codesign's for a REAL Apple
+ * Maintainer tool (macOS): compare Signet's signature with Apple codesign's for a REAL Apple
  * Development certificate. See fixtures/signer/REAL-CERT.md.
  *
  *   pnpm --filter @ipaforge/signer compare-real-cert -- --p12 identity.p12 [--password …]   (or IPAFORGE_P12_PASSWORD)
  *
  * The .p12 is imported into a temporary keychain that is deleted afterwards; nothing is written
- * to your login keychain. The private key is passed to IPAForge in memory only.
+ * to your login keychain. The private key is passed to Signet in memory only.
  */
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
@@ -349,7 +349,7 @@ try {
   sign(join(appleApp, 'PlugIns/Ext.appex'), 'entitlements/appex.plist')
   sign(appleApp, 'entitlements/app.plist')
 
-  // 4. IPAForge, same certificate/key
+  // 4. Signet, same certificate/key
   const privateKey = await crypto.subtle.importKey(
     'pkcs8',
     pemBody(pkcs8Pem, 'PRIVATE KEY') as Uint8Array<ArrayBuffer>,
@@ -516,7 +516,7 @@ try {
     { encoding: 'utf8' }
   )
   check(
-    "codesign --verify --deep --strict on IPAForge's output",
+    "codesign --verify --deep --strict on Signet's output",
     verify.status === 0,
     verify.stderr.trim().split('\n').at(-1)
   )

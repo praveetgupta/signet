@@ -10,11 +10,11 @@ import {
   type DeviceCheck,
   shortUdid
 } from '@ipaforge/device'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const assertUnlocked = (check: DeviceCheck): void => {
   if (!check.locked) return
-  throw new IPAForgeError(ErrorCode.DeviceLocked, {
+  throw new SignetError(ErrorCode.DeviceLocked, {
     data: { device: shortUdid(check.info.udid) }
   })
 }

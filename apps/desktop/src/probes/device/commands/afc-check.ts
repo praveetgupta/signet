@@ -7,7 +7,7 @@ const STAGING = 'PublicStaging'
 
 const roundTrip = async (afc: AfcClient) => {
   const path = `${STAGING}/ipaforge-probe-${Date.now()}.txt`
-  const text = `written by IPAForge at ${new Date().toISOString()}`
+  const text = `written by Signet at ${new Date().toISOString()}`
   console.log(`1. PublicStaging exists: ${await afc.exists(STAGING)}`)
   if (!(await afc.exists(STAGING))) await afc.mkdir(STAGING)
   await afc.writeFile(path, utf8Encode(text))

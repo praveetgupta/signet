@@ -10,12 +10,12 @@ import {
 } from '@ipaforge/installer'
 import {
   compact,
-  IPAForgeError,
   type LogEntry,
   type LogLevel,
   type LogPage,
+  SignetError,
   silentLogger,
-  toIPAForgeError
+  toSignetError
 } from '@ipaforge/kernel'
 import { createRequestTable } from '@rpc/application/client/requests.ts'
 import { createClientRun } from '@rpc/application/client/run.ts'
@@ -108,7 +108,7 @@ export const createEngineClient = (
       logger.debug('RPC subscription request failed', {
         subscriptionId,
         type,
-        code: toIPAForgeError(error).code
+        code: toSignetError(error).code
       })
     subscriptions.set(subscriptionId, onEvent)
     requests
@@ -163,11 +163,11 @@ export const createEngineClient = (
   const handlers: MessageHandlers = {
     response: (message) => requests.resolve(message.id, message.value),
     error: (message) =>
-      requests.reject(message.id, IPAForgeError.fromJSON(message.error)),
+      requests.reject(message.id, SignetError.fromJSON(message.error)),
     'run-event': (message) => runs.get(message.runId)?.event(message.event),
     'run-result': (message) => endRun(message.runId)?.finish(message.result),
     'run-error': (message) =>
-      endRun(message.runId)?.fail(IPAForgeError.fromJSON(message.error)),
+      endRun(message.runId)?.fail(SignetError.fromJSON(message.error)),
     'subscription-event': (message) =>
       subscriptions.get(message.subscriptionId)?.(message.event)
   }

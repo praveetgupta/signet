@@ -6,9 +6,9 @@ import type { InstallProbe } from '@desktop/main/updates/types.ts'
 const probe = (overrides: Partial<InstallProbe>): InstallProbe => ({
   platform: 'linux',
   appImage: undefined,
-  resourcesPath: '/opt/IPAForge/resources',
-  execPath: '/opt/IPAForge/ipaforge',
-  productName: 'IPAForge',
+  resourcesPath: '/opt/Signet/resources',
+  execPath: '/opt/Signet/ipaforge',
+  productName: 'Signet',
   exists: () => false,
   readText: () => undefined,
   ...overrides
@@ -20,7 +20,7 @@ describe('installKind', () => {
   })
 
   it('updates itself from the NSIS installer, whose uninstaller is next to it', () => {
-    const execPath = String.raw`C:\Users\me\AppData\Local\Programs\IPAForge\IPAForge.exe`
+    const execPath = String.raw`C:\Users\me\AppData\Local\Programs\Signet\Signet.exe`
     const seen: string[] = []
     const kind = installKind(
       probe({
@@ -28,7 +28,7 @@ describe('installKind', () => {
         execPath,
         exists: (path) => {
           seen.push(path)
-          return path.endsWith('Uninstall IPAForge.exe')
+          return path.endsWith('Uninstall Signet.exe')
         }
       })
     )
@@ -42,7 +42,7 @@ describe('installKind', () => {
   })
 
   it('updates itself as an AppImage', () => {
-    expect(installKind(probe({ appImage: '/home/me/IPAForge.AppImage' }))).toBe(
+    expect(installKind(probe({ appImage: '/home/me/Signet.AppImage' }))).toBe(
       'self'
     )
   })

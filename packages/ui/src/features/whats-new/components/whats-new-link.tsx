@@ -8,7 +8,7 @@ import {
 } from '@ui/features/whats-new/constants.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 
-/** The changelog, at the foot of the sidebar, on one line with the version IPAForge runs. */
+/** The changelog, at the foot of the sidebar, on one line with the version Signet runs. */
 export const WhatsNewLink = () => {
   const { t } = useTranslation()
   const { appVersion } = useUiServices()

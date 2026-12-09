@@ -36,7 +36,7 @@ import { planInstall } from '@installer/engine/plan.ts'
 import type { EngineQueries } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { DeviceCheck } from '@ipaforge/device'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** How long reading a device's status may take: past it the answer is an error the user can retry, not a spinner. */
 const STATUS_TIMEOUT_MS = 30_000
@@ -47,7 +47,7 @@ const within = <T>(work: Promise<T>, ms: number): Promise<T> =>
     const timer = setTimeout(
       () =>
         reject(
-          new IPAForgeError(ErrorCode.DeviceTimeout, {
+          new SignetError(ErrorCode.DeviceTimeout, {
             message: 'the device did not answer in time'
           })
         ),

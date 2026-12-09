@@ -34,11 +34,11 @@ const hostIdentity = (): HostIdentity => {
     identifier: '7D2A5C1E-1111-4222-8333-944455556666',
     privateKey,
     publicKey: ed25519.getPublicKey(privateKey),
-    name: 'IPAForge-7d2a5c',
+    name: 'Signet-7d2a5c',
     model: 'computer',
     altIrk: randomBytes(16),
     mac: randomBytes(6),
-    serialNumber: 'IPAForge'
+    serialNumber: 'Signet'
   }
 }
 
@@ -173,7 +173,7 @@ describe('remote pair-verify', () => {
 
     const secret = await pairVerify(device.channel, {
       record,
-      hostName: 'IPAForge',
+      hostName: 'Signet',
       randomBytes
     })
     expect(secret).toEqual(device.shared())
@@ -187,7 +187,7 @@ describe('remote pair-verify', () => {
     })
     const secret = await pairVerify(device.channel, {
       record,
-      hostName: 'IPAForge',
+      hostName: 'Signet',
       randomBytes
     })
     const encrypted = createEncryptedChannel(device.channel, secret)
@@ -213,7 +213,7 @@ describe('remote pair-verify', () => {
     })
 
     await expect(
-      pairVerify(device.channel, { record, hostName: 'IPAForge', randomBytes })
+      pairVerify(device.channel, { record, hostName: 'Signet', randomBytes })
     ).rejects.toMatchObject({ code: ErrorCode.PairingDenied })
   })
 
@@ -228,7 +228,7 @@ describe('remote pair-verify', () => {
     await expect(
       pairVerify(other.channel, {
         record: { ...record, devicePublicKey: other.devicePublicKey },
-        hostName: 'IPAForge',
+        hostName: 'Signet',
         randomBytes
       })
     ).rejects.toMatchObject({ code: ErrorCode.PairingDenied })

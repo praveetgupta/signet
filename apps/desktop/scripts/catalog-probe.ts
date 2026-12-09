@@ -14,12 +14,12 @@ import {
   createCatalog,
   type DownloadProgress
 } from '@ipaforge/catalog'
-import { IPAForgeError } from '@ipaforge/kernel'
+import { SignetError } from '@ipaforge/kernel'
 
 const CHANNELS = ['stable', 'nightly'] as const
 
 const describe = (error: unknown) =>
-  error instanceof IPAForgeError
+  error instanceof SignetError
     ? `${error.code} ${JSON.stringify(error.data ?? {})}`
     : String(error)
 

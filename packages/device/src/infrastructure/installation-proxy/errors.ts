@@ -1,8 +1,8 @@
 import { classifyInstallError } from '@device/domain/install-errors.ts'
 import {
   compact,
-  IPAForgeError,
   type PlistDict,
+  SignetError,
   stringAt
 } from '@ipaforge/kernel'
 
@@ -11,13 +11,13 @@ export const installProxyError = (
   response: PlistDict,
   command: string,
   subject: string
-): IPAForgeError => {
+): SignetError => {
   const error = String(response.Error)
   const description = stringAt(response, 'ErrorDescription') || undefined
   const classified = classifyInstallError(error, description)
   const suffix = description ? ` (${description})` : ''
 
-  return new IPAForgeError(classified.code, {
+  return new SignetError(classified.code, {
     message: `installation_proxy ${command} failed for ${subject}: ${error}${suffix}`,
     data: compact({
       installError: error,

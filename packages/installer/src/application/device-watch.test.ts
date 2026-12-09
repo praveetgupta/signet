@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createDeviceWatch } from '@installer/application/device-watch.ts'
 import type { DeviceWatchEvent } from '@installer/application/types.ts'
 import type { DeviceEvent, DeviceManager, UsbmuxDevice } from '@ipaforge/device'
-import { ErrorCode, IPAForgeError, silentLogger } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, silentLogger } from '@ipaforge/kernel'
 
 const usb = (udid: string, deviceId: number): UsbmuxDevice => ({
   udid,
@@ -138,7 +138,7 @@ describe('createDeviceWatch', () => {
     await vi.waitFor(() => expect(sessions).toHaveLength(1))
 
     listed = [IPHONE, IPAD]
-    sessions[0]?.drop(new IPAForgeError(ErrorCode.DeviceDisconnected))
+    sessions[0]?.drop(new SignetError(ErrorCode.DeviceDisconnected))
     await vi.waitFor(() => expect(sessions).toHaveLength(2))
 
     expect(sleeps).toEqual([1000])
@@ -149,7 +149,7 @@ describe('createDeviceWatch', () => {
   it('backs off longer while usbmuxd stays away, then starts over once it is back', async () => {
     let available = false
     const { watch, sessions, sleeps } = setup(() => {
-      if (!available) throw new IPAForgeError(ErrorCode.UsbmuxdUnavailable)
+      if (!available) throw new SignetError(ErrorCode.UsbmuxdUnavailable)
       return [IPHONE]
     })
     watch.subscribe(() => {})
@@ -165,7 +165,7 @@ describe('createDeviceWatch', () => {
     const unsubscribe = watch.subscribe(() => {})
     await vi.waitFor(() => expect(sessions).toHaveLength(1))
     sessions[0]?.drop(
-      new IPAForgeError(ErrorCode.DeviceProtocolError, {
+      new SignetError(ErrorCode.DeviceProtocolError, {
         message: 'usbmuxd Listen failed'
       })
     )
@@ -229,7 +229,7 @@ describe('createDeviceWatch', () => {
     const first = record()
     watch.subscribe(first.listener)
     await vi.waitFor(() => expect(searches).toHaveLength(1))
-    searches[0]?.drop(new IPAForgeError(ErrorCode.LocalNetworkDenied))
+    searches[0]?.drop(new SignetError(ErrorCode.LocalNetworkDenied))
     await vi.waitFor(() =>
       expect(first.events).toContainEqual({ type: 'network', denied: true })
     )

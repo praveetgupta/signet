@@ -1,5 +1,5 @@
 // `device-probe afc-speed [--mb <size>]`: how fast a file goes to the device's PublicStaging over AFC with each write
-// chunk size (64 KiB is IPAForge's today), the same file each time, deleted after. Over USB and over Wi-Fi it
+// chunk size (64 KiB is Signet's today), the same file each time, deleted after. Over USB and over Wi-Fi it
 // differs a lot, so run it on both.
 import { randomBytes } from 'node:crypto'
 

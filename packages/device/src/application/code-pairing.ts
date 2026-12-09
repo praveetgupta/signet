@@ -30,7 +30,7 @@ import { MANUAL_PAIRING_SERVICE } from '@device/infrastructure/mdns/constants.ts
 import type { WifiAdvert } from '@device/infrastructure/mdns/types.ts'
 import { createPairingChannel } from '@device/infrastructure/remote-pairing/channel.ts'
 import { pairSetup } from '@device/infrastructure/remote-pairing/pair-setup.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const randomBytes = (length: number): Uint8Array =>
   globalThis.crypto.getRandomValues(new Uint8Array(length))
@@ -145,7 +145,7 @@ export const pairByCode = async (
 ): Promise<CodePairedDevice> => {
   const { connectTcp } = ctx.deps.transport
   if (!connectTcp)
-    throw new IPAForgeError(ErrorCode.DeviceNotFound, {
+    throw new SignetError(ErrorCode.DeviceNotFound, {
       message: 'this host cannot connect to devices on the network'
     })
   const host = newHostIdentity()
@@ -158,7 +158,7 @@ export const pairByCode = async (
     // Pairing gives the UDID; a device that left it out is known by its identifier.
     const udid = peer.udid ?? record.deviceIdentifier
     if (!(await canSaveAs(ctx, udid)))
-      throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+      throw new SignetError(ErrorCode.DeviceProtocolError, {
         message:
           'the device gave the identity of a device this computer is paired with another way'
       })
@@ -179,8 +179,8 @@ export const pairByCode = async (
 
     return device
   } catch (error) {
-    if (error instanceof IPAForgeError && GONE.has(error.code))
-      throw new IPAForgeError(ErrorCode.PairingScreenClosed, { cause: error })
+    if (error instanceof SignetError && GONE.has(error.code))
+      throw new SignetError(ErrorCode.PairingScreenClosed, { cause: error })
     throw error
   }
 }

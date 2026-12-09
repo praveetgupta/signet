@@ -10,7 +10,7 @@ import {
   concatBytes,
   ErrorCode,
   fromHex,
-  IPAForgeError,
+  SignetError,
   toHex,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -138,12 +138,12 @@ export const clientProof = async (input: {
   const { a, A } = input.ephemeral
   const B = input.B
   if (B % SRP_N === 0n)
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: 'SRP: invalid server value B'
     })
   const u = await scrambler(A, B)
   if (u === 0n)
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: 'SRP: invalid scrambler'
     })
   const k = await multiplier()

@@ -1,11 +1,11 @@
 # Installers for the alpha: `pnpm --filter @ipaforge/desktop dist` on each system (CI: .github/workflows/release.yml).
 # Everything the app runs is bundled into out/ by electron-vite, so no node_modules are packaged.
-# macOS: ad-hoc signed here, then re-signed in the release workflow with IPAForge's self-signed certificate
+# macOS: ad-hoc signed here, then re-signed in the release workflow with Signet's self-signed certificate
 # (build/after-sign.mjs), so the keychain recognises every version. Not notarised: Gatekeeper asks on first open.
 # Windows is not code-signed yet: SmartScreen asks.
 appId: io.github.sirready.ipaforge
-productName: IPAForge
-copyright: Copyright © 2026 Dan Motpan and IPAForge contributors
+productName: Signet
+copyright: Copyright © 2026 Dan Motpan and Signet contributors
 directories:
   output: release
   buildResources: build
@@ -21,7 +21,7 @@ afterSign: build/after-sign.mjs
 
 publish:
   provider: github
-  owner: IPAForge
+  owner: Signet
   repo: ipaforge
   releaseType: prerelease
 
@@ -41,7 +41,7 @@ mac:
   # Finding iPhones on Wi-Fi: macOS asks before an app looks on the local network, with this reason (translated in
   # build/mac-locales), and only for the Bonjour types listed.
   extendInfo:
-    NSLocalNetworkUsageDescription: IPAForge looks for your iPhone and iPad on the local network, so it can install apps over Wi-Fi without a cable.
+    NSLocalNetworkUsageDescription: Signet looks for your iPhone and iPad on the local network, so it can install apps over Wi-Fi without a cable.
     NSBonjourServices:
       - _apple-mobdev2._tcp
       - _remotepairing._tcp

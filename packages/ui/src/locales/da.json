@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "IPAForge"
+    "name": "Signet"
   },
   "shell": {
     "skipToContent": "Gå til indhold",
@@ -66,7 +66,7 @@
     },
     "signInNeeded": {
       "title": "Dit Apple ID kræver, at du logger ind igen",
-      "body": "Den gemte session for {appleId} er udløbet. Du kan stadig installere: IPAForge spørger om adgangskoden, når den når dertil."
+      "body": "Den gemte session for {appleId} er udløbet. Du kan stadig installere: Signet spørger om adgangskoden, når den når dertil."
     },
     "blocked": {
       "title": "Apple har blokeret {appleId} på {device}",
@@ -112,7 +112,7 @@
       "certificateNew": "Et nyt oprettes",
       "certificatesOnTeam": "{count, plural, =0 {Ingen på holdet endnu} one {# på holdet} other {# på holdet}}",
       "team": "Hold",
-      "certificateNewWhy": "IPAForge har endnu ikke et eget certifikat på dette hold. {count, plural, =0 {} one {Det, der allerede findes, tilhører et andet værktøj, som beholder sin private nøgle.} other {De # der allerede findes, tilhører andre værktøjer, som beholder deres private nøgler.}}"
+      "certificateNewWhy": "Signet har endnu ikke et eget certifikat på dette hold. {count, plural, =0 {} one {Det, der allerede findes, tilhører et andet værktøj, som beholder sin private nøgle.} other {De # der allerede findes, tilhører andre værktøjer, som beholder deres private nøgler.}}"
     },
     "readiness": {
       "noDevice": "Tilslut først en enhed.",
@@ -176,11 +176,11 @@
       },
       "wifi": {
         "title": "Denne enhed er forbundet via Wi-Fi",
-        "body": "Store apps installeres meget hurtigere med et kabel. Over Wi-Fi sender IPAForge dem komprimeret for at spare tid."
+        "body": "Store apps installeres meget hurtigere med et kabel. Over Wi-Fi sender Signet dem komprimeret for at spare tid."
       },
       "unsupportedPrompt": {
         "title": "Dette trin kræver et svar",
-        "body": "IPAForge har brug for svar på et spørgsmål, som denne version ikke kan vise. Annuller installationen, og opdater IPAForge."
+        "body": "Signet har brug for svar på et spørgsmål, som denne version ikke kan vise. Annuller installationen, og opdater Signet."
       },
       "backToInstall": "Tilbage til Installer",
       "report": {
@@ -261,15 +261,15 @@
     "language": {
       "title": "Sprog",
       "system": "System ({language})",
-      "hint": "IPAForge følger dit systemsprog, medmindre du vælger et her.",
+      "hint": "Signet følger dit systemsprog, medmindre du vælger et her.",
       "draft": "udkast"
     },
     "anisette": {
       "title": "Anisette-servere",
-      "hint": "Login hos Apple kræver en anisette-server, som fortæller Apple, hvilken computer der logger ind. IPAForge bruger selv en, der virker; vælg en her, hvis du foretrækker en bestemt server, eller tilføj din egen.",
+      "hint": "Login hos Apple kræver en anisette-server, som fortæller Apple, hvilken computer der logger ind. Signet bruger selv en, der virker; vælg en her, hvis du foretrækker en bestemt server, eller tilføj din egen.",
       "add": "Tilføj server",
       "loading": "Indlæser serverne…",
-      "modeLabel": "Sådan vælger IPAForge en server",
+      "modeLabel": "Sådan vælger Signet en server",
       "mode": {
         "automatic": "Automatisk",
         "chosen": "Vælg en server"
@@ -277,9 +277,9 @@
       "modeHint": {
         "automatic": "Prøver serverne i denne rækkefølge og går videre, når en fejler.",
         "chosen": "Bruger altid {name}.",
-        "none": "Vælg den server, IPAForge altid skal bruge."
+        "none": "Vælg den server, Signet altid skal bruge."
       },
-      "noneChosen": "Ingen server valgt endnu: indtil du vælger en, vælger IPAForge selv.",
+      "noneChosen": "Ingen server valgt endnu: indtil du vælger en, vælger Signet selv.",
       "chosenDown": "{name} svarer ikke. Login virker ikke, før den er tilbage, eller indtil du vælger en anden server eller skifter til Automatisk.",
       "count": "{count, plural, one {# server} other {# servere}}",
       "sources": "{custom, plural, =0 {} other {# tilføjet af dig, }}{list} fra SideStores liste, {backup} som reserve ·",
@@ -368,7 +368,7 @@
     "device": {
       "locked": {
         "title": "Lås din enhed op",
-        "body": "Enheden er låst, så IPAForge kan ikke tale med den. Lås den op, og lad den være ulåst, til installationen er færdig."
+        "body": "Enheden er låst, så Signet kan ikke tale med den. Lås den op, og lad den være ulåst, til installationen er færdig."
       },
       "developer_mode_off": {
         "title": "Udviklertilstand er slået fra",
@@ -380,7 +380,7 @@
       },
       "usbmuxd_unavailable": {
         "title": "Enhedsunderstøttelse kører ikke",
-        "body": "IPAForge kan ikke nå den systemtjeneste, der taler med iPhones og iPads. Installer eller start den, og prøv igen."
+        "body": "Signet kan ikke nå den systemtjeneste, der taler med iPhones og iPads. Installer eller start den, og prøv igen."
       },
       "not_found": {
         "title": "Ingen enhed fundet",
@@ -404,11 +404,11 @@
       },
       "service_unavailable": {
         "title": "En enhedstjeneste startede ikke",
-        "body": "Enheden afviste at starte en tjeneste, IPAForge har brug for. Lås den op, tilslut den igen, og prøv igen."
+        "body": "Enheden afviste at starte en tjeneste, Signet har brug for. Lås den op, tilslut den igen, og prøv igen."
       },
       "protocol_error": {
         "title": "Uventet svar fra enheden",
-        "body": "Enheden sendte noget, IPAForge ikke forstod. Tilslut den igen; hvis det sker igen, så opdater IPAForge eller rapportér det."
+        "body": "Enheden sendte noget, Signet ikke forstod. Tilslut den igen; hvis det sker igen, så opdater Signet eller rapportér det."
       },
       "install_failed": {
         "title": "Installationen mislykkedes",
@@ -447,12 +447,12 @@
         "body": "Brug en sti i appens Documents eller Library, der ender på .plist eller .mobiledevicepairing."
       },
       "local_network_denied": {
-        "title": "IPAForge kan ikke lede efter enheder på dit netværk",
-        "body": "macOS har ikke givet IPAForge lov til at finde enheder på dit lokale netværk, så den kan ikke nå iPhones via Wi-Fi. Enheder med kabel virker stadig."
+        "title": "Signet kan ikke lede efter enheder på dit netværk",
+        "body": "macOS har ikke givet Signet lov til at finde enheder på dit lokale netværk, så den kan ikke nå iPhones via Wi-Fi. Enheder med kabel virker stadig."
       },
       "tunnel_unavailable": {
         "title": "Enhedens tunnel åbnede ikke",
-        "body": "IPAForge kunne ikke åbne den sikre tunnel, som iOS 17.4 og nyere tilbyder over kablet. Tjek, at enheden kører iOS 17.4 eller nyere, tilslut den igen, og prøv igen."
+        "body": "Signet kunne ikke åbne den sikre tunnel, som iOS 17.4 og nyere tilbyder over kablet. Tjek, at enheden kører iOS 17.4 eller nyere, tilslut den igen, og prøv igen."
       },
       "pairing_code_wrong": {
         "title": "Koden passede ikke",
@@ -518,7 +518,7 @@
       },
       "two_factor_unsupported": {
         "title": "Denne loginmetode understøttes ikke",
-        "body": "Dette Apple ID bruger en tofaktormetode, IPAForge endnu ikke kan håndtere, for eksempel en sikkerhedsnøgle. Brug et andet Apple ID."
+        "body": "Dette Apple ID bruger en tofaktormetode, Signet endnu ikke kan håndtere, for eksempel en sikkerhedsnøgle. Brug et andet Apple ID."
       },
       "sms_unavailable": {
         "title": "Koder via sms er ikke tilgængelige",
@@ -530,7 +530,7 @@
       },
       "protocol_error": {
         "title": "Uventet svar fra Apple",
-        "body": "Apple sendte noget, IPAForge ikke forstod. Opdater IPAForge, eller rapportér det, hvis det bliver ved."
+        "body": "Apple sendte noget, Signet ikke forstod. Opdater Signet, eller rapportér det, hvis det bliver ved."
       },
       "session_expired": {
         "title": "Din session er udløbet",
@@ -538,7 +538,7 @@
       },
       "account_not_found": {
         "title": "Apple ID ikke fundet",
-        "body": "IPAForge har ingen gemt session for dette Apple ID. Log ind igen."
+        "body": "Signet har ingen gemt session for dette Apple ID. Log ind igen."
       },
       "not_eligible": {
         "title": "Dette Apple ID kan ikke bruges til udvikling",
@@ -566,7 +566,7 @@
       },
       "invalid_app_id_name": {
         "title": "Apple afviste App ID-navnet",
-        "body": "Apple accepterede ikke det navn, IPAForge valgte til App ID'et. Opdater IPAForge, eller rapportér det."
+        "body": "Apple accepterede ikke det navn, Signet valgte til App ID'et. Opdater Signet, eller rapportér det."
       },
       "certificate_not_revocable": {
         "title": "Dette certifikat kan ikke tilbagekaldes her",
@@ -596,11 +596,11 @@
     "catalog": {
       "source_gone": {
         "title": "Udgivelsen er ikke længere tilgængelig",
-        "body": "Stedet, appen blev downloadet fra, er væk. Vælg en anden kanal, importér en IPA, eller opdater IPAForge."
+        "body": "Stedet, appen blev downloadet fra, er væk. Vælg en anden kanal, importér en IPA, eller opdater Signet."
       },
       "unavailable": {
         "title": "Kunne ikke indlæse applisten",
-        "body": "IPAForge kunne ikke hente listen over apps. Tjek dit netværk, og prøv igen."
+        "body": "Signet kunne ikke hente listen over apps. Tjek dit netværk, og prøv igen."
       },
       "download_failed": {
         "title": "Downloadet mislykkedes",
@@ -612,7 +612,7 @@
       },
       "checksum_missing": {
         "title": "Downloadet kan ikke verificeres",
-        "body": "Denne udgivelse har ingen kontrolsum, så IPAForge kan ikke tjekke den. Vælg en anden kanal, eller importér IPA'en selv."
+        "body": "Denne udgivelse har ingen kontrolsum, så Signet kan ikke tjekke den. Vælg en anden kanal, eller importér IPA'en selv."
       },
       "rate_limited": {
         "title": "For mange anmodninger til GitHub",
@@ -640,7 +640,7 @@
     "net": {
       "offline": {
         "title": "Du er offline",
-        "body": "IPAForge kan ikke nå internettet. Tjek din netværksforbindelse, og prøv igen."
+        "body": "Signet kan ikke nå internettet. Tjek din netværksforbindelse, og prøv igen."
       }
     },
     "signer": {
@@ -674,15 +674,15 @@
       },
       "zip_slip": {
         "title": "IPA'en er usikker",
-        "body": "IPA'en forsøger at skrive filer uden for sin egen mappe, så IPAForge afviste den. Vælg en anden IPA."
+        "body": "IPA'en forsøger at skrive filer uden for sin egen mappe, så Signet afviste den. Vælg en anden IPA."
       },
       "invalid_certificate": {
         "title": "Certifikatet er ugyldigt",
-        "body": "Signeringscertifikatet kunne ikke bruges. Tilbagekald det, så IPAForge kan oprette et nyt, og prøv igen."
+        "body": "Signeringscertifikatet kunne ikke bruges. Tilbagekald det, så Signet kan oprette et nyt, og prøv igen."
       },
       "unknown_issuer": {
         "title": "Ukendt certifikatudsteder",
-        "body": "IPAForge genkender ikke, hvem der har udstedt certifikatet. Opdater IPAForge, og tjek dit netværk."
+        "body": "Signet genkender ikke, hvem der har udstedt certifikatet. Opdater Signet, og tjek dit netværk."
       },
       "invalid_bundle": {
         "title": "Appbundlen er ugyldig",
@@ -728,7 +728,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Certifikatet kan ikke deles",
-        "body": "Dette certifikat mangler de data, SideStore skal bruge for at åbne det. Tilbagekald det, så IPAForge kan oprette et nyt, og prøv igen."
+        "body": "Dette certifikat mangler de data, SideStore skal bruge for at åbne det. Tilbagekald det, så Signet kan oprette et nyt, og prøv igen."
       },
       "team_required": {
         "title": "Vælg et hold",
@@ -736,7 +736,7 @@
       },
       "kept_ipa_missing": {
         "title": "Denne app kan ikke fornyes her",
-        "body": "IPAForge installerede den ikke på denne enhed, eller dens gemte kopi er væk. Tilføj dens .ipa i Forudindlæs for at installere den igen."
+        "body": "Signet installerede den ikke på denne enhed, eller dens gemte kopi er væk. Tilføj dens .ipa i Forudindlæs for at installere den igen."
       },
       "wrong_app": {
         "title": "Dette link giver en anden app",
@@ -748,7 +748,7 @@
       },
       "pairing_app_not_found": {
         "title": "Den app er ikke på enheden",
-        "body": "Den blev fjernet, eller den er ikke længere en, IPAForge installerede. Luk Parringsfiler, og åbn dem igen."
+        "body": "Den blev fjernet, eller den er ikke længere en, Signet installerede. Luk Parringsfiler, og åbn dem igen."
       },
       "certificate_not_stored": {
         "title": "Intet certifikat på denne computer endnu",
@@ -758,15 +758,15 @@
     "rpc": {
       "invalid_message": {
         "title": "Intern kommunikationsfejl",
-        "body": "Dele af IPAForge kunne ikke forstå hinanden. Opdater IPAForge, eller rapportér det."
+        "body": "Dele af Signet kunne ikke forstå hinanden. Opdater Signet, eller rapportér det."
       },
       "disconnected": {
         "title": "Mistede forbindelsen til motoren",
-        "body": "IPAForges motor holdt op med at svare. Prøv igen, og rapportér det, hvis det bliver ved."
+        "body": "Signets motor holdt op med at svare. Prøv igen, og rapportér det, hvis det bliver ved."
       },
       "timeout": {
         "title": "Motoren svarede ikke",
-        "body": "IPAForges motor var for længe om at svare. Prøv igen, og rapportér det, hvis det bliver ved."
+        "body": "Signets motor var for længe om at svare. Prøv igen, og rapportér det, hvis det bliver ved."
       }
     },
     "internal": {
@@ -810,7 +810,7 @@
     "choose-another-ipa": "Vælg en anden IPA",
     "choose-another-channel": "Vælg en anden kanal",
     "import-ipa": "Importér en IPA",
-    "update-ipaforge": "Opdater IPAForge",
+    "update-ipaforge": "Opdater Signet",
     "report-issue": "Rapportér problemet",
     "or": "Eller",
     "switchAccount": {
@@ -883,7 +883,7 @@
         "how": "Angiv en kode på enheden under Indstillinger › Face ID og kode, og prøv igen."
       },
       "installDeviceSupport": {
-        "how": "På Windows skal du installere Apple Devices (eller iTunes) fra Microsoft Store og derefter genstarte IPAForge."
+        "how": "På Windows skal du installere Apple Devices (eller iTunes) fra Microsoft Store og derefter genstarte Signet."
       },
       "reinstallApp": {
         "how": "Slet appen fra enheden, og prøv igen."
@@ -901,7 +901,7 @@
         "button": "Åbn anisette-servere"
       },
       "allowLocalNetwork": {
-        "how": "Åbn Systemindstillinger › Anonymitet og sikkerhed › Lokalt netværk, slå IPAForge til, og prøv igen. Eller tilslut enheden med et kabel."
+        "how": "Åbn Systemindstillinger › Anonymitet og sikkerhed › Lokalt netværk, slå Signet til, og prøv igen. Eller tilslut enheden med et kabel."
       }
     },
     "reportHint": "Åbner et nyt GitHub-issue med diagnostikken udfyldt. Intet sendes, før du indsender det.",
@@ -1010,7 +1010,7 @@
     "forget": {
       "action": "Glem…",
       "title": "Glem {name}?",
-      "body": "IPAForge fjerner denne computers parring. Apps, der allerede er på den, bliver. For at bruge den igen skal du parre den igen.",
+      "body": "Signet fjerner denne computers parring. Apps, der allerede er på den, bliver. For at bruge den igen skal du parre den igen.",
       "confirm": "Glem"
     }
   },
@@ -1052,15 +1052,15 @@
     "suggested": "Foreslået",
     "team": {
       "title": "Hvilket hold skal signere appen?",
-      "body": "Dette Apple ID tilhører mere end ét hold. IPAForge husker dit valg for dette Apple ID.",
+      "body": "Dette Apple ID tilhører mere end ét hold. Signet husker dit valg for dette Apple ID.",
       "free": "Gratis: apps udløber efter 7 dage, 3 apps pr. enhed",
       "paid": "Betalt: apps holder et år, ingen appgrænse",
       "checking": "Bruger dette hold…"
     },
     "revoke": {
       "title": "Tilbagekald et certifikat?",
-      "body": "Dette hold har allerede det maksimale antal udviklingscertifikater, så IPAForge skal tilbagekalde et for at lave sit eget. Apps signeret med det tilbagekaldte holder op med at blive fornyet.",
-      "ipaforge": "Lavet af IPAForge på en anden computer",
+      "body": "Dette hold har allerede det maksimale antal udviklingscertifikater, så Signet skal tilbagekalde et for at lave sit eget. Apps signeret med det tilbagekaldte holder op med at blive fornyet.",
+      "ipaforge": "Lavet af Signet på en anden computer",
       "sidestore": "Lavet af SideStore",
       "machine": "Lavet på “{machine}” (normalt Xcode)",
       "unknown": "Lavet af et ukendt værktøj",
@@ -1102,7 +1102,7 @@
   },
   "signIn": {
     "title": "Tilføj et Apple ID",
-    "body": "IPAForge signerer apps med det. Din adgangskode går kun til Apple.",
+    "body": "Signet signerer apps med det. Din adgangskode går kun til Apple.",
     "appleId": "Apple ID",
     "password": "Adgangskode",
     "submit": "Log ind",
@@ -1113,20 +1113,20 @@
       "close": "Færdig"
     },
     "rememberPassword": "Gem min adgangskode i systemets nøglering",
-    "rememberPasswordHint": "Lader IPAForge logge ind igen af sig selv, når sessionen udløber.",
+    "rememberPasswordHint": "Lader Signet logge ind igen af sig selv, når sessionen udløber.",
     "resuming": {
       "title": "Logger ind igen",
-      "body": "Logger ind på {appleId} med det, IPAForge har gemt…",
+      "body": "Logger ind på {appleId} med det, Signet har gemt…",
       "cancel": "Annuller"
     }
   },
   "accounts": {
-    "description": "De Apple ID'er, IPAForge signerer apps med. Det, der er i brug, vises i topbjælken.",
+    "description": "De Apple ID'er, Signet signerer apps med. Det, der er i brug, vises i topbjælken.",
     "list": "Gemte Apple ID'er",
     "empty": "Ingen Apple ID'er endnu. Tilføj et for at installere SideStore.",
     "notSaved": {
       "title": "Apple ID'er bliver ikke gemt",
-      "body": "IPAForge kan ikke bruge systemets nøglering (adgang kan være nægtet), så dine Apple ID'er bevares kun, indtil den lukkes. For at gemme dem skal du åbne IPAForge igen og tillade adgang til nøgleringen, når du bliver spurgt."
+      "body": "Signet kan ikke bruge systemets nøglering (adgang kan være nægtet), så dine Apple ID'er bevares kun, indtil den lukkes. For at gemme dem skal du åbne Signet igen og tillade adgang til nøgleringen, når du bliver spurgt."
     },
     "freeTeam": "{name} (gratis)",
     "withState": "{line} · {state}",
@@ -1143,13 +1143,13 @@
     "signOut": {
       "action": "Log ud",
       "title": "Log ud af {appleId}?",
-      "forgets": "IPAForge glemmer dette Apple ID, dets session og dets gemte adgangskode.",
+      "forgets": "Signet glemmer dette Apple ID, dets session og dets gemte adgangskode.",
       "keeps": "Dets signeringscertifikater bliver på denne computer, så et nyt login genbruger dem. Apps, der allerede er installeret, bliver ved med at virke, til de udløber.",
       "confirm": "Log ud"
     }
   },
   "apps": {
-    "description": "De apps, IPAForge har installeret på denne enhed. Forny signerer en igen, før den udløber, og beholder dens data.",
+    "description": "De apps, Signet har installeret på denne enhed. Forny signerer en igen, før den udløber, og beholder dens data.",
     "refreshAll": "{count, plural, =0 {Forny alle} other {Forny alle (#)}}",
     "updateAll": "{count, plural, other {Opdater alle (#)}}",
     "refresh": "Forny",
@@ -1158,7 +1158,7 @@
     "removeApp": "Fjern {name}",
     "updateTo": "Opdater: {version}",
     "from": "Fra {source}",
-    "needsIpa": "Installeret af IPAForge fra en .ipa på en anden computer. Tilføj den .ipa i Forudindlæs én gang for at forny den her.",
+    "needsIpa": "Installeret af Signet fra en .ipa på en anden computer. Tilføj den .ipa i Forudindlæs én gang for at forny den her.",
     "thisDevice": "denne enhed",
     "badge": "{count, plural, one {# app skal snart fornyes} other {# apps skal snart fornyes}}",
     "expiry": {
@@ -1199,22 +1199,22 @@
       "autoOff": "Fra"
     },
     "list": {
-      "title": "Installeret af IPAForge",
+      "title": "Installeret af Signet",
       "count": "{count, plural, one {# app · den, der udløber først, øverst} other {# apps · dem, der udløber først, øverst}}",
       "empty": "Ingen apps endnu. Installer SideStore, eller forudindlæs apps, så vises de her."
     },
     "others": {
-      "title": "Holdes ikke af IPAForge endnu",
-      "hint": "Installeret før denne version af IPAForge eller af et andet værktøj",
-      "found": "Fundet i {source}. Forny installerer den derfra og beholder dens data, og IPAForge holder den fornyet fra da af.",
-      "foundMany": "Fundet i {source} og {count, plural, one {# anden kilde} other {# andre kilder}}. Forny installerer den fra den, der er valgt nedenfor, og beholder dens data, og IPAForge holder den fornyet fra da af.",
+      "title": "Holdes ikke af Signet endnu",
+      "hint": "Installeret før denne version af Signet eller af et andet værktøj",
+      "found": "Fundet i {source}. Forny installerer den derfra og beholder dens data, og Signet holder den fornyet fra da af.",
+      "foundMany": "Fundet i {source} og {count, plural, one {# anden kilde} other {# andre kilder}}. Forny installerer den fra den, der er valgt nedenfor, og beholder dens data, og Signet holder den fornyet fra da af.",
       "pickSource": "Installer den fra",
       "choice": "{source} · {version}",
-      "how": "Tilføj dens .ipa i Forudindlæs én gang, så holder IPAForge den fornyet fra da af."
+      "how": "Tilføj dens .ipa i Forudindlæs én gang, så holder Signet den fornyet fra da af."
     },
     "auto": {
       "title": "Forny apps automatisk",
-      "body": "Mens IPAForge er åben, og enheden er forbundet, fornyes apps af sig selv, før de udløber.",
+      "body": "Mens Signet er åben, og enheden er forbundet, fornyes apps af sig selv, før de udløber.",
       "toggle": "Forny automatisk",
       "when": "Forny, når en app har",
       "days": "{count, plural, one {# dag tilbage} other {# dage tilbage}}"
@@ -1228,7 +1228,7 @@
       "title": "Parringsfiler",
       "hint": "En parringsfil lader en app nå din enhed af sig selv for at forny og installere apps. Den, der har den, kan bruge enheden, så giv kun dine egne apps en, når deres vejledning beder om det.",
       "reading": "Læser parringsfilerne…",
-      "empty": "Der er ingen parringsapps eller apps installeret af IPAForge på denne enhed.",
+      "empty": "Der er ingen parringsapps eller apps installeret af Signet på denne enhed.",
       "classic": {
         "thisComputer": "Parring: denne computers",
         "otherComputer": "Parring: en anden computers",
@@ -1257,14 +1257,14 @@
       "newRemote": "Ny fjernparring",
       "done": "Færdig",
       "addTitle": "Tilføj en parringsfil til {name}",
-      "addBody": "IPAForge skriver denne computers parringsfil ind i appens mappe på din enhed. Den, der har den, kan bruge enheden: tilføj den kun til apps, du stoler på.",
+      "addBody": "Signet skriver denne computers parringsfil ind i appens mappe på din enhed. Den, der har den, kan bruge enheden: tilføj den kun til apps, du stoler på.",
       "pathLabel": "Sti inde i appen",
-      "pathHint": "Fra appens vejledning; som regel i Documents. IPAForge husker den for denne app.",
+      "pathHint": "Fra appens vejledning; som regel i Documents. Signet husker den for denne app.",
       "pathInvalid": "Brug en sti i Documents eller Library, der ender på .plist eller .mobiledevicepairing.",
       "removeTitle": "Fjern {name}s parringsfil?",
       "removeBody": "Den kan ikke længere nå din enhed af sig selv (forny, installere), før en parringsfil placeres igen.",
       "newRemoteTitle": "Lav en ny fjernparring?",
-      "newRemoteBody": "IPAForge laver en ny fjernparring med din enhed og placerer den i SideStore. Enheden kan bede dig om at stole på denne computer. Den gamle fjernparring holder op med at virke.",
+      "newRemoteBody": "Signet laver en ny fjernparring med din enhed og placerer den i SideStore. Enheden kan bede dig om at stole på denne computer. Den gamle fjernparring holder op med at virke.",
       "newRemoteConfirm": "Lav en ny",
       "newRemoteWaiting": "Hvis din enhed spørger, så tryk på Tillid, og indtast dens kode.",
       "tag": "Ingen parringsfil",
@@ -1274,7 +1274,7 @@
   },
   "logs": {
     "title": "Log",
-    "lede": "Hvad IPAForge har gjort, linje for linje. Åbn den hvor som helst med",
+    "lede": "Hvad Signet har gjort, linje for linje. Åbn den hvor som helst med",
     "shortcut": {
       "control": "Ctrl+",
       "command": "⌘",
@@ -1343,7 +1343,7 @@
     "empty": {
       "none": {
         "title": "Intet logget endnu",
-        "body": "Linjer vises her, mens IPAForge arbejder: tilslutning af en enhed, login, installation."
+        "body": "Linjer vises her, mens Signet arbejder: tilslutning af en enhed, login, installation."
       },
       "noMatch": {
         "title": "Ingen linjer matcher",
@@ -1427,7 +1427,7 @@
       "from": "Fra",
       "builtin": "Indbygget · betroet",
       "added": "En kilde, du har tilføjet",
-      "untrusted": "Fra en kilde, du har tilføjet: IPAForge gennemgår ikke dens apps.",
+      "untrusted": "Fra en kilde, du har tilføjet: Signet gennemgår ikke dens apps.",
       "add": "Føj til listen",
       "inList": "På listen",
       "close": "Luk",
@@ -1435,13 +1435,13 @@
       "noReleases": "Dens udgivelser kan ikke læses lige nu. Tjek forbindelsen, og åbn den igen."
     },
     "sources": {
-      "description": "Hvor Gennemse apps finder apps. Indbyggede kilder vedligeholdes af IPAForge; tilføj andre med deres link (AltStore-format).",
+      "description": "Hvor Gennemse apps finder apps. Indbyggede kilder vedligeholdes af Signet; tilføj andre med deres link (AltStore-format).",
       "add": "Tilføj kilde…",
       "refreshAll": "Opdater alle",
       "list": "Kilder",
       "builtin": "Indbygget · betroet",
       "added": "Tilføjet af dig",
-      "catalogName": "IPAForge-katalog",
+      "catalogName": "Signet-katalog",
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "opdateret {when}",
       "notRead": "Ikke læst endnu",
@@ -1454,7 +1454,7 @@
       "remove": "Fjern {name}",
       "on": "Til",
       "off": "Fra",
-      "note": "IPAForge gennemgår ikke apps i kilder, du tilføjer. Tilføj kun kilder, du stoler på.",
+      "note": "Signet gennemgår ikke apps i kilder, du tilføjer. Tilføj kun kilder, du stoler på.",
       "refreshOne": "Opdater",
       "removeOne": "Fjern"
     },
@@ -1466,12 +1466,12 @@
       "check": "Tjek",
       "checking": "Tjekker kilden…",
       "notLink": "Indtast et link, der starter med https://",
-      "notHttps": "Brug et https://-link: IPAForge læser kun kilder over en sikker forbindelse.",
+      "notHttps": "Brug et https://-link: Signet læser kun kilder over en sikker forbindelse.",
       "previewTitle": "Tilføj denne kilde?",
       "includes": "{count, plural, one {# app, bl.a.:} other {# apps, bl.a.:}}",
       "skipped": "{count, plural, one {# mere er udeladt: dens download er ikke en .ipa.} other {# flere er udeladt: deres download er ikke en .ipa.}}",
       "warningTitle": "Tilføj kun kilder, du stoler på",
-      "warningBody": "IPAForge gennemgår ikke apps i kilder, du tilføjer. Hver app tjekkes stadig, før den installeres.",
+      "warningBody": "Signet gennemgår ikke apps i kilder, du tilføjer. Hver app tjekkes stadig, før den installeres.",
       "back": "Tilbage",
       "confirm": "Tilføj kilde"
     },
@@ -1503,7 +1503,7 @@
     },
     "problem": {
       "notIpa": "Kun .ipa-filer kan installeres.",
-      "unreadable": "IPAForge kan ikke læse denne fil. Tilføj den i stedet med Vælg filer….",
+      "unreadable": "Signet kan ikke læse denne fil. Tilføj den i stedet med Vælg filer….",
       "needsIos": "Kræver iOS {needs}; denne enhed har iOS {has}."
     },
     "summary": {
@@ -1523,7 +1523,7 @@
     },
     "link": {
       "title": "Tilføj fra et link",
-      "body": "Et direkte link til en .ipa-fil. IPAForge downloader den og tjekker den derefter som enhver anden app.",
+      "body": "Et direkte link til en .ipa-fil. Signet downloader den og tjekker den derefter som enhver anden app.",
       "label": "Link",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Tilføj",
@@ -1548,7 +1548,7 @@
       "refresh": {
         "profile": "Kun ny profil, intet installeres igen",
         "certificate": "Installeret igen: certifikatet, der signerede den, er ikke længere gyldigt",
-        "unmarked": "Installeret igen: IPAForge kan ikke se, hvilket certifikat der signerede den",
+        "unmarked": "Installeret igen: Signet kan ikke se, hvilket certifikat der signerede den",
         "appId": "Installeret igen: Apple fjernede dens App ID, da det udløb",
         "sidestore": "Installeret igen med dens data bevaret, så SideStore selv viser den nye dato"
       },
@@ -1568,7 +1568,7 @@
   },
   "repair": {
     "title": "Reparer SideStore",
-    "description": "IPAForge tjekker SideStore på {device} og retter det, der forhindrer den i at forny dine apps selv.",
+    "description": "Signet tjekker SideStore på {device} og retter det, der forhindrer den i at forny dine apps selv.",
     "checkAgain": "Tjek igen",
     "checking": "Tjekker SideStore…",
     "checks": "Tjek",
@@ -1619,7 +1619,7 @@
       "ok": "Stadig gyldigt hos Apple.",
       "revoked": "Det blev tilbagekaldt eller er udløbet. SideStore holder op med at åbne ved næste start.",
       "revokedTag": "Tilbagekaldt",
-      "unknown": "Installeret af et andet værktøj, så IPAForge kan ikke se, hvilket certifikat der signerede den. Reparer kan installere den igen for at være sikker."
+      "unknown": "Installeret af et andet værktøj, så Signet kan ikke se, hvilket certifikat der signerede den. Reparer kan installere den igen for at være sikker."
     },
     "own": {
       "title": "SideStore kan signere apps selv",
@@ -1638,7 +1638,7 @@
       "otherTag": "En anden computer"
     },
     "manual": {
-      "title": "På din iPhone · IPAForge kan ikke tjekke disse",
+      "title": "På din iPhone · Signet kan ikke tjekke disse",
       "tag": "Tjek selv",
       "vpn": {
         "title": "SideStores VPN er slået til, når den fornyer",
@@ -1652,7 +1652,7 @@
     "plan": {
       "title": "Reparer vil",
       "reinstall": "Installere SideStore igen",
-      "reinstallBody": "Fra IPAForge-kataloget, signeret med et gyldigt certifikat, som også lægges indeni. Dens data og dine apps bliver.",
+      "reinstallBody": "Fra Signet-kataloget, signeret med et gyldigt certifikat, som også lægges indeni. Dens data og dine apps bliver.",
       "profile": "Give SideStore en ny profil",
       "profileBody": "Intet installeres igen.",
       "pairing": "Placere denne computers parringsfil",
@@ -1696,7 +1696,7 @@
       "missingTag": "Mangler",
       "rejected": "{device} accepterer den ikke længere (dens Tillid blev nulstillet). Når denne computers parringsfil placeres, laves en ny.",
       "rejectedTag": "Ikke accepteret",
-      "other": "Den er en anden computers, så IPAForge kan ikke tjekke den. Når denne computers parringsfil placeres, erstattes den.",
+      "other": "Den er en anden computers, så Signet kan ikke tjekke den. Når denne computers parringsfil placeres, erstattes den.",
       "otherTag": "En anden computer",
       "notNeeded": "Ikke nødvendig under iOS 17.4.",
       "notNeededTag": "Ikke nødvendig"
@@ -1709,7 +1709,7 @@
     "sourceTitle": "Føj {name} til SideStore",
     "sourceBody": "SideStore viser også dens apps og holder dem opdateret på iPhonen. SideStore gennemgår heller ikke apps i en kilde: tilføj kun kilder, du stoler på.",
     "installTitle": "Installer {name} med SideStore",
-    "installBody": "SideStore downloader {name} {version}, signerer den med dit Apple ID og installerer den selv på iPhonen. På et gratis Apple ID tæller den med i de 3 apps. Den vises i Apps, når IPAForge fornyer den.",
+    "installBody": "SideStore downloader {name} {version}, signerer den med dit Apple ID og installerer den selv på iPhonen. På et gratis Apple ID tæller den med i de 3 apps. Den vises i Apps, når Signet fornyer den.",
     "qrLabel": "QR-kode til linket nedenfor",
     "steps": {
       "camera": "Åbn Kamera på {device}, og ret det mod koden.",
@@ -1753,7 +1753,7 @@
       "title": "Lås den op",
       "locked": "Låst",
       "unlocked": "Låst op",
-      "how": "Hold den ulåst, mens IPAForge installerer."
+      "how": "Hold den ulåst, mens Signet installerer."
     },
     "trust": {
       "title": "Stol på denne computer",
@@ -1810,20 +1810,20 @@
   },
   "updates": {
     "screen": {
-      "label": "Opdaterer IPAForge"
+      "label": "Opdaterer Signet"
     },
     "checking": {
       "title": "Tjekker for opdateringer…"
     },
     "downloading": {
-      "title": "Opdaterer IPAForge",
-      "body": "Version {version} er udkommet. Den downloades og installeres nu, og derefter åbner IPAForge igen af sig selv.",
+      "title": "Opdaterer Signet",
+      "body": "Version {version} er udkommet. Den downloades og installeres nu, og derefter åbner Signet igen af sig selv.",
       "starting": "Starter downloadet…",
       "percent": "{fraction, number, percent}"
     },
     "installing": {
       "title": "Installerer {version}…",
-      "body": "IPAForge åbner igen om et øjeblik."
+      "body": "Signet åbner igen om et øjeblik."
     },
     "failed": {
       "title": "Opdateringen blev ikke færdig",
@@ -1833,15 +1833,15 @@
       "skip": "Brug denne version indtil videre"
     },
     "manual": {
-      "title": "IPAForge {version} er udkommet",
+      "title": "Signet {version} er udkommet",
       "body": "Denne kopi blev installeret fra {package, select, msi {et .msi-installationsprogram} deb {en .deb-pakke} rpm {en .rpm-pakke} other {en pakke}}, som ikke kan opdatere sig selv. Download den nye version, og installer den oven på denne: dine Apple ID'er, apps og indstillinger bevares.",
       "download": "Download {version}",
       "later": "Senere"
     },
     "nativeBuild": {
       "title": "Dette er Intel-versionen",
-      "body": "Din Mac har Apple silicon, så denne kopi af IPAForge kører gennem Rosetta, og alt er langsommere. Download Apple silicon-versionen, og installer den oven på denne; dine Apple ID'er, enheder og apps bevares.",
-      "file": "IPAForge-…-mac-arm64.dmg",
+      "body": "Din Mac har Apple silicon, så denne kopi af Signet kører gennem Rosetta, og alt er langsommere. Download Apple silicon-versionen, og installer den oven på denne; dine Apple ID'er, enheder og apps bevares.",
+      "file": "Signet-…-mac-arm64.dmg",
       "later": "Senere",
       "download": "Download til Apple silicon"
     }
@@ -1857,13 +1857,13 @@
       "removed": "Fjernet"
     },
     "dialog": {
-      "title": "Nyheder i IPAForge",
+      "title": "Nyheder i Signet",
       "everyVersion": "Alle versioner",
       "close": "Forstået"
     },
     "page": {
       "title": "Nyheder",
-      "lede": "Alt, hvad der er ændret i IPAForge, nyeste først.",
+      "lede": "Alt, hvad der er ændret i Signet, nyeste først.",
       "current": "Denne version",
       "release": "Udgivelse på GitHub"
     }
@@ -1897,8 +1897,8 @@
       "usedFree": "{count} af {max} brugt (gratis hold kan have {max})",
       "usedPaid": "{count, plural, one {# certifikat} other {# certifikater}}",
       "maker": {
-        "thisComputer": "IPAForge på denne computer",
-        "ipaforge": "IPAForge på en anden computer",
+        "thisComputer": "Signet på denne computer",
+        "ipaforge": "Signet på en anden computer",
         "sidestore": "SideStore",
         "machine": "“{machine}” (normalt Xcode)",
         "unknown": "Et ukendt værktøj"
@@ -1908,7 +1908,7 @@
       "signsNothing": "Signerer intet på {device}",
       "revoke": "Tilbagekald",
       "revokeOne": "Tilbagekald {name}",
-      "empty": "Holdet har ingen certifikater endnu. IPAForge laver et første gang, den installerer.",
+      "empty": "Holdet har ingen certifikater endnu. Signet laver et første gang, den installerer.",
       "import": "Importér .p12…",
       "export": "Eksportér .p12"
     },
@@ -1917,7 +1917,7 @@
       "apps": "Disse holder op med at åbne på {device}, til de er signeret igen (Forny under Apps gør det):",
       "none": "Intet på {device} er signeret med det.",
       "noDevice": "Tilslut din enhed for at se, hvilke af dens apps dette certifikat signerer.",
-      "thisComputer": "IPAForge laver et nyt, næste gang den installerer eller fornyer.",
+      "thisComputer": "Signet laver et nyt, næste gang den installerer eller fornyer.",
       "sidestore": "SideStore lavede det for at forny af sig selv: den laver et nyt, næste gang du logger ind der.",
       "machine": "Xcode på den computer laver et nyt, næste gang det signerer.",
       "exportedToo": "En .p12, der er eksporteret fra det, holder også op med at virke."
@@ -1954,7 +1954,7 @@
       "body": "{count, plural, one {Den fjernes fra {device}. Ingen app dér har brug for den.} other {De fjernes fra {device}. Ingen app dér har brug for dem.}}"
     },
     "groups": {
-      "hint": "Apps i samme gruppe deler filer (for eksempel SideStore og dens widget). IPAForge laver dem, når en app har brug for en.",
+      "hint": "Apps i samme gruppe deler filer (for eksempel SideStore og dens widget). Signet laver dem, når en app har brug for en.",
       "empty": "Holdet har ingen appgrupper endnu."
     },
     "devices": {
@@ -1963,7 +1963,7 @@
       "used": "{count} af {max} i år",
       "connected": "Forbundet",
       "unnamed": "Enhed uden navn",
-      "empty": "Ingen enheder er registreret endnu. IPAForge registrerer din første gang, den installerer."
+      "empty": "Ingen enheder er registreret endnu. Signet registrerer din første gang, den installerer."
     },
     "exportDialog": {
       "title": "Eksportér denne computers certifikat",
@@ -1976,7 +1976,7 @@
     },
     "importDialog": {
       "title": "Importér et certifikat",
-      "body": "En .p12 fra en anden computer eller SideStore. IPAForge tjekker, at Apple stadig viser det for dette hold, og signerer derefter med det her: intet nyt certifikat, ingen plads brugt.",
+      "body": "En .p12 fra en anden computer eller SideStore. Signet tjekker, at Apple stadig viser det for dette hold, og signerer derefter med det her: intet nyt certifikat, ingen plads brugt.",
       "noFile": "Ingen fil valgt",
       "choose": "Vælg…",
       "password": "Dets adgangskode",
@@ -2005,7 +2005,7 @@
     "copy": "Kopiér",
     "copied": "Kopieret",
     "welcome": {
-      "title": "Velkommen til IPAForge",
+      "title": "Velkommen til Signet",
       "lead": "Nogle få trin gør din computer, iPhone og dit Apple ID klar, og så kan du installere SideStore. Vælg først dit sprog.",
       "needTitle": "Det skal du bruge",
       "needDevice": "En iPhone eller iPad med iOS 15 eller nyere og dens USB-kabel",
@@ -2016,7 +2016,7 @@
     },
     "computer": {
       "title": "Denne computer",
-      "lead": "IPAForge tjekker, at denne computer kan logge ind hos Apple: Apples servere, uret og en anisette-server. Hvis den ikke kan tale med iPhones, siger den også, hvordan det rettes.",
+      "lead": "Signet tjekker, at denne computer kan logge ind hos Apple: Apples servere, uret og en anisette-server. Hvis den ikke kan tale med iPhones, siger den også, hvordan det rettes.",
       "failed": "Tjekkene blev ikke kørt. Tjek igen, eller spring dette trin over.",
       "service": {
         "title": "Tjeneste til iPhone-forbindelse",
@@ -2028,7 +2028,7 @@
       "apple": {
         "title": "Apples servere",
         "ok": "Kan nås.",
-        "fix": "IPAForge kan ikke nå Apple. Tjek din internetforbindelse, VPN eller firewall."
+        "fix": "Signet kan ikke nå Apple. Tjek din internetforbindelse, VPN eller firewall."
       },
       "clock": {
         "title": "Ur",
@@ -2050,7 +2050,7 @@
     "appleid": {
       "title": "Dit Apple ID",
       "lead": "Apple signerer de apps, du installerer, med dit Apple ID. Din adgangskode går kun til Apple og bliver i denne computers nøglering.",
-      "freeNote": "Et gratis Apple ID virker: dets apps holder i 7 dage, og IPAForge kan forny dem. En betalt udviklerkonto holder et år.",
+      "freeNote": "Et gratis Apple ID virker: dets apps holder i 7 dage, og Signet kan forny dem. En betalt udviklerkonto holder et år.",
       "signIn": "Log ind med Apple ID",
       "signedIn": "Logget ind.",
       "team": "Hold, der signerer apps",
@@ -2059,13 +2059,13 @@
     },
     "banner": {
       "label": "Opsætningsguide",
-      "text": "Gør IPAForge færdig: {done} af {total} trin er gjort.",
+      "text": "Gør Signet færdig: {done} af {total} trin er gjort.",
       "continue": "Fortsæt guiden",
       "notNow": "Ikke nu"
     },
     "install": {
       "title": "Installer SideStore",
-      "lead": "SideStore fornyer dine apps på iPhonen af sig selv og installerer flere. IPAForge giver den den parringsfil og det certifikat, den har brug for.",
+      "lead": "SideStore fornyer dine apps på iPhonen af sig selv og installerer flere. Signet giver den den parringsfil og det certifikat, den har brug for.",
       "notNow": "Ikke nu"
     },
     "onphone": {
@@ -2074,7 +2074,7 @@
     },
     "around": {
       "title": "Du er klar",
-      "lead": "Her er, hvor alt findes. Mens IPAForge er åben, fornyer den dine apps, før de udløber.",
+      "lead": "Her er, hvor alt findes. Mens Signet er åben, fornyer den dine apps, før de udløber.",
       "again": "Kør denne guide igen når som helst fra Indstillinger.",
       "showMe": "Vis mig rundt",
       "apps": {
@@ -2125,7 +2125,7 @@
     },
     "apps": {
       "title": "Apps",
-      "text": "Hvornår hver app udløber, med Forny og Opdater. IPAForge fornyer dem af sig selv, mens den er åben. Parringsfiler er også her."
+      "text": "Hvornår hver app udløber, med Forny og Opdater. Signet fornyer dem af sig selv, mens den er åben. Parringsfiler er også her."
     },
     "devices": {
       "title": "Enheder",
@@ -2137,11 +2137,11 @@
     },
     "pickers": {
       "title": "Enhed og Apple ID",
-      "text": "Skift den iPhone eller det Apple ID, IPAForge bruger her, når som helst."
+      "text": "Skift den iPhone eller det Apple ID, Signet bruger her, når som helst."
     },
     "logs": {
       "title": "Log",
-      "text": "Hvert trin, IPAForge tog. Vedhæft den til en fejlrapport (⌘L / Ctrl+L)."
+      "text": "Hvert trin, Signet tog. Vedhæft den til en fejlrapport (⌘L / Ctrl+L)."
     },
     "settings": {
       "title": "Indstillinger",
@@ -2181,8 +2181,8 @@
       "screen": "Hold parringsskærmen åben: enheden kan kun findes, mens den vises.",
       "network": "Samme Wi-Fi som denne computer: ikke et gæstenetværk og ingen VPN på nogen af siderne.",
       "ipv6": "IPv6 slået til i routeren (Apple har brug for det til parring).",
-      "macos": "macOS: Systemindstillinger → Anonymitet og sikkerhed → Lokalt netværk → IPAForge slået til.",
-      "windows": "Windows: tillad IPAForge på private netværk, når firewallen spørger."
+      "macos": "macOS: Systemindstillinger → Anonymitet og sikkerhed → Lokalt netværk → Signet slået til.",
+      "windows": "Windows: tillad Signet på private netværk, når firewallen spørger."
     },
     "failed": "Søgningen på dit netværk stoppede. Luk dette, og åbn det igen.",
     "code": {

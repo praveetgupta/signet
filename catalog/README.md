@@ -1,6 +1,6 @@
 # Catalog
 
-`sources.json` lists what IPAForge can install and where each release comes from. The app downloads this file from `main`, so a change merged here reaches every user **without an app release**. That's how IPAForge keeps working when a project moves or a repository disappears. A built-in copy (`packages/catalog/src/domain/default-manifest.ts`, which must stay identical; a test checks this) is used when the file cannot be fetched.
+`sources.json` lists what Signet can install and where each release comes from. The app downloads this file from `main`, so a change merged here reaches every user **without an app release**. That's how Signet keeps working when a project moves or a repository disappears. A built-in copy (`packages/catalog/src/domain/default-manifest.ts`, which must stay identical; a test checks this) is used when the file cannot be fetched.
 
 ## Format
 

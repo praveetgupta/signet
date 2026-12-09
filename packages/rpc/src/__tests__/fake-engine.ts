@@ -15,7 +15,7 @@ import {
   type RunEvent,
   type RunHandle
 } from '@ipaforge/installer'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export type FakeState = {
   readonly apps: readonly AppSource[]
@@ -71,7 +71,7 @@ const flow = (control: FakeControl) =>
       run: async () => {
         if (control.installFailures > 0) {
           control.installFailures--
-          throw new IPAForgeError(ErrorCode.InstallFailed, {
+          throw new SignetError(ErrorCode.InstallFailed, {
             data: { bundleId: 'com.example.app' }
           })
         }
@@ -110,7 +110,7 @@ const startRun = (
   const take = () => {
     const current = waiting
     if (!current)
-      throw new IPAForgeError(ErrorCode.Unexpected, {
+      throw new SignetError(ErrorCode.Unexpected, {
         message: 'no prompt is waiting'
       })
     waiting = undefined
@@ -125,7 +125,7 @@ const startRun = (
     },
     pending: () => waiting?.request,
     answer: (answer) => take().resolve(answer),
-    decline: () => take().reject(new IPAForgeError(ErrorCode.PromptCancelled)),
+    decline: () => take().reject(new SignetError(ErrorCode.PromptCancelled)),
     cancel: () => {},
     result: flow(control).run(
       initial,
@@ -182,9 +182,9 @@ export const createFakeEngine = () => {
       anisette: { server: 'SideStore', tried: 3 }
     }),
     deviceStatus: async (udid: string) => {
-      throw new IPAForgeError(ErrorCode.DeviceLocked, {
+      throw new SignetError(ErrorCode.DeviceLocked, {
         data: { udid },
-        cause: new IPAForgeError(ErrorCode.Offline, {
+        cause: new SignetError(ErrorCode.Offline, {
           message: 'lockdown went away'
         })
       })
@@ -311,7 +311,7 @@ export const createFakeEngine = () => {
         options
       ),
     placePairing: () => {
-      throw new IPAForgeError(ErrorCode.TeamRequired, {
+      throw new SignetError(ErrorCode.TeamRequired, {
         data: { accountId: 'acct' }
       })
     },
@@ -335,7 +335,7 @@ export const createFakeEngine = () => {
     },
     signOut: async (accountId: string) => {
       if (accountId !== 'acct')
-        throw new IPAForgeError(ErrorCode.AccountNotFound, {
+        throw new SignetError(ErrorCode.AccountNotFound, {
           data: { id: accountId }
         })
       control.signedOut.push(accountId)

@@ -3,24 +3,19 @@
 import { readAltStoreSource } from '@catalog/domain/altstore.ts'
 import type { SourceContent } from '@catalog/domain/types.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import {
-  ErrorCode,
-  IPAForgeError,
-  readBody,
-  utf8Decode
-} from '@ipaforge/kernel'
+import { ErrorCode, readBody, SignetError, utf8Decode } from '@ipaforge/kernel'
 
 const HTTP_OK = 200
 
 const invalid = (url: string, message: string, cause?: unknown) =>
-  new IPAForgeError(ErrorCode.AppSourceInvalid, {
+  new SignetError(ErrorCode.AppSourceInvalid, {
     message,
     data: { url },
     ...(cause === undefined ? {} : { cause })
   })
 
 const unreachable = (url: string, message: string, cause?: unknown) =>
-  new IPAForgeError(ErrorCode.AppSourceUnreachable, {
+  new SignetError(ErrorCode.AppSourceUnreachable, {
     message,
     data: { url },
     ...(cause === undefined ? {} : { cause })
@@ -42,7 +37,7 @@ export const normaliseSourceUrl = (url: string): string => {
 }
 
 const isSourceError = (error: unknown) =>
-  error instanceof IPAForgeError &&
+  error instanceof SignetError &&
   (error.code === ErrorCode.AppSourceInvalid ||
     error.code === ErrorCode.AppSourceUnreachable)
 
@@ -57,7 +52,7 @@ const download = async (
     const response = await deps.http.request({
       method: 'GET',
       url,
-      headers: { Accept: 'application/json', 'User-Agent': 'IPAForge' },
+      headers: { Accept: 'application/json', 'User-Agent': 'Signet' },
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout
     })
 

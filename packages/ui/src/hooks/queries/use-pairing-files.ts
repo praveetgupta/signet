@@ -4,7 +4,7 @@ import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useEngine } from '@ui/hooks/use-engine.ts'
 
 /**
- * The device's pairing apps and the other apps IPAForge installed, with whose pairing files each holds. Read from the
+ * The device's pairing apps and the other apps Signet installed, with whose pairing files each holds. Read from the
  * device while it is connected; refreshed when a run ends and after each change.
  */
 export const usePairingFiles = (

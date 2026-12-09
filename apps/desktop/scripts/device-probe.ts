@@ -29,7 +29,7 @@
 // --tunnel (any device command): open every service through the iOS 17.4+ device tunnel when it has one there.
 //
 // `pair` (and any command on a device without a pair record) waits for the OS to pair: unlock the device and tap
-// Trust, and the OS stores its record in usbmuxd. If none appears within the timeout, or with --own, IPAForge pairs
+// Trust, and the OS stores its record in usbmuxd. If none appears within the timeout, or with --own, Signet pairs
 // with its own record instead, kept in this run's in-memory secret store only; usbmuxd is never written. When the
 // device rejects the OS's record, the error says to unplug, plug back in, unlock and tap Trust.
 //
@@ -41,14 +41,14 @@ import { deviceCommands } from '@desktop/probes/device/commands/index.ts'
 import { createDeviceProbe } from '@desktop/probes/device/context.ts'
 import { selectCommand } from '@desktop/probes/shared/commands.ts'
 import { causeChain } from '@desktop/probes/shared/errors.ts'
-import { IPAForgeError } from '@ipaforge/kernel'
+import { SignetError } from '@ipaforge/kernel'
 
 const args = parseDeviceProbeArgs(process.argv.slice(2))
 const run = selectCommand(deviceCommands(createDeviceProbe(args)), args.command)
 try {
   await run()
 } catch (error) {
-  if (error instanceof IPAForgeError)
+  if (error instanceof SignetError)
     console.error(`${error.code}: ${error.message}`, error.data ?? '')
   else console.error(error)
   for (const line of causeChain(error)) console.error(line)

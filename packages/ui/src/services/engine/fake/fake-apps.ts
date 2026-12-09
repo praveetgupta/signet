@@ -1,7 +1,7 @@
 // What the fake Engine knows about the apps the Preload page adds: a catalog app by its id, a picked file or a link
 // by its name. A name with "Encrypted" in it plays an App Store app, "Future" one that needs a newer iOS, and
 // "NotAnApp" a file that isn't one; StikDebug is already on the device in an older version.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { FakeApp, FakeAppSource } from '@ui/services/engine/fake/types.ts'
 
 const CATALOG: Readonly<Record<string, FakeApp>> = {
@@ -38,16 +38,16 @@ export const fakeAppFor = (source: FakeAppSource): FakeApp => {
   if (source.kind === 'catalog') {
     const app = CATALOG[source.appId]
     if (!app)
-      throw new IPAForgeError(ErrorCode.ReleaseSourceGone, {
+      throw new SignetError(ErrorCode.ReleaseSourceGone, {
         data: { appId: source.appId }
       })
     return app
   }
   const { name } = source.file
   if (name.includes('NotAnApp'))
-    throw new IPAForgeError(ErrorCode.InvalidBundle, { data: { name } })
+    throw new SignetError(ErrorCode.InvalidBundle, { data: { name } })
   if (name.includes('Encrypted'))
-    throw new IPAForgeError(ErrorCode.EncryptedBinary, { data: { name } })
+    throw new SignetError(ErrorCode.EncryptedBinary, { data: { name } })
   return {
     name: name.replace(/\.ipa$/i, '') || 'App',
     version: '1.0',

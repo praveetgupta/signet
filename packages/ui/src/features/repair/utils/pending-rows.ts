@@ -8,7 +8,7 @@ export const pendingRow = (row: CheckRow): CheckRow => ({
   tagKey: 'repair.checkingTag'
 })
 
-/** Every check while IPAForge asks, before any result. */
+/** Every check while Signet asks, before any result. */
 export const pendingRows = (device: string): readonly CheckRow[] =>
   pendingChecks.map((check) =>
     pendingRow({

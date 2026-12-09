@@ -39,7 +39,7 @@ export const externalIpaSchema = z.discriminatedUnion('kind', [
   urlIpaSchema
 ])
 
-/** An app IPAForge installed before, signed again from its kept IPA (Refresh). */
+/** An app Signet installed before, signed again from its kept IPA (Refresh). */
 const installedIpaSchema = z.object({
   kind: z.literal('installed'),
   bundleId: textSchema

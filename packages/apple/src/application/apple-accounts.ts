@@ -21,7 +21,7 @@ import type {
 import { resolveAppleDeps } from '@apple/deps.ts'
 import type { AppleSession } from '@apple/domain/types.ts'
 import type { AppleDepsInput } from '@apple/types.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const findSaved = async (
   accounts: AccountStore,
@@ -29,8 +29,8 @@ const findSaved = async (
 ): Promise<SavedAccount | undefined> =>
   (await accounts.list()).find((candidate) => candidate.id === id)
 
-const isSessionExpired = (error: unknown): error is IPAForgeError =>
-  error instanceof IPAForgeError && error.code === ErrorCode.SessionExpired
+const isSessionExpired = (error: unknown): error is SignetError =>
+  error instanceof SignetError && error.code === ErrorCode.SessionExpired
 
 /** The saved session when Apple still accepts it (checked with an app token request). */
 const reuseSession = async (
@@ -71,7 +71,7 @@ export const resumeAccount = async (
   const interactive = options.interactive ?? true
   const account = await findSaved(services.accounts, id)
   if (!account)
-    throw new IPAForgeError(ErrorCode.AccountNotFound, { data: { id } })
+    throw new SignetError(ErrorCode.AccountNotFound, { data: { id } })
   const session = await reuseSession(services, id)
   if (session) return { kind: 'signed_in', session }
   const password = await services.accounts.password(id)

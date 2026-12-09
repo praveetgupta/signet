@@ -4,7 +4,7 @@ import { ReleaseArticle } from '@ui/features/whats-new/components/release-articl
 import { RELEASE_NOTES } from '@ui/features/whats-new/constants.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 
-/** The changelog: what changed in every version, newest first, the one IPAForge runs marked. */
+/** The changelog: what changed in every version, newest first, the one Signet runs marked. */
 export const WhatsNewPage = () => {
   const { appVersion } = useUiServices()
 

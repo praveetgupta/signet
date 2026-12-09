@@ -38,9 +38,9 @@ import {
   compact,
   createDict,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   parsePlist,
+  SignetError,
   toBase64,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -78,8 +78,8 @@ const twoFactorHeaders =
     }
   }
 
-const smsRefused = (message: string): IPAForgeError =>
-  new IPAForgeError(ErrorCode.SmsUnavailable, {
+const smsRefused = (message: string): SignetError =>
+  new SignetError(ErrorCode.SmsUnavailable, {
     message,
     data: {
       status: HTTP_FORBIDDEN,
@@ -110,7 +110,7 @@ const fetchMethods = async (
 
 const assertUsable = (methods: TwoFactorMethods): void => {
   if (!methods.securityKeysOnly) return
-  throw new IPAForgeError(ErrorCode.TwoFactorUnsupported, {
+  throw new SignetError(ErrorCode.TwoFactorUnsupported, {
     message: 'this Apple ID only allows security keys',
     data: { reason: 'security_keys' }
   })
@@ -163,7 +163,7 @@ const requestSmsCode = async (
     throw smsRefused('Apple refused to send an SMS code for this sign-in')
   const code = serviceErrorCode(response.body)
   if (response.status === HTTP_LOCKED) {
-    throw new IPAForgeError(
+    throw new SignetError(
       code === GsaCode.SmsUnavailable
         ? ErrorCode.SmsUnavailable
         : ErrorCode.RateLimited,
@@ -173,7 +173,7 @@ const requestSmsCode = async (
     )
   }
   if (code !== undefined && !isCodeAlreadySent({ ec: code })) {
-    throw new IPAForgeError(gsaErrorCode({ ec: code }), {
+    throw new SignetError(gsaErrorCode({ ec: code }), {
       data: { serviceError: code }
     })
   }
@@ -197,7 +197,7 @@ const submitDeviceCode = async (
   const value = parsePlist(response.body)
   const status = statusOf(isPlistDict(value) ? value : createDict())
   if (status.ec === 0 && response.status < HTTP_BAD_REQUEST) return
-  throw new IPAForgeError(
+  throw new SignetError(
     status.ec ? gsaErrorCode(status) : ErrorCode.TwoFactorInvalidCode,
     {
       data: { gsaCode: status.ec }
@@ -246,7 +246,7 @@ const submitPhoneCode = async (
   })
   if (response.status < HTTP_BAD_REQUEST) return
   const serviceCode = serviceErrorCode(response.body)
-  throw new IPAForgeError(
+  throw new SignetError(
     serviceCode === undefined
       ? ErrorCode.TwoFactorInvalidCode
       : gsaErrorCode({ ec: serviceCode }),

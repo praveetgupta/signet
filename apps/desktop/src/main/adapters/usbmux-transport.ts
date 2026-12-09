@@ -12,7 +12,7 @@ import {
   usbmuxdHint
 } from '@desktop/main/adapters/usbmux/usbmuxd-endpoint.ts'
 import type { DeviceTransport } from '@ipaforge/device'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const CONNECT_TIMEOUT_MS = 5000
 
@@ -22,7 +22,7 @@ const connectTo = (endpoint: UsbmuxdEndpoint): Socket =>
     : connect({ host: endpoint.host, port: endpoint.port })
 
 const unavailable = (endpoint: UsbmuxdEndpoint, cause: Error) =>
-  new IPAForgeError(ErrorCode.UsbmuxdUnavailable, {
+  new SignetError(ErrorCode.UsbmuxdUnavailable, {
     cause,
     data: { endpoint: describeEndpoint(endpoint), hint: usbmuxdHint() }
   })

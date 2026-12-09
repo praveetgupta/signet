@@ -16,7 +16,7 @@ import {
   toCertificates,
   toSubmittedCertificate
 } from '@apple/infrastructure/developer/parse.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const isIosCertificate = (certificate: DevelopmentCertificate): boolean =>
   certificate.platform === undefined ||
@@ -52,7 +52,7 @@ export const createCertificate = async (
       (submitted.id && certificate.id === submitted.id)
   )
   if (!listed?.content) {
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: 'new certificate not found in the list'
     })
   }
@@ -91,10 +91,10 @@ const reusable = (
 
 /** At the limit: lists who made each certificate and when it expires, so the user can choose what to revoke. */
 const certificateLimitError = (
-  cause: IPAForgeError,
+  cause: SignetError,
   listed: readonly DevelopmentCertificate[]
-): IPAForgeError =>
-  new IPAForgeError(ErrorCode.CertificateLimit, {
+): SignetError =>
+  new SignetError(ErrorCode.CertificateLimit, {
     cause,
     data: {
       certificates: listed.map((certificate) => ({
@@ -121,7 +121,7 @@ export const ensureCertificate = async (
     return await createCertificate(ctx, team, options.machineName)
   } catch (error) {
     if (
-      error instanceof IPAForgeError &&
+      error instanceof SignetError &&
       error.code === ErrorCode.CertificateLimit
     ) {
       throw certificateLimitError(error, listed)

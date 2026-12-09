@@ -21,7 +21,7 @@ import type {
   BrowseEvent,
   WifiAdvert
 } from '@device/infrastructure/mdns/types.ts'
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 
 /** An advert carries one tag per paired computer; more than this is not a real device's. */
 const MAX_AUTH_TAGS = 4
@@ -44,7 +44,7 @@ const hostIdFor = async (
   } catch (error) {
     ctx.deps.logger.debug('no pair record for a Wi-Fi match', {
       device: shortUdid(udid),
-      code: toIPAForgeError(error).code
+      code: toSignetError(error).code
     })
     return undefined
   }
@@ -149,7 +149,7 @@ export const watchNetworkDevices = async (
     }
     const match = found(event.advert, byCode).catch((error: unknown) =>
       logger.warn('a device on the network could not be matched', {
-        code: toIPAForgeError(error).code
+        code: toSignetError(error).code
       })
     )
     matching.add(match)

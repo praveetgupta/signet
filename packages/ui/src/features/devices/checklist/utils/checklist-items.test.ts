@@ -28,7 +28,7 @@ describe('checklistItems', () => {
     expect(stateOf(items, 'vpnOn')).toBe('reminder')
   })
 
-  it('turns what IPAForge sees not done into steps, and what only you see into ones to tick', () => {
+  it('turns what Signet sees not done into steps, and what only you see into ones to tick', () => {
     const items = checklistItems(
       facts({
         isLocked: true,

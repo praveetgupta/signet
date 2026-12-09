@@ -30,7 +30,7 @@ export type UiServices = {
   readonly links: LinkOpener
   /** Shown in copied diagnostics, in the sidebar and in What's new. */
   readonly appVersion: string
-  /** Updating IPAForge on launch: the main process's updater in the desktop app, idle (or scripted) elsewhere. */
+  /** Updating Signet on launch: the main process's updater in the desktop app, idle (or scripted) elsewhere. */
   readonly updates: UpdateSource
 }
 

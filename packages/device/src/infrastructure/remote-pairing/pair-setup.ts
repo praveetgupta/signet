@@ -38,7 +38,7 @@ import type {
 import {
   concatBytes,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -62,7 +62,7 @@ const TlvError = { Authentication: 2, Backoff: 3, MaxTries: 5 } as const
 const state = (value: number) => new Uint8Array([value])
 
 const failed = (message: string) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `remote pairing: ${message}`
   })
 
@@ -106,16 +106,16 @@ const peerOf = (info: Readonly<Record<string, unknown>>): PeerInfo => {
 
 /** A refusal while the code is checked, as the error the person typing it can act on. */
 const asCodeError = (error: unknown): unknown => {
-  if (!(error instanceof IPAForgeError)) return error
+  if (!(error instanceof SignetError)) return error
   if (error.code !== ErrorCode.PairingDenied) return error
   const { tlvError, retryDelay } = error.data as {
     tlvError?: number
     retryDelay?: number
   }
   if (tlvError === TlvError.Authentication)
-    return new IPAForgeError(ErrorCode.PairingCodeWrong, { cause: error })
+    return new SignetError(ErrorCode.PairingCodeWrong, { cause: error })
   if (tlvError === TlvError.Backoff || tlvError === TlvError.MaxTries)
-    return new IPAForgeError(ErrorCode.PairingBackoff, {
+    return new SignetError(ErrorCode.PairingBackoff, {
       cause: error,
       ...(retryDelay === undefined ? {} : { data: { seconds: retryDelay } })
     })
@@ -177,7 +177,7 @@ export const pairSetup = async (
     throw byCode ? asCodeError(error) : error
   })
   if (!srp.verify(requireTlv(m4, TlvType.Proof, 'SRP proof'))) {
-    if (byCode) throw new IPAForgeError(ErrorCode.PairingCodeWrong)
+    if (byCode) throw new SignetError(ErrorCode.PairingCodeWrong)
     throw failed("the device's SRP proof doesn't match")
   }
 
@@ -214,7 +214,7 @@ export const pairSetup = async (
       requireTlv(m6, TlvType.EncryptedData, 'identity')
     )
   } catch (error) {
-    if (error instanceof IPAForgeError) throw error
+    if (error instanceof SignetError) throw error
     throw failed("the device's identity doesn't open with the session key")
   }
   const device = decodeTlv8(sealed)

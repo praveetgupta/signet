@@ -480,7 +480,7 @@ Details:
   - other signers bundles AppleWWDRCAG3 and AppleIncRootCertificate .
   - **Order (verified 2026-10-15 with a real Apple Development certificate, codesign-83.100.6):** codesign
     DER-sorts the certificate SET like any `SET OF`. For a WWDR G3 leaf that gives G3, Apple Root CA, then
-    the leaf, effectively ordered by encoded length. Verifiers accept any order; IPAForge matches Apple.
+    the leaf, effectively ordered by encoded length. Verifiers accept any order; Signet matches Apple.
 - **No timestamp** (iOS does not need one) and no smimeCapabilities (zsign uses `CMS_NOSMIMECAP`,
   `zsign/openssl.cpp:440`).
 - **Byte-identity with codesign**: given the same signing time, RSA PKCS#1 v1.5 is deterministic,
@@ -744,7 +744,7 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
     `rewrittenTaskSchedulerIdentifiers`)
   - `NSExtension.NSExtensionFileProviderDocumentGroup` → the matching new app group (SideStore `prepare`)
 - **Optional**: remove `DTXcode`/`DTXcodeBuild`, and `UISupportedDevices` (zsign option).
-- **IPAForge**: `inspectIpa` applies the prefix rule to every `.appex` (`PlugIns/`, `Extensions/`,
+- **Signet**: `inspectIpa` applies the prefix rule to every `.appex` (`PlugIns/`, `Extensions/`,
   `Watch/*.app/PlugIns/`) and watch app before any Apple call; `planSideloadIdentity` derives
   `<orig>.<TEAMID>`, the nested IDs and `group.<newMainBundleID>` from the inspection.
 
@@ -771,11 +771,11 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
 - **App groups** (AltStore/SideStore app-group handling):
   - register `group.<newMainBundleID>`, enable the `APG3427HIY` feature, and assign it to every App ID
   - then download profiles (they then contain the group)
-  - SideStore/AltStore also put `ALTAppGroups` in Info.plist; IPAForge writes the app's rewritten list
+  - SideStore/AltStore also put `ALTAppGroups` in Info.plist; Signet writes the app's rewritten list
     into every extension and watch app too, even when they had no such key
   - code that hard-codes the old group ID will not work; that cannot be fixed by signing
-- **Keychain groups (IPAForge)**: when the profile grants a wildcard (`TEAMID.*`) and the executable's
-  original entitlements list concrete `keychain-access-groups`, IPAForge signs with those groups instead:
+- **Keychain groups (Signet)**: when the profile grants a wildcard (`TEAMID.*`) and the executable's
+  original entitlements list concrete `keychain-access-groups`, Signet signs with those groups instead:
   the old team prefix (from `com.apple.developer.team-identifier` or the `application-identifier`
   prefix) or a literal `$(AppIdentifierPrefix)` becomes `TEAMID.`, and only groups the profile's patterns
   allow are kept (dropped ones are logged). If none survive, the profile's value is used.

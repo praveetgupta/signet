@@ -23,7 +23,7 @@ import { useRun } from '@ui/hooks/use-run.ts'
 import { isRunActive } from '@ui/state/active-run/run-view.ts'
 
 /**
- * Apps: what IPAForge installed on the device in use, soonest to expire first, with Refresh (sign it again from its
+ * Apps: what Signet installed on the device in use, soonest to expire first, with Refresh (sign it again from its
  * kept IPA, keeping its data), Update (its source has a newer version) and Remove; the apps other tools installed
  * with the same Apple ID; and refreshing apps automatically.
  */

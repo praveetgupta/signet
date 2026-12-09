@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import type { DeviceView } from '@ui/features/devices/types.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
 
@@ -10,7 +10,7 @@ type UnavailableBodyProps = { view: DeviceView }
 export const UnavailableBody = ({ view }: UnavailableBodyProps) => {
   const { t } = useTranslation()
   const reason = view.error
-    ? t(errorTitleKey(toIPAForgeError(view.error).code))
+    ? t(errorTitleKey(toSignetError(view.error).code))
     : undefined
 
   return (

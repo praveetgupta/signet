@@ -35,7 +35,7 @@ const REMOTE_PATH = 'Documents/PairingFile_RemoteRP.plist'
 
 type Setup = {
   readonly bundleId?: string
-  /** The serial in IPAForge's mark; none: no mark. */
+  /** The serial in Signet's mark; none: no mark. */
   readonly signedWith?: string
   /** `ALTCertificateID` in its Info.plist. */
   readonly holds?: string
@@ -110,7 +110,7 @@ const harnessFor = ({
       ])
     },
     apple: {
-      existingCertificates: [{ serialNumber: VALID, machineName: 'IPAForge' }],
+      existingCertificates: [{ serialNumber: VALID, machineName: 'Signet' }],
       appIds: [SIDESTORE]
     }
   })
@@ -158,7 +158,7 @@ describe('checkSideStore, remote pairing (iOS 17.4 and later)', () => {
 })
 
 describe('checkSideStore', () => {
-  it('finds nothing to fix in a SideStore IPAForge installed, holding a valid certificate, paired here', async () => {
+  it('finds nothing to fix in a SideStore Signet installed, holding a valid certificate, paired here', async () => {
     const result = await check({
       signedWith: VALID,
       holds: VALID,

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "IPAForge"
+    "name": "Signet"
   },
   "shell": {
     "skipToContent": "Přeskočit na obsah",
@@ -66,7 +66,7 @@
     },
     "signInNeeded": {
       "title": "Tvé Apple ID potřebuje nové přihlášení",
-      "body": "Uložená relace pro {appleId} vypršela. Instalovat můžeš dál: IPAForge se zeptá na heslo, až na to dojde."
+      "body": "Uložená relace pro {appleId} vypršela. Instalovat můžeš dál: Signet se zeptá na heslo, až na to dojde."
     },
     "blocked": {
       "title": "Apple zablokoval {appleId} na zařízení {device}",
@@ -112,7 +112,7 @@
       "certificateNew": "Vytvoří se nový",
       "certificatesOnTeam": "{count, plural, =0 {V týmu zatím žádný} one {# v týmu} few {# v týmu} other {# v týmu}}",
       "team": "Tým",
-      "certificateNewWhy": "IPAForge v tomto týmu zatím nemá vlastní certifikát. {count, plural, =0 {} one {Ten, který tam už je, patří jinému nástroji, který si ponechává svůj soukromý klíč.} few {Ty # certifikáty, které tam už jsou, patří jiným nástrojům, které si ponechávají své soukromé klíče.} other {Těch # certifikátů, které tam už je, patří jiným nástrojům, které si ponechávají své soukromé klíče.}}"
+      "certificateNewWhy": "Signet v tomto týmu zatím nemá vlastní certifikát. {count, plural, =0 {} one {Ten, který tam už je, patří jinému nástroji, který si ponechává svůj soukromý klíč.} few {Ty # certifikáty, které tam už jsou, patří jiným nástrojům, které si ponechávají své soukromé klíče.} other {Těch # certifikátů, které tam už je, patří jiným nástrojům, které si ponechávají své soukromé klíče.}}"
     },
     "readiness": {
       "noDevice": "Nejdřív připoj zařízení.",
@@ -176,11 +176,11 @@
       },
       "wifi": {
         "title": "Toto zařízení je připojeno přes Wi-Fi",
-        "body": "Velké aplikace se kabelem instalují mnohem rychleji. Přes Wi-Fi je IPAForge pro úsporu času posílá komprimované."
+        "body": "Velké aplikace se kabelem instalují mnohem rychleji. Přes Wi-Fi je Signet pro úsporu času posílá komprimované."
       },
       "unsupportedPrompt": {
         "title": "Tento krok potřebuje odpověď",
-        "body": "IPAForge potřebuje odpověď na otázku, kterou tato verze neumí zobrazit. Zruš instalaci a aktualizuj IPAForge."
+        "body": "Signet potřebuje odpověď na otázku, kterou tato verze neumí zobrazit. Zruš instalaci a aktualizuj Signet."
       },
       "backToInstall": "Zpět na Instalaci",
       "report": {
@@ -261,15 +261,15 @@
     "language": {
       "title": "Jazyk",
       "system": "Systém ({language})",
-      "hint": "IPAForge se řídí jazykem systému, pokud tady nevybereš jiný.",
+      "hint": "Signet se řídí jazykem systému, pokud tady nevybereš jiný.",
       "draft": "koncept"
     },
     "anisette": {
       "title": "Servery Anisette",
-      "hint": "Přihlášení k Applu potřebuje server Anisette, který Applu říká, z jakého počítače se přihlašuješ. IPAForge si sám použije fungující; pokud chceš konkrétní server, vyber ho tady, nebo přidej vlastní.",
+      "hint": "Přihlášení k Applu potřebuje server Anisette, který Applu říká, z jakého počítače se přihlašuješ. Signet si sám použije fungující; pokud chceš konkrétní server, vyber ho tady, nebo přidej vlastní.",
       "add": "Přidat server",
       "loading": "Načítám servery…",
-      "modeLabel": "Jak IPAForge vybírá server",
+      "modeLabel": "Jak Signet vybírá server",
       "mode": {
         "automatic": "Automaticky",
         "chosen": "Vybrat server"
@@ -277,9 +277,9 @@
       "modeHint": {
         "automatic": "Zkouší servery v tomto pořadí a při selhání přejde na další.",
         "chosen": "Vždy používá {name}.",
-        "none": "Vyber server, který má IPAForge vždy používat."
+        "none": "Vyber server, který má Signet vždy používat."
       },
-      "noneChosen": "Zatím není vybrán žádný server: dokud žádný nevybereš, IPAForge dál vybírá sám.",
+      "noneChosen": "Zatím není vybrán žádný server: dokud žádný nevybereš, Signet dál vybírá sám.",
       "chosenDown": "{name} neodpovídá. Přihlášení nebude fungovat, dokud se nevrátí nebo dokud nevybereš jiný server či nepřepneš na Automaticky.",
       "count": "{count, plural, one {# server} few {# servery} other {# serverů}}",
       "sources": "{custom, plural, =0 {} one {# přidán tebou, } few {# přidány tebou, } other {# přidáno tebou, }}{list} ze seznamu SideStore, {backup} jako záloha ·",
@@ -368,7 +368,7 @@
     "device": {
       "locked": {
         "title": "Odemkni zařízení",
-        "body": "Zařízení je zamčené, takže s ním IPAForge nemůže komunikovat. Odemkni ho a nech odemčené, dokud instalace neskončí."
+        "body": "Zařízení je zamčené, takže s ním Signet nemůže komunikovat. Odemkni ho a nech odemčené, dokud instalace neskončí."
       },
       "developer_mode_off": {
         "title": "Vývojářský režim je vypnutý",
@@ -380,7 +380,7 @@
       },
       "usbmuxd_unavailable": {
         "title": "Podpora zařízení neběží",
-        "body": "IPAForge se nemůže připojit k systémové službě, která komunikuje s iPhony a iPady. Nainstaluj ji nebo ji spusť a zkus to znovu."
+        "body": "Signet se nemůže připojit k systémové službě, která komunikuje s iPhony a iPady. Nainstaluj ji nebo ji spusť a zkus to znovu."
       },
       "not_found": {
         "title": "Žádné zařízení nenalezeno",
@@ -404,11 +404,11 @@
       },
       "service_unavailable": {
         "title": "Služba zařízení se nespustila",
-        "body": "Zařízení odmítlo spustit službu, kterou IPAForge potřebuje. Odemkni ho, znovu připoj a zkus to znovu."
+        "body": "Zařízení odmítlo spustit službu, kterou Signet potřebuje. Odemkni ho, znovu připoj a zkus to znovu."
       },
       "protocol_error": {
         "title": "Neočekávaná odpověď ze zařízení",
-        "body": "Zařízení poslalo něco, čemu IPAForge nerozumí. Znovu ho připoj; pokud se to bude opakovat, aktualizuj IPAForge nebo to nahlas."
+        "body": "Zařízení poslalo něco, čemu Signet nerozumí. Znovu ho připoj; pokud se to bude opakovat, aktualizuj Signet nebo to nahlas."
       },
       "install_failed": {
         "title": "Instalace selhala",
@@ -447,12 +447,12 @@
         "body": "Použij cestu v adresáři Documents nebo Library aplikace, která končí na .plist nebo .mobiledevicepairing."
       },
       "local_network_denied": {
-        "title": "IPAForge nemůže hledat zařízení v tvé síti",
-        "body": "macOS IPAForge nepovolil hledat zařízení v místní síti, takže se nemůže připojit k iPhonům přes Wi-Fi. Zařízení na kabelu fungují dál."
+        "title": "Signet nemůže hledat zařízení v tvé síti",
+        "body": "macOS Signet nepovolil hledat zařízení v místní síti, takže se nemůže připojit k iPhonům přes Wi-Fi. Zařízení na kabelu fungují dál."
       },
       "tunnel_unavailable": {
         "title": "Tunel zařízení se neotevřel",
-        "body": "IPAForge nemohl otevřít zabezpečený tunel, který iOS 17.4 a novější nabízejí přes kabel. Zkontroluj, že na zařízení běží iOS 17.4 nebo novější, znovu ho připoj a zkus to znovu."
+        "body": "Signet nemohl otevřít zabezpečený tunel, který iOS 17.4 a novější nabízejí přes kabel. Zkontroluj, že na zařízení běží iOS 17.4 nebo novější, znovu ho připoj a zkus to znovu."
       },
       "pairing_code_wrong": {
         "title": "Kód nesouhlasí",
@@ -518,7 +518,7 @@
       },
       "two_factor_unsupported": {
         "title": "Tento způsob přihlášení není podporován",
-        "body": "Toto Apple ID používá způsob dvoufázového ověření, který IPAForge zatím neumí, například bezpečnostní klíč. Použij jiné Apple ID."
+        "body": "Toto Apple ID používá způsob dvoufázového ověření, který Signet zatím neumí, například bezpečnostní klíč. Použij jiné Apple ID."
       },
       "sms_unavailable": {
         "title": "Kódy textovou zprávou nejsou k dispozici",
@@ -530,7 +530,7 @@
       },
       "protocol_error": {
         "title": "Neočekávaná odpověď od Applu",
-        "body": "Apple poslal něco, čemu IPAForge nerozumí. Aktualizuj IPAForge, nebo to nahlas, pokud se to opakuje."
+        "body": "Apple poslal něco, čemu Signet nerozumí. Aktualizuj Signet, nebo to nahlas, pokud se to opakuje."
       },
       "session_expired": {
         "title": "Tvá relace vypršela",
@@ -538,7 +538,7 @@
       },
       "account_not_found": {
         "title": "Apple ID nenalezeno",
-        "body": "IPAForge nemá pro toto Apple ID uloženou relaci. Přihlas se znovu."
+        "body": "Signet nemá pro toto Apple ID uloženou relaci. Přihlas se znovu."
       },
       "not_eligible": {
         "title": "Toto Apple ID nelze použít pro vývoj",
@@ -566,7 +566,7 @@
       },
       "invalid_app_id_name": {
         "title": "Apple odmítl název App ID",
-        "body": "Apple nepřijal název, který IPAForge pro App ID zvolil. Aktualizuj IPAForge, nebo to nahlas."
+        "body": "Apple nepřijal název, který Signet pro App ID zvolil. Aktualizuj Signet, nebo to nahlas."
       },
       "certificate_not_revocable": {
         "title": "Tento certifikát se tady nedá odvolat",
@@ -596,11 +596,11 @@
     "catalog": {
       "source_gone": {
         "title": "Vydání už není dostupné",
-        "body": "Místo, odkud se tato aplikace stahovala, už neexistuje. Vyber jiný kanál, importuj IPA, nebo aktualizuj IPAForge."
+        "body": "Místo, odkud se tato aplikace stahovala, už neexistuje. Vyber jiný kanál, importuj IPA, nebo aktualizuj Signet."
       },
       "unavailable": {
         "title": "Seznam aplikací se nepodařilo načíst",
-        "body": "IPAForge nemohl stáhnout seznam aplikací. Zkontroluj síť a zkus to znovu."
+        "body": "Signet nemohl stáhnout seznam aplikací. Zkontroluj síť a zkus to znovu."
       },
       "download_failed": {
         "title": "Stahování selhalo",
@@ -612,7 +612,7 @@
       },
       "checksum_missing": {
         "title": "Stažení nelze ověřit",
-        "body": "Toto vydání nemá kontrolní součet, takže ho IPAForge nemůže ověřit. Vyber jiný kanál, nebo importuj IPA sám."
+        "body": "Toto vydání nemá kontrolní součet, takže ho Signet nemůže ověřit. Vyber jiný kanál, nebo importuj IPA sám."
       },
       "rate_limited": {
         "title": "Příliš mnoho požadavků na GitHub",
@@ -640,7 +640,7 @@
     "net": {
       "offline": {
         "title": "Jsi offline",
-        "body": "IPAForge se nemůže připojit k internetu. Zkontroluj připojení k síti a zkus to znovu."
+        "body": "Signet se nemůže připojit k internetu. Zkontroluj připojení k síti a zkus to znovu."
       }
     },
     "signer": {
@@ -674,15 +674,15 @@
       },
       "zip_slip": {
         "title": "IPA není bezpečné",
-        "body": "IPA se pokouší zapisovat soubory mimo vlastní složku, a proto ho IPAForge odmítl. Vyber jiné IPA."
+        "body": "IPA se pokouší zapisovat soubory mimo vlastní složku, a proto ho Signet odmítl. Vyber jiné IPA."
       },
       "invalid_certificate": {
         "title": "Certifikát je neplatný",
-        "body": "Podpisový certifikát nešlo použít. Odvolej ho, aby IPAForge mohl vytvořit nový, a zkus to znovu."
+        "body": "Podpisový certifikát nešlo použít. Odvolej ho, aby Signet mohl vytvořit nový, a zkus to znovu."
       },
       "unknown_issuer": {
         "title": "Neznámý vydavatel certifikátu",
-        "body": "IPAForge nepoznává, kdo certifikát vydal. Aktualizuj IPAForge a zkontroluj síť."
+        "body": "Signet nepoznává, kdo certifikát vydal. Aktualizuj Signet a zkontroluj síť."
       },
       "invalid_bundle": {
         "title": "Balíček aplikace je neplatný",
@@ -728,7 +728,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Certifikát nelze sdílet",
-        "body": "Tomuto certifikátu chybí data, která SideStore potřebuje k jeho otevření. Odvolej ho, aby IPAForge mohl vytvořit nový, a zkus to znovu."
+        "body": "Tomuto certifikátu chybí data, která SideStore potřebuje k jeho otevření. Odvolej ho, aby Signet mohl vytvořit nový, a zkus to znovu."
       },
       "team_required": {
         "title": "Vyber tým",
@@ -736,7 +736,7 @@
       },
       "kept_ipa_missing": {
         "title": "Tuto aplikaci tady nelze obnovit",
-        "body": "IPAForge ji na toto zařízení neinstaloval, nebo je její uložená kopie pryč. Přidej její .ipa v Předinstalaci a nainstaluj ji znovu."
+        "body": "Signet ji na toto zařízení neinstaloval, nebo je její uložená kopie pryč. Přidej její .ipa v Předinstalaci a nainstaluj ji znovu."
       },
       "wrong_app": {
         "title": "Tento odkaz vede na jinou aplikaci",
@@ -748,7 +748,7 @@
       },
       "pairing_app_not_found": {
         "title": "Tato aplikace není na zařízení",
-        "body": "Byla odebrána, nebo už ji IPAForge neinstaloval. Zavři Párovací soubory a otevři je znovu."
+        "body": "Byla odebrána, nebo už ji Signet neinstaloval. Zavři Párovací soubory a otevři je znovu."
       },
       "certificate_not_stored": {
         "title": "Na tomto počítači zatím není žádný certifikát",
@@ -758,15 +758,15 @@
     "rpc": {
       "invalid_message": {
         "title": "Chyba vnitřní komunikace",
-        "body": "Části IPAForge si navzájem nerozuměly. Aktualizuj IPAForge, nebo to nahlas."
+        "body": "Části Signet si navzájem nerozuměly. Aktualizuj Signet, nebo to nahlas."
       },
       "disconnected": {
         "title": "Spojení s enginem se ztratilo",
-        "body": "Engine IPAForge přestal odpovídat. Zkus to znovu a pokud se to opakuje, nahlas to."
+        "body": "Engine Signet přestal odpovídat. Zkus to znovu a pokud se to opakuje, nahlas to."
       },
       "timeout": {
         "title": "Engine neodpověděl",
-        "body": "Engine IPAForge odpovídal příliš dlouho. Zkus to znovu a pokud se to opakuje, nahlas to."
+        "body": "Engine Signet odpovídal příliš dlouho. Zkus to znovu a pokud se to opakuje, nahlas to."
       }
     },
     "internal": {
@@ -810,7 +810,7 @@
     "choose-another-ipa": "Vybrat jiné IPA",
     "choose-another-channel": "Vybrat jiný kanál",
     "import-ipa": "Importovat IPA",
-    "update-ipaforge": "Aktualizovat IPAForge",
+    "update-ipaforge": "Aktualizovat Signet",
     "report-issue": "Nahlásit problém",
     "or": "Nebo",
     "switchAccount": {
@@ -883,7 +883,7 @@
         "how": "Nastav na zařízení přístupový kód v Nastavení › Face ID a kód, a zkus to znovu."
       },
       "installDeviceSupport": {
-        "how": "Ve Windows nainstaluj z Microsoft Store aplikaci Apple Devices (nebo iTunes) a restartuj IPAForge."
+        "how": "Ve Windows nainstaluj z Microsoft Store aplikaci Apple Devices (nebo iTunes) a restartuj Signet."
       },
       "reinstallApp": {
         "how": "Smaž aplikaci ze zařízení a zkus to znovu."
@@ -901,7 +901,7 @@
         "button": "Otevřít servery Anisette"
       },
       "allowLocalNetwork": {
-        "how": "Otevři Nastavení systému › Soukromí a zabezpečení › Místní síť, zapni IPAForge a zkus to znovu. Nebo zařízení připoj kabelem."
+        "how": "Otevři Nastavení systému › Soukromí a zabezpečení › Místní síť, zapni Signet a zkus to znovu. Nebo zařízení připoj kabelem."
       }
     },
     "reportHint": "Otevře nový problém na GitHubu s vyplněnou diagnostikou. Nic se neodešle, dokud ho sám neodešleš.",
@@ -1010,7 +1010,7 @@
     "forget": {
       "action": "Zapomenout…",
       "title": "Zapomenout {name}?",
-      "body": "IPAForge odebere párování tohoto počítače. Aplikace, které už na něm jsou, zůstanou. Chceš-li ho použít znovu, spáruj ho znovu.",
+      "body": "Signet odebere párování tohoto počítače. Aplikace, které už na něm jsou, zůstanou. Chceš-li ho použít znovu, spáruj ho znovu.",
       "confirm": "Zapomenout"
     }
   },
@@ -1052,15 +1052,15 @@
     "suggested": "Doporučeno",
     "team": {
       "title": "Který tým má aplikaci podepsat?",
-      "body": "Toto Apple ID patří do více než jednoho týmu. IPAForge si tvůj výběr pro toto Apple ID pamatuje.",
+      "body": "Toto Apple ID patří do více než jednoho týmu. Signet si tvůj výběr pro toto Apple ID pamatuje.",
       "free": "Bezplatný: aplikace vyprší po 7 dnech, 3 aplikace na zařízení",
       "paid": "Placený: aplikace vydrží rok, bez limitu aplikací",
       "checking": "Používám tento tým…"
     },
     "revoke": {
       "title": "Odvolat certifikát?",
-      "body": "Tento tým už má maximální počet vývojářských certifikátů, takže IPAForge musí jeden odvolat, aby mohl vytvořit vlastní. Aplikace podepsané odvolaným se přestanou obnovovat.",
-      "ipaforge": "Vytvořil IPAForge na jiném počítači",
+      "body": "Tento tým už má maximální počet vývojářských certifikátů, takže Signet musí jeden odvolat, aby mohl vytvořit vlastní. Aplikace podepsané odvolaným se přestanou obnovovat.",
+      "ipaforge": "Vytvořil Signet na jiném počítači",
       "sidestore": "Vytvořil SideStore",
       "machine": "Vytvořeno na „{machine}“ (obvykle Xcode)",
       "unknown": "Vytvořil neznámý nástroj",
@@ -1102,7 +1102,7 @@
   },
   "signIn": {
     "title": "Přidat Apple ID",
-    "body": "IPAForge jím podepisuje aplikace. Tvé heslo jde jen k Applu.",
+    "body": "Signet jím podepisuje aplikace. Tvé heslo jde jen k Applu.",
     "appleId": "Apple ID",
     "password": "Heslo",
     "submit": "Přihlásit se",
@@ -1113,20 +1113,20 @@
       "close": "Hotovo"
     },
     "rememberPassword": "Uložit mé heslo do systémové klíčenky",
-    "rememberPasswordHint": "Umožní IPAForge přihlásit se znovu samo, když relace vyprší.",
+    "rememberPasswordHint": "Umožní Signet přihlásit se znovu samo, když relace vyprší.",
     "resuming": {
       "title": "Přihlašuji se znovu",
-      "body": "Přihlašuji se k {appleId} pomocí toho, co IPAForge uložil…",
+      "body": "Přihlašuji se k {appleId} pomocí toho, co Signet uložil…",
       "cancel": "Zrušit"
     }
   },
   "accounts": {
-    "description": "Apple ID, kterými IPAForge podepisuje aplikace. To, které se používá, je vidět v horní liště.",
+    "description": "Apple ID, kterými Signet podepisuje aplikace. To, které se používá, je vidět v horní liště.",
     "list": "Uložená Apple ID",
     "empty": "Zatím žádné Apple ID. Přidej jedno, abys mohl nainstalovat SideStore.",
     "notSaved": {
       "title": "Apple ID se neukládají",
-      "body": "IPAForge nemůže použít systémovou klíčenku (přístup mohl být odepřen), takže tvá Apple ID zůstanou jen do ukončení. Chceš-li je uložit, otevři IPAForge znovu a na výzvu povol přístup ke klíčence."
+      "body": "Signet nemůže použít systémovou klíčenku (přístup mohl být odepřen), takže tvá Apple ID zůstanou jen do ukončení. Chceš-li je uložit, otevři Signet znovu a na výzvu povol přístup ke klíčence."
     },
     "freeTeam": "{name} (bezplatný)",
     "withState": "{line} · {state}",
@@ -1143,13 +1143,13 @@
     "signOut": {
       "action": "Odhlásit se",
       "title": "Odhlásit se z {appleId}?",
-      "forgets": "IPAForge zapomene toto Apple ID, jeho relaci i uložené heslo.",
+      "forgets": "Signet zapomene toto Apple ID, jeho relaci i uložené heslo.",
       "keeps": "Jeho podpisové certifikáty zůstanou na tomto počítači, takže je další přihlášení znovu použije. Už nainstalované aplikace fungují, dokud nevyprší.",
       "confirm": "Odhlásit se"
     }
   },
   "apps": {
-    "description": "Aplikace, které IPAForge nainstaloval na toto zařízení. Obnovení podepíše aplikaci znovu před vypršením a zachová její data.",
+    "description": "Aplikace, které Signet nainstaloval na toto zařízení. Obnovení podepíše aplikaci znovu před vypršením a zachová její data.",
     "refreshAll": "{count, plural, =0 {Obnovit vše} other {Obnovit vše (#)}}",
     "updateAll": "{count, plural, other {Aktualizovat vše (#)}}",
     "refresh": "Obnovit",
@@ -1158,7 +1158,7 @@
     "removeApp": "Odebrat {name}",
     "updateTo": "Aktualizace: {version}",
     "from": "Z {source}",
-    "needsIpa": "Nainstalováno IPAForge z .ipa na jiném počítači. Přidej toto .ipa jednou v Předinstalaci, abys ho tady mohl obnovovat.",
+    "needsIpa": "Nainstalováno Signet z .ipa na jiném počítači. Přidej toto .ipa jednou v Předinstalaci, abys ho tady mohl obnovovat.",
     "thisDevice": "toto zařízení",
     "badge": "{count, plural, one {# aplikace k brzkému obnovení} few {# aplikace k brzkému obnovení} other {# aplikací k brzkému obnovení}}",
     "expiry": {
@@ -1199,22 +1199,22 @@
       "autoOff": "Vypnuto"
     },
     "list": {
-      "title": "Nainstalováno IPAForge",
+      "title": "Nainstalováno Signet",
       "count": "{count, plural, one {# aplikace · nejdřív ty nejbližší} few {# aplikace · nejdřív ty nejbližší} other {# aplikací · nejdřív ty nejbližší}}",
       "empty": "Zatím žádné aplikace. Nainstaluj SideStore nebo předinstaluj aplikace a objeví se tady."
     },
     "others": {
-      "title": "Zatím neudržováno IPAForge",
-      "hint": "Nainstalováno před touto verzí IPAForge nebo jiným nástrojem",
-      "found": "Nalezeno v {source}. Obnovení ji odtud nainstaluje se zachováním dat a IPAForge ji pak udržuje obnovenou.",
-      "foundMany": "Nalezeno v {source} a {count, plural, one {# dalším zdroji} few {# dalších zdrojích} other {# dalších zdrojích}}. Obnovení ji nainstaluje ze zdroje vybraného níže se zachováním dat a IPAForge ji pak udržuje obnovenou.",
+      "title": "Zatím neudržováno Signet",
+      "hint": "Nainstalováno před touto verzí Signet nebo jiným nástrojem",
+      "found": "Nalezeno v {source}. Obnovení ji odtud nainstaluje se zachováním dat a Signet ji pak udržuje obnovenou.",
+      "foundMany": "Nalezeno v {source} a {count, plural, one {# dalším zdroji} few {# dalších zdrojích} other {# dalších zdrojích}}. Obnovení ji nainstaluje ze zdroje vybraného níže se zachováním dat a Signet ji pak udržuje obnovenou.",
       "pickSource": "Nainstalovat z",
       "choice": "{source} · {version}",
-      "how": "Přidej její .ipa jednou v Předinstalaci a IPAForge ji pak udržuje obnovenou."
+      "how": "Přidej její .ipa jednou v Předinstalaci a Signet ji pak udržuje obnovenou."
     },
     "auto": {
       "title": "Obnovovat aplikace automaticky",
-      "body": "Dokud je IPAForge otevřený a zařízení připojené, aplikace se před vypršením obnovují samy.",
+      "body": "Dokud je Signet otevřený a zařízení připojené, aplikace se před vypršením obnovují samy.",
       "toggle": "Obnovovat automaticky",
       "when": "Obnovit, když aplikaci zbývá",
       "days": "{count, plural, one {# den} few {# dny} other {# dní}}"
@@ -1228,7 +1228,7 @@
       "title": "Párovací soubory",
       "hint": "Párovací soubor umožňuje aplikaci sama se připojit k tvému zařízení, aby obnovovala a instalovala aplikace. Kdo ho má, může zařízení používat, proto ho dávej vlastním aplikacím, jen když to jejich návod žádá.",
       "reading": "Čtu párovací soubory…",
-      "empty": "Na tomto zařízení nejsou žádné párovací aplikace ani aplikace nainstalované IPAForge.",
+      "empty": "Na tomto zařízení nejsou žádné párovací aplikace ani aplikace nainstalované Signet.",
       "classic": {
         "thisComputer": "Párování: tohoto počítače",
         "otherComputer": "Párování: jiného počítače",
@@ -1257,14 +1257,14 @@
       "newRemote": "Nové vzdálené párování",
       "done": "Hotovo",
       "addTitle": "Přidat párovací soubor do {name}",
-      "addBody": "IPAForge zapíše párovací soubor tohoto počítače do složky aplikace na tvém zařízení. Kdo ho má, může zařízení používat: přidej ho jen aplikacím, kterým důvěřuješ.",
+      "addBody": "Signet zapíše párovací soubor tohoto počítače do složky aplikace na tvém zařízení. Kdo ho má, může zařízení používat: přidej ho jen aplikacím, kterým důvěřuješ.",
       "pathLabel": "Cesta uvnitř aplikace",
-      "pathHint": "Z návodu aplikace; obvykle v Documents. IPAForge si ji pro tuto aplikaci pamatuje.",
+      "pathHint": "Z návodu aplikace; obvykle v Documents. Signet si ji pro tuto aplikaci pamatuje.",
       "pathInvalid": "Použij cestu v Documents nebo Library, která končí na .plist nebo .mobiledevicepairing.",
       "removeTitle": "Odebrat párovací soubor aplikace {name}?",
       "removeBody": "Aplikace se pak už nemůže sama připojit k tvému zařízení (obnovování, instalace), dokud se párovací soubor znovu neumístí.",
       "newRemoteTitle": "Vytvořit nové vzdálené párování?",
-      "newRemoteBody": "IPAForge vytvoří s tvým zařízením nové vzdálené párování a umístí ho do SideStore. Zařízení se může zeptat, zda tomuto počítači důvěřovat. Staré vzdálené párování přestane fungovat.",
+      "newRemoteBody": "Signet vytvoří s tvým zařízením nové vzdálené párování a umístí ho do SideStore. Zařízení se může zeptat, zda tomuto počítači důvěřovat. Staré vzdálené párování přestane fungovat.",
       "newRemoteConfirm": "Vytvořit nové",
       "newRemoteWaiting": "Pokud se zařízení zeptá, klepni na Důvěřovat a zadej jeho přístupový kód.",
       "tag": "Žádný párovací soubor",
@@ -1274,7 +1274,7 @@
   },
   "logs": {
     "title": "Záznamy",
-    "lede": "Co IPAForge dělal, řádek po řádku. Otevřeš je odkudkoli pomocí",
+    "lede": "Co Signet dělal, řádek po řádku. Otevřeš je odkudkoli pomocí",
     "shortcut": {
       "control": "Ctrl+",
       "command": "⌘",
@@ -1343,7 +1343,7 @@
     "empty": {
       "none": {
         "title": "Zatím nic nezaznamenáno",
-        "body": "Řádky se tady objevují, jak IPAForge pracuje: připojení zařízení, přihlášení, instalace."
+        "body": "Řádky se tady objevují, jak Signet pracuje: připojení zařízení, přihlášení, instalace."
       },
       "noMatch": {
         "title": "Žádné řádky neodpovídají",
@@ -1427,7 +1427,7 @@
       "from": "Z",
       "builtin": "Vestavěný · důvěryhodný",
       "added": "Zdroj, který jsi přidal",
-      "untrusted": "Ze zdroje, který jsi přidal: IPAForge jeho aplikace nekontroluje.",
+      "untrusted": "Ze zdroje, který jsi přidal: Signet jeho aplikace nekontroluje.",
       "add": "Přidat do seznamu",
       "inList": "V seznamu",
       "close": "Zavřít",
@@ -1435,13 +1435,13 @@
       "noReleases": "Jeho vydání se teď nedají přečíst. Zkontroluj připojení a otevři ho znovu."
     },
     "sources": {
-      "description": "Odkud Procházení aplikací bere aplikace. Vestavěné zdroje spravuje IPAForge; další přidej podle jejich odkazu (formát AltStore).",
+      "description": "Odkud Procházení aplikací bere aplikace. Vestavěné zdroje spravuje Signet; další přidej podle jejich odkazu (formát AltStore).",
       "add": "Přidat zdroj…",
       "refreshAll": "Obnovit vše",
       "list": "Zdroje",
       "builtin": "Vestavěný · důvěryhodný",
       "added": "Přidáno tebou",
-      "catalogName": "Katalog IPAForge",
+      "catalogName": "Katalog Signet",
       "apps": "{count, plural, one {# aplikace} few {# aplikace} other {# aplikací}}",
       "updated": "aktualizováno {when}",
       "notRead": "Zatím nepřečteno",
@@ -1454,7 +1454,7 @@
       "remove": "Odebrat {name}",
       "on": "Zapnuto",
       "off": "Vypnuto",
-      "note": "IPAForge nekontroluje aplikace ve zdrojích, které přidáš. Přidávej jen zdroje, kterým důvěřuješ.",
+      "note": "Signet nekontroluje aplikace ve zdrojích, které přidáš. Přidávej jen zdroje, kterým důvěřuješ.",
       "refreshOne": "Obnovit",
       "removeOne": "Odebrat"
     },
@@ -1466,12 +1466,12 @@
       "check": "Zkontrolovat",
       "checking": "Kontroluji zdroj…",
       "notLink": "Zadej odkaz, který začíná https://",
-      "notHttps": "Použij odkaz s https://: IPAForge čte zdroje jen přes zabezpečené spojení.",
+      "notHttps": "Použij odkaz s https://: Signet čte zdroje jen přes zabezpečené spojení.",
       "previewTitle": "Přidat tento zdroj?",
       "includes": "{count, plural, one {# aplikace, mimo jiné:} few {# aplikace, mimo jiné:} other {# aplikací, mimo jiné:}}",
       "skipped": "{count, plural, one {# další vynechána: její stažení není .ipa.} few {# další vynechány: jejich stažení není .ipa.} other {# dalších vynecháno: jejich stažení není .ipa.}}",
       "warningTitle": "Přidávej jen zdroje, kterým důvěřuješ",
-      "warningBody": "IPAForge nekontroluje aplikace ve zdrojích, které přidáš. Každá aplikace se před instalací stejně kontroluje.",
+      "warningBody": "Signet nekontroluje aplikace ve zdrojích, které přidáš. Každá aplikace se před instalací stejně kontroluje.",
       "back": "Zpět",
       "confirm": "Přidat zdroj"
     },
@@ -1503,7 +1503,7 @@
     },
     "problem": {
       "notIpa": "Nainstalovat lze jen soubory .ipa.",
-      "unreadable": "IPAForge tento soubor nemůže přečíst. Přidej ho místo toho přes Vybrat soubory….",
+      "unreadable": "Signet tento soubor nemůže přečíst. Přidej ho místo toho přes Vybrat soubory….",
       "needsIos": "Vyžaduje iOS {needs}; toto zařízení má iOS {has}."
     },
     "summary": {
@@ -1523,7 +1523,7 @@
     },
     "link": {
       "title": "Přidat z odkazu",
-      "body": "Přímý odkaz na soubor .ipa. IPAForge ho stáhne a pak zkontroluje jako každou jinou aplikaci.",
+      "body": "Přímý odkaz na soubor .ipa. Signet ho stáhne a pak zkontroluje jako každou jinou aplikaci.",
       "label": "Odkaz",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Přidat",
@@ -1548,7 +1548,7 @@
       "refresh": {
         "profile": "Jen nový profil, nic se neinstaluje znovu",
         "certificate": "Nainstalováno znovu: certifikát, který ji podepsal, už není platný",
-        "unmarked": "Nainstalováno znovu: IPAForge nepozná, který certifikát ji podepsal",
+        "unmarked": "Nainstalováno znovu: Signet nepozná, který certifikát ji podepsal",
         "appId": "Nainstalováno znovu: Apple odebral její App ID po vypršení",
         "sidestore": "Nainstalováno znovu se zachováním dat, takže nové datum ukazuje i samotný SideStore"
       },
@@ -1568,7 +1568,7 @@
   },
   "repair": {
     "title": "Opravit SideStore",
-    "description": "IPAForge zkontroluje SideStore na zařízení {device} a opraví to, co mu brání obnovovat tvé aplikace samo.",
+    "description": "Signet zkontroluje SideStore na zařízení {device} a opraví to, co mu brání obnovovat tvé aplikace samo.",
     "checkAgain": "Zkontrolovat znovu",
     "checking": "Kontroluji SideStore…",
     "checks": "Kontroly",
@@ -1619,7 +1619,7 @@
       "ok": "Stále platný na straně Applu.",
       "revoked": "Byl odvolán nebo vypršel. SideStore se při dalším spuštění přestane otevírat.",
       "revokedTag": "Odvolán",
-      "unknown": "Nainstalováno jiným nástrojem, takže IPAForge nevidí, který certifikát ho podepsal. Oprava ho může nainstalovat znovu pro jistotu."
+      "unknown": "Nainstalováno jiným nástrojem, takže Signet nevidí, který certifikát ho podepsal. Oprava ho může nainstalovat znovu pro jistotu."
     },
     "own": {
       "title": "SideStore umí podepisovat aplikace sám",
@@ -1638,7 +1638,7 @@
       "otherTag": "Jiný počítač"
     },
     "manual": {
-      "title": "Na tvém iPhonu · IPAForge to nemůže zkontrolovat",
+      "title": "Na tvém iPhonu · Signet to nemůže zkontrolovat",
       "tag": "Zkontroluj sám",
       "vpn": {
         "title": "VPN SideStore je při obnovování zapnutá",
@@ -1652,7 +1652,7 @@
     "plan": {
       "title": "Oprava provede",
       "reinstall": "Nainstaluje SideStore znovu",
-      "reinstallBody": "Z katalogu IPAForge, podepsaný platným certifikátem, který se také vloží dovnitř. Jeho data a tvé aplikace zůstanou.",
+      "reinstallBody": "Z katalogu Signet, podepsaný platným certifikátem, který se také vloží dovnitř. Jeho data a tvé aplikace zůstanou.",
       "profile": "Dá SideStore nový profil",
       "profileBody": "Nic se neinstaluje znovu.",
       "pairing": "Umístí párovací soubor tohoto počítače",
@@ -1696,7 +1696,7 @@
       "missingTag": "Chybí",
       "rejected": "{device} ho už nepřijímá (jeho důvěra byla obnovena). Umístění párovacího souboru tohoto počítače vytvoří nové.",
       "rejectedTag": "Nepřijato",
-      "other": "Patří jinému počítači, takže ho IPAForge nemůže zkontrolovat. Umístění párovacího souboru tohoto počítače ho nahradí.",
+      "other": "Patří jinému počítači, takže ho Signet nemůže zkontrolovat. Umístění párovacího souboru tohoto počítače ho nahradí.",
       "otherTag": "Jiný počítač",
       "notNeeded": "Není potřeba pod iOS 17.4.",
       "notNeededTag": "Není potřeba"
@@ -1709,7 +1709,7 @@
     "sourceTitle": "Přidat {name} do SideStore",
     "sourceBody": "SideStore zobrazí také jeho aplikace a udržuje je na iPhonu aktuální. SideStore taky nekontroluje aplikace ve zdroji: přidávej jen zdroje, kterým důvěřuješ.",
     "installTitle": "Nainstalovat {name} přes SideStore",
-    "installBody": "SideStore stáhne {name} {version}, podepíše ji tvým Apple ID a sám ji nainstaluje na iPhone. U bezplatného Apple ID se počítá do 3 aplikací. V Aplikacích se objeví, jakmile ji IPAForge obnoví.",
+    "installBody": "SideStore stáhne {name} {version}, podepíše ji tvým Apple ID a sám ji nainstaluje na iPhone. U bezplatného Apple ID se počítá do 3 aplikací. V Aplikacích se objeví, jakmile ji Signet obnoví.",
     "qrLabel": "QR kód odkazu níže",
     "steps": {
       "camera": "Otevři na zařízení {device} Fotoaparát a zaměř ho na kód.",
@@ -1753,7 +1753,7 @@
       "title": "Odemkni ho",
       "locked": "Zamčeno",
       "unlocked": "Odemčeno",
-      "how": "Nech ho odemčené, dokud IPAForge instaluje."
+      "how": "Nech ho odemčené, dokud Signet instaluje."
     },
     "trust": {
       "title": "Důvěřuj tomuto počítači",
@@ -1810,20 +1810,20 @@
   },
   "updates": {
     "screen": {
-      "label": "Aktualizace IPAForge"
+      "label": "Aktualizace Signet"
     },
     "checking": {
       "title": "Hledám aktualizace…"
     },
     "downloading": {
-      "title": "Aktualizuji IPAForge",
-      "body": "Vyšla verze {version}. Nyní se stáhne a nainstaluje, pak se IPAForge sám znovu otevře.",
+      "title": "Aktualizuji Signet",
+      "body": "Vyšla verze {version}. Nyní se stáhne a nainstaluje, pak se Signet sám znovu otevře.",
       "starting": "Spouštím stahování…",
       "percent": "{fraction, number, percent}"
     },
     "installing": {
       "title": "Instaluji {version}…",
-      "body": "IPAForge se za chvíli znovu otevře."
+      "body": "Signet se za chvíli znovu otevře."
     },
     "failed": {
       "title": "Aktualizace nebyla dokončena",
@@ -1833,15 +1833,15 @@
       "skip": "Zatím použít tuto verzi"
     },
     "manual": {
-      "title": "Vyšel IPAForge {version}",
+      "title": "Vyšel Signet {version}",
       "body": "Tato kopie byla nainstalována z {package, select, msi {instalátoru .msi} deb {balíčku .deb} rpm {balíčku .rpm} other {balíčku}}, který se neumí sám aktualizovat. Stáhni novou verzi a nainstaluj ji přes tuto: tvá Apple ID, aplikace a nastavení zůstanou.",
       "download": "Stáhnout {version}",
       "later": "Později"
     },
     "nativeBuild": {
       "title": "Toto je sestavení pro Intel",
-      "body": "Tvůj Mac má procesor Apple silicon, takže tato kopie IPAForge běží přes Rosettu a vše je pomalejší. Stáhni sestavení pro Apple silicon a nainstaluj ho přes toto; tvá Apple ID, zařízení a aplikace zůstanou.",
-      "file": "IPAForge-…-mac-arm64.dmg",
+      "body": "Tvůj Mac má procesor Apple silicon, takže tato kopie Signet běží přes Rosettu a vše je pomalejší. Stáhni sestavení pro Apple silicon a nainstaluj ho přes toto; tvá Apple ID, zařízení a aplikace zůstanou.",
+      "file": "Signet-…-mac-arm64.dmg",
       "later": "Později",
       "download": "Stáhnout pro Apple silicon"
     }
@@ -1857,13 +1857,13 @@
       "removed": "Odstraněno"
     },
     "dialog": {
-      "title": "Co je nového v IPAForge",
+      "title": "Co je nového v Signet",
       "everyVersion": "Každá verze",
       "close": "Rozumím"
     },
     "page": {
       "title": "Co je nového",
-      "lede": "Vše, co se v IPAForge změnilo, od nejnovějšího.",
+      "lede": "Vše, co se v Signet změnilo, od nejnovějšího.",
       "current": "Tato verze",
       "release": "Vydání na GitHubu"
     }
@@ -1897,8 +1897,8 @@
       "usedFree": "Využito {count} z {max} (bezplatné týmy mohou mít {max})",
       "usedPaid": "{count, plural, one {# certifikát} few {# certifikáty} other {# certifikátů}}",
       "maker": {
-        "thisComputer": "IPAForge na tomto počítači",
-        "ipaforge": "IPAForge na jiném počítači",
+        "thisComputer": "Signet na tomto počítači",
+        "ipaforge": "Signet na jiném počítači",
         "sidestore": "SideStore",
         "machine": "„{machine}“ (obvykle Xcode)",
         "unknown": "Neznámý nástroj"
@@ -1908,7 +1908,7 @@
       "signsNothing": "Na zařízení {device} nic nepodepisuje",
       "revoke": "Odvolat",
       "revokeOne": "Odvolat {name}",
-      "empty": "Tým zatím nemá žádné certifikáty. IPAForge jeden vytvoří při první instalaci.",
+      "empty": "Tým zatím nemá žádné certifikáty. Signet jeden vytvoří při první instalaci.",
       "import": "Importovat .p12…",
       "export": "Exportovat .p12"
     },
@@ -1917,7 +1917,7 @@
       "apps": "Tyto se přestanou na zařízení {device} otevírat, dokud nebudou podepsány znovu (udělá to Obnovit v Aplikacích):",
       "none": "Na zařízení {device} jím není nic podepsáno.",
       "noDevice": "Připoj své zařízení, abys viděl, které jeho aplikace tento certifikát podepisuje.",
-      "thisComputer": "IPAForge vytvoří nový při další instalaci nebo obnovení.",
+      "thisComputer": "Signet vytvoří nový při další instalaci nebo obnovení.",
       "sidestore": "SideStore ho vytvořil, aby se obnovoval sám: nový vytvoří při dalším přihlášení tam.",
       "machine": "Xcode na tom počítači vytvoří nový při dalším podepisování.",
       "exportedToo": "Přestane fungovat i .p12 z něj exportovaný."
@@ -1954,7 +1954,7 @@
       "body": "{count, plural, one {Odebere se ze zařízení {device}. Žádná tamní aplikace ho nepotřebuje.} few {Odeberou se ze zařízení {device}. Žádná tamní aplikace je nepotřebuje.} other {Odebere se jich ze zařízení {device}. Žádná tamní aplikace je nepotřebuje.}}"
     },
     "groups": {
-      "hint": "Aplikace ve stejné skupině sdílejí soubory (například SideStore a jeho widget). IPAForge je vytváří, když je aplikace potřebuje.",
+      "hint": "Aplikace ve stejné skupině sdílejí soubory (například SideStore a jeho widget). Signet je vytváří, když je aplikace potřebuje.",
       "empty": "Tým zatím nemá žádné skupiny aplikací."
     },
     "devices": {
@@ -1963,7 +1963,7 @@
       "used": "{count} z {max} za tento rok",
       "connected": "Připojeno",
       "unnamed": "Nepojmenované zařízení",
-      "empty": "Zatím nejsou zaregistrována žádná zařízení. IPAForge zaregistruje tvé při první instalaci."
+      "empty": "Zatím nejsou zaregistrována žádná zařízení. Signet zaregistruje tvé při první instalaci."
     },
     "exportDialog": {
       "title": "Exportovat certifikát tohoto počítače",
@@ -1976,7 +1976,7 @@
     },
     "importDialog": {
       "title": "Importovat certifikát",
-      "body": "Soubor .p12 z jiného počítače nebo SideStore. IPAForge ověří, že ho Apple pro tento tým stále uvádí, a pak jím tady podepisuje: žádný nový certifikát, žádné využité místo.",
+      "body": "Soubor .p12 z jiného počítače nebo SideStore. Signet ověří, že ho Apple pro tento tým stále uvádí, a pak jím tady podepisuje: žádný nový certifikát, žádné využité místo.",
       "noFile": "Nevybrán žádný soubor",
       "choose": "Vybrat…",
       "password": "Jeho heslo",
@@ -2005,7 +2005,7 @@
     "copy": "Kopírovat",
     "copied": "Zkopírováno",
     "welcome": {
-      "title": "Vítej v IPAForge",
+      "title": "Vítej v Signet",
       "lead": "Pár kroků připraví tvůj počítač, iPhone a Apple ID, a pak můžeš nainstalovat SideStore. Nejdřív si vyber jazyk.",
       "needTitle": "Co budeš potřebovat",
       "needDevice": "iPhone nebo iPad s iOS 15 nebo novějším a jeho kabel USB",
@@ -2016,7 +2016,7 @@
     },
     "computer": {
       "title": "Tento počítač",
-      "lead": "IPAForge zkontroluje, že se tento počítač může přihlásit k Applu: servery Applu, hodiny a server Anisette. Pokud nemůže komunikovat s iPhony, řekne také, jak to opravit.",
+      "lead": "Signet zkontroluje, že se tento počítač může přihlásit k Applu: servery Applu, hodiny a server Anisette. Pokud nemůže komunikovat s iPhony, řekne také, jak to opravit.",
       "failed": "Kontroly neproběhly. Zkontroluj znovu, nebo tento krok přeskoč.",
       "service": {
         "title": "Služba připojení iPhonu",
@@ -2028,7 +2028,7 @@
       "apple": {
         "title": "Servery Applu",
         "ok": "Dostupné.",
-        "fix": "IPAForge se nemůže spojit s Applem. Zkontroluj připojení k internetu, VPN nebo firewall."
+        "fix": "Signet se nemůže spojit s Applem. Zkontroluj připojení k internetu, VPN nebo firewall."
       },
       "clock": {
         "title": "Hodiny",
@@ -2050,7 +2050,7 @@
     "appleid": {
       "title": "Tvé Apple ID",
       "lead": "Apple podepisuje aplikace, které instaluješ, tvým Apple ID. Tvé heslo jde jen k Applu a zůstává v klíčence tohoto počítače.",
-      "freeNote": "Bezplatné Apple ID stačí: jeho aplikace vydrží 7 dní a IPAForge je umí obnovovat. Placený vývojářský účet vydrží rok.",
+      "freeNote": "Bezplatné Apple ID stačí: jeho aplikace vydrží 7 dní a Signet je umí obnovovat. Placený vývojářský účet vydrží rok.",
       "signIn": "Přihlásit se Apple ID",
       "signedIn": "Přihlášeno.",
       "team": "Tým, který podepisuje aplikace",
@@ -2059,13 +2059,13 @@
     },
     "banner": {
       "label": "Průvodce nastavením",
-      "text": "Dokonči nastavení IPAForge: hotovo {done} z {total} kroků.",
+      "text": "Dokonči nastavení Signet: hotovo {done} z {total} kroků.",
       "continue": "Pokračovat v průvodci",
       "notNow": "Teď ne"
     },
     "install": {
       "title": "Nainstalovat SideStore",
-      "lead": "SideStore obnovuje tvé aplikace na iPhonu sám a instaluje další. IPAForge mu dá párovací soubor a certifikát, které potřebuje.",
+      "lead": "SideStore obnovuje tvé aplikace na iPhonu sám a instaluje další. Signet mu dá párovací soubor a certifikát, které potřebuje.",
       "notNow": "Teď ne"
     },
     "onphone": {
@@ -2074,7 +2074,7 @@
     },
     "around": {
       "title": "Máš hotovo",
-      "lead": "Tady je, kde co najdeš. Dokud je IPAForge otevřený, obnovuje tvé aplikace před vypršením.",
+      "lead": "Tady je, kde co najdeš. Dokud je Signet otevřený, obnovuje tvé aplikace před vypršením.",
       "again": "Tohoto průvodce můžeš kdykoli spustit znovu v Nastavení.",
       "showMe": "Ukaž mi to tu",
       "apps": {
@@ -2125,7 +2125,7 @@
     },
     "apps": {
       "title": "Aplikace",
-      "text": "Kdy která aplikace vyprší, s Obnovit a Aktualizovat. IPAForge je obnovuje sám, dokud je otevřený. Jsou tu i párovací soubory."
+      "text": "Kdy která aplikace vyprší, s Obnovit a Aktualizovat. Signet je obnovuje sám, dokud je otevřený. Jsou tu i párovací soubory."
     },
     "devices": {
       "title": "Zařízení",
@@ -2137,11 +2137,11 @@
     },
     "pickers": {
       "title": "Zařízení a Apple ID",
-      "text": "Kdykoli tady přepni iPhone nebo Apple ID, které IPAForge používá."
+      "text": "Kdykoli tady přepni iPhone nebo Apple ID, které Signet používá."
     },
     "logs": {
       "title": "Záznamy",
-      "text": "Každý krok, který IPAForge udělal. Připoj je k hlášení chyby (⌘L / Ctrl+L)."
+      "text": "Každý krok, který Signet udělal. Připoj je k hlášení chyby (⌘L / Ctrl+L)."
     },
     "settings": {
       "title": "Nastavení",
@@ -2181,8 +2181,8 @@
       "screen": "Nech obrazovku párování otevřenou: zařízení lze najít, jen když se zobrazuje.",
       "network": "Stejná Wi-Fi jako tento počítač: ne hostující síť a na žádné straně VPN.",
       "ipv6": "V routeru zapnuté IPv6 (Apple ho pro párování potřebuje).",
-      "macos": "macOS: Nastavení systému → Soukromí a zabezpečení → Místní síť → IPAForge zapnutý.",
-      "windows": "Windows: povol IPAForge v soukromých sítích, když se firewall zeptá."
+      "macos": "macOS: Nastavení systému → Soukromí a zabezpečení → Místní síť → Signet zapnutý.",
+      "windows": "Windows: povol Signet v soukromých sítích, když se firewall zeptá."
     },
     "failed": "Hledání ve tvé síti se zastavilo. Zavři toto okno a otevři ho znovu.",
     "code": {

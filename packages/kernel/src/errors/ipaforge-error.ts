@@ -2,18 +2,18 @@ import { ErrorCode, isErrorCode } from '@kernel/errors/codes.ts'
 import { ABORT_ERROR_NAMES } from '@kernel/errors/constants.ts'
 import type {
   ErrorData,
-  IPAForgeErrorOptions,
-  SerializedError
+  SerializedError,
+  SignetErrorOptions
 } from '@kernel/errors/types.ts'
 import { compact } from '@kernel/objects/compact.ts'
 
 /** The only error type that crosses package boundaries. */
-export class IPAForgeError extends Error {
-  override readonly name = 'IPAForgeError'
+export class SignetError extends Error {
+  override readonly name = 'SignetError'
   readonly code: ErrorCode
   readonly data: ErrorData | undefined
 
-  constructor(code: ErrorCode, options: IPAForgeErrorOptions = {}) {
+  constructor(code: ErrorCode, options: SignetErrorOptions = {}) {
     super(
       options.message ?? code,
       options.cause === undefined ? undefined : { cause: options.cause }
@@ -26,31 +26,31 @@ export class IPAForgeError extends Error {
     return serializeError(this)
   }
 
-  static fromJSON(json: SerializedError): IPAForgeError {
+  static fromJSON(json: SerializedError): SignetError {
     const cause = json.cause ? deserializeCause(json.cause) : undefined
 
-    return new IPAForgeError(
+    return new SignetError(
       json.code ?? ErrorCode.Unexpected,
       compact({ message: json.message, cause, data: json.data })
     )
   }
 }
 
-export const isIPAForgeError = (value: unknown): value is IPAForgeError =>
-  value instanceof IPAForgeError
+export const isSignetError = (value: unknown): value is SignetError =>
+  value instanceof SignetError
 
 /**
- * Normalise anything that was thrown into an IPAForgeError, keeping the original as `cause`.
+ * Normalise anything that was thrown into an SignetError, keeping the original as `cause`.
  * Aborts are recognised so cancellation never surfaces as an "unexpected" failure.
  */
-export const toIPAForgeError = (
+export const toSignetError = (
   error: unknown,
   fallbackCode: ErrorCode = ErrorCode.Unexpected
-): IPAForgeError => {
-  if (isIPAForgeError(error)) return error
+): SignetError => {
+  if (isSignetError(error)) return error
   if (isAbortError(error))
-    return new IPAForgeError(ErrorCode.Aborted, { cause: error })
-  return new IPAForgeError(fallbackCode, {
+    return new SignetError(ErrorCode.Aborted, { cause: error })
+  return new SignetError(fallbackCode, {
     cause: error,
     message: describe(error)
   })
@@ -64,9 +64,9 @@ export const isAbortError = (error: unknown): boolean =>
 
 const MAX_CAUSE_DEPTH = 8
 
-/** An IPAForgeError's code, or a foreign error's `code` when it is a catalogued one. */
+/** An SignetError's code, or a foreign error's `code` when it is a catalogued one. */
 const codeOf = (error: Error): ErrorCode | undefined => {
-  if (error instanceof IPAForgeError) return error.code
+  if (error instanceof SignetError) return error.code
   return 'code' in error && isErrorCode(error.code) ? error.code : undefined
 }
 
@@ -79,14 +79,14 @@ const serializeError = (error: unknown, depth = 0): SerializedError => {
     name: error.name,
     message: error.message,
     code: codeOf(error),
-    data: error instanceof IPAForgeError ? error.data : undefined,
+    data: error instanceof SignetError ? error.data : undefined,
     cause: hasCause ? serializeError(error.cause, depth + 1) : undefined
   })
 }
 
-/** Causes that carry a code were IPAForgeErrors; anything else comes back as a plain Error. */
+/** Causes that carry a code were SignetErrors; anything else comes back as a plain Error. */
 const deserializeCause = (json: SerializedError): Error =>
-  json.code ? IPAForgeError.fromJSON(json) : deserializeForeign(json)
+  json.code ? SignetError.fromJSON(json) : deserializeForeign(json)
 
 const deserializeForeign = (json: SerializedError): Error => {
   const error = new Error(

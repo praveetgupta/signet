@@ -36,17 +36,17 @@ Installs one or more IPAs, from the catalog, from files or from links (an app so
 
 **Save signed .ipa instead.** `installApps` takes `save: { folder, apps }`: the apps at those positions are provisioned and signed like the others, then written to `folder` (`save-N`, through the host's `SignedIpaFolder`; desktop: never over a file already there, `App (2).ipa` instead) and not installed. They take no free-app slot and get no pairing file. A saved IPA never carries the signing certificate's private key, whatever the app, and is always compressed. The folder comes from the host's folder dialog: the RPC server keeps its path and the page names it only by an id, so a run can only write where the user chose.
 
-The signing certificate goes only into an app IPAForge has a reason to trust:
+The signing certificate goes only into an app Signet has a reason to trust:
 
 - a catalog release whose download matched its published SHA-256;
-- a file you picked, only after you agree. If the IPA really contains SideStore (checked from its bundles, never from the bundle ID alone), IPAForge asks before sharing the certificate and its private key. If you decline, the app is installed without it.
+- a file you picked, only after you agree. If the IPA really contains SideStore (checked from its bundles, never from the bundle ID alone), Signet asks before sharing the certificate and its private key. If you decline, the app is installed without it.
 
 ### Installed apps and Refresh
 
 After each app is installed, the Engine remembers it (`InstalledStore`, desktop: `<dataDir>/installed.json`): its installed and original bundle ids, name and version, where it came from (a catalog app, a link or a file) and the certificate trust it had. It keeps the app's original IPA too (`KeptIpaStore`, desktop: `<dataDir>/kept`), one per app and device.
 
 - `installedApps({ udid, teamIds })` reads the device: each profile signed by one of the teams names its app and expiry, installation_proxy says which of those apps are installed, and a record whose app is gone is forgotten with its IPA. Apps without a record were installed by another tool.
-- **The IPAForge mark.** Signing adds an `IPAForge` dictionary to the app's `Info.plist`: `Version`, `OriginalBundleID`, `Origin` (catalog app, link or file name) and `CertificateSerial`, the certificate that signed it. installation_proxy returns it with the app, so another computer signed in with the same Apple ID recognises the app as IPAForge's, knows where to install it again from, and which certificate it depends on.
+- **The Signet mark.** Signing adds an `Signet` dictionary to the app's `Info.plist`: `Version`, `OriginalBundleID`, `Origin` (catalog app, link or file name) and `CertificateSerial`, the certificate that signed it. installation_proxy returns it with the app, so another computer signed in with the same Apple ID recognises the app as Signet's, knows where to install it again from, and which certificate it depends on.
 - **`refreshPlan({ udid, accountId, teamId?, bundleIds })`** decides, per app, how Refresh treats it. While the certificate in the app's mark is still valid for the team (listed, not revoked, not expired), the app only needs a new profile (`profile`). Otherwise it's installed again: `reinstall` with `reason: "certificate"` (revoked or replaced) or `"unmarked"` (no mark: installed before marks, or by another tool). SideStore (alone or inside LiveContainer, from the catalog) is `reinstall` with `reason: "sidestore"`, installed over itself with its data kept, whenever the version on the device can be had: this computer's kept copy of that version, or that version's release (stable releases are found by their version tag, `catalog.resolve(appId, channel, signal, version)`). SideStore shows the expiry of the profile inside its own files (read each time it opens), which a new profile on the device doesn't change, and nothing outside SideStore can update the date it keeps itself. When the version can't be had (an older Nightly, whose single tag has moved on), it gets a new profile only.
 - **A refresh never changes an app's version.** An app installed again goes from the kept copy only when it is the version on the device (the app may have updated itself since); otherwise the source carries `version` (catalog, link or an AltStore source's entry for that version), and the inspect step refuses any other version with `installer.version_unavailable`. A newer version is **Update**'s job.
 - **`refreshApps({ udid, accountId, teamId?, profiles, apps })`** is Refresh, in one run. The apps in `apps` are signed and installed again, as in installApps (steps numbered from 0). Each bundle id in `profiles` gets a `profiles-N` step (numbered after them): a new profile from Apple for the app and its extensions, installed on the device, and the old ones removed. This is how SideStore refreshes: nothing is installed again, and it works for an app whose IPA this computer never had. With only profiles, the run skips the certificate and App ID steps.
@@ -60,7 +60,7 @@ After each app is installed, the Engine remembers it (`InstalledStore`, desktop:
   - the device: locked (then nothing else is read: an app's container stays closed) and Developer Mode;
   - SideStore among the user apps (`com.SideStore.SideStore` or `com.SideStore.SideStore.<TEAMID>`): its version, and `signedBy`: the team in use, another of the Apple ID's teams, or another Apple ID;
   - its expiry, from its profile, and the latest catalog version on its channel (none when the catalog can't be reached);
-  - `signing`: the certificate in its IPAForge mark against the signing team's valid certificates (listed, not revoked, not expired), or `unknown` without a mark;
+  - `signing`: the certificate in its Signet mark against the signing team's valid certificates (listed, not revoked, not expired), or `unknown` without a mark;
   - `ownCertificate`: `ALTCertificateID` in its Info.plist (the serial of the certificate it refreshes with) against the same list: `valid`, `missing`, or `other` (it may have replaced it with one of its own);
   - `pairing`: the `HostID` in its pairing file against this computer's pair record: `this-computer`, `other-computer` or `missing`.
   - `remotePairing` (iOS 17.4 and later): its `PairingFile_RemoteRP.plist` against the remote pairing this computer saved, checked with the device (pair-verify): `accepted`, `rejected`, `other-computer` or `missing`; `not-needed` below iOS 17.4.
@@ -112,14 +112,14 @@ The UI turns them into a bar with the bytes, the speed and the time left, the pr
 
 ## Free-app limit
 
-A free team can have 3 apps on one device, and iOS counts expired ones too. Before installing, IPAForge works out which installed apps hold a slot:
+A free team can have 3 apps on one device, and iOS counts expired ones too. Before installing, Signet works out which installed apps hold a slot:
 
 - it reads the provisioning profiles on the device;
 - a profile is a free one when it belongs to the account's free team, or when it lives at most a week (free profiles last 7 days, paid ones a year);
 - the apps those profiles name are looked up on the device; only installed apps count;
 - the app being reinstalled or upgraded does not count, because it keeps its own slot.
 
-When there is no room, IPAForge asks which app to remove, then uninstalls it and removes its profiles (and its extensions' profiles). If iOS still refuses the install for the free-app limit, IPAForge offers the apps named in the refusal and tries once more. The limit is `freeAppLimit` in `packages/installer/src/domain/config.ts`.
+When there is no room, Signet asks which app to remove, then uninstalls it and removes its profiles (and its extensions' profiles). If iOS still refuses the install for the free-app limit, Signet offers the apps named in the refusal and tries once more. The limit is `freeAppLimit` in `packages/installer/src/domain/config.ts`.
 
 ## Prompts
 
@@ -140,9 +140,9 @@ Declining a prompt ends the run with `installer.prompt_cancelled`.
 
 ## Failures and recovery
 
-`engine.classify(error)` turns any failure into an `ErrorCode` and a list of recovery actions, such as `switch-account`, `revoke-certificate`, `enable-developer-mode`, `unlock-device`, `choose-app-to-remove`, `change-anisette-server` or `retry`. The catalogue is data (`packages/installer/src/diagnostics/catalogue.ts`), built from [the failure catalogue](design/failure-catalogue.md), and covers every code. Errors from outside IPAForge still get a code (`internal.unexpected`). When Apple bans the account's profiles on a device (`device.profile_banned`), the account is marked as banned there and the only recovery offered is another Apple ID.
+`engine.classify(error)` turns any failure into an `ErrorCode` and a list of recovery actions, such as `switch-account`, `revoke-certificate`, `enable-developer-mode`, `unlock-device`, `choose-app-to-remove`, `change-anisette-server` or `retry`. The catalogue is data (`packages/installer/src/diagnostics/catalogue.ts`), built from [the failure catalogue](design/failure-catalogue.md), and covers every code. Errors from outside Signet still get a code (`internal.unexpected`). When Apple bans the account's profiles on a device (`device.profile_banned`), the account is marked as banned there and the only recovery offered is another Apple ID.
 
-**No App IDs left, but Apple's count was negative.** Apple sometimes reports a negative number of App IDs left. IPAForge counts that as none (the quota is `isUnreliable`), and `apple.app_id_quota` says `unreliable: true`. Its recovery then offers **Try anyway** first: the run starts again with `tryAnyway`, and both checks (the run's budget and the provisioning) let the App IDs through to Apple, which creates them or refuses with the real limit.
+**No App IDs left, but Apple's count was negative.** Apple sometimes reports a negative number of App IDs left. Signet counts that as none (the quota is `isUnreliable`), and `apple.app_id_quota` says `unreliable: true`. Its recovery then offers **Try anyway** first: the run starts again with `tryAnyway`, and both checks (the run's budget and the provisioning) let the App IDs through to Apple, which creates them or refuses with the real limit.
 
 A failed or cancelled run returns a checkpoint. Passing it back as `resume` skips the finished steps. The device and the Apple session are opened again as needed.
 

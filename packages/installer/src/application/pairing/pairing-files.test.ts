@@ -20,7 +20,7 @@ const OTHER = `com.example.other.${FREE_TEAM.id}`
 const EXPIRES = new Date('2099-01-01T00:00:00Z')
 const QUERY = { udid: UDID, teamIds: [FREE_TEAM.id] }
 
-/** An app IPAForge installed (on any computer): it carries IPAForge's mark. */
+/** An app Signet installed (on any computer): it carries Signet's mark. */
 const marked = (bundleId: string, name: string) => ({
   ...installedApp(bundleId, name),
   raw: createDict([
@@ -57,7 +57,7 @@ const harnessWith = (
   })
 
 describe('pairing files per app', () => {
-  it('lists the pairing apps and the apps IPAForge installed, with whose files each holds', async () => {
+  it('lists the pairing apps and the apps Signet installed, with whose files each holds', async () => {
     const files = new Map([
       [
         `${STIK}/Documents/pairingFile.plist`,

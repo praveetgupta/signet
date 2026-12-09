@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { RunEvent } from '@ipaforge/rpc'
 import {
   answeredView,
@@ -175,7 +175,7 @@ describe('finishedView', () => {
   })
 
   it('fails at a step, keeping the error and the checkpoint', () => {
-    const error = new IPAForgeError(ErrorCode.DeviceLocked)
+    const error = new SignetError(ErrorCode.DeviceLocked)
     const view = finishedView(running, {
       status: 'failed',
       error,
@@ -195,7 +195,7 @@ describe('finishedView', () => {
     })
     const declined = finishedView(running, {
       status: 'failed',
-      error: new IPAForgeError(ErrorCode.PromptCancelled),
+      error: new SignetError(ErrorCode.PromptCancelled),
       failedStep: 'device',
       checkpoint: CHECKPOINT
     })
@@ -207,10 +207,7 @@ describe('finishedView', () => {
   })
 
   it('fails where it was, without a checkpoint, when the channel breaks', () => {
-    const view = brokenView(
-      running,
-      new IPAForgeError(ErrorCode.RpcDisconnected)
-    )
+    const view = brokenView(running, new SignetError(ErrorCode.RpcDisconnected))
     expect(view.failure?.stepId).toBe('device')
     expect(view.checkpoint).toBeUndefined()
   })

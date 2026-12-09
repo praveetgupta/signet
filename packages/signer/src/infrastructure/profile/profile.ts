@@ -5,10 +5,10 @@ import { z } from 'zod'
 import {
   ErrorCode,
   equalBytes,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
-  parseXmlPlist
+  parseXmlPlist,
+  SignetError
 } from '@ipaforge/kernel'
 import {
   DEFAULT_SIGNER_LIMITS,
@@ -55,8 +55,8 @@ const ProfileSchema = z.object({
   ProvisionsAllDevices: z.boolean().optional()
 })
 
-const invalid = (message: string, cause?: unknown): IPAForgeError =>
-  new IPAForgeError(ErrorCode.InvalidProfile, {
+const invalid = (message: string, cause?: unknown): SignetError =>
+  new SignetError(ErrorCode.InvalidProfile, {
     message,
     ...(cause ? { cause } : {})
   })

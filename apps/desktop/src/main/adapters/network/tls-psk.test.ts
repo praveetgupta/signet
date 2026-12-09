@@ -1,4 +1,4 @@
-// IPAForge's own TLS 1.2 PSK client (packages/device) against OpenSSL's server, with the cipher suite iOS's remote
+// Signet's own TLS 1.2 PSK client (packages/device) against OpenSSL's server, with the cipher suite iOS's remote
 // pairing tunnel takes. It lives here because packages can't use node:tls.
 import { randomBytes } from 'node:crypto'
 import { createServer, type Server, type TLSSocket } from 'node:tls'

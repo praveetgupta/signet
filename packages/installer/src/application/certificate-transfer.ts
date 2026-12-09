@@ -5,14 +5,14 @@ import { createCertificateStore } from '@installer/application/certificate-store
 import { withTeam } from '@installer/application/portal.ts'
 import type { TeamQuery } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import {
   exportPkcs12,
   importPkcs12,
   keyMatchesCertificate
 } from '@ipaforge/signer'
 
-const FRIENDLY_NAME = 'IPAForge'
+const FRIENDLY_NAME = 'Signet'
 
 /** A serial as hex without leading zeros, upper case: how a .p12 and Apple are compared. */
 const normalSerial = (serial: string) => serial.toUpperCase().replace(/^0+/, '')
@@ -30,7 +30,7 @@ export const exportCertificate = (
     )
     const content = stored?.certificate.content
     if (!(stored && content))
-      throw new IPAForgeError(ErrorCode.CertificateNotStored, {
+      throw new SignetError(ErrorCode.CertificateNotStored, {
         data: { team: team.id }
       })
     deps.logger.info('certificate exported as .p12', { team: team.id })
@@ -59,11 +59,11 @@ export const importCertificate = (
       (certificate) => normalSerial(certificate.serialNumber) === serialNumber
     )
     if (!listed?.content)
-      throw new IPAForgeError(ErrorCode.CertificateNotOnTeam, {
+      throw new SignetError(ErrorCode.CertificateNotOnTeam, {
         data: { team: team.id }
       })
     if (!keyMatchesCertificate(privateKey, listed.content))
-      throw new IPAForgeError(ErrorCode.InvalidCertificate, {
+      throw new SignetError(ErrorCode.InvalidCertificate, {
         message: "the .p12's key is not the certificate's"
       })
     await createCertificateStore(deps.secrets, deps.logger).save(

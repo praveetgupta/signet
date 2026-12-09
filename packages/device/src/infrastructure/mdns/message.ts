@@ -15,7 +15,7 @@ import {
   ByteReader,
   ByteWriter,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -25,7 +25,7 @@ const RESPONSE_FLAG = 0x80_00
 const POINTER = 0xc0
 
 const malformed = (message: string) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `mDNS: ${message}`
   })
 

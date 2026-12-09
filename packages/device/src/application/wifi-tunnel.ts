@@ -1,5 +1,5 @@
 // The iOS 17.4+ tunnel over Wi-Fi, with the remote pairing made over USB (11.1): TCP to the device's remote pairing
-// port (`_remotepairing._tcp`), pair-verify, an encrypted `createListener` for a TCP tunnel, IPAForge's own TLS 1.2
+// port (`_remotepairing._tcp`), pair-verify, an encrypted `createListener` for a TCP tunnel, Signet's own TLS 1.2
 // PSK to the port it gives (keyed with the pair-verify secret). Over that, the same tunnel as over USB: the CDTunnel
 // handshake, our TCP client, RSD and the services. The steps were checked against iPhones on iOS 18.2 and 26.6.1.
 import { z } from 'zod'
@@ -19,7 +19,7 @@ import { createPairingChannel } from '@device/infrastructure/remote-pairing/chan
 import { createEncryptedChannel } from '@device/infrastructure/remote-pairing/encrypted-channel.ts'
 import { pairVerify } from '@device/infrastructure/remote-pairing/pair-verify.ts'
 import { connectTlsPsk } from '@device/infrastructure/tls-psk/connection.ts'
-import { ErrorCode, IPAForgeError, toBase64 } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toBase64 } from '@ipaforge/kernel'
 
 const listenerSchema = z.object({
   response: z.object({
@@ -33,7 +33,7 @@ const randomBytes = (length: number): Uint8Array =>
   globalThis.crypto.getRandomValues(new Uint8Array(length))
 
 const unreachable = (udid: string, message: string) =>
-  new IPAForgeError(ErrorCode.DeviceNotFound, {
+  new SignetError(ErrorCode.DeviceNotFound, {
     message,
     data: { device: shortUdid(udid) }
   })
@@ -90,7 +90,7 @@ const connectTo = (
 ): Promise<Connection> => {
   const { connectTcp } = ctx.deps.transport
   if (!connectTcp)
-    throw new IPAForgeError(ErrorCode.DeviceNotFound, {
+    throw new SignetError(ErrorCode.DeviceNotFound, {
       message: 'this host cannot connect to devices on the network'
     })
   return connectTcp(address, port)
@@ -120,7 +120,7 @@ export const openWifiTunnel = async (
     throw unreachable(device.udid, 'the device is not on Wi-Fi')
   const record = await savedRecord(ctx, device.udid)
   if (!record)
-    throw new IPAForgeError(ErrorCode.DeviceNotPaired, {
+    throw new SignetError(ErrorCode.DeviceNotPaired, {
       message: 'no remote pairing yet: make one over USB first',
       data: { device: shortUdid(device.udid) }
     })
@@ -140,7 +140,7 @@ export const openWifiTunnel = async (
     )
     const listener = listenerSchema.safeParse(reply)
     if (!listener.success)
-      throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+      throw new SignetError(ErrorCode.DeviceProtocolError, {
         message: 'remote pairing: the device did not open a tunnel listener'
       })
     const raw = await connectTo(

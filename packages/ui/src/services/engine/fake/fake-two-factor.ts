@@ -1,5 +1,5 @@
 // The fake Apple sign-in: the password, then a second factor through prompts, as the Engine asks them.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import { PromptKind, type TwoFactorCodeAnswer } from '@ipaforge/rpc'
 import { FAKE_TWO_FACTOR_CODE } from '@ui/services/engine/fake/fake-data.ts'
 import type { ScriptedStepContext } from '@ui/services/engine/fake/types.ts'
@@ -57,6 +57,6 @@ export const completeTwoFactor = async (
     if (answer === FAKE_TWO_FACTOR_CODE) return
     wrong++
     if (wrong >= CODE_ATTEMPTS)
-      throw new IPAForgeError(ErrorCode.TwoFactorInvalidCode)
+      throw new SignetError(ErrorCode.TwoFactorInvalidCode)
   }
 }

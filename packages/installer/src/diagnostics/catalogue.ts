@@ -18,7 +18,7 @@ export const RECOVERY_CATALOGUE = {
   'device.pairing_denied': [R.PairAgain, R.TrustComputer],
   'device.invalid_pair_record': [R.PairAgain, R.Retry],
   'device.service_unavailable': [R.UnlockDevice, R.ReconnectDevice, R.Retry],
-  'device.protocol_error': [R.ReconnectDevice, R.UpdateIPAForge, R.ReportIssue],
+  'device.protocol_error': [R.ReconnectDevice, R.UpdateSignet, R.ReportIssue],
   'device.install_failed': [R.Retry, R.ReinstallApp, R.ReportIssue],
   'device.afc_error': [R.UnlockDevice, R.Retry],
   'device.timeout': [R.UnlockDevice, R.ReconnectDevice, R.Retry],
@@ -68,7 +68,7 @@ export const RECOVERY_CATALOGUE = {
   'apple.two_factor_unsupported': [R.SwitchAccount],
   'apple.sms_unavailable': [R.UseTrustedDevice, R.SwitchAccount],
   'apple.clock_skew': [R.CheckClock, R.Retry],
-  'apple.protocol_error': [R.UpdateIPAForge, R.ReportIssue],
+  'apple.protocol_error': [R.UpdateSignet, R.ReportIssue],
   'apple.session_expired': [R.SignInAgain, R.CheckClock],
   'apple.account_not_found': [R.SignInAgain],
   'apple.not_eligible': [R.SwitchAccount],
@@ -77,17 +77,13 @@ export const RECOVERY_CATALOGUE = {
   'apple.no_teams': [R.AcceptAgreement, R.SwitchAccount],
   'apple.device_limit': [R.ChooseTeam, R.SwitchAccount],
   'apple.app_id_unavailable': [R.ChooseTeam, R.SwitchAccount],
-  'apple.invalid_app_id_name': [R.UpdateIPAForge, R.ReportIssue],
+  'apple.invalid_app_id_name': [R.UpdateSignet, R.ReportIssue],
   'apple.certificate_not_revocable': [R.RevokeCertificate],
   'apple.no_devices_for_profile': [R.WaitAndRetry],
   'apple.developer_request_failed': REPORT,
 
   // catalog
-  'catalog.source_gone': [
-    R.ChooseAnotherChannel,
-    R.ImportIpa,
-    R.UpdateIPAForge
-  ],
+  'catalog.source_gone': [R.ChooseAnotherChannel, R.ImportIpa, R.UpdateSignet],
   'catalog.unavailable': [R.CheckNetwork, R.Retry],
   'catalog.download_failed': [R.CheckNetwork, R.Retry],
   'catalog.checksum_mismatch': [R.Retry, R.ChooseAnotherChannel, R.ReportIssue],
@@ -118,7 +114,7 @@ export const RECOVERY_CATALOGUE = {
   'signer.zip_slip': [R.ChooseAnotherIpa],
   'signer.invalid_certificate': [R.RevokeCertificate, R.Retry],
   'signer.pkcs12_password': [R.Retry],
-  'signer.unknown_issuer': [R.UpdateIPAForge, R.CheckNetwork],
+  'signer.unknown_issuer': [R.UpdateSignet, R.CheckNetwork],
   'signer.invalid_bundle': [R.ChooseAnotherIpa],
   'signer.invalid_profile': REPORT,
   'signer.extension_prefix': [R.ChooseAnotherIpa],
@@ -134,7 +130,7 @@ export const RECOVERY_CATALOGUE = {
   'installer.team_required': [R.ChooseTeam],
 
   // rpc: the UI and the Engine disagree (a version mismatch or a bug), or the Engine went away
-  'rpc.invalid_message': [R.UpdateIPAForge, R.ReportIssue],
+  'rpc.invalid_message': [R.UpdateSignet, R.ReportIssue],
   'rpc.disconnected': [R.Retry, R.ReportIssue],
   'rpc.timeout': [R.Retry, R.ReportIssue],
 

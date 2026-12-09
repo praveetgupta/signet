@@ -41,7 +41,7 @@ const names = () =>
     .map((item) => item.textContent ?? '')
 
 describe('the Apps page', () => {
-  it('lists the apps IPAForge installed, soonest first, with their expiry, source and update', async () => {
+  it('lists the apps Signet installed, soonest first, with their expiry, source and update', async () => {
     await open()
 
     const rows = await waitFor(() => {
@@ -202,7 +202,7 @@ describe('the Apps page', () => {
     expect(screen.getByText(t('apps.facts.autoOn', { days: 2 }))).toBeDefined()
   })
 
-  it('refreshes apps IPAForge installed on another computer with a new profile, even one from an .ipa', async () => {
+  it('refreshes apps Signet installed on another computer with a new profile, even one from an .ipa', async () => {
     const user = await open()
     const game = await rowOf('MyGame')
 

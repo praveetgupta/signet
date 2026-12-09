@@ -26,7 +26,7 @@ export type ChecklistItem = {
   /** What to do, a paragraph or steps; none once it's done. */
   readonly howKeys?: readonly TranslationKey[]
   readonly action?: ChecklistAction
-  /** You tick it yourself (IPAForge can't see it); done when ticked. */
+  /** You tick it yourself (Signet can't see it); done when ticked. */
   readonly isTickable?: boolean
 }
 
@@ -37,14 +37,14 @@ export type ChecklistFacts = {
   readonly isTrusted: boolean
   readonly isLocked: boolean
   readonly developerMode: 'on' | 'off' | 'not_required' | 'unknown' | undefined
-  /** An app IPAForge signed is on the device (then the developer has to be trusted). */
+  /** An app Signet signed is on the device (then the developer has to be trusted). */
   readonly hasInstalled: boolean
   readonly hasSideStore: boolean
   readonly hasLocalDevVpn: boolean
   readonly ticked: ReadonlySet<string>
 }
 
-/** How far along: the lines to do or done, and how many are left (all, and the ones IPAForge sees). */
+/** How far along: the lines to do or done, and how many are left (all, and the ones Signet sees). */
 export type ChecklistProgress = {
   readonly done: number
   readonly total: number

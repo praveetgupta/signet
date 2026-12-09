@@ -5,7 +5,7 @@ import {
   createLogBuffer,
   createLogger,
   ErrorCode,
-  IPAForgeError
+  SignetError
 } from '@ipaforge/kernel'
 
 const logged = () => {
@@ -52,7 +52,7 @@ describe('logRunEvent', () => {
     logRunEvent(logger, {
       type: 'step-failed',
       stepId: 'install',
-      error: new IPAForgeError(ErrorCode.DeviceLocked, { message: 'locked' })
+      error: new SignetError(ErrorCode.DeviceLocked, { message: 'locked' })
     })
 
     expect(lines().map(([level, msg]) => `${level} ${msg}`)).toEqual([
@@ -75,7 +75,7 @@ describe('logRunResult', () => {
     const { logger, lines } = logged()
     logRunResult(logger, {
       status: 'failed',
-      error: new IPAForgeError(ErrorCode.DeviceLocked, { message: 'locked' }),
+      error: new SignetError(ErrorCode.DeviceLocked, { message: 'locked' }),
       failedStep: 'install',
       checkpoint: { pipelineId: 'p', completed: [], state: {} }
     })

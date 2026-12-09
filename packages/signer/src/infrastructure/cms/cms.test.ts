@@ -108,9 +108,7 @@ describe('Apple certificate bundle', () => {
       (await createTestIdentity({ teamId: 'XYZ9876543' })).certificate
     )
     expect(info.organizationalUnit).toBe('XYZ9876543')
-    expect(info.commonName).toBe(
-      'Apple Development: IPAForge Test (XYZ9876543)'
-    )
+    expect(info.commonName).toBe('Apple Development: Signet Test (XYZ9876543)')
   })
 })
 

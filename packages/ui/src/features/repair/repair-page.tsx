@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowLeft, RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import { MirroredIcon } from '@ui/components/mirrored-icon.tsx'
 import { NoticeBox } from '@ui/features/devices/components/notice-box.tsx'
 import { useDeviceView } from '@ui/features/devices/hooks/use-device-view.ts'
@@ -32,7 +32,7 @@ import type { RepairOptions } from '@ui/state/active-run/types.ts'
 
 /**
  * Repair SideStore: what keeps SideStore on the device in use from refreshing apps by itself, checked line by line
- * (with what IPAForge can't see listed for you to check), the fixes in one run, then the checks again. While its
+ * (with what Signet can't see listed for you to check), the fixes in one run, then the checks again. While its
  * run goes on, or has just ended, the page shows the run.
  */
 export const RepairPage = () => {
@@ -44,7 +44,7 @@ export const RepairPage = () => {
   const check = useSideStoreCheck()
   const onCheckAgain = () => void check.refetch()
   const now = new Date()
-  // The answer once IPAForge has it; while it asks (again), every check waits with a spinner.
+  // The answer once Signet has it; while it asks (again), every check waits with a spinner.
   const data = check.isFetching ? undefined : check.data
   const rows = data ? checkRows(data, device, now) : pendingRows(device)
   const shown = useReveal(rows.length, data ? check.dataUpdatedAt : undefined)
@@ -100,7 +100,7 @@ export const RepairPage = () => {
         <NoticeBox
           status="danger"
           title={t('repair.failed', {
-            reason: t(errorTitleKey(toIPAForgeError(check.error).code))
+            reason: t(errorTitleKey(toSignetError(check.error).code))
           })}
           body={t('repair.failedBody')}
         />

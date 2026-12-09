@@ -11,7 +11,7 @@ export type GuideState = {
   readonly done: readonly string[]
   /** The team picked in the guide, for its install. */
   readonly teamId?: string | undefined
-  /** Not now on the banner: hidden until IPAForge opens again. */
+  /** Not now on the banner: hidden until Signet opens again. */
   readonly isBannerHidden: boolean
   /** The tour's stop shown, by index; none while the tour is closed (it isn't saved). */
   readonly tourStop?: number | undefined

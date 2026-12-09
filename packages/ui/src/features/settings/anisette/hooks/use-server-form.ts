@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import type {
   ServerDialogTarget,
   ServerFormProblems,
@@ -13,7 +13,7 @@ import type { AnisetteServerEntry } from '@ui/services/engine/types.ts'
 
 /** What the Engine said to a save it refused, as the field's problem. */
 const engineProblem = (error: unknown): ServerFormProblems =>
-  toIPAForgeError(error).code === 'apple.anisette_server_exists'
+  toSignetError(error).code === 'apple.anisette_server_exists'
     ? { address: 'settings.anisette.dialog.exists' }
     : { address: 'settings.anisette.dialog.addressInvalid' }
 

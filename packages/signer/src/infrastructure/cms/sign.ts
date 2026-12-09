@@ -5,7 +5,7 @@ import {
   compareBytes,
   createDict,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   serializeXmlPlist
 } from '@ipaforge/kernel'
 import { CS_CDHASH_LEN } from '@signer/domain/blobs/constants.ts'
@@ -142,7 +142,7 @@ export const signCodeDirectories = async (
 ): Promise<Uint8Array> => {
   const primary = codeDirectories[0]
   if (!primary)
-    throw new IPAForgeError(ErrorCode.Unexpected, {
+    throw new SignetError(ErrorCode.Unexpected, {
       message: 'no CodeDirectory to sign'
     })
 
@@ -193,7 +193,7 @@ export const signCodeDirectories = async (
     )
     useExplicitNullParameter(signedData)
   } catch (error) {
-    throw new IPAForgeError(ErrorCode.InvalidCertificate, {
+    throw new SignetError(ErrorCode.InvalidCertificate, {
       message: 'CMS signing failed',
       cause: error
     })

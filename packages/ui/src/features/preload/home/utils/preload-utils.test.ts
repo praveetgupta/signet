@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
 import {
   linkLabel,
@@ -60,7 +60,7 @@ describe('rowOf', () => {
       item,
       {
         data: undefined,
-        error: new IPAForgeError(ErrorCode.EncryptedBinary),
+        error: new SignetError(ErrorCode.EncryptedBinary),
         isPending: false
       },
       true

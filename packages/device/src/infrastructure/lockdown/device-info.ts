@@ -6,9 +6,9 @@ import type { DeviceInfo } from '@device/domain/types.ts'
 import {
   compact,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
-  type PlistValue
+  type PlistValue,
+  SignetError
 } from '@ipaforge/kernel'
 
 const deviceInfoSchema = z.looseObject({
@@ -28,7 +28,7 @@ export const toDeviceInfo = (values: PlistValue | undefined): DeviceInfo => {
     isPlistDict(values) ? values : undefined
   )
   if (!parsed.success) {
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
       message: 'unexpected device values',
       cause: parsed.error
     })

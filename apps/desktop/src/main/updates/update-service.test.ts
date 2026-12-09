@@ -10,7 +10,7 @@ import { silentLogger as logger } from '@ipaforge/kernel'
 import type { UpdateState } from '@ipaforge/rpc'
 
 const NEXT = '0.1.0-alpha.99'
-const FILE = `/cache/pending/IPAForge-${NEXT}-mac-arm64.zip`
+const FILE = `/cache/pending/Signet-${NEXT}-mac-arm64.zip`
 
 /** An updater whose check and download the test answers. */
 const fakeUpdater = (version: string | undefined) => {
@@ -93,7 +93,7 @@ describe('createUpdateService', () => {
     expect(service.current()).toEqual({
       phase: 'idle',
       nativeBuild: {
-        url: 'https://github.com/IPAForge/ipaforge/releases/latest'
+        url: 'https://github.com/Signet/ipaforge/releases/latest'
       }
     })
   })
@@ -155,7 +155,7 @@ describe('createUpdateService', () => {
     expect(updater.port.install).not.toHaveBeenCalled()
   })
 
-  it('says so when installing fails before IPAForge quits', async () => {
+  it('says so when installing fails before Signet quits', async () => {
     const updater = fakeUpdater(NEXT)
     updater.port.install.mockRejectedValueOnce(
       new Error('Code signature did not match')
@@ -183,7 +183,7 @@ describe('createUpdateService', () => {
       phase: 'failed',
       version: NEXT,
       reason: 'net::ERR_CONNECTION_RESET',
-      url: `https://github.com/IPAForge/ipaforge/releases/tag/v${NEXT}`
+      url: `https://github.com/Signet/ipaforge/releases/tag/v${NEXT}`
     })
 
     service.retry()
@@ -219,11 +219,11 @@ describe('createUpdateService', () => {
   })
 
   it.each([
-    ['msi', 'x64', 'IPAForge-0.1.0-alpha.99-win-x64.msi'],
-    ['deb', 'x64', 'IPAForge-0.1.0-alpha.99-linux-amd64.deb'],
-    ['deb', 'arm64', 'IPAForge-0.1.0-alpha.99-linux-arm64.deb'],
-    ['rpm', 'x64', 'IPAForge-0.1.0-alpha.99-linux-x86_64.rpm'],
-    ['rpm', 'arm64', 'IPAForge-0.1.0-alpha.99-linux-aarch64.rpm']
+    ['msi', 'x64', 'Signet-0.1.0-alpha.99-win-x64.msi'],
+    ['deb', 'x64', 'Signet-0.1.0-alpha.99-linux-amd64.deb'],
+    ['deb', 'arm64', 'Signet-0.1.0-alpha.99-linux-arm64.deb'],
+    ['rpm', 'x64', 'Signet-0.1.0-alpha.99-linux-x86_64.rpm'],
+    ['rpm', 'arm64', 'Signet-0.1.0-alpha.99-linux-aarch64.rpm']
   ] as const)(
     'names the file for a %s on %s, without downloading it',
     async (kind, arch, fileName) => {
@@ -236,7 +236,7 @@ describe('createUpdateService', () => {
         version: NEXT,
         packageType: kind,
         fileName,
-        url: `https://github.com/IPAForge/ipaforge/releases/download/v${NEXT}/${fileName}`
+        url: `https://github.com/Signet/ipaforge/releases/download/v${NEXT}/${fileName}`
       })
       expect(updater.port.download).not.toHaveBeenCalled()
     }
@@ -250,7 +250,7 @@ describe('createUpdateService', () => {
       phase: 'manual',
       version: NEXT,
       packageType: 'other',
-      url: `https://github.com/IPAForge/ipaforge/releases/tag/v${NEXT}`
+      url: `https://github.com/Signet/ipaforge/releases/tag/v${NEXT}`
     })
   })
 })

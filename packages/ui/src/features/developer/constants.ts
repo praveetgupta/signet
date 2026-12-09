@@ -31,7 +31,7 @@ export const tagClasses = {
   bad: 'bg-danger-soft text-danger-soft-foreground'
 } as const
 
-/** A certificate's maker, by who made it; IPAForge's own on this computer is told apart by its stored key. */
+/** A certificate's maker, by who made it; Signet's own on this computer is told apart by its stored key. */
 export const certificateMakerKeys = {
   thisComputer: 'portal.certificates.maker.thisComputer',
   ipaforge: 'portal.certificates.maker.ipaforge',

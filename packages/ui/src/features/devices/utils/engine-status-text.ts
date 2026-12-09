@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import type { DevicesQuery } from '@ui/features/devices/types.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
 
@@ -11,7 +11,7 @@ export const engineStatusText = (
 ): string => {
   if (devices.error)
     return t('devices.engine.failed', {
-      reason: t(errorTitleKey(toIPAForgeError(devices.error).code))
+      reason: t(errorTitleKey(toSignetError(devices.error).code))
     })
   if (devices.data)
     return t('devices.engine.connected', { count: devices.data.length })

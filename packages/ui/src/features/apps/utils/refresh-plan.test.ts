@@ -10,7 +10,7 @@ const origin = {
   channel: 'stable'
 } as const
 
-/** SideStore as IPAForge installed it, at `installed`, with this computer's copy of `kept` (none: from elsewhere). */
+/** SideStore as Signet installed it, at `installed`, with this computer's copy of `kept` (none: from elsewhere). */
 const sideStore = (installed: string, kept?: string): InstalledApp => ({
   bundleId: SIDESTORE,
   name: 'SideStore',
@@ -38,7 +38,7 @@ const sideStore = (installed: string, kept?: string): InstalledApp => ({
 })
 
 const plan = (app: InstalledApp) =>
-  refreshPlan(app, 'IPAForge catalog', [], [], 'IPAForge catalog')
+  refreshPlan(app, 'Signet catalog', [], [], 'Signet catalog')
 
 describe('refreshPlan', () => {
   it("uses this computer's copy when it is the version on the device", () => {
@@ -50,7 +50,7 @@ describe('refreshPlan', () => {
       expect(plan(app)).toEqual({
         kind: 'source',
         source: { ...origin, version: '0.6.3' },
-        from: 'IPAForge catalog'
+        from: 'Signet catalog'
       })
   })
 })

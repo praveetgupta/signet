@@ -11,7 +11,7 @@ import {
 import { fromHex, toHex } from '@kernel/bytes/hex.ts'
 import { ByteReader } from '@kernel/bytes/reader.ts'
 import { ByteWriter } from '@kernel/bytes/writer.ts'
-import { ErrorCode, IPAForgeError } from '@kernel/errors/index.ts'
+import { ErrorCode, SignetError } from '@kernel/errors/index.ts'
 
 const bytes = (...values: number[]) => new Uint8Array(values)
 
@@ -47,8 +47,8 @@ describe('hex', () => {
 
 describe('base64', () => {
   it('matches known vectors and accepts wrapped input', () => {
-    expect(toBase64(utf8Encode('IPAForge'))).toBe('SVBBRm9yZ2U=')
-    expect(fromBase64('SVBB\n\tRm9yZ2U=')).toEqual(utf8Encode('IPAForge'))
+    expect(toBase64(utf8Encode('Signet'))).toBe('SVBBRm9yZ2U=')
+    expect(fromBase64('SVBB\n\tRm9yZ2U=')).toEqual(utf8Encode('Signet'))
   })
 
   it('handles 64 MiB without exhausting the stack', () => {
@@ -108,20 +108,20 @@ describe('ByteReader / ByteWriter', () => {
     expect(reader.u32be()).toBe(99)
   })
 
-  it('throws an IPAForgeError on out-of-range reads', () => {
+  it('throws an SignetError on out-of-range reads', () => {
     const reader = new ByteReader(bytes(1, 2, 3))
-    expect(() => reader.u32le()).toThrow(IPAForgeError)
+    expect(() => reader.u32le()).toThrow(SignetError)
     try {
       reader.u32le()
     } catch (error) {
-      expect((error as IPAForgeError).code).toBe(ErrorCode.Unexpected)
-      expect((error as IPAForgeError).data).toEqual({
+      expect((error as SignetError).code).toBe(ErrorCode.Unexpected)
+      expect((error as SignetError).data).toEqual({
         offset: 0,
         length: 4,
         size: 3
       })
     }
-    expect(() => reader.seek(4)).toThrow(IPAForgeError)
+    expect(() => reader.seek(4)).toThrow(SignetError)
   })
 
   it('returns views from bytes() without copying', () => {

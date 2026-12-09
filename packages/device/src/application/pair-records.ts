@@ -1,4 +1,4 @@
-// Where pair records live: usbmuxd (the OS's own record, read only) first, IPAForge's secret store as the fallback.
+// Where pair records live: usbmuxd (the OS's own record, read only) first, Signet's secret store as the fallback.
 import type { DeviceContext } from '@device/application/context.ts'
 import type { StoredPairRecord } from '@device/application/types.ts'
 import { shortUdid } from '@device/domain/device.ts'
@@ -7,23 +7,23 @@ import {
   serializePairRecord
 } from '@device/domain/pairing/pair-record.ts'
 import type { PairRecord } from '@device/domain/pairing/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
-/** Key under which IPAForge keeps a pair record of its own. */
+/** Key under which Signet keeps a pair record of its own. */
 export const pairRecordSecretKey = (udid: string): string =>
   `pair-record/${udid}`
 
-export const notPairedError = (udid: string): IPAForgeError =>
-  new IPAForgeError(ErrorCode.DeviceNotPaired, {
+export const notPairedError = (udid: string): SignetError =>
+  new SignetError(ErrorCode.DeviceNotPaired, {
     data: { device: shortUdid(udid) }
   })
 
 const isUsbmuxdMissing = (error: unknown): boolean =>
-  error instanceof IPAForgeError && error.code === ErrorCode.UsbmuxdUnavailable
+  error instanceof SignetError && error.code === ErrorCode.UsbmuxdUnavailable
 
 /**
  * The record the OS keeps in usbmuxd once the user has tapped Trust; `undefined` while there is none, and when
- * there is no usbmuxd at all (a device reached on Wi-Fi then uses IPAForge's own record).
+ * there is no usbmuxd at all (a device reached on Wi-Fi then uses Signet's own record).
  */
 export const readOsPairRecord = async (
   ctx: DeviceContext,
@@ -49,7 +49,7 @@ const readOwnPairRecord = async (
   return bytes ? parsePairRecord(bytes, ctx.deps.config.plist) : undefined
 }
 
-/** The pair record for `udid`: usbmuxd's (the OS trusts this host) first, then IPAForge's own one. */
+/** The pair record for `udid`: usbmuxd's (the OS trusts this host) first, then Signet's own one. */
 export const getPairRecord = async (
   ctx: DeviceContext,
   udid: string
@@ -76,7 +76,7 @@ export const requirePairRecord = async (
   return stored.record
 }
 
-/** Keeps a pair record IPAForge made itself. It only ever goes to the secret store, never over the OS's record. */
+/** Keeps a pair record Signet made itself. It only ever goes to the secret store, never over the OS's record. */
 export const saveOwnPairRecord = (
   ctx: DeviceContext,
   udid: string,
@@ -88,7 +88,7 @@ export const saveOwnPairRecord = (
 export const exportPairRecord = (record: PairRecord): Uint8Array =>
   serializePairRecord(record)
 
-/** Imports a pair record from plist bytes into IPAForge's own store. */
+/** Imports a pair record from plist bytes into Signet's own store. */
 export const importPairRecord = async (
   ctx: DeviceContext,
   udid: string,

@@ -12,7 +12,7 @@ import type {
   TlvMap
 } from '@device/domain/remote-pairing/types.ts'
 import type { PairingChannel } from '@device/infrastructure/remote-pairing/channel.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** How many unrelated messages may come between two steps before the device is taken to be stuck. */
 const MAX_SKIPPED_MESSAGES = 32
@@ -27,7 +27,7 @@ const deviceRefused = (
   reason: string,
   record: { tlvError?: number; retryDelay?: number } = {}
 ) =>
-  new IPAForgeError(ErrorCode.PairingDenied, {
+  new SignetError(ErrorCode.PairingDenied, {
     message: `remote pairing refused: ${reason}`,
     data: { reason, ...record }
   })
@@ -43,7 +43,7 @@ export const handshake = async (channel: PairingChannel): Promise<void> => {
     if (message.kind === 'handshake') return
     if (message.kind === 'rejected') throw deviceRefused(message.reason)
   }
-  throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  throw new SignetError(ErrorCode.DeviceProtocolError, {
     message: 'remote pairing: no handshake reply'
   })
 }
@@ -71,7 +71,7 @@ export const exchange = async (
     }
     return tlv
   }
-  throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  throw new SignetError(ErrorCode.DeviceProtocolError, {
     message: 'remote pairing: the device stopped answering the pairing steps'
   })
 }
@@ -80,7 +80,7 @@ export const exchange = async (
 export const requireTlv = (tlv: TlvMap, type: number, what: string) => {
   const value = tlv.get(type)
   if (!value)
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
       message: `remote pairing: the device sent no ${what}`
     })
   return value

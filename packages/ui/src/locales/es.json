@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "IPAForge"
+    "name": "Signet"
   },
   "shell": {
     "skipToContent": "Saltar al contenido",
@@ -66,7 +66,7 @@
     },
     "signInNeeded": {
       "title": "Tu Apple ID necesita que vuelvas a iniciar sesión",
-      "body": "La sesión guardada de {appleId} ha caducado. Aun así puedes instalar: IPAForge te pedirá la contraseña cuando llegue a ese punto."
+      "body": "La sesión guardada de {appleId} ha caducado. Aun así puedes instalar: Signet te pedirá la contraseña cuando llegue a ese punto."
     },
     "blocked": {
       "title": "Apple bloqueó {appleId} en {device}",
@@ -112,7 +112,7 @@
       "certificateNew": "Se crea uno nuevo",
       "certificatesOnTeam": "{count, plural, =0 {Ninguno en el equipo todavía} one {# en el equipo} other {# en el equipo}}",
       "team": "Equipo",
-      "certificateNewWhy": "IPAForge aún no tiene un certificado propio en este equipo. {count, plural, =0 {} one {El que ya hay pertenece a otra herramienta, que conserva su clave privada.} other {Los # que ya hay pertenecen a otras herramientas, que conservan sus claves privadas.}}"
+      "certificateNewWhy": "Signet aún no tiene un certificado propio en este equipo. {count, plural, =0 {} one {El que ya hay pertenece a otra herramienta, que conserva su clave privada.} other {Los # que ya hay pertenecen a otras herramientas, que conservan sus claves privadas.}}"
     },
     "readiness": {
       "noDevice": "Conecta primero un dispositivo.",
@@ -176,11 +176,11 @@
       },
       "wifi": {
         "title": "Este dispositivo está conectado por Wi-Fi",
-        "body": "Las apps grandes se instalan mucho más rápido con cable. Por Wi-Fi, IPAForge las envía comprimidas para ahorrar tiempo."
+        "body": "Las apps grandes se instalan mucho más rápido con cable. Por Wi-Fi, Signet las envía comprimidas para ahorrar tiempo."
       },
       "unsupportedPrompt": {
         "title": "Este paso necesita una respuesta",
-        "body": "IPAForge necesita una respuesta a una pregunta que esta versión no puede mostrar. Cancela la instalación y actualiza IPAForge."
+        "body": "Signet necesita una respuesta a una pregunta que esta versión no puede mostrar. Cancela la instalación y actualiza Signet."
       },
       "backToInstall": "Volver a Instalar",
       "report": {
@@ -261,15 +261,15 @@
     "language": {
       "title": "Idioma",
       "system": "Sistema ({language})",
-      "hint": "IPAForge usa el idioma de tu sistema, a menos que elijas uno aquí.",
+      "hint": "Signet usa el idioma de tu sistema, a menos que elijas uno aquí.",
       "draft": "borrador"
     },
     "anisette": {
       "title": "Servidores anisette",
-      "hint": "Para iniciar sesión en Apple hace falta un servidor anisette, que le indica a Apple desde qué ordenador se inicia sesión. IPAForge usa uno que funcione, por sí solo; elige aquí uno si prefieres un servidor concreto, o añade el tuyo.",
+      "hint": "Para iniciar sesión en Apple hace falta un servidor anisette, que le indica a Apple desde qué ordenador se inicia sesión. Signet usa uno que funcione, por sí solo; elige aquí uno si prefieres un servidor concreto, o añade el tuyo.",
       "add": "Añadir servidor",
       "loading": "Cargando los servidores…",
-      "modeLabel": "Cómo elige IPAForge un servidor",
+      "modeLabel": "Cómo elige Signet un servidor",
       "mode": {
         "automatic": "Automático",
         "chosen": "Elegir un servidor"
@@ -277,9 +277,9 @@
       "modeHint": {
         "automatic": "Prueba los servidores en este orden y pasa al siguiente cuando uno falla.",
         "chosen": "Usa siempre {name}.",
-        "none": "Elige el servidor que IPAForge debe usar siempre."
+        "none": "Elige el servidor que Signet debe usar siempre."
       },
-      "noneChosen": "Aún no has elegido un servidor: hasta que elijas uno, IPAForge sigue eligiendo por sí solo.",
+      "noneChosen": "Aún no has elegido un servidor: hasta que elijas uno, Signet sigue eligiendo por sí solo.",
       "chosenDown": "{name} no responde. Iniciar sesión no funcionará hasta que vuelva, o hasta que elijas otro servidor o cambies a Automático.",
       "count": "{count, plural, one {# servidor} other {# servidores}}",
       "sources": "{custom, plural, =0 {} other {# añadidos por ti, }}{list} de la lista de SideStore, {backup} de respaldo ·",
@@ -368,7 +368,7 @@
     "device": {
       "locked": {
         "title": "Desbloquea tu dispositivo",
-        "body": "El dispositivo está bloqueado, así que IPAForge no puede comunicarse con él. Desbloquéalo y mantenlo desbloqueado hasta que termine la instalación."
+        "body": "El dispositivo está bloqueado, así que Signet no puede comunicarse con él. Desbloquéalo y mantenlo desbloqueado hasta que termine la instalación."
       },
       "developer_mode_off": {
         "title": "El modo de desarrollador está desactivado",
@@ -380,7 +380,7 @@
       },
       "usbmuxd_unavailable": {
         "title": "El soporte de dispositivos no está en ejecución",
-        "body": "IPAForge no puede acceder al servicio del sistema que se comunica con iPhone y iPad. Instálalo o inícialo e inténtalo de nuevo."
+        "body": "Signet no puede acceder al servicio del sistema que se comunica con iPhone y iPad. Instálalo o inícialo e inténtalo de nuevo."
       },
       "not_found": {
         "title": "No se encontró ningún dispositivo",
@@ -404,11 +404,11 @@
       },
       "service_unavailable": {
         "title": "No se inició un servicio del dispositivo",
-        "body": "El dispositivo se negó a iniciar un servicio que IPAForge necesita. Desbloquéalo, vuelve a conectarlo e inténtalo de nuevo."
+        "body": "El dispositivo se negó a iniciar un servicio que Signet necesita. Desbloquéalo, vuelve a conectarlo e inténtalo de nuevo."
       },
       "protocol_error": {
         "title": "Respuesta inesperada del dispositivo",
-        "body": "El dispositivo envió algo que IPAForge no entendió. Vuelve a conectarlo; si ocurre otra vez, actualiza IPAForge o infórmalo."
+        "body": "El dispositivo envió algo que Signet no entendió. Vuelve a conectarlo; si ocurre otra vez, actualiza Signet o infórmalo."
       },
       "install_failed": {
         "title": "Falló la instalación",
@@ -447,12 +447,12 @@
         "body": "Usa una ruta dentro de Documents o Library de la app que termine en .plist o .mobiledevicepairing."
       },
       "local_network_denied": {
-        "title": "IPAForge no puede buscar dispositivos en tu red",
-        "body": "macOS no ha permitido que IPAForge encuentre dispositivos en tu red local, así que no puede acceder a iPhone por Wi-Fi. Los dispositivos con cable siguen funcionando."
+        "title": "Signet no puede buscar dispositivos en tu red",
+        "body": "macOS no ha permitido que Signet encuentre dispositivos en tu red local, así que no puede acceder a iPhone por Wi-Fi. Los dispositivos con cable siguen funcionando."
       },
       "tunnel_unavailable": {
         "title": "No se abrió el túnel del dispositivo",
-        "body": "IPAForge no pudo abrir el túnel seguro que iOS 17.4 y posteriores ofrecen por el cable. Comprueba que el dispositivo tenga iOS 17.4 o posterior, vuelve a conectarlo e inténtalo de nuevo."
+        "body": "Signet no pudo abrir el túnel seguro que iOS 17.4 y posteriores ofrecen por el cable. Comprueba que el dispositivo tenga iOS 17.4 o posterior, vuelve a conectarlo e inténtalo de nuevo."
       },
       "pairing_code_wrong": {
         "title": "El código no coincide",
@@ -518,7 +518,7 @@
       },
       "two_factor_unsupported": {
         "title": "Este método de inicio de sesión no es compatible",
-        "body": "Este Apple ID usa un método de verificación en dos pasos que IPAForge aún no admite, como una llave de seguridad. Usa otro Apple ID."
+        "body": "Este Apple ID usa un método de verificación en dos pasos que Signet aún no admite, como una llave de seguridad. Usa otro Apple ID."
       },
       "sms_unavailable": {
         "title": "Los códigos por mensaje de texto no están disponibles",
@@ -530,7 +530,7 @@
       },
       "protocol_error": {
         "title": "Respuesta inesperada de Apple",
-        "body": "Apple envió algo que IPAForge no entendió. Actualiza IPAForge o infórmalo si sigue ocurriendo."
+        "body": "Apple envió algo que Signet no entendió. Actualiza Signet o infórmalo si sigue ocurriendo."
       },
       "session_expired": {
         "title": "Tu sesión caducó",
@@ -538,7 +538,7 @@
       },
       "account_not_found": {
         "title": "No se encontró el Apple ID",
-        "body": "IPAForge no tiene una sesión guardada para este Apple ID. Vuelve a iniciar sesión."
+        "body": "Signet no tiene una sesión guardada para este Apple ID. Vuelve a iniciar sesión."
       },
       "not_eligible": {
         "title": "Este Apple ID no se puede usar para desarrollo",
@@ -566,7 +566,7 @@
       },
       "invalid_app_id_name": {
         "title": "Apple rechazó el nombre del App ID",
-        "body": "Apple no aceptó el nombre que IPAForge eligió para el App ID. Actualiza IPAForge o infórmalo."
+        "body": "Apple no aceptó el nombre que Signet eligió para el App ID. Actualiza Signet o infórmalo."
       },
       "certificate_not_revocable": {
         "title": "Este certificado no se puede revocar aquí",
@@ -596,11 +596,11 @@
     "catalog": {
       "source_gone": {
         "title": "La versión ya no está disponible",
-        "body": "El lugar desde donde se descargó esta app ya no existe. Elige otro canal, importa un IPA o actualiza IPAForge."
+        "body": "El lugar desde donde se descargó esta app ya no existe. Elige otro canal, importa un IPA o actualiza Signet."
       },
       "unavailable": {
         "title": "No se pudo cargar la lista de apps",
-        "body": "IPAForge no pudo obtener la lista de apps. Revisa tu red e inténtalo de nuevo."
+        "body": "Signet no pudo obtener la lista de apps. Revisa tu red e inténtalo de nuevo."
       },
       "download_failed": {
         "title": "Falló la descarga",
@@ -612,7 +612,7 @@
       },
       "checksum_missing": {
         "title": "La descarga no se puede verificar",
-        "body": "Esta versión no tiene suma de comprobación, así que IPAForge no puede verificarla. Elige otro canal o importa tú mismo el IPA."
+        "body": "Esta versión no tiene suma de comprobación, así que Signet no puede verificarla. Elige otro canal o importa tú mismo el IPA."
       },
       "rate_limited": {
         "title": "Demasiadas solicitudes a GitHub",
@@ -640,7 +640,7 @@
     "net": {
       "offline": {
         "title": "Sin conexión",
-        "body": "IPAForge no puede acceder a internet. Revisa tu conexión de red e inténtalo de nuevo."
+        "body": "Signet no puede acceder a internet. Revisa tu conexión de red e inténtalo de nuevo."
       }
     },
     "signer": {
@@ -674,15 +674,15 @@
       },
       "zip_slip": {
         "title": "El IPA no es seguro",
-        "body": "El IPA intenta escribir archivos fuera de su propia carpeta, así que IPAForge lo rechazó. Elige otro IPA."
+        "body": "El IPA intenta escribir archivos fuera de su propia carpeta, así que Signet lo rechazó. Elige otro IPA."
       },
       "invalid_certificate": {
         "title": "El certificado no es válido",
-        "body": "No se pudo usar el certificado de firma. Revócalo para que IPAForge cree uno nuevo e inténtalo de nuevo."
+        "body": "No se pudo usar el certificado de firma. Revócalo para que Signet cree uno nuevo e inténtalo de nuevo."
       },
       "unknown_issuer": {
         "title": "Emisor de certificado desconocido",
-        "body": "IPAForge no reconoce quién emitió el certificado. Actualiza IPAForge y revisa tu red."
+        "body": "Signet no reconoce quién emitió el certificado. Actualiza Signet y revisa tu red."
       },
       "invalid_bundle": {
         "title": "El paquete de la app no es válido",
@@ -728,7 +728,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "El certificado no se puede compartir",
-        "body": "A este certificado le faltan los datos que SideStore necesita para abrirlo. Revócalo para que IPAForge cree uno nuevo e inténtalo de nuevo."
+        "body": "A este certificado le faltan los datos que SideStore necesita para abrirlo. Revócalo para que Signet cree uno nuevo e inténtalo de nuevo."
       },
       "team_required": {
         "title": "Elige un equipo",
@@ -736,7 +736,7 @@
       },
       "kept_ipa_missing": {
         "title": "Esta app no se puede renovar aquí",
-        "body": "IPAForge no la instaló en este dispositivo, o su copia guardada ya no existe. Añade su .ipa en Precargar para instalarla de nuevo."
+        "body": "Signet no la instaló en este dispositivo, o su copia guardada ya no existe. Añade su .ipa en Precargar para instalarla de nuevo."
       },
       "wrong_app": {
         "title": "Este enlace da una app distinta",
@@ -748,7 +748,7 @@
       },
       "pairing_app_not_found": {
         "title": "Esa app no está en el dispositivo",
-        "body": "Se quitó, o ya no es una que IPAForge instaló. Cierra Archivos de emparejamiento y ábrelo de nuevo."
+        "body": "Se quitó, o ya no es una que Signet instaló. Cierra Archivos de emparejamiento y ábrelo de nuevo."
       },
       "certificate_not_stored": {
         "title": "Aún no hay certificado en este ordenador",
@@ -758,15 +758,15 @@
     "rpc": {
       "invalid_message": {
         "title": "Error de comunicación interna",
-        "body": "Partes de IPAForge no pudieron entenderse entre sí. Actualiza IPAForge o infórmalo."
+        "body": "Partes de Signet no pudieron entenderse entre sí. Actualiza Signet o infórmalo."
       },
       "disconnected": {
         "title": "Se perdió la conexión con el motor",
-        "body": "El motor de IPAForge dejó de responder. Inténtalo de nuevo e infórmalo si sigue ocurriendo."
+        "body": "El motor de Signet dejó de responder. Inténtalo de nuevo e infórmalo si sigue ocurriendo."
       },
       "timeout": {
         "title": "El motor no respondió",
-        "body": "El motor de IPAForge tardó demasiado en responder. Inténtalo de nuevo e infórmalo si sigue ocurriendo."
+        "body": "El motor de Signet tardó demasiado en responder. Inténtalo de nuevo e infórmalo si sigue ocurriendo."
       }
     },
     "internal": {
@@ -810,7 +810,7 @@
     "choose-another-ipa": "Elegir otro IPA",
     "choose-another-channel": "Elegir otro canal",
     "import-ipa": "Importar un IPA",
-    "update-ipaforge": "Actualizar IPAForge",
+    "update-ipaforge": "Actualizar Signet",
     "report-issue": "Informar del problema",
     "or": "O",
     "switchAccount": {
@@ -883,7 +883,7 @@
         "how": "Configura un código en el dispositivo en Ajustes › Face ID y código y vuelve a intentarlo."
       },
       "installDeviceSupport": {
-        "how": "En Windows, instala Dispositivos Apple (o iTunes) desde Microsoft Store y reinicia IPAForge."
+        "how": "En Windows, instala Dispositivos Apple (o iTunes) desde Microsoft Store y reinicia Signet."
       },
       "reinstallApp": {
         "how": "Elimina la app del dispositivo e inténtalo de nuevo."
@@ -901,7 +901,7 @@
         "button": "Abrir servidores anisette"
       },
       "allowLocalNetwork": {
-        "how": "Abre Ajustes del Sistema › Privacidad y seguridad › Red local, activa IPAForge e inténtalo de nuevo. O conecta el dispositivo con un cable."
+        "how": "Abre Ajustes del Sistema › Privacidad y seguridad › Red local, activa Signet e inténtalo de nuevo. O conecta el dispositivo con un cable."
       }
     },
     "reportHint": "Abre una incidencia nueva en GitHub con el diagnóstico ya rellenado. No se envía nada hasta que la envíes.",
@@ -1010,7 +1010,7 @@
     "forget": {
       "action": "Olvidar…",
       "title": "¿Olvidar {name}?",
-      "body": "IPAForge elimina el emparejamiento de este ordenador. Las apps que ya tiene se quedan. Para volver a usarlo, empáralo de nuevo.",
+      "body": "Signet elimina el emparejamiento de este ordenador. Las apps que ya tiene se quedan. Para volver a usarlo, empáralo de nuevo.",
       "confirm": "Olvidar"
     }
   },
@@ -1052,15 +1052,15 @@
     "suggested": "Sugerido",
     "team": {
       "title": "¿Qué equipo debe firmar la app?",
-      "body": "Este Apple ID pertenece a más de un equipo. IPAForge recuerda tu elección para este Apple ID.",
+      "body": "Este Apple ID pertenece a más de un equipo. Signet recuerda tu elección para este Apple ID.",
       "free": "Gratuito: las apps caducan a los 7 días, 3 apps por dispositivo",
       "paid": "De pago: las apps duran un año, sin límite de apps",
       "checking": "Usando este equipo…"
     },
     "revoke": {
       "title": "¿Revocar un certificado?",
-      "body": "Este equipo ya tiene el máximo de certificados de desarrollo, así que IPAForge necesita revocar uno para crear el suyo. Las apps firmadas con el revocado dejan de renovarse.",
-      "ipaforge": "Creado por IPAForge en otro ordenador",
+      "body": "Este equipo ya tiene el máximo de certificados de desarrollo, así que Signet necesita revocar uno para crear el suyo. Las apps firmadas con el revocado dejan de renovarse.",
+      "ipaforge": "Creado por Signet en otro ordenador",
       "sidestore": "Creado por SideStore",
       "machine": "Creado en “{machine}” (normalmente Xcode)",
       "unknown": "Creado por una herramienta desconocida",
@@ -1102,7 +1102,7 @@
   },
   "signIn": {
     "title": "Añadir un Apple ID",
-    "body": "IPAForge firma las apps con él. Tu contraseña solo va a Apple.",
+    "body": "Signet firma las apps con él. Tu contraseña solo va a Apple.",
     "appleId": "Apple ID",
     "password": "Contraseña",
     "submit": "Iniciar sesión",
@@ -1113,20 +1113,20 @@
       "close": "Listo"
     },
     "rememberPassword": "Guardar mi contraseña en el llavero del sistema",
-    "rememberPasswordHint": "Permite que IPAForge vuelva a iniciar sesión por sí solo cuando caduque la sesión.",
+    "rememberPasswordHint": "Permite que Signet vuelva a iniciar sesión por sí solo cuando caduque la sesión.",
     "resuming": {
       "title": "Iniciando sesión de nuevo",
-      "body": "Iniciando sesión en {appleId} con lo que IPAForge guardó…",
+      "body": "Iniciando sesión en {appleId} con lo que Signet guardó…",
       "cancel": "Cancelar"
     }
   },
   "accounts": {
-    "description": "Los Apple ID con los que IPAForge firma apps. El que está en uso se muestra en la barra superior.",
+    "description": "Los Apple ID con los que Signet firma apps. El que está en uso se muestra en la barra superior.",
     "list": "Apple ID guardados",
     "empty": "Aún no hay Apple ID. Añade uno para instalar SideStore.",
     "notSaved": {
       "title": "No se están guardando los Apple ID",
-      "body": "IPAForge no puede usar el llavero del sistema (puede que se haya denegado el acceso), así que tus Apple ID se conservan solo hasta que se cierre. Para guardarlos, abre IPAForge de nuevo y permite el acceso al llavero cuando se te pida."
+      "body": "Signet no puede usar el llavero del sistema (puede que se haya denegado el acceso), así que tus Apple ID se conservan solo hasta que se cierre. Para guardarlos, abre Signet de nuevo y permite el acceso al llavero cuando se te pida."
     },
     "freeTeam": "{name} (gratuito)",
     "withState": "{line} · {state}",
@@ -1143,13 +1143,13 @@
     "signOut": {
       "action": "Cerrar sesión",
       "title": "¿Cerrar sesión de {appleId}?",
-      "forgets": "IPAForge olvida este Apple ID, su sesión y su contraseña guardada.",
+      "forgets": "Signet olvida este Apple ID, su sesión y su contraseña guardada.",
       "keeps": "Sus certificados de firma permanecen en este ordenador, así que al volver a iniciar sesión se reutilizan. Las apps ya instaladas siguen funcionando hasta que caduquen.",
       "confirm": "Cerrar sesión"
     }
   },
   "apps": {
-    "description": "Las apps que IPAForge instaló en este dispositivo. Renovar vuelve a firmar una antes de que caduque, conservando sus datos.",
+    "description": "Las apps que Signet instaló en este dispositivo. Renovar vuelve a firmar una antes de que caduque, conservando sus datos.",
     "refreshAll": "{count, plural, =0 {Renovar todas} other {Renovar todas (#)}}",
     "updateAll": "{count, plural, other {Actualizar todas (#)}}",
     "refresh": "Renovar",
@@ -1158,7 +1158,7 @@
     "removeApp": "Quitar {name}",
     "updateTo": "Actualizar: {version}",
     "from": "De {source}",
-    "needsIpa": "Instalada por IPAForge desde un .ipa en otro ordenador. Añade ese .ipa en Precargar una vez para renovarla aquí.",
+    "needsIpa": "Instalada por Signet desde un .ipa en otro ordenador. Añade ese .ipa en Precargar una vez para renovarla aquí.",
     "thisDevice": "este dispositivo",
     "badge": "{count, plural, one {# app para renovar pronto} other {# apps para renovar pronto}}",
     "expiry": {
@@ -1199,22 +1199,22 @@
       "autoOff": "Desactivada"
     },
     "list": {
-      "title": "Instaladas por IPAForge",
+      "title": "Instaladas por Signet",
       "count": "{count, plural, one {# app · las más próximas primero} other {# apps · las más próximas primero}}",
       "empty": "Aún no hay apps. Instala SideStore o precarga apps y aparecerán aquí."
     },
     "others": {
-      "title": "IPAForge aún no las mantiene",
-      "hint": "Instaladas antes de esta versión de IPAForge o por otra herramienta",
-      "found": "Encontrada en {source}. Renovar la instala desde allí, conservando sus datos, y IPAForge la mantiene renovada a partir de entonces.",
-      "foundMany": "Encontrada en {source} y en {count, plural, one {# fuente más} other {# fuentes más}}. Renovar la instala desde la que elijas abajo, conservando sus datos, y IPAForge la mantiene renovada a partir de entonces.",
+      "title": "Signet aún no las mantiene",
+      "hint": "Instaladas antes de esta versión de Signet o por otra herramienta",
+      "found": "Encontrada en {source}. Renovar la instala desde allí, conservando sus datos, y Signet la mantiene renovada a partir de entonces.",
+      "foundMany": "Encontrada en {source} y en {count, plural, one {# fuente más} other {# fuentes más}}. Renovar la instala desde la que elijas abajo, conservando sus datos, y Signet la mantiene renovada a partir de entonces.",
       "pickSource": "Instalar desde",
       "choice": "{source} · {version}",
-      "how": "Añade su .ipa en Precargar una vez y IPAForge la mantendrá renovada a partir de entonces."
+      "how": "Añade su .ipa en Precargar una vez y Signet la mantendrá renovada a partir de entonces."
     },
     "auto": {
       "title": "Renovar apps automáticamente",
-      "body": "Mientras IPAForge esté abierto y el dispositivo conectado, las apps se renuevan solas antes de caducar.",
+      "body": "Mientras Signet esté abierto y el dispositivo conectado, las apps se renuevan solas antes de caducar.",
       "toggle": "Renovar automáticamente",
       "when": "Renovar cuando a una app le queden",
       "days": "{count, plural, one {# día} other {# días}}"
@@ -1228,7 +1228,7 @@
       "title": "Archivos de emparejamiento",
       "hint": "Un archivo de emparejamiento permite que una app acceda a tu dispositivo por sí sola, para renovar e instalar apps. Quien lo tenga puede usar el dispositivo, así que dáselo solo a tus propias apps cuando sus instrucciones lo pidan.",
       "reading": "Leyendo los archivos de emparejamiento…",
-      "empty": "No hay apps de emparejamiento ni apps instaladas por IPAForge en este dispositivo.",
+      "empty": "No hay apps de emparejamiento ni apps instaladas por Signet en este dispositivo.",
       "classic": {
         "thisComputer": "Emparejamiento: el de este ordenador",
         "otherComputer": "Emparejamiento: el de otro ordenador",
@@ -1257,14 +1257,14 @@
       "newRemote": "Nuevo emparejamiento remoto",
       "done": "Listo",
       "addTitle": "Añadir un archivo de emparejamiento a {name}",
-      "addBody": "IPAForge escribe el archivo de emparejamiento de este ordenador en la carpeta de la app en tu dispositivo. Quien lo tenga puede usar el dispositivo: añádelo solo a apps en las que confíes.",
+      "addBody": "Signet escribe el archivo de emparejamiento de este ordenador en la carpeta de la app en tu dispositivo. Quien lo tenga puede usar el dispositivo: añádelo solo a apps en las que confíes.",
       "pathLabel": "Ruta dentro de la app",
-      "pathHint": "Según las instrucciones de la app; normalmente en Documents. IPAForge la recuerda para esta app.",
+      "pathHint": "Según las instrucciones de la app; normalmente en Documents. Signet la recuerda para esta app.",
       "pathInvalid": "Usa una ruta en Documents o Library que termine en .plist o .mobiledevicepairing.",
       "removeTitle": "¿Quitar el archivo de emparejamiento de {name}?",
       "removeBody": "Ya no podrá acceder a tu dispositivo por sí sola (renovar, instalar) hasta que se vuelva a colocar un archivo de emparejamiento.",
       "newRemoteTitle": "¿Crear un nuevo emparejamiento remoto?",
-      "newRemoteBody": "IPAForge crea un nuevo emparejamiento remoto con tu dispositivo y lo coloca en SideStore. Puede que el dispositivo te pida confiar en este ordenador. El emparejamiento remoto anterior deja de funcionar.",
+      "newRemoteBody": "Signet crea un nuevo emparejamiento remoto con tu dispositivo y lo coloca en SideStore. Puede que el dispositivo te pida confiar en este ordenador. El emparejamiento remoto anterior deja de funcionar.",
       "newRemoteConfirm": "Crear uno nuevo",
       "newRemoteWaiting": "Si tu dispositivo lo pide, toca Confiar e introduce su código.",
       "tag": "Sin archivo de emparejamiento",
@@ -1274,7 +1274,7 @@
   },
   "logs": {
     "title": "Registros",
-    "lede": "Lo que hizo IPAForge, línea por línea. Ábrelos desde cualquier sitio con",
+    "lede": "Lo que hizo Signet, línea por línea. Ábrelos desde cualquier sitio con",
     "shortcut": {
       "control": "Ctrl+",
       "command": "⌘",
@@ -1343,7 +1343,7 @@
     "empty": {
       "none": {
         "title": "Aún no hay nada registrado",
-        "body": "Las líneas aparecen aquí a medida que IPAForge trabaja: conectar un dispositivo, iniciar sesión, instalar."
+        "body": "Las líneas aparecen aquí a medida que Signet trabaja: conectar un dispositivo, iniciar sesión, instalar."
       },
       "noMatch": {
         "title": "Ninguna línea coincide",
@@ -1427,7 +1427,7 @@
       "from": "De",
       "builtin": "Integrada · de confianza",
       "added": "Una fuente que añadiste",
-      "untrusted": "De una fuente que añadiste: IPAForge no revisa sus apps.",
+      "untrusted": "De una fuente que añadiste: Signet no revisa sus apps.",
       "add": "Añadir a la lista",
       "inList": "En la lista",
       "close": "Cerrar",
@@ -1435,13 +1435,13 @@
       "noReleases": "No se pueden leer sus versiones ahora. Revisa la conexión y ábrela de nuevo."
     },
     "sources": {
-      "description": "Dónde encuentra apps Explorar apps. Las fuentes integradas las mantiene IPAForge; añade otras con su enlace (formato AltStore).",
+      "description": "Dónde encuentra apps Explorar apps. Las fuentes integradas las mantiene Signet; añade otras con su enlace (formato AltStore).",
       "add": "Añadir fuente…",
       "refreshAll": "Actualizar todas",
       "list": "Fuentes",
       "builtin": "Integrada · de confianza",
       "added": "Añadida por ti",
-      "catalogName": "Catálogo de IPAForge",
+      "catalogName": "Catálogo de Signet",
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "actualizada {when}",
       "notRead": "Aún sin leer",
@@ -1454,7 +1454,7 @@
       "remove": "Quitar {name}",
       "on": "Activada",
       "off": "Desactivada",
-      "note": "IPAForge no revisa las apps de las fuentes que añadas. Añade solo fuentes en las que confíes.",
+      "note": "Signet no revisa las apps de las fuentes que añadas. Añade solo fuentes en las que confíes.",
       "refreshOne": "Actualizar",
       "removeOne": "Quitar"
     },
@@ -1466,12 +1466,12 @@
       "check": "Comprobar",
       "checking": "Comprobando la fuente…",
       "notLink": "Introduce un enlace que empiece por https://",
-      "notHttps": "Usa un enlace https://: IPAForge solo lee fuentes mediante una conexión segura.",
+      "notHttps": "Usa un enlace https://: Signet solo lee fuentes mediante una conexión segura.",
       "previewTitle": "¿Añadir esta fuente?",
       "includes": "{count, plural, one {# app, incluida:} other {# apps, entre ellas:}}",
       "skipped": "{count, plural, one {# más omitida: su descarga no es un .ipa.} other {# más omitidas: su descarga no es un .ipa.}}",
       "warningTitle": "Añade solo fuentes en las que confíes",
-      "warningBody": "IPAForge no revisa las apps de las fuentes que añadas. Aun así, cada app se comprueba antes de instalarse.",
+      "warningBody": "Signet no revisa las apps de las fuentes que añadas. Aun así, cada app se comprueba antes de instalarse.",
       "back": "Atrás",
       "confirm": "Añadir fuente"
     },
@@ -1503,7 +1503,7 @@
     },
     "problem": {
       "notIpa": "Solo se pueden instalar archivos .ipa.",
-      "unreadable": "IPAForge no puede leer este archivo. Añádelo con Elegir archivos… en su lugar.",
+      "unreadable": "Signet no puede leer este archivo. Añádelo con Elegir archivos… en su lugar.",
       "needsIos": "Requiere iOS {needs}; este dispositivo tiene iOS {has}."
     },
     "summary": {
@@ -1523,7 +1523,7 @@
     },
     "link": {
       "title": "Añadir desde un enlace",
-      "body": "Un enlace directo a un archivo .ipa. IPAForge lo descarga y luego lo comprueba como cualquier otra app.",
+      "body": "Un enlace directo a un archivo .ipa. Signet lo descarga y luego lo comprueba como cualquier otra app.",
       "label": "Enlace",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Añadir",
@@ -1548,7 +1548,7 @@
       "refresh": {
         "profile": "Solo un perfil nuevo, no se vuelve a instalar nada",
         "certificate": "Instalada de nuevo: el certificado que la firmó ya no es válido",
-        "unmarked": "Instalada de nuevo: IPAForge no puede saber qué certificado la firmó",
+        "unmarked": "Instalada de nuevo: Signet no puede saber qué certificado la firmó",
         "appId": "Instalada de nuevo: Apple eliminó su App ID cuando caducó",
         "sidestore": "Instalada de nuevo, conservando sus datos, para que el propio SideStore muestre la fecha nueva"
       },
@@ -1568,7 +1568,7 @@
   },
   "repair": {
     "title": "Reparar SideStore",
-    "description": "IPAForge comprueba SideStore en {device} y arregla lo que le impide renovar tus apps por sí solo.",
+    "description": "Signet comprueba SideStore en {device} y arregla lo que le impide renovar tus apps por sí solo.",
     "checkAgain": "Comprobar de nuevo",
     "checking": "Comprobando SideStore…",
     "checks": "Comprobaciones",
@@ -1619,7 +1619,7 @@
       "ok": "Sigue siendo válido para Apple.",
       "revoked": "Se revocó o ha caducado. SideStore dejará de abrirse en su próximo inicio.",
       "revokedTag": "Revocado",
-      "unknown": "Instalado por otra herramienta, así que IPAForge no puede ver qué certificado lo firmó. Reparar puede instalarlo de nuevo para estar seguro."
+      "unknown": "Instalado por otra herramienta, así que Signet no puede ver qué certificado lo firmó. Reparar puede instalarlo de nuevo para estar seguro."
     },
     "own": {
       "title": "SideStore puede firmar apps por sí solo",
@@ -1638,7 +1638,7 @@
       "otherTag": "Otro ordenador"
     },
     "manual": {
-      "title": "En tu iPhone · IPAForge no puede comprobar esto",
+      "title": "En tu iPhone · Signet no puede comprobar esto",
       "tag": "Compruébalo tú",
       "vpn": {
         "title": "La VPN de SideStore está activada al renovar",
@@ -1652,7 +1652,7 @@
     "plan": {
       "title": "Reparar hará lo siguiente",
       "reinstall": "Instalar SideStore de nuevo",
-      "reinstallBody": "Desde el catálogo de IPAForge, firmado con un certificado válido que también se coloca dentro. Sus datos y tus apps se conservan.",
+      "reinstallBody": "Desde el catálogo de Signet, firmado con un certificado válido que también se coloca dentro. Sus datos y tus apps se conservan.",
       "profile": "Dar un perfil nuevo a SideStore",
       "profileBody": "No se vuelve a instalar nada.",
       "pairing": "Colocar el archivo de emparejamiento de este ordenador",
@@ -1696,7 +1696,7 @@
       "missingTag": "Falta",
       "rejected": "{device} ya no lo acepta (se restableció su confianza). Colocar el archivo de emparejamiento de este ordenador crea uno nuevo.",
       "rejectedTag": "No aceptado",
-      "other": "Es el de otro ordenador, así que IPAForge no puede comprobarlo. Colocar el archivo de emparejamiento de este ordenador lo reemplaza.",
+      "other": "Es el de otro ordenador, así que Signet no puede comprobarlo. Colocar el archivo de emparejamiento de este ordenador lo reemplaza.",
       "otherTag": "Otro ordenador",
       "notNeeded": "No hace falta por debajo de iOS 17.4.",
       "notNeededTag": "No hace falta"
@@ -1709,7 +1709,7 @@
     "sourceTitle": "Añadir {name} a SideStore",
     "sourceBody": "SideStore también muestra sus apps y las mantiene al día en el iPhone. SideStore tampoco revisa las apps de una fuente: añade solo fuentes en las que confíes.",
     "installTitle": "Instalar {name} con SideStore",
-    "installBody": "SideStore descarga {name} {version}, la firma con tu Apple ID y la instala él mismo en el iPhone. Con un Apple ID gratuito cuenta para las 3 apps. Aparece en Apps cuando IPAForge la renueve.",
+    "installBody": "SideStore descarga {name} {version}, la firma con tu Apple ID y la instala él mismo en el iPhone. Con un Apple ID gratuito cuenta para las 3 apps. Aparece en Apps cuando Signet la renueve.",
     "qrLabel": "Código QR del enlace de abajo",
     "steps": {
       "camera": "Abre la Cámara en {device} y apúntala al código.",
@@ -1753,7 +1753,7 @@
       "title": "Desbloquéalo",
       "locked": "Bloqueado",
       "unlocked": "Desbloqueado",
-      "how": "Mantenlo desbloqueado mientras IPAForge instala."
+      "how": "Mantenlo desbloqueado mientras Signet instala."
     },
     "trust": {
       "title": "Confía en este ordenador",
@@ -1810,20 +1810,20 @@
   },
   "updates": {
     "screen": {
-      "label": "Actualizando IPAForge"
+      "label": "Actualizando Signet"
     },
     "checking": {
       "title": "Buscando actualizaciones…"
     },
     "downloading": {
-      "title": "Actualizando IPAForge",
-      "body": "Ya salió la versión {version}. Se descarga e instala ahora y luego IPAForge se abre de nuevo por sí solo.",
+      "title": "Actualizando Signet",
+      "body": "Ya salió la versión {version}. Se descarga e instala ahora y luego Signet se abre de nuevo por sí solo.",
       "starting": "Iniciando la descarga…",
       "percent": "{fraction, number, percent}"
     },
     "installing": {
       "title": "Instalando {version}…",
-      "body": "IPAForge se abre de nuevo en un momento."
+      "body": "Signet se abre de nuevo en un momento."
     },
     "failed": {
       "title": "La actualización no terminó",
@@ -1833,15 +1833,15 @@
       "skip": "Usar esta versión por ahora"
     },
     "manual": {
-      "title": "Ya salió IPAForge {version}",
+      "title": "Ya salió Signet {version}",
       "body": "Esta copia se instaló desde {package, select, msi {un instalador .msi} deb {un paquete .deb} rpm {un paquete .rpm} other {un paquete}}, que no puede actualizarse solo. Descarga la versión nueva e instálala sobre esta: tus Apple ID, apps y ajustes se conservan.",
       "download": "Descargar {version}",
       "later": "Más tarde"
     },
     "nativeBuild": {
       "title": "Esta es la versión para Intel",
-      "body": "Tu Mac tiene Apple silicon, así que esta copia de IPAForge se ejecuta mediante Rosetta y todo va más lento. Descarga la versión para Apple silicon e instálala sobre esta; tus Apple ID, dispositivos y apps se conservan.",
-      "file": "IPAForge-…-mac-arm64.dmg",
+      "body": "Tu Mac tiene Apple silicon, así que esta copia de Signet se ejecuta mediante Rosetta y todo va más lento. Descarga la versión para Apple silicon e instálala sobre esta; tus Apple ID, dispositivos y apps se conservan.",
+      "file": "Signet-…-mac-arm64.dmg",
       "later": "Más tarde",
       "download": "Descargar para Apple silicon"
     }
@@ -1857,13 +1857,13 @@
       "removed": "Eliminado"
     },
     "dialog": {
-      "title": "Novedades de IPAForge",
+      "title": "Novedades de Signet",
       "everyVersion": "Todas las versiones",
       "close": "Entendido"
     },
     "page": {
       "title": "Novedades",
-      "lede": "Todo lo que cambió en IPAForge, de lo más nuevo a lo más antiguo.",
+      "lede": "Todo lo que cambió en Signet, de lo más nuevo a lo más antiguo.",
       "current": "Esta versión",
       "release": "Versión en GitHub"
     }
@@ -1897,8 +1897,8 @@
       "usedFree": "{count} de {max} en uso (los equipos gratuitos pueden tener {max})",
       "usedPaid": "{count, plural, one {# certificado} other {# certificados}}",
       "maker": {
-        "thisComputer": "IPAForge en este ordenador",
-        "ipaforge": "IPAForge en otro ordenador",
+        "thisComputer": "Signet en este ordenador",
+        "ipaforge": "Signet en otro ordenador",
         "sidestore": "SideStore",
         "machine": "“{machine}” (normalmente Xcode)",
         "unknown": "Una herramienta desconocida"
@@ -1908,7 +1908,7 @@
       "signsNothing": "No firma nada en {device}",
       "revoke": "Revocar",
       "revokeOne": "Revocar {name}",
-      "empty": "El equipo aún no tiene certificados. IPAForge crea uno la primera vez que instala.",
+      "empty": "El equipo aún no tiene certificados. Signet crea uno la primera vez que instala.",
       "import": "Importar .p12…",
       "export": "Exportar .p12"
     },
@@ -1917,7 +1917,7 @@
       "apps": "Estas dejan de abrirse en {device} hasta que se firmen de nuevo (Renovar en Apps lo hace):",
       "none": "Nada en {device} está firmado con él.",
       "noDevice": "Conecta tu dispositivo para ver cuáles de sus apps firma este certificado.",
-      "thisComputer": "IPAForge crea uno nuevo la próxima vez que instale o renueve.",
+      "thisComputer": "Signet crea uno nuevo la próxima vez que instale o renueve.",
       "sidestore": "SideStore lo creó para renovar por sí solo: crea uno nuevo la próxima vez que inicies sesión allí.",
       "machine": "Xcode en ese ordenador crea uno nuevo la próxima vez que firme.",
       "exportedToo": "Un .p12 exportado de él también deja de funcionar."
@@ -1954,7 +1954,7 @@
       "body": "{count, plural, one {Se quita de {device}. Ninguna app de allí lo necesita.} other {Se quitan de {device}. Ninguna app de allí los necesita.}}"
     },
     "groups": {
-      "hint": "Las apps del mismo grupo comparten archivos (por ejemplo, SideStore y su widget). IPAForge los crea cuando una app necesita uno.",
+      "hint": "Las apps del mismo grupo comparten archivos (por ejemplo, SideStore y su widget). Signet los crea cuando una app necesita uno.",
       "empty": "El equipo aún no tiene grupos de apps."
     },
     "devices": {
@@ -1963,7 +1963,7 @@
       "used": "{count} de {max} este año",
       "connected": "Conectado",
       "unnamed": "Dispositivo sin nombre",
-      "empty": "Aún no hay dispositivos registrados. IPAForge registra el tuyo la primera vez que instala."
+      "empty": "Aún no hay dispositivos registrados. Signet registra el tuyo la primera vez que instala."
     },
     "exportDialog": {
       "title": "Exportar el certificado de este ordenador",
@@ -1976,7 +1976,7 @@
     },
     "importDialog": {
       "title": "Importar un certificado",
-      "body": "Un .p12 de otro ordenador o de SideStore. IPAForge comprueba que Apple aún lo lista para este equipo y firma con él aquí: sin certificado nuevo, sin usar ningún hueco.",
+      "body": "Un .p12 de otro ordenador o de SideStore. Signet comprueba que Apple aún lo lista para este equipo y firma con él aquí: sin certificado nuevo, sin usar ningún hueco.",
       "noFile": "Ningún archivo elegido",
       "choose": "Elegir…",
       "password": "Su contraseña",
@@ -2005,7 +2005,7 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "welcome": {
-      "title": "Te damos la bienvenida a IPAForge",
+      "title": "Te damos la bienvenida a Signet",
       "lead": "Unos pocos pasos dejan listos tu ordenador, tu iPhone y tu Apple ID, y luego podrás instalar SideStore. Elige primero tu idioma.",
       "needTitle": "Lo que necesitarás",
       "needDevice": "Un iPhone o iPad con iOS 15 o posterior, y su cable USB",
@@ -2016,7 +2016,7 @@
     },
     "computer": {
       "title": "Este ordenador",
-      "lead": "IPAForge comprueba que este ordenador pueda iniciar sesión en Apple: los servidores de Apple, el reloj y un servidor anisette. Si no puede comunicarse con iPhone, también te dice cómo arreglarlo.",
+      "lead": "Signet comprueba que este ordenador pueda iniciar sesión en Apple: los servidores de Apple, el reloj y un servidor anisette. Si no puede comunicarse con iPhone, también te dice cómo arreglarlo.",
       "failed": "Las comprobaciones no se ejecutaron. Comprueba de nuevo u omite este paso.",
       "service": {
         "title": "Servicio de conexión con iPhone",
@@ -2028,7 +2028,7 @@
       "apple": {
         "title": "Servidores de Apple",
         "ok": "Accesibles.",
-        "fix": "IPAForge no puede acceder a Apple. Revisa tu conexión a internet, la VPN o el cortafuegos."
+        "fix": "Signet no puede acceder a Apple. Revisa tu conexión a internet, la VPN o el cortafuegos."
       },
       "clock": {
         "title": "Reloj",
@@ -2050,7 +2050,7 @@
     "appleid": {
       "title": "Tu Apple ID",
       "lead": "Apple firma las apps que instalas con tu Apple ID. Tu contraseña solo va a Apple y se queda en el llavero de este ordenador.",
-      "freeNote": "Sirve un Apple ID gratuito: sus apps duran 7 días e IPAForge puede renovarlas. Una cuenta de desarrollador de pago dura un año.",
+      "freeNote": "Sirve un Apple ID gratuito: sus apps duran 7 días e Signet puede renovarlas. Una cuenta de desarrollador de pago dura un año.",
       "signIn": "Iniciar sesión con Apple ID",
       "signedIn": "Sesión iniciada.",
       "team": "Equipo que firma las apps",
@@ -2059,13 +2059,13 @@
     },
     "banner": {
       "label": "Guía de configuración",
-      "text": "Termina de configurar IPAForge: {done} de {total} pasos hechos.",
+      "text": "Termina de configurar Signet: {done} de {total} pasos hechos.",
       "continue": "Continuar la guía",
       "notNow": "Ahora no"
     },
     "install": {
       "title": "Instalar SideStore",
-      "lead": "SideStore renueva por sí solo tus apps en el iPhone e instala más. IPAForge le da el archivo de emparejamiento y el certificado que necesita.",
+      "lead": "SideStore renueva por sí solo tus apps en el iPhone e instala más. Signet le da el archivo de emparejamiento y el certificado que necesita.",
       "notNow": "Ahora no"
     },
     "onphone": {
@@ -2074,7 +2074,7 @@
     },
     "around": {
       "title": "Todo listo",
-      "lead": "Aquí está todo. Mientras IPAForge esté abierto, renueva tus apps antes de que caduquen.",
+      "lead": "Aquí está todo. Mientras Signet esté abierto, renueva tus apps antes de que caduquen.",
       "again": "Ejecuta esta guía de nuevo cuando quieras desde Ajustes.",
       "showMe": "Muéstrame la app",
       "apps": {
@@ -2125,7 +2125,7 @@
     },
     "apps": {
       "title": "Apps",
-      "text": "Cuándo caduca cada app, con Renovar y Actualizar. IPAForge las renueva solo mientras está abierto. Los archivos de emparejamiento también están aquí."
+      "text": "Cuándo caduca cada app, con Renovar y Actualizar. Signet las renueva solo mientras está abierto. Los archivos de emparejamiento también están aquí."
     },
     "devices": {
       "title": "Dispositivos",
@@ -2137,11 +2137,11 @@
     },
     "pickers": {
       "title": "Dispositivo y Apple ID",
-      "text": "Cambia cuando quieras el iPhone o el Apple ID que IPAForge usa aquí."
+      "text": "Cambia cuando quieras el iPhone o el Apple ID que Signet usa aquí."
     },
     "logs": {
       "title": "Registros",
-      "text": "Cada paso que dio IPAForge. Adjúntalos a un informe de error (⌘L / Ctrl+L)."
+      "text": "Cada paso que dio Signet. Adjúntalos a un informe de error (⌘L / Ctrl+L)."
     },
     "settings": {
       "title": "Ajustes",
@@ -2181,8 +2181,8 @@
       "screen": "Mantén abierta la pantalla de emparejamiento: el dispositivo solo se puede encontrar mientras la muestra.",
       "network": "La misma red Wi-Fi que este ordenador: no una red de invitados, y sin VPN en ninguno de los dos.",
       "ipv6": "IPv6 activado en el router (Apple lo necesita para emparejar).",
-      "macos": "macOS: Ajustes del Sistema → Privacidad y seguridad → Red local → IPAForge activado.",
-      "windows": "Windows: permite IPAForge en redes privadas cuando el cortafuegos lo pregunte."
+      "macos": "macOS: Ajustes del Sistema → Privacidad y seguridad → Red local → Signet activado.",
+      "windows": "Windows: permite Signet en redes privadas cuando el cortafuegos lo pregunte."
     },
     "failed": "Se detuvo la búsqueda en tu red. Cierra esto y ábrelo de nuevo.",
     "code": {

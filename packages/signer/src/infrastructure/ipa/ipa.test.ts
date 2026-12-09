@@ -10,7 +10,7 @@ import {
   bytesFileSource,
   concatBytes,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   silentLogger,
   toHex,
   utf8Encode
@@ -209,7 +209,7 @@ describe('IPA round trip', () => {
         logger
       }
     ).catch((e) => e)
-    expect(plain).toBeInstanceOf(IPAForgeError) // no Payload/ → refused
+    expect(plain).toBeInstanceOf(SignetError) // no Payload/ → refused
     execFileSync('mkdir', ['-p', join(temp, 'dittoroot/Payload')])
     execFileSync('cp', [
       '-R',
@@ -245,7 +245,7 @@ describe('IPA safety', () => {
     'C:/Windows/x',
     'Payload/A.app/../../x'
   ])('rejects %s', (name) => {
-    expect(() => assertSafePath(name)).toThrow(IPAForgeError)
+    expect(() => assertSafePath(name)).toThrow(SignetError)
   })
 
   it('rejects archives containing a zip-slip entry', async () => {

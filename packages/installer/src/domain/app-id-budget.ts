@@ -1,6 +1,6 @@
 // The App ID budget for everything a run installs, checked before any App ID is created.
 import type { AppIdPlan } from '@ipaforge/apple'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { SideloadIdentityPlan } from '@ipaforge/signer'
 
 /** Every bundle identifier the plans need an App ID for (main apps and their extensions), once each. */
@@ -18,7 +18,7 @@ export const plannedIdentifiers = (
  */
 export const assertAppIdBudget = (plan: AppIdPlan, tryAnyway = false): void => {
   if (plan.enough || (tryAnyway && plan.isUnreliable)) return
-  throw new IPAForgeError(ErrorCode.AppIdQuotaExceeded, {
+  throw new SignetError(ErrorCode.AppIdQuotaExceeded, {
     data: compact({
       needed: plan.create.length,
       available: plan.available,

@@ -5,7 +5,7 @@
 // by iOS; `no-apps` with nothing installed. Nothing is due by default,
 // so automatic refresh doesn't start a run in every test. Apps whose mark names their certificate refresh with a
 // new profile only; YouTube (installed before marks) and the other tool's app are installed again.
-import { bytesFileSource, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { bytesFileSource, ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { Engine } from '@ipaforge/rpc'
 import type { FakeInstalledApp } from '@ui/services/engine/fake/types.ts'
 
@@ -124,7 +124,7 @@ const seed = (scenario: string): FakeInstalledApp[] => {
         certificateSerial: CERTIFICATE
       }
     },
-    // Installed by IPAForge on another computer: marked, but no copy kept here.
+    // Installed by Signet on another computer: marked, but no copy kept here.
     {
       bundleId: `com.stik.stikdebug.${TEAM}`,
       name: 'StikDebug',
@@ -171,7 +171,7 @@ export const createFakeInstalled = (
   readonly refreshed: (bundleIds: readonly string[]) => void
   /** After a run: an app updated from a fake source link (`…/<original bundle id>/<version>/…`) gets that version. */
   readonly updated: (urls: readonly string[]) => void
-  /** After a run: an app installed again from the catalog (marked by IPAForge elsewhere) gets 7 more days. */
+  /** After a run: an app installed again from the catalog (marked by Signet elsewhere) gets 7 more days. */
   readonly reinstalled: (catalogIds: readonly string[]) => void
 } => {
   let apps = seed(scenario)
@@ -192,7 +192,7 @@ export const createFakeInstalled = (
       const app = apps.find((candidate) => candidate.bundleId === bundleId)
 
       if (!app?.record)
-        throw new IPAForgeError(ErrorCode.KeptIpaMissing, {
+        throw new SignetError(ErrorCode.KeptIpaMissing, {
           message: 'no kept IPA',
           data: { bundleId }
         })

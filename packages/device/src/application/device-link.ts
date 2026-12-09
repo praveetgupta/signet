@@ -16,7 +16,7 @@ import type { UsbmuxDevice } from '@device/domain/types.ts'
 import { closeOnError } from '@device/infrastructure/closeable.ts'
 import { createLink, type Link } from '@device/infrastructure/framing/link.ts'
 import type { LockdownClient } from '@device/infrastructure/lockdown/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export const connectToDevice = async (
   ctx: DeviceContext,
@@ -27,7 +27,7 @@ export const connectToDevice = async (
     return ctx.usbmux.connect(device.deviceId, port)
   const { connectTcp } = ctx.deps.transport
   if (!connectTcp)
-    throw new IPAForgeError(ErrorCode.DeviceNotFound, {
+    throw new SignetError(ErrorCode.DeviceNotFound, {
       message: 'this host cannot connect to devices on the network',
       data: { device: shortUdid(device.udid) }
     })
@@ -40,7 +40,7 @@ export const connectToDevice = async (
 }
 
 const isServiceUnavailable = (error: unknown): boolean =>
-  error instanceof IPAForgeError && error.code === ErrorCode.ServiceUnavailable
+  error instanceof SignetError && error.code === ErrorCode.ServiceUnavailable
 
 /**
  * How one session starts services. `tunnel`: through the device's tunnel whenever the service has a counterpart

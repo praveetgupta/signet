@@ -8,9 +8,9 @@ import { afterAll, describe, expect, it } from 'vitest'
 import {
   ErrorCode,
   fixedClock,
-  IPAForgeError,
   isPlistDict,
   parseXmlPlist,
+  SignetError,
   silentLogger,
   toHex
 } from '@ipaforge/kernel'
@@ -197,13 +197,13 @@ describe('signBinary refusals', () => {
     ).rejects.toThrow()
   })
 
-  it('rejects non-Mach-O input with an IPAForgeError', async () => {
+  it('rejects non-Mach-O input with an SignetError', async () => {
     await expect(
       signBinary(
         new Uint8Array(64),
         { identifier: 'x', signing: { kind: 'adhoc' } },
         deps
       )
-    ).rejects.toBeInstanceOf(IPAForgeError)
+    ).rejects.toBeInstanceOf(SignetError)
   })
 })

@@ -1,14 +1,14 @@
 // The Engine's side of the channel: validates every request, answers queries, starts and tracks runs, and sends
-// every failure back as a serialized IPAForgeError. Nothing a peer sends can make it throw.
+// every failure back as a serialized SignetError. Nothing a peer sends can make it throw.
 
 import type { z } from 'zod'
 
 import {
   ErrorCode,
-  type IPAForgeError,
   type LogRecord,
+  type SignetError,
   silentLogger,
-  toIPAForgeError
+  toSignetError
 } from '@ipaforge/kernel'
 import { createCheckpointStore } from '@rpc/application/server/checkpoints.ts'
 import { createCommandStarter } from '@rpc/application/server/commands.ts'
@@ -50,7 +50,7 @@ export const createRpcServer = ({
       if (quiet) return
       log.warn('RPC send failed', {
         type: body.type,
-        code: toIPAForgeError(error).code
+        code: toSignetError(error).code
       })
     }
   }
@@ -87,7 +87,7 @@ export const createRpcServer = ({
     'choose-save-folder': () => saveFolders.choose()
   }
 
-  const sendError = (id: string, error: IPAForgeError): void => {
+  const sendError = (id: string, error: SignetError): void => {
     // A catalogued failure is an answer the UI shows; an unexpected one is a bug worth seeing in the log.
     if (error.code === ErrorCode.Unexpected)
       log.warn('RPC request failed unexpectedly', {
@@ -106,7 +106,7 @@ export const createRpcServer = ({
       )(request)
       send({ type: 'response', id: request.id, value: toWire(value) })
     } catch (error) {
-      sendError(request.id, toIPAForgeError(error))
+      sendError(request.id, toSignetError(error))
     }
   }
 

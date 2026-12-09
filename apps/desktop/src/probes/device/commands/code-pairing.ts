@@ -1,7 +1,7 @@
 // device-probe tv-browse and tv-pair: Apple TV and Apple Vision Pro, paired by the code they show (no cable).
 // tv-browse lists the devices showing their pairing screen. tv-pair [--name <name>] pairs with one (the code is
 // typed here), then finds it again on the network and opens a session through its tunnel, as the app does. This
-// run's secrets live in memory, so the pairing is gone when it ends; the device keeps "IPAForge" in its list.
+// run's secrets live in memory, so the pairing is gone when it ends; the device keeps "Signet" in its list.
 import { createInterface } from 'node:readline/promises'
 
 import type { DeviceProbe } from '@desktop/probes/device/context.ts'

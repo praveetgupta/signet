@@ -13,8 +13,8 @@ import { decodePem } from '@device/domain/pairing/pem.ts'
 import {
   bytesFileSource,
   ErrorCode,
-  IPAForgeError,
   parsePlist,
+  SignetError,
   utf8Encode
 } from '@ipaforge/kernel'
 
@@ -24,13 +24,13 @@ const codeOf = async (
   try {
     await promise
   } catch (error) {
-    if (error instanceof IPAForgeError) return error.code
+    if (error instanceof SignetError) return error.code
     throw error
   }
   return undefined
 }
 
-/** The pair records IPAForge saved of its own (the secret store also remembers devices' Wi-Fi addresses). */
+/** The pair records Signet saved of its own (the secret store also remembers devices' Wi-Fi addresses). */
 const ownPairRecords = (rig: { secrets: { values: Map<string, unknown> } }) =>
   [...rig.secrets.values.keys()].filter((key) => key.startsWith('pair-record/'))
 
@@ -92,21 +92,19 @@ const OS_NEVER_PAIRS = {}
 const pairRequests = (rig: TestRig): number =>
   rig.device.requests.filter((r) => r === 'lockdown:Pair').length
 
-/** The OS's record stays the OS's: IPAForge never sends `SavePairRecord` (or anything else that writes). */
+/** The OS's record stays the OS's: Signet never sends `SavePairRecord` (or anything else that writes). */
 const expectUsbmuxdUntouched = (rig: TestRig): void => {
   expect(rig.fake.requests).not.toContain('SavePairRecord')
   expect(rig.fake.requests).not.toContain('DeletePairRecord')
 }
 
-const rejectionOf = async (
-  promise: Promise<unknown>
-): Promise<IPAForgeError> => {
+const rejectionOf = async (promise: Promise<unknown>): Promise<SignetError> => {
   const error = await promise.then(
     () => undefined,
     (e: unknown) => e
   )
-  if (!(error instanceof IPAForgeError))
-    throw new Error(`expected an IPAForgeError, got ${String(error)}`)
+  if (!(error instanceof SignetError))
+    throw new Error(`expected an SignetError, got ${String(error)}`)
   return error
 }
 
@@ -259,7 +257,7 @@ describe('pairing and sessions', () => {
     expectUsbmuxdUntouched(rig)
   })
 
-  it("pairs again once when the device rejects IPAForge's own record", async () => {
+  it("pairs again once when the device rejects Signet's own record", async () => {
     const rig = await createRig({}, {}, OS_NEVER_PAIRS)
     await (await rig.manager.open(rig.device.udid, { method: 'own' })).close()
     const first = parsePairRecord(
@@ -393,9 +391,9 @@ describe('installing apps', () => {
     const error = await handle
       .installIpa(bytesFileSource('App.ipa', utf8Encode('IPA:x')))
       .catch((e: unknown) => e)
-    expect(error).toBeInstanceOf(IPAForgeError)
-    expect((error as IPAForgeError).code).toBe(ErrorCode.InstallFailed)
-    expect((error as IPAForgeError).data?.installError).toBe(
+    expect(error).toBeInstanceOf(SignetError)
+    expect((error as SignetError).code).toBe(ErrorCode.InstallFailed)
+    expect((error as SignetError).data?.installError).toBe(
       'ApplicationVerificationFailed'
     )
     expect([...rig.device.media.files.keys()]).toEqual([])
@@ -685,8 +683,8 @@ describe('install failure classification', () => {
     const error = await handle
       .installIpa(bytesFileSource('a.ipa', utf8Encode('IPA:a')))
       .catch((e: unknown) => e)
-    expect((error as IPAForgeError).code).toBe(ErrorCode.FreeAppLimit)
-    expect((error as IPAForgeError).data?.freeProfileApps).toEqual([
+    expect((error as SignetError).code).toBe(ErrorCode.FreeAppLimit)
+    expect((error as SignetError).data?.freeProfileApps).toEqual([
       'T.com.a.T',
       'T.com.b.T',
       'T.com.c.T'

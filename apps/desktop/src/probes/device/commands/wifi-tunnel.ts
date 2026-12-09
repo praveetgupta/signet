@@ -1,5 +1,5 @@
 // device-probe rp-tunnel [--mb 20]: the iOS 17.4+ tunnel over Wi-Fi. It makes (or checks) the remote pairing over
-// usbmuxd, then opens the tunnel with it (remote pairing on the network, IPAForge's own TLS-PSK, the CDTunnel
+// usbmuxd, then opens the tunnel with it (remote pairing on the network, Signet's own TLS-PSK, the CDTunnel
 // handshake, the tunnel's TCP client and RSD), and times an upload through the tunnel's AFC (written, then deleted).
 import type { DeviceProbe } from '@desktop/probes/device/context.ts'
 import { createProbeLogger } from '@desktop/probes/shared/logger.ts'

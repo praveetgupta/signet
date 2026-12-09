@@ -13,7 +13,7 @@ import type { TunnelParameters } from '@device/infrastructure/tunnel/types.ts'
 import {
   ByteWriter,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -29,7 +29,7 @@ const responseSchema = z.looseObject({
 })
 
 const malformed = (message: string, cause?: unknown) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `CDTunnel: ${message}`,
     ...(cause === undefined ? {} : { cause })
   })

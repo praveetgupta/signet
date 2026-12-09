@@ -1,7 +1,7 @@
 import { Button, Modal } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
-import type { IPAForgeError } from '@ipaforge/kernel'
+import type { SignetError } from '@ipaforge/kernel'
 import { NoticeBox } from '@ui/features/devices/components/notice-box.tsx'
 import { PairHeader } from '@ui/features/devices/pair/components/pair-header.tsx'
 import { errorBodyKey, errorTitleKey } from '@ui/i18n/required-keys.ts'
@@ -9,7 +9,7 @@ import type { PairableDevice } from '@ui/services/engine/types.ts'
 
 type FailedStepProps = {
   target: PairableDevice
-  error: IPAForgeError
+  error: SignetError
   onBack: () => void
   onClose: () => void
 }

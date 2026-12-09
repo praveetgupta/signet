@@ -3,7 +3,7 @@ import { skipToken, useQuery } from '@tanstack/react-query'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 
 /**
- * Whether the OS refuses IPAForge local network access (macOS), as the device feed last said: false until it does.
+ * Whether the OS refuses Signet local network access (macOS), as the device feed last said: false until it does.
  * Never fetched: only the feed writes it, so nothing can overwrite what the feed said.
  */
 export const useLocalNetworkDenied = (): boolean => {

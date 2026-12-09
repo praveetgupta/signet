@@ -14,7 +14,7 @@ type ImportCertificateDialogProps = {
 }
 
 /**
- * Imports a .p12 from another computer or SideStore with its password: IPAForge checks Apple still lists its
+ * Imports a .p12 from another computer or SideStore with its password: Signet checks Apple still lists its
  * certificate for the team, then signs with it here (no new certificate, no slot used).
  */
 export const ImportCertificateDialog = ({

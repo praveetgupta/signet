@@ -9,7 +9,7 @@ import { useUpdateState } from '@ui/features/updates/hooks/use-update-state.ts'
 type UpdateGateProps = { children: ReactNode }
 
 /**
- * Keeps the app behind the update screen while IPAForge checks for, downloads and installs a newer version, so an
+ * Keeps the app behind the update screen while Signet checks for, downloads and installs a newer version, so an
  * old version isn't used meanwhile. After a failure the user may go on; a copy that can't update itself only says
  * a new version is out, and the Intel build on an Apple silicon Mac says where the faster one is.
  */

@@ -38,7 +38,7 @@ import {
   createDict,
   ErrorCode,
   fromHex,
-  IPAForgeError,
+  SignetError,
   toHex
 } from '@ipaforge/kernel'
 
@@ -331,7 +331,7 @@ describe('RSDCheckin', () => {
   it('turns a refusal into device.service_unavailable', async () => {
     const { checkedIn } = await checkIn([[['Error', 'ServiceProhibited']]])
     const error = await checkedIn.catch((caught: unknown) => caught)
-    expect(error).toBeInstanceOf(IPAForgeError)
+    expect(error).toBeInstanceOf(SignetError)
     expect(error).toMatchObject({
       code: ErrorCode.ServiceUnavailable,
       data: { error: 'ServiceProhibited' }

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createSigstoreVerifier } from '@desktop/main/updates/sigstore-verifier.ts'
 
 const VERSION = '0.1.0-alpha.99'
-const FILE = `/cache/pending/IPAForge-${VERSION}-win-x64.exe`
+const FILE = `/cache/pending/Signet-${VERSION}-win-x64.exe`
 const BUNDLE = { mediaType: 'application/vnd.dev.sigstore.bundle.v0.3+json' }
 
 const setup = (verifyBundle = vi.fn(async () => ({}))) => {
@@ -18,7 +18,7 @@ const setup = (verifyBundle = vi.fn(async () => ({}))) => {
   return { verifier, fetchJson, verifyBundle }
 }
 
-const ORG = 'https://github.com/IPAForge/ipaforge/.github/workflows/release.yml'
+const ORG = 'https://github.com/Signet/ipaforge/.github/workflows/release.yml'
 const OLD = 'https://github.com/SirReaDy/ipaforge/.github/workflows/release.yml'
 
 /** sigstore-js's error for a valid signature made by another workflow. */
@@ -34,7 +34,7 @@ describe('createSigstoreVerifier', () => {
     await verifier.verify(FILE, VERSION)
 
     expect(fetchJson).toHaveBeenCalledWith(
-      `https://github.com/IPAForge/ipaforge/releases/download/v${VERSION}/IPAForge-${VERSION}-win-x64.exe.sigstore.json`
+      `https://github.com/Signet/ipaforge/releases/download/v${VERSION}/Signet-${VERSION}-win-x64.exe.sigstore.json`
     )
     expect(verifyBundle).toHaveBeenCalledWith(BUNDLE, Buffer.from([1, 2, 3]), {
       certificateIssuer: 'https://token.actions.githubusercontent.com',
@@ -94,7 +94,7 @@ describe('createSigstoreVerifier', () => {
     })
 
     await expect(verifier.verify(FILE, VERSION)).rejects.toThrow(
-      `No signature for IPAForge-${VERSION}-win-x64.exe in the ${VERSION} release`
+      `No signature for Signet-${VERSION}-win-x64.exe in the ${VERSION} release`
     )
   })
 })

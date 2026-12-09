@@ -19,12 +19,12 @@ import type {
 } from '@catalog/domain/types.ts'
 import { findGithubAsset } from '@catalog/infrastructure/github.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const sourcesOf = (app: CatalogApp, channel: Channel): Source[] => {
   const release = app.channels[channel]
   if (!release) {
-    throw new IPAForgeError(ErrorCode.CatalogUnavailable, {
+    throw new SignetError(ErrorCode.CatalogUnavailable, {
       message: `${app.name} has no ${channel} channel`,
       data: { appId: app.id, channel }
     })
@@ -133,8 +133,8 @@ const noReleaseError = (
   app: CatalogApp,
   channel: Channel,
   skipped: readonly Skip[]
-): IPAForgeError =>
-  new IPAForgeError(
+): SignetError =>
+  new SignetError(
     skipped.some((skip) => skip.reason === 'no-checksum')
       ? ErrorCode.ChecksumMissing
       : ErrorCode.ReleaseSourceGone,

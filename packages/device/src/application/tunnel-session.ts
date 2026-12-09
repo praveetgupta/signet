@@ -14,10 +14,10 @@ import type { UsbmuxDevice } from '@device/domain/types.ts'
 import { closeOnError } from '@device/infrastructure/closeable.ts'
 import { createLockdownClient } from '@device/infrastructure/lockdown/client.ts'
 import { toDeviceInfo } from '@device/infrastructure/lockdown/device-info.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const unavailable = (device: UsbmuxDevice, service: string) =>
-  new IPAForgeError(ErrorCode.ServiceUnavailable, {
+  new SignetError(ErrorCode.ServiceUnavailable, {
     message: `${service} is not offered through the tunnel`,
     data: { device: shortUdid(device.udid), service }
   })

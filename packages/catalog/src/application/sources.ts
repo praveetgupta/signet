@@ -1,4 +1,4 @@
-// App sources: IPAForge's catalog and SideStore's source built in, plus the AltStore-format sources the user adds.
+// App sources: Signet's catalog and SideStore's source built in, plus the AltStore-format sources the user adds.
 // Each source's last good copy is saved, so Preload still shows its apps when it can't be reached; the failure is kept
 // (in memory) and shown next to it.
 import {
@@ -23,11 +23,11 @@ import type {
   SourceInfo
 } from '@catalog/domain/types.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 type Copy = { readonly fetchedAt: Date; readonly content: SourceContent }
 
-const CATALOG_NAME = 'IPAForge catalog'
+const CATALOG_NAME = 'Signet catalog'
 
 const entriesOf = (deps: CatalogDeps, state: SourceState): SourceEntry[] => {
   const disabled = new Set(state.disabled)
@@ -104,7 +104,7 @@ export const createSources = (
       return fresh
     } catch (error) {
       const code =
-        error instanceof IPAForgeError
+        error instanceof SignetError
           ? error.code
           : ErrorCode.AppSourceUnreachable
 
@@ -148,7 +148,7 @@ export const createSources = (
         (entry) => entry.url === normalised || entry.url === url.trim()
       )
     )
-      throw new IPAForgeError(ErrorCode.AppSourceExists, {
+      throw new SignetError(ErrorCode.AppSourceExists, {
         message: 'source already added',
         data: { url: normalised }
       })
@@ -205,7 +205,7 @@ export const createSources = (
         )
 
         if (!entry)
-          throw new IPAForgeError(ErrorCode.AppSourceInvalid, {
+          throw new SignetError(ErrorCode.AppSourceInvalid, {
             message: 'source not saved'
           })
 

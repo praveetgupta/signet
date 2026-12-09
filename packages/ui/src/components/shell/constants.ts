@@ -1,6 +1,6 @@
 import type { StatusTone } from '@ui/components/shell/types.ts'
 
-/** Who made IPAForge, as the sidebar's credit names them. */
+/** Who made Signet, as the sidebar's credit names them. */
 export const AUTHOR = 'Dan Motpan'
 
 /** The year the copyright notice names (the first release's). */

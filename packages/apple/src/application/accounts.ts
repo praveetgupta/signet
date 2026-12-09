@@ -18,8 +18,8 @@ import { nonEmpty } from '@apple/domain/values.ts'
 import {
   compact,
   ErrorCode,
-  IPAForgeError,
   type SecretStore,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -33,7 +33,7 @@ const displayNameOf = (session: AppleSession): string | undefined =>
 const findAccount = (index: AccountIndex, id: string): SavedAccount => {
   const account = index.accounts.find((candidate) => candidate.id === id)
   if (!account)
-    throw new IPAForgeError(ErrorCode.AccountNotFound, { data: { id } })
+    throw new SignetError(ErrorCode.AccountNotFound, { data: { id } })
   return account
 }
 

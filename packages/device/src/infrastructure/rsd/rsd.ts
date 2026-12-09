@@ -42,7 +42,7 @@ import {
   isXpcDictionary
 } from '@device/infrastructure/rsd/xpc.ts'
 import { XpcUuid } from '@device/infrastructure/rsd/xpc-uuid.ts'
-import { concatBytes, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { concatBytes, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export type RsdHandshakeOptions = {
   /** Largest HTTP/2 frame or XPC message accepted from the device. */
@@ -151,8 +151,8 @@ const toService = (
 const parseHandshake = (body: XpcDictionary): RsdHandshake => {
   const parsed = handshakeSchema.safeParse(body)
   if (!parsed.success)
-    throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
-      message: 'RSD: the device sent a Handshake IPAForge cannot read',
+    throw new SignetError(ErrorCode.DeviceProtocolError, {
+      message: 'RSD: the device sent a Handshake Signet cannot read',
       cause: parsed.error
     })
   const { Services, Properties, MessagingProtocolVersion } = parsed.data
@@ -200,7 +200,7 @@ const awaitHandshake = async (
         frame(Http2FrameType.Ping, 0, next.payload, Http2Flag.Ack)
       )
     else if (next.type === Http2FrameType.GoAway)
-      throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+      throw new SignetError(ErrorCode.DeviceProtocolError, {
         message: 'RSD: the device closed the connection (GOAWAY)',
         data: describeGoAway(next.payload)
       })
@@ -231,7 +231,7 @@ export const rsdHandshake = async (
     timer = setTimeout(
       () =>
         reject(
-          new IPAForgeError(ErrorCode.DeviceTimeout, {
+          new SignetError(ErrorCode.DeviceTimeout, {
             message: `RSD: no Handshake from the device in ${timeoutMs} ms`
           })
         ),

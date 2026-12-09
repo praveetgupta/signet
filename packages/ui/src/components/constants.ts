@@ -8,7 +8,7 @@ export const runElsewhere = {
 } as const
 
 /**
- * Icon colours for apps whose source gives none (the IPAForge catalog, an .ipa): picked by name, so an app keeps its
+ * Icon colours for apps whose source gives none (the Signet catalog, an .ipa): picked by name, so an app keeps its
  * colour everywhere. Deep enough for a white letter.
  */
 export const ICON_TINTS = [

@@ -19,7 +19,7 @@ import type {
   TcpConnectionContext,
   TcpSegment
 } from '@device/infrastructure/tunnel/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** Something to send that takes sequence space: data, or a SYN or FIN (one each). */
 type Entry = {
@@ -193,7 +193,7 @@ export const createTcpConnection = (
         timeouts: timeoutsInARow
       })
       fail(
-        new IPAForgeError(ErrorCode.DeviceTimeout, {
+        new SignetError(ErrorCode.DeviceTimeout, {
           message: `tunnel: port ${ctx.remotePort} stopped acknowledging (${config.maxRetransmits} retransmissions)`,
           data: { port: ctx.remotePort }
         })
@@ -307,7 +307,7 @@ export const createTcpConnection = (
 
   const unusable = (): Error =>
     failure ??
-    new IPAForgeError(ErrorCode.DeviceDisconnected, {
+    new SignetError(ErrorCode.DeviceDisconnected, {
       message: `tunnel: the connection to port ${ctx.remotePort} is closed`
     })
 
@@ -344,7 +344,7 @@ export const createTcpConnection = (
     },
     startTls: () =>
       Promise.reject(
-        new IPAForgeError(ErrorCode.DeviceProtocolError, {
+        new SignetError(ErrorCode.DeviceProtocolError, {
           message: 'no TLS inside the tunnel: it is already encrypted'
         })
       ),
@@ -363,7 +363,7 @@ export const createTcpConnection = (
     if (state === 'over') return
     if (segment.flags & TcpFlag.Rst) {
       fail(
-        new IPAForgeError(ErrorCode.DeviceDisconnected, {
+        new SignetError(ErrorCode.DeviceDisconnected, {
           message: `tunnel: the device reset the connection to port ${ctx.remotePort}`,
           data: { port: ctx.remotePort }
         })

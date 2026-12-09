@@ -1,5 +1,5 @@
 // Before a refresh: which apps need only a new profile and which must be signed and installed again. An app keeps
-// working on a new profile as long as the certificate that signed it is still valid on Apple's side; IPAForge's mark
+// working on a new profile as long as the certificate that signed it is still valid on Apple's side; Signet's mark
 // in the app says which one that was. Without the mark (installed before marks, or by another tool) it can't tell,
 // so the app is installed again, and so is an app whose App ID Apple has removed (a free team's go after 7 days),
 // since no new profile can be made for it. SideStore is installed again too (over itself, its data kept) when the version on
@@ -33,7 +33,7 @@ export type RefreshPlanQuery = {
   readonly bundleIds: readonly string[]
 }
 
-/** SideStore, alone or inside LiveContainer, as IPAForge installed it from the catalog. */
+/** SideStore, alone or inside LiveContainer, as Signet installed it from the catalog. */
 const isSideStore = (marker: AppMarker): boolean =>
   marker.origin.kind === 'catalog' &&
   CATALOG_PAIRING_APPS[marker.origin.appId] !== undefined

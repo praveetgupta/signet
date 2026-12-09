@@ -8,7 +8,7 @@ describe('issueUrl', () => {
       issueUrl('Install failed: device.locked', 'code: device.locked')
     )
     expect(url.origin + url.pathname).toBe(
-      'https://github.com/IPAForge/ipaforge/issues/new'
+      'https://github.com/Signet/ipaforge/issues/new'
     )
     expect(url.searchParams.get('title')).toBe('Install failed: device.locked')
     expect(url.searchParams.get('body')).toContain(

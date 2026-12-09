@@ -2,7 +2,7 @@
 
 # Translations
 
-IPAForge is translated by pull request. The app's strings live in this repository, the website's strings and the install guide in the website's, as plain JSON files and one Markdown guide, so a translation is a change like any other.
+Signet is translated by pull request. The app's strings live in this repository, the website's strings and the install guide in the website's, as plain JSON files and one Markdown guide, so a translation is a change like any other.
 
 **To help translate,** copy a language's file, translate the values, and open a pull request. Keep the keys, the `{placeholders}` and the ICU syntax as they are in English.
 
@@ -10,9 +10,9 @@ IPAForge is translated by pull request. The app's strings live in this repositor
 
 | What | Files | Repository |
 |---|---|---|
-| **App** | `packages/ui/src/locales/<lang>.json` (source `en.json`) | IPAForge/ipaforge |
-| **Website** | `src/i18n/<lang>.json` (source `en.json`) | IPAForge/ipaforge.github.io |
-| **Install guide** | `src/guides/<lang>/installing.md` (source `docs/installing.md` in IPAForge/ipaforge) | IPAForge/ipaforge.github.io |
+| **App** | `packages/ui/src/locales/<lang>.json` (source `en.json`) | Signet/ipaforge |
+| **Website** | `src/i18n/<lang>.json` (source `en.json`) | Signet/ipaforge.github.io |
+| **Install guide** | `src/guides/<lang>/installing.md` (source `docs/installing.md` in Signet/ipaforge) | Signet/ipaforge.github.io |
 
 The release notes stay in English: ipaforge.com shows them in English on every language's Release notes page, with a note saying so. The website's Troubleshooting page is made from the app's error texts, so it needs nothing of its own.
 

@@ -1,6 +1,6 @@
 import type { UpdatePhase } from '@ui/features/updates/types.ts'
 
-/** The phases that keep the app behind the update screen: IPAForge doesn't run an old version while it updates. */
+/** The phases that keep the app behind the update screen: Signet doesn't run an old version while it updates. */
 export const blockingPhases = {
   idle: false,
   checking: true,

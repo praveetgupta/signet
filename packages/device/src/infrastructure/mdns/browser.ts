@@ -20,7 +20,7 @@ import type {
   ResourceRecord,
   WifiAdvert
 } from '@device/infrastructure/mdns/types.ts'
-import { ErrorCode, IPAForgeError, toIPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toSignetError } from '@ipaforge/kernel'
 
 const ROUNDS_BEFORE_LOST = 3
 
@@ -74,11 +74,11 @@ export const browseService = async (
     } catch (error) {
       // Refused local network access is the caller's to report; anything else is retried next round.
       if (
-        error instanceof IPAForgeError &&
+        error instanceof SignetError &&
         error.code === ErrorCode.LocalNetworkDenied
       )
         throw error
-      logger.debug('mDNS query not sent', { code: toIPAForgeError(error).code })
+      logger.debug('mDNS query not sent', { code: toSignetError(error).code })
     }
   }
 
@@ -142,7 +142,7 @@ export const browseService = async (
       if (!message.isResponse) return
       records = message.records
     } catch (error) {
-      logger.debug('mDNS answer skipped', { code: toIPAForgeError(error).code })
+      logger.debug('mDNS answer skipped', { code: toSignetError(error).code })
       return
     }
     for (const record of records) take(record)

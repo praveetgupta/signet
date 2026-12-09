@@ -8,7 +8,7 @@ const made = (machineName?: string) =>
 
 describe('certificateOrigin', () => {
   it('knows its own certificates', () => {
-    expect(certificateOrigin(made('IPAForge'))).toBe('ipaforge')
+    expect(certificateOrigin(made('Signet'))).toBe('ipaforge')
   })
 
   it('tells SideStore, a computer and an unnamed certificate apart', () => {

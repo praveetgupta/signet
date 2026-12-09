@@ -24,7 +24,7 @@ import { describeError } from '@desktop/probes/apple/describe-error.ts'
 import { parseInstallProbeArgs } from '@desktop/probes/install/args.ts'
 import { INSTALL_COMMANDS } from '@desktop/probes/install/commands/index.ts'
 import { createInstallProbe } from '@desktop/probes/install/context.ts'
-import { IPAForgeError } from '@ipaforge/kernel'
+import { SignetError } from '@ipaforge/kernel'
 
 const USAGE = `usage: install-probe <command> [options]
   plan <file.ipa|catalogAppId>   read-only preview (identity, App ID budget, free-app slots, certificate)
@@ -46,7 +46,7 @@ try {
 } catch (error) {
   console.error(`✗ ${describeError(error)}`)
   // Usage mistakes are plain errors; anything from the Engine gets the diagnosis the UI would show.
-  if (error instanceof IPAForgeError) {
+  if (error instanceof SignetError) {
     const { code, recovery } = probe.engine.classify(error)
     console.error(`  diagnosis: ${code}; recovery: ${recovery.join(', ')}`)
   }

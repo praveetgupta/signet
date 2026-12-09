@@ -4,9 +4,9 @@ import { MAX_DEPTH, WRAPPERS } from '@installer/diagnostics/constants.ts'
 import type { RecoveryAction } from '@installer/diagnostics/recovery.ts'
 import {
   ErrorCode,
-  IPAForgeError,
   isAbortError,
-  isErrorCode
+  isErrorCode,
+  SignetError
 } from '@ipaforge/kernel'
 
 export type Diagnosis = {
@@ -26,7 +26,7 @@ const foreignCode = (error: unknown): ErrorCode | undefined => {
 }
 
 const codeOf = (error: unknown, depth = 0): ErrorCode => {
-  if (!(error instanceof IPAForgeError))
+  if (!(error instanceof SignetError))
     return foreignCode(error) ?? ErrorCode.Unexpected
   if (
     !WRAPPERS.has(error.code) ||

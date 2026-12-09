@@ -15,7 +15,7 @@ type ReleaseArticleProps = {
 }
 
 /**
- * One version on the changelog: its number and date, the one IPAForge runs marked, its release on GitHub (the
+ * One version on the changelog: its number and date, the one Signet runs marked, its release on GitHub (the
  * downloads and the longer notes), then its notes.
  */
 export const ReleaseArticle = ({ notes, isCurrent }: ReleaseArticleProps) => {

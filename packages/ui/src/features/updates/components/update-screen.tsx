@@ -12,7 +12,7 @@ type UpdateScreenProps = {
   onSkip: () => void
 }
 
-/** The whole window while IPAForge updates on launch: one card that says how far along it is. */
+/** The whole window while Signet updates on launch: one card that says how far along it is. */
 export const UpdateScreen = ({ state, onSkip }: UpdateScreenProps) => {
   const { t } = useTranslation()
 

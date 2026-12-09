@@ -10,11 +10,11 @@ import {
   compact,
   createDict,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
   type PlistLimits,
   parsePlist,
+  SignetError,
   serializeXmlPlist
 } from '@ipaforge/kernel'
 
@@ -42,7 +42,7 @@ export const parsePairRecord = (
     isPlistDict(value) ? value : undefined
   )
   if (!parsed.success) {
-    throw new IPAForgeError(ErrorCode.InvalidPairRecord, {
+    throw new SignetError(ErrorCode.InvalidPairRecord, {
       message: 'malformed pair record',
       cause: parsed.error
     })

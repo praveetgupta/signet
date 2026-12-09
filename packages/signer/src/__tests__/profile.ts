@@ -35,7 +35,7 @@ export const makeProfile = async (
   ])
   const plist = serializeXmlPlist(
     createDict([
-      ['AppIDName', `IPAForge ${options.bundleId}`],
+      ['AppIDName', `Signet ${options.bundleId}`],
       ['ApplicationIdentifierPrefix', [options.teamId]],
       ['CreationDate', new Date('2026-10-01T00:00:00Z')],
       ['DeveloperCertificates', [...options.certificates]],
@@ -51,7 +51,7 @@ export const makeProfile = async (
         [...(options.devices ?? ['00008110-000A1B2C3D4E5F60'])]
       ],
       ['TeamIdentifier', [options.teamId]],
-      ['TeamName', 'IPAForge Test'],
+      ['TeamName', 'Signet Test'],
       ['TimeToLive', 7],
       ['UUID', crypto.randomUUID().toUpperCase()],
       ['Version', 1]

@@ -1,4 +1,4 @@
-// SideStore's links from IPAForge: a source you added goes to SideStore by a QR code (one at a time with Add all),
+// SideStore's links from Signet: a source you added goes to SideStore by a QR code (one at a time with Add all),
 // and an app from a source can be installed by SideStore itself, the version picked; built-in sources have none.
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'

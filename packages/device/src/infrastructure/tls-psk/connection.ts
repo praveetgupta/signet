@@ -1,5 +1,5 @@
 // A TLS 1.2 PSK connection over another `Connection`, as a `Connection` itself: what the remote pairing tunnel runs
-// on. iOS refuses the PSK cipher suites of Electron's TLS library (the SHA-1 ones), so this is IPAForge's own,
+// on. iOS refuses the PSK cipher suites of Electron's TLS library (the SHA-1 ones), so this is Signet's own,
 // with the one suite iOS takes: TLS_PSK_WITH_AES_128_GCM_SHA256.
 import type { Connection } from '@device/domain/ports/types.ts'
 import {

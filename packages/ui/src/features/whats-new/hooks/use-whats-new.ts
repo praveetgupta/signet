@@ -7,7 +7,7 @@ import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import { selectionKeys } from '@ui/state/selection/constants.ts'
 
 /**
- * What's new after an update: open once for the version IPAForge now runs, then remembered as seen. Not on a new
+ * What's new after an update: open once for the version Signet now runs, then remembered as seen. Not on a new
  * install's first launch, which only remembers the version.
  */
 export const useWhatsNew = () => {

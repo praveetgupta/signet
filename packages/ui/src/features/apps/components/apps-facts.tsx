@@ -8,7 +8,7 @@ type AppsFactsProps = {
   settings: AutoRefreshSettings
 }
 
-/** The next app to expire, how many apps IPAForge keeps refreshed, and whether it does so by itself. */
+/** The next app to expire, how many apps Signet keeps refreshed, and whether it does so by itself. */
 export const AppsFacts = ({ managed, settings }: AppsFactsProps) => {
   const { t } = useTranslation()
   const next = managed.find((view) => view.daysLeft !== undefined)

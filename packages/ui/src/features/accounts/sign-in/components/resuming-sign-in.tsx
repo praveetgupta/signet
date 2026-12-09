@@ -6,7 +6,7 @@ type ResumingSignInProps = {
   onCancel: () => void
 }
 
-/** "Sign in again" before Apple asks for anything: IPAForge uses what it saved for this Apple ID. */
+/** "Sign in again" before Apple asks for anything: Signet uses what it saved for this Apple ID. */
 export const ResumingSignIn = ({ appleId, onCancel }: ResumingSignInProps) => {
   const { t } = useTranslation()
 

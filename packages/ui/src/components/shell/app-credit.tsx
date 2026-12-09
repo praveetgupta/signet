@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import { AUTHOR, COPYRIGHT_YEAR } from '@ui/components/shell/constants.ts'
 
-/** Who made IPAForge, at the foot of the sidebar. */
+/** Who made Signet, at the foot of the sidebar. */
 export const AppCredit = () => {
   const { t } = useTranslation()
 

@@ -42,7 +42,7 @@ export const infoCommand =
       })
     })
 
-/** `--own` pairs with IPAForge's own certificates straight away; by default the OS's pairing is awaited. */
+/** `--own` pairs with Signet's own certificates straight away; by default the OS's pairing is awaited. */
 const pairMethod = ({ args }: DeviceProbe): PairMethod =>
   args.flag('own') ? 'own' : 'os'
 
@@ -51,7 +51,7 @@ export const pairCommand = (probe: DeviceProbe) => async (): Promise<void> => {
   const method = pairMethod(probe)
   console.log(
     method === 'own'
-      ? "pairing with IPAForge's own record: unlock the device and tap Trust"
+      ? "pairing with Signet's own record: unlock the device and tap Trust"
       : "waiting for this computer's pairing: unlock the device and tap Trust (own pairing after the timeout)"
   )
   await probe.manager.pair(device.udid, {

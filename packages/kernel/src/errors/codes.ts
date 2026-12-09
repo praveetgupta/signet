@@ -123,12 +123,12 @@ export const ErrorCode = {
   CertificateMachineIdMissing: 'installer.certificate_machine_id_missing',
   /** The account has several teams and none was chosen or remembered. */
   TeamRequired: 'installer.team_required',
-  /** Refresh: the app wasn't installed by IPAForge here, or its kept IPA is gone; it has to be added again. */
+  /** Refresh: the app wasn't installed by Signet here, or its kept IPA is gone; it has to be added again. */
   KeptIpaMissing: 'installer.kept_ipa_missing',
   WrongApp: 'installer.wrong_app',
   /** Refresh keeps the installed version, and that version can't be downloaded again (Update installs the newest). */
   VersionUnavailable: 'installer.version_unavailable',
-  /** Pairing files: the app isn't on the device, or isn't a pairing app or an app IPAForge installed. */
+  /** Pairing files: the app isn't on the device, or isn't a pairing app or an app Signet installed. */
   PairingAppNotFound: 'installer.pairing_app_not_found',
   /** Export: this computer keeps no certificate for the team yet (nothing installed with it here). */
   CertificateNotStored: 'installer.certificate_not_stored',

@@ -2,7 +2,7 @@
 // the Install page or a list of apps from the Preload page, one at a time since it holds the device. It follows the
 // run handle's events into a RunView, forwards answers, and starts the next run: resumed from the last checkpoint,
 // or anew with a changed input (another Apple ID or channel).
-import { compact, toIPAForgeError } from '@ipaforge/kernel'
+import { compact, toSignetError } from '@ipaforge/kernel'
 import type { RemoteResult } from '@ipaforge/rpc'
 import type { InstallRun } from '@ui/services/engine/types.ts'
 import {
@@ -60,7 +60,7 @@ export const createActiveRunStore = ({
   }
 
   const fail = (run: InstallRun, error: unknown) => {
-    const failure = toIPAForgeError(error)
+    const failure = toSignetError(error)
     log.warn('install run broke off', { code: failure.code })
     setView(run, (view) => brokenView(view, failure), now())
     onSettled?.()

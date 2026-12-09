@@ -7,8 +7,8 @@ import type { AppleDeps } from '@apple/types.ts'
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
   type PlistDict,
+  SignetError,
   silentLogger
 } from '@ipaforge/kernel'
 
@@ -17,7 +17,7 @@ const UDID = '00008110-000A1B2C3D4E401C'
 const PHONE = { udid: UDID, name: 'Phone', platform: 'ios' } as const
 
 const developerError = (action: string, resultCode: number) =>
-  new IPAForgeError(ErrorCode.DeveloperRequestFailed, {
+  new SignetError(ErrorCode.DeveloperRequestFailed, {
     data: { action, resultCode }
   })
 
@@ -116,8 +116,6 @@ describe('registerDevice', () => {
     const { ctx } = context(async () => {
       throw developerError('addDevice', 5405)
     })
-    await expect(registerDevice(ctx, team, PHONE)).rejects.toThrow(
-      IPAForgeError
-    )
+    await expect(registerDevice(ctx, team, PHONE)).rejects.toThrow(SignetError)
   })
 })

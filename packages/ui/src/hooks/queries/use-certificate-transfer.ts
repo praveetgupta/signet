@@ -7,7 +7,7 @@ import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 
 /**
  * The team's certificate as a .p12: exporting this computer's (saved where the user chooses, as
- * `IPAForge-<serial>.p12`), and importing one made elsewhere, which then shows as this computer's.
+ * `Signet-<serial>.p12`), and importing one made elsewhere, which then shows as this computer's.
  */
 export const useCertificateTransfer = (query: TeamQuery | undefined) => {
   const engine = useEngine()
@@ -25,7 +25,7 @@ export const useCertificateTransfer = (query: TeamQuery | undefined) => {
       }) => {
         if (!query) return
         await files.save(
-          `IPAForge-${serialNumber}.p12`,
+          `Signet-${serialNumber}.p12`,
           await engine.exportCertificate(query, password)
         )
       }

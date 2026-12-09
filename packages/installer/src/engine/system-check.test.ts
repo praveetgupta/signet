@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { createHarness } from '@installer/__tests__/harness.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 describe('the setup guide’s computer check', () => {
   it('finds everything ready', async () => {
@@ -30,7 +30,7 @@ describe('the setup guide’s computer check', () => {
     })
     Object.assign(h.devices.manager, {
       listDevices: async () => {
-        throw new IPAForgeError(ErrorCode.UsbmuxdUnavailable)
+        throw new SignetError(ErrorCode.UsbmuxdUnavailable)
       }
     })
 

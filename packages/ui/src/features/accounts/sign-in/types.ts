@@ -1,4 +1,4 @@
-import type { IPAForgeError } from '@ipaforge/kernel'
+import type { SignetError } from '@ipaforge/kernel'
 import type { PromptRequest } from '@ipaforge/rpc'
 import type { Account, SignInRun } from '@ui/services/engine/types.ts'
 
@@ -11,7 +11,7 @@ export type SignInState =
   | {
       readonly phase: 'form'
       readonly isPending: boolean
-      readonly error?: IPAForgeError | undefined
+      readonly error?: SignetError | undefined
     }
   | {
       readonly phase: 'prompt'

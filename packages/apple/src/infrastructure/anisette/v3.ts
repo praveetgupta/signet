@@ -29,10 +29,10 @@ import {
   createDict,
   ErrorCode,
   fromBase64,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
   parsePlist,
+  SignetError,
   serializeXmlPlist,
   toBase64,
   trimEndChar,
@@ -115,7 +115,7 @@ const applePlist = async (
   const value = parsePlist(response.body)
   const inner = isPlistDict(value) ? value.Response : undefined
   if (!isPlistDict(inner))
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: `${url}: no Response`
     })
   return inner
@@ -126,8 +126,8 @@ const provisioningUrls = async (deps: AppleDeps) => ({
   finish: await bagUrl(deps, 'midFinishProvisioning')
 })
 
-const anisetteError = (message: string, cause?: unknown): IPAForgeError =>
-  new IPAForgeError(ErrorCode.AnisetteUnavailable, compact({ message, cause }))
+const anisetteError = (message: string, cause?: unknown): SignetError =>
+  new SignetError(ErrorCode.AnisetteUnavailable, compact({ message, cause }))
 
 const parseSocketMessage = (value: unknown): SocketMessage => {
   const parsed = socketMessageSchema.safeParse(value)
@@ -142,8 +142,8 @@ const socketReader = (socket: WebSocketLike, timeoutMs: number) => {
     resolve: (value: unknown) => void
     reject: (error: unknown) => void
   }[] = []
-  let failure: IPAForgeError | undefined
-  const fail = (error: IPAForgeError) => {
+  let failure: SignetError | undefined
+  const fail = (error: SignetError) => {
     failure ??= error
     for (const waiter of waiters.splice(0)) waiter.reject(failure)
   }
@@ -198,7 +198,7 @@ const socketReader = (socket: WebSocketLike, timeoutMs: number) => {
 
 const expectStep = (message: { result: string }, wanted: string): void => {
   if (message.result !== wanted) {
-    throw new IPAForgeError(ErrorCode.AnisetteUnavailable, {
+    throw new SignetError(ErrorCode.AnisetteUnavailable, {
       message: `anisette provisioning: expected ${wanted}, got ${message.result}`,
       data: { anisetteResult: message.result }
     })
@@ -209,7 +209,7 @@ const stringField = (dict: PlistDict, key: string): string => {
   const value = dict[key]
   if (typeof value === 'string') return value
   if (value instanceof Uint8Array) return toBase64(value)
-  throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+  throw new SignetError(ErrorCode.AppleProtocolError, {
     message: `provisioning response has no ${key}`
   })
 }
@@ -254,7 +254,7 @@ export const provisionV3 = async (
     const done = await reader.next()
     expectStep(done, 'ProvisioningSuccess')
     if (typeof done.adi_pb !== 'string') {
-      throw new IPAForgeError(ErrorCode.AnisetteUnavailable, {
+      throw new SignetError(ErrorCode.AnisetteUnavailable, {
         message: 'provisioning succeeded without adi_pb'
       })
     }

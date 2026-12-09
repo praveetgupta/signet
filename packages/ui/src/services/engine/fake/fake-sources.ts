@@ -1,8 +1,8 @@
-// App sources for the fake Engine: the IPAForge catalog and SideStore built in, and links added by hand. A link with
+// App sources for the fake Engine: the Signet catalog and SideStore built in, and links added by hand. A link with
 // "unreachable" or "notsource" in it fails that way, and "skipped" leaves two apps out, so every case can be tried.
 // Scenario `source-offline` makes SideStore's source fail to refresh (its last copy is still shown); `sources-added`
 // starts with a source added by hand.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { Engine } from '@ipaforge/rpc'
 import { fakeCatalogApps } from '@ui/services/engine/fake/fake-data.ts'
 import type {
@@ -119,10 +119,10 @@ export const createFakeSources = (
   let entries: Entry[] = [
     {
       id: 'ipaforge',
-      url: 'https://raw.githubusercontent.com/IPAForge/ipaforge/main/catalog/sources.json',
+      url: 'https://raw.githubusercontent.com/Signet/ipaforge/main/catalog/sources.json',
       builtin: true,
       enabled: true,
-      name: 'IPAForge catalog',
+      name: 'Signet catalog',
       apps: [],
       skipped: 0
     },
@@ -167,7 +167,7 @@ export const createFakeSources = (
   })
 
   const fail = (code: ErrorCode, url: string) => {
-    throw new IPAForgeError(code, { message: code, data: { url } })
+    throw new SignetError(code, { message: code, data: { url } })
   }
 
   const check = async (url: string) => {

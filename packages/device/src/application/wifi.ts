@@ -16,7 +16,7 @@ import {
   WIFI_DEVICES_KEY
 } from '@device/domain/wifi.ts'
 import type { LockdownClient } from '@device/infrastructure/lockdown/types.ts'
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 
 const turnOnWifiConnections = async (
   ctx: DeviceContext,
@@ -71,7 +71,7 @@ export const prepareWifi = async (
       ctx.deps.logger.warn('Wi-Fi setup skipped', {
         device: shortUdid(device.udid),
         step: step.name,
-        code: toIPAForgeError(error).code
+        code: toSignetError(error).code
       })
     }
   }

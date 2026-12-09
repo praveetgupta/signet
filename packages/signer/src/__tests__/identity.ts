@@ -65,7 +65,7 @@ export const createTestIdentity = async (
 ): Promise<TestIdentity> => {
   const teamId = options.teamId ?? 'ABCDE12345'
   const commonName =
-    options.commonName ?? `Apple Development: IPAForge Test (${teamId})`
+    options.commonName ?? `Apple Development: Signet Test (${teamId})`
   const keys = await testKeys()
 
   const certificate = new pkijs.Certificate()
@@ -75,7 +75,7 @@ export const createTestIdentity = async (
   })
   const subject = rdn([
     [OID_COUNTRY, 'US'],
-    [OID_ORGANIZATION, 'IPAForge Test'],
+    [OID_ORGANIZATION, 'Signet Test'],
     [OID_ORGANIZATIONAL_UNIT, teamId],
     [OID_COMMON_NAME, commonName]
   ])

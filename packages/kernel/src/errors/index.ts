@@ -1,12 +1,12 @@
 export { ErrorCode, isErrorCode } from '@kernel/errors/codes.ts'
 export {
-  IPAForgeError,
   isAbortError,
-  isIPAForgeError,
-  toIPAForgeError
+  isSignetError,
+  SignetError,
+  toSignetError
 } from '@kernel/errors/ipaforge-error.ts'
 export type {
   ErrorData,
-  IPAForgeErrorOptions,
-  SerializedError
+  SerializedError,
+  SignetErrorOptions
 } from '@kernel/errors/types.ts'

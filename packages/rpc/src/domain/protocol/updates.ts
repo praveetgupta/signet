@@ -17,7 +17,7 @@ const linkSchema = z.url({ protocol: /^https$/ })
 export const manualPackageSchema = z.enum(['msi', 'deb', 'rpm', 'other'])
 
 /**
- * Where updating IPAForge is, as the host reports it on every launch. Until it is `idle` (or the user goes on after
+ * Where updating Signet is, as the host reports it on every launch. Until it is `idle` (or the user goes on after
  * a failure) the app waits behind the update screen.
  */
 export const updateStateSchema = z.discriminatedUnion('phase', [
@@ -36,7 +36,7 @@ export const updateStateSchema = z.discriminatedUnion('phase', [
     total: bytesSchema,
     bytesPerSecond: bytesSchema
   }),
-  // Downloaded: IPAForge quits, installs it and opens again.
+  // Downloaded: Signet quits, installs it and opens again.
   z.object({ phase: z.literal('installing'), version: versionSchema }),
   // The updater's own words in `reason`; `url` is the release's page, to download it by hand.
   z.object({
@@ -45,7 +45,7 @@ export const updateStateSchema = z.discriminatedUnion('phase', [
     reason: z.string().max(MAX_REASON_LENGTH),
     url: linkSchema
   }),
-  // A newer version is out but this copy can't install it itself: the file for this system (when IPAForge knows
+  // A newer version is out but this copy can't install it itself: the file for this system (when Signet knows
   // which one it is) and where it is, else the release's page.
   z.object({
     phase: z.literal('manual'),

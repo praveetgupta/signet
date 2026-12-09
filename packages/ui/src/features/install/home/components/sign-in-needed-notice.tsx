@@ -7,7 +7,7 @@ import { SignInDialog } from '@ui/features/accounts/sign-in/sign-in-dialog.tsx'
 import { useActiveAccount, useDevicesInUse } from '@ui/hooks/use-selection.ts'
 
 /**
- * Says when the Apple ID in use needs signing in again, with a way to do it now: with what IPAForge saved, so it
+ * Says when the Apple ID in use needs signing in again, with a way to do it now: with what Signet saved, so it
  * asks only for what's missing (usually the code). It does not block installing: the run's sign-in step asks too.
  */
 export const SignInNeededNotice = () => {

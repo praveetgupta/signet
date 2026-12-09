@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import { PromptKind } from '@ipaforge/rpc'
 import type {
   SignInState,
@@ -73,7 +73,7 @@ export const useSignIn = (
         setState({
           phase: 'form',
           isPending: false,
-          error: toIPAForgeError(error)
+          error: toSignetError(error)
         })
     )
   }

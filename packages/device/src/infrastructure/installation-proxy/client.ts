@@ -22,9 +22,9 @@ import type {
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
   type Logger,
   type PlistDict,
+  SignetError,
   stringAt
 } from '@ipaforge/kernel'
 
@@ -64,14 +64,14 @@ export const createInstallationProxy = (
     if (watch.idleTimeoutMs === undefined && !watch.signal) return reading
 
     return new Promise((resolve, reject) => {
-      const stop = (error: IPAForgeError) => {
+      const stop = (error: SignetError) => {
         cleanup()
         void link.close()
         reject(error)
       }
       const onAbort = () =>
         stop(
-          new IPAForgeError(ErrorCode.Aborted, { message: 'install cancelled' })
+          new SignetError(ErrorCode.Aborted, { message: 'install cancelled' })
         )
       const timer =
         watch.idleTimeoutMs === undefined
@@ -79,7 +79,7 @@ export const createInstallationProxy = (
           : setTimeout(
               () =>
                 stop(
-                  new IPAForgeError(ErrorCode.DeviceTimeout, {
+                  new SignetError(ErrorCode.DeviceTimeout, {
                     message: `installation_proxy was silent for ${watch.idleTimeoutMs} ms (the device may be locked)`
                   })
                 ),

@@ -21,7 +21,7 @@ export const manualUpdate = (
       packageType: kind,
       url: releasePage(version)
     }
-  const fileName = `IPAForge-${version}-${file.os}-${fileArch}.${file.extension}`
+  const fileName = `Signet-${version}-${file.os}-${fileArch}.${file.extension}`
 
   return {
     phase: 'manual',

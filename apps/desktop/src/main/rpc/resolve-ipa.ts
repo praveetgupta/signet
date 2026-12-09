@@ -8,7 +8,7 @@ import {
   ErrorCode,
   type FileSource,
   type HttpClient,
-  IPAForgeError
+  SignetError
 } from '@ipaforge/kernel'
 import type { ResolveIpa } from '@ipaforge/rpc'
 
@@ -21,7 +21,7 @@ const openFile = async (path: string): Promise<FileSource> => {
   try {
     return await nodeFileSource(path)
   } catch (cause) {
-    throw new IPAForgeError(ErrorCode.InvalidBundle, {
+    throw new SignetError(ErrorCode.InvalidBundle, {
       message: 'the picked IPA cannot be read',
       cause
     })
@@ -46,7 +46,7 @@ const download = async (
   const response = await http.request({ method: 'GET', url, signal })
   if (response.status < 200 || response.status >= 300) {
     await response.body.cancel()
-    throw new IPAForgeError(ErrorCode.DownloadFailed, {
+    throw new SignetError(ErrorCode.DownloadFailed, {
       message: 'IPA download failed',
       data: { status: response.status }
     })

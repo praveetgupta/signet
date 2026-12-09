@@ -10,10 +10,10 @@ import { plistInteger } from '@device/infrastructure/framing/plist-values.ts'
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
   type Logger,
   type PlistDict,
-  type PlistValue
+  type PlistValue,
+  SignetError
 } from '@ipaforge/kernel'
 
 const PROFILE_TYPE = 'Provisioning'
@@ -40,7 +40,7 @@ const payloads = (response: PlistDict): Uint8Array[] =>
 const ensureOk = (response: PlistDict, messageType: string): PlistDict => {
   const status = statusOf(response)
   if (status !== STATUS_OK) {
-    throw new IPAForgeError(ErrorCode.ServiceUnavailable, {
+    throw new SignetError(ErrorCode.ServiceUnavailable, {
       message: `misagent ${messageType} failed with status ${status}`,
       data: { misagentStatus: status, messageType }
     })

@@ -7,7 +7,7 @@ import { PromptKind } from '@installer/domain/prompts.ts'
 import type { StepContext } from '@installer/pipeline/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { AppleSession, SavedAccount, SignInResult } from '@ipaforge/apple'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const finish = async (
   deps: InstallerDeps,
@@ -80,7 +80,7 @@ export const signInSavedAccount = async (
     (candidate) => candidate.id === accountId
   )
   if (!account)
-    throw new IPAForgeError(ErrorCode.AccountNotFound, {
+    throw new SignetError(ErrorCode.AccountNotFound, {
       data: { id: accountId }
     })
   return account

@@ -6,7 +6,7 @@ import { StepHeader } from '@ui/features/guide/components/step-header.tsx'
 import { aroundCards } from '@ui/features/guide/constants.ts'
 import { useGuideStep } from '@ui/features/guide/hooks/use-guide-step.ts'
 
-/** You're set up: where each part of IPAForge is, then the tour of the pages (it starts as the guide closes). */
+/** You're set up: where each part of Signet is, then the tour of the pages (it starts as the guide closes). */
 export const AroundStep = () => {
   const { t } = useTranslation()
   const nav = useGuideStep()

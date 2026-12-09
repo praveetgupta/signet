@@ -42,7 +42,7 @@ export const rememberInstalled = async (
       })
     )
   } catch (error) {
-    // The app is installed; only Refresh from IPAForge won't be possible.
+    // The app is installed; only Refresh from Signet won't be possible.
     deps.logger.warn('could not remember the installed app', {
       bundleId,
       cause: error

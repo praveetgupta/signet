@@ -10,9 +10,9 @@ import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-cli
 import { createFixedUpdateSource } from '@ui/services/updates/fixed-update-source.ts'
 
 const NEXT = '0.1.0-alpha.99'
-const RELEASE = `https://github.com/IPAForge/ipaforge/releases/tag/v${NEXT}`
-const FILE = `IPAForge-${NEXT}-win-x64.msi`
-const FILE_URL = `https://github.com/IPAForge/ipaforge/releases/download/v${NEXT}/${FILE}`
+const RELEASE = `https://github.com/Signet/ipaforge/releases/tag/v${NEXT}`
+const FILE = `Signet-${NEXT}-win-x64.msi`
+const FILE_URL = `https://github.com/Signet/ipaforge/releases/download/v${NEXT}/${FILE}`
 
 const renderWith = (state: UpdateState) => {
   const updates = createFixedUpdateSource(state)
@@ -60,7 +60,7 @@ describe('UpdateGate', () => {
 
   it('on an Apple silicon Mac running the Intel build, says so and opens the Apple silicon download', async () => {
     const user = userEvent.setup()
-    const url = 'https://github.com/IPAForge/ipaforge/releases/latest'
+    const url = 'https://github.com/Signet/ipaforge/releases/latest'
     const { links } = await renderWith({
       phase: 'idle',
       nativeBuild: { url }

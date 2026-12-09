@@ -1,5 +1,5 @@
 // Refresh the way SideStore does it: an app whose certificate is still valid gets new profiles only (nothing is
-// reinstalled); one whose certificate was revoked or replaced, or that carries no IPAForge mark, is installed again,
+// reinstalled); one whose certificate was revoked or replaced, or that carries no Signet mark, is installed again,
 // and so is SideStore, which shows the expiry of the profile inside its own files.
 import { describe, expect, it, vi } from 'vitest'
 
@@ -61,7 +61,7 @@ const harnessWith = (
       profiles
     },
     apple: {
-      existingCertificates: [{ serialNumber: VALID, machineName: 'IPAForge' }],
+      existingCertificates: [{ serialNumber: VALID, machineName: 'Signet' }],
       appIds
     }
   })

@@ -1,6 +1,6 @@
 // The folders the user picked in the host's dialog for Save signed .ipa instead, by id. The page names a folder only
 // by its id, so a run can write only where the user chose.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { ChooseSaveFolder } from '@rpc/domain/ports/choose-save-folder.ts'
 import type { ChosenFolder } from '@rpc/domain/types.ts'
 
@@ -32,7 +32,7 @@ export const createSaveFolders = (
     pathOf: (id) => {
       const path = folders.get(id)
       if (path === undefined)
-        throw new IPAForgeError(ErrorCode.InvalidRpcMessage, {
+        throw new SignetError(ErrorCode.InvalidRpcMessage, {
           message: 'unknown save folder'
         })
 

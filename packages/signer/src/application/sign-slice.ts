@@ -2,8 +2,8 @@
 import {
   compact,
   ErrorCode,
-  IPAForgeError,
   type PlistDict,
+  SignetError,
   utf8Encode
 } from '@ipaforge/kernel'
 import { NSPECIAL } from '@signer/application/constants.ts'
@@ -64,7 +64,7 @@ const highestSpecialSlot = (special: SpecialSlotData): number =>
 
 const assertDecrypted = (slice: Slice, identifier: string): void => {
   if (!isEncryptedSlice(slice)) return
-  throw new IPAForgeError(ErrorCode.EncryptedBinary, {
+  throw new SignetError(ErrorCode.EncryptedBinary, {
     message:
       'binary is FairPlay-encrypted (App Store build); a decrypted IPA is required',
     data: { identifier }
@@ -249,7 +249,7 @@ const embedSignature = (
   superBlob: Uint8Array
 ): void => {
   if (superBlob.byteLength > prepared.datasize) {
-    throw new IPAForgeError(ErrorCode.Unexpected, {
+    throw new SignetError(ErrorCode.Unexpected, {
       message: 'signature larger than its reservation',
       data: { signature: superBlob.byteLength, reserved: prepared.datasize }
     })

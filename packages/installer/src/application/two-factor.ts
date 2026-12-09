@@ -11,7 +11,7 @@ import type {
   TwoFactorMethod,
   TwoFactorMethods
 } from '@ipaforge/apple'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 const offeredMethods = (methods: TwoFactorMethods): TwoFactorMethod[] => [
   ...(methods.trustedDevice ? [{ type: 'trusted_device' as const }] : []),
@@ -28,7 +28,7 @@ const chooseMethod = async (
   const offered = offeredMethods(methods)
   const [only] = offered
   if (!only)
-    throw new IPAForgeError(ErrorCode.TwoFactorUnsupported, {
+    throw new SignetError(ErrorCode.TwoFactorUnsupported, {
       message: 'no second-factor method offered'
     })
   if (offered.length === 1) return only
@@ -36,8 +36,7 @@ const chooseMethod = async (
 }
 
 const isInvalidCode = (error: unknown): boolean =>
-  error instanceof IPAForgeError &&
-  error.code === ErrorCode.TwoFactorInvalidCode
+  error instanceof SignetError && error.code === ErrorCode.TwoFactorInvalidCode
 
 /** Trusted devices first (their code is already on the way); otherwise the method the user picks. */
 const firstMethod = async (

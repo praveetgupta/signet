@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import {
   assertCompatible,
   checkCompatibility
@@ -181,7 +181,7 @@ describe('checkCompatibility', () => {
 })
 
 describe('assertCompatible', () => {
-  it('throws the problem as an IPAForgeError with its data', () => {
+  it('throws the problem as an SignetError with its data', () => {
     const thrown = (() => {
       try {
         assertCompatible(inspection({ minimumOSVersion: '26.1' }), IPHONE)
@@ -190,7 +190,7 @@ describe('assertCompatible', () => {
       }
       return undefined
     })()
-    expect(thrown).toBeInstanceOf(IPAForgeError)
+    expect(thrown).toBeInstanceOf(SignetError)
     expect(thrown).toMatchObject({
       code: ErrorCode.UnsupportedIos,
       data: { minimumOSVersion: '26.1', iosVersion: '18.0' }

@@ -13,7 +13,7 @@ import {
   required,
   updateJob
 } from '@installer/steps/app-job.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 import { assertCompatible } from '@ipaforge/signer'
 
 export const inspectStep = (
@@ -37,11 +37,11 @@ export const inspectStep = (
         : undefined
 
     if (replaces !== undefined && inspection.app.identifier !== replaces)
-      throw new IPAForgeError(ErrorCode.WrongApp, {
+      throw new SignetError(ErrorCode.WrongApp, {
         data: { expected: replaces, found: inspection.app.identifier }
       })
     if (version !== undefined && inspection.app.version !== version)
-      throw new IPAForgeError(ErrorCode.VersionUnavailable, {
+      throw new SignetError(ErrorCode.VersionUnavailable, {
         data: { expected: version, found: inspection.app.version ?? null }
       })
     assertCompatible(inspection, required(state.device, 'device summary'))

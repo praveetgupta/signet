@@ -14,7 +14,7 @@ import { sideStorePairingStep } from '@installer/steps/sidestore-pairing.ts'
 import { signInStep } from '@installer/steps/sign-in.ts'
 import { teamStep } from '@installer/steps/team.ts'
 import type { Channel } from '@ipaforge/catalog'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export type RepairSideStoreInput = {
   readonly udid: string
@@ -53,7 +53,7 @@ export const repairSideStoreFlow = (
       REPAIR_SIDESTORE
     )
   if (!(input.profile || input.pairing))
-    throw new IPAForgeError(ErrorCode.Unexpected, {
+    throw new SignetError(ErrorCode.Unexpected, {
       message: 'repairSideStore has nothing to do'
     })
 

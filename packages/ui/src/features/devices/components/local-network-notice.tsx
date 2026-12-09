@@ -11,7 +11,7 @@ type LocalNetworkNoticeProps = {
   isDenied?: boolean | undefined
 }
 
-/** macOS refused IPAForge local network access: devices on Wi-Fi can't be found until it is allowed. */
+/** macOS refused Signet local network access: devices on Wi-Fi can't be found until it is allowed. */
 export const LocalNetworkNotice = ({ isDenied }: LocalNetworkNoticeProps) => {
   const { t } = useTranslation()
   const { links } = useUiServices()

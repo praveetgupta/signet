@@ -19,10 +19,10 @@ import type { LockdownClient } from '@device/infrastructure/lockdown/types.ts'
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
   type Logger,
   type PlistDict,
-  type PlistValue
+  type PlistValue,
+  SignetError
 } from '@ipaforge/kernel'
 
 const pairRecordDict = (record: LockdownPairRecord): PlistDict =>
@@ -65,7 +65,7 @@ export const createLockdownClient = (
       const response = await request('QueryType')
       const type = response.Type
       if (type !== LOCKDOWN_QUERY_TYPE) {
-        throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+        throw new SignetError(ErrorCode.DeviceProtocolError, {
           message: `unexpected lockdown type ${String(type)}`
         })
       }
@@ -121,7 +121,7 @@ export const createLockdownClient = (
       ])
       const sessionId = response.SessionID
       if (typeof sessionId !== 'string') {
-        throw new IPAForgeError(ErrorCode.DeviceProtocolError, {
+        throw new SignetError(ErrorCode.DeviceProtocolError, {
           message: 'StartSession returned no SessionID'
         })
       }
@@ -137,7 +137,7 @@ export const createLockdownClient = (
       ])
       const port = plistInteger(response.Port)
       if (!isValidPort(port)) {
-        throw new IPAForgeError(ErrorCode.ServiceUnavailable, {
+        throw new SignetError(ErrorCode.ServiceUnavailable, {
           message: `${service}: no port`,
           data: { service }
         })

@@ -40,7 +40,7 @@ const sourceOfOrigin = (
 /**
  * How Refresh installs an app again, always at the version on the device (a refresh never changes the version):
  * the copy this computer kept, when it is that version (the app may have updated itself since); else that version
- * from where its IPAForge mark says it came from; else, for an app without a mark, the catalog or a source that
+ * from where its Signet mark says it came from; else, for an app without a mark, the catalog or a source that
  * lists that version. A marked app from a file can still get a new profile without being installed again.
  */
 export const refreshPlan = (

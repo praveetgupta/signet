@@ -9,7 +9,7 @@ import type { ListedDevice } from '@ui/hooks/queries/use-devices.ts'
 type ChecklistNoticeBodyProps = { udid: string; device: ListedDevice }
 
 /**
- * What IPAForge sees left on a ready device (LocalDevVPN, say), with Show the checklist. A device that isn't ready
+ * What Signet sees left on a ready device (LocalDevVPN, say), with Show the checklist. A device that isn't ready
  * has its own notice already (unlock it, trust, Developer Mode), so this waits for it.
  */
 export const ChecklistNoticeBody = ({

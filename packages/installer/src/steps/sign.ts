@@ -82,7 +82,7 @@ export const signToScratch = async (
       profiles: required(job.profiles, 'profiles'),
       appGroups: identity.appGroups,
       deviceUdid: state.udid,
-      // SideStore's certificate (when it may have it), and IPAForge's mark with where the app came from.
+      // SideStore's certificate (when it may have it), and Signet's mark with where the app came from.
       additions: withMarker(
         forSaving ? undefined : certificateAdditions(job, certificate, der),
         markerFor(

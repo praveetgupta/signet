@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "IPAForge"
+    "name": "Signet"
   },
   "shell": {
     "skipToContent": "Ugrás a tartalomra",
@@ -66,7 +66,7 @@
     },
     "signInNeeded": {
       "title": "Az Apple ID-ddel újra be kell jelentkezned",
-      "body": "A(z) {appleId} mentett munkamenete lejárt. Telepíthetsz így is: az IPAForge a jelszót a megfelelő lépésnél kéri el."
+      "body": "A(z) {appleId} mentett munkamenete lejárt. Telepíthetsz így is: az Signet a jelszót a megfelelő lépésnél kéri el."
     },
     "blocked": {
       "title": "Az Apple letiltotta a(z) {appleId} azonosítót ezen: {device}",
@@ -112,7 +112,7 @@
       "certificateNew": "Újat készítünk",
       "certificatesOnTeam": "{count, plural, =0 {Még egy sincs a csapatban} one {# van a csapatban} other {# van a csapatban}}",
       "team": "Csapat",
-      "certificateNewWhy": "Az IPAForge-nak még nincs saját tanúsítványa ebben a csapatban. {count, plural, =0 {} one {A már meglévő egy másik eszközé, amely megtartja a privát kulcsát.} other {A már meglévő # más eszközöké, amelyek megtartják a privát kulcsaikat.}}"
+      "certificateNewWhy": "Az Signet-nak még nincs saját tanúsítványa ebben a csapatban. {count, plural, =0 {} one {A már meglévő egy másik eszközé, amely megtartja a privát kulcsát.} other {A már meglévő # más eszközöké, amelyek megtartják a privát kulcsaikat.}}"
     },
     "readiness": {
       "noDevice": "Előbb csatlakoztass egy eszközt.",
@@ -176,11 +176,11 @@
       },
       "wifi": {
         "title": "Ez az eszköz Wi-Fi-n csatlakozik",
-        "body": "A nagy alkalmazások kábellel sokkal gyorsabban települnek. Wi-Fi-n az IPAForge tömörítve küldi őket, hogy időt spóroljon."
+        "body": "A nagy alkalmazások kábellel sokkal gyorsabban települnek. Wi-Fi-n az Signet tömörítve küldi őket, hogy időt spóroljon."
       },
       "unsupportedPrompt": {
         "title": "Ehhez a lépéshez válasz kell",
-        "body": "Az IPAForge-nak választ kell adnod egy kérdésre, amelyet ez a verzió nem tud megjeleníteni. Szakítsd meg a telepítést, és frissítsd az IPAForge-ot."
+        "body": "Az Signet-nak választ kell adnod egy kérdésre, amelyet ez a verzió nem tud megjeleníteni. Szakítsd meg a telepítést, és frissítsd az Signet-ot."
       },
       "backToInstall": "Vissza a Telepítéshez",
       "report": {
@@ -261,15 +261,15 @@
     "language": {
       "title": "Nyelv",
       "system": "Rendszer ({language})",
-      "hint": "Az IPAForge a rendszer nyelvét követi, hacsak itt nem választasz másikat.",
+      "hint": "Az Signet a rendszer nyelvét követi, hacsak itt nem választasz másikat.",
       "draft": "vázlat"
     },
     "anisette": {
       "title": "Anisette szerverek",
-      "hint": "Az Apple-be való bejelentkezéshez anisette szerver kell, amely megmondja az Apple-nek, melyik számítógép jelentkezik be. Az IPAForge magától használ egy működőt; válassz itt, ha egy bizonyos szervert szeretnél, vagy add hozzá a sajátodat.",
+      "hint": "Az Apple-be való bejelentkezéshez anisette szerver kell, amely megmondja az Apple-nek, melyik számítógép jelentkezik be. Az Signet magától használ egy működőt; válassz itt, ha egy bizonyos szervert szeretnél, vagy add hozzá a sajátodat.",
       "add": "Szerver hozzáadása",
       "loading": "Szerverek betöltése…",
-      "modeLabel": "Hogyan választ szervert az IPAForge",
+      "modeLabel": "Hogyan választ szervert az Signet",
       "mode": {
         "automatic": "Automatikus",
         "chosen": "Szerver kiválasztása"
@@ -277,9 +277,9 @@
       "modeHint": {
         "automatic": "Ebben a sorrendben próbálja a szervereket, és továbblép, ha az egyik hibázik.",
         "chosen": "Mindig ezt használja: {name}.",
-        "none": "Válaszd ki a szervert, amelyet az IPAForge mindig használjon."
+        "none": "Válaszd ki a szervert, amelyet az Signet mindig használjon."
       },
-      "noneChosen": "Még nincs kiválasztott szerver: amíg nem választasz, az IPAForge magától választ.",
+      "noneChosen": "Még nincs kiválasztott szerver: amíg nem választasz, az Signet magától választ.",
       "chosenDown": "A(z) {name} nem válaszol. A bejelentkezés addig nem fog működni, amíg újra elérhető nem lesz, vagy másik szervert nem választasz, illetve át nem váltasz Automatikusra.",
       "count": "{count, plural, one {# szerver} other {# szerver}}",
       "sources": "{custom, plural, =0 {} other {# általad hozzáadott, }}{list} a SideStore listájából, {backup} tartalékként ·",
@@ -368,7 +368,7 @@
     "device": {
       "locked": {
         "title": "Told fel az eszköz zárolását",
-        "body": "Az eszköz zárolva van, ezért az IPAForge nem tud kommunikálni vele. Told fel a zárolását, és tartsd feloldva, amíg a telepítés véget nem ér."
+        "body": "Az eszköz zárolva van, ezért az Signet nem tud kommunikálni vele. Told fel a zárolását, és tartsd feloldva, amíg a telepítés véget nem ér."
       },
       "developer_mode_off": {
         "title": "A Fejlesztői mód ki van kapcsolva",
@@ -380,7 +380,7 @@
       },
       "usbmuxd_unavailable": {
         "title": "Az eszköztámogatás nem fut",
-        "body": "Az IPAForge nem éri el azt a rendszerszolgáltatást, amely az iPhone-okkal és iPadekkel beszél. Telepítsd vagy indítsd el, majd próbáld újra."
+        "body": "Az Signet nem éri el azt a rendszerszolgáltatást, amely az iPhone-okkal és iPadekkel beszél. Telepítsd vagy indítsd el, majd próbáld újra."
       },
       "not_found": {
         "title": "Nem található eszköz",
@@ -404,11 +404,11 @@
       },
       "service_unavailable": {
         "title": "Egy eszközszolgáltatás nem indult el",
-        "body": "Az eszköz nem volt hajlandó elindítani egy, az IPAForge-nak szükséges szolgáltatást. Told fel a zárolását, csatlakoztasd újra, és próbáld újra."
+        "body": "Az eszköz nem volt hajlandó elindítani egy, az Signet-nak szükséges szolgáltatást. Told fel a zárolását, csatlakoztasd újra, és próbáld újra."
       },
       "protocol_error": {
         "title": "Váratlan válasz az eszköztől",
-        "body": "Az eszköz olyat küldött, amit az IPAForge nem értett. Csatlakoztasd újra; ha megismétlődik, frissítsd az IPAForge-ot, vagy jelentsd."
+        "body": "Az eszköz olyat küldött, amit az Signet nem értett. Csatlakoztasd újra; ha megismétlődik, frissítsd az Signet-ot, vagy jelentsd."
       },
       "install_failed": {
         "title": "A telepítés sikertelen volt",
@@ -447,12 +447,12 @@
         "body": "Használj az alkalmazás Documents vagy Library mappájában lévő útvonalat, amely .plist vagy .mobiledevicepairing végű."
       },
       "local_network_denied": {
-        "title": "Az IPAForge nem tud eszközöket keresni a hálózaton",
-        "body": "A macOS nem engedélyezte az IPAForge-nak, hogy eszközöket keressen a helyi hálózaton, ezért nem éri el az iPhone-okat Wi-Fi-n. A kábellel csatlakozó eszközök továbbra is működnek."
+        "title": "Az Signet nem tud eszközöket keresni a hálózaton",
+        "body": "A macOS nem engedélyezte az Signet-nak, hogy eszközöket keressen a helyi hálózaton, ezért nem éri el az iPhone-okat Wi-Fi-n. A kábellel csatlakozó eszközök továbbra is működnek."
       },
       "tunnel_unavailable": {
         "title": "Az eszköz alagútja nem nyílt meg",
-        "body": "Az IPAForge nem tudta megnyitni azt a biztonságos alagutat, amelyet az iOS 17.4 és újabb kínál kábelen. Ellenőrizd, hogy az eszköz iOS 17.4 vagy újabb rendszert futtat, csatlakoztasd újra, és próbáld újra."
+        "body": "Az Signet nem tudta megnyitni azt a biztonságos alagutat, amelyet az iOS 17.4 és újabb kínál kábelen. Ellenőrizd, hogy az eszköz iOS 17.4 vagy újabb rendszert futtat, csatlakoztasd újra, és próbáld újra."
       },
       "pairing_code_wrong": {
         "title": "A kód nem egyezett",
@@ -518,7 +518,7 @@
       },
       "two_factor_unsupported": {
         "title": "Ez a bejelentkezési mód nem támogatott",
-        "body": "Ez az Apple ID olyan kétlépcsős módszert használ, amelyet az IPAForge még nem kezel, például biztonsági kulcsot. Használj másik Apple ID-t."
+        "body": "Ez az Apple ID olyan kétlépcsős módszert használ, amelyet az Signet még nem kezel, például biztonsági kulcsot. Használj másik Apple ID-t."
       },
       "sms_unavailable": {
         "title": "Szöveges üzenetes kódok nem érhetők el",
@@ -530,7 +530,7 @@
       },
       "protocol_error": {
         "title": "Váratlan válasz az Apple-től",
-        "body": "Az Apple olyat küldött, amit az IPAForge nem értett. Frissítsd az IPAForge-ot, vagy jelentsd, ha tovább fennáll."
+        "body": "Az Apple olyat küldött, amit az Signet nem értett. Frissítsd az Signet-ot, vagy jelentsd, ha tovább fennáll."
       },
       "session_expired": {
         "title": "A munkameneted lejárt",
@@ -538,7 +538,7 @@
       },
       "account_not_found": {
         "title": "Az Apple ID nem található",
-        "body": "Az IPAForge-nak nincs mentett munkamenete ehhez az Apple ID-hez. Jelentkezz be újra."
+        "body": "Az Signet-nak nincs mentett munkamenete ehhez az Apple ID-hez. Jelentkezz be újra."
       },
       "not_eligible": {
         "title": "Ez az Apple ID nem használható fejlesztésre",
@@ -566,7 +566,7 @@
       },
       "invalid_app_id_name": {
         "title": "Az Apple elutasította az App ID nevét",
-        "body": "Az Apple nem fogadta el az IPAForge által az App ID-nek választott nevet. Frissítsd az IPAForge-ot, vagy jelentsd."
+        "body": "Az Apple nem fogadta el az Signet által az App ID-nek választott nevet. Frissítsd az Signet-ot, vagy jelentsd."
       },
       "certificate_not_revocable": {
         "title": "Ez a tanúsítvány itt nem vonható vissza",
@@ -596,11 +596,11 @@
     "catalog": {
       "source_gone": {
         "title": "A kiadás már nem érhető el",
-        "body": "A hely, ahonnan ezt az alkalmazást letöltötték, megszűnt. Válassz másik csatornát, importálj egy IPA-t, vagy frissítsd az IPAForge-ot."
+        "body": "A hely, ahonnan ezt az alkalmazást letöltötték, megszűnt. Válassz másik csatornát, importálj egy IPA-t, vagy frissítsd az Signet-ot."
       },
       "unavailable": {
         "title": "Nem sikerült betölteni az alkalmazáslistát",
-        "body": "Az IPAForge nem tudta lekérni az alkalmazások listáját. Ellenőrizd a hálózatot, és próbáld újra."
+        "body": "Az Signet nem tudta lekérni az alkalmazások listáját. Ellenőrizd a hálózatot, és próbáld újra."
       },
       "download_failed": {
         "title": "A letöltés sikertelen volt",
@@ -612,7 +612,7 @@
       },
       "checksum_missing": {
         "title": "A letöltés nem ellenőrizhető",
-        "body": "Ennek a kiadásnak nincs ellenőrzőösszege, így az IPAForge nem tudja ellenőrizni. Válassz másik csatornát, vagy importáld magad az IPA-t."
+        "body": "Ennek a kiadásnak nincs ellenőrzőösszege, így az Signet nem tudja ellenőrizni. Válassz másik csatornát, vagy importáld magad az IPA-t."
       },
       "rate_limited": {
         "title": "Túl sok kérés a GitHubra",
@@ -640,7 +640,7 @@
     "net": {
       "offline": {
         "title": "Nincs kapcsolat",
-        "body": "Az IPAForge nem éri el az internetet. Ellenőrizd a hálózati kapcsolatot, és próbáld újra."
+        "body": "Az Signet nem éri el az internetet. Ellenőrizd a hálózati kapcsolatot, és próbáld újra."
       }
     },
     "signer": {
@@ -674,15 +674,15 @@
       },
       "zip_slip": {
         "title": "Az IPA nem biztonságos",
-        "body": "Az IPA a saját mappáján kívülre próbál fájlokat írni, ezért az IPAForge elutasította. Válassz másik IPA-t."
+        "body": "Az IPA a saját mappáján kívülre próbál fájlokat írni, ezért az Signet elutasította. Válassz másik IPA-t."
       },
       "invalid_certificate": {
         "title": "A tanúsítvány érvénytelen",
-        "body": "Az aláíró tanúsítványt nem sikerült használni. Vond vissza, hogy az IPAForge újat hozhasson létre, majd próbáld újra."
+        "body": "Az aláíró tanúsítványt nem sikerült használni. Vond vissza, hogy az Signet újat hozhasson létre, majd próbáld újra."
       },
       "unknown_issuer": {
         "title": "Ismeretlen tanúsítványkiadó",
-        "body": "Az IPAForge nem ismeri fel, ki állította ki a tanúsítványt. Frissítsd az IPAForge-ot, és ellenőrizd a hálózatot."
+        "body": "Az Signet nem ismeri fel, ki állította ki a tanúsítványt. Frissítsd az Signet-ot, és ellenőrizd a hálózatot."
       },
       "invalid_bundle": {
         "title": "Az alkalmazáscsomag érvénytelen",
@@ -728,7 +728,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "A tanúsítvány nem osztható meg",
-        "body": "Ebből a tanúsítványból hiányzik az az adat, amely a SideStore-nak a megnyitásához kell. Vond vissza, hogy az IPAForge újat hozhasson létre, majd próbáld újra."
+        "body": "Ebből a tanúsítványból hiányzik az az adat, amely a SideStore-nak a megnyitásához kell. Vond vissza, hogy az Signet újat hozhasson létre, majd próbáld újra."
       },
       "team_required": {
         "title": "Válassz csapatot",
@@ -736,7 +736,7 @@
       },
       "kept_ipa_missing": {
         "title": "Ez az alkalmazás itt nem megújítható",
-        "body": "Az IPAForge nem telepítette ezen az eszközön, vagy a megőrzött példánya eltűnt. Add hozzá az .ipa fájlját az Előtöltésben, hogy újra telepíthesd."
+        "body": "Az Signet nem telepítette ezen az eszközön, vagy a megőrzött példánya eltűnt. Add hozzá az .ipa fájlját az Előtöltésben, hogy újra telepíthesd."
       },
       "wrong_app": {
         "title": "Ez a hivatkozás másik alkalmazást ad",
@@ -748,7 +748,7 @@
       },
       "pairing_app_not_found": {
         "title": "Ez az alkalmazás nincs az eszközön",
-        "body": "Eltávolították, vagy már nem az IPAForge által telepített. Zárd be a Párosítási fájlokat, és nyisd meg újra."
+        "body": "Eltávolították, vagy már nem az Signet által telepített. Zárd be a Párosítási fájlokat, és nyisd meg újra."
       },
       "certificate_not_stored": {
         "title": "Még nincs tanúsítvány ezen a számítógépen",
@@ -758,15 +758,15 @@
     "rpc": {
       "invalid_message": {
         "title": "Belső kommunikációs hiba",
-        "body": "Az IPAForge részei nem értették meg egymást. Frissítsd az IPAForge-ot, vagy jelentsd."
+        "body": "Az Signet részei nem értették meg egymást. Frissítsd az Signet-ot, vagy jelentsd."
       },
       "disconnected": {
         "title": "Megszakadt a kapcsolat a motorral",
-        "body": "Az IPAForge motorja nem válaszol. Próbáld újra, és jelentsd, ha tovább fennáll."
+        "body": "Az Signet motorja nem válaszol. Próbáld újra, és jelentsd, ha tovább fennáll."
       },
       "timeout": {
         "title": "A motor nem válaszolt",
-        "body": "Az IPAForge motorja túl sokáig nem válaszolt. Próbáld újra, és jelentsd, ha tovább fennáll."
+        "body": "Az Signet motorja túl sokáig nem válaszolt. Próbáld újra, és jelentsd, ha tovább fennáll."
       }
     },
     "internal": {
@@ -810,7 +810,7 @@
     "choose-another-ipa": "Válassz másik IPA-t",
     "choose-another-channel": "Válassz másik csatornát",
     "import-ipa": "Importálj egy IPA-t",
-    "update-ipaforge": "Az IPAForge frissítése",
+    "update-ipaforge": "Az Signet frissítése",
     "report-issue": "A probléma jelentése",
     "or": "Vagy",
     "switchAccount": {
@@ -883,7 +883,7 @@
         "how": "Állíts be jelkódot az eszközön itt: Beállítások › Face ID és jelkód, majd próbáld újra."
       },
       "installDeviceSupport": {
-        "how": "Windowson telepítsd az Apple Devices alkalmazást (vagy az iTunes-t) a Microsoft Store-ból, majd indítsd újra az IPAForge-ot."
+        "how": "Windowson telepítsd az Apple Devices alkalmazást (vagy az iTunes-t) a Microsoft Store-ból, majd indítsd újra az Signet-ot."
       },
       "reinstallApp": {
         "how": "Töröld az alkalmazást az eszközről, majd próbáld újra."
@@ -901,7 +901,7 @@
         "button": "Anisette szerverek megnyitása"
       },
       "allowLocalNetwork": {
-        "how": "Nyisd meg a Rendszerbeállítások › Adatvédelem és biztonság › Helyi hálózat részt, kapcsold be az IPAForge-ot, majd próbáld újra. Vagy csatlakoztasd az eszközt kábellel."
+        "how": "Nyisd meg a Rendszerbeállítások › Adatvédelem és biztonság › Helyi hálózat részt, kapcsold be az Signet-ot, majd próbáld újra. Vagy csatlakoztasd az eszközt kábellel."
       }
     },
     "reportHint": "Új GitHub-hibajegyet nyit a kitöltött diagnosztikával. Semmi nem kerül elküldésre, amíg be nem küldöd.",
@@ -1010,7 +1010,7 @@
     "forget": {
       "action": "Elfelejtés…",
       "title": "Elfelejted: {name}?",
-      "body": "Az IPAForge eltávolítja ennek a számítógépnek a párosítását. A rajta lévő alkalmazások megmaradnak. A későbbi használathoz párosítsd újra.",
+      "body": "Az Signet eltávolítja ennek a számítógépnek a párosítását. A rajta lévő alkalmazások megmaradnak. A későbbi használathoz párosítsd újra.",
       "confirm": "Elfelejtés"
     }
   },
@@ -1052,15 +1052,15 @@
     "suggested": "Javasolt",
     "team": {
       "title": "Melyik csapat írja alá az alkalmazást?",
-      "body": "Ez az Apple ID több csapathoz tartozik. Az IPAForge megjegyzi a választásodat ehhez az Apple ID-hez.",
+      "body": "Ez az Apple ID több csapathoz tartozik. Az Signet megjegyzi a választásodat ehhez az Apple ID-hez.",
       "free": "Ingyenes: az alkalmazások 7 nap után lejárnak, eszközönként 3 alkalmazás",
       "paid": "Fizetős: az alkalmazások egy évig érvényesek, nincs alkalmazáskorlát",
       "checking": "A csapat használata…"
     },
     "revoke": {
       "title": "Visszavonsz egy tanúsítványt?",
-      "body": "Ez a csapat már elérte a fejlesztői tanúsítványok maximumát, ezért az IPAForge-nak vissza kell vonnia egyet, hogy sajátot készíthessen. A visszavont tanúsítvánnyal aláírt alkalmazások nem frissülnek tovább.",
-      "ipaforge": "Az IPAForge készítette egy másik számítógépen",
+      "body": "Ez a csapat már elérte a fejlesztői tanúsítványok maximumát, ezért az Signet-nak vissza kell vonnia egyet, hogy sajátot készíthessen. A visszavont tanúsítvánnyal aláírt alkalmazások nem frissülnek tovább.",
+      "ipaforge": "Az Signet készítette egy másik számítógépen",
       "sidestore": "A SideStore készítette",
       "machine": "Itt készült: „{machine}” (általában Xcode)",
       "unknown": "Ismeretlen eszköz készítette",
@@ -1102,7 +1102,7 @@
   },
   "signIn": {
     "title": "Apple ID hozzáadása",
-    "body": "Az IPAForge ezzel írja alá az alkalmazásokat. A jelszavad csak az Apple-hez kerül.",
+    "body": "Az Signet ezzel írja alá az alkalmazásokat. A jelszavad csak az Apple-hez kerül.",
     "appleId": "Apple ID",
     "password": "Jelszó",
     "submit": "Bejelentkezés",
@@ -1113,20 +1113,20 @@
       "close": "Kész"
     },
     "rememberPassword": "Jelszavam mentése a rendszer kulcstartójába",
-    "rememberPasswordHint": "Lehetővé teszi, hogy az IPAForge magától újra bejelentkezzen, amikor a munkamenet lejár.",
+    "rememberPasswordHint": "Lehetővé teszi, hogy az Signet magától újra bejelentkezzen, amikor a munkamenet lejár.",
     "resuming": {
       "title": "Újra bejelentkezés",
-      "body": "Bejelentkezés ide: {appleId}, az IPAForge által mentett adatokkal…",
+      "body": "Bejelentkezés ide: {appleId}, az Signet által mentett adatokkal…",
       "cancel": "Mégse"
     }
   },
   "accounts": {
-    "description": "Az Apple ID-k, amelyekkel az IPAForge aláírja az alkalmazásokat. A használatban lévő a felső sávban látható.",
+    "description": "Az Apple ID-k, amelyekkel az Signet aláírja az alkalmazásokat. A használatban lévő a felső sávban látható.",
     "list": "Mentett Apple ID-k",
     "empty": "Még nincs Apple ID. Adj hozzá egyet a SideStore telepítéséhez.",
     "notSaved": {
       "title": "Az Apple ID-k nem kerülnek mentésre",
-      "body": "Az IPAForge nem tudja használni a rendszer kulcstartóját (lehet, hogy a hozzáférést megtagadták), ezért az Apple ID-id csak a kilépésig maradnak meg. A mentéshez nyisd meg újra az IPAForge-ot, és engedélyezd a kulcstartó-hozzáférést, amikor kéri."
+      "body": "Az Signet nem tudja használni a rendszer kulcstartóját (lehet, hogy a hozzáférést megtagadták), ezért az Apple ID-id csak a kilépésig maradnak meg. A mentéshez nyisd meg újra az Signet-ot, és engedélyezd a kulcstartó-hozzáférést, amikor kéri."
     },
     "freeTeam": "{name} (ingyenes)",
     "withState": "{line} · {state}",
@@ -1143,13 +1143,13 @@
     "signOut": {
       "action": "Kijelentkezés",
       "title": "Kijelentkezel innen: {appleId}?",
-      "forgets": "Az IPAForge elfelejti ezt az Apple ID-t, a munkamenetét és a mentett jelszavát.",
+      "forgets": "Az Signet elfelejti ezt az Apple ID-t, a munkamenetét és a mentett jelszavát.",
       "keeps": "Az aláíró tanúsítványai a számítógépen maradnak, így az újbóli bejelentkezés újra felhasználja őket. A már telepített alkalmazások a lejáratukig működnek.",
       "confirm": "Kijelentkezés"
     }
   },
   "apps": {
-    "description": "Az IPAForge által ezen az eszközön telepített alkalmazások. A Megújítás lejárat előtt újra aláírja az alkalmazást, megtartva az adatait.",
+    "description": "Az Signet által ezen az eszközön telepített alkalmazások. A Megújítás lejárat előtt újra aláírja az alkalmazást, megtartva az adatait.",
     "refreshAll": "{count, plural, =0 {Összes megújítása} other {Összes megújítása (#)}}",
     "updateAll": "{count, plural, other {Összes frissítése (#)}}",
     "refresh": "Megújítás",
@@ -1158,7 +1158,7 @@
     "removeApp": "{name} eltávolítása",
     "updateTo": "Frissítés: {version}",
     "from": "Forrás: {source}",
-    "needsIpa": "Az IPAForge telepítette egy másik számítógépről származó .ipa-ból. Add hozzá ezt az .ipa-t egyszer az Előtöltésben, hogy itt megújíthasd.",
+    "needsIpa": "Az Signet telepítette egy másik számítógépről származó .ipa-ból. Add hozzá ezt az .ipa-t egyszer az Előtöltésben, hogy itt megújíthasd.",
     "thisDevice": "ez az eszköz",
     "badge": "{count, plural, one {# alkalmazás hamarosan megújítandó} other {# alkalmazás hamarosan megújítandó}}",
     "expiry": {
@@ -1199,22 +1199,22 @@
       "autoOff": "Ki"
     },
     "list": {
-      "title": "Az IPAForge telepítette",
+      "title": "Az Signet telepítette",
       "count": "{count, plural, one {# alkalmazás · a legsürgősebb elöl} other {# alkalmazás · a legsürgősebb elöl}}",
       "empty": "Még nincs alkalmazás. Telepítsd a SideStore-t, vagy előtölts alkalmazásokat, és itt megjelennek."
     },
     "others": {
-      "title": "Az IPAForge még nem tartja meg",
-      "hint": "Az IPAForge ezen verziója előtt, vagy más eszközzel telepítve",
-      "found": "Itt található: {source}. A Megújítás onnan telepíti, megtartva az adatait, és az IPAForge ezután megújítva tartja.",
-      "foundMany": "Itt található: {source} és {count, plural, one {# másik forrás} other {# másik forrás}}. A Megújítás az alább kiválasztottból telepíti, megtartva az adatait, és az IPAForge ezután megújítva tartja.",
+      "title": "Az Signet még nem tartja meg",
+      "hint": "Az Signet ezen verziója előtt, vagy más eszközzel telepítve",
+      "found": "Itt található: {source}. A Megújítás onnan telepíti, megtartva az adatait, és az Signet ezután megújítva tartja.",
+      "foundMany": "Itt található: {source} és {count, plural, one {# másik forrás} other {# másik forrás}}. A Megújítás az alább kiválasztottból telepíti, megtartva az adatait, és az Signet ezután megújítva tartja.",
       "pickSource": "Telepítés innen",
       "choice": "{source} · {version}",
-      "how": "Add hozzá az .ipa fájlját egyszer az Előtöltésben, és az IPAForge ezután megújítva tartja."
+      "how": "Add hozzá az .ipa fájlját egyszer az Előtöltésben, és az Signet ezután megújítva tartja."
     },
     "auto": {
       "title": "Alkalmazások automatikus megújítása",
-      "body": "Amíg az IPAForge nyitva van és az eszköz csatlakoztatva, az alkalmazások maguktól megújulnak lejárat előtt.",
+      "body": "Amíg az Signet nyitva van és az eszköz csatlakoztatva, az alkalmazások maguktól megújulnak lejárat előtt.",
       "toggle": "Automatikus megújítás",
       "when": "Megújítás, ha egy alkalmazásból",
       "days": "{count, plural, one {# nap marad} other {# nap marad}}"
@@ -1228,7 +1228,7 @@
       "title": "Párosítási fájlok",
       "hint": "A párosítási fájl lehetővé teszi, hogy egy alkalmazás magától elérje az eszközödet az alkalmazások megújításához és telepítéséhez. Aki birtokolja, használhatja az eszközt, ezért csak akkor adj ilyet a saját alkalmazásaidnak, ha az útmutatójuk kéri.",
       "reading": "Párosítási fájlok beolvasása…",
-      "empty": "Az eszközön nincs párosítást használó vagy az IPAForge által telepített alkalmazás.",
+      "empty": "Az eszközön nincs párosítást használó vagy az Signet által telepített alkalmazás.",
       "classic": {
         "thisComputer": "Párosítás: ennek a számítógépnek",
         "otherComputer": "Párosítás: másik számítógépé",
@@ -1257,14 +1257,14 @@
       "newRemote": "Új távoli párosítás",
       "done": "Kész",
       "addTitle": "Párosítási fájl hozzáadása ide: {name}",
-      "addBody": "Az IPAForge ennek a számítógépnek a párosítási fájlját az alkalmazás mappájába írja az eszközödön. Aki birtokolja, használhatja az eszközt: csak megbízható alkalmazáshoz add hozzá.",
+      "addBody": "Az Signet ennek a számítógépnek a párosítási fájlját az alkalmazás mappájába írja az eszközödön. Aki birtokolja, használhatja az eszközt: csak megbízható alkalmazáshoz add hozzá.",
       "pathLabel": "Útvonal az alkalmazáson belül",
-      "pathHint": "Az alkalmazás útmutatójából; általában a Documents mappában. Az IPAForge megjegyzi ehhez az alkalmazáshoz.",
+      "pathHint": "Az alkalmazás útmutatójából; általában a Documents mappában. Az Signet megjegyzi ehhez az alkalmazáshoz.",
       "pathInvalid": "Használj a Documents vagy Library mappában lévő útvonalat, amely .plist vagy .mobiledevicepairing végű.",
       "removeTitle": "Eltávolítod {name} párosítási fájlját?",
       "removeBody": "Nem éri el magától az eszközödet (megújítás, telepítés), amíg újra nem helyezel el párosítási fájlt.",
       "newRemoteTitle": "Új távoli párosítást készítesz?",
-      "newRemoteBody": "Az IPAForge új távoli párosítást készít az eszközöddel, és elhelyezi a SideStore-ban. Az eszköz kérheti, hogy bízz meg ebben a számítógépben. A régi távoli párosítás megszűnik működni.",
+      "newRemoteBody": "Az Signet új távoli párosítást készít az eszközöddel, és elhelyezi a SideStore-ban. Az eszköz kérheti, hogy bízz meg ebben a számítógépben. A régi távoli párosítás megszűnik működni.",
       "newRemoteConfirm": "Új készítése",
       "newRemoteWaiting": "Ha az eszköz kéri, koppints a Megbízom gombra, és add meg a jelkódját.",
       "tag": "Nincs párosítási fájl",
@@ -1274,7 +1274,7 @@
   },
   "logs": {
     "title": "Naplók",
-    "lede": "Amit az IPAForge csinált, soronként. Bárhonnan megnyitható ezzel:",
+    "lede": "Amit az Signet csinált, soronként. Bárhonnan megnyitható ezzel:",
     "shortcut": {
       "control": "Ctrl+",
       "command": "⌘",
@@ -1343,7 +1343,7 @@
     "empty": {
       "none": {
         "title": "Még nincs naplózva semmi",
-        "body": "A sorok itt jelennek meg, ahogy az IPAForge dolgozik: eszköz csatlakoztatása, bejelentkezés, telepítés."
+        "body": "A sorok itt jelennek meg, ahogy az Signet dolgozik: eszköz csatlakoztatása, bejelentkezés, telepítés."
       },
       "noMatch": {
         "title": "Nincs egyező sor",
@@ -1427,7 +1427,7 @@
       "from": "Forrás",
       "builtin": "Beépített · megbízható",
       "added": "Általad hozzáadott forrás",
-      "untrusted": "Általad hozzáadott forrásból: az IPAForge nem vizsgálja az alkalmazásait.",
+      "untrusted": "Általad hozzáadott forrásból: az Signet nem vizsgálja az alkalmazásait.",
       "add": "Hozzáadás a listához",
       "inList": "A listában",
       "close": "Bezárás",
@@ -1435,13 +1435,13 @@
       "noReleases": "A kiadásai most nem olvashatók. Ellenőrizd a kapcsolatot, és nyisd meg újra."
     },
     "sources": {
-      "description": "Itt találja az alkalmazásokat az Alkalmazások böngészése. A beépített forrásokat az IPAForge gondozza; másokat a hivatkozásukkal adhatsz hozzá (AltStore formátum).",
+      "description": "Itt találja az alkalmazásokat az Alkalmazások böngészése. A beépített forrásokat az Signet gondozza; másokat a hivatkozásukkal adhatsz hozzá (AltStore formátum).",
       "add": "Forrás hozzáadása…",
       "refreshAll": "Mind megújítása",
       "list": "Források",
       "builtin": "Beépített · megbízható",
       "added": "Általad hozzáadva",
-      "catalogName": "IPAForge katalógus",
+      "catalogName": "Signet katalógus",
       "apps": "{count, plural, one {# alkalmazás} other {# alkalmazás}}",
       "updated": "frissítve: {when}",
       "notRead": "Még nincs beolvasva",
@@ -1454,7 +1454,7 @@
       "remove": "{name} eltávolítása",
       "on": "Be",
       "off": "Ki",
-      "note": "Az IPAForge nem vizsgálja az általad hozzáadott források alkalmazásait. Csak megbízható forrást adj hozzá.",
+      "note": "Az Signet nem vizsgálja az általad hozzáadott források alkalmazásait. Csak megbízható forrást adj hozzá.",
       "refreshOne": "Megújítás",
       "removeOne": "Eltávolítás"
     },
@@ -1466,12 +1466,12 @@
       "check": "Ellenőrzés",
       "checking": "Forrás ellenőrzése…",
       "notLink": "Adj meg https://-sel kezdődő hivatkozást",
-      "notHttps": "Használj https:// hivatkozást: az IPAForge csak biztonságos kapcsolaton olvas forrásokat.",
+      "notHttps": "Használj https:// hivatkozást: az Signet csak biztonságos kapcsolaton olvas forrásokat.",
       "previewTitle": "Hozzáadod ezt a forrást?",
       "includes": "{count, plural, one {# alkalmazás, többek között:} other {# alkalmazás, többek között:}}",
       "skipped": "{count, plural, one {# további kihagyva: a letöltése nem .ipa.} other {# további kihagyva: a letöltésük nem .ipa.}}",
       "warningTitle": "Csak megbízható forrást adj hozzá",
-      "warningBody": "Az IPAForge nem vizsgálja az általad hozzáadott források alkalmazásait. Minden alkalmazást ellenőriz a telepítés előtt.",
+      "warningBody": "Az Signet nem vizsgálja az általad hozzáadott források alkalmazásait. Minden alkalmazást ellenőriz a telepítés előtt.",
       "back": "Vissza",
       "confirm": "Forrás hozzáadása"
     },
@@ -1503,7 +1503,7 @@
     },
     "problem": {
       "notIpa": "Csak .ipa fájlok telepíthetők.",
-      "unreadable": "Az IPAForge nem tudja beolvasni ezt a fájlt. Add hozzá inkább a Fájlok kiválasztása… paranccsal.",
+      "unreadable": "Az Signet nem tudja beolvasni ezt a fájlt. Add hozzá inkább a Fájlok kiválasztása… paranccsal.",
       "needsIos": "iOS {needs} kell hozzá; ezen az eszközön iOS {has} van."
     },
     "summary": {
@@ -1523,7 +1523,7 @@
     },
     "link": {
       "title": "Hozzáadás hivatkozásból",
-      "body": "Közvetlen hivatkozás egy .ipa fájlra. Az IPAForge letölti, majd úgy ellenőrzi, mint bármely más alkalmazást.",
+      "body": "Közvetlen hivatkozás egy .ipa fájlra. Az Signet letölti, majd úgy ellenőrzi, mint bármely más alkalmazást.",
       "label": "Hivatkozás",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Hozzáadás",
@@ -1548,7 +1548,7 @@
       "refresh": {
         "profile": "Csak új profil, semmi nem települ újra",
         "certificate": "Újra telepítve: az azt aláíró tanúsítvány már nem érvényes",
-        "unmarked": "Újra telepítve: az IPAForge nem tudja, melyik tanúsítvány írta alá",
+        "unmarked": "Újra telepítve: az Signet nem tudja, melyik tanúsítvány írta alá",
         "appId": "Újra telepítve: az Apple eltávolította az App ID-ját, miután lejárt",
         "sidestore": "Újra telepítve, az adatai megtartva, így maga a SideStore mutatja az új dátumot"
       },
@@ -1568,7 +1568,7 @@
   },
   "repair": {
     "title": "SideStore javítása",
-    "description": "Az IPAForge ellenőrzi a SideStore-t ezen: {device}, és kijavítja, ami megakadályozza, hogy magától megújítsa az alkalmazásaidat.",
+    "description": "Az Signet ellenőrzi a SideStore-t ezen: {device}, és kijavítja, ami megakadályozza, hogy magától megújítsa az alkalmazásaidat.",
     "checkAgain": "Ellenőrzés újra",
     "checking": "SideStore ellenőrzése…",
     "checks": "Ellenőrzések",
@@ -1619,7 +1619,7 @@
       "ok": "Az Apple oldalán még érvényes.",
       "revoked": "Visszavonták vagy lejárt. A SideStore a következő indításkor már nem nyílik meg.",
       "revokedTag": "Visszavonva",
-      "unknown": "Más eszköz telepítette, ezért az IPAForge nem látja, melyik tanúsítvány írta alá. A Javítás újra telepítheti a biztonság kedvéért."
+      "unknown": "Más eszköz telepítette, ezért az Signet nem látja, melyik tanúsítvány írta alá. A Javítás újra telepítheti a biztonság kedvéért."
     },
     "own": {
       "title": "A SideStore maga is tud alkalmazásokat aláírni",
@@ -1638,7 +1638,7 @@
       "otherTag": "Másik számítógép"
     },
     "manual": {
-      "title": "Az iPhone-odon · az IPAForge ezeket nem tudja ellenőrizni",
+      "title": "Az iPhone-odon · az Signet ezeket nem tudja ellenőrizni",
       "tag": "Ellenőrizd magad",
       "vpn": {
         "title": "A SideStore VPN-je be van kapcsolva a megújításkor",
@@ -1652,7 +1652,7 @@
     "plan": {
       "title": "A Javítás ezt teszi",
       "reinstall": "SideStore újratelepítése",
-      "reinstallBody": "Az IPAForge katalógusából, érvényes tanúsítvánnyal aláírva, amelyet bele is tesz. Az adatai és az alkalmazásaid megmaradnak.",
+      "reinstallBody": "Az Signet katalógusából, érvényes tanúsítvánnyal aláírva, amelyet bele is tesz. Az adatai és az alkalmazásaid megmaradnak.",
       "profile": "Új profil adása a SideStore-nak",
       "profileBody": "Semmi nem települ újra.",
       "pairing": "Ennek a számítógépnek a párosítási fájlját helyezi el",
@@ -1696,7 +1696,7 @@
       "missingTag": "Hiányzik",
       "rejected": "A(z) {device} már nem fogadja el (a Megbízását visszaállították). Ennek a számítógépnek a párosítási fájlja újat készít.",
       "rejectedTag": "Nincs elfogadva",
-      "other": "Másik számítógépé, ezért az IPAForge nem tudja ellenőrizni. Ennek a számítógépnek a párosítási fájlja lecseréli.",
+      "other": "Másik számítógépé, ezért az Signet nem tudja ellenőrizni. Ennek a számítógépnek a párosítási fájlja lecseréli.",
       "otherTag": "Másik számítógép",
       "notNeeded": "iOS 17.4 alatt nincs rá szükség.",
       "notNeededTag": "Nem szükséges"
@@ -1709,7 +1709,7 @@
     "sourceTitle": "{name} hozzáadása a SideStore-hoz",
     "sourceBody": "A SideStore is megjeleníti az alkalmazásait, és naprakészen tartja őket az iPhone-on. A SideStore sem vizsgálja egy forrás alkalmazásait: csak megbízható forrást adj hozzá.",
     "installTitle": "{name} telepítése a SideStore-ral",
-    "installBody": "A SideStore letölti a(z) {name} {version} verzióját, aláírja az Apple ID-ddel, és maga telepíti az iPhone-ra. Ingyenes Apple ID-n beleszámít a 3 alkalmazásba. Az Alkalmazásokban akkor jelenik meg, amikor az IPAForge megújítja.",
+    "installBody": "A SideStore letölti a(z) {name} {version} verzióját, aláírja az Apple ID-ddel, és maga telepíti az iPhone-ra. Ingyenes Apple ID-n beleszámít a 3 alkalmazásba. Az Alkalmazásokban akkor jelenik meg, amikor az Signet megújítja.",
     "qrLabel": "Az alábbi hivatkozás QR-kódja",
     "steps": {
       "camera": "Nyisd meg a Kamerát ezen: {device}, és irányítsd a kódra.",
@@ -1753,7 +1753,7 @@
       "title": "Told fel a zárolását",
       "locked": "Zárolva",
       "unlocked": "Feloldva",
-      "how": "Tartsd feloldva, amíg az IPAForge telepít."
+      "how": "Tartsd feloldva, amíg az Signet telepít."
     },
     "trust": {
       "title": "Bízz meg ebben a számítógépben",
@@ -1810,20 +1810,20 @@
   },
   "updates": {
     "screen": {
-      "label": "Az IPAForge frissítése"
+      "label": "Az Signet frissítése"
     },
     "checking": {
       "title": "Frissítések keresése…"
     },
     "downloading": {
-      "title": "Az IPAForge frissítése",
-      "body": "Megjelent a(z) {version} verzió. Most letöltődik és települ, majd az IPAForge magától újra megnyílik.",
+      "title": "Az Signet frissítése",
+      "body": "Megjelent a(z) {version} verzió. Most letöltődik és települ, majd az Signet magától újra megnyílik.",
       "starting": "Letöltés indítása…",
       "percent": "{fraction, number, percent}"
     },
     "installing": {
       "title": "{version} telepítése…",
-      "body": "Az IPAForge mindjárt újra megnyílik."
+      "body": "Az Signet mindjárt újra megnyílik."
     },
     "failed": {
       "title": "A frissítés nem fejeződött be",
@@ -1833,15 +1833,15 @@
       "skip": "Egyelőre ezt a verziót használom"
     },
     "manual": {
-      "title": "Megjelent az IPAForge {version}",
+      "title": "Megjelent az Signet {version}",
       "body": "Ez a példány {package, select, msi {egy .msi telepítőből} deb {egy .deb csomagból} rpm {egy .rpm csomagból} other {egy csomagból}} lett telepítve, amely nem tudja magát frissíteni. Töltsd le az új verziót, és telepítsd a jelenlegi fölé: az Apple ID-id, az alkalmazásaid és a beállításaid megmaradnak.",
       "download": "{version} letöltése",
       "later": "Később"
     },
     "nativeBuild": {
       "title": "Ez az Intel build",
-      "body": "A Macedben Apple silicon van, ezért az IPAForge ezen példánya Rosettán keresztül fut, és minden lassabb. Töltsd le az Apple silicon buildet, és telepítsd a jelenlegi fölé; az Apple ID-id, az eszközeid és az alkalmazásaid megmaradnak.",
-      "file": "IPAForge-…-mac-arm64.dmg",
+      "body": "A Macedben Apple silicon van, ezért az Signet ezen példánya Rosettán keresztül fut, és minden lassabb. Töltsd le az Apple silicon buildet, és telepítsd a jelenlegi fölé; az Apple ID-id, az eszközeid és az alkalmazásaid megmaradnak.",
+      "file": "Signet-…-mac-arm64.dmg",
       "later": "Később",
       "download": "Letöltés Apple siliconhoz"
     }
@@ -1857,13 +1857,13 @@
       "removed": "Eltávolítva"
     },
     "dialog": {
-      "title": "Újdonságok az IPAForge-ban",
+      "title": "Újdonságok az Signet-ban",
       "everyVersion": "Minden verzió",
       "close": "Értem"
     },
     "page": {
       "title": "Újdonságok",
-      "lede": "Minden, ami az IPAForge-ban változott, a legújabbal kezdve.",
+      "lede": "Minden, ami az Signet-ban változott, a legújabbal kezdve.",
       "current": "Ez a verzió",
       "release": "Kiadás a GitHubon"
     }
@@ -1897,8 +1897,8 @@
       "usedFree": "{count} / {max} használatban (az ingyenes csapatok {max} tanúsítványt tarthatnak)",
       "usedPaid": "{count, plural, one {# tanúsítvány} other {# tanúsítvány}}",
       "maker": {
-        "thisComputer": "IPAForge ezen a számítógépen",
-        "ipaforge": "IPAForge másik számítógépen",
+        "thisComputer": "Signet ezen a számítógépen",
+        "ipaforge": "Signet másik számítógépen",
         "sidestore": "SideStore",
         "machine": "„{machine}” (általában Xcode)",
         "unknown": "Ismeretlen eszköz"
@@ -1908,7 +1908,7 @@
       "signsNothing": "Semmit nem ír alá ezen: {device}",
       "revoke": "Visszavonás",
       "revokeOne": "{name} visszavonása",
-      "empty": "A csapatnak még nincs tanúsítványa. Az IPAForge az első telepítéskor készít egyet.",
+      "empty": "A csapatnak még nincs tanúsítványa. Az Signet az első telepítéskor készít egyet.",
       "import": ".p12 importálása…",
       "export": ".p12 exportálása"
     },
@@ -1917,7 +1917,7 @@
       "apps": "Ezek nem nyílnak meg ezen: {device}, amíg újra alá nem írják őket (az Alkalmazások oldal Megújítás gombja ezt teszi):",
       "none": "Semmi nincs vele aláírva ezen: {device}.",
       "noDevice": "Csatlakoztasd az eszközödet, hogy lásd, mely alkalmazásait írja alá ez a tanúsítvány.",
-      "thisComputer": "Az IPAForge a következő telepítéskor vagy megújításkor újat készít.",
+      "thisComputer": "Az Signet a következő telepítéskor vagy megújításkor újat készít.",
       "sidestore": "A SideStore készítette, hogy magától megújítson: a következő bejelentkezéskor ott újat készít.",
       "machine": "Az Xcode azon a számítógépen újat készít, amikor legközelebb aláír.",
       "exportedToo": "Az ebből exportált .p12 is működésképtelenné válik."
@@ -1954,7 +1954,7 @@
       "body": "{count, plural, one {Eltávolításra kerül erről: {device}. Ott nem kell egyetlen alkalmazásnak sem.} other {Eltávolításra kerülnek erről: {device}. Ott nem kell őket egyetlen alkalmazásnak sem.}}"
     },
     "groups": {
-      "hint": "Az ugyanabban a csoportban lévő alkalmazások fájlokat osztanak meg (például a SideStore és a widgetje). Az IPAForge készít ilyet, amikor egy alkalmazásnak kell.",
+      "hint": "Az ugyanabban a csoportban lévő alkalmazások fájlokat osztanak meg (például a SideStore és a widgetje). Az Signet készít ilyet, amikor egy alkalmazásnak kell.",
       "empty": "A csapatnak még nincs alkalmazáscsoportja."
     },
     "devices": {
@@ -1963,7 +1963,7 @@
       "used": "{count} / {max} idén",
       "connected": "Csatlakoztatva",
       "unnamed": "Névtelen eszköz",
-      "empty": "Még nincs regisztrált eszköz. Az IPAForge az első telepítéskor regisztrálja a tiédet."
+      "empty": "Még nincs regisztrált eszköz. Az Signet az első telepítéskor regisztrálja a tiédet."
     },
     "exportDialog": {
       "title": "Ennek a számítógépnek a tanúsítványa exportálása",
@@ -1976,7 +1976,7 @@
     },
     "importDialog": {
       "title": "Tanúsítvány importálása",
-      "body": "Egy .p12 másik számítógépről vagy a SideStore-ból. Az IPAForge ellenőrzi, hogy az Apple még listázza-e ennél a csapatnál, majd itt ezzel ír alá: nincs új tanúsítvány, nem fogy hely.",
+      "body": "Egy .p12 másik számítógépről vagy a SideStore-ból. Az Signet ellenőrzi, hogy az Apple még listázza-e ennél a csapatnál, majd itt ezzel ír alá: nincs új tanúsítvány, nem fogy hely.",
       "noFile": "Nincs kiválasztott fájl",
       "choose": "Kiválasztás…",
       "password": "A jelszava",
@@ -2005,7 +2005,7 @@
     "copy": "Másolás",
     "copied": "Átmásolva",
     "welcome": {
-      "title": "Üdvözöl az IPAForge",
+      "title": "Üdvözöl az Signet",
       "lead": "Néhány lépéssel előkészítjük a számítógépedet, az iPhone-odat és az Apple ID-det, aztán telepítheted a SideStore-t. Előbb válaszd ki a nyelvet.",
       "needTitle": "Amire szükséged lesz",
       "needDevice": "Egy iOS 15 vagy újabb rendszerű iPhone vagy iPad, és az USB-kábele",
@@ -2016,7 +2016,7 @@
     },
     "computer": {
       "title": "Ez a számítógép",
-      "lead": "Az IPAForge ellenőrzi, hogy ez a számítógép be tud-e jelentkezni az Apple-be: az Apple szervereit, az órát és egy anisette szervert. Ha nem tud beszélni az iPhone-okkal, azt is megmondja, hogyan javítható.",
+      "lead": "Az Signet ellenőrzi, hogy ez a számítógép be tud-e jelentkezni az Apple-be: az Apple szervereit, az órát és egy anisette szervert. Ha nem tud beszélni az iPhone-okkal, azt is megmondja, hogyan javítható.",
       "failed": "Az ellenőrzések nem futottak le. Ellenőrizd újra, vagy hagyd ki ezt a lépést.",
       "service": {
         "title": "iPhone-kapcsolati szolgáltatás",
@@ -2028,7 +2028,7 @@
       "apple": {
         "title": "Az Apple szerverei",
         "ok": "Elérhetők.",
-        "fix": "Az IPAForge nem éri el az Apple-t. Ellenőrizd az internetkapcsolatot, a VPN-t vagy a tűzfalat."
+        "fix": "Az Signet nem éri el az Apple-t. Ellenőrizd az internetkapcsolatot, a VPN-t vagy a tűzfalat."
       },
       "clock": {
         "title": "Óra",
@@ -2050,7 +2050,7 @@
     "appleid": {
       "title": "Az Apple ID-d",
       "lead": "Az Apple a telepített alkalmazásokat az Apple ID-ddel írja alá. A jelszavad csak az Apple-hez kerül, és ennek a számítógépnek a kulcstartójában marad.",
-      "freeNote": "Az ingyenes Apple ID is megfelel: az alkalmazásai 7 napig érvényesek, és az IPAForge meg tudja újítani őket. A fizetős fejlesztői fiók egy évig érvényes.",
+      "freeNote": "Az ingyenes Apple ID is megfelel: az alkalmazásai 7 napig érvényesek, és az Signet meg tudja újítani őket. A fizetős fejlesztői fiók egy évig érvényes.",
       "signIn": "Bejelentkezés Apple ID-vel",
       "signedIn": "Bejelentkezve.",
       "team": "Az alkalmazásokat aláíró csapat",
@@ -2059,13 +2059,13 @@
     },
     "banner": {
       "label": "Beállítási útmutató",
-      "text": "Fejezd be az IPAForge beállítását: {done} / {total} lépés kész.",
+      "text": "Fejezd be az Signet beállítását: {done} / {total} lépés kész.",
       "continue": "Az útmutató folytatása",
       "notNow": "Most nem"
     },
     "install": {
       "title": "SideStore telepítése",
-      "lead": "A SideStore magától megújítja az alkalmazásaidat az iPhone-on, és továbbiakat telepít. Az IPAForge megadja neki a szükséges párosítási fájlt és tanúsítványt.",
+      "lead": "A SideStore magától megújítja az alkalmazásaidat az iPhone-on, és továbbiakat telepít. Az Signet megadja neki a szükséges párosítási fájlt és tanúsítványt.",
       "notNow": "Most nem"
     },
     "onphone": {
@@ -2074,7 +2074,7 @@
     },
     "around": {
       "title": "Minden be van állítva",
-      "lead": "Itt van minden. Amíg az IPAForge nyitva van, lejárat előtt megújítja az alkalmazásaidat.",
+      "lead": "Itt van minden. Amíg az Signet nyitva van, lejárat előtt megújítja az alkalmazásaidat.",
       "again": "Az útmutatót bármikor újra futtathatod a Beállításokból.",
       "showMe": "Körbevezetés",
       "apps": {
@@ -2125,7 +2125,7 @@
     },
     "apps": {
       "title": "Alkalmazások",
-      "text": "Mikor jár le az egyes alkalmazás, a Megújítással és a Frissítéssel. Az IPAForge magától megújítja őket, amíg nyitva van. A párosítási fájlok is itt vannak."
+      "text": "Mikor jár le az egyes alkalmazás, a Megújítással és a Frissítéssel. Az Signet magától megújítja őket, amíg nyitva van. A párosítási fájlok is itt vannak."
     },
     "devices": {
       "title": "Eszközök",
@@ -2137,11 +2137,11 @@
     },
     "pickers": {
       "title": "Eszköz és Apple ID",
-      "text": "Bármikor átválthatsz másik iPhone-ra vagy Apple ID-re, amelyet az IPAForge itt használ."
+      "text": "Bármikor átválthatsz másik iPhone-ra vagy Apple ID-re, amelyet az Signet itt használ."
     },
     "logs": {
       "title": "Naplók",
-      "text": "Minden lépés, amit az IPAForge megtett. Csatold őket a hibajelentéshez (⌘L / Ctrl+L)."
+      "text": "Minden lépés, amit az Signet megtett. Csatold őket a hibajelentéshez (⌘L / Ctrl+L)."
     },
     "settings": {
       "title": "Beállítások",
@@ -2181,8 +2181,8 @@
       "screen": "Tartsd nyitva a párosítási képernyőt: az eszköz csak akkor található meg, amíg mutatja.",
       "network": "Ugyanaz a Wi-Fi, mint ezen a számítógépen: nem vendéghálózat, és egyik oldalon sincs VPN.",
       "ipv6": "Az IPv6 be van kapcsolva az útválasztón (az Apple-nek kell a párosításhoz).",
-      "macos": "macOS: Rendszerbeállítások → Adatvédelem és biztonság → Helyi hálózat → az IPAForge bekapcsolva.",
-      "windows": "Windows: engedélyezd az IPAForge-ot a magánhálózatokon, amikor a tűzfal kéri."
+      "macos": "macOS: Rendszerbeállítások → Adatvédelem és biztonság → Helyi hálózat → az Signet bekapcsolva.",
+      "windows": "Windows: engedélyezd az Signet-ot a magánhálózatokon, amikor a tűzfal kéri."
     },
     "failed": "A hálózati keresés leállt. Zárd be, és nyisd meg újra.",
     "code": {

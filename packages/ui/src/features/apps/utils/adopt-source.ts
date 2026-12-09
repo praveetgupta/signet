@@ -16,10 +16,10 @@ const originalBundleId = (app: InstalledApp): string | undefined => {
 }
 
 /**
- * Where an app IPAForge has no copy of (installed before it kept copies, or by another tool) can be installed from
+ * Where an app Signet has no copy of (installed before it kept copies, or by another tool) can be installed from
  * again, at the version on the device (a refresh never changes the version): the one catalog app with its original
- * bundle id, else a source that lists that version, IPAForge's own sources first, with the others to pick from.
- * Installing it from there keeps its data (same bundle id, same team), and from then on IPAForge keeps it refreshed.
+ * bundle id, else a source that lists that version, Signet's own sources first, with the others to pick from.
+ * Installing it from there keeps its data (same bundle id, same team), and from then on Signet keeps it refreshed.
  */
 export const adoptSource = (
   app: InstalledApp,
@@ -53,7 +53,7 @@ export const adoptSource = (
   // Without the version on the device, no source can be told to have it.
   if (installed === undefined) return undefined
 
-  // Every source listing the version on the device, IPAForge's own sources first.
+  // Every source listing the version on the device, Signet's own sources first.
   const choices: SourceChoice[] = sources
     .flatMap((source) => {
       const match = source.apps

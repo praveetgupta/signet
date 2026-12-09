@@ -232,7 +232,7 @@ export type EngineQueries = {
   /** The provisioning profiles on the device, each with whether an installed app uses it. */
   deviceProfiles(udid: string): Promise<DeviceProfileInfo[]>
   removeDeviceProfiles(udid: string, uuids: readonly string[]): Promise<void>
-  /** The device's pairing apps and other apps IPAForge installed, with whose pairing files each holds. */
+  /** The device's pairing apps and other apps Signet installed, with whose pairing files each holds. */
   pairingFiles(query: PairingQuery): Promise<AppPairing[]>
   /** Writes this computer's pairing file into one app (an own app at the path given, remembered). */
   placeAppPairing(input: PlacePairingInput): Promise<void>
@@ -273,7 +273,7 @@ export type EngineQueries = {
 export type AppPairing = {
   readonly bundleId: string
   readonly name: string
-  /** A pairing app IPAForge knows (its paths are known), or another app IPAForge installed (a path the user gives). */
+  /** A pairing app Signet knows (its paths are known), or another app Signet installed (a path the user gives). */
   readonly kind: 'known' | 'own'
   readonly classic: ClassicPairingState
   /** When the classic file was written, when the device says. */

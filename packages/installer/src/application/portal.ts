@@ -12,7 +12,7 @@ import type {
 } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { DeveloperServices, RegisteredDevice, Team } from '@ipaforge/apple'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** Runs `use` with the account's developer services and the queried team. */
 export const withTeam = async <T>(
@@ -65,7 +65,7 @@ export const deleteAppId = (
     const { appIds } = await developer.appIds(team)
     const appId = appIds.find((candidate) => candidate.id === appIdId)
     if (!appId)
-      throw new IPAForgeError(ErrorCode.AppIdUnavailable, {
+      throw new SignetError(ErrorCode.AppIdUnavailable, {
         message: 'no such App ID on the team',
         data: { appId: appIdId }
       })

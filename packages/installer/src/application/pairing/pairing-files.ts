@@ -1,5 +1,5 @@
-// Pairing files per app, for the Apps page's Pairing files dialog: the pairing apps IPAForge knows (their files'
-// paths are known, SideStore's remote one too) and the other apps IPAForge installed (a path the user gives, kept per
+// Pairing files per app, for the Apps page's Pairing files dialog: the pairing apps Signet knows (their files'
+// paths are known, SideStore's remote one too) and the other apps Signet installed (a path the user gives, kept per
 // device). Placing writes this computer's pairing file; removing deletes it; a new remote pairing replaces
 // SideStore's. The file grants access to the device, so it only ever goes into an app the user picked.
 import { listInstalledApps } from '@installer/application/installed/list-installed.ts'
@@ -29,7 +29,7 @@ import {
 import {
   compact,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -70,7 +70,7 @@ const writePaths = (
   paths: Record<string, string>
 ) => deps.installed.set(pathsKey(udid), utf8Encode(JSON.stringify(paths)))
 
-/** The device's apps signed by the teams: the known pairing apps, and the others IPAForge installed (record or mark). */
+/** The device's apps signed by the teams: the known pairing apps, and the others Signet installed (record or mark). */
 const pairingAppsOn = async (
   deps: InstallerDeps,
   { udid, teamIds }: PairingQuery
@@ -112,7 +112,7 @@ const withHandle = async <T>(
   }
 }
 
-/** Every pairing app and other app IPAForge installed on the device, with whose pairing files each holds. */
+/** Every pairing app and other app Signet installed on the device, with whose pairing files each holds. */
 export const pairingFiles = async (
   deps: InstallerDeps,
   query: PairingQuery
@@ -171,8 +171,8 @@ export const pairingFiles = async (
 }
 
 const notOffered = (bundleId: string) =>
-  new IPAForgeError(ErrorCode.PairingAppNotFound, {
-    message: 'not a pairing app or an app IPAForge installed',
+  new SignetError(ErrorCode.PairingAppNotFound, {
+    message: 'not a pairing app or an app Signet installed',
     data: { bundleId }
   })
 
@@ -197,7 +197,7 @@ const placesFor = async (
     (await readPaths(deps, query.udid))[query.bundleId] ??
     DEFAULT_PAIRING_PATH
   if (!isPairingPath(ownPath))
-    throw new IPAForgeError(ErrorCode.PairingPathInvalid, {
+    throw new SignetError(ErrorCode.PairingPathInvalid, {
       data: { path: ownPath }
     })
 
@@ -229,7 +229,7 @@ export const placeAppPairing = async (
       await handle.removeAppFile({ bundleId: input.bundleId, path: previous })
   })
   await writePaths(deps, input.udid, { ...paths, [input.bundleId]: place.path })
-  deps.logger.info('pairing file placed in an app IPAForge installed', {
+  deps.logger.info('pairing file placed in an app Signet installed', {
     bundleId: input.bundleId,
     path: place.path
   })
@@ -270,7 +270,7 @@ export const newRemotePairing = async (
   const { known } = await pairingAppsOn(deps, query)
   const readers = known.filter(({ app }) => (app.remoteFiles ?? []).length > 0)
   if (readers.length === 0)
-    throw new IPAForgeError(ErrorCode.PairingAppNotFound, {
+    throw new SignetError(ErrorCode.PairingAppNotFound, {
       message: 'no installed app reads a remote pairing file'
     })
   await withHandle(deps, query.udid, (handle) =>

@@ -11,7 +11,7 @@ import type {
   DeviceWatchListener
 } from '@installer/application/types.ts'
 import type { DeviceEvent, UsbmuxDevice } from '@ipaforge/device'
-import { ErrorCode, IPAForgeError, toIPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, toSignetError } from '@ipaforge/kernel'
 
 const abortableSleep = (ms: number, signal: AbortSignal): Promise<void> =>
   new Promise((resolve, reject) => {
@@ -48,12 +48,12 @@ const byDevice = (attached: ReadonlyMap<number, UsbmuxDevice>) => {
 }
 
 const isLocalNetworkDenied = (error: unknown): boolean =>
-  error instanceof IPAForgeError && error.code === ErrorCode.LocalNetworkDenied
+  error instanceof SignetError && error.code === ErrorCode.LocalNetworkDenied
 
 /** usbmuxd answered `Listen` with an error before sending anything: it will not stream on this machine. */
 const isListenRefused = (error: unknown, received: boolean): boolean =>
   !received &&
-  error instanceof IPAForgeError &&
+  error instanceof SignetError &&
   error.code === ErrorCode.DeviceProtocolError
 
 export const createDeviceWatch = ({
@@ -107,7 +107,7 @@ export const createDeviceWatch = ({
     while (!signal.aborted) {
       await sleep(config.devicePollIntervalMs, signal)
       await refresh().catch((error: unknown) =>
-        log.debug('device list failed', { code: toIPAForgeError(error).code })
+        log.debug('device list failed', { code: toSignetError(error).code })
       )
     }
   }
@@ -133,7 +133,7 @@ export const createDeviceWatch = ({
       throw error
     }
     if (signal.aborted) return 'stopped'
-    throw new IPAForgeError(ErrorCode.DeviceDisconnected, {
+    throw new SignetError(ErrorCode.DeviceDisconnected, {
       message: 'the usbmuxd event stream ended'
     })
   }
@@ -159,7 +159,7 @@ export const createDeviceWatch = ({
         setNetworkDenied(isLocalNetworkDenied(error))
         failures += 1
         log.warn('network search failed; retrying', {
-          code: toIPAForgeError(error).code,
+          code: toSignetError(error).code,
           attempt: failures
         })
         await sleep(backoff(failures), signal)
@@ -180,7 +180,7 @@ export const createDeviceWatch = ({
         failures += 1
         const delayMs = backoff(failures)
         log.warn('device watch lost; reconnecting', {
-          code: toIPAForgeError(error).code,
+          code: toSignetError(error).code,
           attempt: failures,
           delayMs
         })

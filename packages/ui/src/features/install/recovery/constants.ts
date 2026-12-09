@@ -2,7 +2,7 @@ import { RecoveryAction as R } from '@ipaforge/rpc'
 import type { Fix } from '@ui/features/install/recovery/types.ts'
 
 /** Where problems are reported: Report the problem opens a new issue here, filled in. */
-export const ISSUES_URL = 'https://github.com/IPAForge/ipaforge/issues'
+export const ISSUES_URL = 'https://github.com/Signet/ipaforge/issues'
 
 const APPLE_ACCOUNT_URL = 'https://account.apple.com'
 const APPLE_DEVELOPER_URL = 'https://developer.apple.com/account'
@@ -155,7 +155,7 @@ export const fixes = {
     buttonKey: 'recovery.fix.chooseAnotherChannel.button'
   },
   [R.ImportIpa]: { kind: 'later' },
-  [R.UpdateIPAForge]: { kind: 'later' },
+  [R.UpdateSignet]: { kind: 'later' },
   // Always offered under every failure, next to Copy diagnostics.
   [R.ReportIssue]: { kind: 'later' }
 } satisfies Record<R, Fix>

@@ -2,11 +2,11 @@ import {
   compareBytes,
   concatBytes,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
   PlistReal,
   type PlistValue,
+  SignetError,
   serializeXmlPlist,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -50,7 +50,7 @@ const derInteger = (value: number | bigint): Uint8Array => {
 }
 
 const unsupported = (type: string): never => {
-  throw new IPAForgeError(ErrorCode.InvalidPlist, {
+  throw new SignetError(ErrorCode.InvalidPlist, {
     message: `entitlements cannot contain ${type} values (not representable in DER)`
   })
 }

@@ -101,7 +101,7 @@ export const fixKeys = {
   }
 >
 
-/** What to check on the iPhone itself: IPAForge can't see these. */
+/** What to check on the iPhone itself: Signet can't see these. */
 export const manualChecks = [
   { title: 'repair.manual.vpn.title', body: 'repair.manual.vpn.body' },
   { title: 'repair.manual.anisette.title', body: 'repair.manual.anisette.body' }
@@ -119,7 +119,7 @@ export const REPAIR_PATH = '/apps/sidestore'
 /** The pause between one check's result and the next one's, as they come in one by one. */
 export const REVEAL_STEP_MS = 150
 
-/** The checks while IPAForge asks, in the order their results come in. */
+/** The checks while Signet asks, in the order their results come in. */
 export const pendingChecks = [
   { id: 'device', titleKey: 'repair.device.title' },
   { id: 'signer', titleKey: 'repair.signer.title' },

@@ -18,7 +18,7 @@ import {
 } from '@ipaforge/device'
 import {
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -123,8 +123,8 @@ describe('Node connection', () => {
     const error = await connection
       .startTls(credentials)
       .catch((e: unknown) => e)
-    expect(error).toBeInstanceOf(IPAForgeError)
-    expect((error as IPAForgeError).code).toBe(ErrorCode.InvalidPairRecord)
+    expect(error).toBeInstanceOf(SignetError)
+    expect((error as SignetError).code).toBe(ErrorCode.InvalidPairRecord)
     await connection.close()
   })
 
@@ -143,9 +143,9 @@ describe('Node connection', () => {
     const error = await connection
       .startTls(tlsCredentials(record))
       .catch((e: unknown) => e)
-    expect(error).toBeInstanceOf(IPAForgeError)
-    expect((error as IPAForgeError).code).toBe(ErrorCode.DeviceProtocolError)
-    expect((error as IPAForgeError).message).toContain(
+    expect(error).toBeInstanceOf(SignetError)
+    expect((error as SignetError).code).toBe(ErrorCode.DeviceProtocolError)
+    expect((error as SignetError).message).toContain(
       'TLS handshake with the device failed'
     )
     await connection.close()
@@ -191,7 +191,7 @@ describe('usbmuxd endpoint', () => {
       port: 27015
     })
     expect(() => resolveUsbmuxdEndpoint('darwin', 'nonsense')).toThrow(
-      IPAForgeError
+      SignetError
     )
   })
 })
@@ -229,7 +229,7 @@ describe('HTTP redirects', () => {
     expect(() =>
       // eslint-disable-next-line sonarjs/no-clear-text-protocols -- the downgrade under test must be refused
       redirectTarget(from, 'http://gsa.apple.com/auth', headers)
-    ).toThrow(IPAForgeError)
+    ).toThrow(SignetError)
     expect(redirectTarget(from, '/other', headers).headers).toEqual(headers)
     expect(
       redirectTarget(from, 'https://elsewhere.example/x', headers).headers

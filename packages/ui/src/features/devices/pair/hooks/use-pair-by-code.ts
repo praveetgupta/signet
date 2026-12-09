@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import { PromptKind } from '@ipaforge/rpc'
 import { PAIRING_CODE_LENGTH } from '@ui/features/devices/pair/constants.ts'
 import type {
@@ -63,7 +63,7 @@ export const usePairByCode = (): UsePairByCode => {
       (error: unknown) => {
         if (run.current !== handle) return
         run.current = undefined
-        setStep({ phase: 'failed', target, error: toIPAForgeError(error) })
+        setStep({ phase: 'failed', target, error: toSignetError(error) })
       }
     )
   }

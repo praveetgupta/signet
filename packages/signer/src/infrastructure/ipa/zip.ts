@@ -6,7 +6,7 @@ import {
   compact,
   ErrorCode,
   type FileSource,
-  IPAForgeError
+  SignetError
 } from '@ipaforge/kernel'
 
 let configured = false
@@ -40,8 +40,8 @@ export class FileSourceReader extends Reader<FileSource> {
   }
 }
 
-const zipSlip = (name: string): IPAForgeError =>
-  new IPAForgeError(ErrorCode.ZipSlip, {
+const zipSlip = (name: string): SignetError =>
+  new SignetError(ErrorCode.ZipSlip, {
     message: 'archive entry escapes its directory',
     data: { entry: name }
   })
@@ -62,20 +62,20 @@ export const assertSafePath = (name: string): void => {
 export const invalidArchive = (
   message: string,
   data?: Record<string, unknown>
-): IPAForgeError =>
-  new IPAForgeError(ErrorCode.InvalidBundle, compact({ message, data }))
+): SignetError =>
+  new SignetError(ErrorCode.InvalidBundle, compact({ message, data }))
 
 /** zip.js throws plain Errors; map them onto our codes (it also refuses unsafe names itself). */
-export const zipError = (error: unknown, entry?: string): IPAForgeError => {
-  if (error instanceof IPAForgeError) return error
+export const zipError = (error: unknown, entry?: string): SignetError => {
+  if (error instanceof SignetError) return error
   const message = error instanceof Error ? error.message : String(error)
   if (/unsafe filename/i.test(message)) {
-    return new IPAForgeError(ErrorCode.ZipSlip, {
+    return new SignetError(ErrorCode.ZipSlip, {
       message: 'archive entry escapes its directory',
       cause: error
     })
   }
-  return new IPAForgeError(ErrorCode.InvalidBundle, {
+  return new SignetError(ErrorCode.InvalidBundle, {
     ...compact({
       message: `unreadable archive: ${message}`,
       data: entry ? { entry } : undefined

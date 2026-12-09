@@ -205,7 +205,7 @@ const forSideStore = (facts: ChecklistFacts): ChecklistItem[] => {
 
 /**
  * What the iPhone needs, in order, for its iOS version: before installing, after the first install, and for
- * SideStore when it's there. IPAForge's own checks tick themselves; what only you can see is yours to tick.
+ * SideStore when it's there. Signet's own checks tick themselves; what only you can see is yours to tick.
  */
 export const checklistItems = (
   facts: ChecklistFacts

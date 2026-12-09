@@ -1,5 +1,5 @@
 // Repair SideStore against the fake Engine: opened from SideStore's row in Apps, the checks coming in one by one
-// (with "can't tell" where IPAForge can't see), the fixes needed and offered, one repair run, the checks again, and
+// (with "can't tell" where Signet can't see), the fixes needed and offered, one repair run, the checks again, and
 // a SideStore another Apple ID signed (not installed again) or none at all.
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'

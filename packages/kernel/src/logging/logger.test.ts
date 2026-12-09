@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { ErrorCode, IPAForgeError } from '@kernel/errors/index.ts'
+import { ErrorCode, SignetError } from '@kernel/errors/index.ts'
 import { createLogger, parseLogLevel } from '@kernel/logging/create-logger.ts'
 import { REDACTED, redact } from '@kernel/logging/redact.ts'
 import { compact } from '@kernel/objects/compact.ts'
@@ -108,13 +108,13 @@ describe('redact', () => {
   })
 
   it('summarises binary data and serialises errors', () => {
-    const error = new IPAForgeError(ErrorCode.DeviceLocked, {
+    const error = new SignetError(ErrorCode.DeviceLocked, {
       data: { udid: 'secret-udid' }
     })
     expect(redact({ blob: new Uint8Array(10), error })).toEqual({
       blob: '<10 bytes>',
       error: {
-        name: 'IPAForgeError',
+        name: 'SignetError',
         message: 'device.locked',
         code: 'device.locked',
         data: { udid: REDACTED }

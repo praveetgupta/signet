@@ -1,7 +1,7 @@
 // Anisette servers for the fake Engine: SideStore's list as it looks today (one plain-HTTP entry left out), the
 // built-in backup it lacks, and servers added by hand. Addresses with "down" in them, and two of the list's, don't
 // answer a test, so every status can be seen; the others answer in a time worked out from the address.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { Engine } from '@ipaforge/rpc'
 import type {
   AnisetteChoice,
@@ -78,13 +78,13 @@ export const createFakeAnisette = (
     const name = input.name.trim()
     const address = trimmed(input.address.trim())
     if (!(name && URL.canParse(address) && address.startsWith('http')))
-      throw new IPAForgeError(ErrorCode.AnisetteServerInvalid)
+      throw new SignetError(ErrorCode.AnisetteServerInvalid)
     const taken = overview().servers.some(
       (server) =>
         key(server.address) === key(address) &&
         key(server.address) !== key(replacing ?? '')
     )
-    if (taken) throw new IPAForgeError(ErrorCode.AnisetteServerExists)
+    if (taken) throw new SignetError(ErrorCode.AnisetteServerExists)
     return { name, address, source: 'custom' }
   }
   const isChosen = (address: string) =>

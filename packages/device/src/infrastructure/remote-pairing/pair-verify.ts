@@ -26,7 +26,7 @@ import {
 import {
   concatBytes,
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -41,7 +41,7 @@ export type PairVerifyOptions = {
 const X25519_KEY_BYTES = 32
 
 const notAccepted = (message: string) =>
-  new IPAForgeError(ErrorCode.PairingDenied, {
+  new SignetError(ErrorCode.PairingDenied, {
     message: `remote pairing not accepted: ${message}`
   })
 
@@ -80,7 +80,7 @@ export const pairVerify = async (
       )
     )
   } catch (error) {
-    if (error instanceof IPAForgeError) throw error
+    if (error instanceof SignetError) throw error
     throw notAccepted("the device's proof doesn't open")
   }
   const deviceIdentifier = requireTlv(device, TlvType.Identifier, 'identifier')

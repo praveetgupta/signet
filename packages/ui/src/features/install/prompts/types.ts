@@ -12,7 +12,7 @@ export type PickOption = {
   description?: string | undefined
   /** What picking it breaks, in the warning colour. */
   warning?: string | undefined
-  /** The answer IPAForge would pick: listed first and marked. */
+  /** The answer Signet would pick: listed first and marked. */
   isSuggested?: boolean | undefined
 }
 

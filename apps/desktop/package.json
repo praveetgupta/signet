@@ -40,7 +40,7 @@
     "sigstore": "5.0.0",
     "vite": "8.3.4"
   },
-  "productName": "IPAForge",
+  "productName": "Signet",
   "description": "Install SideStore and preload your apps onto iPhone and iPad.",
   "author": "Dan Motpan",
   "homepage": "https://ipaforge.com",

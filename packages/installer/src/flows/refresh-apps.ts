@@ -22,7 +22,7 @@ import { registerDeviceStep } from '@installer/steps/register-device.ts'
 import { rememberTeamStep } from '@installer/steps/remember-team.ts'
 import { signInStep } from '@installer/steps/sign-in.ts'
 import { teamStep } from '@installer/steps/team.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export type RefreshAppsInput = {
   readonly udid: string
@@ -67,7 +67,7 @@ export const refreshAppsFlow = (
   input: RefreshAppsInput
 ): Flow<InstallState> => {
   if (input.profiles.length + input.apps.length === 0)
-    throw new IPAForgeError(ErrorCode.Unexpected, {
+    throw new SignetError(ErrorCode.Unexpected, {
       message: 'refreshApps needs at least one app'
     })
 

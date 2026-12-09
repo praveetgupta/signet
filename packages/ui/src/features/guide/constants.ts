@@ -20,7 +20,7 @@ export const guideStepLabelKeys = {
   around: 'guide.steps.around'
 } as const
 
-/** The last step's overview: where each part of IPAForge is, with its name, what it's for and how to get there. */
+/** The last step's overview: where each part of Signet is, with its name, what it's for and how to get there. */
 export const aroundCards = [
   'apps',
   'preload',

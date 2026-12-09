@@ -24,9 +24,9 @@ import {
   compact,
   createDict,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
+  SignetError,
   serializeXmlPlist,
   stringAt
 } from '@ipaforge/kernel'
@@ -73,9 +73,9 @@ const requestBody = (deps: AppleDeps, fields: DeveloperFields): PlistDict =>
 /** 401 means the app token expired; 403 on `listTeams` means the Apple ID cannot use developer services. */
 const assertAuthorized = (response: FetchResult, action: string): void => {
   if (response.status === HTTP_UNAUTHORIZED)
-    throw new IPAForgeError(ErrorCode.SessionExpired, { data: { action } })
+    throw new SignetError(ErrorCode.SessionExpired, { data: { action } })
   if (response.status !== HTTP_FORBIDDEN) return
-  throw new IPAForgeError(
+  throw new SignetError(
     action === 'listTeams'
       ? ErrorCode.NotEligibleForDevelopment
       : ErrorCode.DeveloperRequestFailed,
@@ -101,7 +101,7 @@ const assertResultOk = (
   })
   const message =
     stringAt(value, 'userString') ?? stringAt(value, 'resultString') ?? ''
-  throw new IPAForgeError(developerErrorCode(resultCode, message), {
+  throw new SignetError(developerErrorCode(resultCode, message), {
     message: `${action} failed: ${resultCode} ${message}`.trim(),
     data: compact({ action, resultCode, appleMessage: nonEmpty(message) })
   })
@@ -139,7 +139,7 @@ export const developerRequest = async (
   assertAuthorized(response, action)
   const value = parseApplePlist(response.body, `developer ${action}`)
   if (!isPlistDict(value))
-    throw new IPAForgeError(ErrorCode.AppleProtocolError, {
+    throw new SignetError(ErrorCode.AppleProtocolError, {
       message: `${action}: not a dict`
     })
   assertResultOk(deps, value, action)

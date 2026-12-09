@@ -11,13 +11,13 @@ import { toDevices, toTeams } from '@apple/infrastructure/developer/parse.ts'
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
-  type PlistDict
+  type PlistDict,
+  SignetError
 } from '@ipaforge/kernel'
 
 export const listTeams = async (ctx: DeveloperContext): Promise<Team[]> => {
   const teams = toTeams(await ctx.request('listTeams', 'any'), ctx.skip('team'))
-  if (teams.length === 0) throw new IPAForgeError(ErrorCode.NoTeams)
+  if (teams.length === 0) throw new SignetError(ErrorCode.NoTeams)
   return teams
 }
 
@@ -36,7 +36,7 @@ export const listDevices = async (
  * not show it (a race with another tool, or a list that lags).
  */
 const isAlreadyRegistered = (error: unknown): boolean =>
-  error instanceof IPAForgeError &&
+  error instanceof SignetError &&
   error.data?.action === 'addDevice' &&
   error.data.resultCode === DeveloperCode.InvalidName
 

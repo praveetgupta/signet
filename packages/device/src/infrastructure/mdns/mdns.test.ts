@@ -17,7 +17,7 @@ import {
   encodeQuery
 } from '@device/infrastructure/mdns/message.ts'
 import type { BrowseEvent } from '@device/infrastructure/mdns/types.ts'
-import { ErrorCode, IPAForgeError, silentLogger } from '@ipaforge/kernel'
+import { ErrorCode, SignetError, silentLogger } from '@ipaforge/kernel'
 
 const ADVERT = {
   mac: '02:00:00:00:00:01',
@@ -89,7 +89,7 @@ describe('mDNS messages', () => {
     const loop = new Uint8Array([
       0, 0, 0x84, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0xc0, 12
     ])
-    expect(() => decodeMessage(loop)).toThrow(IPAForgeError)
+    expect(() => decodeMessage(loop)).toThrow(SignetError)
   })
 })
 
@@ -125,7 +125,7 @@ const fakeSocket = (answers: () => Uint8Array[], deny = false) => {
   let sent = 0
   const socket: MulticastSocket = {
     send: async () => {
-      if (deny) throw new IPAForgeError(ErrorCode.LocalNetworkDenied)
+      if (deny) throw new SignetError(ErrorCode.LocalNetworkDenied)
       sent++
       for (const bytes of answers())
         for (const listener of [...listeners])

@@ -1,6 +1,6 @@
 // The host's EngineClient with every query and command logged at debug level (scope `ui.engine`): the method and,
 // for a failed query, the error code. Arguments are never logged; an answer or input may hold a secret.
-import { type Logger, toIPAForgeError } from '@ipaforge/kernel'
+import { type Logger, toSignetError } from '@ipaforge/kernel'
 import type { EngineClient } from '@ipaforge/rpc'
 
 type AnyMethod = (...args: unknown[]) => unknown
@@ -13,7 +13,7 @@ const logged = (method: string, call: AnyMethod, logger: Logger): AnyMethod => {
       value.catch((error: unknown) =>
         logger.debug('engine request failed', {
           method,
-          code: toIPAForgeError(error).code
+          code: toSignetError(error).code
         })
       )
     return value

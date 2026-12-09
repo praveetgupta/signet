@@ -2,7 +2,7 @@ import { Button, Spinner } from '@heroui/react'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
-import { toIPAForgeError } from '@ipaforge/kernel'
+import { toSignetError } from '@ipaforge/kernel'
 import { useEngine } from '@ui/hooks/use-engine.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import { errorTitleKey } from '@ui/i18n/required-keys.ts'
@@ -41,7 +41,7 @@ export const SavePairingButton = ({ udid }: SavePairingButtonProps) => {
       </Button>
       {save.error ? (
         <span className="text-danger text-xs" role="status">
-          {t(errorTitleKey(toIPAForgeError(save.error).code))}
+          {t(errorTitleKey(toSignetError(save.error).code))}
         </span>
       ) : null}
     </span>

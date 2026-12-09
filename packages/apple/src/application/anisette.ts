@@ -1,5 +1,5 @@
 // Anisette with automatic failover, or the one server the user chose. Automatic tries the servers the user added,
-// then the last server that worked, then SideStore's list, then IPAForge's built-in backup, moving on when one
+// then the last server that worked, then SideStore's list, then Signet's built-in backup, moving on when one
 // fails. Each server keeps its own provisioning state; a server that says "not provisioned" is re-provisioned once.
 
 import {
@@ -29,7 +29,7 @@ import {
   getHeadersV3
 } from '@apple/infrastructure/anisette/v3.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 
 export const createAnisetteService = (
   deps: AppleDeps,
@@ -128,7 +128,7 @@ export const createAnisetteService = (
       }
     }
     const { choice } = await settings.load()
-    throw new IPAForgeError(ErrorCode.AnisetteUnavailable, {
+    throw new SignetError(ErrorCode.AnisetteUnavailable, {
       message: `no anisette server worked (${failures.length} tried)`,
       data:
         choice.mode === 'chosen' && choice.server
@@ -148,13 +148,13 @@ export const createAnisetteService = (
       address: data.serverAddress
     }
     if (server.protocol === 'v1') {
-      throw new IPAForgeError(ErrorCode.AnisetteUnavailable, {
+      throw new SignetError(ErrorCode.AnisetteUnavailable, {
         message: 'this anisette server cannot resync'
       })
     }
     const state = await states.load(server)
     if (!state?.adiPb)
-      throw new IPAForgeError(ErrorCode.AnisetteNotProvisioned, {
+      throw new SignetError(ErrorCode.AnisetteNotProvisioned, {
         data: { server: server.name }
       })
     const result = await getHeadersV3(
@@ -165,7 +165,7 @@ export const createAnisetteService = (
       resyncData
     )
     if (result.kind !== 'headers') {
-      throw new IPAForgeError(ErrorCode.AnisetteNotProvisioned, {
+      throw new SignetError(ErrorCode.AnisetteNotProvisioned, {
         message: result.message,
         data: { server: server.name }
       })

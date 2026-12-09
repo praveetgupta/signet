@@ -1,7 +1,7 @@
-// The Developer Portal page for the fake Engine (a .p12 imports with the password "sidestore"): the team's certificates (IPAForge's signs the fake apps), App IDs
+// The Developer Portal page for the fake Engine (a .p12 imports with the password "sidestore"): the team's certificates (Signet's signs the fake apps), App IDs
 // (one per installed app and extension, plus one nothing uses), app groups, registered devices, and the profiles
 // on the device (one expired that nothing uses). Revoking, deleting and removing change what it answers next.
-import { ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { ErrorCode, SignetError } from '@ipaforge/kernel'
 import type { Engine, TeamQuery } from '@ipaforge/rpc'
 import {
   FAKE_IPHONE,
@@ -107,7 +107,7 @@ export const createFakePortal = (
     deleteAppId: async (query, appIdId) => {
       teamOf(query)
       if (!appIdsFor().some((appId) => appId.id === appIdId))
-        throw new IPAForgeError(ErrorCode.AppIdUnavailable)
+        throw new SignetError(ErrorCode.AppIdUnavailable)
       await wait()
       deleted.add(appIdId)
     },
@@ -146,11 +146,11 @@ export const createFakePortal = (
       teamOf(query)
       await wait()
       if (password !== 'sidestore')
-        throw new IPAForgeError(ErrorCode.Pkcs12Password)
+        throw new SignetError(ErrorCode.Pkcs12Password)
       const sideStore = certificates.find(
         (certificate) => certificate.machineName === 'SideStore'
       )
-      if (!sideStore) throw new IPAForgeError(ErrorCode.CertificateNotOnTeam)
+      if (!sideStore) throw new SignetError(ErrorCode.CertificateNotOnTeam)
       storedSerial = sideStore.serialNumber
       return { serialNumber: sideStore.serialNumber }
     },

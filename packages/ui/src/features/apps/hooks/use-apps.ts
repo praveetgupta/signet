@@ -19,7 +19,7 @@ import { useActiveAccount, useDeviceInUse } from '@ui/hooks/use-selection.ts'
 const NO_TEAMS: readonly string[] = []
 
 /**
- * The Apps page's data: the device and Apple ID in use, the apps IPAForge installed there (each with its days left,
+ * The Apps page's data: the device and Apple ID in use, the apps Signet installed there (each with its days left,
  * how close it is to expiring, where it came from and any update in the sources), the apps it has no copy of
  * (installed before it kept copies, or by another tool; with where they can be installed from again), and the ones
  * due for a refresh.
@@ -56,10 +56,10 @@ export const useApps = () => {
       refresh: refreshPlan(app, from, catalogApps, sources, catalogName)
     }
   })
-  // IPAForge's apps: kept on this computer, or marked by IPAForge on any computer.
-  const isIPAForge = (view: AppView) =>
+  // Signet's apps: kept on this computer, or marked by Signet on any computer.
+  const isSignet = (view: AppView) =>
     view.app.record !== undefined || view.app.marker !== undefined
-  const managed = views.filter(isIPAForge)
+  const managed = views.filter(isSignet)
 
   return {
     device,
@@ -69,7 +69,7 @@ export const useApps = () => {
     isLoading: installed.isPending && installed.fetchStatus !== 'idle',
     error: installed.error,
     managed,
-    others: views.filter((view) => !isIPAForge(view)),
+    others: views.filter((view) => !isSignet(view)),
     // Only what can be refreshed here: an .ipa from another computer has to be added first.
     due: managed.filter(
       (view) =>

@@ -14,7 +14,7 @@ import { useGuide } from '@ui/hooks/use-guide.ts'
 import { useActiveAccount } from '@ui/hooks/use-selection.ts'
 
 /**
- * Your Apple ID: why IPAForge needs one and where the password stays, then sign-in (with the code), then the team
+ * Your Apple ID: why Signet needs one and where the password stays, then sign-in (with the code), then the team
  * when the Apple ID has more than one. The team picked is used by the guide's install.
  */
 export const AppleIdStep = () => {

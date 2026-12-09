@@ -5,7 +5,7 @@ import type { UpdateIn } from '@ui/features/updates/types.ts'
 
 type UpdateInstallingProps = { state: UpdateIn<'installing'> }
 
-/** Downloaded: IPAForge quits, installs it and opens again. */
+/** Downloaded: Signet quits, installs it and opens again. */
 export const UpdateInstalling = ({ state }: UpdateInstallingProps) => {
   const { t } = useTranslation()
 

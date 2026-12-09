@@ -25,8 +25,8 @@ export const DEFAULT_APP_ATTRIBUTES = [
   'CFBundleShortVersionString',
   'SignerIdentity',
   'ApplicationType',
-  // IPAForge's marker in an app it installed (its origin), read back by any computer.
-  'IPAForge',
+  // Signet's marker in an app it installed (its origin), read back by any computer.
+  'Signet',
   // The certificate SideStore refreshes apps with (its serial number), when it was given one.
   'ALTCertificateID'
 ] as const

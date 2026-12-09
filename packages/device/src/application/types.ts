@@ -84,7 +84,7 @@ export type PairOptions = {
   readonly signal?: AbortSignal
 }
 
-/** Where a pair record comes from: the OS's usbmuxd, or IPAForge's own secret store. */
+/** Where a pair record comes from: the OS's usbmuxd, or Signet's own secret store. */
 export type PairRecordStore = 'usbmuxd' | 'secret_store'
 
 /** A pair record and where it was found. */
@@ -186,12 +186,12 @@ export type RemotePairingState =
   | { readonly state: 'missing' }
 
 /**
- * The iOS 17.4+ device tunnel: CoreDeviceProxy's packet tunnel with IPAForge's own TCP inside, and the services the
+ * The iOS 17.4+ device tunnel: CoreDeviceProxy's packet tunnel with Signet's own TCP inside, and the services the
  * device's RSD lists there. Lockdown services have a counterpart (`<service>.shim.remote`) that speaks the same
  * protocol without TLS once checked in.
  */
 export type DeviceTunnel = {
-  /** The largest packet IPAForge sends through it. */
+  /** The largest packet Signet sends through it. */
   readonly mtu: number
   readonly services: ReadonlyMap<string, RsdService>
   /** What RSD says about the device (UDID, iOS version, model…). */

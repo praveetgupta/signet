@@ -46,7 +46,7 @@ beforeAll(async () => {
     certificate: identity.certificate,
     privateKey,
     password: PASSWORD,
-    friendlyName: 'IPAForge'
+    friendlyName: 'Signet'
   })
 })
 
@@ -59,7 +59,7 @@ describe('exportPkcs12', () => {
     const cert = pfx.getBags({ bagType: OID_CERT_BAG })[OID_CERT_BAG]?.[0]
 
     expect(key?.key?.n.toString(16)).toBe(cert?.cert?.publicKey.n.toString(16))
-    expect(cert?.attributes.friendlyName).toEqual(['IPAForge'])
+    expect(cert?.attributes.friendlyName).toEqual(['Signet'])
     expect(key?.attributes.localKeyId).toEqual(cert?.attributes.localKeyId)
   })
 
@@ -124,7 +124,7 @@ type ForgeWriter = {
 }
 
 describe('importPkcs12', () => {
-  it('reads back the key IPAForge exports, and its certificate’s serial', () => {
+  it('reads back the key Signet exports, and its certificate’s serial', () => {
     const contents = importPkcs12(p12, PASSWORD)
     const serial = forge.pki
       .certificateFromAsn1(parse(identity.certificate))

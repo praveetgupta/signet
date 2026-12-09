@@ -24,7 +24,7 @@ import type {
   DevicePlatform,
   Team
 } from '@apple/domain/types.ts'
-import { compact, ErrorCode, IPAForgeError } from '@ipaforge/kernel'
+import { compact, ErrorCode, SignetError } from '@ipaforge/kernel'
 
 /** Counts the requests to Apple and reports each one done, within its task and overall. */
 const progressCounter = (
@@ -57,7 +57,7 @@ const TEAM_REQUESTS = 2
 const assertEnoughAppIds = (plan: AppIdPlan, tryAnyway: boolean): void => {
   // Apple's count was negative and the user asked to try: Apple says itself whether it creates them.
   if (plan.enough || (tryAnyway && plan.isUnreliable)) return
-  throw new IPAForgeError(ErrorCode.AppIdQuotaExceeded, {
+  throw new SignetError(ErrorCode.AppIdQuotaExceeded, {
     data: compact({
       needed: plan.create.length,
       available: plan.available,

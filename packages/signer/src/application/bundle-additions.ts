@@ -1,10 +1,10 @@
 import {
   createDict,
   ErrorCode,
-  IPAForgeError,
   isPlistDict,
   type PlistDict,
   parsePlist,
+  SignetError,
   serializeXmlPlist
 } from '@ipaforge/kernel'
 import { UNSAFE_SEGMENTS } from '@signer/application/constants.ts'
@@ -27,8 +27,7 @@ const isContainedPath = (path: string): boolean =>
 const invalidAddition = (
   message: string,
   data: Record<string, unknown>
-): IPAForgeError =>
-  new IPAForgeError(ErrorCode.InvalidBundle, { message, data })
+): SignetError => new SignetError(ErrorCode.InvalidBundle, { message, data })
 
 const withOriginalIdentifiers = (
   bundles: readonly CodeBundle[],

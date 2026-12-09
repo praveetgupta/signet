@@ -3,7 +3,7 @@
 import type { OpackValue } from '@device/domain/remote-pairing/types.ts'
 import {
   ErrorCode,
-  IPAForgeError,
+  SignetError,
   utf8Decode,
   utf8Encode
 } from '@ipaforge/kernel'
@@ -57,7 +57,7 @@ const lengthPrefixed = (
 
 const encodeInteger = (value: number): number[] => {
   if (!Number.isSafeInteger(value) || value < 0)
-    throw new IPAForgeError(ErrorCode.Unexpected, {
+    throw new SignetError(ErrorCode.Unexpected, {
       message: `OPACK: unsupported number ${value}`
     })
   if (value <= MAX_SMALL_INT) return [Tag.smallInt + value]
@@ -116,7 +116,7 @@ export const encodeOpack = (value: OpackValue): Uint8Array =>
   new Uint8Array(encodeValue(value))
 
 const malformed = (message: string) =>
-  new IPAForgeError(ErrorCode.DeviceProtocolError, {
+  new SignetError(ErrorCode.DeviceProtocolError, {
     message: `OPACK: ${message}`
   })
 

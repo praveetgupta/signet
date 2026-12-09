@@ -4,7 +4,7 @@ import type { aroundCards } from '@ui/features/guide/constants.ts'
 
 type AroundCardProps = { id: (typeof aroundCards)[number] }
 
-/** One part of IPAForge on the last step: its name, what it's for, and where it is. */
+/** One part of Signet on the last step: its name, what it's for, and where it is. */
 export const AroundCard = ({ id }: AroundCardProps) => {
   const { t } = useTranslation()
 
