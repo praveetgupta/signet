@@ -249,6 +249,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'thewonderofyou.Feather',
     kind: 'app',
     license: 'GPL-3.0',
+    minimumIos: '16.0',
     channels: {
       stable: { github: { repo: 'khcrysalis/Feather', asset: 'Feather.ipa' } }
     }

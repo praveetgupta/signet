@@ -80,6 +80,7 @@ Open a pull request that edits **both** `sources.json` and the built-in copy. CI
 ```bash
 pnpm --filter @signet/desktop catalog-probe                      # resolve every app and channel in this checkout
 pnpm --filter @signet/desktop catalog-probe download sidestore stable
+pnpm --filter @signet/desktop catalog-audit                      # download and inspect every stable IPA
 ```
 
 The probe uses the checkout's built-in manifest, not the older copy already published on `main`. Set `GITHUB_TOKEN` if the unauthenticated GitHub API rate limit is exhausted.

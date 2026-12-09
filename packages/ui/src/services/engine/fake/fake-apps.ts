@@ -26,11 +26,11 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   delta: { name: 'Delta', version: '1.6', extensions: 0, isCatalog: true },
   ppsspp: { name: 'PPSSPP', version: '2.0', extensions: 0, isCatalog: true },
   aidoku: { name: 'Aidoku', version: '0.9.1', extensions: 0, isCatalog: true },
-  code: { name: 'Code', version: '1.12.4', extensions: 0, isCatalog: true },
+  code: { name: 'Code', version: '1.12.4', extensions: 1, isCatalog: true },
   reynard: {
     name: 'Reynard',
     version: '0.24.3',
-    extensions: 0,
+    extensions: 2,
     isCatalog: true
   },
   fladder: {
@@ -39,16 +39,21 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 0,
     isCatalog: true
   },
-  ish: { name: 'iSH', version: '1.3.2', extensions: 0, isCatalog: true },
-  utm: { name: 'UTM', version: '5.0.9', extensions: 0, isCatalog: true },
+  ish: { name: 'iSH', version: '1.3.2', extensions: 1, isCatalog: true },
+  utm: { name: 'UTM', version: '5.0.9', extensions: 1, isCatalog: true },
   stikdebug: {
     name: 'StikDebug',
-    version: '3.1.15',
+    version: '3.2.2',
     extensions: 0,
     isCatalog: true,
-    installedVersion: '3.1.10'
+    installedVersion: '3.1.15'
   },
-  feather: { name: 'Feather', version: '2.9.0', extensions: 0, isCatalog: true }
+  feather: {
+    name: 'Feather',
+    version: '2.10.0',
+    extensions: 0,
+    isCatalog: true
+  }
 }
 
 /** The app a source holds, or the error the real Engine would give reading it. */

@@ -53,7 +53,7 @@ describe('the Preload page', () => {
 
     await addFromCatalog(user, 'StikDebug')
     expect((await waitFor(() => row('StikDebug'))).textContent).toContain(
-      t('preload.row.updates', { from: '3.1.10', to: '3.1.15' })
+      t('preload.row.updates', { from: '3.1.15', to: '3.2.2' })
     )
 
     await user.click(

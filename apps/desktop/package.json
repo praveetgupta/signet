@@ -13,6 +13,7 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p src/renderer/tsconfig.json",
     "device-probe": "tsx scripts/device-probe.ts",
     "apple-probe": "tsx scripts/apple-probe.ts",
+    "catalog-audit": "tsx scripts/catalog-audit.ts",
     "catalog-probe": "tsx scripts/catalog-probe.ts",
     "install-probe": "tsx scripts/install-probe.ts",
     "dist": "electron-vite build && electron-builder --publish never '-c.mac.identity=-'"
