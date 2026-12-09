@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer có SideStore bên trong.",
       "livecontainer": "Chạy nhiều ứng dụng bên trong một ứng dụng, vượt qua giới hạn 3 ứng dụng.",
       "stikdebug": "Bật JIT cho các ứng dụng cần nó, trên thiết bị.",
-      "feather": "Ký và cài đặt ứng dụng trên thiết bị bằng chứng chỉ của bạn."
+      "feather": "Ký và cài đặt ứng dụng trên thiết bị bằng chứng chỉ của bạn.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Duyệt ứng dụng",

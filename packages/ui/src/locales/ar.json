@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer وبداخله SideStore.",
       "livecontainer": "يشغّل تطبيقات كثيرة داخل تطبيق واحد، متجاوزًا حد التطبيقات الثلاثة.",
       "stikdebug": "يفعّل JIT للتطبيقات التي تحتاجه، على الجهاز.",
-      "feather": "يوقّع التطبيقات ويثبّتها على الجهاز بشهادتك."
+      "feather": "يوقّع التطبيقات ويثبّتها على الجهاز بشهادتك.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "تصفّح التطبيقات",

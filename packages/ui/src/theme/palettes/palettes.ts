@@ -38,7 +38,7 @@ export const palettes = {
   },
   ocean: {
     light: {
-      accent: 'oklch(0.55 0.15 240)',
+      accent: 'oklch(0.5 0.15 240)',
       accentForeground: 'oklch(0.99 0.005 240)',
       background: 'oklch(0.972 0.016 240)',
       foreground: 'oklch(0.22 0.035 240)',

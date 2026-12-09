@@ -17,6 +17,8 @@ export default defineConfig({
   server: { port: DEV_PORT, strictPort: true },
   // Shown in copied diagnostics.
   define: {
-    'import.meta.env.VITE_APP_VERSION': JSON.stringify(packageJson.version)
+    'import.meta.env.VITE_APP_VERSION': JSON.stringify(
+      process.env.VITE_APP_VERSION ?? packageJson.version
+    )
   }
 })

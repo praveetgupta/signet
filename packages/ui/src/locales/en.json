@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer with SideStore inside it.",
       "livecontainer": "Runs many apps inside one, past the 3-app limit.",
       "stikdebug": "Turns on JIT for apps that need it, on the device.",
-      "feather": "Signs and installs apps on the device with your certificate."
+      "feather": "Signs and installs apps on the device with your certificate.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Browse apps",

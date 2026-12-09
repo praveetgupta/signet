@@ -44,15 +44,14 @@ jobs:
     #   MAC_CODESIGN_P12       the self-signed "Signet Self-Signed Code Signing" certificate with its private key,
     #                          a .p12 file encoded with `base64 -i signet-codesign.p12` (RSA 3072, valid until 2036)
     #   MAC_CODESIGN_PASSWORD  the .p12's password
-    # The maintainer keeps the .p12 and its password offline; GitHub never shows a secret's value. To set them again:
-    #   base64 -i signet-codesign.p12 | gh secret set MAC_CODESIGN_P12
-    #   gh secret set MAC_CODESIGN_PASSWORD < p12-password.txt
-    # Without them (forks) the app stays ad-hoc signed. Don't replace the certificate: its fingerprint below is what
-    # every user's keychain trusts, and a new one would make it ask everyone again.
+    # GitHub never shows a secret's value. If the operational copy is lost, generate a replacement certificate,
+    # update both secrets and the fingerprint below; existing users may be asked to trust the new certificate once.
+    # Without the secrets (forks) the app stays ad-hoc signed. Don't replace the certificate casually: its fingerprint
+    # below is what every user's keychain trusts, and a new one makes it ask everyone again.
     env:
       HAVE_MAC_CERTIFICATE: ${{ secrets.MAC_CODESIGN_P12 != '' }}
       # The certificate's SHA-1, as codesign reports it in the app's designated requirement.
-      MAC_CERTIFICATE_SHA1: 72fc71d719dcb0c2bf3caf939a41d6c3afb1da63
+      MAC_CERTIFICATE_SHA1: da72736806d0fd253a92010ee45ab714e78726c9
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10

@@ -27,6 +27,11 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* HeroUI's default soft success foreground is slightly too light on tinted light surfaces. */
+  .light {
+    --success-soft-foreground: color-mix(in oklab, var(--success) 65%, var(--foreground) 70%);
+  }
+
   .signet-shell {
     background-color: var(--background);
     background-image:

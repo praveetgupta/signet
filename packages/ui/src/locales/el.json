@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer με το SideStore μέσα του.",
       "livecontainer": "Τρέχει πολλές εφαρμογές μέσα σε μία, πέρα από το όριο των 3 εφαρμογών.",
       "stikdebug": "Ενεργοποιεί το JIT στη συσκευή για εφαρμογές που το χρειάζονται.",
-      "feather": "Υπογράφει και εγκαθιστά εφαρμογές στη συσκευή με το πιστοποιητικό σου."
+      "feather": "Υπογράφει και εγκαθιστά εφαρμογές στη συσκευή με το πιστοποιητικό σου.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Περιήγηση εφαρμογών",

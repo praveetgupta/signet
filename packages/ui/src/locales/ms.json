@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer dengan SideStore di dalamnya.",
       "livecontainer": "Menjalankan banyak apl di dalam satu apl, melepasi had 3 apl.",
       "stikdebug": "Menghidupkan JIT untuk apl yang memerlukannya, pada peranti.",
-      "feather": "Menandatangani dan memasang apl pada peranti dengan sijil anda."
+      "feather": "Menandatangani dan memasang apl pada peranti dengan sijil anda.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Semak imbas apl",

@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "SideStoreを内蔵したLiveContainer。",
       "livecontainer": "1つのアプリの中で多数のアプリを動かせるため、3個の上限を超えられます。",
       "stikdebug": "必要なアプリのJITをデバイス上で有効にします。",
-      "feather": "自分の証明書を使って、デバイス上でアプリに署名・インストールします。"
+      "feather": "自分の証明書を使って、デバイス上でアプリに署名・インストールします。",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "アプリを探す",

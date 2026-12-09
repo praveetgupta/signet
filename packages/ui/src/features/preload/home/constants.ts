@@ -6,6 +6,8 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     sidestore: 'preload.catalog.sidestore',
     'livecontainer-sidestore': 'preload.catalog.livecontainerSidestore',
     livecontainer: 'preload.catalog.livecontainer',
+    ish: 'preload.catalog.ish',
+    utm: 'preload.catalog.utm',
     stikdebug: 'preload.catalog.stikdebug',
     feather: 'preload.catalog.feather'
   }

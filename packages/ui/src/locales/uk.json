@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer із SideStore всередині.",
       "livecontainer": "Запускає багато застосунків усередині одного, поза межами ліміту в 3 застосунки.",
       "stikdebug": "Вмикає JIT на пристрої для застосунків, яким він потрібен.",
-      "feather": "Підписує й встановлює застосунки на пристрої вашим сертифікатом."
+      "feather": "Підписує й встановлює застосунки на пристрої вашим сертифікатом.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Огляд застосунків",

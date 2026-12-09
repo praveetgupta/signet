@@ -95,7 +95,11 @@ export const CodePairedCard = ({
           <DeviceFact label={t('devices.facts.connection')}>
             {view.link || t('devices.state.notConnected')}
           </DeviceFact>
-          <DeviceFact label={t('devices.facts.pairing')} className="col-span-2">
+          <DeviceFact
+            label={t('devices.facts.pairing')}
+            className="col-span-2"
+            wrap
+          >
             {t('devices.pairedByCode')}
           </DeviceFact>
           {device?.address ? (

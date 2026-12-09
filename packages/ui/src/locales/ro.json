@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer cu SideStore în interior.",
       "livecontainer": "Rulează multe aplicații într-una singură, peste limita de 3 aplicații.",
       "stikdebug": "Activează JIT pentru aplicațiile care au nevoie, pe dispozitiv.",
-      "feather": "Semnează și instalează aplicații pe dispozitiv cu certificatul tău."
+      "feather": "Semnează și instalează aplicații pe dispozitiv cu certificatul tău.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Răsfoiește aplicații",

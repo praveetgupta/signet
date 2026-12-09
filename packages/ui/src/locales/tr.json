@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "İçinde SideStore bulunan LiveContainer.",
       "livecontainer": "Birçok uygulamayı tek bir uygulamanın içinde çalıştırır, 3 uygulama sınırını aşar.",
       "stikdebug": "JIT gerektiren uygulamalar için cihazda JIT’i açar.",
-      "feather": "Uygulamaları cihazda sertifikanızla imzalar ve yükler."
+      "feather": "Uygulamaları cihazda sertifikanızla imzalar ve yükler.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Uygulamalara göz at",

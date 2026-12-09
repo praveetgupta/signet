@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer med SideStore inuti.",
       "livecontainer": "Kör många appar inuti en, förbi gränsen på 3 appar.",
       "stikdebug": "Slår på JIT på enheten för appar som behöver det.",
-      "feather": "Signerar och installerar appar på enheten med ditt certifikat."
+      "feather": "Signerar och installerar appar på enheten med ditt certifikat.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Bläddra bland appar",

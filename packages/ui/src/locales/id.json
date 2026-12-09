@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer dengan SideStore di dalamnya.",
       "livecontainer": "Menjalankan banyak aplikasi di dalam satu aplikasi, melampaui batas 3 aplikasi.",
       "stikdebug": "Mengaktifkan JIT untuk aplikasi yang membutuhkannya, di perangkat.",
-      "feather": "Menandatangani dan memasang aplikasi di perangkat dengan sertifikatmu."
+      "feather": "Menandatangani dan memasang aplikasi di perangkat dengan sertifikatmu.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Jelajahi aplikasi",

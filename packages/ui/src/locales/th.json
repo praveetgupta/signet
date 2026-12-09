@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer ที่มี SideStore อยู่ข้างใน",
       "livecontainer": "รันแอปได้หลายแอปในแอปเดียว เกินขีดจำกัด 3 แอป",
       "stikdebug": "เปิดใช้ JIT บนอุปกรณ์สำหรับแอปที่ต้องใช้",
-      "feather": "เซ็นและติดตั้งแอปบนอุปกรณ์ด้วยใบรับรองของคุณ"
+      "feather": "เซ็นและติดตั้งแอปบนอุปกรณ์ด้วยใบรับรองของคุณ",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "เลือกดูแอป",

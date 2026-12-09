@@ -34,17 +34,17 @@ export const PageTabs = <T extends string>({
       <Tabs.ListContainer className="w-max max-w-full">
         <Tabs.List
           aria-label={t(labelKey)}
-          className="min-w-0 overflow-x-auto text-sm"
+          className="min-w-0 overflow-x-auto text-[13px]"
         >
           {tabs.map((tab) => (
             <Tabs.Tab
               key={tab.id}
               id={tab.id}
-              className="gap-1.5 whitespace-nowrap px-3.5 py-1.5"
+              className="gap-1 whitespace-nowrap px-2 py-1.5"
             >
               {t(tab.labelKey)}
               {tab.count === undefined ? null : (
-                <span className="rounded-full bg-foreground/10 px-1.5 text-muted text-xs tabular-nums">
+                <span className="rounded-full bg-foreground/10 px-1 text-muted text-xs tabular-nums">
                   {tab.count}
                 </span>
               )}

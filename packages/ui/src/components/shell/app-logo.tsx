@@ -3,8 +3,8 @@ import { useId } from 'react'
 import { logoColors } from '@ui/components/shell/constants.ts'
 
 /**
- * The app icon drawn inline, next to the app name: a phone with a spark on the indigo tile. The gradient ids are
- * unique per use, so two marks on one page don't share them.
+ * The app icon drawn inline, next to the app name: a signature-like S on the blue-to-violet tile. The gradient ids
+ * are unique per use, so two marks on one page don't share them.
  */
 export const AppLogo = () => {
   const id = useId()
@@ -37,21 +37,11 @@ export const AppLogo = () => {
         y="100"
       />
       <path
-        d="M278 620 L420 360 L545 570 L686 300"
+        d="M690 350 C650 280 575 245 490 245 C390 245 320 305 320 385 C320 455 375 500 500 525 C645 555 710 610 710 695 C710 795 620 855 505 855 C410 855 330 815 285 740"
         fill="none"
         stroke={logoColors.phone}
         strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="58"
-      />
-      <circle cx="686" cy="300" fill={logoColors.phone} r="50" />
-      <rect
-        fill={logoColors.phone}
-        height="42"
-        rx="21"
-        width="132"
-        x="278"
-        y="700"
+        strokeWidth="82"
       />
     </svg>
   )

@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer, जिसके अंदर SideStore है।",
       "livecontainer": "एक ऐप के अंदर कई ऐप चलाता है, 3 ऐप की सीमा से आगे।",
       "stikdebug": "डिवाइस पर उन ऐप के लिए JIT चालू करता है जिन्हें इसकी ज़रूरत है।",
-      "feather": "आपके सर्टिफ़िकेट से डिवाइस पर ऐप साइन और इंस्टॉल करता है।"
+      "feather": "आपके सर्टिफ़िकेट से डिवाइस पर ऐप साइन और इंस्टॉल करता है।",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "ऐप ब्राउज़ करें",

@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "LiveContainer, jonka sisällä on SideStore.",
       "livecontainer": "Ajaa useita sovelluksia yhden sisällä, 3 sovelluksen rajan yli.",
       "stikdebug": "Ottaa JIT:n käyttöön sitä tarvitsevissa sovelluksissa laitteella.",
-      "feather": "Allekirjoittaa ja asentaa sovelluksia laitteella varmenteellasi."
+      "feather": "Allekirjoittaa ja asentaa sovelluksia laitteella varmenteellasi.",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "Selaa sovelluksia",

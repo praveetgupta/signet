@@ -1396,7 +1396,9 @@
       "livecontainerSidestore": "內含 SideStore 的 LiveContainer。",
       "livecontainer": "在單一 App 內執行多個 App，突破 3 個 App 的上限。",
       "stikdebug": "在裝置上為需要 JIT 的 App 開啟 JIT。",
-      "feather": "以您的憑證在裝置上簽署並安裝 App。"
+      "feather": "以您的憑證在裝置上簽署並安裝 App。",
+      "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "utm": "Run virtual machines and emulate other computer architectures."
     },
     "browse": {
       "title": "瀏覽 App",

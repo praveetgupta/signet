@@ -44,7 +44,7 @@ export const DevicesPage = () => {
   const isEmpty = phones.length === 0 && codePaired.length === 0 && !inUse
 
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="flex max-w-5xl flex-col gap-6">
       <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1 basis-80">
           <PageHeader
@@ -52,7 +52,7 @@ export const DevicesPage = () => {
             descriptionKey="devices.description"
           />
         </div>
-        <Button data-pair="open" onPress={onPair}>
+        <Button className="shrink-0" data-pair="open" onPress={onPair}>
           {t('pairByCode.open')}
         </Button>
       </div>
