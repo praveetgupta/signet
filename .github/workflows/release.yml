@@ -89,10 +89,19 @@ jobs:
         with:
           pattern: signet-*
           merge-multiple: true
+      - name: Prepare release notes
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [ -f "docs/releases/${version}.md" ]; then
+            cp "docs/releases/${version}.md" release-notes.md
+          else
+            printf '# Signet %s\n\nRelease notes are being prepared. Please distinguish unit-tested, simulated, and real-device-verified behavior before use.\n' "$version" > release-notes.md
+          fi
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          body_path: release-notes.md
           files: |
             **/*.AppImage
             **/*.deb
