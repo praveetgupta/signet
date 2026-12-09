@@ -1,5 +1,6 @@
-// electron-updater behind the update service's port: it never downloads or installs on its own, it takes
-// prereleases (every alpha is one) but never an older version, and it logs into Signet's log.
+// electron-updater behind the update service's port: it never downloads or installs on its own, it follows
+// prereleases only when this copy is one (stable users stay on stable releases), never an older version, and it
+// logs into Signet's log.
 import type {
   AppUpdater,
   ProgressInfo,
@@ -14,12 +15,13 @@ const toText = (message: unknown): string =>
 
 export const electronUpdaterPort = (
   updater: AppUpdater,
-  logger: Logger
+  logger: Logger,
+  allowPrerelease: boolean
 ): UpdaterPort => {
   const log = logger.child({ scope: 'updates.electron-updater' })
   updater.autoDownload = false
   updater.autoInstallOnAppQuit = false
-  updater.allowPrerelease = true
+  updater.allowPrerelease = allowPrerelease
   updater.allowDowngrade = false
   updater.logger = {
     info: (message) => log.info(toText(message)),

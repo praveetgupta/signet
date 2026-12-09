@@ -1,5 +1,6 @@
 // DownloadStore on disk: each entry is written to a temporary file and renamed into place only after it has been
 // verified, so the cache never contains a partial or tampered download.
+import { randomUUID } from 'node:crypto'
 import { createWriteStream } from 'node:fs'
 import { mkdir, rename, rm, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -32,7 +33,7 @@ export const createFileDownloadStore = (root: string): DownloadStore => {
     },
     put: async (key, stream, verify) => {
       const path = pathOf(key)
-      const temporary = `${path}.partial-${process.pid}-${Date.now()}`
+      const temporary = `${path}.partial-${randomUUID()}`
       await mkdir(dirname(path), { recursive: true })
       try {
         await pipeline(

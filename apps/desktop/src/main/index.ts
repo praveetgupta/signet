@@ -108,7 +108,11 @@ const readText = (path: string): string | undefined => {
 const createUpdates = (logger: Logger) =>
   createUpdateService({
     updater: app.isPackaged
-      ? electronUpdaterPort(electronUpdater.autoUpdater, logger)
+      ? electronUpdaterPort(
+          electronUpdater.autoUpdater,
+          logger,
+          app.getVersion().includes('-')
+        )
       : undefined,
     verifier: createSigstoreVerifier({
       fetchJson: createFetchJson((url) => net.fetch(url)),
