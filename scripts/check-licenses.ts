@@ -218,7 +218,12 @@ const licenseFiles = (packagePath: string): readonly string[] =>
         )
     )
     .sort((a, b) => a.name.localeCompare(b.name))
-    .map((entry) => readFileSync(join(packagePath, entry.name), 'utf8').trim())
+    .map((entry) =>
+      readFileSync(join(packagePath, entry.name), 'utf8')
+        // Notices are committed with LF line endings on every OS.
+        .replace(/\r\n/g, '\n')
+        .trim()
+    )
     .filter(Boolean)
 
 const closurePackages = (
