@@ -1,7 +1,7 @@
 // Catalog tunables, with the defaults the app ships with.
 
 export type CatalogConfig = {
-  /** Remote manifest; updated by pull request to catalog/sources.json, no app release needed. */
+  /** Remote manifest; repaired without an app release inside the built-in apps' repository/URL trust boundary. */
   readonly manifestUrl: string
   readonly githubApi: string
   /** Largest download accepted (IPAs). */

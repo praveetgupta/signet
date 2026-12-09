@@ -24,6 +24,7 @@
 
 - Built-in catalog releases must resolve to a SHA-256 checksum before installation. Downloaded bytes are hashed and sizes are checked; mismatches are refused and not kept.
 - Catalog entries with neither a GitHub asset digest nor a manifest checksum are skipped rather than installed unverified.
+- The remotely updated catalog manifest may repair tags, asset names, compatibility and mirrors inside the built-in apps' trusted repositories/URLs. It is ignored if it adds an app, moves one to another repository, changes its bundle ID or install kind, or introduces a new direct-download URL; those changes require an app release.
 - Direct user-supplied IPA URLs do not have an independent checksum; Signet validates the IPA structure, encryption state, bundle identifiers, device family, architecture and minimum OS before signing, but the user is still responsible for trusting the source.
 - Direct IPA downloads share the catalog's 2 GiB size cap. Oversized or interrupted downloads are removed rather than left in the cache.
 - Signet does not decrypt App Store apps, bypass DRM, use enterprise certificates, exploit the device, or bypass Apple's free-account quotas.
@@ -42,10 +43,11 @@
 1. **Apple private-service behavior can change.** Signet uses undocumented Apple developer-service behavior also used by the sideloading ecosystem. Apple can rate-limit, alter or disable it. Signet should fail clearly, not hide that risk.
 2. **Anisette infrastructure is a trust boundary.** Signet sends required device/client metadata, not Apple passwords or verification codes, to the selected anisette provider. Users can choose servers, but third-party infrastructure remains an operational and privacy risk.
 3. **User-added sources and IPAs are not made safe by validation.** Structural validation and checksums detect corruption/tampering when a trusted checksum exists; they cannot prove an app is benign.
-4. **No Apple notarisation or Windows publisher certificate yet.** first-launch warnings are expected. Sigstore verification is currently the strongest release-authenticity check.
-5. **Build-only dependency alerts are triaged, not hidden.** `electron-builder`/`node-gyp` currently pull vulnerable `tar`/`glob` major versions that those tools do not support upgrading safely. They are not shipped in the app and are not exposed to attacker-supplied archives in normal use, but upstream fixes should be adopted when compatible.
-6. **Real-device coverage is incomplete.** The engine has extensive tests and real-hardware probe support, but the Signet fork still needs broader validation across iOS versions, Windows configurations and macOS versions.
-7. **A compromised user computer is out of scope.** OS keychains and process isolation cannot protect secrets from an attacker who already controls the user's unlocked machine.
+4. **Built-in catalog apps are still third-party software.** Curation, official-release locations and checksums reduce supply-chain risk, but they cannot prove an upstream project or release is benign.
+5. **No Apple notarisation or Windows publisher certificate yet.** first-launch warnings are expected. Sigstore verification is currently the strongest release-authenticity check.
+6. **Build-only dependency alerts are triaged, not hidden.** `electron-builder`/`node-gyp` currently pull vulnerable `tar`/`glob` major versions that those tools do not support upgrading safely. They are not shipped in the app and are not exposed to attacker-supplied archives in normal use, but upstream fixes should be adopted when compatible.
+7. **Real-device coverage is incomplete.** The engine has extensive tests and real-hardware probe support, but the Signet fork still needs broader validation across iOS versions, Windows configurations and macOS versions.
+8. **A compromised user computer is out of scope.** OS keychains and process isolation cannot protect secrets from an attacker who already controls the user's unlocked machine.
 
 ## Review routine
 

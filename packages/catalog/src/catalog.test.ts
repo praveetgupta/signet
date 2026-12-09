@@ -144,6 +144,62 @@ describe('manifest', () => {
     const catalog = createCatalog({ http: http.client, store: memoryStore() })
     expect(await catalog.manifest()).toEqual(DEFAULT_MANIFEST)
   })
+
+  it('uses a remote manifest that stays inside the built-in trust boundary', async () => {
+    const remote = structuredClone(DEFAULT_MANIFEST)
+    const sidestore = remote.apps.find((app) => app.id === 'sidestore')
+    const stable = sidestore?.channels.stable
+    if (stable && 'github' in stable)
+      stable.github.asset = 'SideStore-renamed.ipa'
+
+    const http = fakeHttp({
+      'sources.json': () => respond(200, JSON.stringify(remote))
+    })
+    const catalog = createCatalog({ http: http.client, store: memoryStore() })
+    expect(await catalog.manifest()).toEqual(remote)
+  })
+
+  it.each([
+    [
+      'an unreviewed app',
+      (remote: typeof DEFAULT_MANIFEST) => {
+        const first = remote.apps[0]
+        if (first)
+          remote.apps.push({
+            ...structuredClone(first),
+            id: 'unreviewed'
+          })
+      }
+    ],
+    [
+      'a different repository',
+      (remote: typeof DEFAULT_MANIFEST) => {
+        const stable = remote.apps.find((app) => app.id === 'sidestore')
+          ?.channels.stable
+        if (stable && 'github' in stable)
+          stable.github.repo = 'attacker/malware'
+      }
+    ],
+    [
+      'a changed install kind',
+      (remote: typeof DEFAULT_MANIFEST) => {
+        const sidestore = remote.apps.find((app) => app.id === 'sidestore')
+        if (sidestore) sidestore.kind = 'app'
+      }
+    ]
+  ])(
+    'falls back when the remote manifest crosses the trust boundary: %s',
+    async (_name, mutate) => {
+      const remote = structuredClone(DEFAULT_MANIFEST)
+      mutate(remote)
+
+      const http = fakeHttp({
+        'sources.json': () => respond(200, JSON.stringify(remote))
+      })
+      const catalog = createCatalog({ http: http.client, store: memoryStore() })
+      expect(await catalog.manifest()).toEqual(DEFAULT_MANIFEST)
+    }
+  )
 })
 
 describe('release resolution', () => {

@@ -1,6 +1,8 @@
 # Catalog
 
-`sources.json` lists what Signet can install and where each release comes from. The app downloads this file from `main`, so a change merged here reaches every user **without an app release**. That's how Signet keeps working when a project moves or a repository disappears. A built-in copy (`packages/catalog/src/domain/default-manifest.ts`, which must stay identical; a test checks this) is used when the file cannot be fetched.
+`sources.json` lists what Signet can install and where each release comes from. The app downloads this file from `main`, so a change merged here reaches every user **without an app release**. That's how Signet keeps working when a release moves inside a project or a mirror disappears. A built-in copy (`packages/catalog/src/domain/default-manifest.ts`, which must stay identical; a test checks this) is used when the file cannot be fetched.
+
+The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, but it cannot add an app, move an app to another repository, change its bundle ID or install kind, or introduce a new direct-download URL. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
 
 ## Format
 
@@ -34,6 +36,21 @@
   - `url` entries must always include `sha256`.
   - A release without any known checksum is refused (`catalog.checksum_missing`), never installed unverified.
 - **`compatibility`** picks the recommended channel per iOS range (first match wins).
+
+## Inclusion policy
+
+The built-in catalog is curated. An app belongs in it only when all of these are true:
+
+- its source code is publicly available under an OSI-approved license, or its author has explicitly authorized redistribution;
+- the download is an official release published by the app's own project, or an availability mirror of the identical file;
+- a SHA-256 checksum can be verified before installation;
+- the app is not primarily for piracy, DRM circumvention, enterprise-certificate abuse, jailbreak exploitation, stalking, spam, fraud, or malware;
+- the copy is not repacked with injected advertising, tracking, cryptocurrency mining, or unrelated payloads;
+- the project appears maintained enough that a broken or withdrawn release can be corrected.
+
+Mirrors are for availability, not for substituting a different build. A mirror must publish the identical file and fail checksum verification if it does not.
+
+Signet's catalog infrastructure provides downloads; it does not mean the maintainer endorses every use of an app. Users remain responsible for having the right to install the apps they choose. To report a catalog entry that violates this policy, open a GitHub issue. To report a security problem privately, use [SECURITY.md](../docs/SECURITY.md).
 
 ## Changing it
 

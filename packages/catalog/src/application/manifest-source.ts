@@ -1,6 +1,7 @@
 // The manifest: the remote copy on `main` when reachable (reused for `manifestTtlMs`), otherwise the built-in one.
 import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
 import { manifestSchema } from '@catalog/domain/manifest.ts'
+import { validateRemoteManifest } from '@catalog/domain/manifest-policy.ts'
 import type { Manifest } from '@catalog/domain/types.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
 import { readBody, utf8Decode } from '@signet/kernel'
@@ -22,7 +23,9 @@ const fetchManifest = async (
   })
   const body = await readBody(response, MAX_MANIFEST_BYTES)
   if (response.status !== 200) throw new Error(`HTTP ${response.status}`)
-  return manifestSchema.parse(JSON.parse(utf8Decode(body)))
+  return validateRemoteManifest(
+    manifestSchema.parse(JSON.parse(utf8Decode(body)))
+  )
 }
 
 export const createManifestSource = (deps: CatalogDeps): ManifestSource => {
