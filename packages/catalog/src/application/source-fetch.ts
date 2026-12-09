@@ -31,6 +31,8 @@ export const normaliseSourceUrl = (url: string): string => {
     throw invalid(url, 'not a link', error)
   }
   if (parsed.protocol !== 'https:') throw invalid(url, 'not an https link')
+  if (parsed.username || parsed.password)
+    throw invalid(url, 'user names and passwords are not allowed')
   parsed.hash = ''
 
   return parsed.href

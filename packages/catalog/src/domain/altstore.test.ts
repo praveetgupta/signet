@@ -146,6 +146,7 @@ describe('isIpaDownload', () => {
   it('accepts only https links whose path ends in .ipa', () => {
     expect(isIpaDownload('https://x.com/a/App.ipa?token=1')).toBe(true)
     expect(isIpaDownload('https://x.com/a/App.IPA')).toBe(true)
+    expect(isIpaDownload('https://user:secret@x.com/a/App.ipa')).toBe(false)
     expect(isIpaDownload('https://x.com/download?file=App.ipa')).toBe(false)
     // eslint-disable-next-line sonarjs/no-clear-text-protocols -- an insecure link must be refused
     expect(isIpaDownload('http://x.com/App.ipa')).toBe(false)

@@ -2,7 +2,8 @@
 // Sources are written by hand, so this reads leniently: unknown fields are ignored, an app that doesn't fit is left
 // out (and counted) rather than failing the whole source, and so is any version that isn't an https `.ipa` download.
 // Older sources put the latest version on the app itself (version, versionDate, downloadURL, size); that counts as
-// one more version when `versions` doesn't list it.
+// one more version when `versions` doesn't list it. Downloads carrying a user name or password are refused too:
+// credentials must not travel from a source into Signet's download state.
 import { z } from 'zod'
 
 import type {
@@ -58,13 +59,15 @@ const readTint = (value: unknown): string | undefined => {
   return match?.[1] ? `#${match[1].toLowerCase()}` : undefined
 }
 
-/** Only https links whose path ends in `.ipa`: what Preload accepts from a link added by hand. */
+/** Only credential-free https links whose path ends in `.ipa`: what Preload accepts from a link added by hand. */
 export const isIpaDownload = (url: string): boolean => {
   try {
     const parsed = new URL(url)
 
     return (
       parsed.protocol === 'https:' &&
+      !parsed.username &&
+      !parsed.password &&
       parsed.pathname.toLowerCase().endsWith(IPA_EXTENSION)
     )
   } catch {

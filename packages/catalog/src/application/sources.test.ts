@@ -186,6 +186,9 @@ describe('app sources', () => {
       sources.check('http://example.com/apps.json')
     ).rejects.toMatchObject({ code: ErrorCode.AppSourceInvalid })
     await expect(
+      sources.check('https://user:secret@example.com/apps.json')
+    ).rejects.toMatchObject({ code: ErrorCode.AppSourceInvalid })
+    await expect(
       sources.check('https://apps.sidestore.io')
     ).rejects.toMatchObject({ code: ErrorCode.AppSourceExists })
     await expect(
