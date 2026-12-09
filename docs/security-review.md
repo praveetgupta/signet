@@ -1,0 +1,57 @@
+# Security review notes
+
+> Scope: the Signet desktop shell, IPC boundary, credential storage, network handling, catalog/downloads, update path, logging, packaging and release pipeline as of `0.1.0-alpha.2`. This is a maintainer review, not an independent audit. Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
+
+## Verified controls
+
+### Desktop shell and IPC
+
+- The renderer is sandboxed, uses context isolation, and has Node integration disabled.
+- The packaged renderer has a restrictive Content Security Policy: no remote code, objects, frames, workers or form posts. Inline styles are allowed because the UI libraries use them for positioning.
+- Navigation away from the bundled UI and embedded webviews are blocked. Pop-ups are denied; only allowlisted Apple, Microsoft and Signet links open in the user's default browser.
+- Permission requests are denied except sanitized clipboard writes.
+- Engine calls cross a typed RPC boundary with zod validation. IPA file picking and save-folder picking are mediated by the main process, so the renderer cannot read arbitrary paths.
+- Direct IPA URLs must be HTTPS. Redirects cannot downgrade to HTTP, are capped, and sensitive Apple/cookie headers are stripped when a redirect crosses hosts.
+
+### Credentials, certificates and pairing material
+
+- Apple IDs, sessions, certificates, private keys and pairing material are stored in encrypted local files whose key is protected by Electron `safeStorage` and the operating-system keychain where available.
+- Secret writes are serialized and written through temporary-file replacement; secret files use owner-only permissions.
+- Linux systems without a usable keyring fall back to memory-only secrets rather than writing unprotected secrets, and the UI reports that accounts cannot persist.
+- Logs are memory-only in the app and are deeply redacted for passwords, tokens, cookies, private keys, Apple security codes and device identifiers before display or copying.
+
+### Catalog, IPA validation and installation
+
+- Built-in catalog releases must resolve to a SHA-256 checksum before installation. Downloaded bytes are hashed and sizes are checked; mismatches are refused and not kept.
+- Catalog entries with neither a GitHub asset digest nor a manifest checksum are skipped rather than installed unverified.
+- Direct user-supplied IPA URLs do not have an independent checksum; Signet validates the IPA structure, encryption state, bundle identifiers, device family, architecture and minimum OS before signing, but the user is still responsible for trusting the source.
+- Signet does not decrypt App Store apps, bypass DRM, use enterprise certificates, exploit the device, or bypass Apple's free-account quotas.
+
+### Updates and release supply chain
+
+- Automatic updates install only files signed by this repository's release workflow for the matching version tag. The Sigstore identity and issuer are pinned; upstream IPAForge releases are not accepted.
+- Release files also carry `SHA256SUMS.txt` and individual Sigstore bundles for manual verification.
+- The macOS self-signed certificate gives versions a stable local code-signing identity but is not Apple notarisation and is not treated as release-authenticity proof.
+- Release actions are pinned by commit SHA. The release workflow verifies macOS code signatures before upload.
+- Runtime dependency licenses are audited and shipped in `THIRD_PARTY_NOTICES.md`; `pnpm audit:security` runs in CI.
+- Dependency overrides and pnpm patches are checked in, including the Sigstore patches needed for Electron's BoringSSL behavior.
+
+## Residual risks and honest limits
+
+1. **Apple private-service behavior can change.** Signet uses undocumented Apple developer-service behavior also used by the sideloading ecosystem. Apple can rate-limit, alter or disable it. Signet should fail clearly, not hide that risk.
+2. **Anisette infrastructure is a trust boundary.** Signet sends required device/client metadata, not Apple passwords or verification codes, to the selected anisette provider. Users can choose servers, but third-party infrastructure remains an operational and privacy risk.
+3. **User-added sources and IPAs are not made safe by validation.** Structural validation and checksums detect corruption/tampering when a trusted checksum exists; they cannot prove an app is benign.
+4. **No Apple notarisation or Windows publisher certificate yet.** first-launch warnings are expected. Sigstore verification is currently the strongest release-authenticity check.
+5. **Build-only dependency alerts are triaged, not hidden.** `electron-builder`/`node-gyp` currently pull vulnerable `tar`/`glob` major versions that those tools do not support upgrading safely. They are not shipped in the app and are not exposed to attacker-supplied archives in normal use, but upstream fixes should be adopted when compatible.
+6. **Real-device coverage is incomplete.** The engine has extensive tests and real-hardware probe support, but the Signet fork still needs broader validation across iOS versions, Windows configurations and macOS versions.
+7. **A compromised user computer is out of scope.** OS keychains and process isolation cannot protect secrets from an attacker who already controls the user's unlocked machine.
+
+## Review routine
+
+Before each stable release:
+
+- run the full unit, browser, accessibility, typecheck, lint, boundary, locale, license and dependency-audit checks;
+- run the live catalog probe and review skipped/unverifiable apps;
+- verify release checksums and at least one Sigstore bundle identity;
+- review new network endpoints, external links, secret storage keys and log fields;
+- update this document when a control or residual risk changes.

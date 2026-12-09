@@ -107,6 +107,7 @@ signet/
 | Translations | docs/translations.md | What is translated, how a language is added and shipped |
 | Code of Conduct | docs/CODE_OF_CONDUCT.md | Contributor Covenant 2.1 |
 | Security Policy | docs/SECURITY.md | Private vulnerability reporting |
+| Security review | docs/security-review.md | Maintainer review of controls, residual risks, and release routine |
 | Privacy | docs/privacy.md | Local data, network services, and no-telemetry policy |
 | Signer format spec | docs/design/signer-spec.md | Byte-level iOS code-signing reference |
 

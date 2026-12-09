@@ -1,6 +1,6 @@
 # Security Policy
 
-Signet handles sensitive material: Apple ID credentials and sessions, development certificates and their private keys, provisioning profiles, and device pairing records (which grant access to an iPhone or iPad). Security reports are welcome and taken seriously.
+Signet handles sensitive material: Apple ID credentials and sessions, development certificates and their private keys, provisioning profiles, and device pairing records (which grant access to an iPhone or iPad). Security reports are welcome and taken seriously. The current maintainer review is in [security-review.md](security-review.md).
 
 ## Reporting a vulnerability
 
