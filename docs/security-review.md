@@ -1,6 +1,6 @@
 # Security review notes
 
-> Scope: the Signet desktop shell, IPC boundary, credential storage, network handling, catalog/downloads, update path, logging, packaging and release pipeline as of `0.1.0-alpha.2`. This is a maintainer review, not an independent audit. Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
+> Scope: the Signet desktop shell, IPC boundary, credential storage, network handling, catalog/downloads, update path, logging, packaging and release pipeline as of `0.1.0-alpha.3`. This is a maintainer review, not an independent audit. Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
 
 ## Verified controls
 

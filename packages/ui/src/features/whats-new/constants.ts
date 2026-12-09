@@ -41,6 +41,33 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.3',
+    date: '2026-12-09',
+    lead: 'A catalog-trust and transparency release for the public alpha.',
+    items: [
+      {
+        kind: 'changed',
+        title: 'A safer catalog update boundary',
+        text: 'Remote catalog metadata can repair existing trusted release locations, but it cannot add apps, move them elsewhere, change their identity or introduce new download locations without an app release.'
+      },
+      {
+        kind: 'new',
+        title: 'About Signet in Settings',
+        text: 'The running version, license, IPAForge attribution, privacy notice, security review and code-signing policy are now linked inside the app.'
+      },
+      {
+        kind: 'new',
+        title: 'A public validation matrix',
+        text: 'Signet now separates automated verification from real-hardware results and tracks exactly what still needs physical device validation.'
+      },
+      {
+        kind: 'changed',
+        title: 'Honest translation labels',
+        text: 'Machine-assisted languages are marked as drafts until a native speaker reviews them.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.2',
     date: '2026-12-09',
     lead: 'A trust and transparency release for the first public alpha foundation.',
