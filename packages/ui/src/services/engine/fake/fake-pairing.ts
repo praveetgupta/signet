@@ -38,8 +38,8 @@ const seed = (): AppPairing[] => [
     classic: 'other-computer'
   },
   {
-    bundleId: `com.google.ios.youtube.${TEAM}`,
-    name: 'YouTube',
+    bundleId: `app.signet.demo.cometplayer.${TEAM}`,
+    name: 'CometPlayer',
     kind: 'own',
     classic: 'this-computer',
     path: 'Documents/pairingFile.plist'

@@ -34,7 +34,7 @@ type PortalQueries = Pick<
 const APP_BUNDLES = [
   `com.SideStore.SideStore.${APPS_TEAM}`,
   `com.SideStore.SideStore.${APPS_TEAM}.AltWidget`,
-  `com.google.ios.youtube.${APPS_TEAM}`,
+  `app.signet.demo.cometplayer.${APPS_TEAM}`,
   `com.kdt.livecontainer.beta.${APPS_TEAM}`,
   `com.stik.stikdebug.${APPS_TEAM}`,
   `com.example.mygame.${APPS_TEAM}`

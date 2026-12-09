@@ -1,10 +1,10 @@
-// Installed apps for the fake Engine: SideStore from the catalog (5 days left), YouTube from a file (6 days left;
+// Installed apps for the fake Engine: SideStore from the catalog (5 days left), CometPlayer from a file (6 days left;
 // 1 in scenario `apps-due`, inside the refresh window), a LiveContainer build from SideStore's fake source with a newer version there, and an
 // app another tool signed with the same team. Refreshing or updating an app gives it 7 more days; Remove deletes it.
-// Scenario `apps-expired` starts with YouTube expired, `apps-profile-gone` with YouTube expired and its profile removed
+// Scenario `apps-expired` starts with CometPlayer expired, `apps-profile-gone` with CometPlayer expired and its profile removed
 // by iOS; `no-apps` with nothing installed. Nothing is due by default,
 // so automatic refresh doesn't start a run in every test. Apps whose mark names their certificate refresh with a
-// new profile only; YouTube (installed before marks) and the other tool's app are installed again.
+// new profile only; CometPlayer (installed before marks) and the other tool's app are installed again.
 import { bytesFileSource, ErrorCode, SignetError } from '@signet/kernel'
 import type { Engine } from '@signet/rpc'
 import type { FakeInstalledApp } from '@ui/services/engine/fake/types.ts'
@@ -45,8 +45,8 @@ const withNewProfile = ({
   expiresAt: inDays(LIFETIME_DAYS)
 })
 
-/** YouTube's days left: fine by default (nothing refreshes by itself), inside the window, or expired. */
-const youtubeDays = (scenario: string): number => {
+/** CometPlayer's days left: fine by default (nothing refreshes by itself), inside the window, or expired. */
+const cometPlayerDays = (scenario: string): number => {
   if (scenario === 'apps-expired') return -1
   if (scenario === 'apps-due') return 1
 
@@ -81,21 +81,21 @@ const seed = (scenario: string): FakeInstalledApp[] => {
       }
     },
     {
-      bundleId: `com.google.ios.youtube.${TEAM}`,
-      name: 'YouTube',
-      version: '21.41.5',
+      bundleId: `app.signet.demo.cometplayer.${TEAM}`,
+      name: 'CometPlayer',
+      version: '2.4.1',
       teamId: TEAM,
       ...(scenario === 'apps-profile-gone'
         ? { profileGone: true as const }
-        : { expiresAt: inDays(youtubeDays(scenario)) }),
+        : { expiresAt: inDays(cometPlayerDays(scenario)) }),
       record: record(
-        `com.google.ios.youtube.${TEAM}`,
-        'com.google.ios.youtube',
-        'YouTube',
-        '21.41.5',
+        `app.signet.demo.cometplayer.${TEAM}`,
+        'app.signet.demo.cometplayer',
+        'CometPlayer',
+        '2.4.1',
         {
           kind: 'file',
-          name: 'YouTube.ipa'
+          name: 'CometPlayer.ipa'
         }
       )
     },

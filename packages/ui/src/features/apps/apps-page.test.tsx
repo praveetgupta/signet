@@ -54,11 +54,11 @@ describe('the Apps page', () => {
 
     expect(rows[0]).toContain(LIVECONTAINER)
     expect(rows[1]).toContain('SideStore')
-    expect(rows[2]).toContain('YouTube')
+    expect(rows[2]).toContain('CometPlayer')
     expect(rows[1]).toContain(
       t('apps.from', { source: t('preload.sources.catalogName') })
     )
-    expect(rows[2]).toContain(t('apps.from', { source: 'YouTube.ipa' }))
+    expect(rows[2]).toContain(t('apps.from', { source: 'CometPlayer.ipa' }))
     expect(rows[0]).toContain(t('apps.updateTo', { version: '2.1.2' }))
     expect(
       within(
@@ -69,23 +69,25 @@ describe('the Apps page', () => {
 
   it('refreshes an app: a run, then a new expiry', async () => {
     const user = await open()
-    const youtube = await rowOf('YouTube')
+    const cometPlayer = await rowOf('CometPlayer')
 
     await user.click(
-      within(youtube).getByRole('button', { name: t('apps.refresh') })
+      within(cometPlayer).getByRole('button', { name: t('apps.refresh') })
     )
     await waitFor(async () =>
-      expect((await rowOf('YouTube')).textContent).toMatch(/Expires in 7 days/)
+      expect((await rowOf('CometPlayer')).textContent).toMatch(
+        /Expires in 7 days/
+      )
     )
   })
 
   it('cancels a refresh from the Apps page while it runs', async () => {
     // With two teams the run stops to ask which one: it's still going when Cancel is pressed.
     const user = await open({ scenario: 'two-teams' })
-    const youtube = await rowOf('YouTube')
+    const cometPlayer = await rowOf('CometPlayer')
 
     await user.click(
-      within(youtube).getByRole('button', { name: t('apps.refresh') })
+      within(cometPlayer).getByRole('button', { name: t('apps.refresh') })
     )
     await user.click(
       await screen.findByRole('button', { name: t('apps.cancelRefresh') })
@@ -133,8 +135,8 @@ describe('the Apps page', () => {
     const user = await open()
 
     await user.click(
-      within(await rowOf('YouTube')).getByRole('button', {
-        name: t('apps.removeApp', { name: 'YouTube' })
+      within(await rowOf('CometPlayer')).getByRole('button', {
+        name: t('apps.removeApp', { name: 'CometPlayer' })
       })
     )
 
@@ -144,7 +146,7 @@ describe('the Apps page', () => {
       within(dialog).getByRole('button', { name: t('apps.remove') })
     )
     await waitFor(() =>
-      expect(names().some((row) => row.includes('YouTube'))).toBe(false)
+      expect(names().some((row) => row.includes('CometPlayer'))).toBe(false)
     )
   })
 
@@ -157,7 +159,9 @@ describe('the Apps page', () => {
       })
     )
     await waitFor(async () =>
-      expect((await rowOf('YouTube')).textContent).toMatch(/Expires in 7 days/)
+      expect((await rowOf('CometPlayer')).textContent).toMatch(
+        /Expires in 7 days/
+      )
     )
     expect(screen.queryByText(t('apps.expired.title', { count: 1 }))).toBeNull()
   })
@@ -165,7 +169,7 @@ describe('the Apps page', () => {
   it('lists an app whose profile iOS removed as expired, and refreshes it on request', async () => {
     const user = await open({ scenario: 'apps-profile-gone' })
 
-    expect((await rowOf('YouTube')).textContent).toContain(
+    expect((await rowOf('CometPlayer')).textContent).toContain(
       t('apps.expiry.gone')
     )
     await user.click(
@@ -174,7 +178,9 @@ describe('the Apps page', () => {
       })
     )
     await waitFor(async () =>
-      expect((await rowOf('YouTube')).textContent).toMatch(/Expires in 7 days/)
+      expect((await rowOf('CometPlayer')).textContent).toMatch(
+        /Expires in 7 days/
+      )
     )
   })
 
@@ -182,7 +188,9 @@ describe('the Apps page', () => {
     await renderApp('/apps', { scenario: 'apps-expired' })
 
     await waitFor(async () =>
-      expect((await rowOf('YouTube')).textContent).toMatch(/Expires in 7 days/)
+      expect((await rowOf('CometPlayer')).textContent).toMatch(
+        /Expires in 7 days/
+      )
     )
   })
 
@@ -230,7 +238,7 @@ describe('the Apps page', () => {
     const user = await open({ scenario: 'app-id-quota' })
 
     await user.click(
-      within(await rowOf('YouTube')).getByRole('button', {
+      within(await rowOf('CometPlayer')).getByRole('button', {
         name: t('apps.refresh')
       })
     )

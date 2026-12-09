@@ -114,8 +114,8 @@ describe('pairing files', () => {
       screen.getByRole('button', { name: t('apps.pairing.open') })
     )
     await user.click(
-      within(await pairingRow('YouTube')).getByRole('button', {
-        name: t('apps.pairing.removeOne', { name: 'YouTube' })
+      within(await pairingRow('CometPlayer')).getByRole('button', {
+        name: t('apps.pairing.removeOne', { name: 'CometPlayer' })
       })
     )
     await user.click(
@@ -123,8 +123,8 @@ describe('pairing files', () => {
     )
     await waitFor(async () =>
       expect(
-        within(await pairingRow('YouTube')).getByRole('button', {
-          name: t('apps.pairing.addOne', { name: 'YouTube' })
+        within(await pairingRow('CometPlayer')).getByRole('button', {
+          name: t('apps.pairing.addOne', { name: 'CometPlayer' })
         })
       ).toBeTruthy()
     )
