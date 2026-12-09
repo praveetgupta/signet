@@ -110,6 +110,7 @@ signet/
 | Security review | docs/security-review.md | Maintainer review of controls, residual risks, and release routine |
 | Privacy | docs/privacy.md | Local data, network services, and no-telemetry policy |
 | Code signing policy | docs/code-signing-policy.md | What each release signature proves and who approves releases |
+| Validation | docs/validation.md | Real-device validation matrix and reporting rules |
 | Signer format spec | docs/design/signer-spec.md | Byte-level iOS code-signing reference |
 
 ## Design documents

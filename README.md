@@ -9,7 +9,7 @@ Signet is built for Windows and macOS first, with Linux support as well. It uses
 
 ![Signet's guided first-run setup](docs/assets/setup-guide.png)
 
-> **Status:** alpha foundation. Signet is a license-compliant hard fork of [IPAForge](https://github.com/IPAForge/ipaforge), keeping its proven engine and feature depth while evolving the product identity, onboarding, visual design, catalog, release process, and support model. Real-device validation for the Signet fork remains ongoing and will be documented honestly.
+> **Status:** alpha foundation. Signet is a license-compliant hard fork of [IPAForge](https://github.com/IPAForge/ipaforge), keeping its proven engine and feature depth while evolving the product identity, onboarding, visual design, catalog, release process, and support model. Real-device validation for the Signet fork remains ongoing and is tracked honestly in the [validation matrix](docs/validation.md).
 
 ## Download
 
