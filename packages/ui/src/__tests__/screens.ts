@@ -354,7 +354,7 @@ export const recoveryShown = () =>
 /** The Logs page has the fake Engine's lines and the debug switch. */
 export const logsShown = () =>
   waitFor(() => {
-    expect(all('[role="log"] button[aria-expanded]')).toHaveLength(3)
+    expect(all('[role="log"] button[aria-expanded]')).toHaveLength(4)
     expect(all('input[role="switch"]:not([disabled])')).toHaveLength(1)
   })
 
