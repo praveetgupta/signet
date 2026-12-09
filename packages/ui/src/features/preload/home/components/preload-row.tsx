@@ -46,7 +46,12 @@ export const PreloadRow = ({ row, onRemove, onSave }: PreloadRowProps) => {
             <span className="font-normal text-muted text-sm">{version}</span>
           ) : null}
         </p>
-        <p className="break-all text-muted text-xs">{from}</p>
+        <p
+          className="break-all text-muted text-xs"
+          title={item.source?.kind === 'url' ? item.source.url : undefined}
+        >
+          {from}
+        </p>
       </div>
       <Button
         isIconOnly

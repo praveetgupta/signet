@@ -147,6 +147,20 @@ describe('queries', () => {
     ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
   })
 
+  it('refuses a malformed direct-download checksum', async () => {
+    const { client } = setup()
+    await expect(
+      client.planInstall({
+        ...ACCOUNT,
+        source: {
+          kind: 'url',
+          url: 'https://example.com/a.ipa',
+          sha256: 'not-a-sha256'
+        }
+      })
+    ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
+  })
+
   it('reads and changes what a team holds through the Engine (Developer Portal)', async () => {
     const { client } = setup()
     const query = { accountId: 'acct' }

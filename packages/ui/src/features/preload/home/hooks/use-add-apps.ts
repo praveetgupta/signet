@@ -38,8 +38,17 @@ export const useAddApps = () => {
       .finally(() => setChoosing(false))
   }
 
-  const addLink = (url: string) =>
-    add([{ label: linkLabel(url), source: { kind: 'url', url: url.trim() } }])
+  const addLink = (url: string, sha256?: string) =>
+    add([
+      {
+        label: linkLabel(url),
+        source: {
+          kind: 'url',
+          url: url.trim(),
+          ...(sha256 ? { sha256 } : {})
+        }
+      }
+    ])
 
   /** An app from Browse apps: a catalog app by id (on the channel picked in its details), a source's version by link. */
   const addBrowsed = (

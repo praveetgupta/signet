@@ -34,6 +34,9 @@ export const RowChips = ({ row }: RowChipsProps) => {
 
   return (
     <>
+      {item.source?.kind === 'url' && item.source.sha256 ? (
+        <RowChip tone="accent">{t('preload.row.checksumVerified')}</RowChip>
+      ) : null}
       <RowChip>
         {t('preload.row.appIds', {
           count: appIds,

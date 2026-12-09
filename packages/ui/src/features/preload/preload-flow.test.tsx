@@ -34,7 +34,7 @@ const addLink = async (user: User, ...urls: string[]) => {
   )
   const dialog = await screen.findByRole('dialog')
   for (const url of urls) {
-    const field = within(dialog).getByRole('textbox')
+    const field = within(dialog).getByLabelText(t('preload.link.label'))
     await user.clear(field)
     await user.type(field, url)
     await user.click(
@@ -68,7 +68,7 @@ describe('the Preload page', () => {
     )
     const dialog = await screen.findByRole('dialog')
     await user.type(
-      within(dialog).getByRole('textbox'),
+      within(dialog).getByLabelText(t('preload.link.label')),
       'http://example.com/Cool.ipa'
     )
     await user.click(
@@ -90,6 +90,41 @@ describe('the Preload page', () => {
       t('preload.install', { count: 3 })
     )
   }, 20_000)
+
+  it('validates and accepts an optional SHA-256 for a direct link', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+
+    await user.click(
+      await screen.findByRole('button', { name: t('preload.add.link') })
+    )
+    const dialog = await screen.findByRole('dialog')
+    await user.type(
+      within(dialog).getByLabelText(t('preload.link.label')),
+      'https://example.com/Checked.ipa'
+    )
+    const checksum = within(dialog).getByLabelText(
+      t('preload.link.checksumLabel')
+    )
+    await user.type(checksum, 'abc123')
+    await user.click(
+      within(dialog).getByRole('button', { name: t('preload.link.add') })
+    )
+    expect(
+      await within(dialog).findByText(t('preload.link.checksumInvalid'))
+    ).toBeDefined()
+
+    await user.clear(checksum)
+    await user.type(checksum, 'A'.repeat(64))
+    await user.click(
+      within(dialog).getByRole('button', { name: t('preload.link.add') })
+    )
+    await waitFor(async () =>
+      expect((await row('Checked')).textContent).toContain(
+        t('preload.row.checksumVerified')
+      )
+    )
+  })
 
   it("says why an app can't be installed, and blocks Install until it is removed", async () => {
     const user = userEvent.setup()

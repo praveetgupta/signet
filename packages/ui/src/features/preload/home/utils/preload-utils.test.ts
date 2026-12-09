@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { ErrorCode, SignetError } from '@signet/kernel'
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
 import {
+  checksumProblem,
   linkLabel,
-  linkProblem
+  linkProblem,
+  normaliseSha256
 } from '@ui/features/preload/home/utils/check-link.ts'
 import { itemFromFile } from '@ui/features/preload/home/utils/item-from-file.ts'
 import { preloadTotals } from '@ui/features/preload/home/utils/preload-totals.ts'
@@ -139,6 +141,14 @@ describe('links and files', () => {
     expect(linkProblem('https://example.com/App.IPA?token=1')).toBeUndefined()
     expect(linkLabel('https://example.com/My%20App.ipa')).toBe('My App.ipa')
     expect(linkLabel('https://example.com/')).toBe('example.com')
+  })
+
+  it('normalises pasted SHA-256 checksums and rejects malformed ones', () => {
+    const lowercase = 'a1b2c3d4'.repeat(8)
+    expect(normaliseSha256(`${lowercase.toUpperCase()}  \n`)).toBe(lowercase)
+    expect(checksumProblem(lowercase)).toBeUndefined()
+    expect(checksumProblem('')).toBeUndefined()
+    expect(checksumProblem('abc123')).toBe('preload.link.checksumInvalid')
   })
 
   it('turns away a dropped file that is not an .ipa or has no path', () => {

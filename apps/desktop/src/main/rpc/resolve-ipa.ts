@@ -64,15 +64,30 @@ const limited = (
   )
 }
 
+/** Updates a SHA-256 as the verified bytes stream to disk. */
+const hashed = (
+  body: ReadableStream<Uint8Array>,
+  hash: ReturnType<typeof createHash>
+): ReadableStream<Uint8Array> =>
+  body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform: (chunk, controller) => {
+        hash.update(chunk)
+        controller.enqueue(chunk)
+      }
+    })
+  )
+
 const download = async (
   {
     http,
     store,
     maxBytes = DEFAULT_CATALOG_CONFIG.maxDownloadBytes
   }: IpaResolverDeps,
-  url: string,
+  ipa: Extract<Parameters<ResolveIpa>[0], { kind: 'url' }>,
   signal: AbortSignal
 ): Promise<FileSource> => {
+  const { url, sha256 } = ipa
   const response = await http.request({ method: 'GET', url, signal })
   if (response.status < 200 || response.status >= 300) {
     await response.body.cancel()
@@ -86,15 +101,24 @@ const download = async (
     await response.body.cancel()
     throw tooLarge(maxBytes)
   }
-  // A URL comes with no checksum to check: the signer's inspection is what validates the file.
+  const hash = createHash('sha256')
+
   return store.put(
     urlKey(url),
-    limited(response.body, maxBytes),
-    async () => {}
+    hashed(limited(response.body, maxBytes), hash),
+    async () => {
+      if (!sha256) return
+      const actual = hash.digest('hex')
+      if (actual !== sha256)
+        throw new SignetError(ErrorCode.ChecksumMismatch, {
+          message: 'the downloaded IPA does not match its SHA-256',
+          data: { expected: sha256, actual }
+        })
+    }
   )
 }
 
 export const createIpaResolver =
   (deps: IpaResolverDeps): ResolveIpa =>
   (ipa, signal) =>
-    ipa.kind === 'file' ? openFile(ipa.path) : download(deps, ipa.url, signal)
+    ipa.kind === 'file' ? openFile(ipa.path) : download(deps, ipa, signal)

@@ -172,13 +172,13 @@ To add a palette, add its id to `paletteIds`, add its tokens to `palettes.ts` an
 
 - **Drop .ipa files** anywhere on the window (the drop zone lights up). A file that isn't an .ipa is listed as such, never sent to the Engine.
 - **Choose files…** opens the host's file dialog (`engine.chooseIpas()`; in the desktop app the main process opens it).
-- **Add from a link…**: a direct https link to an .ipa, which the Engine downloads first.
+- **Add from a link…**: a direct https link to an .ipa, which the Engine downloads first. A publisher-supplied SHA-256 can be pasted with the link; a mismatch is refused and not kept.
 - **Browse apps**: the apps of every source that's on, one card each, laid out the same way: the icon with the name and developer (and **Recommended**), what it's for in two lines, then a footer with the latest version and size and where it comes from (`· +N` when other sources list it too, all of them in its tooltip; amber for a source you added) beside **Add**. Nothing is cut off: long names and sources wrap.
   - **Sources:** the Signet catalog (SideStore, LiveContainer + SideStore, LiveContainer, Delta, PPSSPP, Aidoku, iSH, UTM, StikDebug and Feather; releases from GitHub, checked against the SHA-256 published by GitHub or curated in the catalog) and the AltStore-format app sources.
   - **One card per app:** the same app in two sources shows once, from the first (built-in sources come first), and its tag says how many others have it ("Signet catalog +1"; hover for their names).
   - **Filter and search:** a source filter (All sources, or one) and a search on name, developer and subtitle. **Manage sources** opens the Sources tab.
   - **Details:** the whole card opens them. A catalog app's are read when they open (`catalogReleases`: each channel's latest release on GitHub, its `.ipa` link, size and date), shown the same way: its channels are the versions to pick, and **Add** adds it on the channel picked. A source app's (its name is the button, stretched over the card; **Add** and the source line stay on top): its description, developer, a version picker (the latest, or an older one), size, the iOS it needs, and its source. A source the user added says that Signet doesn't review its apps. **Install with SideStore** (not for SideStore itself, nor LiveContainer + SideStore) shows the code for `sidestore://install?url=<that version's .ipa>`: SideStore downloads, signs and installs it on the iPhone itself (on a free Apple ID it counts toward the 3 apps); **Back** returns to the details.
-  - **Adding:** a source app is added by its version's download link (`{ kind: "url" }`) and its row says "From <source>"; a catalog app by its id.
+  - **Adding:** a source app is added by its version's download link (`{ kind: "url" }`) and its row says "From <source>"; a catalog app by its id. A hand-added link can carry an optional lowercase `sha256` in the same object.
   - **A source that can't be read:** Browse apps shows a warning with **Try again**, and keeps showing that source's apps from its last good copy.
 
 **Sources** lists every app source:

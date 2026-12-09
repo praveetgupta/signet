@@ -629,7 +629,7 @@
       },
       "checksum_mismatch": {
         "title": "The download is damaged",
-        "body": "The downloaded file doesn't match its checksum, so it wasn't used. Try again or choose another channel."
+        "body": "The downloaded file doesn't match its checksum, so it wasn't used. Try again or choose another download."
       },
       "checksum_missing": {
         "title": "The download can't be verified",
@@ -1526,6 +1526,7 @@
       "appIds": "{count, plural, one {# App ID} other {# App IDs}}{extensions, plural, =0 {} one { (app + # extension)} other { (app + # extensions)}}",
       "updates": "Updates {from} → {to} · keeps its data",
       "new": "New on the device",
+      "checksumVerified": "SHA-256 verified",
       "pairing": "Gets the pairing file and certificate",
       "fromCatalog": "From the catalog · Stable",
       "remove": "Remove {name}",
@@ -1563,7 +1564,11 @@
       "add": "Add",
       "httpsOnly": "Only https links can be downloaded.",
       "invalid": "That isn't a link.",
-      "notIpa": "The link must point to an .ipa file."
+      "notIpa": "The link must point to an .ipa file.",
+    "checksumLabel": "SHA-256 checksum (optional)",
+    "checksumPlaceholder": "64 hexadecimal characters",
+    "checksumInvalid": "A SHA-256 checksum is 64 hexadecimal characters.",
+    "checksumHint": "When the app publisher provides a checksum, paste it here and Signet will refuse a download that does not match."
     },
     "elsewhere": {
       "apps": "Apps are being installed",

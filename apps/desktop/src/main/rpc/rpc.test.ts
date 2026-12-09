@@ -101,6 +101,47 @@ describe('createIpaResolver', () => {
     })
   })
 
+  it('verifies an optional SHA-256 before keeping a direct download', async () => {
+    const sha256 =
+      'b7a8a844a613be796bc1892dc480f9d92c50d32a5713a87758e5c5addc4ec814'
+    const wrong = '0'.repeat(64)
+    const http: HttpClient = {
+      request: async () => ({
+        status: 200,
+        headers: {},
+        body: bodyOf('downloaded')
+      })
+    }
+    const dir = await tempDir()
+    const resolve = createIpaResolver({
+      http,
+      store: createFileDownloadStore(dir)
+    })
+    const signal = new AbortController().signal
+
+    const file = await resolve(
+      { kind: 'url', url: 'https://example.com/apps/Thing.ipa', sha256 },
+      signal
+    )
+    expect(new TextDecoder().decode(await file.slice(0, file.size))).toBe(
+      'downloaded'
+    )
+    await expect(
+      resolve(
+        {
+          kind: 'url',
+          url: 'https://example.com/apps/Thing.ipa',
+          sha256: wrong
+        },
+        signal
+      )
+    ).rejects.toMatchObject({ code: ErrorCode.ChecksumMismatch })
+    const entries = await readdir(dir, { recursive: true })
+    expect(entries.some((entry) => String(entry).includes('.partial-'))).toBe(
+      false
+    )
+  })
+
   it('refuses a direct URL whose declared size is over the limit', async () => {
     const http: HttpClient = {
       request: async () => ({

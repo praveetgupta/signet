@@ -9,10 +9,14 @@ import {
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { linkProblem } from '@ui/features/preload/home/utils/check-link.ts'
+import {
+  checksumProblem,
+  linkProblem,
+  normaliseSha256
+} from '@ui/features/preload/home/utils/check-link.ts'
 
 type LinkDialogProps = {
-  onAdd: (url: string) => void
+  onAdd: (url: string, sha256?: string) => void
   onClose: () => void
 }
 
@@ -20,7 +24,10 @@ type LinkDialogProps = {
 export const LinkDialog = ({ onAdd, onClose }: LinkDialogProps) => {
   const { t } = useTranslation()
   const [url, setUrl] = useState('')
+  const [sha256, setSha256] = useState('')
   const [problemKey, setProblemKey] = useState<ReturnType<typeof linkProblem>>()
+  const [shaProblemKey, setShaProblemKey] =
+    useState<ReturnType<typeof checksumProblem>>()
   const onOpenChange = (isOpen: boolean) => {
     if (!isOpen) onClose()
   }
@@ -28,14 +35,21 @@ export const LinkDialog = ({ onAdd, onClose }: LinkDialogProps) => {
     setUrl(value)
     setProblemKey(undefined)
   }
+  const onChecksumChange = (value: string) => {
+    setSha256(value)
+    setShaProblemKey(undefined)
+  }
   const onFormSubmit = (event: FormEvent) => {
     event.preventDefault()
     const problem = linkProblem(url)
-    if (problem) {
+    const shaProblem = checksumProblem(sha256)
+    if (problem || shaProblem) {
       setProblemKey(problem)
+      setShaProblemKey(shaProblem)
       return
     }
-    onAdd(url)
+    const normalised = normaliseSha256(sha256)
+    onAdd(url, normalised || undefined)
     onClose()
   }
 
@@ -64,6 +78,24 @@ export const LinkDialog = ({ onAdd, onClose }: LinkDialogProps) => {
                   />
                   {problemKey ? <FieldError>{t(problemKey)}</FieldError> : null}
                 </TextField>
+                <TextField
+                  value={sha256}
+                  onChange={onChecksumChange}
+                  isInvalid={shaProblemKey !== undefined}
+                >
+                  <Label>{t('preload.link.checksumLabel')}</Label>
+                  <Input
+                    autoComplete="off"
+                    spellCheck={false}
+                    placeholder={t('preload.link.checksumPlaceholder')}
+                  />
+                  {shaProblemKey ? (
+                    <FieldError>{t(shaProblemKey)}</FieldError>
+                  ) : null}
+                </TextField>
+                <p className="text-muted text-xs">
+                  {t('preload.link.checksumHint')}
+                </p>
               </Modal.Body>
               <Modal.Footer className="flex justify-end gap-2">
                 <Button variant="tertiary" onPress={onClose}>

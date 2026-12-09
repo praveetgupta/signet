@@ -27,3 +27,17 @@ export const linkLabel = (value: string): string => {
 
   return last ? decodeURIComponent(last) : url.host
 }
+
+const SHA256 = /^[0-9a-f]{64}$/
+
+/** A pasted SHA-256 without whitespace, in the lowercase form the protocol accepts. */
+export const normaliseSha256 = (value: string): string =>
+  value.replace(/\s+/g, '').toLowerCase()
+
+/** Why a pasted optional checksum can't be used; undefined when empty or valid. */
+export const checksumProblem = (value: string): TranslationKey | undefined => {
+  if (!value.trim()) return undefined
+  return SHA256.test(normaliseSha256(value))
+    ? undefined
+    : 'preload.link.checksumInvalid'
+}

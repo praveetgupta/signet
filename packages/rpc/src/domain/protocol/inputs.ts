@@ -23,6 +23,11 @@ const fileIpaSchema = z.object({
 const urlIpaSchema = z.object({
   kind: z.literal('url'),
   url: z.url({ protocol: /^https$/ }),
+  /** Optional publisher-supplied SHA-256, lowercase hex; verified before the download is kept. */
+  sha256: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/)
+    .optional(),
   replaces,
   version
 })
