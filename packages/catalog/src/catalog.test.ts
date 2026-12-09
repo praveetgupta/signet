@@ -184,6 +184,22 @@ describe('release resolution', () => {
     ])
   })
 
+  it('tries a mirror when GitHub rate-limits the primary source', async () => {
+    const http = fakeHttp({
+      'LiveContainer/LiveContainer/releases/latest': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
+      'LiveContainerMirror/LiveContainer/releases/latest': () =>
+        respond(200, githubRelease('LiveContainer+SideStore.ipa', ipaSha))
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    const release = await catalog.resolve('livecontainer-sidestore', 'stable')
+    expect(release).toMatchObject({ from: 'mirror', sha256: ipaSha })
+  })
+
   it('falls back to a mirror when the source repository has gone', async () => {
     const http = fakeHttp({
       'LiveContainerMirror/LiveContainer/releases/latest': () =>

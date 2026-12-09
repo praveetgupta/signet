@@ -93,7 +93,17 @@ const fromGithub = async (
   signal?: AbortSignal
 ): Promise<Attempt> => {
   const { repo } = location.github
-  const lookup = await lookupGithub(deps, location, version, signal)
+  let lookup: Awaited<ReturnType<typeof lookupGithub>>
+  try {
+    lookup = await lookupGithub(deps, location, version, signal)
+  } catch (error) {
+    if (
+      error instanceof SignetError &&
+      error.code === ErrorCode.GithubRateLimited
+    )
+      return { skip: { source: repo, reason: 'rate-limited' } }
+    throw error
+  }
   if (lookup.kind !== 'found')
     return { skip: { source: repo, reason: lookup.kind } }
   const checksum = location.sha256?.toLowerCase() ?? lookup.asset.sha256
@@ -135,12 +145,24 @@ const noReleaseError = (
   skipped: readonly Skip[]
 ): SignetError =>
   new SignetError(
-    skipped.some((skip) => skip.reason === 'no-checksum')
-      ? ErrorCode.ChecksumMissing
-      : ErrorCode.ReleaseSourceGone,
+    skipped.some((skip) => skip.reason === 'rate-limited')
+      ? ErrorCode.GithubRateLimited
+      : skipped.some((skip) => skip.reason === 'no-checksum')
+        ? ErrorCode.ChecksumMissing
+        : ErrorCode.ReleaseSourceGone,
     {
       message: `no usable source for ${app.name} (${channel})`,
-      data: { appId: app.id, channel, skipped }
+      data: {
+        appId: app.id,
+        channel,
+        skipped,
+        ...(skipped.find((skip) => skip.reason === 'rate-limited')
+          ? {
+              repo: skipped.find((skip) => skip.reason === 'rate-limited')
+                ?.source
+            }
+          : {})
+      }
     }
   )
 
