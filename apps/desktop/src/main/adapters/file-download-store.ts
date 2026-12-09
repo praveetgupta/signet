@@ -3,7 +3,8 @@
 import { createWriteStream } from 'node:fs'
 import { mkdir, rename, rm, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { Writable } from 'node:stream'
+import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
 
 import { nodeFileSource } from '@desktop/main/adapters/file-source.ts'
 import type { DownloadStore } from '@signet/catalog'
@@ -34,10 +35,9 @@ export const createFileDownloadStore = (root: string): DownloadStore => {
       const temporary = `${path}.partial-${process.pid}-${Date.now()}`
       await mkdir(dirname(path), { recursive: true })
       try {
-        await stream.pipeTo(
-          Writable.toWeb(
-            createWriteStream(temporary)
-          ) as WritableStream<Uint8Array>
+        await pipeline(
+          Readable.fromWeb(stream as Parameters<typeof Readable.fromWeb>[0]),
+          createWriteStream(temporary)
         )
         await verify()
         await rename(temporary, path)

@@ -3,7 +3,7 @@
 import { createHash } from 'node:crypto'
 
 import { nodeFileSource } from '@desktop/main/adapters/file-source.ts'
-import type { DownloadStore } from '@signet/catalog'
+import { DEFAULT_CATALOG_CONFIG, type DownloadStore } from '@signet/catalog'
 import {
   ErrorCode,
   type FileSource,
@@ -15,6 +15,8 @@ import type { ResolveIpa } from '@signet/rpc'
 export type IpaResolverDeps = {
   readonly http: HttpClient
   readonly store: DownloadStore
+  /** Largest direct IPA download accepted; catalog downloads enforce the same limit. */
+  readonly maxBytes?: number
 }
 
 const openFile = async (path: string): Promise<FileSource> => {
@@ -38,8 +40,36 @@ const urlKey = (url: string): string => {
   return `urls/${createHash('sha256').update(url).digest('hex')}/${name}`
 }
 
+const tooLarge = (maxBytes: number) =>
+  new SignetError(ErrorCode.DownloadFailed, {
+    message: 'IPA download is larger than allowed',
+    data: { maxBytes }
+  })
+
+/** Counts decoded bytes while they stream to disk; a server cannot fill the disk by sending an endless body. */
+const limited = (
+  body: ReadableStream<Uint8Array>,
+  maxBytes: number
+): ReadableStream<Uint8Array> => {
+  let received = 0
+
+  return body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform: (chunk, controller) => {
+        received += chunk.byteLength
+        if (received > maxBytes) throw tooLarge(maxBytes)
+        controller.enqueue(chunk)
+      }
+    })
+  )
+}
+
 const download = async (
-  { http, store }: IpaResolverDeps,
+  {
+    http,
+    store,
+    maxBytes = DEFAULT_CATALOG_CONFIG.maxDownloadBytes
+  }: IpaResolverDeps,
   url: string,
   signal: AbortSignal
 ): Promise<FileSource> => {
@@ -51,8 +81,17 @@ const download = async (
       data: { status: response.status }
     })
   }
+  const declared = Number(response.headers['content-length'])
+  if (Number.isFinite(declared) && declared > maxBytes) {
+    await response.body.cancel()
+    throw tooLarge(maxBytes)
+  }
   // A URL comes with no checksum to check: the signer's inspection is what validates the file.
-  return store.put(urlKey(url), response.body, async () => {})
+  return store.put(
+    urlKey(url),
+    limited(response.body, maxBytes),
+    async () => {}
+  )
 }
 
 export const createIpaResolver =

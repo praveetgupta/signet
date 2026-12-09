@@ -25,6 +25,7 @@
 - Built-in catalog releases must resolve to a SHA-256 checksum before installation. Downloaded bytes are hashed and sizes are checked; mismatches are refused and not kept.
 - Catalog entries with neither a GitHub asset digest nor a manifest checksum are skipped rather than installed unverified.
 - Direct user-supplied IPA URLs do not have an independent checksum; Signet validates the IPA structure, encryption state, bundle identifiers, device family, architecture and minimum OS before signing, but the user is still responsible for trusting the source.
+- Direct IPA downloads share the catalog's 2 GiB size cap. Oversized or interrupted downloads are removed rather than left in the cache.
 - Signet does not decrypt App Store apps, bypass DRM, use enterprise certificates, exploit the device, or bypass Apple's free-account quotas.
 
 ### Updates and release supply chain

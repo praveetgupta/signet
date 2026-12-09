@@ -1,4 +1,4 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -99,5 +99,60 @@ describe('createIpaResolver', () => {
       code: ErrorCode.DownloadFailed,
       data: { status: 404 }
     })
+  })
+
+  it('refuses a direct URL whose declared size is over the limit', async () => {
+    const http: HttpClient = {
+      request: async () => ({
+        status: 200,
+        headers: { 'content-length': '6' },
+        body: bodyOf('123456')
+      })
+    }
+    const resolve = createIpaResolver({
+      http,
+      store: createFileDownloadStore(await tempDir()),
+      maxBytes: 5
+    })
+
+    await expect(
+      resolve(
+        { kind: 'url', url: 'https://example.com/Big.ipa' },
+        new AbortController().signal
+      )
+    ).rejects.toMatchObject({
+      code: ErrorCode.DownloadFailed,
+      data: { maxBytes: 5 }
+    })
+  })
+
+  it('stops an endless direct download at the limit and removes the partial file', async () => {
+    const dir = await tempDir()
+    const http: HttpClient = {
+      request: async () => ({
+        status: 200,
+        headers: {},
+        body: bodyOf('123456')
+      })
+    }
+    const resolve = createIpaResolver({
+      http,
+      store: createFileDownloadStore(dir),
+      maxBytes: 5
+    })
+
+    await expect(
+      resolve(
+        { kind: 'url', url: 'https://example.com/Big.ipa' },
+        new AbortController().signal
+      )
+    ).rejects.toMatchObject({
+      code: ErrorCode.DownloadFailed,
+      data: { maxBytes: 5 }
+    })
+    const entries = await readdir(dir, { recursive: true })
+    expect(entries.some((entry) => String(entry).includes('.partial-'))).toBe(
+      false
+    )
   })
 })

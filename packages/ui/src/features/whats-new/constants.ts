@@ -64,6 +64,11 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
         kind: 'changed',
         title: 'Stronger release supply chain',
         text: 'Installers and release downloads now include license and third-party notices, while dependency security checks run in CI.'
+      },
+      {
+        kind: 'changed',
+        title: 'Safer direct downloads',
+        text: 'Direct .ipa links now stop at the same size limit as catalog downloads, and interrupted downloads do not leave partial cache files.'
       }
     ]
   },
