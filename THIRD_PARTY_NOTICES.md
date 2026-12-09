@@ -7340,7 +7340,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## glob 14.0.2
+## glob 14.0.6
 
 License: BlueOak-1.0.0
 Copyright: Isaac Z. Schlueter <i@izs.me> (https://blog.izs.me/)

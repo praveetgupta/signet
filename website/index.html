@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signet — Your iPhone. Your apps. No Xcode.</title>
+  <meta name="description" content="Signet is a polished open-source desktop companion for installing open apps on your own iPhone or iPad from Windows, macOS, or Linux.">
+  <meta name="theme-color" content="#0a84ff">
+  <meta property="og:title" content="Signet — Your iPhone. Your apps. No Xcode.">
+  <meta property="og:description" content="A polished open-source alternative to cluttered sideloading tools, built for Windows and macOS first.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://praveetgupta.github.io/signet/assets/app-catalog.png">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Signet home">
+        <img src="assets/icon.svg" alt="" width="34" height="34">
+        <span>Signet</span>
+      </a>
+      <div class="nav-links">
+        <a href="#apps">Apps</a>
+        <a href="#trust">Trust</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="nav-action" href="https://github.com/praveetgupta/signet">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Open source · Windows, macOS and Linux</p>
+        <h1>Your iPhone.<br>Your apps.<br><span>No Xcode.</span></h1>
+        <p class="hero-text">Signet is a polished desktop companion for installing open apps on your own iPhone or iPad with your Apple ID — no Mac, no Xcode, and no paid Apple Developer Program membership.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/praveetgupta/signet/releases">Download the alpha</a>
+          <a class="button secondary" href="#how-it-works">See how it works</a>
+        </div>
+        <ul class="assurance-list" aria-label="Product assurances">
+          <li>Free Apple ID supported</li>
+          <li>No analytics or tracking</li>
+          <li>Checksum-verified catalog</li>
+          <li>AGPL-3.0 open source</li>
+        </ul>
+      </div>
+      <figure class="hero-visual">
+        <div class="window-frame">
+          <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="assets/app-catalog.png" alt="Signet's open-app catalog with drag-and-drop IPA installation" width="1440" height="1028" fetchpriority="high">
+        </div>
+        <figcaption>Browse trusted community apps, drop in your own IPAs, and install with a clear view of every step.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section intro-strip" aria-label="Key capabilities">
+      <div>
+        <strong>10 curated apps</strong>
+        <span>SideStore, LiveContainer, Delta, PPSSPP and more</span>
+      </div>
+      <div>
+        <strong>3 desktop platforms</strong>
+        <span>Windows and macOS first, Linux included</span>
+      </div>
+      <div>
+        <strong>0 dark patterns</strong>
+        <span>Apple's limits are explained before you act</span>
+      </div>
+    </section>
+
+    <section class="section split" id="apps">
+      <div class="section-copy">
+        <p class="eyebrow">A catalog you can trust</p>
+        <h2>Open apps, without the scavenger hunt.</h2>
+        <p>Signet resolves catalog releases from the projects' official release pages, checks every download against a SHA-256 checksum, and keeps the original IPA so installed apps can be refreshed later.</p>
+        <p>Prefer your own sources? Add AltStore-format app sources, direct HTTPS IPA links, or local files.</p>
+      </div>
+      <div class="app-grid">
+        <span>SideStore</span>
+        <span>LiveContainer</span>
+        <span>Delta</span>
+        <span>PPSSPP</span>
+        <span>Aidoku</span>
+        <span>iSH</span>
+        <span>UTM</span>
+        <span>StikDebug</span>
+        <span>Feather</span>
+        <span>Your own IPAs</span>
+      </div>
+    </section>
+
+    <section class="section feature-section">
+      <div class="section-heading">
+        <p class="eyebrow">Designed like a product, not a utility window</p>
+        <h2>Powerful underneath. Calm on the surface.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Made for Windows and Mac</h3>
+          <p>No Xcode requirement. Windows uses Apple's own device-service components; macOS works out of the box.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Understands Apple's limits</h3>
+          <p>Seven-day profiles, three active free-account apps, App ID quotas, certificates and device registration are surfaced before they surprise you.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Recovery over dead ends</h3>
+          <p>Failures name what happened, what is safe to try next, and what information can be shared without exposing credentials.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">04</div>
+          <h3>Built for real maintenance</h3>
+          <p>Track expiration, refresh apps, update catalog installs, repair SideStore, manage pairing files, and inspect developer-portal state.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section how" id="how-it-works">
+      <div class="section-copy narrow">
+        <p class="eyebrow">How it works</p>
+        <h2>Four steps. No mystery.</h2>
+      </div>
+      <ol class="steps">
+        <li><span>1</span><strong>Connect</strong><p>Plug in your iPhone or iPad, unlock it, and tap Trust. Later installs can use Wi-Fi.</p></li>
+        <li><span>2</span><strong>Sign in</strong><p>Use your own Apple ID and two-factor code. Credentials are handled locally and sent to Apple only.</p></li>
+        <li><span>3</span><strong>Choose apps</strong><p>Pick a catalog app, a source you trust, a direct link, or an IPA already on your computer.</p></li>
+        <li><span>4</span><strong>Install and refresh</strong><p>Signet signs, installs, tracks expiry, and helps you refresh before apps stop opening.</p></li>
+      </ol>
+    </section>
+
+    <section class="section screenshot-row">
+      <figure>
+        <img src="assets/setup-guide.png" alt="Signet's guided first-run setup checklist" width="1440" height="1000" loading="lazy">
+        <figcaption>The setup guide checks the computer, device and Apple ID one step at a time.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section trust" id="trust">
+      <div class="section-heading">
+        <p class="eyebrow">Trust is a feature</p>
+        <h2>Open by design. Honest about the edges.</h2>
+      </div>
+      <div class="trust-grid">
+        <article>
+          <h3>No telemetry</h3>
+          <p>No analytics, advertising, tracking, crash-reporting service, or Signet account. Credentials and pairing records stay in protected local storage.</p>
+          <a href="https://github.com/praveetgupta/signet/blob/main/docs/privacy.md">Read the privacy notice</a>
+        </article>
+        <article>
+          <h3>Verified releases</h3>
+          <p>Release files carry SHA-256 checksums and keyless Sigstore signatures from this repository's release workflow. Automatic updates verify before installing.</p>
+          <a href="https://github.com/praveetgupta/signet/blob/main/docs/installing.md#checking-a-download">Verify a download</a>
+        </article>
+        <article>
+          <h3>Open licensing</h3>
+          <p>Signet is AGPL-3.0-or-later and preserves IPAForge attribution. Source, license and third-party notices ship with every installer.</p>
+          <a href="https://github.com/praveetgupta/signet/blob/main/NOTICE">Read the attribution</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section download" id="download">
+      <div class="download-card">
+        <div>
+          <p class="eyebrow">Public alpha</p>
+          <h2>Download Signet</h2>
+          <p>Choose the installer for your computer from the latest pre-release. Windows users need Apple Devices or iTunes for device communication; macOS users need nothing extra.</p>
+        </div>
+        <div class="platforms">
+          <div><strong>Windows</strong><span>.exe or .msi</span></div>
+          <div><strong>macOS</strong><span>.dmg for Apple silicon or Intel</span></div>
+          <div><strong>Linux</strong><span>.AppImage, .deb or .rpm</span></div>
+        </div>
+        <a class="button primary large" href="https://github.com/praveetgupta/signet/releases">Get the latest alpha</a>
+        <p class="fine-print">Alpha software: the packaging, tests and simulated flows are validated continuously, but real-device validation is still expanding. macOS notarisation and Windows publisher signing are not in place yet; the release-authenticity check is the published Sigstore signature.</p>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section-heading">
+        <p class="eyebrow">Questions</p>
+        <h2>Clear answers.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Is Signet legal to use?</summary>
+          <p>Signet signs apps with your own Apple ID and does not bypass DRM, activation, free-account quotas, jailbreak protections, or paid-developer entitlements. You are responsible for having the right to install the apps you choose. Signet is not affiliated with Apple.</p>
+        </details>
+        <details>
+          <summary>Does it work on Windows?</summary>
+          <p>Yes. Install Apple's Apple Devices app from the Microsoft Store, or iTunes, so Windows has the Apple Mobile Device Service. Signet never redistributes Apple's proprietary device-support files.</p>
+        </details>
+        <details>
+          <summary>Why does a free Apple ID have limits?</summary>
+          <p>Apple limits free provisioning: profiles generally last seven days, only three free-profile apps can be active on a device, and new App IDs are limited over a rolling week. Signet explains and tracks those constraints instead of pretending they do not exist.</p>
+        </details>
+        <details>
+          <summary>Can Signet be both open-source and paid?</summary>
+          <p>Yes. AGPL permits commercial distribution, but not proprietary secrecy. A sustainable model can sell trusted signed builds, convenience, updates, hosting, or support while keeping source available and preserving user freedoms.</p>
+        </details>
+        <details>
+          <summary>What does Signet not do?</summary>
+          <p>It does not jailbreak devices, decrypt DRM, use enterprise-certificate abuse, promise permanent Apple behavior, or install apps onto devices you do not control.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <img src="assets/icon.svg" alt="" width="28" height="28">
+      <strong>Signet</strong>
+    </div>
+    <p>Open source under AGPL-3.0-or-later. Derived from IPAForge with attribution. Not affiliated with Apple.</p>
+    <nav aria-label="Footer navigation">
+      <a href="https://github.com/praveetgupta/signet">GitHub</a>
+      <a href="https://github.com/praveetgupta/signet/blob/main/docs/privacy.md">Privacy</a>
+      <a href="https://github.com/praveetgupta/signet/blob/main/docs/SECURITY.md">Security</a>
+      <a href="https://github.com/praveetgupta/signet/issues">Issues</a>
+    </nav>
+  </footer>
+</body>
+</html>
