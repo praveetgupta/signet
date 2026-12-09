@@ -15,6 +15,7 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
       "name": "SideStore",
       "bundleId": "com.SideStore.SideStore",   // original bundle ID, before sideload renaming
       "kind": "sidestore",                     // "sidestore" | "livecontainer-sidestore" | "app"
+      "license": "AGPL-3.0",                   // short review label shown in the app; upstream license text controls
       "minimumIos": "15.0",
       "channels": {
         "stable":  { "github": { "repo": "owner/name", "asset": "App.ipa" } },

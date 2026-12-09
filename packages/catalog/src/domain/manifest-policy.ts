@@ -15,6 +15,7 @@ import type {
 type TrustedApp = {
   readonly bundleId: string
   readonly kind: CatalogApp['kind']
+  readonly license: CatalogApp['license']
   readonly githubRepos: ReadonlySet<string>
   readonly urls: ReadonlySet<string>
 }
@@ -43,6 +44,7 @@ const trustedApp = (app: CatalogApp): TrustedApp => {
   return {
     bundleId: app.bundleId,
     kind: app.kind,
+    license: app.license,
     githubRepos,
     urls
   }
@@ -86,6 +88,8 @@ export const validateRemoteManifest = (
       throw new Error(`remote catalog changes the bundle ID of ${app.id}`)
     if (app.kind !== baselineApp.kind)
       throw new Error(`remote catalog changes the kind of ${app.id}`)
+    if (app.license !== baselineApp.license)
+      throw new Error(`remote catalog changes the license review of ${app.id}`)
 
     for (const release of channelReleases(app)) {
       for (const location of releaseLocations(release))

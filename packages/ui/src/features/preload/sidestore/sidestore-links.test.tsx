@@ -165,6 +165,8 @@ describe('SideStore links', () => {
 
     const details = await screen.findByRole('dialog')
 
+    expect(within(details).getByText(t('preload.detail.license'))).toBeDefined()
+    expect(within(details).getByText('AGPL-3.0')).toBeDefined()
     await user.click(
       await within(details).findByRole('button', {
         name: t('sidestore.install')

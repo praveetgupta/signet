@@ -9,6 +9,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'SideStore',
       bundleId: 'com.SideStore.SideStore',
       kind: 'sidestore',
+      license: 'AGPL-3.0',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -31,6 +32,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'LiveContainer + SideStore',
       bundleId: 'com.kdt.livecontainer',
       kind: 'livecontainer-sidestore',
+      license: 'AGPL-3.0',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -70,6 +72,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'LiveContainer',
       bundleId: 'com.kdt.livecontainer',
       kind: 'app',
+      license: 'AGPL-3.0',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -93,6 +96,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'Delta',
       bundleId: 'com.rileytestut.Delta',
       kind: 'app',
+      license: 'AGPL-3.0',
       minimumIos: '14.0',
       channels: {
         stable: {
@@ -111,6 +115,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'PPSSPP',
       bundleId: 'org.ppsspp.ppsspp',
       kind: 'app',
+      license: 'GPL-2.0+ / BSD',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -126,6 +131,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'Aidoku',
       bundleId: 'app.aidoku.Aidoku',
       kind: 'app',
+      license: 'GPL-3.0',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -141,6 +147,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'Code',
       bundleId: 'thebaselab.VS-Code',
       kind: 'app',
+      license: 'MIT',
       minimumIos: '16.0',
       channels: {
         stable: {
@@ -156,6 +163,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'Reynard',
       bundleId: 'com.minh-ton.Reynard',
       kind: 'app',
+      license: 'GPL-3.0 / MPL-2.0',
       minimumIos: '13.0',
       channels: {
         stable: {
@@ -171,6 +179,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'Fladder',
       bundleId: 'nl.jknaapen.fladder',
       kind: 'app',
+      license: 'GPL-3.0',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -186,6 +195,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'iSH',
       bundleId: 'app.ish.iSH',
       kind: 'app',
+      license: 'GPL-3.0 / GPL-2.0',
       minimumIos: '11.0',
       channels: {
         stable: {
@@ -204,6 +214,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'UTM',
       bundleId: 'com.utmapp.UTM',
       kind: 'app',
+      license: 'Apache-2.0',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -219,6 +230,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'StikDebug',
       bundleId: 'com.stik.stikdebug',
       kind: 'app',
+      license: 'AGPL-3.0',
       minimumIos: '17.4',
       channels: {
         stable: {
@@ -234,6 +246,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'Feather',
       bundleId: 'thewonderofyou.Feather',
       kind: 'app',
+      license: 'GPL-3.0',
       channels: {
         stable: {
           github: {

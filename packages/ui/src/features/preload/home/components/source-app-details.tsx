@@ -119,6 +119,12 @@ export const SourceAppDetails = ({
                 : t('preload.detail.anyIos')
             }
           />
+          {entry.catalogApp?.license ? (
+            <DetailFact
+              label={t('preload.detail.license')}
+              value={entry.catalogApp.license}
+            />
+          ) : null}
           <DetailFact
             label={t('preload.detail.from')}
             value={entry.sourceName}

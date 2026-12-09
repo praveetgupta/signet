@@ -1454,6 +1454,7 @@
       "anyIos": "Any iOS",
       "from": "From",
       "downloadSource": "Download source",
+      "license": "License",
       "builtin": "Built in · trusted",
       "added": "A source you added",
       "untrusted": "From a source you added: Signet doesn't review its apps.",

@@ -61,6 +61,8 @@ export const appSchema = z.object({
   /** Original bundle identifier (before sideload renaming). */
   bundleId: z.string().min(1),
   kind: z.enum(appKinds),
+  /** Short upstream-license review label shown in app details; the upstream license text controls. */
+  license: z.string().min(1).optional(),
   minimumIos: z
     .string()
     .regex(/^\d+(\.\d+){0,2}$/)

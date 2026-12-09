@@ -1,5 +1,5 @@
 // The fake Engine's world: two devices (one ready over USB, one over Wi-Fi that does not trust this computer),
-// two saved Apple IDs, the catalog's two SideStore apps, and what each team has.
+// two saved Apple IDs, the catalog's apps, and what each team has.
 import type {
   Account,
   CatalogApp,
@@ -78,6 +78,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'SideStore',
     bundleId: 'com.SideStore.SideStore',
     kind: 'sidestore',
+    license: 'AGPL-3.0',
     channels: {
       stable: {
         github: { repo: 'SideStore/SideStore', asset: 'SideStore.ipa' }
@@ -96,6 +97,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'LiveContainer + SideStore',
     bundleId: 'com.kdt.livecontainer',
     kind: 'livecontainer-sidestore',
+    license: 'AGPL-3.0',
     channels: {
       stable: {
         github: {
@@ -110,6 +112,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'LiveContainer',
     bundleId: 'com.kdt.livecontainer',
     kind: 'app',
+    license: 'AGPL-3.0',
     channels: {
       stable: {
         github: {
@@ -124,6 +127,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'Delta',
     bundleId: 'com.rileytestut.Delta',
     kind: 'app',
+    license: 'AGPL-3.0',
     minimumIos: '14.0',
     channels: {
       stable: {
@@ -140,6 +144,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'PPSSPP',
     bundleId: 'org.ppsspp.ppsspp',
     kind: 'app',
+    license: 'GPL-2.0+ / BSD',
     minimumIos: '15.0',
     channels: {
       stable: {
@@ -152,6 +157,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'Aidoku',
     bundleId: 'app.aidoku.Aidoku',
     kind: 'app',
+    license: 'GPL-3.0',
     minimumIos: '15.0',
     channels: {
       stable: {
@@ -164,6 +170,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'Code',
     bundleId: 'thebaselab.VS-Code',
     kind: 'app',
+    license: 'MIT',
     minimumIos: '16.0',
     channels: {
       stable: {
@@ -176,6 +183,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'Reynard',
     bundleId: 'com.minh-ton.Reynard',
     kind: 'app',
+    license: 'GPL-3.0 / MPL-2.0',
     minimumIos: '13.0',
     channels: {
       stable: {
@@ -188,6 +196,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'Fladder',
     bundleId: 'nl.jknaapen.fladder',
     kind: 'app',
+    license: 'GPL-3.0',
     minimumIos: '15.0',
     channels: {
       stable: {
@@ -200,6 +209,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'iSH',
     bundleId: 'app.ish.iSH',
     kind: 'app',
+    license: 'GPL-3.0 / GPL-2.0',
     minimumIos: '11.0',
     channels: {
       stable: {
@@ -212,6 +222,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'UTM',
     bundleId: 'com.utmapp.UTM',
     kind: 'app',
+    license: 'Apache-2.0',
     minimumIos: '15.0',
     channels: {
       stable: {
@@ -224,6 +235,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'StikDebug',
     bundleId: 'com.stik.stikdebug',
     kind: 'app',
+    license: 'AGPL-3.0',
     minimumIos: '17.4',
     channels: {
       stable: {
@@ -236,6 +248,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     name: 'Feather',
     bundleId: 'thewonderofyou.Feather',
     kind: 'app',
+    license: 'GPL-3.0',
     channels: {
       stable: { github: { repo: 'khcrysalis/Feather', asset: 'Feather.ipa' } }
     }

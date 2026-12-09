@@ -6,6 +6,7 @@
       "name": "SideStore",
       "bundleId": "com.SideStore.SideStore",
       "kind": "sidestore",
+      "license": "AGPL-3.0",
       "minimumIos": "15.0",
       "channels": {
         "stable": {
@@ -28,6 +29,7 @@
       "name": "LiveContainer + SideStore",
       "bundleId": "com.kdt.livecontainer",
       "kind": "livecontainer-sidestore",
+      "license": "AGPL-3.0",
       "minimumIos": "15.0",
       "channels": {
         "stable": {
@@ -67,6 +69,7 @@
       "name": "LiveContainer",
       "bundleId": "com.kdt.livecontainer",
       "kind": "app",
+      "license": "AGPL-3.0",
       "minimumIos": "15.0",
       "channels": {
         "stable": {
@@ -90,6 +93,7 @@
       "name": "Delta",
       "bundleId": "com.rileytestut.Delta",
       "kind": "app",
+      "license": "AGPL-3.0",
       "minimumIos": "14.0",
       "channels": {
         "stable": {
@@ -107,6 +111,7 @@
       "name": "PPSSPP",
       "bundleId": "org.ppsspp.ppsspp",
       "kind": "app",
+      "license": "GPL-2.0+ / BSD",
       "minimumIos": "15.0",
       "channels": {
         "stable": {
@@ -122,6 +127,7 @@
       "name": "Aidoku",
       "bundleId": "app.aidoku.Aidoku",
       "kind": "app",
+      "license": "GPL-3.0",
       "minimumIos": "15.0",
       "channels": {
         "stable": {
@@ -137,6 +143,7 @@
       "name": "Code",
       "bundleId": "thebaselab.VS-Code",
       "kind": "app",
+      "license": "MIT",
       "minimumIos": "16.0",
       "channels": {
         "stable": {
@@ -152,6 +159,7 @@
       "name": "Reynard",
       "bundleId": "com.minh-ton.Reynard",
       "kind": "app",
+      "license": "GPL-3.0 / MPL-2.0",
       "minimumIos": "13.0",
       "channels": {
         "stable": {
@@ -167,6 +175,7 @@
       "name": "Fladder",
       "bundleId": "nl.jknaapen.fladder",
       "kind": "app",
+      "license": "GPL-3.0",
       "minimumIos": "15.0",
       "channels": {
         "stable": {
@@ -182,6 +191,7 @@
       "name": "iSH",
       "bundleId": "app.ish.iSH",
       "kind": "app",
+      "license": "GPL-3.0 / GPL-2.0",
       "minimumIos": "11.0",
       "channels": {
         "stable": {
@@ -199,6 +209,7 @@
       "name": "UTM",
       "bundleId": "com.utmapp.UTM",
       "kind": "app",
+      "license": "Apache-2.0",
       "minimumIos": "15.0",
       "channels": {
         "stable": {
@@ -214,6 +225,7 @@
       "name": "StikDebug",
       "bundleId": "com.stik.stikdebug",
       "kind": "app",
+      "license": "AGPL-3.0",
       "minimumIos": "17.4",
       "channels": {
         "stable": {
@@ -229,6 +241,7 @@
       "name": "Feather",
       "bundleId": "thewonderofyou.Feather",
       "kind": "app",
+      "license": "GPL-3.0",
       "channels": {
         "stable": {
           "github": {
