@@ -32,7 +32,7 @@ const printRelease = async (
   try {
     const release = await catalog.resolve(appId, channel)
     console.log(
-      `${appId} ${channel}: ${release.version} ${release.fileName} ${release.size ?? '?'} bytes, sha256 ${release.sha256 ? 'published' : 'not published'}, from ${release.from}`
+      `${appId} ${channel}: ${release.version} ${release.fileName} ${release.size ?? '?'} bytes, sha256 ${release.sha256.slice(0, 12)}…, from ${release.from}`
     )
   } catch (error) {
     console.log(`${appId} ${channel}: ✗ ${describe(error)}`)
