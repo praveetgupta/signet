@@ -109,6 +109,7 @@ signet/
 | Security Policy | docs/SECURITY.md | Private vulnerability reporting |
 | Security review | docs/security-review.md | Maintainer review of controls, residual risks, and release routine |
 | Privacy | docs/privacy.md | Local data, network services, and no-telemetry policy |
+| Code signing policy | docs/code-signing-policy.md | What each release signature proves and who approves releases |
 | Signer format spec | docs/design/signer-spec.md | Byte-level iOS code-signing reference |
 
 ## Design documents
@@ -122,6 +123,7 @@ signet/
 | docs/design/conventions.md | Coding conventions |
 | docs/design/failure-catalogue.md | What breaks sideloading installers in practice, and how Signet handles each failure |
 | docs/design/js-libs.md | Library research for the pure-TypeScript re-signer (versions, licenses, benchmarks) |
+| docs/design/windows-distribution.md | Why direct signed installers are the primary Windows channel, and the signing options |
 
 ## Agent Rules
 
