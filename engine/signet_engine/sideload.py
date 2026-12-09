@@ -353,6 +353,8 @@ def run_sideload(
     progress: ProgressFn = on_progress or (lambda *_args: None)
     udid = resolve_udid(udid)
 
+    original_source = ipa_path if ipa_module.is_url(ipa_path) else None
+    ipa_path = ipa_module.resolve_source(ipa_path)
     info = ipa_module.inspect(ipa_path)
     if info.get("has_sc_info") or info.get("encrypted"):
         raise signing.SigningError(
@@ -528,6 +530,7 @@ def run_sideload(
         "udid": udid,
         "team_id": bundle.get("team_id"),
         "source_ipa": str(Path(ipa_path).resolve()),
+        "source_url": original_source,
         "signed_ipa": output if keep_signed else None,
         "installed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "expires_at": expires_at,
@@ -775,9 +778,13 @@ def refresh_record(
             "cannot be refreshed. Sideload it again to start tracking it."
         )
     if not Path(source).exists():
-        # Checked before resolve_udid so a refresh-all does not spend a lockdown round
-        # trip per app to discover a file is gone; ipa.inspect would catch it either way.
-        raise ipa_module.missing_ipa_error(source)
+        source_url = entry.get("source_url")
+        if source_url:
+            source = ipa_module.resolve_source(source_url)
+        else:
+            # Checked before resolve_udid so a refresh-all does not spend a lockdown round
+            # trip per app to discover a file is gone; ipa.inspect would catch it either way.
+            raise ipa_module.missing_ipa_error(source)
     options = entry.get("options") or {}
 
     account = _refresh_account(entry)

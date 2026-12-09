@@ -15,6 +15,7 @@ step that consumes the prepared bundle.
 from __future__ import annotations
 
 import base64
+import hashlib
 import plistlib
 import re
 import shutil
@@ -23,10 +24,13 @@ import tempfile
 import xml.parsers.expat
 import zipfile
 import zlib
+from urllib.parse import urlparse
 from pathlib import Path
 from typing import Any
 
-from . import macho_inject, zip_copy
+import requests
+
+from . import macho_inject, paths, zip_copy
 from .errors import EngineError
 
 
@@ -49,6 +53,79 @@ _FAT_MAGICS = {0xCAFEBABE, 0xBEBAFECA, 0xCAFEBABF, 0xBFBAFECA}
 _THIN_MAGICS = {0xFEEDFACE, 0xCEFAEDFE, 0xFEEDFACF, 0xCFFAEDFE}
 _LC_ENCRYPTION_INFO = 0x21
 _LC_ENCRYPTION_INFO_64 = 0x2C
+
+
+# Direct IPA downloads are content-addressed: refreshing uses the exact bytes the
+# user chose, while installing a changed upstream URL creates a new cache entry
+# instead of silently mutating an old install.
+MAX_IPA_DOWNLOAD_BYTES = 2 * 1024 * 1024 * 1024
+
+
+def is_url(source: str) -> bool:
+    return urlparse(source).scheme in {"http", "https"}
+
+
+def _ipa_cache_dir() -> Path:
+    directory = paths.downloads_dir() / "ipa-cache"
+    directory.mkdir(parents=True, exist_ok=True)
+    return directory
+
+
+def resolve_source(source: str) -> str:
+    """Resolve a local path or HTTPS URL to the local IPA Signet will inspect.
+
+    URL downloads are streamed with TLS verification and a hard size cap, then stored
+    by their SHA-256 digest. The original URL is never used as a filename, so query
+    strings and credentials cannot leak through cache paths.
+    """
+    if not is_url(source):
+        return source
+    parsed = urlparse(source)
+    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+        raise IpaError("Use an http:// or https:// URL to an .ipa file.")
+    host = (parsed.hostname or "").lower()
+    loopback = host in {"localhost", "127.0.0.1", "::1"}
+    if parsed.scheme == "http" and not loopback:
+        raise IpaError("Use an https:// URL so the IPA cannot be modified in transit.")
+
+    cache = _ipa_cache_dir()
+    fd, temporary_name = tempfile.mkstemp(prefix="download-", suffix=".partial", dir=cache)
+    temporary = Path(temporary_name)
+    digest = hashlib.sha256()
+    total = 0
+    try:
+        with open(fd, "wb", closefd=True) as out:
+            try:
+                with requests.get(source, stream=True, timeout=(10, 60), allow_redirects=True) as response:
+                    if response.status_code != 200:
+                        raise IpaError(f"Could not download the IPA: the server returned HTTP {response.status_code}.")
+                    length = response.headers.get("content-length")
+                    if length and int(length) > MAX_IPA_DOWNLOAD_BYTES:
+                        raise IpaError("That IPA is larger than Signet's 2 GB download safety limit.")
+                    for chunk in response.iter_content(chunk_size=1024 * 1024):
+                        if not chunk:
+                            continue
+                        total += len(chunk)
+                        if total > MAX_IPA_DOWNLOAD_BYTES:
+                            raise IpaError("That IPA is larger than Signet's 2 GB download safety limit.")
+                        digest.update(chunk)
+                        out.write(chunk)
+            except requests.RequestException as exc:
+                raise IpaError(f"Could not download the IPA: {exc}") from exc
+            except ValueError:
+                raise IpaError("The server returned an invalid IPA size header.") from None
+        if total == 0:
+            raise IpaError("The download was empty; it is not an IPA file.")
+        final = cache / f"{digest.hexdigest()}.ipa"
+        if final.exists():
+            temporary.unlink(missing_ok=True)
+        else:
+            temporary.replace(final)
+        return str(final)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 
 
 def _arch_name(cputype: int, cpusubtype: int) -> str:
@@ -367,7 +444,9 @@ def inspect(ipa_path: str) -> dict[str, Any]:
     the CLI all report the same sentence: they every one begin by reading the IPA, and
     the file can have been moved since it was chosen.
     """
-    name = Path(ipa_path).name or ipa_path
+    original_source = ipa_path
+    ipa_path = resolve_source(ipa_path)
+    name = Path(original_source).name or original_source
     try:
         with zipfile.ZipFile(ipa_path) as zf:
             names = zf.namelist()
@@ -449,7 +528,9 @@ def app_group_identifiers(ipa_path: str) -> list[str]:
     on the App ID. The signer has to read these before it asks Apple for the
     profile, or the signed app loses them.
     """
-    name = Path(ipa_path).name or ipa_path
+    original_source = ipa_path
+    ipa_path = resolve_source(ipa_path)
+    name = Path(original_source).name or original_source
     try:
         with zipfile.ZipFile(ipa_path) as zf:
             names = zf.namelist()

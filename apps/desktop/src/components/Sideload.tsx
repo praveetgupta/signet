@@ -214,12 +214,12 @@ export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProp
             <div className="empty-state">
               <div className="empty-state-icon"><FileBox size={28} /></div>
               <h2>No package selected</h2>
-              <p>{isDesktopRuntime() ? "Drop a file or paste a path below." : "The browser demo cannot read local paths; paste one to test the interface."}</p>
+              <p>{isDesktopRuntime() ? "Drop a file, paste a local path, or use a direct .ipa URL." : "The browser demo cannot read local paths; paste a path or direct .ipa URL to test the interface."}</p>
             </div>
           )}
 
           <div className="field full" style={{ marginTop: 14 }}>
-            <label htmlFor="ipa-path">IPA path</label>
+            <label htmlFor="ipa-path">IPA path or direct URL</label>
             <input
               id="ipa-path"
               className="input"
