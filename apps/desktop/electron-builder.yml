@@ -3,9 +3,9 @@
 # macOS: ad-hoc signed here, then re-signed in the release workflow with Signet's self-signed certificate
 # (build/after-sign.mjs), so the keychain recognises every version. Not notarised: Gatekeeper asks on first open.
 # Windows is not code-signed yet: SmartScreen asks.
-appId: io.github.sirready.ipaforge
+appId: io.github.praveetgupta.signet
 productName: Signet
-copyright: Copyright © 2026 Dan Motpan and Signet contributors
+copyright: Copyright © 2026 Dan Motpan, IPAForge contributors, and Signet contributors
 directories:
   output: release
   buildResources: build
@@ -21,8 +21,8 @@ afterSign: build/after-sign.mjs
 
 publish:
   provider: github
-  owner: Signet
-  repo: ipaforge
+  owner: praveetgupta
+  repo: signet
   releaseType: prerelease
 
 mac:
@@ -75,11 +75,11 @@ nsis:
 
 linux:
   # The package name (@ipaforge/desktop) can't be a file name.
-  executableName: ipaforge
+  executableName: signet
   icon: build/icon.png
   category: Development
   synopsis: Install SideStore and your apps on iPhone and iPad
-  maintainer: Dan Motpan <24751897+SirReaDy@users.noreply.github.com>
+  maintainer: Praveet Gupta <praveetgupta@gmail.com>
   target:
     - target: AppImage
       arch: [x64, arm64]

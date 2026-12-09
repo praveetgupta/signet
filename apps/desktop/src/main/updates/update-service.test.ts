@@ -93,7 +93,7 @@ describe('createUpdateService', () => {
     expect(service.current()).toEqual({
       phase: 'idle',
       nativeBuild: {
-        url: 'https://github.com/Signet/ipaforge/releases/latest'
+        url: 'https://github.com/praveetgupta/signet/releases/latest'
       }
     })
   })
@@ -183,7 +183,7 @@ describe('createUpdateService', () => {
       phase: 'failed',
       version: NEXT,
       reason: 'net::ERR_CONNECTION_RESET',
-      url: `https://github.com/Signet/ipaforge/releases/tag/v${NEXT}`
+      url: `https://github.com/praveetgupta/signet/releases/tag/v${NEXT}`
     })
 
     service.retry()
@@ -236,7 +236,7 @@ describe('createUpdateService', () => {
         version: NEXT,
         packageType: kind,
         fileName,
-        url: `https://github.com/Signet/ipaforge/releases/download/v${NEXT}/${fileName}`
+        url: `https://github.com/praveetgupta/signet/releases/download/v${NEXT}/${fileName}`
       })
       expect(updater.port.download).not.toHaveBeenCalled()
     }
@@ -250,7 +250,7 @@ describe('createUpdateService', () => {
       phase: 'manual',
       version: NEXT,
       packageType: 'other',
-      url: `https://github.com/Signet/ipaforge/releases/tag/v${NEXT}`
+      url: `https://github.com/praveetgupta/signet/releases/tag/v${NEXT}`
     })
   })
 })

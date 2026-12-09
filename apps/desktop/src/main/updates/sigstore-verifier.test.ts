@@ -18,9 +18,8 @@ const setup = (verifyBundle = vi.fn(async () => ({}))) => {
   return { verifier, fetchJson, verifyBundle }
 }
 
-const ORG = 'https://github.com/Signet/ipaforge/.github/workflows/release.yml'
-const OLD = 'https://github.com/SirReaDy/ipaforge/.github/workflows/release.yml'
-
+const ORG =
+  'https://github.com/praveetgupta/signet/.github/workflows/release.yml'
 /** sigstore-js's error for a valid signature made by another workflow. */
 const untrusted = () =>
   Object.assign(new Error('certificate identity error'), {
@@ -34,30 +33,13 @@ describe('createSigstoreVerifier', () => {
     await verifier.verify(FILE, VERSION)
 
     expect(fetchJson).toHaveBeenCalledWith(
-      `https://github.com/Signet/ipaforge/releases/download/v${VERSION}/Signet-${VERSION}-win-x64.exe.sigstore.json`
+      `https://github.com/praveetgupta/signet/releases/download/v${VERSION}/Signet-${VERSION}-win-x64.exe.sigstore.json`
     )
     expect(verifyBundle).toHaveBeenCalledWith(BUNDLE, Buffer.from([1, 2, 3]), {
       certificateIssuer: 'https://token.actions.githubusercontent.com',
       certificateIdentityURI: `${ORG}@refs/tags/v${VERSION}`,
       tufCachePath: '/data/sigstore'
     })
-  })
-
-  it('accepts a release made before the move to the organization', async () => {
-    const verifyBundle = vi
-      .fn()
-      .mockRejectedValueOnce(untrusted())
-      .mockResolvedValueOnce({})
-    const { verifier } = setup(verifyBundle)
-
-    await verifier.verify(FILE, VERSION)
-
-    expect(
-      verifyBundle.mock.calls.map(
-        ([, , options]) =>
-          (options as { certificateIdentityURI: string }).certificateIdentityURI
-      )
-    ).toEqual([`${ORG}@refs/tags/v${VERSION}`, `${OLD}@refs/tags/v${VERSION}`])
   })
 
   it('refuses a signature made by any other workflow', async () => {
@@ -69,10 +51,10 @@ describe('createSigstoreVerifier', () => {
     await expect(verifier.verify(FILE, VERSION)).rejects.toThrow(
       'certificate identity error'
     )
-    expect(verifyBundle).toHaveBeenCalledTimes(2)
+    expect(verifyBundle).toHaveBeenCalledTimes(1)
   })
 
-  it('rejects a broken signature at once, without trying the other workflow', async () => {
+  it('rejects a broken signature at once', async () => {
     const verifyBundle = vi.fn(async () => {
       throw new Error('signature verification failed')
     })

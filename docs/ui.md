@@ -290,7 +290,7 @@ Nothing needs registering beyond the JSON file and `status.json`: the build pick
 2. Once it is mostly translated, add `"<code>": "draft"` to `src/locales/status.json`.
 3. If the language is written right to left and isn't Arabic, Hebrew, Persian or Urdu, add it to `RTL_LANGUAGES` in `src/i18n/languages/languages.ts`.
 
-No test lists the languages: they read `status.json`. Vitest keeps transformed modules in `node_modules/.vitest-cache`, and a cached `locale-bundles.ts` still lists the old files: after adding a language file, delete that folder before running the tests locally (CI starts without it). On ipaforge.com, a language appears once the website has its `src/i18n/<code>.json`; its Troubleshooting page then uses this file's error texts.
+No test lists the languages: they read `status.json`. Vitest keeps transformed modules in `node_modules/.vitest-cache`, and a cached `locale-bundles.ts` still lists the old files: after adding a language file, delete that folder before running the tests locally (CI starts without it). On github.com/praveetgupta/signet, a language appears once the website has its `src/i18n/<code>.json`; its Troubleshooting page then uses this file's error texts.
 
 ### Drafts and completion
 
@@ -353,7 +353,7 @@ pnpm --filter @ipaforge/ui screenshots     # the website's screenshots, in Docke
 - **Accessibility:** axe checks every screen against WCAG 2.2 AA, in light and dark and right to left (contrast, names, roles, lists, target sizes).
 - **Keyboard** (`src/keyboard.browser.test.tsx`): the skip link shows on the first Tab and moves focus to the page, Tab walks the top bar and the sidebar in order with a visible focus ring, a picker opens with Enter and closes with Escape back on its button, and Ctrl+L opens Logs.
 
-**The website's screenshots** (`src/website-screens.browser.test.tsx`, skipped in every other run) are the screens ipaforge.com shows, in English, light and dark. `pnpm --filter @ipaforge/ui screenshots` takes them in Playwright's Docker image (`mcr.microsoft.com/playwright:v1.63.0-noble`, the one CI runs these tests in, so fonts match) and leaves them in `packages/ui/website-screenshots/`, which git ignores; the website keeps them as WebP.
+**The website's screenshots** (`src/website-screens.browser.test.tsx`, skipped in every other run) are the screens github.com/praveetgupta/signet shows, in English, light and dark. `pnpm --filter @ipaforge/ui screenshots` takes them in Playwright's Docker image (`mcr.microsoft.com/playwright:v1.63.0-noble`, the one CI runs these tests in, so fonts match) and leaves them in `packages/ui/website-screenshots/`, which git ignores; the website keeps them as WebP.
 
 ## Styling rules
 

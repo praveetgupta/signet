@@ -2,16 +2,14 @@ import type { ManualFile } from '@desktop/main/updates/types.ts'
 import type { ManualPackage } from '@ipaforge/rpc'
 
 /** Signet's releases on GitHub: each one's page, and its files under `download/`. */
-export const RELEASES_URL = 'https://github.com/Signet/ipaforge/releases'
+export const RELEASES_URL = 'https://github.com/praveetgupta/signet/releases'
 
 /**
- * Who signs Signet's releases: its release workflow (`release.yml` on a tag), through GitHub's OIDC issuer. The
- * repository moved from SirReaDy/ipaforge to the Signet organization; releases made before the move carry the
- * old name, so both are accepted, and nothing else.
+ * Who signs Signet's releases: this repository's release workflow (`release.yml` on a tag), through GitHub's
+ * OIDC issuer, and nothing else. Upstream IPAForge releases are not accepted as Signet updates.
  */
 export const RELEASE_WORKFLOWS = [
-  'https://github.com/Signet/ipaforge/.github/workflows/release.yml',
-  'https://github.com/SirReaDy/ipaforge/.github/workflows/release.yml'
+  'https://github.com/praveetgupta/signet/.github/workflows/release.yml'
 ] as const
 
 /** What sigstore-js says when a signature is valid but made by someone else. */

@@ -14,7 +14,7 @@ Signet is translated by pull request. The app's strings live in this repository,
 | **Website** | `src/i18n/<lang>.json` (source `en.json`) | Signet/ipaforge.github.io |
 | **Install guide** | `src/guides/<lang>/installing.md` (source `docs/installing.md` in Signet/ipaforge) | Signet/ipaforge.github.io |
 
-The release notes stay in English: ipaforge.com shows them in English on every language's Release notes page, with a note saying so. The website's Troubleshooting page is made from the app's error texts, so it needs nothing of its own.
+The release notes stay in English: github.com/praveetgupta/signet shows them in English on every language's Release notes page, with a note saying so. The website's Troubleshooting page is made from the app's error texts, so it needs nothing of its own.
 
 ## How a translation reaches users
 
@@ -24,7 +24,7 @@ The release notes stay in English: ipaforge.com shows them in English on every l
 
 **A language ships when `status.json` lists it.** A language's file can sit in the repository half done: the app offers only the languages in `packages/ui/src/locales/status.json`, and `check:locales` lists the others as "not shipped". Add a language there once it is mostly translated (about 90 %), as `"draft"`; the language picker labels drafts. Set it to `"reviewed"` once a native speaker has read the whole of it. The website offers every language that has its `src/i18n/<lang>.json`.
 
-A translated install guide is written as if it sat in `docs/i18n/<lang>/` of this repository, so its links to other docs read `../../device.md` and `../../../README.md`; ipaforge.com resolves them from there, and the headings keep their English anchors there (by their order), so a link to `#opening-ipaforge-the-first-time` works in every language.
+A translated install guide is written as if it sat in `docs/i18n/<lang>/` of this repository, so its links to other docs read `../../device.md` and `../../../README.md`; github.com/praveetgupta/signet resolves them from there, and the headings keep their English anchors there (by their order), so a link to `#opening-ipaforge-the-first-time` works in every language.
 
 ## See Also
 

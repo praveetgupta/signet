@@ -2,11 +2,11 @@
 
 # Installing Signet
 
-> **Signet is in alpha.** The first test builds are on the **[Releases page](https://github.com/Signet/ipaforge/releases)** as pre-releases. They work, but expect rough edges, and please [report](#problems) what breaks.
+> **Signet is in alpha.** The first test builds are on the **[Releases page](https://github.com/praveetgupta/signet/releases)** as pre-releases. They work, but expect rough edges, and please [report](#problems) what breaks.
 
 ## Download
 
-Get Signet from the **[Releases page](https://github.com/Signet/ipaforge/releases)**, and only from there. Each release lists its files' SHA-256 checksums in `SHA256SUMS.txt`.
+Get Signet from the **[Releases page](https://github.com/praveetgupta/signet/releases)**, and only from there. Each release lists its files' SHA-256 checksums in `SHA256SUMS.txt`.
 
 | Your computer | File |
 |---|---|
@@ -24,7 +24,7 @@ Every file has a signature next to it, `<file>.sigstore.json`, made by the relea
 ```sh
 cosign verify-blob Signet-<version>-mac-arm64.dmg \
   --bundle Signet-<version>-mac-arm64.dmg.sigstore.json \
-  --certificate-identity "https://github.com/Signet/ipaforge/.github/workflows/release.yml@refs/tags/v<version>" \
+  --certificate-identity "https://github.com/praveetgupta/signet/.github/workflows/release.yml@refs/tags/v<version>" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
@@ -39,7 +39,7 @@ codesign -d -r- /Applications/Signet.app
 It must print exactly:
 
 ```
-designated => identifier "io.github.sirready.ipaforge" and certificate root = H"72fc71d719dcb0c2bf3caf939a41d6c3afb1da63"
+designated => identifier "io.github.praveetgupta.signet" and certificate root = H"72fc71d719dcb0c2bf3caf939a41d6c3afb1da63"
 ```
 
 (The certificate's SHA-256 fingerprint is `34:91:A0:2E:C9:E5:2B:B7:A1:70:73:12:BA:B2:91:D8:9B:75:D8:A9:5B:B3:01:F4:50:3A:CB:4D:9D:67:DE:BD`.)
@@ -130,4 +130,4 @@ Signet places the pairing file and certificate SideStore needs automatically.
 ## Problems?
 
 - [Device](device.md) explains device errors, and [Apple Account](apple-account.md) explains sign-in errors. Each error message names its code.
-- Still stuck? [Open an issue](https://github.com/Signet/ipaforge/issues/new/choose) with the error code. **Never post** your Apple ID password, verification codes, pairing files, certificates or device UDID.
+- Still stuck? [Open an issue](https://github.com/praveetgupta/signet/issues/new/choose) with the error code. **Never post** your Apple ID password, verification codes, pairing files, certificates or device UDID.

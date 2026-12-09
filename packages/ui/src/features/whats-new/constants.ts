@@ -3,7 +3,7 @@ import type { NoteKind, ReleaseNotes } from '@ui/features/whats-new/types.ts'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
 /** Signet's releases on GitHub, each version's under `tag/v<version>`. */
-export const RELEASES_URL = 'https://github.com/Signet/ipaforge/releases'
+export const RELEASES_URL = 'https://github.com/praveetgupta/signet/releases'
 
 /** The changelog page. */
 export const WHATS_NEW_PATH = '/whats-new'
@@ -178,11 +178,11 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
       {
         kind: 'new',
         title: 'A website',
-        text: 'ipaforge.com: what Signet does, the downloads, and a Discord to ask for help.'
+        text: 'github.com/praveetgupta/signet: what Signet does, the downloads, and a Discord to ask for help.'
       },
       {
         kind: 'changed',
-        text: 'Signet moves to github.com/Signet/ipaforge, and updates itself from there. Old links still work.'
+        text: 'Signet moves to github.com/praveetgupta/signet, and updates itself from there. Old links still work.'
       },
       {
         kind: 'changed',

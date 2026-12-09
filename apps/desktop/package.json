@@ -42,7 +42,7 @@
   },
   "productName": "Signet",
   "description": "Install SideStore and preload your apps onto iPhone and iPad.",
-  "author": "Dan Motpan",
-  "homepage": "https://ipaforge.com",
-  "desktopName": "ipaforge.desktop"
+  "author": "Signet contributors",
+  "homepage": "https://github.com/praveetgupta/signet",
+  "desktopName": "signet.desktop"
 }

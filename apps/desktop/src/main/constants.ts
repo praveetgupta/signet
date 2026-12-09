@@ -5,8 +5,8 @@
  * for Windows). Each entry is an origin and the path the page must start with.
  */
 export const allowedExternalLinks = [
-  { origin: 'https://github.com', path: '/Signet/ipaforge/issues/new' },
-  { origin: 'https://github.com', path: '/Signet/ipaforge/releases' },
+  { origin: 'https://github.com', path: '/praveetgupta/signet/issues/new' },
+  { origin: 'https://github.com', path: '/praveetgupta/signet/releases' },
   { origin: 'https://account.apple.com', path: '/' },
   { origin: 'https://developer.apple.com', path: '/account' },
   { origin: 'https://apps.microsoft.com', path: '/detail/9np83lwlpz9k' }

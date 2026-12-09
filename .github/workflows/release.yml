@@ -42,10 +42,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     # macOS signing certificate, from two repository secrets (Settings › Secrets and variables › Actions):
     #   MAC_CODESIGN_P12       the self-signed "Signet Self-Signed Code Signing" certificate with its private key,
-    #                          a .p12 file encoded with `base64 -i ipaforge-codesign.p12` (RSA 3072, valid until 2036)
+    #                          a .p12 file encoded with `base64 -i signet-codesign.p12` (RSA 3072, valid until 2036)
     #   MAC_CODESIGN_PASSWORD  the .p12's password
     # The maintainer keeps the .p12 and its password offline; GitHub never shows a secret's value. To set them again:
-    #   base64 -i ipaforge-codesign.p12 | gh secret set MAC_CODESIGN_P12
+    #   base64 -i signet-codesign.p12 | gh secret set MAC_CODESIGN_P12
     #   gh secret set MAC_CODESIGN_PASSWORD < p12-password.txt
     # Without them (forks) the app stays ad-hoc signed. Don't replace the certificate: its fingerprint below is what
     # every user's keychain trusts, and a new one would make it ask everyone again.
@@ -87,7 +87,7 @@ jobs:
           # codesign finds an identity only in a keychain on the search list.
           security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
           security find-identity -p codesigning "$keychain" | grep -qi "$MAC_CERTIFICATE_SHA1"
-          echo "IPAFORGE_CODESIGN_HASH=$MAC_CERTIFICATE_SHA1" >> "$GITHUB_ENV"
+          echo "SIGNET_CODESIGN_HASH=$MAC_CERTIFICATE_SHA1" >> "$GITHUB_ENV"
       - run: pnpm --filter @ipaforge/desktop exec electron-vite build
       - run: pnpm --filter @ipaforge/desktop exec electron-builder ${{ matrix.target }} --publish never
         env:
@@ -100,7 +100,7 @@ jobs:
           for dmg in apps/desktop/release/*.dmg; do
             mount="$(hdiutil attach -nobrowse -readonly "$dmg" | tail -1 | cut -f3)"
             codesign --verify --deep --strict --verbose=2 "$mount/Signet.app"
-            codesign -dv "$mount/Signet.app" 2>&1 | grep -q '^Identifier=io.github.sirready.ipaforge$'
+            codesign -dv "$mount/Signet.app" 2>&1 | grep -q '^Identifier=io.github.praveetgupta.signet$'
             if [ "$HAVE_MAC_CERTIFICATE" = true ]; then
               codesign -d -r- "$mount/Signet.app" 2>&1 | grep -qi "certificate root = H\"$MAC_CERTIFICATE_SHA1\""
             fi
@@ -176,15 +176,3 @@ jobs:
               --notes-file "$notes" \
               $prerelease
           fi
-      # ipaforge.com shows the latest version and its notes: ask it to rebuild (SITE_DISPATCH_TOKEN, see
-      # website.yml). A release published with this workflow's token starts no other workflow, so it's asked here.
-      - name: Ask ipaforge.com to rebuild
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::SITE_DISPATCH_TOKEN is not set: ipaforge.com was not asked to rebuild."
-            exit 0
-          fi
-          gh api repos/Signet/ipaforge.github.io/dispatches -f event_type=app-released

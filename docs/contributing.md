@@ -137,7 +137,7 @@ The macOS app is signed with Signet's self-signed certificate (secrets `MAC_CODE
 
 ### The website
 
-[ipaforge.com](https://ipaforge.com) is built in its own repository (`Signet/ipaforge.github.io`) from this one's `docs/installing.md`, `docs/releases/` and the error texts in `packages/ui/src/locales/en.json`. It rebuilds by itself: a change to those on `main` runs `.github/workflows/website.yml`, and a published release asks from `release.yml`'s last step. Both send the site repository a `repository_dispatch` event with the secret `SITE_DISPATCH_TOKEN`: a fine-grained token, resource owner Signet, for `Signet/ipaforge.github.io` only, with Contents read and write. Without it they log a warning and the site waits for its own next change, or a manual run of its Deploy workflow.
+[github.com/praveetgupta/signet](https://github.com/praveetgupta/signet) is built in its own repository (`Signet/ipaforge.github.io`) from this one's `docs/installing.md`, `docs/releases/` and the error texts in `packages/ui/src/locales/en.json`. It rebuilds by itself: a change to those on `main` runs `.github/workflows/website.yml`, and a published release asks from `release.yml`'s last step. Both send the site repository a `repository_dispatch` event with the secret `SITE_DISPATCH_TOKEN`: a fine-grained token, resource owner Signet, for `Signet/ipaforge.github.io` only, with Contents read and write. Without it they log a warning and the site waits for its own next change, or a manual run of its Deploy workflow.
 
 ## Clean-room policy
 

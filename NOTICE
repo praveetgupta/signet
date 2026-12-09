@@ -1,0 +1,12 @@
+Signet is derived from IPAForge.
+
+Upstream project: https://github.com/IPAForge/ipaforge
+Upstream snapshot: 5ddec243e499feac5619719ce5784838f4dacde7
+Upstream copyright: Copyright © 2026 Dan Motpan and IPAForge contributors
+
+IPAForge is licensed under the GNU Affero General Public License, version 3 or
+later. Signet remains under the same license. Signet modifications are copyright
+© 2026 Praveet Gupta and Signet contributors.
+
+This notice is attribution, not endorsement: the upstream author does not endorse
+or sponsor Signet.

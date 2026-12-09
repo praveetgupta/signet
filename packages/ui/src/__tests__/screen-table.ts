@@ -29,7 +29,7 @@ import {
 } from '@ui/__tests__/screens.ts'
 
 const NEXT = '0.1.0-alpha.99'
-const RELEASE = `https://github.com/Signet/ipaforge/releases/tag/v${NEXT}`
+const RELEASE = `https://github.com/praveetgupta/signet/releases/tag/v${NEXT}`
 
 export const screens = {
   'guide-welcome': (options: ScreenOptions) => renderGuide('welcome', options),

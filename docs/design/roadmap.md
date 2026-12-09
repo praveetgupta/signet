@@ -112,7 +112,7 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
     - [x] release 0.1.0-alpha.3: app sources, detailed install progress and the Apps section with SideStore-style refresh (#69)
     - [x] release 0.1.0-alpha.4: Repair SideStore, SideStore QR codes, the on-device checklist, faster Wi-Fi installs, and the first version that updates itself, every update checked against its release's Sigstore signature (#75)
     - [x] release 0.1.0-alpha.5, the first from the Signet organization: updates look for releases there (accepting signatures from the repository's old name too), the website and the AGPL-3.0 licence (#77)
-    - [x] release 0.1.0-alpha.6: anisette servers in Settings, sign-in that asks less, Refresh keeping the version, SideStore's remote pairing, and ipaforge.com rebuilding by itself (#85)
+    - [x] release 0.1.0-alpha.6: anisette servers in Settings, sign-in that asks less, Refresh keeping the version, SideStore's remote pairing, and github.com/praveetgupta/signet rebuilding by itself (#85)
     - [x] release 0.1.0-alpha.7: the Developer Portal, pairing files per app, saving signed `.ipa` files, `.p12` export and import, installs that never hang on a locked device, Patreon and the new Discord invite (#94)
     - [x] release 0.1.0-alpha.8: the setup guide and tour, Wi-Fi without usbmuxd, the iOS 17.4+ tunnel over USB and Wi-Fi, Apple TV and Vision Pro pairing, expired apps whose profile iOS removed, and paid teams no longer stopped by the App ID limit (#95-#107)
     - [x] release 0.1.0-alpha.9: the device check no longer hangs when a device is silent on remote pairing, and dependency security updates (#110, #112)

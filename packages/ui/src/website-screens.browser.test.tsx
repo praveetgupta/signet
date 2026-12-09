@@ -1,5 +1,5 @@
 // The website's screenshots, made on demand (`pnpm --filter @ipaforge/ui screenshots`, in Playwright's Docker image so
-// fonts match CI): the screens ipaforge.com shows, in English, light and dark. Skipped in every other run, and the
+// fonts match CI): the screens github.com/praveetgupta/signet shows, in English, light and dark. Skipped in every other run, and the
 // images are never kept in the repository.
 import { describe, it } from 'vitest'
 import { page } from 'vitest/browser'

@@ -7,7 +7,7 @@ const probe = (overrides: Partial<InstallProbe>): InstallProbe => ({
   platform: 'linux',
   appImage: undefined,
   resourcesPath: '/opt/Signet/resources',
-  execPath: '/opt/Signet/ipaforge',
+  execPath: '/opt/praveetgupta/signet',
   productName: 'Signet',
   exists: () => false,
   readText: () => undefined,

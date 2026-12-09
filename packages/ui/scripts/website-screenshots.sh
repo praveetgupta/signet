@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes the website's screenshots (ipaforge.com) of the current checkout: the screens it shows, in English, light and
+# Makes the website's screenshots (github.com/praveetgupta/signet) of the current checkout: the screens it shows, in English, light and
 # dark, as PNGs in packages/ui/website-screenshots/ (ignored by git). They're made in Playwright's Docker image, the
 # one CI runs the browser tests in, so fonts and anti-aliasing match. Needs Docker; works from any system.
 #

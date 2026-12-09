@@ -119,7 +119,7 @@ export const createFakeSources = (
   let entries: Entry[] = [
     {
       id: 'ipaforge',
-      url: 'https://raw.githubusercontent.com/Signet/ipaforge/main/catalog/sources.json',
+      url: 'https://raw.githubusercontent.com/praveetgupta/signet/main/catalog/sources.json',
       builtin: true,
       enabled: true,
       name: 'Signet catalog',
