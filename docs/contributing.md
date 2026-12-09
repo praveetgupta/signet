@@ -16,7 +16,7 @@ Thanks for helping. Signet is an open-source desktop app (Windows, macOS, Linux)
    ```
 4. **Open a pull request into `main`.** Fill in the template: what changed, why, and how you verified it.
 5. CI must pass on Linux, Windows and macOS. The maintainer reviews it.
-6. **Only the maintainer merges** (squash merge, one commit per PR). Nobody pushes to `main` directly.
+6. **Only the maintainer merges** (squash merge, one commit per PR). External contributors never need write access.
 
 ## What we look for
 
@@ -44,7 +44,7 @@ This project follows the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues 
 
 ## Pull requests and `main`
 
-- **`main` is protected.** It only changes through pull requests. There are no direct pushes, force pushes or deletions.
+- **`main` is the integration branch.** External changes come through pull requests. During the alpha the maintainer may push small fixes and release preparation directly; force pushes and deletions are not part of the workflow.
 - **Before a PR can merge:**
   - CI passes on Linux, Windows and macOS, including macOS codesign parity;
   - the branch is up to date with `main`;

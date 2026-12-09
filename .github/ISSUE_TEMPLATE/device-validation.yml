@@ -1,0 +1,77 @@
+name: Device validation report
+description: Tell us what happened on a real iPhone or iPad
+labels: [validation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing Signet on real hardware. Never include your Apple ID password, verification codes, pairing files, certificates, private keys or device UDID.
+  - type: input
+    id: version
+    attributes:
+      label: Signet version
+      placeholder: 0.1.0-alpha.2
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Computer and operating system
+      placeholder: Windows 11 24H2 / macOS 26.1 on Apple silicon
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 15, iOS 26.0.1
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - USB
+        - Wi-Fi
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: flow
+    attributes:
+      label: What did you test?
+      options:
+        - First setup and Apple ID sign-in
+        - SideStore installation
+        - LiveContainer + SideStore installation
+        - Catalog app installation
+        - Local or direct-link IPA installation
+        - Refreshing installed apps
+        - Pairing or device detection
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Worked
+        - Worked with issues
+        - Failed
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you see? Include the error code when one was shown, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs
+      description: Optional. From the in-app log viewer. Secrets are redacted automatically, but please double-check before posting.
+      render: text
