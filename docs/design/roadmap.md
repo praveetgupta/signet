@@ -2,6 +2,8 @@
 
 > Open-source desktop SideStore installer for Windows, macOS and Linux, with app preloading, built on a pure-TypeScript engine that is verified against Apple `codesign`.
 
+> Historical note: milestones and pull-request references through phase 11 are inherited from IPAForge's upstream engineering history. They describe the engine Signet forked, not Signet release numbers or Signet-validated hardware coverage. Signet's current hardware-validation status is in [../validation.md](../validation.md).
+
 Each milestone is a **phase**. Phases are ordered by dependency. Phases 2 and 3 (device, Apple) can run in parallel.
 
 ## Product features (v1.0)
@@ -101,7 +103,7 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
   - anisette servers in Settings: Automatic (the user's servers, then the last that worked, SideStore's list in its order, then the built-in servers as a backup) or one chosen server; test one or all, update SideStore's list, add, edit and remove your own (http allowed only for these), a note on the list's non-HTTPS servers, a warning when the chosen server doesn't answer; "Choose another anisette server" opens the card. Also: background checks never ask Apple for a 2FA code, Sign in again uses the saved password and asks only for the code, a refused keychain prompt is asked again, nothing but the update check runs until it's done, the app's mark in the top bar, and a note when the Intel build runs under Rosetta (#80)
   - days left counted as SideStore counts them (calendar days, so a fresh profile says 7), and Refresh installs SideStore over itself (data kept) at the version on the device, so its own screen shows the new date; a refresh never changes an app's version (the kept copy only when it's that version, else that version downloaded, else Update), and other apps still get a new profile only (#81)
   - an install whose device goes silent (it locked mid-install) stops after 90 seconds with `device.timeout` instead of waiting forever, Cancel stops a run during the install step too, and the Apps page has Cancel refresh while a refresh or update runs (#93)
-- [x] **9. Desktop app**: Electron 44 shell with Node adapters, a hardened preload (`contextIsolation`, typed RPC only), electron-builder packages (Windows NSIS, macOS DMG signed and notarized, Linux AppImage, deb and rpm), and auto-update
+- [x] **9. Desktop app**: Electron 44 shell with Node adapters, a hardened preload (`contextIsolation`, typed RPC only), electron-builder packages (Windows NSIS, macOS DMG (signed, with notarisation in 1.0), Linux AppImage, deb and rpm), and auto-update
   - status: the shell (one window with `contextIsolation`, `sandbox`, a strict CSP and blocked navigation, rendering `@signet/ui`) runs the real Engine over the rpc MessagePort, CI builds and Sigstore-signs it on Linux, Windows and macOS, and it updates itself (each update's signature checked); Windows code signing and Apple notarisation moved to 1.0
   - progress:
     - [x] alpha installers with electron-builder: macOS DMG (Apple silicon and Intel, ad-hoc signed), Windows NSIS (x64), Linux AppImage (x64, arm64), deb and rpm; a release workflow that builds them on a version tag and publishes a GitHub release (a pre-release for `-alpha`/`-beta`/`-rc`) with checksums and the notes in `docs/releases/` (#61)
