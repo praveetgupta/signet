@@ -611,16 +611,30 @@ h1 span {
 
 .platforms {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.8rem;
 }
 
-.platforms div {
+.platforms a {
+  display: block;
   padding: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
+  color: white;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(16px);
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.platforms a:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.13);
+  text-decoration: none;
+  transform: translateY(-1px);
 }
 
 .platforms strong,
@@ -636,6 +650,10 @@ h1 span {
   color: #08203c;
   background: white;
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+}
+
+.download-card .button.primary span {
+  color: inherit;
 }
 
 .fine-print {
@@ -723,7 +741,8 @@ h1 span {
   }
 
   .feature-grid,
-  .trust-grid {
+  .trust-grid,
+  .platforms {
     grid-template-columns: repeat(2, 1fr);
   }
 }

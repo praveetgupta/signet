@@ -30,7 +30,7 @@ jobs:
       - name: Prepare the site
         run: |
           mkdir -p public/assets
-          cp website/index.html website/styles.css public/
+          cp website/index.html website/styles.css website/app.js public/
           cp docs/assets/app-catalog.png docs/assets/setup-guide.png docs/assets/social-card.jpg public/assets/
           cp apps/desktop/build/icon.svg public/assets/icon.svg
           test -s public/index.html
