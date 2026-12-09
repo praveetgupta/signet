@@ -16,8 +16,8 @@ const AUTO_OFF = { [AutoRefreshKey.isOn]: 'false' }
 
 const checks = () => screen.findByRole('list', { name: t('repair.checks') })
 
-/** Results come in one by one: waits for every check to be in. */
-const REVEALED = { timeout: 3000 }
+/** Results come in one by one: waits for every check to be in, with room for a slow Windows runner. */
+const REVEALED = { timeout: 8000 }
 
 /** The system asks for reduced motion: the results come in at once (a long test stays fast on slow runners). */
 const withReducedMotion = () => {
@@ -138,7 +138,7 @@ describe('Repair SideStore', () => {
     expect(
       await screen.findByText(t('repair.fine.title'), {}, REVEALED)
     ).toBeDefined()
-  }, 15_000)
+  }, 20_000)
 
   it("says what it can't tell, and only runs an offered fix once it's picked", async () => {
     const user = await open({ scenario: 'sidestore-unknown' })
