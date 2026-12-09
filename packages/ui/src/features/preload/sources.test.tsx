@@ -83,7 +83,7 @@ describe('Browse apps', () => {
     ).toBe(`${t('preload.sources.catalogName')} · +1`)
   })
 
-  it('searches the apps and says when nothing matches', async () => {
+  it('searches names and visible descriptions, and says when nothing matches', async () => {
     const user = await open()
     const search = screen.getByRole('searchbox', {
       name: t('preload.browse.search')
@@ -91,6 +91,9 @@ describe('Browse apps', () => {
 
     await user.type(search, 'stik')
     expect(cards()).toEqual(['StikDebug'])
+    await user.clear(search)
+    await user.type(search, 'manga')
+    expect(cards()).toEqual(['Aidoku'])
     await user.clear(search)
     await user.type(search, 'zzz')
     expect(

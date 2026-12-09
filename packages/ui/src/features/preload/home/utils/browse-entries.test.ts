@@ -29,6 +29,9 @@ const input = (overrides: Partial<BrowseInput> = {}): BrowseInput => ({
     )
   ],
   catalogName: 'Signet catalog',
+  catalogDescriptions: {
+    aidoku: 'Read manga with a customizable library and offline downloads.'
+  },
   sources: [
     {
       sourceId: 'sidestore',
@@ -86,5 +89,16 @@ describe('browseEntries', () => {
     ).toEqual(['Feather'])
     expect(browseEntries(input({ query: 'livecontainer' }))).toHaveLength(2)
     expect(browseEntries(input({ query: 'nothing' }))).toEqual([])
+  })
+
+  it('searches the visible catalog description too', () => {
+    const entries = browseEntries(
+      input({
+        catalogApps: [catalogApp('aidoku', 'Aidoku', 'app.aidoku.Aidoku')],
+        query: 'manga'
+      })
+    )
+
+    expect(entries.map((entry) => entry.name)).toEqual(['Aidoku'])
   })
 })

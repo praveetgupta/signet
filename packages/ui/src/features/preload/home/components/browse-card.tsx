@@ -36,9 +36,11 @@ export const BrowseCard = ({
   const descriptionKey = catalogId
     ? catalogDescriptionKeys[catalogId]
     : undefined
-  const description = descriptionKey
-    ? t(descriptionKey)
-    : (entry.sourceApp?.subtitle ?? entry.sourceApp?.description)
+  const description =
+    entry.description ??
+    (descriptionKey
+      ? t(descriptionKey)
+      : (entry.sourceApp?.subtitle ?? entry.sourceApp?.description))
   const meta = browseMeta(
     entry,
     {

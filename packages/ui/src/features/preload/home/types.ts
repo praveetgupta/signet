@@ -61,6 +61,8 @@ export type BrowseEntry = {
   readonly builtin: boolean
   /** Other sources (shown) that list the same app. */
   readonly also: readonly string[]
+  /** The visible built-in catalog summary, when this is a catalog app. */
+  readonly description?: string | undefined
   readonly catalogApp?: CatalogApp | undefined
   readonly sourceApp?: SourceApp | undefined
 }
@@ -68,6 +70,8 @@ export type BrowseEntry = {
 /** What Browse apps is built from: the catalog (when it's on) and each AltStore-format source that's on. */
 export type BrowseInput = {
   readonly catalogApps: readonly CatalogApp[]
+  /** Visible summaries by catalog id, in the language shown. */
+  readonly catalogDescriptions: Readonly<Record<string, string>>
   /** Undefined when the catalog source is off. */
   readonly catalogName: string | undefined
   readonly sources: readonly SourceApps[]

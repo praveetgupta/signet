@@ -15,6 +15,7 @@ const catalogEntries = (input: BrowseInput): BrowseEntry[] =>
         sourceName: input.catalogName ?? '',
         builtin: true,
         also: [],
+        description: input.catalogDescriptions[app.id],
         catalogApp: app
       }))
 
@@ -56,6 +57,7 @@ const listOnce = (entries: readonly BrowseEntry[]): BrowseEntry[] => {
 const matches = (entry: BrowseEntry, query: string) => {
   const words = [
     entry.name,
+    entry.description,
     entry.sourceApp?.developer,
     entry.sourceApp?.subtitle
   ]
@@ -65,7 +67,8 @@ const matches = (entry: BrowseEntry, query: string) => {
 
 /**
  * Browse apps: the catalog first, then each source in order, filtered to one source when asked and searched by
- * name, developer and subtitle. The same app in two sources shows once, from the first (trusted sources come first).
+ * name, visible description, developer and subtitle. The same app in two sources shows once, from the first
+ * (trusted sources come first).
  */
 export const browseEntries = (input: BrowseInput): BrowseEntry[] => {
   const all = [...catalogEntries(input), ...sourceEntries(input)].filter(

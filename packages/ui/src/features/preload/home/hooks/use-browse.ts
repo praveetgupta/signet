@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 
 import {
   ALL_SOURCES,
-  CATALOG_SOURCE_ID
+  CATALOG_SOURCE_ID,
+  catalogDescriptionKeys
 } from '@ui/features/preload/home/constants.ts'
 import { browseEntries } from '@ui/features/preload/home/utils/browse-entries.ts'
 import { useCatalogApps } from '@ui/hooks/queries/use-catalog-apps.ts'
@@ -24,8 +25,12 @@ export const useBrowse = () => {
   const picked = shown.some((source) => source.id === filter)
     ? filter
     : ALL_SOURCES
+  const catalogDescriptions = Object.fromEntries(
+    Object.entries(catalogDescriptionKeys).map(([id, key]) => [id, t(key)])
+  )
   const entries = browseEntries({
     catalogApps,
+    catalogDescriptions,
     catalogName: isCatalogOn ? t('preload.sources.catalogName') : undefined,
     sources: sourceApps.data ?? [],
     filter: picked === ALL_SOURCES ? undefined : picked,
