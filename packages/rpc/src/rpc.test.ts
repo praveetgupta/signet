@@ -161,6 +161,22 @@ describe('queries', () => {
     ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
   })
 
+  it('refuses credentials embedded in download and source links', async () => {
+    const { client } = setup()
+    await expect(
+      client.planInstall({
+        ...ACCOUNT,
+        source: {
+          kind: 'url',
+          url: 'https://user:secret@example.com/a.ipa'
+        }
+      })
+    ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
+    await expect(
+      client.checkSource('https://user:secret@example.com/apps.json')
+    ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
+  })
+
   it('reads and changes what a team holds through the Engine (Developer Portal)', async () => {
     const { client } = setup()
     const query = { accountId: 'acct' }

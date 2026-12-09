@@ -11,7 +11,7 @@
 - Navigation away from the bundled UI and embedded webviews are blocked. Pop-ups are denied; only allowlisted Apple, Microsoft and Signet links open in the user's default browser.
 - Permission requests are denied except sanitized clipboard writes.
 - Engine calls cross a typed RPC boundary with zod validation. IPA file picking and save-folder picking are mediated by the main process, so the renderer cannot read arbitrary paths.
-- Direct IPA URLs must be HTTPS. Redirects cannot downgrade to HTTP, are capped, and sensitive Apple/cookie headers are stripped when a redirect crosses hosts.
+- Direct IPA URLs and app-source URLs must be HTTPS and cannot embed a user name or password, so credentials are not kept in source/download state. Redirects cannot downgrade to HTTP, are capped, and sensitive Apple/cookie headers are stripped when a redirect crosses hosts.
 
 ### Credentials, certificates and pairing material
 

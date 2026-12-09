@@ -19,10 +19,19 @@ const fileIpaSchema = z.object({
   replaces
 })
 
+/** An HTTPS URL without embedded credentials; credentials must never be kept in source/download state. */
+export const publicHttpsUrlSchema = z.url({ protocol: /^https$/ }).refine(
+  (value) => {
+    const url = new URL(value)
+    return !url.username && !url.password
+  },
+  { message: 'user names and passwords are not allowed in links' }
+)
+
 // Downloads go over HTTPS only, like the catalog's.
 const urlIpaSchema = z.object({
   kind: z.literal('url'),
-  url: z.url({ protocol: /^https$/ }),
+  url: publicHttpsUrlSchema,
   /** Optional publisher-supplied SHA-256, lowercase hex; verified before the download is kept. */
   sha256: z
     .string()

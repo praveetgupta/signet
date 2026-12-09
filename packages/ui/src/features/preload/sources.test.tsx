@@ -150,6 +150,14 @@ describe('the Sources tab', () => {
 
     dialog = await checkSource(
       user,
+      'https://user:secret@example.com/apps.json'
+    )
+    expect(
+      within(dialog).getByText(t('preload.addSource.noCredentials'))
+    ).toBeDefined()
+
+    dialog = await checkSource(
+      user,
       'https://unreachable.example.com/apps.json'
     )
     expect(

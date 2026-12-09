@@ -11,4 +11,6 @@ export const sourceUrlProblem = (url: string): TranslationKey | undefined => {
   }
   if (parsed.protocol === 'http:') return 'preload.addSource.notHttps'
   if (parsed.protocol !== 'https:') return 'preload.addSource.notLink'
+  if (parsed.username || parsed.password)
+    return 'preload.addSource.noCredentials'
 }

@@ -1501,6 +1501,7 @@
       "checking": "Checking the source…",
       "notLink": "Enter a link that starts with https://",
       "notHttps": "Use an https:// link: Signet only reads sources over a secure connection.",
+      "noCredentials": "Remove the user name or password from the link. Signet does not keep credentials in source links.",
       "previewTitle": "Add this source?",
       "includes": "{count, plural, one {# app, including:} other {# apps, including:}}",
       "skipped": "{count, plural, one {# more left out: its download isn't an .ipa.} other {# more left out: their download isn't an .ipa.}}",
@@ -1563,12 +1564,13 @@
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Add",
       "httpsOnly": "Only https links can be downloaded.",
+      "noCredentials": "Remove the user name or password from the link. Signet does not keep credentials in download links.",
       "invalid": "That isn't a link.",
       "notIpa": "The link must point to an .ipa file.",
-    "checksumLabel": "SHA-256 checksum (optional)",
-    "checksumPlaceholder": "64 hexadecimal characters",
-    "checksumInvalid": "A SHA-256 checksum is 64 hexadecimal characters.",
-    "checksumHint": "When the app publisher provides a checksum, paste it here and Signet will refuse a download that does not match."
+      "checksumLabel": "SHA-256 checksum (optional)",
+      "checksumPlaceholder": "64 hexadecimal characters",
+      "checksumInvalid": "A SHA-256 checksum is 64 hexadecimal characters.",
+      "checksumHint": "When the app publisher provides a checksum, paste it here and Signet will refuse a download that does not match."
     },
     "elsewhere": {
       "apps": "Apps are being installed",

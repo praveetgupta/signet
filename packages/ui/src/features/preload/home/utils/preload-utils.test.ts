@@ -139,6 +139,9 @@ describe('links and files', () => {
       'preload.link.notIpa'
     )
     expect(linkProblem('https://example.com/App.IPA?token=1')).toBeUndefined()
+    expect(linkProblem('https://user:secret@example.com/App.ipa')).toBe(
+      'preload.link.noCredentials'
+    )
     expect(linkLabel('https://example.com/My%20App.ipa')).toBe('My App.ipa')
     expect(linkLabel('https://example.com/')).toBe('example.com')
   })

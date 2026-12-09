@@ -21,6 +21,7 @@ import {
   placeAppPairingInputSchema,
   placePairingInputSchema,
   planInstallInputSchema,
+  publicHttpsUrlSchema,
   refreshAppsInputSchema,
   refreshPlanQuerySchema,
   removeAppInputSchema,
@@ -73,8 +74,8 @@ export const queryCallSchema = z.discriminatedUnion('method', [
   call('listSources', z.tuple([])),
   call('sourceApps', z.tuple([])),
   /** Sources are read over https only, like downloads. */
-  call('checkSource', z.tuple([z.url({ protocol: /^https$/ })])),
-  call('addSource', z.tuple([z.url({ protocol: /^https$/ })])),
+  call('checkSource', z.tuple([publicHttpsUrlSchema])),
+  call('addSource', z.tuple([publicHttpsUrlSchema])),
   call('removeSource', z.tuple([textSchema])),
   call('setSourceEnabled', z.tuple([textSchema, z.boolean()])),
   call('refreshSources', z.tuple([textSchema.optional()])),

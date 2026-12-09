@@ -16,6 +16,7 @@ export const linkProblem = (value: string): TranslationKey | undefined => {
   const url = parse(value)
   if (!url) return 'preload.link.invalid'
   if (url.protocol !== HTTPS) return 'preload.link.httpsOnly'
+  if (url.username || url.password) return 'preload.link.noCredentials'
   if (!IPA.test(decodeURIComponent(url.pathname))) return 'preload.link.notIpa'
   return undefined
 }
