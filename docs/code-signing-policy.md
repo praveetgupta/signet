@@ -43,7 +43,7 @@ Apple notarisation requires a Developer ID certificate from the Apple Developer 
 
 Alpha releases are not yet signed with a public Windows publisher certificate. SmartScreen can therefore warn more strongly than it will once a consistent publisher identity exists.
 
-A valid certificate does not remove every warning immediately. Microsoft SmartScreen builds reputation for both the publisher identity and each file hash, so even a properly signed new release can warn until reputation accumulates. Signet's release-authenticity guarantee remains the Sigstore signature.
+A valid certificate does not remove every warning immediately. Microsoft SmartScreen builds reputation for both the publisher identity and each file hash, so even a properly signed new release can warn until reputation accumulates. Signet's release-authenticity guarantee remains the Sigstore signature. The planned publisher-certificate decision is documented in [Windows distribution](design/windows-distribution.md).
 
 ### Linux
 
