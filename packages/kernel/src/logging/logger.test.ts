@@ -100,6 +100,20 @@ describe('redact', () => {
     })
   })
 
+  it('redacts URLs carrying queries or fragments while leaving plain URLs readable', () => {
+    expect(
+      redact({
+        url: 'https://example.com/App.ipa?token=secret',
+        downloadUrl: 'https://example.com/App.ipa#secret',
+        nested: { sourceUrl: 'https://example.com/apps.json' }
+      })
+    ).toEqual({
+      url: REDACTED,
+      downloadUrl: REDACTED,
+      nested: { sourceUrl: 'https://example.com/apps.json' }
+    })
+  })
+
   it('does not mutate its input', () => {
     const input = { password: 'x', nested: { token: 'y' } }
     const snapshot = structuredClone(input)

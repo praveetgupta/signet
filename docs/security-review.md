@@ -18,7 +18,7 @@
 - Apple IDs, sessions, certificates, private keys and pairing material are stored in encrypted local files whose key is protected by Electron `safeStorage` and the operating-system keychain where available.
 - Secret writes are serialized and written through temporary-file replacement; secret files use owner-only permissions.
 - Linux systems without a usable keyring fall back to memory-only secrets rather than writing unprotected secrets, and the UI reports that accounts cannot persist.
-- Logs are memory-only in the app and are deeply redacted for passwords, tokens, cookies, private keys, Apple security codes and device identifiers before display or copying.
+- Logs are memory-only in the app and are deeply redacted for passwords, tokens, cookies, private keys, Apple security codes, signed-URL query strings and device identifiers before display or copying.
 - The Devices screen shows an abbreviated UDID rather than the full identifier; copying the whole UDID requires a deliberate button press.
 
 ### Catalog, IPA validation and installation

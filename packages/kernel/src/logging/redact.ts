@@ -12,6 +12,15 @@ export const DEFAULT_REDACT_PATTERN = new RegExp(
 )
 
 const MAX_DEPTH = 6
+const URL_FIELD = /^(?:[a-z0-9]*url)$/i
+
+/** A URL carrying a query or fragment can carry a signed-download token; never put it in shareable logs. */
+const urlValue = (value: unknown): unknown => {
+  if (typeof value !== 'string' || !URL.canParse(value)) return value
+  const url = new URL(value)
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return value
+  return url.search || url.hash ? REDACTED : value
+}
 
 const errorShape = (error: Error): Record<string, unknown> => {
   const shape: Record<string, unknown> = {
@@ -52,7 +61,9 @@ const walk = (
 
   const out: Record<string, unknown> = {}
   for (const [key, item] of Object.entries(value))
-    out[key] = pattern.test(key) ? REDACTED : walkChild(item)
+    out[key] = pattern.test(key)
+      ? REDACTED
+      : walkChild(URL_FIELD.test(key) ? urlValue(item) : item)
   return out
 }
 
