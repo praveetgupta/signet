@@ -126,9 +126,11 @@ describe('Repair SideStore', () => {
     await user.click(
       screen.getByRole('button', { name: t('repair.plan.start') })
     )
-    await screen.findByRole('heading', {
-      name: t('repair.run.title.completed')
-    })
+    await screen.findByRole(
+      'heading',
+      { name: t('repair.run.title.completed') },
+      REVEALED
+    )
     await user.click(
       screen.getByRole('button', { name: t('install.done.done') })
     )
