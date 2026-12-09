@@ -139,6 +139,48 @@ describe('refresh plan', () => {
     ).toEqual([{ bundleId: APP, kind: 'profile' }])
   })
 
+  it('does not mistake a fixed Nightly tag for the older build installed from it', async () => {
+    const harness = harnessWith(
+      marked(VALID, {
+        kind: 'catalog',
+        appId: 'sidestore',
+        channel: 'nightly',
+        releaseVersion: 'nightly'
+      }),
+      '0.9'
+    )
+    Object.assign(harness.catalog.catalog, {
+      manifest: async () => ({
+        version: 1,
+        apps: [
+          {
+            id: 'sidestore',
+            name: 'SideStore',
+            bundleId: 'com.SideStore.SideStore',
+            kind: 'sidestore',
+            channels: {
+              nightly: {
+                github: {
+                  repo: 'SideStore/SideStore',
+                  tag: 'nightly',
+                  asset: 'SideStore.ipa'
+                }
+              }
+            }
+          }
+        ]
+      })
+    })
+
+    expect(
+      await harness.engine.refreshPlan({
+        udid: UDID,
+        accountId: ACCOUNT,
+        bundleIds: [APP]
+      })
+    ).toEqual([{ bundleId: APP, kind: 'profile' }])
+  })
+
   it('gives another catalog app a new profile only', async () => {
     expect(
       await harnessWith(
@@ -182,6 +224,60 @@ describe('refreshApps', () => {
     expect(harness.apple.calls.profiles.sort()).toEqual([APP, WIDGET])
     expect(harness.devices.calls.installedProfiles).toHaveLength(2)
     expect(harness.devices.calls.installs).toHaveLength(0)
+  })
+
+  it('fetches the recorded catalog release while keeping a differently-numbered bundle version', async () => {
+    // PPSSPP's v2.0 release has 20000.0.0 inside the IPA: the tag to fetch and the version to preserve differ.
+    const harness = harnessWith(marked(VALID))
+    const inspect = harness.signer.signer.inspect.bind(harness.signer.signer)
+    harness.signer.signer.inspect = async (file, signal) => {
+      const inspection = await inspect(file, signal)
+
+      return {
+        ...inspection,
+        app: { ...inspection.app, version: '20000.0.0' }
+      }
+    }
+    const requested: (string | undefined)[] = []
+    Object.assign(harness.catalog.catalog, {
+      resolve: async (
+        appId: string,
+        channel: 'stable' | 'nightly',
+        _signal?: AbortSignal,
+        version?: string
+      ) => {
+        requested.push(version)
+
+        return {
+          appId,
+          channel,
+          version: 'v2.0',
+          url: 'https://example.com/ppsspp.ipa',
+          fileName: 'ppsspp.ipa',
+          sha256: 'a'.repeat(64),
+          from: 'primary' as const
+        }
+      }
+    })
+    const run = harness.engine.refreshApps(
+      {
+        udid: UDID,
+        accountId: ACCOUNT,
+        profiles: [],
+        apps: [
+          {
+            kind: 'catalog',
+            appId: 'ppsspp',
+            version: '20000.0.0',
+            releaseVersion: 'v2.0'
+          }
+        ]
+      },
+      { onPrompt: scripted() }
+    )
+
+    expect((await run.result).status).toBe('completed')
+    expect(requested).toEqual(['v2.0'])
   })
 
   it('refuses to install a version other than the one on the device, installing nothing', async () => {

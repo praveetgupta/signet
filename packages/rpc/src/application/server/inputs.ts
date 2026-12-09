@@ -35,7 +35,8 @@ export const toAppSource = async (
       kind: source.kind,
       appId: source.appId,
       channel: source.channel,
-      version: source.version
+      version: source.version,
+      releaseVersion: source.releaseVersion
     })
   if (source.kind === 'installed')
     return context.engine.installedSource(context.udid, source.bundleId)

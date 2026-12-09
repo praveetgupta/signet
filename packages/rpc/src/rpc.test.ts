@@ -92,7 +92,12 @@ describe('queries', () => {
     await client.planInstall({ ...ACCOUNT, source: FILE_APP })
     await client.planInstall({
       ...ACCOUNT,
-      source: { kind: 'catalog', appId: 'sidestore' }
+      source: {
+        kind: 'catalog',
+        appId: 'sidestore',
+        version: '20000.0.0',
+        releaseVersion: 'v2.0'
+      }
     })
 
     expect(resolveIpa).toHaveBeenCalledTimes(1)
@@ -101,7 +106,12 @@ describe('queries', () => {
       source: { kind: string; file?: { name: string } }
     }[]
     expect(file?.source.file?.name).toBe('My App.ipa')
-    expect(catalog?.source).toEqual({ kind: 'catalog', appId: 'sidestore' })
+    expect(catalog?.source).toEqual({
+      kind: 'catalog',
+      appId: 'sidestore',
+      version: '20000.0.0',
+      releaseVersion: 'v2.0'
+    })
   })
 
   it('brings errors back as SignetErrors with code, data and cause', async () => {

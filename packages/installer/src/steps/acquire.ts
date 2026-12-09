@@ -41,7 +41,7 @@ export const resolveReleaseStep = (
       source.appId,
       channel,
       context.signal,
-      source.version
+      source.releaseVersion ?? source.version
     )
     context.detail({
       kind: 'release',

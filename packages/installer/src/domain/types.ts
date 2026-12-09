@@ -117,8 +117,10 @@ export type AppSource =
       readonly kind: 'catalog'
       readonly appId: string
       readonly channel?: Channel
-      /** Refresh: the installed version, which a refresh never changes; any other version is refused. */
+      /** Refresh: the installed bundle version, which a refresh never changes; any other version is refused. */
       readonly version?: string
+      /** Refresh: the catalog release/tag the bundle version came from, when they differ (PPSSPP's v2.0 is 20000.0.0). */
+      readonly releaseVersion?: string
     }
   | {
       readonly kind: 'file'

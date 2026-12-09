@@ -53,4 +53,30 @@ describe('refreshPlan', () => {
         from: 'Signet catalog'
       })
   })
+
+  it('uses the release version recorded in the mark to fetch a differently-numbered bundle version', () => {
+    const ppssppOrigin = {
+      kind: 'catalog',
+      appId: 'ppsspp',
+      channel: 'stable',
+      releaseVersion: 'v2.0'
+    } as const
+    const app: InstalledApp = {
+      bundleId: 'org.ppsspp.ppsspp.TEAM',
+      name: 'PPSSPP',
+      version: '20000.0.0',
+      teamId: 'TEAM',
+      marker: {
+        originalBundleId: 'org.ppsspp.ppsspp',
+        origin: ppssppOrigin,
+        certificateSerial: 'AAAA01'
+      }
+    }
+
+    expect(plan(app)).toEqual({
+      kind: 'source',
+      source: { ...ppssppOrigin, version: '20000.0.0' },
+      from: 'Signet catalog'
+    })
+  })
 })

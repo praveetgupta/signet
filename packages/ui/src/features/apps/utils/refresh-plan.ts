@@ -24,7 +24,8 @@ const sourceOfOrigin = (
       kind: 'catalog' as const,
       appId: origin.appId,
       channel: origin.channel,
-      version
+      version,
+      releaseVersion: origin.releaseVersion
     })
   if (origin.kind === 'url')
     return compact({

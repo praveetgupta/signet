@@ -46,7 +46,9 @@ const catalogIpaSchema = z.object({
   kind: z.literal('catalog'),
   appId: textSchema,
   channel: channelSchema.optional(),
-  version
+  version,
+  /** Refresh: the release/tag to fetch when it is not the bundle's own version numbering. */
+  releaseVersion: version
 })
 
 export const externalIpaSchema = z.discriminatedUnion('kind', [

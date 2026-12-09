@@ -44,16 +44,24 @@ const canDownloadVersion = async (
   origin: Extract<AppOrigin, { kind: 'catalog' }>,
   version: string | undefined
 ): Promise<boolean> => {
-  if (version === undefined) return false
+  const requested = origin.releaseVersion ?? version
+  if (requested === undefined) return false
   try {
+    const channel = origin.channel ?? 'stable'
+    const app = (await deps.catalog.manifest()).apps.find(
+      (candidate) => candidate.id === origin.appId
+    )
+    const location = app?.channels[channel]
+    // A fixed tag (Nightly) always answers what it carries now, not the build installed then.
+    if (location && 'github' in location && location.github.tag) return false
     const release = await deps.catalog.resolve(
       origin.appId,
-      origin.channel ?? 'stable',
+      channel,
       undefined,
-      version
+      requested
     )
 
-    return release.version.replace(/^v/, '') === version
+    return release.version.replace(/^v/, '') === requested.replace(/^v/, '')
   } catch {
     return false
   }
