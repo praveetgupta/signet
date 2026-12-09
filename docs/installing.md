@@ -2,7 +2,7 @@
 
 # Installing Signet
 
-> **Signet is in alpha.** The first test builds are on the **[Releases page](https://github.com/praveetgupta/signet/releases)** as pre-releases. They work, but expect rough edges, and please [report](#problems) what breaks.
+> **Signet is in alpha.** The first test builds are on the **[Releases page](https://github.com/praveetgupta/signet/releases)** as pre-releases. They pass automated packaging and test checks, but real-device validation is still expanding. Expect rough edges, and please [report](#problems) what breaks.
 
 ## Download
 
