@@ -13,7 +13,7 @@ Signet is built for Windows and macOS first, with Linux support as well. It uses
 
 ## Download
 
-Get the latest alpha from [GitHub Releases](https://github.com/praveetgupta/signet/releases). Windows users should choose the `.exe` installer, macOS users the `.dmg` for their Mac architecture, and Linux users the `.AppImage` or native package.
+Visit the [Signet website](https://praveetgupta.github.io/signet/) for the product overview, or get the latest alpha directly from [GitHub Releases](https://github.com/praveetgupta/signet/releases). Windows users should choose the `.exe` installer, macOS users the `.dmg` for their Mac architecture, and Linux users the `.AppImage` or native package.
 
 ## What it does
 
