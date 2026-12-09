@@ -61,7 +61,8 @@ describe('the keyboard', () => {
     await expect.element(page.getByRole('menu')).toBeVisible()
     await userEvent.keyboard('{Escape}')
     await expect.element(page.getByRole('menu')).not.toBeInTheDocument()
-    expect(focused()).toBe(picker)
+    // The menu returns focus to its trigger after its close animation/frame, not always in the same task as removal.
+    await expect.poll(() => focused()).toBe(picker)
   })
 
   it('opens Logs with Ctrl+L', async () => {
