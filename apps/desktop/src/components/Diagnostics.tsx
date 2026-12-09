@@ -1,9 +1,12 @@
-import { CheckCircle2, RefreshCw, ShieldAlert, TriangleAlert } from "lucide-react";
-import type { DoctorReport } from "../lib/types";
+import { useState } from "react";
+import { CheckCircle2, Download, ExternalLink, Play, RefreshCw, ShieldAlert, TriangleAlert } from "lucide-react";
+import { engine, openVerifiedInstaller, validateAppleInstallerDownload } from "../lib/engine";
+import type { AppleInstallerDownload, AppleSupportStatus, DoctorReport } from "../lib/types";
 
 interface DiagnosticsProps {
   doctor?: DoctorReport;
-  onRun: () => void;
+  appleSupport?: AppleSupportStatus;
+  onRun: () => Promise<void> | void;
 }
 
 const icons = {
@@ -12,7 +15,63 @@ const icons = {
   fail: ShieldAlert
 };
 
-export function Diagnostics({ doctor, onRun }: DiagnosticsProps) {
+function formatBytes(bytes: number): string {
+  if (bytes >= 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(0)} MB`;
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+export function Diagnostics({ doctor, appleSupport, onRun }: DiagnosticsProps) {
+  const [busy, setBusy] = useState<"download" | "start" | "open" | null>(null);
+  const [download, setDownload] = useState<AppleInstallerDownload>();
+  const [error, setError] = useState("");
+
+  async function downloadInstaller() {
+    setBusy("download");
+    setError("");
+    try {
+      const result = await engine<AppleInstallerDownload>(
+        ["apple-support", "--download"],
+        undefined,
+        { timeoutMs: 15 * 60_000, validate: validateAppleInstallerDownload }
+      );
+      setDownload(result);
+      await onRun();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function startService() {
+    setBusy("start");
+    setError("");
+    try {
+      await engine(["apple-support", "--start-service"], undefined, { timeoutMs: 4 * 60_000 });
+      await onRun();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function openInstaller() {
+    if (!download) return;
+    setBusy("open");
+    setError("");
+    try {
+      await openVerifiedInstaller(download.path, download.sha256);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const state = appleSupport?.state;
+
   return (
     <div className="page">
       <header className="page-header">
@@ -22,7 +81,7 @@ export function Diagnostics({ doctor, onRun }: DiagnosticsProps) {
           <p className="subtitle">Sideloading depends on drivers, pairing, signing material, Apple services, and the phone itself. Signet checks each dependency separately.</p>
         </div>
         <div className="header-actions">
-          <button className="button" type="button" onClick={onRun}><RefreshCw size={16} /> Run checks</button>
+          <button className="button" type="button" onClick={() => void onRun()}><RefreshCw size={16} /> Run checks</button>
         </div>
       </header>
 
@@ -60,15 +119,80 @@ export function Diagnostics({ doctor, onRun }: DiagnosticsProps) {
 
       <div className="grid two" style={{ marginTop: 18 }}>
         <section className="card pad">
-          <div className="card-title"><h2>Windows requirement</h2></div>
-          <div className="notice">
-            Windows cannot talk to an iPhone’s development services until Apple’s USB driver and Apple Mobile Device Service are present. Install Apple’s <strong>Apple Devices</strong> app or iTunes; Signet must detect and use Apple’s driver rather than replacing it.
+          <div className="card-title">
+            <div>
+              <h2>Device service recovery</h2>
+              <p>{appleSupport?.detail || "Apple's device stack has not been inspected yet."}</p>
+            </div>
+            <span className={`pill ${state === "running" ? "ok" : state === "unsupported" ? "warn" : "fail"}`}>{state || "unknown"}</span>
           </div>
+
+          {state === "missing" && (
+            <div className="notice" style={{ marginTop: 14 }}>
+              <ShieldAlert size={18} />
+              <div>
+                <strong>Windows needs Apple's device driver.</strong><br />
+                Install Apple's <strong>Apple Devices</strong> app from the Microsoft Store, or let Signet download Apple's current iTunes installer and verify its Authenticode signature before opening it.
+              </div>
+            </div>
+          )}
+          {state === "stopped" && (
+            <div className="notice" style={{ marginTop: 14 }}>
+              <TriangleAlert size={18} />
+              <div><strong>The service is installed but not running.</strong><br />Starting Apple Mobile Device Service requires administrator approval from Windows.</div>
+            </div>
+          )}
+          {state === "unsupported" && (
+            <div className="notice" style={{ marginTop: 14 }}>
+              <TriangleAlert size={18} />
+              <div><strong>This is not a Windows host.</strong><br />On Linux, install and start your distribution's <code>usbmuxd</code>. On macOS, Apple's device services are normally already present.</div>
+            </div>
+          )}
+          {state === "running" && (
+            <div className="notice" style={{ marginTop: 14 }}>
+              <CheckCircle2 size={18} />
+              <div><strong>Device service ready.</strong><br />Apple Mobile Device Service is running, so USB device I/O is available.</div>
+            </div>
+          )}
+
+          <div className="header-actions" style={{ marginTop: 16 }}>
+            {state === "missing" && (
+              <button className="button" type="button" disabled={busy !== null} onClick={downloadInstaller}>
+                <Download size={16} /> {busy === "download" ? "Downloading…" : "Download verified iTunes"}
+              </button>
+            )}
+            {state === "stopped" && (
+              <button className="button" type="button" disabled={busy !== null} onClick={startService}>
+                <Play size={16} /> {busy === "start" ? "Requesting start…" : "Start Apple service"}
+              </button>
+            )}
+            {download && (
+              <button className="button secondary" type="button" disabled={busy !== null} onClick={openInstaller}>
+                <ExternalLink size={16} /> {busy === "open" ? "Opening…" : "Open verified installer"}
+              </button>
+            )}
+          </div>
+
+          {download && (
+            <p className="footnote" style={{ marginTop: 12 }}>
+              Verified {formatBytes(download.bytes)} installer signed by {download.signer || "Apple Inc."}; SHA-256 <code>{download.sha256.slice(0, 20)}…</code>
+            </p>
+          )}
+          {error && (
+            <div className="notice" style={{ marginTop: 16 }}>
+              <ShieldAlert size={18} />
+              <div><strong>Action needed.</strong><br />{error}</div>
+            </div>
+          )}
         </section>
+
         <section className="card pad">
           <div className="card-title"><h2>Safe diagnostics</h2></div>
           <div className="notice">
-            Reports must redact Apple IDs, device identifiers, pairing material, session tokens, certificates, and private keys before sharing. This product should make failure understandable without making your private data public.
+            Reports must redact Apple IDs, device identifiers, pairing material, session tokens, certificates, and private keys before sharing. Signet makes failure understandable without making your private data public.
+          </div>
+          <div className="notice" style={{ marginTop: 12 }}>
+            Apple proprietary drivers and iTunes components are never bundled with Signet. Downloads come directly from Apple and must pass signature verification before the app will open them.
           </div>
         </section>
       </div>

@@ -6,8 +6,8 @@ import { Library } from "./components/Library";
 import { Settings } from "./components/Settings";
 import { Sidebar } from "./components/Sidebar";
 import { Sideload } from "./components/Sideload";
-import { engine, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
-import type { AccountStatus, AccountsState, DeviceInfo, DeviceSummary, DoctorReport, InstallRecord, Page, ProgressItem } from "./lib/types";
+import { engine, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateAppleSupportStatus, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
+import type { AccountStatus, AccountsState, AppleSupportStatus, DeviceInfo, DeviceSummary, DoctorReport, InstallRecord, Page, ProgressItem } from "./lib/types";
 
 async function optional<T>(operation: () => Promise<T>): Promise<T | undefined> {
   try {
@@ -21,6 +21,7 @@ export default function App() {
   const [page, setPage] = useState<Page>("home");
   const [dark, setDark] = useState(true);
   const [doctor, setDoctor] = useState<DoctorReport>();
+  const [appleSupport, setAppleSupport] = useState<AppleSupportStatus>();
   const [deviceInfo, setDeviceInfo] = useState<DeviceInfo>();
   const [account, setAccount] = useState<AccountStatus>();
   const [accounts, setAccounts] = useState<AccountsState>();
@@ -40,15 +41,17 @@ export default function App() {
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      const [doctorReport, devices, accountStatus, accountList, installList] = await Promise.all([
+      const [doctorReport, devices, accountStatus, accountList, installList, support] = await Promise.all([
         optional(() => engine<DoctorReport>(["doctor"], undefined, { validate: validateDoctorReport })),
         optional(() => engine<DeviceSummary[]>(["devices"], undefined, { validate: validateDevices })),
         optional(() => engine<AccountStatus>(["login", "--status"], undefined, { validate: validateAccountStatus })),
         optional(() => engine<AccountsState>(["login", "--accounts"], undefined, { validate: validateAccountsState })),
-        optional(() => engine<InstallRecord[]>(["installs"], undefined, { validate: validateInstalls }))
+        optional(() => engine<InstallRecord[]>(["installs"], undefined, { validate: validateInstalls })),
+        optional(() => engine<AppleSupportStatus>(["apple-support"], undefined, { validate: validateAppleSupportStatus }))
       ]);
 
       if (doctorReport) setDoctor(doctorReport);
+      if (support) setAppleSupport(support);
       if (accountStatus) setAccount(accountStatus);
       if (accountList) setAccounts(accountList);
       if (Array.isArray(installList)) setInstalls(installList);
@@ -105,7 +108,7 @@ export default function App() {
         {page === "sideload" && <Sideload progress={progress} onProgressClear={() => setProgress([])} />}
         {page === "library" && <Library installs={installs} onChanged={refresh} />}
         {page === "account" && <Account status={account} accounts={accounts} onChanged={refresh} />}
-        {page === "diagnostics" && <Diagnostics doctor={doctor} onRun={refresh} />}
+        {page === "diagnostics" && <Diagnostics doctor={doctor} appleSupport={appleSupport} onRun={refresh} />}
         {page === "settings" && <Settings />}
         {refreshing && <div style={{ position: "fixed", right: 22, bottom: 18, color: "var(--text-tertiary)", fontSize: 12 }}>Refreshing…</div>}
       </main>

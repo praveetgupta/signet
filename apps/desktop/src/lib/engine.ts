@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountStatus, AccountsState, DeviceInfo, DeviceSummary, DoctorReport, InstallRecord } from "./types";
+import type { AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, DeviceSummary, DoctorReport, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -41,6 +41,16 @@ function mockResponse(args: string[]): unknown {
       ProductType: "iPhone17,2",
       ProductVersion: "26.5.1",
       UniqueDeviceID: "00008030-001A2B3C4D5E6F7A"
+    };
+  }
+  if (command === "apple-support") {
+    return {
+      state: "missing",
+      service_name: "Apple Mobile Device Service",
+      service_state: null,
+      itunes_installed: false,
+      itunes_version: null,
+      detail: "Apple Mobile Device Service is not installed in this browser demo."
     };
   }
   if (command === "login" && args.includes("--status")) {
@@ -131,6 +141,11 @@ export async function restartEngine(): Promise<void> {
   return invoke<void>("engine_restart");
 }
 
+export async function openVerifiedInstaller(path: string, sha256: string): Promise<void> {
+  if (!inTauri) return;
+  return invoke<void>("open_verified_installer", { path, sha256 });
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -154,6 +169,26 @@ function requireStatus(value: unknown, name: string): void {
   if (value !== "ok" && value !== "warn" && value !== "fail") {
     throw new Error(`Signet engine returned an invalid ${name} status`);
   }
+}
+
+
+export function validateAppleSupportStatus(value: unknown): AppleSupportStatus {
+  const status = requireRecord(value, "Apple support status");
+  requireString(status.detail, "Apple support detail");
+  if (!["running", "stopped", "missing", "unsupported"].includes(String(status.state))) {
+    throw new Error("Signet engine returned an invalid Apple support state");
+  }
+  return status as unknown as AppleSupportStatus;
+}
+
+export function validateAppleInstallerDownload(value: unknown): AppleInstallerDownload {
+  const download = requireRecord(value, "installer download");
+  requireString(download.path, "installer path");
+  requireString(download.sha256, "installer digest");
+  if (typeof download.bytes !== "number") {
+    throw new Error("Signet engine returned an invalid installer size");
+  }
+  return download as unknown as AppleInstallerDownload;
 }
 
 export function validateDoctorReport(value: unknown): DoctorReport {

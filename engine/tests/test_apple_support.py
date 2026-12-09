@@ -13,6 +13,7 @@ Authenticode answer are both faked, so a 198MB download is never part of a test 
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 from types import SimpleNamespace
@@ -235,6 +236,7 @@ class TestDownload:
         target = tmp_path / apple_support.INSTALLER_NAME
         assert result["path"] == str(target)
         assert result["bytes"] == len(INSTALLER_BYTES)
+        assert result["sha256"] == hashlib.sha256(INSTALLER_BYTES).hexdigest()
         assert result["signer"] == APPLE_SUBJECT
         assert result["signature_status"] == "Valid"
         assert target.read_bytes() == INSTALLER_BYTES

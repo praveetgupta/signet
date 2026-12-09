@@ -30,6 +30,25 @@ export interface DeviceInfo {
   [key: string]: unknown;
 }
 
+
+export interface AppleSupportStatus {
+  state: "running" | "stopped" | "missing" | "unsupported";
+  service_name?: string;
+  service_state?: string | null;
+  itunes_installed?: boolean;
+  itunes_version?: string | null;
+  detail: string;
+}
+
+export interface AppleInstallerDownload {
+  path: string;
+  bytes: number;
+  sha256: string;
+  url?: string;
+  signer?: string;
+  signature_status?: string;
+}
+
 export interface AccountStatus {
   authenticated: boolean;
   email?: string;

@@ -26,6 +26,7 @@ split ``services/update_service.dart`` uses for Signet's own updater.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import subprocess
 import time
@@ -257,6 +258,7 @@ def download_itunes(
     return {
         "path": str(destination),
         "bytes": written,
+        "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
         "url": ITUNES_DOWNLOAD_URL,
         "signer": signature["signer"],
         "signature_status": signature["status"],

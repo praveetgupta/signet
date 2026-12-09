@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
 use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -537,6 +538,45 @@ async fn engine_cancel(
 }
 
 #[tauri::command]
+async fn open_verified_installer(path: String, sha256: String) -> Result<(), String> {
+    let candidate = PathBuf::from(path);
+    let canonical = candidate
+        .canonicalize()
+        .map_err(|error| format!("The verified installer is no longer available: {error}"))?;
+    if canonical.file_name().and_then(|name| name.to_str()) != Some("iTunes64Setup.exe") {
+        return Err(
+            "Refusing to open a file that is not Apple's verified iTunes installer".to_string(),
+        );
+    }
+    let bytes = tokio::fs::read(&canonical)
+        .await
+        .map_err(|error| format!("Could not read the verified installer: {error}"))?;
+    let actual = Sha256::digest(&bytes)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect::<String>();
+    if !actual.eq_ignore_ascii_case(&sha256) {
+        return Err(
+            "The installer changed after verification, so Signet will not open it".to_string(),
+        );
+    }
+
+    #[cfg(windows)]
+    {
+        std::process::Command::new("explorer.exe")
+            .arg(&canonical)
+            .spawn()
+            .map_err(|error| format!("Could not open the verified installer: {error}"))?;
+        Ok(())
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = canonical;
+        Err("Apple's iTunes installer can only be opened on Windows".to_string())
+    }
+}
+
+#[tauri::command]
 async fn engine_restart(state: State<'_, EngineManager>) -> Result<(), String> {
     let (respond, receiver) = oneshot::channel();
     state
@@ -558,6 +598,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             engine_request,
             engine_cancel,
+            open_verified_installer,
             engine_restart
         ])
         .run(tauri::generate_context!())

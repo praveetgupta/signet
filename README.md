@@ -84,6 +84,7 @@ On Windows, create the engine environment with `py -3 -m venv .venv` and point `
 - [Open-source ecosystem audit](docs/research/open-source-audit.md)
 - [Desktop architecture and UX research](docs/research/desktop-architecture-ux.md)
 - [Product architecture](docs/architecture.md)
+- [Windows device support](docs/windows.md)
 - [Security model](docs/security.md)
 - [Roadmap](docs/roadmap.md)
 
