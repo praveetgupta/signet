@@ -350,7 +350,7 @@ def redacted_report(report: dict[str, Any]) -> dict[str, Any]:
     return redacted
 
 
-def run_doctor() -> dict[str, Any]:
+def run_doctor(*, force_redacted: bool = False) -> dict[str, Any]:
     """Run every check and return a structured report."""
     checks = [
         _check_python(),
@@ -365,6 +365,8 @@ def run_doctor() -> dict[str, Any]:
     has_warn = any(c["status"] == WARN for c in checks)
     overall = FAIL if has_fail else (WARN if has_warn else OK)
     report = {"overall": overall, "checks": checks}
+    if force_redacted:
+        return redacted_report(report)
     try:
         from .settings import load
 

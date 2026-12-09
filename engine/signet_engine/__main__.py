@@ -127,7 +127,7 @@ def _print_doctor(report: dict[str, Any]) -> None:
 
 
 def _cmd_doctor(args: argparse.Namespace) -> int:
-    report = doctor.run_doctor()
+    report = doctor.run_doctor(force_redacted=bool(getattr(args, "redacted", False)))
     if args.json:
         _emit(args, report)
     else:
@@ -1415,7 +1415,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("doctor", parents=[common], help="check the environment for sideloading readiness")
+    doctor_parser = sub.add_parser("doctor", parents=[common], help="check the environment for sideloading readiness")
+    doctor_parser.add_argument("--redacted", action="store_true", help="force device identifiers to be masked in this report")
     sub.add_parser("devices", parents=[common], help="list connected iOS devices")
     sub.add_parser("device-info", parents=[common, target], help="show details for one device")
     sub.add_parser("version", parents=[common], help="print the engine version")

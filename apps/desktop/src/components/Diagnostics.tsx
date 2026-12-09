@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CheckCircle2, ClipboardCopy, Download, ExternalLink, Play, RefreshCw, ShieldAlert, TriangleAlert } from "lucide-react";
-import { engine, openVerifiedInstaller, validateAppleInstallerDownload, validatePairingStatus } from "../lib/engine";
+import { engine, openVerifiedInstaller, validateAppleInstallerDownload, validateDoctorReport, validatePairingStatus } from "../lib/engine";
 import type { AppleInstallerDownload, AppleSupportStatus, DeviceInfo, DoctorReport, PairingStatus } from "../lib/types";
 
 interface DiagnosticsProps {
@@ -103,20 +103,25 @@ export function Diagnostics({ doctor, appleSupport, deviceInfo, onRun }: Diagnos
 
   async function copyReport() {
     if (!doctor) return;
-    if (doctor.redacted !== true) {
-      setError("This diagnostics report was produced before redaction was verified. Run checks again before copying it for sharing.");
-      return;
+    setError("");
+    try {
+      const safeDoctor = await engine<DoctorReport>(["doctor", "--redacted"], undefined, {
+        timeoutMs: 60_000,
+        validate: validateDoctorReport
+      });
+      const lines = [
+        `Signet diagnostics: ${safeDoctor.overall}`,
+        "",
+        ...safeDoctor.checks.map((check) => `${check.status.toUpperCase()}  ${check.name}: ${check.detail}`),
+        "",
+        "Sensitive device identifiers were redacted before this report was copied."
+      ];
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
     }
-    const lines = [
-      `Signet diagnostics: ${doctor.overall}`,
-      "",
-      ...doctor.checks.map((check) => `${check.status.toUpperCase()}  ${check.name}: ${check.detail}`),
-      "",
-      "Sensitive device identifiers were redacted before this report was copied."
-    ];
-    await navigator.clipboard.writeText(lines.join("\n"));
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
   }
 
   const state = appleSupport?.state;

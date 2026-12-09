@@ -18,6 +18,7 @@ function mockResponse(args: string[]): unknown {
   if (command === "doctor") {
     return {
       overall: "warn",
+      redacted: true,
       checks: [
         { id: "engine", name: "Engine", status: "ok", detail: "signet_engine 0.1.0" },
         { id: "device_service", name: "usbmuxd device service", status: "warn", detail: "usbmuxd is not running in the browser demo" },
