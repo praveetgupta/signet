@@ -53,7 +53,7 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
       {
         kind: 'new',
         title: 'Open apps and your own IPAs',
-        text: 'Install SideStore, LiveContainer, iSH, UTM and apps from AltStore-format sources, or choose local .ipa files and direct download links.'
+        text: 'Install SideStore, LiveContainer, Delta, PPSSPP, Aidoku, iSH, UTM and apps from AltStore-format sources, or choose local .ipa files and direct download links.'
       },
       {
         kind: 'new',

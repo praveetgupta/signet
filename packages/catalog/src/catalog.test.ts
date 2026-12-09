@@ -219,6 +219,29 @@ describe('release resolution', () => {
     })
   })
 
+  it('resolves the new showcase apps: a versioned wildcard and a pinned checksum', async () => {
+    const http = fakeHttp({
+      'hrydgard/ppsspp/releases/latest': () =>
+        respond(200, githubRelease('PPSSPP-iOS-v2.0.ipa', ipaSha)),
+      'rileytestut/Delta/releases/tags/v1.6': () =>
+        respond(200, githubRelease('Delta_1_6.ipa'))
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('ppsspp', 'stable')).resolves.toMatchObject({
+      fileName: 'PPSSPP-iOS-v2.0.ipa',
+      sha256: ipaSha
+    })
+    await expect(catalog.resolve('delta', 'stable')).resolves.toMatchObject({
+      fileName: 'Delta_1_6.ipa',
+      sha256: '2e41f24f617b2e73618b786efadfd9d27a9c9de119e6576caa4b51dd36c2d07e'
+    })
+  })
+
   it('falls back to a mirror when the source repository has gone', async () => {
     const http = fakeHttp({
       'LiveContainerMirror/LiveContainer/releases/latest': () =>

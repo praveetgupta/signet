@@ -17,7 +17,7 @@ Get the latest alpha from [GitHub Releases](https://github.com/praveetgupta/sign
 
 ## What it does
 
-- Installs SideStore, LiveContainer, iSH, UTM, other catalog apps, local `.ipa` files, and direct `.ipa` download links with a free or paid Apple ID.
+- Installs SideStore, LiveContainer, Delta, PPSSPP, Aidoku, iSH, UTM, other catalog apps, local `.ipa` files, and direct `.ipa` download links with a free or paid Apple ID.
 - Works from Windows, macOS, and Linux; Windows uses Apple's Apple Devices/iTunes device-service components without redistributing them.
 - Handles Apple ID sign-in, two-factor authentication, anisette-server failover, developer-team state, certificates, App IDs, profiles, pairing, and installation progress.
 - Shows free-account limits before acting: seven-day profiles, three free-profile apps per device, and Apple's App ID quota.

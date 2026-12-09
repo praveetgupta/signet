@@ -89,6 +89,54 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'delta',
+      name: 'Delta',
+      bundleId: 'com.rileytestut.Delta',
+      kind: 'app',
+      minimumIos: '14.0',
+      channels: {
+        stable: {
+          github: {
+            repo: 'rileytestut/Delta',
+            tag: 'v1.6',
+            asset: 'Delta_1_6.ipa'
+          },
+          sha256:
+            '2e41f24f617b2e73618b786efadfd9d27a9c9de119e6576caa4b51dd36c2d07e'
+        }
+      }
+    },
+    {
+      id: 'ppsspp',
+      name: 'PPSSPP',
+      bundleId: 'org.ppsspp.ppsspp',
+      kind: 'app',
+      minimumIos: '15.0',
+      channels: {
+        stable: {
+          github: {
+            repo: 'hrydgard/ppsspp',
+            asset: 'PPSSPP-iOS-*.ipa'
+          }
+        }
+      }
+    },
+    {
+      id: 'aidoku',
+      name: 'Aidoku',
+      bundleId: 'app.aidoku.Aidoku',
+      kind: 'app',
+      minimumIos: '15.0',
+      channels: {
+        stable: {
+          github: {
+            repo: 'Aidoku/Aidoku',
+            asset: 'Aidoku.ipa'
+          }
+        }
+      }
+    },
+    {
       id: 'ish',
       name: 'iSH',
       bundleId: 'app.ish.iSH',
@@ -113,7 +161,12 @@ export const DEFAULT_MANIFEST: Manifest = {
       kind: 'app',
       minimumIos: '15.0',
       channels: {
-        stable: { github: { repo: 'utmapp/UTM', asset: 'UTM.ipa' } }
+        stable: {
+          github: {
+            repo: 'utmapp/UTM',
+            asset: 'UTM.ipa'
+          }
+        }
       }
     },
     {
@@ -124,7 +177,10 @@ export const DEFAULT_MANIFEST: Manifest = {
       minimumIos: '17.4',
       channels: {
         stable: {
-          github: { repo: 'StikDebug/StikDebug', asset: 'StikDebug-*.ipa' }
+          github: {
+            repo: 'StikDebug/StikDebug',
+            asset: 'StikDebug-*.ipa'
+          }
         }
       }
     },
@@ -134,7 +190,12 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'thewonderofyou.Feather',
       kind: 'app',
       channels: {
-        stable: { github: { repo: 'khcrysalis/Feather', asset: 'Feather.ipa' } }
+        stable: {
+          github: {
+            repo: 'khcrysalis/Feather',
+            asset: 'Feather.ipa'
+          }
+        }
       }
     }
   ]

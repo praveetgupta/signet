@@ -120,6 +120,46 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'delta',
+    name: 'Delta',
+    bundleId: 'com.rileytestut.Delta',
+    kind: 'app',
+    minimumIos: '14.0',
+    channels: {
+      stable: {
+        github: {
+          repo: 'rileytestut/Delta',
+          tag: 'v1.6',
+          asset: 'Delta_1_6.ipa'
+        }
+      }
+    }
+  },
+  {
+    id: 'ppsspp',
+    name: 'PPSSPP',
+    bundleId: 'org.ppsspp.ppsspp',
+    kind: 'app',
+    minimumIos: '15.0',
+    channels: {
+      stable: {
+        github: { repo: 'hrydgard/ppsspp', asset: 'PPSSPP-iOS-*.ipa' }
+      }
+    }
+  },
+  {
+    id: 'aidoku',
+    name: 'Aidoku',
+    bundleId: 'app.aidoku.Aidoku',
+    kind: 'app',
+    minimumIos: '15.0',
+    channels: {
+      stable: {
+        github: { repo: 'Aidoku/Aidoku', asset: 'Aidoku.ipa' }
+      }
+    }
+  },
+  {
     id: 'ish',
     name: 'iSH',
     bundleId: 'app.ish.iSH',

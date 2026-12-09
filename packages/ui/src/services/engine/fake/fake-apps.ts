@@ -23,6 +23,9 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 3,
     isCatalog: true
   },
+  delta: { name: 'Delta', version: '1.6', extensions: 0, isCatalog: true },
+  ppsspp: { name: 'PPSSPP', version: '2.0', extensions: 0, isCatalog: true },
+  aidoku: { name: 'Aidoku', version: '0.9.1', extensions: 0, isCatalog: true },
   ish: { name: 'iSH', version: '1.3.2', extensions: 0, isCatalog: true },
   utm: { name: 'UTM', version: '5.0.9', extensions: 0, isCatalog: true },
   stikdebug: {
