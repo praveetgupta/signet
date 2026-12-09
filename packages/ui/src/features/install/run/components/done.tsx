@@ -3,15 +3,15 @@ import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { OutcomeBox } from '@ui/features/install/run/components/outcome-box.tsx'
-import { doneKeys } from '@ui/features/install/run/constants.ts'
+import {
+  doneKeys,
+  VALIDATION_REPORT_URL
+} from '@ui/features/install/run/constants.ts'
 import type { RunTarget } from '@ui/features/install/run/types.ts'
 import { OfferSourcesToSideStore } from '@ui/features/preload/sidestore/components/offer-sources-to-sidestore.tsx'
 import { usePreloadList } from '@ui/hooks/use-preload-list.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
-
-const VALIDATION_REPORT_URL =
-  'https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml'
 
 type DoneProps = { target: RunTarget }
 

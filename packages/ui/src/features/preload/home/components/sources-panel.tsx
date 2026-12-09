@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { AddSourceDialog } from '@ui/features/preload/home/components/add-source-dialog.tsx'
 import { RemoveSourceDialog } from '@ui/features/preload/home/components/remove-source-dialog.tsx'
 import { SourceRow } from '@ui/features/preload/home/components/source-row.tsx'
+import { SUGGEST_CATALOG_APP_URL } from '@ui/features/preload/home/constants.ts'
 import { useSourceName } from '@ui/features/preload/home/hooks/use-source-name.ts'
 import { AddToSideStoreDialog } from '@ui/features/preload/sidestore/components/add-to-sidestore-dialog.tsx'
 import { isSideStoreSource } from '@ui/features/preload/sidestore/utils/sidestore-sources.ts'
@@ -13,9 +14,6 @@ import { useSourceActions } from '@ui/hooks/queries/use-source-actions.ts'
 import { useSources } from '@ui/hooks/queries/use-sources.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import type { SourceInfo } from '@ui/services/engine/types.ts'
-
-const SUGGEST_CATALOG_APP_URL =
-  'https://github.com/praveetgupta/signet/issues/new?template=catalog-app.yml'
 
 /**
  * The Sources tab: what it's for, then Add source, Refresh all and Add all to SideStore; every source with On/Off,

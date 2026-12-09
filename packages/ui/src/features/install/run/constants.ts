@@ -19,6 +19,10 @@ import type {
   StepState
 } from '@ui/state/active-run/types.ts'
 
+/** Where a successful install can send its real-device validation result. */
+export const VALIDATION_REPORT_URL =
+  'https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml'
+
 /** The run's title for each kind of run and status. */
 export const runTitleKeys = {
   sidestore: {

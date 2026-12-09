@@ -27,6 +27,10 @@ export const pairingCatalogApps: ReadonlySet<string> = new Set([
 /** The catalog app the card marks as recommended. */
 export const RECOMMENDED_CATALOG_APP = 'sidestore'
 
+/** Where users can propose another open-source app for the curated catalog. */
+export const SUGGEST_CATALOG_APP_URL =
+  'https://github.com/praveetgupta/signet/issues/new?template=catalog-app.yml'
+
 /** The id of Signet's own catalog among the sources. */
 export const CATALOG_SOURCE_ID = 'signet'
 
