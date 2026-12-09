@@ -252,6 +252,22 @@ export function Settings() {
       </section>
 
       <section className="card pad" style={{ marginTop: 18 }}>
+        <div className="card-title">
+          <div>
+            <h2>Setup guide</h2>
+            <p>Reopen the first-run walkthrough whenever you are setting up another device or helping someone else.</p>
+          </div>
+        </div>
+        <button
+          className="button secondary"
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("signet:show-onboarding"))}
+        >
+          Show setup guide
+        </button>
+      </section>
+
+      <section className="card pad" style={{ marginTop: 18 }}>
         <div className="card-title"><h2>Security commitment</h2></div>
         <div className="notice info">
           <ShieldCheck size={18} />

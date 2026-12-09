@@ -223,7 +223,7 @@ export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProp
             <input
               id="ipa-path"
               className="input"
-              placeholder="/Users/you/Downloads/App.ipa"
+              placeholder="/Users/you/Downloads/App.ipa or https://…/App.ipa"
               value={manualPath}
               onChange={(event) => {
                 setManualPath(event.target.value);

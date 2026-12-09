@@ -3,6 +3,7 @@ import { Account } from "./components/Account";
 import { Diagnostics } from "./components/Diagnostics";
 import { Home } from "./components/Home";
 import { Library } from "./components/Library";
+import { Onboarding } from "./components/Onboarding";
 import { Settings } from "./components/Settings";
 import { Sidebar } from "./components/Sidebar";
 import { Sideload } from "./components/Sideload";
@@ -31,10 +32,24 @@ export default function App() {
   const [progress, setProgress] = useState<ProgressItem[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [bridgeError, setBridgeError] = useState("");
+  const [showOnboarding, setShowOnboarding] = useState(() => window.localStorage.getItem("signet-onboarded") !== "yes");
+
+  const closeOnboarding = useCallback(() => {
+    window.localStorage.setItem("signet-onboarded", "yes");
+    setShowOnboarding(false);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
   }, [dark]);
+
+  useEffect(() => {
+    function showGuide() {
+      setShowOnboarding(true);
+    }
+    window.addEventListener("signet:show-onboarding", showGuide);
+    return () => window.removeEventListener("signet:show-onboarding", showGuide);
+  }, []);
 
   const addProgress = useCallback((line: string) => {
     const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -166,6 +181,7 @@ export default function App() {
         {page === "settings" && <Settings />}
         {refreshing && <div style={{ position: "fixed", right: 22, bottom: 18, color: "var(--text-tertiary)", fontSize: 12 }}>Refreshing…</div>}
       </main>
+      {showOnboarding && <Onboarding onClose={closeOnboarding} onNavigate={setPage} />}
     </div>
   );
 }
