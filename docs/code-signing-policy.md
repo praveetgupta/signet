@@ -12,6 +12,7 @@ Every public installer is built by this repository's GitHub Actions release work
 
 - the installer or package for each operating system;
 - `SHA256SUMS.txt`, covering every published file;
+- a GitHub build-provenance attestation for the checksummed files;
 - a Sigstore bundle beside every file, named `<file>.sigstore.json`;
 - `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`.
 
@@ -27,7 +28,7 @@ The certificate issuer must be:
 https://token.actions.githubusercontent.com
 ```
 
-Signet's automatic updater performs the same check before installing an update. A file whose signature is missing, altered, or made by any other workflow or repository is refused.
+Signet's automatic updater performs the same check before installing an update. A file whose signature is missing, altered, or made by any other workflow or repository is refused. The build-provenance attestation is an additional independent check that the checksummed file came from this repository's GitHub Actions build; the updater still uses the stricter tag-bound Sigstore identity.
 
 See [Checking a download](installing.md#checking-a-download) for the exact verification command.
 
