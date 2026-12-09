@@ -300,6 +300,32 @@ def _check_devices() -> Check:
         "detail": f"{count} device{'' if count == 1 else 's'}: {summary}",
     }
 
+def _mask_identifier(identifier: str) -> str:
+    return identifier[:4] + "…" + identifier[-4:]
+
+
+def _redact_sensitive_text(text: str) -> str:
+    """Mask device UDIDs inside a human-facing diagnostic sentence.
+
+    Doctor details are prose rather than structured data, so the redaction targets
+    the two UDID shapes usbmux commonly returns: long hex serials and the dashed
+    USB serial form. Four characters at each edge are enough for a person to tell
+    two of their own devices apart without publishing the identifier.
+    """
+    dashed = re.compile(r"(?<![0-9A-Fa-f-])([0-9A-Fa-f]{6,10}-[0-9A-Fa-f]{12,24})(?![0-9A-Fa-f-])")
+    hex_serial = re.compile(r"(?<![0-9A-Fa-f])([0-9A-Fa-f]{24,40})(?![0-9A-Fa-f])")
+    return hex_serial.sub(lambda match: _mask_identifier(match.group(1)), dashed.sub(lambda match: _mask_identifier(match.group(1)), text))
+
+
+def redacted_report(report: dict[str, Any]) -> dict[str, Any]:
+    redacted = {**report, "checks": [], "redacted": True}
+    for check in report.get("checks", []):
+        copy = dict(check)
+        if isinstance(copy.get("detail"), str):
+            copy["detail"] = _redact_sensitive_text(copy["detail"])
+        redacted["checks"].append(copy)
+    return redacted
+
 
 def run_doctor() -> dict[str, Any]:
     """Run every check and return a structured report."""
@@ -314,4 +340,14 @@ def run_doctor() -> dict[str, Any]:
     has_fail = any(c["status"] == FAIL for c in checks)
     has_warn = any(c["status"] == WARN for c in checks)
     overall = FAIL if has_fail else (WARN if has_warn else OK)
-    return {"overall": overall, "checks": checks}
+    report = {"overall": overall, "checks": checks}
+    try:
+        from .settings import load
+
+        if load().get("redact_diagnostics", True):
+            return redacted_report(report)
+    except Exception:
+        # Diagnostics should fail closed: if preferences cannot be read, still do
+        # not expose a device identifier in the report that exists to be shared.
+        return redacted_report(report)
+    return report

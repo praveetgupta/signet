@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountOverview, AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, RefreshSummary, SignetSettings, InstallRecord } from "./types";
+import type { AccountOverview, AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, RefreshSummary, SignetSettings, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -88,6 +88,7 @@ function mockResponse(args: string[]): unknown {
       version: "1.7.3",
       minimum_os: "15.0",
       encrypted: false,
+      has_sc_info: false,
       extensions: ["PlugIns/Widget.appex"]
     };
   }
@@ -195,6 +196,18 @@ function requireStatus(value: unknown, name: string): void {
 
 
 
+
+
+export function validateInspection(value: unknown): IpaInspection {
+  const inspection = requireRecord(value, "IPA inspection");
+  if (inspection.extensions !== undefined && !Array.isArray(inspection.extensions)) {
+    throw new Error("Signet engine returned invalid IPA extension data");
+  }
+  if (inspection.icon !== undefined && inspection.icon !== null && (typeof inspection.icon !== "string" || !inspection.icon.startsWith("data:image/"))) {
+    throw new Error("Signet engine returned an invalid IPA icon");
+  }
+  return inspection as unknown as IpaInspection;
+}
 
 export function validateRefreshSummary(value: unknown): RefreshSummary {
   const summary = requireRecord(value, "refresh summary");

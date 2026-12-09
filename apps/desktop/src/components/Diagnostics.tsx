@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle2, Download, ExternalLink, Play, RefreshCw, ShieldAlert, TriangleAlert } from "lucide-react";
+import { CheckCircle2, ClipboardCopy, Download, ExternalLink, Play, RefreshCw, ShieldAlert, TriangleAlert } from "lucide-react";
 import { engine, openVerifiedInstaller, validateAppleInstallerDownload } from "../lib/engine";
 import type { AppleInstallerDownload, AppleSupportStatus, DoctorReport } from "../lib/types";
 
@@ -25,6 +25,7 @@ export function Diagnostics({ doctor, appleSupport, onRun }: DiagnosticsProps) {
   const [busy, setBusy] = useState<"download" | "start" | "open" | null>(null);
   const [download, setDownload] = useState<AppleInstallerDownload>();
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
 
   async function downloadInstaller() {
     setBusy("download");
@@ -70,6 +71,23 @@ export function Diagnostics({ doctor, appleSupport, onRun }: DiagnosticsProps) {
     }
   }
 
+
+  async function copyReport() {
+    if (!doctor) return;
+    const lines = [
+      `Signet diagnostics: ${doctor.overall}`,
+      "",
+      ...doctor.checks.map((check) => `${check.status.toUpperCase()}  ${check.name}: ${check.detail}`),
+      "",
+      doctor.redacted
+        ? "Sensitive device identifiers were redacted before this report was copied."
+        : "Diagnostic redaction is off in Settings; review this report before sharing it."
+    ];
+    await navigator.clipboard.writeText(lines.join("\n"));
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  }
+
   const state = appleSupport?.state;
 
   return (
@@ -82,6 +100,7 @@ export function Diagnostics({ doctor, appleSupport, onRun }: DiagnosticsProps) {
         </div>
         <div className="header-actions">
           <button className="button" type="button" onClick={() => void onRun()}><RefreshCw size={16} /> Run checks</button>
+          <button className="button secondary" type="button" disabled={!doctor} onClick={copyReport}><ClipboardCopy size={16} /> {copied ? "Copied" : "Copy safe report"}</button>
         </div>
       </header>
 

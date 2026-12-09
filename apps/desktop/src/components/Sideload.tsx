@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { open as openFileDialog } from "@tauri-apps/plugin-dialog";
 import { FileBox, FileUp, PackageOpen, Play, ScanSearch, ShieldAlert, X } from "lucide-react";
-import { cancelEngineRequest, createEngineRequestId, engine, isDesktopRuntime, onFileDrop } from "../lib/engine";
-import type { IpaInspection, ProgressItem } from "../lib/types";
+import { cancelEngineRequest, createEngineRequestId, engine, isDesktopRuntime, onFileDrop, validateInspection } from "../lib/engine";
+import type { DeviceInfo, IpaInspection, ProgressItem } from "../lib/types";
 
 interface SideloadProps {
   progress: ProgressItem[];
+  deviceInfo?: DeviceInfo;
   onProgressClear: () => void;
 }
 
-export function Sideload({ progress, onProgressClear }: SideloadProps) {
+export function Sideload({ progress, deviceInfo, onProgressClear }: SideloadProps) {
   const [path, setPath] = useState("");
   const [manualPath, setManualPath] = useState("");
   const [inspection, setInspection] = useState<IpaInspection | null>(null);
@@ -38,6 +39,24 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
 
   const effectivePath = path || manualPath.trim();
   const fileName = useMemo(() => effectivePath.split(/[\\/]/).pop() || effectivePath, [effectivePath]);
+  const extensionCount = Array.isArray(inspection?.extensions) ? inspection.extensions.length : 0;
+  const estimatedAppIds = inspection ? (removeExtensions ? 1 : 1 + extensionCount) : undefined;
+  const encrypted = Boolean(inspection?.encrypted || inspection?.has_sc_info);
+  const deviceIos = typeof deviceInfo?.ProductVersion === "string" ? deviceInfo.ProductVersion : undefined;
+  const minimumOs = typeof inspection?.minimum_os === "string" ? inspection.minimum_os : undefined;
+  const compatibility = useMemo(() => {
+    if (!minimumOs || !deviceIos) return "unknown";
+    const parse = (value: string) => value.split(".").map((part) => Number.parseInt(part, 10) || 0);
+    const device = parse(deviceIos);
+    const minimum = parse(minimumOs);
+    for (let index = 0; index < Math.max(device.length, minimum.length); index += 1) {
+      const left = device[index] || 0;
+      const right = minimum[index] || 0;
+      if (left > right) return "compatible";
+      if (left < right) return "incompatible";
+    }
+    return "compatible";
+  }, [deviceIos, minimumOs]);
 
   function choosePackage(selectedPath: string) {
     setPath(selectedPath);
@@ -68,7 +87,7 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
     setError("");
     onProgressClear();
     try {
-      const result = await engine<IpaInspection>(["inspect", effectivePath], undefined, { timeoutMs: 2 * 60_000 });
+      const result = await engine<IpaInspection>(["inspect", effectivePath], undefined, { timeoutMs: 2 * 60_000, validate: validateInspection });
       setInspection(result);
       setBundleId(String(result.bundle_id || result.bundleId || ""));
       setDisplayName(String(result.name || result.display_name || ""));
@@ -197,7 +216,7 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
             <button className="button secondary" type="button" disabled={!effectivePath || busy !== null} onClick={inspect}>
               <ScanSearch size={16} /> {busy === "inspect" ? "Inspecting…" : "Inspect"}
             </button>
-            <button className="button" type="button" disabled={!effectivePath || busy !== null} onClick={install}>
+            <button className="button" type="button" disabled={!effectivePath || busy !== null || encrypted || compatibility === "incompatible"} onClick={install}>
               <Play size={16} /> {busy === "install" ? "Installing…" : "Sign & install"}
             </button>
             {busy === "install" && installRequestId && (
@@ -261,12 +280,26 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
           </div>
           {inspection ? (
             <div className="metric-list">
+              {typeof inspection.icon === "string" && <img className="inspection-icon" src={inspection.icon} alt="" />}
               <div className="metric"><span className="metric-label">Name</span><span className="metric-value">{String(inspection.name || inspection.display_name || "—")}</span></div>
               <div className="metric"><span className="metric-label">Bundle ID</span><span className="metric-value">{String(inspection.bundle_id || inspection.bundleId || "—")}</span></div>
               <div className="metric"><span className="metric-label">Version</span><span className="metric-value">{String(inspection.version || "—")}</span></div>
               <div className="metric"><span className="metric-label">Minimum OS</span><span className="metric-value">{String(inspection.minimum_os || "—")}</span></div>
-              <div className="metric"><span className="metric-label">Encrypted</span><span className="metric-value">{inspection.encrypted ? "Yes — cannot sign" : "No"}</span></div>
-              <div className="metric"><span className="metric-label">Extensions</span><span className="metric-value">{Array.isArray(inspection.extensions) ? inspection.extensions.length : 0}</span></div>
+              <div className="metric"><span className="metric-label">FairPlay encryption</span><span className="metric-value">{encrypted ? "Present — cannot sign" : "Not detected"}</span></div>
+              <div className="metric"><span className="metric-label">Extensions</span><span className="metric-value">{extensionCount}</span></div>
+              <div className="metric"><span className="metric-label">Architectures</span><span className="metric-value">{Array.isArray(inspection.architectures) && inspection.architectures.length ? inspection.architectures.join(", ") : "—"}</span></div>
+              <div className="metric"><span className="metric-label">Estimated App IDs</span><span className="metric-value">{estimatedAppIds ?? "—"}</span></div>
+              <div className="metric"><span className="metric-label">Device fit</span><span className="metric-value">{compatibility === "compatible" ? "Compatible" : compatibility === "incompatible" ? `Requires iOS ${minimumOs}` : "Connect a device to check"}</span></div>
+              {(encrypted || compatibility === "incompatible" || (!removeExtensions && extensionCount > 0)) && (
+                <div className="notice" style={{ marginTop: 12 }}>
+                  <ShieldAlert size={18} />
+                  <div>
+                    {encrypted && <p>Encrypted App Store packages cannot be signed or installed. Use an open-source or otherwise unencrypted IPA you are entitled to install.</p>}
+                    {compatibility === "incompatible" && <p>This package requires iOS {minimumOs}; the connected device reports iOS {deviceIos}.</p>}
+                    {!removeExtensions && extensionCount > 0 && <p>Keeping {extensionCount} extension{extensionCount === 1 ? "" : "s"} may require {estimatedAppIds} App IDs. Free Apple IDs can register only about 10 new identifiers per rolling week.</p>}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <div className="empty-state">

@@ -74,3 +74,19 @@ def test_enumeration_failure_warns_rather_than_raising(fake_devices, monkeypatch
     check = doctor._check_devices()
     assert check["status"] == doctor.WARN
     assert "usbmuxd is not running" in check["detail"]
+
+
+def test_run_doctor_redacts_udids_by_default(monkeypatch):
+    monkeypatch.setattr(doctor, "_check_python", lambda: {"id": "python", "name": "Python runtime", "status": "ok", "detail": "Python"})
+    monkeypatch.setattr(doctor, "_check_pymobiledevice3", lambda: {"id": "pmd3", "name": "pymobiledevice3", "status": "ok", "detail": "v1"})
+    monkeypatch.setattr(doctor, "_check_amds", lambda: {"id": "service", "name": "service", "status": "ok", "detail": "running"})
+    monkeypatch.setattr(doctor, "_check_anisette", lambda: {"id": "anisette", "name": "anisette", "status": "ok", "detail": "ready"})
+    monkeypatch.setattr(doctor, "_check_bonjour", lambda: {"id": "bonjour", "name": "bonjour", "status": "warn", "detail": "optional"})
+    monkeypatch.setattr(doctor, "_check_devices", lambda: {"id": "devices", "name": "devices", "status": "ok", "detail": f"1 device: {UDID} (USB)"})
+
+    report = doctor.run_doctor()
+
+    detail = report["checks"][-1]["detail"]
+    assert UDID not in detail
+    assert "935c…44ae" in detail
+    assert report["redacted"] is True

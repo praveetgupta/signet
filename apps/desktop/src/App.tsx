@@ -159,7 +159,7 @@ export default function App() {
           </div>
         )}
         {page === "home" && <Home doctor={doctor} deviceInfo={deviceInfo} account={account} installs={installs} onNavigate={setPage} onRefresh={refresh} />}
-        {page === "sideload" && <Sideload progress={progress} onProgressClear={() => setProgress([])} />}
+        {page === "sideload" && <Sideload progress={progress} deviceInfo={deviceInfo} onProgressClear={() => setProgress([])} />}
         {page === "library" && <Library installs={installs} onChanged={refresh} />}
         {page === "account" && <Account status={account} accounts={accounts} overview={accountOverview} onChanged={refresh} />}
         {page === "diagnostics" && <Diagnostics doctor={doctor} appleSupport={appleSupport} onRun={refresh} />}

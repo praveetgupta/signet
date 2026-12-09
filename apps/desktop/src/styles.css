@@ -1034,6 +1034,23 @@ h1 {
 }
 
 
+
+.inspection-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  margin-bottom: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.notice p {
+  margin: 0 0 6px;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
 .certificate-list {
   display: grid;
   gap: 8px;

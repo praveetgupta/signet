@@ -9,6 +9,7 @@ export interface DoctorCheck {
 
 export interface DoctorReport {
   overall: CheckStatus;
+  redacted?: boolean;
   checks: DoctorCheck[];
 }
 
@@ -133,6 +134,10 @@ export interface IpaInspection {
   version?: string;
   minimum_os?: string;
   encrypted?: boolean;
+  has_sc_info?: boolean;
+  has_watch_app?: boolean;
+  architectures?: string[];
+  device_family?: number | number[];
   extensions?: string[];
   icon?: string;
   [key: string]: unknown;

@@ -3,6 +3,7 @@ import {
   createEngineRequestId,
   validateAppIcons,
   validateDoctorReport,
+  validateInspection,
   validateInstalls,
   validateRefreshSummary,
   validateSettings
@@ -56,4 +57,20 @@ describe("request identity", () => {
   it("creates unique cancellation ids", () => {
     expect(createEngineRequestId()).not.toBe(createEngineRequestId());
   });
+});
+
+
+it("accepts a truthful IPA inspection with an embedded PNG icon", () => {
+  expect(validateInspection({
+    bundle_id: "com.example.app",
+    display_name: "Example",
+    minimum_os: "16.0",
+    has_sc_info: false,
+    extensions: [],
+    icon: "data:image/png;base64,AAAA"
+  }).bundle_id).toBe("com.example.app");
+});
+
+it("rejects a non-image IPA icon payload", () => {
+  expect(() => validateInspection({ icon: "javascript:alert(1)" })).toThrow("invalid IPA icon");
 });
