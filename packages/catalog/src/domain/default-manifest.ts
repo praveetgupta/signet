@@ -95,7 +95,15 @@ export const DEFAULT_MANIFEST: Manifest = {
       kind: 'app',
       minimumIos: '11.0',
       channels: {
-        stable: { github: { repo: 'ish-app/ish', asset: 'iSH.ipa' } }
+        stable: {
+          github: {
+            repo: 'ish-app/ish',
+            tag: 'builds/494',
+            asset: 'iSH.ipa'
+          },
+          sha256:
+            '74b22a209340c5dc6e94975d8c07e4814ae2299dfe0b62cfa22640090d80f36c'
+        }
       }
     },
     {

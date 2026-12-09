@@ -200,6 +200,25 @@ describe('release resolution', () => {
     expect(release).toMatchObject({ from: 'mirror', sha256: ipaSha })
   })
 
+  it('uses the catalog checksum for a pinned release whose asset has no GitHub digest', async () => {
+    const http = fakeHttp({
+      'ish-app/ish/releases/tags/builds%2F494': () =>
+        respond(200, githubRelease('iSH.ipa'))
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    const release = await catalog.resolve('ish', 'stable')
+
+    expect(release).toMatchObject({
+      version: '0.7.0',
+      fileName: 'iSH.ipa',
+      sha256: '74b22a209340c5dc6e94975d8c07e4814ae2299dfe0b62cfa22640090d80f36c'
+    })
+  })
+
   it('falls back to a mirror when the source repository has gone', async () => {
     const http = fakeHttp({
       'LiveContainerMirror/LiveContainer/releases/latest': () =>

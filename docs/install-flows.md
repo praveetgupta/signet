@@ -38,7 +38,7 @@ Installs one or more IPAs, from the catalog, from files or from links (an app so
 
 The signing certificate goes only into an app Signet has a reason to trust:
 
-- a catalog release whose download matched its published SHA-256;
+- a catalog release whose download matched the SHA-256 published by GitHub or curated in Signet's catalog;
 - a file you picked, only after you agree. If the IPA really contains SideStore (checked from its bundles, never from the bundle ID alone), Signet asks before sharing the certificate and its private key. If you decline, the app is installed without it.
 
 ### Installed apps and Refresh

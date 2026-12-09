@@ -143,28 +143,23 @@ const noReleaseError = (
   app: CatalogApp,
   channel: Channel,
   skipped: readonly Skip[]
-): SignetError =>
-  new SignetError(
-    skipped.some((skip) => skip.reason === 'rate-limited')
-      ? ErrorCode.GithubRateLimited
-      : skipped.some((skip) => skip.reason === 'no-checksum')
-        ? ErrorCode.ChecksumMissing
-        : ErrorCode.ReleaseSourceGone,
-    {
-      message: `no usable source for ${app.name} (${channel})`,
-      data: {
-        appId: app.id,
-        channel,
-        skipped,
-        ...(skipped.find((skip) => skip.reason === 'rate-limited')
-          ? {
-              repo: skipped.find((skip) => skip.reason === 'rate-limited')
-                ?.source
-            }
-          : {})
-      }
+): SignetError => {
+  const rateLimited = skipped.find((skip) => skip.reason === 'rate-limited')
+  let code = ErrorCode.ReleaseSourceGone
+  if (rateLimited) code = ErrorCode.GithubRateLimited
+  else if (skipped.some((skip) => skip.reason === 'no-checksum'))
+    code = ErrorCode.ChecksumMissing
+
+  return new SignetError(code, {
+    message: `no usable source for ${app.name} (${channel})`,
+    data: {
+      appId: app.id,
+      channel,
+      skipped,
+      ...(rateLimited ? { repo: rateLimited.source } : {})
     }
-  )
+  })
+}
 
 export const resolveRelease = async (
   deps: CatalogDeps,
