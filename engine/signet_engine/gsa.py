@@ -50,7 +50,7 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from requests.adapters import HTTPAdapter
 
-from . import anisette, paths, tls
+from . import anisette, paths, securestore, tls
 from .errors import EngineError
 
 # Configure the SRP library for Apple's variant (SHA-256, 2048-bit group,
@@ -106,6 +106,63 @@ _PLIST_PROLOG = (
 
 class GsaError(EngineError):
     """Raised when Apple returns an authentication error."""
+
+
+_SECRET_ACCOUNT_FIELDS = ("adsid", "GsIdmsToken", "auth_token", "auth_token_expiry")
+
+
+def _write_account_data(email: str, data: dict[str, Any]) -> None:
+    """Persist account state, moving session tokens into the OS store when usable.
+
+    Linux systems without an unlocked Secret Service, minimal Windows containers,
+    and CI all can lack a credential backend. Those systems keep the existing
+    owner-only file format rather than failing sign-in; doctor reports that state
+    honestly instead of pretending the tokens are in a keychain.
+    """
+    public = {
+        key: value
+        for key, value in data.items()
+        if key not in _SECRET_ACCOUNT_FIELDS and key != "secret_store" and value is not None
+    }
+    secret = {key: value for key, value in data.items() if key in _SECRET_ACCOUNT_FIELDS and value is not None}
+    if secret and securestore.available():
+        try:
+            securestore.write_account_session(email, secret)
+            public["secret_store"] = "os-keychain"
+        except Exception:
+            public.pop("secret_store", None)
+            public.update(secret)
+    else:
+        public.pop("secret_store", None)
+        public.update(secret)
+    paths.account_file(email).write_text(json.dumps(public), encoding="utf-8")
+
+
+def _read_account_file(email: str) -> dict[str, Any]:
+    """Read account state, migrating plaintext tokens into the OS store opportunistically."""
+    path = paths.account_file(email)
+    if not path.exists():
+        raise GsaError(f"{email} is not signed in.")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("secret_store") == "os-keychain":
+        secret = securestore.read_account_session(email)
+        if secret is None:
+            raise GsaError(
+                f"{email}'s session is not available in this computer's credential store; sign in again."
+            )
+        public = {key: value for key, value in data.items() if key != "secret_store"}
+        return {**public, **secret}
+
+    if securestore.available() and any(key in data for key in _SECRET_ACCOUNT_FIELDS):
+        try:
+            merged = dict(data)
+            _write_account_data(email, merged)
+            return merged
+        except Exception:
+            # A locked or transiently failing keychain must not sign the user out or
+            # destroy the readable session. Keep using the legacy copy until a save.
+            return data
+    return data
 
 
 # --------------------------------------------------------------------------- #
@@ -844,29 +901,24 @@ def _save_account(email: str, spd: dict[str, Any], app_token: dict[str, Any]) ->
         except ValueError:
             existing = {}
 
-    path.write_text(
-        json.dumps(
-            {
-                # team_id is learned later, by provisioning; carry it across a
-                # re-login so refreshing an app can still find its account.
-                **{k: v for k, v in existing.items() if k == "team_id"},
-                "email": email,
-                "adsid": spd.get("adsid"),
-                "GsIdmsToken": spd.get("GsIdmsToken"),
-                "auth_token": app_token.get("token"),
-                "auth_token_expiry": app_token.get("expiry"),
-            }
-        ),
-        encoding="utf-8",
+    _write_account_data(
+        email,
+        {
+            # team_id is learned later, by provisioning; carry it across a
+            # re-login so refreshing an app can still find its account.
+            **{k: v for k, v in existing.items() if k == "team_id"},
+            "email": email,
+            "adsid": spd.get("adsid"),
+            "GsIdmsToken": spd.get("GsIdmsToken"),
+            "auth_token": app_token.get("token"),
+            "auth_token_expiry": app_token.get("expiry"),
+        },
     )
     _set_active(email)
 
 
 def _read_account(email: str) -> dict[str, Any]:
-    path = paths.account_file(email)
-    if not path.exists():
-        raise GsaError(f"{email} is not signed in.")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _read_account_file(email)
 
 
 def list_accounts() -> list[dict[str, Any]]:
@@ -874,15 +926,14 @@ def list_accounts() -> list[dict[str, Any]]:
     accounts = []
     for path in paths.accounts_dir().glob("*.json"):
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            data = _read_account_file(json.loads(path.read_text(encoding="utf-8")).get("email") or "")
+        except (OSError, ValueError, GsaError):
             continue
         if not data.get("email"):
             continue
         accounts.append(
             {
                 "email": data["email"],
-                "adsid": data.get("adsid"),
                 "team_id": data.get("team_id"),
                 "has_auth_token": bool(data.get("auth_token")),
                 "signed_in_at": path.stat().st_mtime,
@@ -924,13 +975,21 @@ def remember_team(email: str, team_id: str) -> None:
     if not path.exists():
         return
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        raw = json.loads(path.read_text(encoding="utf-8"))
     except ValueError:
         return
-    if data.get("team_id") == team_id:
+    if raw.get("team_id") == team_id:
+        return
+    if raw.get("secret_store") == "os-keychain":
+        raw["team_id"] = team_id
+        path.write_text(json.dumps(raw), encoding="utf-8")
+        return
+    try:
+        data = _read_account_file(email)
+    except GsaError:
         return
     data["team_id"] = team_id
-    path.write_text(json.dumps(data), encoding="utf-8")
+    _write_account_data(email, data)
 
 
 def account_for_team(team_id: str) -> str | None:
@@ -1070,7 +1129,6 @@ def status() -> dict[str, Any]:
     return {
         "authenticated": True,
         "email": data.get("email"),
-        "adsid": data.get("adsid"),
         "team_id": data.get("team_id"),
         "has_idms_token": bool(data.get("GsIdmsToken")),
         "has_auth_token": bool(data.get("auth_token")),
@@ -1086,6 +1144,7 @@ def logout(email: str | None = None) -> dict[str, Any]:
     if email is None:
         removed = [a["email"] for a in list_accounts()]
         for address in removed:
+            securestore.delete_account_session(address)
             paths.account_file(address).unlink(missing_ok=True)
         paths.active_account_file().unlink(missing_ok=True)
         return {"status": "signed_out", "removed": removed}
@@ -1093,6 +1152,7 @@ def logout(email: str | None = None) -> dict[str, Any]:
     path = paths.account_file(email)
     if not path.exists():
         raise GsaError(f"{email} is not signed in.")
+    securestore.delete_account_session(email)
     path.unlink()
     if _active_email() is None:
         paths.active_account_file().unlink(missing_ok=True)

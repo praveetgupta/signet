@@ -21,6 +21,11 @@ a = Analysis(
         "pymobiledevice3.services.installation_proxy",
         "pymobiledevice3.services.afc",
         "pymobiledevice3.services.springboard",
+        # keyring discovers platform backends dynamically; frozen builds must carry them explicitly.
+        "keyring.backends.SecretService",
+        "keyring.backends.Windows",
+        "keyring.backends.libsecret",
+        "keyring.backends.macOS",
     ],
     hookspath=[],
     hooksconfig={},

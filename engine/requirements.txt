@@ -24,3 +24,7 @@ certifi>=2024.1.1
 # Decompress zstd-compressed .deb tweak packages (data.tar.zst). .lzma/.gz/.xz/.bz2
 # are handled by the standard library; zstd needs this.
 zstandard>=0.22
+
+# OS credential store for Apple session tokens (macOS Keychain, Windows Credential
+# Manager, Linux Secret Service). Falls back to owner-only files when unavailable.
+keyring>=25

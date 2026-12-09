@@ -317,6 +317,29 @@ def _redact_sensitive_text(text: str) -> str:
     return hex_serial.sub(lambda match: _mask_identifier(match.group(1)), dashed.sub(lambda match: _mask_identifier(match.group(1)), text))
 
 
+def _check_securestore() -> Check:
+    """Whether account tokens can live in the OS credential store."""
+    from . import securestore
+
+    if securestore.available():
+        return {
+            "id": "secure_storage",
+            "name": "OS credential store",
+            "status": OK,
+            "detail": f"Apple session tokens use {securestore.backend_name()}.",
+        }
+    detail = (
+        "No unlocked OS credential store is available; Signet falls back to owner-only local files. "
+        "On macOS this is unexpected; on Linux install/unlock a Secret Service keyring."
+    )
+    return {
+        "id": "secure_storage",
+        "name": "OS credential store",
+        "status": WARN,
+        "detail": detail,
+    }
+
+
 def redacted_report(report: dict[str, Any]) -> dict[str, Any]:
     redacted = {**report, "checks": [], "redacted": True}
     for check in report.get("checks", []):
@@ -335,6 +358,7 @@ def run_doctor() -> dict[str, Any]:
         _check_amds(),
         _check_anisette(),
         _check_bonjour(),
+        _check_securestore(),
         _check_devices(),
     ]
     has_fail = any(c["status"] == FAIL for c in checks)
