@@ -145,7 +145,7 @@ const noReleaseError = (
   skipped: readonly Skip[]
 ): SignetError => {
   const rateLimited = skipped.find((skip) => skip.reason === 'rate-limited')
-  let code = ErrorCode.ReleaseSourceGone
+  let code: ErrorCode = ErrorCode.ReleaseSourceGone
   if (rateLimited) code = ErrorCode.GithubRateLimited
   else if (skipped.some((skip) => skip.reason === 'no-checksum'))
     code = ErrorCode.ChecksumMissing
