@@ -526,6 +526,7 @@ def run_sideload(
         "status": "installed",
         "bundle_id": target_bundle_id,
         "name": app_name,
+        "version": info.get("version"),
         "icon": info.get("icon"),
         "udid": udid,
         "team_id": bundle.get("team_id"),

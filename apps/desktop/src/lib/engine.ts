@@ -45,6 +45,15 @@ function mockResponse(args: string[]): unknown {
     ];
   }
   if (command === "device-info") {
+    const udidIndex = args.indexOf("--udid");
+    if (udidIndex >= 0 && args[udidIndex + 1] === "00008110-000AA11BB22CC33D") {
+      return {
+        DeviceName: "Avery’s iPad",
+        ProductType: "iPad14,1",
+        ProductVersion: "26.5.1",
+        UniqueDeviceID: "00008110-000AA11BB22CC33D"
+      };
+    }
     return {
       DeviceName: "Avery’s iPhone",
       ProductType: "iPhone17,2",

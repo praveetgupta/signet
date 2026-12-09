@@ -152,7 +152,7 @@ def sideload_harness(tmp_path, monkeypatch):
 
     signer = _StubSign()
     monkeypatch.setattr(sideload, "resolve_udid", lambda _udid: "UDID")
-    monkeypatch.setattr(sideload.ipa_module, "inspect", lambda _p: {"bundle_id": "com.example.app", "display_name": "Example"})
+    monkeypatch.setattr(sideload.ipa_module, "inspect", lambda _p: {"bundle_id": "com.example.app", "display_name": "Example", "version": "1.2.3"})
     monkeypatch.setattr(sideload.provision, "team_scoped_bundle_id", lambda b: f"{b}.TEAM")
     # A signing profile resolves its app groups before provisioning, so any test whose
     # bundle id is recognised (EscapeOS) reaches this even with provisioning stubbed.
@@ -233,6 +233,7 @@ def test_signed_ipa_is_deleted_after_a_successful_install(sideload_harness):
 
     result = run(install)
     assert result["status"] == "installed"
+    assert result["version"] == "1.2.3"
     assert seen["existed_during_install"], "install must still be able to read it"
     assert not signer.output.exists(), "the signed IPA should not survive the install"
     assert result["signed_ipa"] is None, "nothing was kept, so there is no path to report"
