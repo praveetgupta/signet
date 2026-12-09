@@ -27,15 +27,16 @@ const assetFor = (release, suffix) =>
 
 const macKey = async () => {
   try {
-    const data = await navigator.userAgentData?.getHighEntropyValues?.([
+    if (!navigator.userAgentData?.getHighEntropyValues) return null
+    const data = await navigator.userAgentData.getHighEntropyValues([
       'architecture'
     ])
-    return data?.architecture === 'x86' ? 'macIntel' : 'macArm'
+    if (data?.architecture === 'x86') return 'macIntel'
+    if (data?.architecture === 'arm') return 'macArm'
   } catch {
-    // Safari does not expose the architecture. Apple silicon is the safer default for a current Mac,
-    // and the Intel card stays directly beside it.
-    return 'macArm'
+    // Safari does not expose the architecture; leave macOS visitors with the two explicit choices.
   }
+  return null
 }
 
 const platformKey = async () => {
