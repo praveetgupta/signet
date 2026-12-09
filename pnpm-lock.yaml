@@ -207,6 +207,9 @@ importers:
       vitest:
         specifier: 5.0.5
         version: 5.0.5(@types/node@22.20.5)(@vitest/browser-playwright@5.0.5)(@vitest/coverage-v8@5.0.5)(@vitest/ui@5.0.5)(happy-dom@21.0.4)(vite@8.3.4(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
 
   apps/desktop:
     devDependencies:
@@ -291,21 +294,18 @@ importers:
 
   packages/catalog:
     dependencies:
-      '@signet/kernel':
-        specifier: workspace:*
-        version: link:../kernel
       '@noble/hashes':
         specifier: 2.4.0
         version: 2.4.0
+      '@signet/kernel':
+        specifier: workspace:*
+        version: link:../kernel
       zod:
         specifier: 4.6.6
         version: 4.6.6
 
   packages/device:
     dependencies:
-      '@signet/kernel':
-        specifier: workspace:*
-        version: link:../kernel
       '@noble/ciphers':
         specifier: 2.4.0
         version: 2.4.0
@@ -315,6 +315,9 @@ importers:
       '@noble/hashes':
         specifier: 2.4.0
         version: 2.4.0
+      '@signet/kernel':
+        specifier: workspace:*
+        version: link:../kernel
       asn1js:
         specifier: 3.0.10
         version: 3.0.10
@@ -362,12 +365,12 @@ importers:
 
   packages/signer:
     dependencies:
-      '@signet/kernel':
-        specifier: workspace:*
-        version: link:../kernel
       '@noble/hashes':
         specifier: 2.4.0
         version: 2.4.0
+      '@signet/kernel':
+        specifier: workspace:*
+        version: link:../kernel
       '@zip.js/zip.js':
         specifier: 2.23.0
         version: 2.23.0
@@ -398,18 +401,18 @@ importers:
       '@internationalized/date':
         specifier: 3.12.4
         version: 3.12.4
-      '@signet/kernel':
-        specifier: workspace:*
-        version: link:../kernel
-      '@signet/rpc':
-        specifier: workspace:*
-        version: link:../rpc
       '@react-aria/ssr':
         specifier: 3.10.1
         version: 3.10.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@react-aria/utils':
         specifier: 3.34.1
         version: 3.34.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@signet/kernel':
+        specifier: workspace:*
+        version: link:../kernel
+      '@signet/rpc':
+        specifier: workspace:*
+        version: link:../rpc
       '@tanstack/react-query':
         specifier: 5.104.2
         version: 5.104.2(react@19.3.0)

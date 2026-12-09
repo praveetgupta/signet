@@ -33,7 +33,7 @@ Signet is not affiliated with Apple. It signs apps with the user's own Apple ID 
 
 ## Important license and attribution
 
-Signet is derived from IPAForge, originally created by Dan Motpan and contributors. See [NOTICE](NOTICE). Because IPAForge is AGPL-3.0-or-later, Signet is also distributed under [AGPL-3.0-or-later](LICENSE).
+Signet is derived from IPAForge, originally created by Dan Motpan and contributors. See [NOTICE](NOTICE). Because IPAForge is AGPL-3.0-or-later, Signet is also distributed under [AGPL-3.0-or-later](LICENSE). Third-party runtime package notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and are audited in CI.
 
 This means Signet can be sold or distributed commercially, but it cannot be made proprietary: recipients and network users must receive the corresponding source under the same license, and others may legally inspect, modify, redistribute, or fork it. A sustainable paid model therefore has to sell trusted signed builds, convenience, updates, support, hosting, or services — not secrecy.
 

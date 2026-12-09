@@ -64,3 +64,47 @@ export type LocaleReport = {
 }
 
 export type Messages = ReadonlyMap<string, unknown>
+
+export type LockDependency = {
+  readonly version: string
+}
+
+export type LockImporter = {
+  readonly dependencies?: Record<string, LockDependency>
+  readonly devDependencies?: Record<string, LockDependency>
+}
+
+export type LockSnapshot = {
+  readonly dependencies?: Record<string, string>
+  readonly optionalDependencies?: Record<string, string>
+}
+
+export type Lockfile = {
+  readonly importers: Record<string, LockImporter>
+  readonly snapshots: Record<string, LockSnapshot>
+}
+
+export type LicensePackageInfo = {
+  readonly name: string
+  readonly version: string
+  readonly license: string
+  readonly author: string | undefined
+  readonly path: string
+}
+
+export type InstalledPackage = {
+  readonly data: Record<string, unknown>
+  readonly path: string
+}
+
+export type NoticeEntry = LicensePackageInfo & {
+  readonly licenseTexts: readonly string[]
+  readonly fallback: boolean
+}
+
+export type LicenseAudit = {
+  readonly notices: string
+  readonly packages: readonly LicensePackageInfo[]
+  readonly disallowed: readonly LicensePackageInfo[]
+  readonly missing: readonly string[]
+}

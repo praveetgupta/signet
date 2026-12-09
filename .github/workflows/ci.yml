@@ -32,6 +32,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:boundaries
       - run: pnpm check:locales
+      - run: pnpm check:licenses
       - run: pnpm test
         env:
           # verbose engine logs when a run is re-run with debug logging enabled

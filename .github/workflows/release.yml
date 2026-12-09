@@ -137,6 +137,8 @@ jobs:
           path: dist
           pattern: installers-*
           merge-multiple: true
+      # The notices are also inside every installer; publishing them separately makes them inspectable and signed.
+      - run: cp THIRD_PARTY_NOTICES.md dist/
       - name: Checksums
         working-directory: dist
         run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt

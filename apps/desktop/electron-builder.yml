@@ -12,6 +12,10 @@ directories:
 files:
   - out/**
   - package.json
+extraResources:
+  # Third-party notices ship beside the executable on every platform.
+  - from: ../../THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
 asar: true
 npmRebuild: false
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
