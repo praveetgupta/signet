@@ -132,6 +132,8 @@ export type FakeDevice = {
   readonly refusedServices: Set<string>
   /** Services lockdown's StartService never answers, as from a device that stays silent on them. */
   readonly silentServices: Set<string>
+  /** A device (or someone answering for it) that answers StartSession with EnableSessionSSL false. */
+  plainSession: boolean
   /** Every tunnel opened, in order. */
   readonly tunnels: FakeTunnel[]
   /** How the next tunnels behave (TCP peer, refused check-ins…). */
@@ -241,6 +243,7 @@ export const createFakeDevice = async (
     supportsRemotePairing(parseVersion(options.productVersion ?? '18.2')),
   refusedServices: new Set(),
   silentServices: new Set(),
+  plainSession: false,
   tunnels: [],
   tunnelOptions: {}
 })
@@ -389,7 +392,7 @@ const startSession: LockdownHandler = async ({
     return fail('InvalidHostID')
   await answer([
     ['SessionID', 'SESSION-1'],
-    ['EnableSessionSSL', true]
+    ['EnableSessionSSL', !device.plainSession]
   ])
 }
 

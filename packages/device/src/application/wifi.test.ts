@@ -129,6 +129,27 @@ describe('Wi-Fi without usbmuxd', () => {
     await handle.close()
   })
 
+  it('refuses a session on the network when the device answers that TLS is not wanted', async () => {
+    const rig = await createRig()
+    await openAndClose(rig)
+    moveToWifi(rig)
+    rig.device.plainSession = true
+
+    expect(await codeOf(rig.manager.open(rig.device.udid))).toBe(
+      ErrorCode.DeviceProtocolError
+    )
+    expect(rig.fake.requests).not.toContain('lockdown:StartService')
+  })
+
+  it('still takes a plain session over the cable', async () => {
+    const rig = await createRig()
+    rig.device.plainSession = true
+
+    const handle = await rig.manager.open(rig.device.udid)
+    expect(handle.device.connectionType).not.toBe('network')
+    await handle.close()
+  })
+
   it("matches a device by its authTag when its advert's MAC is a private one", async () => {
     const rig = await createRig()
     await rig.secrets.set(
