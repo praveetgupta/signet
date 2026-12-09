@@ -100,6 +100,17 @@ export interface PairingStatus {
 }
 
 
+export interface UpdateCheck {
+  checked: boolean;
+  current: string;
+  latest?: string | null;
+  update_available: boolean;
+  url: string;
+  name?: string;
+  published_at?: string;
+  detail: string;
+}
+
 export interface SignedStatus {
   directory: string;
   count: number;

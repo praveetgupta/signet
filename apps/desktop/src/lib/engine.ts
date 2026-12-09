@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountOverview, AccountStatus, AutoRefreshStatus, AccountsState, SignedStatus, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord } from "./types";
+import type { AccountOverview, AccountStatus, AutoRefreshStatus, AccountsState, SignedStatus, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord, UpdateCheck } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -234,6 +234,15 @@ export function validateInspection(value: unknown): IpaInspection {
 
 
 
+
+
+export function validateUpdateCheck(value: unknown): UpdateCheck {
+  const result = requireRecord(value, "update check");
+  if (typeof result.detail !== "string" || typeof result.url !== "string" || typeof result.update_available !== "boolean") {
+    throw new Error("Signet engine returned an invalid update check.");
+  }
+  return result as unknown as UpdateCheck;
+}
 
 export function validateSignedStatus(value: unknown): SignedStatus {
   const report = requireRecord(value, "signed package report");

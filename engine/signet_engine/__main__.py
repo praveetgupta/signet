@@ -39,6 +39,7 @@ from . import (
     sideload,
     settings as settings_store,
     signing,
+    updates,
     tweak,
 )
 from .errors import EngineError
@@ -995,6 +996,21 @@ def _cmd_login(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_update_check(args: argparse.Namespace) -> int:
+    try:
+        result = updates.check_for_update()
+    except Exception as exc:
+        return _fail(args, exc)
+    if args.json:
+        _emit(args, result)
+    else:
+        print(result["detail"])
+        if result.get("latest"):
+            print(f"  current {result['current']} · latest {result['latest']}")
+        print(f"  {result['url']}")
+    return 0
+
+
 def _cmd_version(args: argparse.Namespace) -> int:
     if args.json:
         _emit(args, {"version": __version__})
@@ -1309,6 +1325,7 @@ _HANDLERS = {
     "install": _cmd_install,
     "uninstall": _cmd_uninstall,
     "version": _cmd_version,
+    "update-check": _cmd_update_check,
     "resolve-tweak": _cmd_resolve_tweak,
     "serve": _cmd_serve,
 }
@@ -1375,6 +1392,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("devices", parents=[common], help="list connected iOS devices")
     sub.add_parser("device-info", parents=[common, target], help="show details for one device")
     sub.add_parser("version", parents=[common], help="print the engine version")
+    sub.add_parser("update-check", parents=[common], help="check GitHub for a newer public Signet release")
     sub.add_parser("serve", parents=[common], help="run a persistent engine server (JSON over stdio)")
 
     resolve_tweak_parser = sub.add_parser(

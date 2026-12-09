@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
-import { engine, validateAutoRefreshStatus, validateSettings, validateSignedStatus } from "../lib/engine";
-import type { AutoRefreshStatus, SignedStatus, SignetSettings } from "../lib/types";
+import { engine, validateAutoRefreshStatus, validateSettings, validateSignedStatus, validateUpdateCheck } from "../lib/engine";
+import type { AutoRefreshStatus, SignedStatus, SignetSettings, UpdateCheck } from "../lib/types";
 
 const labels: Array<{
   key: keyof SignetSettings;
@@ -43,6 +43,8 @@ export function Settings() {
   const [backgroundBusy, setBackgroundBusy] = useState(false);
   const [signedStorage, setSignedStorage] = useState<SignedStatus>();
   const [signedBusy, setSignedBusy] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<UpdateCheck>();
+  const [updateBusy, setUpdateBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
@@ -103,6 +105,24 @@ export function Settings() {
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
       setBackgroundBusy(false);
+    }
+  }
+
+  async function checkForUpdates() {
+    setUpdateBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const result = await engine<UpdateCheck>(["update-check"], undefined, {
+        timeoutMs: 30_000,
+        validate: validateUpdateCheck
+      });
+      setUpdateInfo(result);
+      if (!result.update_available) setNotice(result.detail);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setUpdateBusy(false);
     }
   }
 
@@ -212,6 +232,24 @@ export function Settings() {
           </div>
         </section>
       </div>
+
+      <section className="card pad" style={{ marginTop: 18 }}>
+        <div className="card-title">
+          <div>
+            <h2>Updates</h2>
+            <p>Manual by design. Checking contacts GitHub once and does not download or install anything.</p>
+          </div>
+        </div>
+        <div className="header-actions">
+          <button className="button secondary" type="button" disabled={updateBusy} onClick={() => void checkForUpdates()}>
+            {updateBusy ? "Checking…" : "Check for updates"}
+          </button>
+          {updateInfo?.update_available && updateInfo.url && (
+            <a className="button" href={updateInfo.url} target="_blank" rel="noreferrer">Download Signet {updateInfo.latest}</a>
+          )}
+        </div>
+        {updateInfo && <p className="quota-note">{updateInfo.detail} Current version {updateInfo.current}{updateInfo.latest ? ` · latest ${updateInfo.latest}` : ""}.</p>}
+      </section>
 
       <section className="card pad" style={{ marginTop: 18 }}>
         <div className="card-title"><h2>Security commitment</h2></div>
