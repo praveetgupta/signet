@@ -13,8 +13,10 @@ export const StepHeader = ({ titleKey, leadKey }: StepHeaderProps) => {
 
   return (
     <div className="flex flex-col gap-2">
-      <h1 className="text-balance font-semibold text-2xl">{t(titleKey)}</h1>
-      <p className="max-w-prose text-muted">{t(leadKey)}</p>
+      <h1 className="text-balance font-semibold text-4xl tracking-[-0.045em]">
+        {t(titleKey)}
+      </h1>
+      <p className="max-w-3xl text-lg text-muted">{t(leadKey)}</p>
     </div>
   )
 }

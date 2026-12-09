@@ -1,14 +1,30 @@
 import { join } from 'node:path'
 
-import { app, BrowserWindow, type WebContents } from 'electron'
+import { app, BrowserWindow, screen, type WebContents } from 'electron'
 
 import type { Logger } from '@signet/kernel'
 
-const WINDOW_WIDTH = 1200
-const WINDOW_HEIGHT = 800
+const WINDOW_MAX_WIDTH = 1440
+const WINDOW_MAX_HEIGHT = 960
 const WINDOW_MIN_WIDTH = 900
 const WINDOW_MIN_HEIGHT = 600
 const WINDOW_TITLE = 'Signet'
+
+/** A roomy default that still fits smaller laptop displays. */
+const initialWindowSize = () => {
+  const workArea = screen.getPrimaryDisplay().workAreaSize
+
+  return {
+    width: Math.min(
+      WINDOW_MAX_WIDTH,
+      Math.max(WINDOW_MIN_WIDTH, Math.floor(workArea.width * 0.82))
+    ),
+    height: Math.min(
+      WINDOW_MAX_HEIGHT,
+      Math.max(WINDOW_MIN_HEIGHT, Math.floor(workArea.height * 0.84))
+    )
+  }
+}
 
 /** Built by electron-vite next to `out/main`: the CommonJS preload and the renderer's index.html. */
 const PRELOAD_PATH = join(import.meta.dirname, '../preload/index.cjs')
@@ -34,9 +50,10 @@ export const createMainWindow = async (
   logger: Logger,
   connect: (contents: WebContents) => void
 ): Promise<BrowserWindow> => {
+  const initialSize = initialWindowSize()
   const window = new BrowserWindow({
-    width: WINDOW_WIDTH,
-    height: WINDOW_HEIGHT,
+    width: initialSize.width,
+    height: initialSize.height,
     minWidth: WINDOW_MIN_WIDTH,
     minHeight: WINDOW_MIN_HEIGHT,
     title: WINDOW_TITLE,

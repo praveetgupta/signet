@@ -14,9 +14,9 @@ export const SetupGuide = () => {
       <main
         id={MAIN_CONTENT_ID}
         tabIndex={-1}
-        className="min-w-0 flex-1 overflow-y-auto p-6 outline-none"
+        className="min-w-0 flex-1 overflow-y-auto p-6 outline-none lg:p-10"
       >
-        <div className="mx-auto flex max-w-3xl flex-col gap-5">
+        <div className="mx-auto flex w-full max-w-[980px] flex-col gap-6">
           <Page />
         </div>
       </main>
