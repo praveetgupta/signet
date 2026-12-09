@@ -2,6 +2,8 @@ import { Button } from '@heroui/react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { StickyActions } from '@ui/components/sticky-actions.tsx'
+
 type GuideNavProps = {
   onBack?: (() => void) | undefined
   onSkip?: (() => void) | undefined
@@ -27,7 +29,7 @@ export const GuideNav = ({
   const { t } = useTranslation()
 
   return (
-    <div className="flex flex-wrap items-center gap-2 pt-2">
+    <StickyActions>
       {onBack ? (
         <Button variant="ghost" onPress={onBack}>
           {t('guide.back')}
@@ -43,6 +45,6 @@ export const GuideNav = ({
       <Button onPress={onNext} isDisabled={isNextDisabled}>
         {nextLabel}
       </Button>
-    </div>
+    </StickyActions>
   )
 }

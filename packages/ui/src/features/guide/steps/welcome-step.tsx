@@ -3,6 +3,7 @@ import { LockKeyhole, Smartphone, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { AppLogo } from '@ui/components/shell/app-logo.tsx'
+import { StickyActions } from '@ui/components/sticky-actions.tsx'
 import { StepHeader } from '@ui/features/guide/components/step-header.tsx'
 import { useGuideStep } from '@ui/features/guide/hooks/use-guide-step.ts'
 import { LanguageSettings } from '@ui/features/settings/components/language-settings.tsx'
@@ -51,13 +52,13 @@ export const WelcomeStep = () => {
           </div>
         </Card.Content>
       </Card>
-      <div className="flex flex-wrap items-center gap-2 pt-2">
+      <StickyActions>
         <Button variant="ghost" onPress={onFinish}>
           {t('guide.welcome.skipGuide')}
         </Button>
         <span className="flex-1" />
         <Button onPress={onContinue}>{t('guide.welcome.start')}</Button>
-      </div>
+      </StickyActions>
     </>
   )
 }

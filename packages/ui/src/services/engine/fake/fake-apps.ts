@@ -59,7 +59,9 @@ export const fakeAppFor = (source: FakeAppSource): FakeApp => {
       throw new SignetError(ErrorCode.ReleaseSourceGone, {
         data: { appId: source.appId }
       })
-    return app
+    return source.channel === 'nightly'
+      ? { ...app, version: 'nightly-20261018' }
+      : app
   }
   const { name } = source.file
   if (name.includes('NotAnApp'))

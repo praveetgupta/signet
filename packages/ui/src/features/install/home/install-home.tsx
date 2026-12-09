@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 
 import { PageHeader } from '@ui/components/page-header.tsx'
 import { RunElsewhereNotice } from '@ui/components/run-elsewhere-notice.tsx'
+import { StickyActions } from '@ui/components/sticky-actions.tsx'
 import { ChecklistNotice } from '@ui/features/devices/checklist/components/checklist-notice.tsx'
 import { BlockedNotice } from '@ui/features/install/home/components/blocked-notice.tsx'
 import { ChannelChoice } from '@ui/features/install/home/components/channel-choice.tsx'
@@ -44,7 +45,7 @@ export const InstallHome = () => {
         isWaiting={!choice.canPlan}
         app={choice.app}
       />
-      <div className="flex flex-wrap items-center gap-3">
+      <StickyActions>
         <Button size="lg" isDisabled={!choice.canInstall} onPress={onInstall}>
           <Download aria-hidden="true" className="size-4" />
           {t('install.home.install', { app: choice.app })}
@@ -52,7 +53,7 @@ export const InstallHome = () => {
         <span className="text-muted text-sm">
           {t(choice.readiness.reasonKey)}
         </span>
-      </div>
+      </StickyActions>
     </div>
   )
 }

@@ -229,6 +229,21 @@ describe('SideStore links', () => {
     expect(
       await within(details).findByText(t('preload.detail.inList'))
     ).toBeDefined()
+    await user.click(
+      within(details).getByRole('button', { name: t('preload.detail.close') })
+    )
+
+    const list = await screen.findByRole('list', {
+      name: t('preload.list.title')
+    })
+    expect(await within(list).findByText('nightly-20261018')).toBeDefined()
+    expect(
+      within(list).getByText(
+        t('preload.row.fromCatalog', {
+          channel: t('install.channel.nightly')
+        })
+      )
+    ).toBeDefined()
   })
 
   it('says when GitHub is limiting catalog release lookups', async () => {

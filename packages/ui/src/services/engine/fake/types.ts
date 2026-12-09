@@ -142,7 +142,11 @@ export type FakeApp = {
 
 /** An app source as the fake Engine gets it: a catalog app, or a file the rpc server already opened. */
 export type FakeAppSource =
-  | { readonly kind: 'catalog'; readonly appId: string }
+  | {
+      readonly kind: 'catalog'
+      readonly appId: string
+      readonly channel?: 'stable' | 'nightly' | undefined
+    }
   | { readonly kind: 'file'; readonly file: { readonly name: string } }
   | { readonly kind: 'installed'; readonly file: { readonly name: string } }
 
