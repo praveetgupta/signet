@@ -89,6 +89,26 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'ish',
+      name: 'iSH',
+      bundleId: 'app.ish.iSH',
+      kind: 'app',
+      minimumIos: '11.0',
+      channels: {
+        stable: { github: { repo: 'ish-app/ish', asset: 'iSH.ipa' } }
+      }
+    },
+    {
+      id: 'utm',
+      name: 'UTM',
+      bundleId: 'com.utmapp.UTM',
+      kind: 'app',
+      minimumIos: '15.0',
+      channels: {
+        stable: { github: { repo: 'utmapp/UTM', asset: 'UTM.ipa' } }
+      }
+    },
+    {
       id: 'stikdebug',
       name: 'StikDebug',
       bundleId: 'com.stik.stikdebug',

@@ -23,6 +23,8 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 3,
     isCatalog: true
   },
+  ish: { name: 'iSH', version: '1.3.2', extensions: 0, isCatalog: true },
+  utm: { name: 'UTM', version: '5.0.9', extensions: 0, isCatalog: true },
   stikdebug: {
     name: 'StikDebug',
     version: '3.1.15',
