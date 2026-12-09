@@ -1,6 +1,7 @@
 export type CheckStatus = "ok" | "warn" | "fail";
 
 export interface DoctorCheck {
+  id?: string;
   name: string;
   status: CheckStatus;
   detail: string;

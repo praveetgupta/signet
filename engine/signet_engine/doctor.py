@@ -136,6 +136,7 @@ def _check_python() -> Check:
     version = ".".join(str(part) for part in sys.version_info[:3])
     status = OK if sys.version_info >= (3, 9) else FAIL
     return {
+        "id": "python",
         "name": "Python runtime",
         "status": status,
         "detail": f"Python {version}",
@@ -147,11 +148,12 @@ def _check_pymobiledevice3() -> Check:
         version = metadata.version("pymobiledevice3")
     except metadata.PackageNotFoundError:
         return {
+            "id": "pymobiledevice3",
             "name": "pymobiledevice3",
             "status": FAIL,
             "detail": "not installed (pip install -r requirements.txt)",
         }
-    return {"name": "pymobiledevice3", "status": OK, "detail": f"v{version}"}
+    return {"id": "pymobiledevice3", "name": "pymobiledevice3", "status": OK, "detail": f"v{version}"}
 
 
 def _check_amds() -> Check:
@@ -163,6 +165,25 @@ def _check_amds() -> Check:
     """
     from . import apple_support
 
+    if apple_support.os.name != "nt":
+        try:
+            from . import device
+
+            device.list_devices()
+        except Exception as exc:  # noqa: BLE001 - the exact socket/driver failure is the diagnostic
+            return {
+                "id": "device_service",
+                "name": "usbmuxd device service",
+                "status": FAIL,
+                "detail": f"usbmuxd is not reachable, so Signet cannot communicate with devices: {exc}",
+            }
+        return {
+            "id": "device_service",
+            "name": "usbmuxd device service",
+            "status": OK,
+            "detail": "usbmuxd is reachable; device communication is available.",
+        }
+
     report = apple_support.status()
     # Only the two states that genuinely block a sideload fail. A host with no such
     # service, or a state a future build reports that this one cannot read, warns:
@@ -173,7 +194,8 @@ def _check_amds() -> Check:
         apple_support.MISSING: FAIL,
     }.get(report["state"], WARN)
     return {
-        "name": "Apple Mobile Device Service",
+        "id": "device_service",
+        "name": "Apple Mobile Device Service" if apple_support.os.name == "nt" else "usbmuxd device service",
         "status": status,
         "detail": report["detail"],
     }
@@ -195,6 +217,7 @@ def _check_anisette() -> Check:
         hosts = ", ".join(urlparse(server).hostname or server for server in status["servers"])
         state = "identity provisioned" if status["state_cached"] else "will provision on first login"
         return {
+            "id": "anisette",
             "name": "Anisette provider",
             "status": OK,
             "detail": f"remote Mac service ({hosts}); {state}",
@@ -203,6 +226,7 @@ def _check_anisette() -> Check:
         version = metadata.version("Anisette")
     except metadata.PackageNotFoundError:
         return {
+            "id": "anisette",
             "name": "Anisette provider",
             "status": FAIL,
             "detail": "anisette package not installed (pip install -r requirements.txt)",
@@ -212,6 +236,7 @@ def _check_anisette() -> Check:
     cached = paths.anisette_state_file().exists()
     state = "provisioning state cached" if cached else "will provision on first login"
     return {
+        "id": "anisette",
         "name": "Anisette provider",
         "status": OK,
         "detail": f"anisette v{version} ({state})",
@@ -221,11 +246,12 @@ def _check_anisette() -> Check:
 def _check_bonjour() -> Check:
     """Optional: Bonjour enables Wi-Fi device discovery (USB works without it)."""
     if os.name != "nt":
-        return {"name": "Bonjour (Wi-Fi discovery)", "status": WARN, "detail": "optional"}
+        return {"id": "bonjour", "name": "Bonjour (Wi-Fi discovery)", "status": WARN, "detail": "optional"}
     state = _windows_service_state("Bonjour Service")
     if state == "RUNNING":
-        return {"name": "Bonjour (Wi-Fi discovery)", "status": OK, "detail": "running"}
+        return {"id": "bonjour", "name": "Bonjour (Wi-Fi discovery)", "status": OK, "detail": "running"}
     return {
+        "id": "bonjour",
         "name": "Bonjour (Wi-Fi discovery)",
         "status": WARN,
         "detail": "not installed - optional, only needed for wireless install",
@@ -239,12 +265,14 @@ def _check_devices() -> Check:
         devices = device.list_devices()
     except Exception as exc:  # noqa: BLE001 - report any failure as a check result
         return {
+            "id": "devices",
             "name": "Connected iOS devices",
             "status": WARN,
             "detail": f"could not enumerate: {exc}",
         }
     if not devices:
         return {
+            "id": "devices",
             "name": "Connected iOS devices",
             "status": WARN,
             "detail": "none visible - plug in via USB, unlock, and tap 'Trust'",
@@ -266,6 +294,7 @@ def _check_devices() -> Check:
     )
     count = len(transports_by_serial)
     return {
+        "id": "devices",
         "name": "Connected iOS devices",
         "status": OK,
         "detail": f"{count} device{'' if count == 1 else 's'}: {summary}",

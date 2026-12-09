@@ -21,7 +21,7 @@ from types import SimpleNamespace
 import pytest
 import requests
 
-from signet_engine import apple_support, doctor, paths
+from signet_engine import apple_support, device, doctor, paths
 from signet_engine import __main__ as cli
 from signet_engine.errors import EngineError
 
@@ -213,12 +213,26 @@ class TestDoctorAgrees:
         assert check["status"] == expected
         assert check["detail"] == apple_support.status()["detail"]
 
-    def test_a_non_windows_host_warns_rather_than_failing(self, monkeypatch):
+    def test_a_non_windows_host_reports_usbmuxd_reachability(self, monkeypatch):
         monkeypatch.setattr(apple_support, "os", SimpleNamespace(name="posix", environ=os.environ))
+        monkeypatch.setattr(device, "list_devices", lambda: [])
         check = doctor._check_amds()
 
-        assert check["status"] == doctor.WARN
-        assert check["detail"] == apple_support.status()["detail"]
+        assert check["status"] == doctor.OK
+        assert check["id"] == "device_service"
+        assert "usbmuxd is reachable" in check["detail"]
+
+    def test_a_non_windows_host_fails_when_usbmuxd_is_unreachable(self, monkeypatch):
+        monkeypatch.setattr(apple_support, "os", SimpleNamespace(name="posix", environ=os.environ))
+
+        def unavailable():
+            raise RuntimeError("socket missing")
+
+        monkeypatch.setattr(device, "list_devices", unavailable)
+        check = doctor._check_amds()
+
+        assert check["status"] == doctor.FAIL
+        assert "socket missing" in check["detail"]
 
 
 class TestDownload:

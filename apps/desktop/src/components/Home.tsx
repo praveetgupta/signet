@@ -22,7 +22,7 @@ export function Home({ doctor, deviceInfo, account, installs, onNavigate, onRefr
   const expiringSoon = installs.filter((item) => (item.days_left ?? 99) <= 2).length;
   const connected = Boolean(deviceInfo?.UniqueDeviceID || deviceInfo?.SerialNumber || deviceInfo?.DeviceName);
   const doctorWarn = doctor?.overall !== "ok";
-  const deviceServiceReady = doctor?.checks.some((check) => check.name === "Apple Mobile Device Service" && check.status === "ok") ?? false;
+  const deviceServiceReady = doctor?.checks.some((check) => (check.id === "device_service" || check.name === "Apple Mobile Device Service" || check.name === "usbmuxd device service") && check.status === "ok") ?? false;
 
   return (
     <div className="page">

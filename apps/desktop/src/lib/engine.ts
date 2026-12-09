@@ -19,10 +19,10 @@ function mockResponse(args: string[]): unknown {
     return {
       overall: "warn",
       checks: [
-        { name: "Engine", status: "ok", detail: "signet_engine 0.1.0" },
-        { name: "Device service", status: "warn", detail: "usbmuxd is not running in the browser demo" },
-        { name: "Anisette provider", status: "ok", detail: "remote Mac service available" },
-        { name: "Connected iOS devices", status: "warn", detail: "connect and trust an iPhone" }
+        { id: "engine", name: "Engine", status: "ok", detail: "signet_engine 0.1.0" },
+        { id: "device_service", name: "usbmuxd device service", status: "warn", detail: "usbmuxd is not running in the browser demo" },
+        { id: "anisette", name: "Anisette provider", status: "ok", detail: "remote Mac service available" },
+        { id: "devices", name: "Connected iOS devices", status: "warn", detail: "connect and trust an iPhone" }
       ]
     };
   }
