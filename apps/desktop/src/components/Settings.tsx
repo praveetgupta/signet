@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
-import { engine, validateAutoRefreshStatus, validateSettings } from "../lib/engine";
-import type { AutoRefreshStatus, SignetSettings } from "../lib/types";
+import { engine, validateAutoRefreshStatus, validateSettings, validateSignedStatus } from "../lib/engine";
+import type { AutoRefreshStatus, SignedStatus, SignetSettings } from "../lib/types";
 
 const labels: Array<{
   key: keyof SignetSettings;
@@ -41,6 +41,9 @@ export function Settings() {
   const [error, setError] = useState("");
   const [background, setBackground] = useState<AutoRefreshStatus>();
   const [backgroundBusy, setBackgroundBusy] = useState(false);
+  const [signedStorage, setSignedStorage] = useState<SignedStatus>();
+  const [signedBusy, setSignedBusy] = useState(false);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -49,6 +52,11 @@ export function Settings() {
         if (!cancelled) setSettings(value);
       })
       .catch((cause) => setError(cause instanceof Error ? cause.message : String(cause)));
+    engine<SignedStatus>(["signed"], undefined, { validate: validateSignedStatus })
+      .then((value) => {
+        if (!cancelled) setSignedStorage(value);
+      })
+      .catch(() => {});
     engine<AutoRefreshStatus>(["autorefresh"], undefined, { validate: validateAutoRefreshStatus })
       .then((value) => {
         if (!cancelled) setBackground(value);
@@ -98,6 +106,23 @@ export function Settings() {
     }
   }
 
+  async function cleanSignedPackages() {
+    setSignedBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const result = await engine<{ removed?: number; bytes_freed?: number }>(["signed", "--clean"], undefined, { timeoutMs: 2 * 60_000 });
+      const mb = typeof result.bytes_freed === "number" ? `, freeing ${(result.bytes_freed / 1024 / 1024).toFixed(1)} MB` : "";
+      setNotice(`Removed ${result.removed ?? 0} signed package${result.removed === 1 ? "" : "s"}${mb}.`);
+      const updated = await engine<SignedStatus>(["signed"], undefined, { validate: validateSignedStatus });
+      setSignedStorage(updated);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setSignedBusy(false);
+    }
+  }
+
   function row(key: keyof SignetSettings, title: string, copy: string) {
     const on = settings?.[key] ?? false;
     return (
@@ -128,6 +153,7 @@ export function Settings() {
         </div>
       </header>
 
+      {notice && <div className="notice info" style={{ marginBottom: 18 }}>{notice}</div>}
       {error && <div className="notice" style={{ marginBottom: 18 }}><ShieldAlert size={18} /><div><strong>Settings issue.</strong><br />{error}</div></div>}
 
       <div className="grid two">
@@ -141,6 +167,19 @@ export function Settings() {
           <div className="settings-group">
             {labels.filter((item) => item.group === "renewal").map((item) => row(item.key, item.title, item.copy))}
           </div>
+          {signedStorage && signedStorage.count > 0 && (
+            <div className="background-renewal">
+              <div className="setting-copy">
+                <strong>Signed packages using disk</strong>
+                <span>{signedStorage.count} package{signedStorage.count === 1 ? "" : "s"} kept locally, about {(signedStorage.bytes / 1024 / 1024).toFixed(1)} MB.</span>
+              </div>
+              <div className="header-actions" style={{ marginTop: 10 }}>
+                <button className="button secondary" type="button" disabled={signedBusy} onClick={() => void cleanSignedPackages()}>
+                  {signedBusy ? "Cleaning…" : "Clean signed packages"}
+                </button>
+              </div>
+            </div>
+          )}
           <div className="background-renewal">
             <div className="setting-copy">
               <strong>Background renewal</strong>

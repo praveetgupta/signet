@@ -99,6 +99,14 @@ export interface PairingStatus {
   device_error?: string | null;
 }
 
+
+export interface SignedStatus {
+  directory: string;
+  count: number;
+  bytes: number;
+  files?: Array<{ name: string; bytes: number; modified?: string }>;
+}
+
 export interface AutoRefreshStatus {
   supported?: boolean;
   platform?: string;

@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountOverview, AccountStatus, AutoRefreshStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord } from "./types";
+import type { AccountOverview, AccountStatus, AutoRefreshStatus, AccountsState, SignedStatus, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -233,6 +233,16 @@ export function validateInspection(value: unknown): IpaInspection {
 }
 
 
+
+
+export function validateSignedStatus(value: unknown): SignedStatus {
+  const report = requireRecord(value, "signed package report");
+  const bytes = Number(report.bytes);
+  if (typeof report.directory !== "string" || !Number.isFinite(bytes)) {
+    throw new Error("The engine returned an invalid signed package report.");
+  }
+  return value as unknown as SignedStatus;
+}
 
 export function validateAutoRefreshStatus(value: unknown): AutoRefreshStatus {
   const status = requireRecord(value, "background renewal status");
