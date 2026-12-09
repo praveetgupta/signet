@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { FileBox, FileUp, PackageOpen, Play, ScanSearch, ShieldAlert, X } from "lucide-react";
-import { engine, isDesktopRuntime, onFileDrop } from "../lib/engine";
+import { cancelEngineRequest, createEngineRequestId, engine, isDesktopRuntime, onFileDrop } from "../lib/engine";
 import type { IpaInspection, ProgressItem } from "../lib/types";
 
 interface SideloadProps {
@@ -14,6 +14,7 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
   const [inspection, setInspection] = useState<IpaInspection | null>(null);
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState<"inspect" | "install" | null>(null);
+  const [installRequestId, setInstallRequestId] = useState<string>();
   const [error, setError] = useState("");
   const [bundleId, setBundleId] = useState("");
   const [displayName, setDisplayName] = useState("");
@@ -49,7 +50,7 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
     setError("");
     onProgressClear();
     try {
-      const result = await engine<IpaInspection>(["inspect", effectivePath]);
+      const result = await engine<IpaInspection>(["inspect", effectivePath], undefined, { timeoutMs: 2 * 60_000 });
       setInspection(result);
       setBundleId(String(result.bundle_id || result.bundleId || ""));
       setDisplayName(String(result.name || result.display_name || ""));
@@ -74,12 +75,20 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
       if (displayName.trim()) args.push("--name", displayName.trim());
       args.push(removeExtensions ? "--remove-extensions" : "--no-remove-extensions");
       if (fileSharing) args.push("--enable-file-sharing");
-      await engine(args);
+      const requestId = createEngineRequestId();
+      setInstallRequestId(requestId);
+      await engine(args, undefined, { requestId, timeoutMs: 30 * 60_000 });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
     } finally {
       setBusy(null);
+      setInstallRequestId(undefined);
     }
+  }
+
+  async function cancelInstall() {
+    if (!installRequestId) return;
+    await cancelEngineRequest(installRequestId);
   }
 
   return (
@@ -165,6 +174,11 @@ export function Sideload({ progress, onProgressClear }: SideloadProps) {
             <button className="button" type="button" disabled={!effectivePath || busy !== null} onClick={install}>
               <Play size={16} /> {busy === "install" ? "Installing…" : "Sign & install"}
             </button>
+            {busy === "install" && installRequestId && (
+              <button className="button ghost" type="button" onClick={cancelInstall}>
+                Cancel
+              </button>
+            )}
           </div>
 
           {error && (

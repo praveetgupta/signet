@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import type { AccountStatus, AccountsState, DeviceInfo, DeviceSummary, DoctorReport, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -18,7 +19,7 @@ function mockResponse(args: string[]): unknown {
     return {
       overall: "warn",
       checks: [
-        { name: "Engine", status: "ok", detail: "signet_engine 1.2.18" },
+        { name: "Engine", status: "ok", detail: "signet_engine 0.1.0" },
         { name: "Device service", status: "warn", detail: "usbmuxd is not running in the browser demo" },
         { name: "Anisette provider", status: "ok", detail: "remote Mac service available" },
         { name: "Connected iOS devices", status: "warn", detail: "connect and trust an iPhone" }
@@ -83,17 +84,119 @@ function mockResponse(args: string[]): unknown {
     };
   }
   if (command === "version") {
-    return { version: "1.2.18" };
+    return { version: "0.1.0" };
   }
   return { ok: true, simulated: true, args };
 }
 
-export async function engine<T = unknown>(args: string[], env?: Record<string, string>): Promise<T> {
+export interface EngineOptions<T> {
+  requestId?: string;
+  timeoutMs?: number;
+  validate?: (value: unknown) => T;
+}
+
+export function createEngineRequestId(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `signet-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+export async function engine<T = unknown>(
+  args: string[],
+  env?: Record<string, string>,
+  options: EngineOptions<T> = {}
+): Promise<T> {
+  let value: unknown;
   if (!inTauri) {
     await new Promise((resolve) => setTimeout(resolve, 180));
-    return mockResponse(args) as T;
+    value = mockResponse(args);
+  } else {
+    value = await invoke<unknown>("engine_request", {
+      args,
+      env,
+      requestId: options.requestId,
+      timeoutMs: options.timeoutMs
+    });
   }
-  return invoke<T>("engine_request", { args, env });
+  return options.validate ? options.validate(value) : (value as T);
+}
+
+export async function cancelEngineRequest(requestId: string): Promise<boolean> {
+  if (!inTauri) return true;
+  return invoke<boolean>("engine_cancel", { requestId });
+}
+
+export async function restartEngine(): Promise<void> {
+  if (!inTauri) return;
+  return invoke<void>("engine_restart");
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function requireRecord(value: unknown, name: string): Record<string, unknown> {
+  if (!isRecord(value)) throw new Error(`Signet engine returned an invalid ${name} payload`);
+  return value;
+}
+
+function requireArray(value: unknown, name: string): unknown[] {
+  if (!Array.isArray(value)) throw new Error(`Signet engine returned an invalid ${name} payload`);
+  return value;
+}
+
+function requireString(value: unknown, name: string): string {
+  if (typeof value !== "string") throw new Error(`Signet engine returned an invalid ${name} field`);
+  return value;
+}
+
+function requireStatus(value: unknown, name: string): void {
+  if (value !== "ok" && value !== "warn" && value !== "fail") {
+    throw new Error(`Signet engine returned an invalid ${name} status`);
+  }
+}
+
+export function validateDoctorReport(value: unknown): DoctorReport {
+  const report = requireRecord(value, "doctor report");
+  requireStatus(report.overall, "overall");
+  requireArray(report.checks, "doctor checks").forEach((check, index) => {
+    const item = requireRecord(check, `doctor check ${index + 1}`);
+    requireString(item.name, "check name");
+    requireStatus(item.status, "check");
+    requireString(item.detail, "check detail");
+  });
+  return report as unknown as DoctorReport;
+}
+
+export function validateDevices(value: unknown): DeviceSummary[] {
+  requireArray(value, "device list").forEach((item, index) => requireRecord(item, `device ${index + 1}`));
+  return value as DeviceSummary[];
+}
+
+export function validateDeviceInfo(value: unknown): DeviceInfo {
+  return requireRecord(value, "device info") as DeviceInfo;
+}
+
+export function validateAccountStatus(value: unknown): AccountStatus {
+  const account = requireRecord(value, "account status");
+  if (typeof account.authenticated !== "boolean") {
+    throw new Error("Signet engine returned an invalid authentication state");
+  }
+  return account as unknown as AccountStatus;
+}
+
+export function validateAccountsState(value: unknown): AccountsState {
+  const state = requireRecord(value, "account list");
+  requireArray(state.accounts, "accounts").forEach((item, index) => requireRecord(item, `account ${index + 1}`));
+  return state as unknown as AccountsState;
+}
+
+export function validateInstalls(value: unknown): InstallRecord[] {
+  requireArray(value, "install list").forEach((item, index) => {
+    const install = requireRecord(item, `install ${index + 1}`);
+    requireString(install.bundle_id, "bundle identifier");
+  });
+  return value as InstallRecord[];
 }
 
 export function isDesktopRuntime(): boolean {

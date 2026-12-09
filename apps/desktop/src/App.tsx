@@ -6,7 +6,7 @@ import { Library } from "./components/Library";
 import { Settings } from "./components/Settings";
 import { Sidebar } from "./components/Sidebar";
 import { Sideload } from "./components/Sideload";
-import { engine, onEngineEvent, onEngineProgress } from "./lib/engine";
+import { engine, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
 import type { AccountStatus, AccountsState, DeviceInfo, DeviceSummary, DoctorReport, InstallRecord, Page, ProgressItem } from "./lib/types";
 
 async function optional<T>(operation: () => Promise<T>): Promise<T | undefined> {
@@ -41,11 +41,11 @@ export default function App() {
     setRefreshing(true);
     try {
       const [doctorReport, devices, accountStatus, accountList, installList] = await Promise.all([
-        optional(() => engine<DoctorReport>(["doctor"])),
-        optional(() => engine<DeviceSummary[]>(["devices"])),
-        optional(() => engine<AccountStatus>(["login", "--status"])),
-        optional(() => engine<AccountsState>(["login", "--accounts"])),
-        optional(() => engine<InstallRecord[]>(["installs"]))
+        optional(() => engine<DoctorReport>(["doctor"], undefined, { validate: validateDoctorReport })),
+        optional(() => engine<DeviceSummary[]>(["devices"], undefined, { validate: validateDevices })),
+        optional(() => engine<AccountStatus>(["login", "--status"], undefined, { validate: validateAccountStatus })),
+        optional(() => engine<AccountsState>(["login", "--accounts"], undefined, { validate: validateAccountsState })),
+        optional(() => engine<InstallRecord[]>(["installs"], undefined, { validate: validateInstalls }))
       ]);
 
       if (doctorReport) setDoctor(doctorReport);
@@ -55,7 +55,7 @@ export default function App() {
 
       if (Array.isArray(devices) && devices.length > 0) {
         const serial = devices[0].serial || devices[0].udid;
-        const info = await optional(() => engine<DeviceInfo>(["device-info", ...(serial ? ["--udid", serial] : [])]));
+        const info = await optional(() => engine<DeviceInfo>(["device-info", ...(serial ? ["--udid", serial] : [])], undefined, { validate: validateDeviceInfo }));
         setDeviceInfo(info);
       } else {
         setDeviceInfo(undefined);

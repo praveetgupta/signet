@@ -106,3 +106,6 @@ Initial classes: `device unreachable`, `pairing required`, `developer mode off`,
 ## Milestones
 
 See [roadmap.md](roadmap.md) for the implementation sequence.
+
+
+The concrete shell/engine wire format, cancellation semantics, timeout behavior, validation boundary, and redaction rules are specified in [the engine protocol](engine-protocol.md).
