@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountOverview, AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, RefreshSummary, SignetSettings, InstallRecord } from "./types";
+import type { AccountOverview, AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, IpaInspection, PairingStatus, RefreshSummary, SignetSettings, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -62,6 +62,19 @@ function mockResponse(args: string[]): unknown {
   if (command === "login" && args.includes("--status")) {
     return { authenticated: false, account_count: 0 };
   }
+  if (command === "pairing") {
+    return {
+      udid: "demo-device",
+      source: "lockdown",
+      has_lockdown: true,
+      has_rppairing: args.includes("--create"),
+      imported: false,
+      consumers: [{ bundle_id: "com.example.sidestore", placed: args.includes("--deliver") }],
+      device_reachable: true,
+      note: args.includes("--create") ? "USB and Remote Pairing keys are present." : "Remote Pairing keys are missing."
+    };
+  }
+
   if (command === "slots") {
     return {
       account: "avery@example.com",
@@ -207,6 +220,18 @@ export function validateInspection(value: unknown): IpaInspection {
     throw new Error("Signet engine returned an invalid IPA icon");
   }
   return inspection as unknown as IpaInspection;
+}
+
+
+export function validatePairingStatus(value: unknown): PairingStatus {
+  const status = requireRecord(value, "pairing status");
+  if (status.has_lockdown !== undefined && typeof status.has_lockdown !== "boolean") {
+    throw new Error("Signet engine returned invalid pairing lockdown state");
+  }
+  if (status.has_rppairing !== undefined && typeof status.has_rppairing !== "boolean") {
+    throw new Error("Signet engine returned invalid remote pairing state");
+  }
+  return status as unknown as PairingStatus;
 }
 
 export function validateRefreshSummary(value: unknown): RefreshSummary {

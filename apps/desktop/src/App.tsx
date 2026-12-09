@@ -162,7 +162,7 @@ export default function App() {
         {page === "sideload" && <Sideload progress={progress} deviceInfo={deviceInfo} onProgressClear={() => setProgress([])} />}
         {page === "library" && <Library installs={installs} onChanged={refresh} />}
         {page === "account" && <Account status={account} accounts={accounts} overview={accountOverview} onChanged={refresh} />}
-        {page === "diagnostics" && <Diagnostics doctor={doctor} appleSupport={appleSupport} onRun={refresh} />}
+        {page === "diagnostics" && <Diagnostics doctor={doctor} appleSupport={appleSupport} deviceInfo={deviceInfo} onRun={refresh} />}
         {page === "settings" && <Settings />}
         {refreshing && <div style={{ position: "fixed", right: 22, bottom: 18, color: "var(--text-tertiary)", fontSize: 12 }}>Refreshing…</div>}
       </main>

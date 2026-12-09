@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { CheckCircle2, ClipboardCopy, Download, ExternalLink, Play, RefreshCw, ShieldAlert, TriangleAlert } from "lucide-react";
-import { engine, openVerifiedInstaller, validateAppleInstallerDownload } from "../lib/engine";
-import type { AppleInstallerDownload, AppleSupportStatus, DoctorReport } from "../lib/types";
+import { engine, openVerifiedInstaller, validateAppleInstallerDownload, validatePairingStatus } from "../lib/engine";
+import type { AppleInstallerDownload, AppleSupportStatus, DeviceInfo, DoctorReport, PairingStatus } from "../lib/types";
 
 interface DiagnosticsProps {
   doctor?: DoctorReport;
   appleSupport?: AppleSupportStatus;
+  deviceInfo?: DeviceInfo;
   onRun: () => Promise<void> | void;
 }
 
@@ -21,11 +22,14 @@ function formatBytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
-export function Diagnostics({ doctor, appleSupport, onRun }: DiagnosticsProps) {
+export function Diagnostics({ doctor, appleSupport, deviceInfo, onRun }: DiagnosticsProps) {
   const [busy, setBusy] = useState<"download" | "start" | "open" | null>(null);
   const [download, setDownload] = useState<AppleInstallerDownload>();
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [pairing, setPairing] = useState<PairingStatus>();
+  const [pairingBusy, setPairingBusy] = useState<"status" | "create" | "deliver" | null>(null);
+  const [pairingMessage, setPairingMessage] = useState("");
 
   async function downloadInstaller() {
     setBusy("download");
@@ -71,6 +75,31 @@ export function Diagnostics({ doctor, appleSupport, onRun }: DiagnosticsProps) {
     }
   }
 
+
+
+  async function runPairing(action: "status" | "create" | "deliver") {
+    const udid = typeof deviceInfo?.UniqueDeviceID === "string" ? deviceInfo.UniqueDeviceID : "";
+    if (!udid) return;
+    setPairingBusy(action);
+    setPairingMessage("");
+    setError("");
+    try {
+      const args = ["pairing", "--udid", udid];
+      if (action === "create") args.push("--create");
+      if (action === "deliver") args.push("--deliver");
+      const result = await engine<PairingStatus>(args, undefined, {
+        timeoutMs: 5 * 60_000,
+        validate: validatePairingStatus
+      });
+      setPairing(result);
+      if (action === "create") setPairingMessage("Remote Pairing keys were created over USB.");
+      if (action === "deliver") setPairingMessage("Pairing material was offered to supported apps on the device.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setPairingBusy(null);
+    }
+  }
 
   async function copyReport() {
     if (!doctor) return;
@@ -201,6 +230,43 @@ export function Diagnostics({ doctor, appleSupport, onRun }: DiagnosticsProps) {
             <div className="notice" style={{ marginTop: 16 }}>
               <ShieldAlert size={18} />
               <div><strong>Action needed.</strong><br />{error}</div>
+            </div>
+          )}
+        </section>
+
+        <section className="card pad">
+          <div className="card-title">
+            <div>
+              <h2>Pairing health</h2>
+              <p>USB trust enables installs; Remote Pairing keys enable newer on-device refresh tools.</p>
+            </div>
+            <span className={`pill ${pairing?.has_rppairing ? "ok" : pairing?.has_lockdown ? "warn" : "fail"}`}>{pairing?.has_rppairing ? "complete" : pairing?.has_lockdown ? "partial" : "unknown"}</span>
+          </div>
+          {deviceInfo?.UniqueDeviceID ? (
+            <div className="metric-list">
+              <div className="metric"><span className="metric-label">USB pairing</span><span className="metric-value">{pairing?.has_lockdown ? "Present" : pairing ? "Missing" : "Not checked"}</span></div>
+              <div className="metric"><span className="metric-label">Remote Pairing keys</span><span className="metric-value">{pairing?.has_rppairing ? "Present" : pairing ? "Missing" : "Not checked"}</span></div>
+              <div className="metric"><span className="metric-label">Source</span><span className="metric-value">{pairing?.source || "—"}</span></div>
+              {pairing?.note && <p className="quota-note">{pairing.note}</p>}
+              {pairing?.error && <div className="notice"><ShieldAlert size={18} /><div>{pairing.error}</div></div>}
+              {pairingMessage && <div className="notice info">{pairingMessage}</div>}
+              <div className="header-actions" style={{ marginTop: 12 }}>
+                <button className="button secondary" type="button" disabled={pairingBusy !== null} onClick={() => void runPairing("status")}>
+                  <RefreshCw size={15} /> {pairingBusy === "status" ? "Checking…" : "Check pairing"}
+                </button>
+                <button className="button secondary" type="button" disabled={pairingBusy !== null} onClick={() => void runPairing("create")}>
+                  {pairingBusy === "create" ? "Creating…" : "Create keys"}
+                </button>
+                <button className="button secondary" type="button" disabled={pairingBusy !== null} onClick={() => void runPairing("deliver")}>
+                  {pairingBusy === "deliver" ? "Placing…" : "Place in apps"}
+                </button>
+              </div>
+              <p className="quota-note">Pairing files are sensitive. Signet can create and place them locally, but this screen deliberately does not export them for sharing.</p>
+            </div>
+          ) : (
+            <div className="empty-state compact">
+              <h2>No device connected</h2>
+              <p>Connect and trust an iPhone to inspect USB pairing and create Remote Pairing keys.</p>
             </div>
           )}
         </section>

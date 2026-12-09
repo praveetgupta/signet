@@ -5,6 +5,7 @@ import {
   validateDoctorReport,
   validateInspection,
   validateInstalls,
+  validatePairingStatus,
   validateRefreshSummary,
   validateSettings
 } from "./engine";
@@ -73,4 +74,10 @@ it("accepts a truthful IPA inspection with an embedded PNG icon", () => {
 
 it("rejects a non-image IPA icon payload", () => {
   expect(() => validateInspection({ icon: "javascript:alert(1)" })).toThrow("invalid IPA icon");
+});
+
+
+it("rejects malformed pairing booleans", () => {
+  expect(() => validatePairingStatus({ has_lockdown: "yes" })).toThrow("pairing lockdown");
+  expect(validatePairingStatus({ has_lockdown: true, has_rppairing: false }).has_lockdown).toBe(true);
 });

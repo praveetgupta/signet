@@ -85,6 +85,20 @@ export interface AccountOverview {
   devices: AccountDevice[];
 }
 
+export interface PairingStatus {
+  udid?: string;
+  source?: string;
+  has_lockdown?: boolean;
+  has_rppairing?: boolean;
+  imported?: boolean;
+  bytes?: number;
+  note?: string | null;
+  error?: string | null;
+  consumers?: Array<Record<string, unknown>>;
+  device_reachable?: boolean;
+  device_error?: string | null;
+}
+
 export interface SignetSettings {
   auto_refresh: boolean;
   keep_signed: boolean;
