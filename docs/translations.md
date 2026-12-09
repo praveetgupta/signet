@@ -22,6 +22,8 @@ The release notes stay in English.
 
 **A language ships when `status.json` lists it.** A language's file can sit in the repository half done: the app offers only the languages in `packages/ui/src/locales/status.json`, and `check:locales` lists the others as "not shipped". Add a language there once it is mostly translated (about 90 %), as `"draft"`; the language picker labels drafts. Set it to `"reviewed"` once a native speaker has read the whole of it.
 
+Every currently shipped non-English language is a **draft**. They are useful machine-assisted starting points, but they must not be presented as native-reviewed until a native speaker has actually reviewed them. Native-speaker review is the highest-value translation contribution Signet needs right now.
+
 ## See Also
 
 - [Contributing](contributing.md): pull requests and conventions
