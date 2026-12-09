@@ -260,6 +260,7 @@ describe('app sources', () => {
           {
             bundleId: 'com.example.Feather',
             name: 'Feather',
+            tint: '#ff0000',
             versions: [
               {
                 version: '1.0',
@@ -288,6 +289,7 @@ describe('app sources', () => {
     })
     expect(await store.get(`source/${credentialed}`)).toBeUndefined()
     expect(await store.get(`source/${COMMUNITY_URL}`)).toBeDefined()
+    expect((await sources.apps()).at(-1)?.apps[0]?.tint).toBe('#ff0000')
     const saved = utf8Decode((await store.get('sources')) ?? new Uint8Array())
     expect(saved).toContain(COMMUNITY_URL)
     expect(saved).not.toContain('user:secret')

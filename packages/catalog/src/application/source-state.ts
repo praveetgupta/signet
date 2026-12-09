@@ -38,6 +38,7 @@ const copySchema = z.object({
         developer: z.string().optional(),
         subtitle: z.string().optional(),
         description: z.string().optional(),
+        tint: z.string().optional(),
         versions: z.array(versionSchema)
       })
     )
