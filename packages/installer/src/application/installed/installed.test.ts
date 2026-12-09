@@ -80,6 +80,32 @@ describe('installed apps', () => {
     })
   })
 
+  it('carries the exact catalog release in the mark, for update checks on another computer', () => {
+    const marked = markerFor(
+      'com.example.app',
+      {
+        kind: 'catalog',
+        appId: 'ppsspp',
+        channel: 'stable',
+        releaseVersion: 'v2.0',
+        releaseSha256: 'a'.repeat(64)
+      },
+      'AA'
+    )
+    const marker = readMarker(createDict([[MARKER_KEY, marked]]), {
+      bundleId: APP,
+      teamId: FREE_TEAM.id
+    })
+
+    expect(marker?.origin).toEqual({
+      kind: 'catalog',
+      appId: 'ppsspp',
+      channel: 'stable',
+      releaseVersion: 'v2.0',
+      releaseSha256: 'a'.repeat(64)
+    })
+  })
+
   it('drops signed-link query strings read from older app marks', () => {
     const marked = markerFor(
       'com.example.app',
@@ -150,6 +176,16 @@ describe('installed apps', () => {
     const harness = createHarness({ device: deviceWith(SIDESTORE) })
 
     await install(harness, [{ kind: 'catalog', appId: 'sidestore' }])
+
+    const [installedSideStore] = await harness.engine.installedApps({
+      udid: UDID,
+      teamIds: [FREE_TEAM.id]
+    })
+    expect(installedSideStore?.record?.origin).toMatchObject({
+      kind: 'catalog',
+      releaseVersion: '1.0',
+      releaseSha256: expect.any(String)
+    })
 
     const signedBefore = harness.signer.calls.signed.length
     const refresh = await harness.engine.installedSource(UDID, SIDESTORE)

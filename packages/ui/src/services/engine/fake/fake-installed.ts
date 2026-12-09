@@ -7,6 +7,8 @@
 // new profile only; CometPlayer (installed before marks) and the other tool's app are installed again.
 import { bytesFileSource, ErrorCode, SignetError } from '@signet/kernel'
 import type { Engine } from '@signet/rpc'
+import { fakeAppFor } from '@ui/services/engine/fake/fake-apps.ts'
+import { fakeReleaseSha256 } from '@ui/services/engine/fake/fake-release-sha.ts'
 import type { FakeInstalledApp } from '@ui/services/engine/fake/types.ts'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -171,8 +173,14 @@ export const createFakeInstalled = (
   readonly refreshed: (bundleIds: readonly string[]) => void
   /** After a run: an app updated from a fake source link (`…/<original bundle id>/<version>/…`) gets that version. */
   readonly updated: (urls: readonly string[]) => void
-  /** After a run: an app installed again from the catalog (marked by Signet elsewhere) gets 7 more days. */
-  readonly reinstalled: (catalogIds: readonly string[]) => void
+  /** After a run: a catalog app installed again gets 7 more days, and one updated (no fixed version) the catalog's version. */
+  readonly reinstalled: (
+    sources: readonly {
+      readonly appId: string
+      readonly channel?: 'stable' | 'nightly' | undefined
+      readonly version?: string | undefined
+    }[]
+  ) => void
 } => {
   let apps = seed(scenario)
 
@@ -235,13 +243,54 @@ export const createFakeInstalled = (
         bundleIds.includes(app.bundleId) ? withNewProfile(app) : app
       )
     },
-    reinstalled: (catalogIds) => {
-      apps = apps.map((app) =>
-        app.marker?.origin.kind === 'catalog' &&
-        catalogIds.includes(app.marker.origin.appId)
-          ? { ...app, expiresAt: inDays(LIFETIME_DAYS) }
-          : app
-      )
+    reinstalled: (sources) => {
+      apps = apps.map((app) => {
+        const origin = app.marker?.origin ?? app.record?.origin
+        if (origin?.kind !== 'catalog') return app
+        const source = sources.find(
+          (candidate) => candidate.appId === origin.appId
+        )
+        if (!source) return app
+
+        const catalogApp = fakeAppFor({
+          kind: 'catalog',
+          appId: source.appId,
+          channel: source.channel ?? origin.channel
+        })
+        const release = {
+          releaseVersion: catalogApp.version,
+          releaseSha256: fakeReleaseSha256(
+            source.appId,
+            source.channel ?? origin.channel ?? 'stable'
+          )
+        }
+        const version =
+          source.version === undefined
+            ? catalogApp.version
+            : (app.version ?? catalogApp.version)
+        const marker =
+          app.marker?.origin.kind === 'catalog'
+            ? {
+                ...app.marker,
+                origin: { ...app.marker.origin, ...release }
+              }
+            : app.marker
+        const recordOf =
+          app.record?.origin.kind === 'catalog'
+            ? {
+                ...app.record,
+                version,
+                origin: { ...app.record.origin, ...release }
+              }
+            : app.record
+
+        return {
+          ...withNewProfile(app),
+          version,
+          ...(marker ? { marker } : {}),
+          ...(recordOf ? { record: recordOf } : {})
+        }
+      })
     },
     updated: (urls) => {
       for (const url of urls) {

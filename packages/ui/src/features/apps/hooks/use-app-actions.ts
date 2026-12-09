@@ -78,11 +78,21 @@ export const useAppActions = () => {
   const update = (views: readonly AppView[]) => {
     const updates = views.filter((view) => view.update)
     const first = updates[0]
-    const sourceOf = (view: AppView): AppSource => ({
-      kind: 'url',
-      url: view.update?.downloadUrl ?? '',
-      replaces: view.update?.replaces ?? view.app.bundleId
-    })
+    const sourceOf = (view: AppView): AppSource => {
+      const update = view.update
+      if (update?.catalog)
+        return {
+          kind: 'catalog',
+          appId: update.catalog.appId,
+          ...(update.catalog.channel ? { channel: update.catalog.channel } : {})
+        }
+
+      return {
+        kind: 'url',
+        url: update?.downloadUrl ?? '',
+        replaces: update?.replaces ?? view.app.bundleId
+      }
+    }
 
     if (!(device && account && first)) return
     startApps(

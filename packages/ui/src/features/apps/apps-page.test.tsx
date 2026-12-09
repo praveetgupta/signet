@@ -153,6 +153,25 @@ describe('the Apps page', () => {
     )
   })
 
+  it('updates an app installed from the catalog through the catalog', async () => {
+    const user = await open()
+    await waitFor(async () =>
+      expect((await rowOf('StikDebug')).textContent).toContain(
+        t('apps.updateTo', { version: '3.2.2' })
+      )
+    )
+    const row = await rowOf('StikDebug')
+    await user.click(
+      within(row).getByRole('button', { name: t('apps.update') })
+    )
+    await waitFor(async () =>
+      expect((await rowOf('StikDebug')).textContent).not.toContain(
+        t('apps.updateTo', { version: '3.2.2' })
+      )
+    )
+    expect((await rowOf('StikDebug')).textContent).toContain('3.2.2')
+  })
+
   it('removes an app after asking', async () => {
     const user = await open()
 

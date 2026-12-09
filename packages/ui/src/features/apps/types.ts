@@ -2,6 +2,7 @@ import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 import type {
   AppPairing,
   AppSource,
+  Channel,
   InstalledApp
 } from '@ui/services/engine/types.ts'
 import type { RefreshKind } from '@ui/state/active-run/types.ts'
@@ -15,6 +16,11 @@ export type AppUpdate = {
   readonly downloadUrl: string
   /** The installed app's original bundle id: the download must be that app. */
   readonly replaces: string
+  /** A catalog update installs through the catalog, so its checksum rule stays in force. */
+  readonly catalog?: {
+    readonly appId: string
+    readonly channel?: Channel
+  }
 }
 
 /** An installed app as the Apps page shows it. */

@@ -2,6 +2,7 @@
 // and where it came from. It travels with the app, so Signet on any computer can tell its apps apart and refresh
 // them from where they came from (the catalog, a source link), even without the IPA it kept on the first computer.
 import type { AppJob, AppMarker, AppOrigin } from '@installer/domain/types.ts'
+import type { Channel } from '@signet/catalog'
 import {
   compact,
   createDict,
@@ -24,7 +25,9 @@ export const originOf = (job: AppJob): AppOrigin => {
     return compact({
       kind: 'catalog' as const,
       appId: source.appId,
-      channel: job.release?.channel ?? source.channel
+      channel: job.release?.channel ?? source.channel,
+      releaseVersion: job.release?.version,
+      releaseSha256: job.release?.sha256
     })
   if (source.kind === 'installed') return source.record.origin
 
@@ -38,7 +41,9 @@ const originDict = (origin: AppOrigin): PlistDict => {
         compact({
           Kind: 'catalog',
           AppID: origin.appId,
-          Channel: origin.channel
+          Channel: origin.channel,
+          ReleaseVersion: origin.releaseVersion,
+          ReleaseSHA256: origin.releaseSha256
         })
       )
     )
@@ -81,11 +86,23 @@ const readOrigin = (dict: PlistDict): AppOrigin | undefined => {
   const url = text(dict, 'URL')
   const name = text(dict, 'Name')
   const channel = text(dict, 'Channel')
+  const releaseVersion = text(dict, 'ReleaseVersion')
+  const releaseSha256 = text(dict, 'ReleaseSHA256')
 
-  if (kind === 'catalog' && appId)
-    return channel === 'stable' || channel === 'nightly'
-      ? { kind: 'catalog', appId, channel }
-      : { kind: 'catalog', appId }
+  if (kind === 'catalog' && appId) {
+    const origin: {
+      kind: 'catalog'
+      appId: string
+      channel?: Channel
+      releaseVersion?: string
+      releaseSha256?: string
+    } = { kind: 'catalog', appId }
+    if (channel === 'stable' || channel === 'nightly') origin.channel = channel
+    if (releaseVersion) origin.releaseVersion = releaseVersion
+    if (releaseSha256) origin.releaseSha256 = releaseSha256
+
+    return origin
+  }
   if (kind === 'url' && url) {
     try {
       // Marks written before query strings were dropped may still hold a signed token; do not carry it forward.

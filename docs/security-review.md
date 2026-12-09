@@ -1,6 +1,6 @@
 # Security review notes
 
-> Scope: the Signet desktop shell, IPC boundary, credential storage, network handling, catalog/downloads, update path, logging, packaging and release pipeline as of `0.1.0-alpha.4`. This is a maintainer review, not an independent audit. Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
+> Scope: the Signet desktop shell, IPC boundary, credential storage, network handling, catalog/downloads, update path, logging, packaging and release pipeline on current `main` (the latest tagged alpha may lag it). This is a maintainer review, not an independent audit. Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
 
 ## Verified controls
 
@@ -23,11 +23,13 @@
 
 ### Catalog, IPA validation and installation
 
-- Built-in catalog releases must resolve to a SHA-256 checksum before installation. Downloaded bytes are hashed and sizes are checked; mismatches are refused and not kept.
+- Built-in catalog releases must resolve to a SHA-256 checksum before installation. Downloaded bytes are hashed and sizes are checked; mismatches are refused and not kept. Cached catalog downloads are hashed again before reuse, and corrupt cache entries are deleted and downloaded again.
 - Catalog entries with neither a GitHub asset digest nor a manifest checksum are skipped rather than installed unverified.
 - The remotely updated catalog manifest may repair tags, asset names, compatibility and mirrors inside the built-in apps' trusted repositories/URLs. It is ignored if it adds an app, moves one to another repository, changes its bundle ID or install kind, or introduces a new direct-download URL; those changes require an app release.
 - Direct user-supplied IPA URLs may carry a publisher-supplied SHA-256, which Signet verifies before keeping the download. Without one, Signet validates the IPA structure, encryption state, bundle identifiers, device family, architecture and minimum OS before signing, but the user is still responsible for trusting the source.
 - Direct IPA downloads share the catalog's 2 GiB size cap. Oversized or interrupted downloads are removed rather than left in the cache.
+- Catalog update checks compare the checksum/version of the exact release recorded at install time, including moving Nightly tags and apps whose bundle numbering differs from release tags. Catalog updates are installed through the catalog path so checksum verification remains in force.
+- Network-routed lockdown sessions are refused if the device answers that TLS is not wanted; Signet does not continue a Wi-Fi device session in plaintext. USB behavior is unchanged.
 - Signet does not decrypt App Store apps, bypass DRM, use enterprise certificates, exploit the device, or bypass Apple's free-account quotas.
 
 ### Updates and release supply chain

@@ -35,4 +35,31 @@ describe('installed records', () => {
     expect(saved).not.toContain('user:secret')
     expect(saved).not.toContain('token=secret')
   })
+  it('keeps the exact catalog release an install recorded', async () => {
+    const installedStore = createMemoryInstalledStore()
+    const record = {
+      udid: 'udid',
+      bundleId: 'org.ppsspp.ppsspp.TEAMID',
+      originalBundleId: 'org.ppsspp.ppsspp',
+      name: 'PPSSPP',
+      version: '20000.0.0',
+      origin: {
+        kind: 'catalog',
+        appId: 'ppsspp',
+        channel: 'stable',
+        releaseVersion: 'v2.0',
+        releaseSha256: 'a'.repeat(64)
+      },
+      installedAt: '2026-12-09T10:00:00.000Z',
+      keptKey: 'udid/org.ppsspp.ppsspp.TEAMID.ipa'
+    }
+    await installedStore.set(
+      'installed/udid',
+      utf8Encode(JSON.stringify([record]))
+    )
+
+    const records = await readRecords({ installed: installedStore }, 'udid')
+
+    expect(records[0]?.origin).toEqual(record.origin)
+  })
 })

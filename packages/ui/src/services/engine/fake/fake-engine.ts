@@ -27,6 +27,7 @@ import { fakeInstallSteps } from '@ui/services/engine/fake/fake-install-steps.ts
 import { createFakeInstalled } from '@ui/services/engine/fake/fake-installed.ts'
 import { createFakePairing } from '@ui/services/engine/fake/fake-pairing.ts'
 import { createFakePortal } from '@ui/services/engine/fake/fake-portal.ts'
+import { fakeReleaseSha256 } from '@ui/services/engine/fake/fake-release-sha.ts'
 import { createFakeSideStore } from '@ui/services/engine/fake/fake-sidestore.ts'
 import { createFakeSources } from '@ui/services/engine/fake/fake-sources.ts'
 import {
@@ -225,7 +226,7 @@ export const createFakeEngine = ({
         )
       ])
       reinstalled(
-        input.apps.flatMap((app) => (app.kind === 'catalog' ? [app.appId] : []))
+        input.apps.flatMap((app) => (app.kind === 'catalog' ? [app] : []))
       )
       updated(
         input.apps.flatMap((app) =>
@@ -295,11 +296,14 @@ export const createFakeEngine = ({
     },
     catalogApps: async () => fakeCatalogApps,
     // Each channel the app has, as GitHub would answer: a version, the asset's link, its size and date.
-    catalogReleases: async (appId) => {
+    catalogReleases: async (appId, onlyChannel) => {
       const app = fakeCatalogApps.find((candidate) => candidate.id === appId)
 
       return (['stable', 'nightly'] as const)
         .filter((channel) => app?.channels[channel])
+        .filter(
+          (channel) => onlyChannel === undefined || channel === onlyChannel
+        )
         .map((channel) => ({
           channel,
           version:
@@ -307,6 +311,7 @@ export const createFakeEngine = ({
               ? fakeAppFor({ kind: 'catalog', appId }).version
               : 'nightly-20261018',
           downloadUrl: `https://example.com/${appId}/${channel}/${appId}.ipa`,
+          sha256: fakeReleaseSha256(appId, channel),
           size: 24_000_000,
           publishedAt: new Date('2026-10-12T10:00:00Z')
         }))

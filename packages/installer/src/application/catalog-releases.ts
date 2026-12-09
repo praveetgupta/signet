@@ -8,6 +8,7 @@ export type CatalogRelease = {
   readonly channel: Channel
   readonly version: string
   readonly downloadUrl: string
+  readonly sha256: string
   readonly size?: number
   readonly publishedAt?: Date
 }
@@ -19,18 +20,22 @@ const releaseOf = (release: ResolvedRelease): CatalogRelease =>
     channel: release.channel,
     version: release.version,
     downloadUrl: release.url,
+    sha256: release.sha256,
     size: release.size,
     publishedAt: release.publishedAt
   })
 
 export const catalogReleases = async (
   deps: InstallerDeps,
-  appId: string
+  appId: string,
+  onlyChannel?: Channel
 ): Promise<CatalogRelease[]> => {
   const app = (await deps.catalog.manifest()).apps.find(
     (candidate) => candidate.id === appId
   )
-  const channels = CHANNELS.filter((channel) => app?.channels[channel])
+  const channels = CHANNELS.filter(
+    (channel) => channel === onlyChannel || onlyChannel === undefined
+  ).filter((channel) => app?.channels[channel])
   const releases: CatalogRelease[] = []
   const failures: unknown[] = []
 

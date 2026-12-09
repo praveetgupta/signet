@@ -146,6 +146,10 @@ export type AppOrigin =
       readonly kind: 'catalog'
       readonly appId: string
       readonly channel?: Channel
+      /** Release tag installed; bundle versions do not always use the same numbering. */
+      readonly releaseVersion?: string
+      /** SHA-256 of the release asset installed; also what makes a moving Nightly comparable. */
+      readonly releaseSha256?: string
     }
   | { readonly kind: 'url'; readonly url: string }
   | { readonly kind: 'file'; readonly name: string }

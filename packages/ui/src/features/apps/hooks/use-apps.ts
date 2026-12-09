@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
 
+import { useCatalogUpdateReleases } from '@ui/features/apps/hooks/use-catalog-update-releases.ts'
 import type { AppView } from '@ui/features/apps/types.ts'
 import { appUpdate } from '@ui/features/apps/utils/app-update.ts'
+import { catalogUpdate } from '@ui/features/apps/utils/catalog-update.ts'
 import {
   calendarDaysLeft,
   daysLeft,
@@ -38,6 +40,7 @@ export const useApps = () => {
   )
   const sources = useSourceApps().data ?? []
   const catalogApps = useCatalogApps().data ?? []
+  const catalogReleases = useCatalogUpdateReleases(installed.data ?? [])
   const catalogName = t('preload.sources.catalogName')
   const { settings } = useAutoRefreshSettings()
   const now = new Date()
@@ -52,7 +55,9 @@ export const useApps = () => {
       // iOS removes a profile once it expires: an app left without one is expired.
       tone: app.profileGone ? 'expired' : expiryTone(days, settings.daysBefore),
       from,
-      update: appUpdate(app, sources),
+      update:
+        catalogUpdate(app, catalogReleases.get(app.bundleId)) ??
+        appUpdate(app, sources),
       refresh: refreshPlan(app, from, catalogApps, sources, catalogName)
     }
   })

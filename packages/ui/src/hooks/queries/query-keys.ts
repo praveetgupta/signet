@@ -35,7 +35,8 @@ export const queryKeys = {
   /** Repair SideStore's check; under `apps`, so it's read again when a run ends. */
   sideStoreCheck: (udid: string | undefined, accountId: string | undefined) =>
     ['installed-apps', 'sidestore', udid ?? null, accountId ?? null] as const,
-  catalogReleases: (appId: string) => ['catalog', appId, 'releases'] as const,
+  catalogReleases: (appId: string, channel?: 'stable' | 'nightly') =>
+    ['catalog', appId, 'releases', channel ?? 'all'] as const,
   recommendedChannel: (appId: string, iosVersion: string | undefined) =>
     ['catalog', appId, 'channel', iosVersion ?? null] as const,
   appIdQuota: (query: TeamQuery | undefined) =>

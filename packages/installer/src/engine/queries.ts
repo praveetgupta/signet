@@ -122,7 +122,7 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   removeApp: ({ udid, bundleId }) => removeInstalledApp(deps, udid, bundleId),
   refreshPlan: (query) => planRefresh(deps, query),
   checkSideStore: (query) => checkSideStore(deps, query),
-  catalogReleases: (appId) => catalogReleases(deps, appId),
+  catalogReleases: (appId, channel) => catalogReleases(deps, appId, channel),
   deviceApps: (udid) => deviceApps(deps, udid),
   revealDeveloperMode: (udid) => revealDeveloperMode(deps, udid),
   anisetteServers: () => deps.apple.anisette.overview(),

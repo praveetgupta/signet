@@ -12,7 +12,9 @@ const originSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('catalog'),
     appId: z.string(),
-    channel: channel.optional()
+    channel: channel.optional(),
+    releaseVersion: z.string().optional(),
+    releaseSha256: z.string().optional()
   }),
   z.object({ kind: z.literal('url'), url: z.string() }),
   z.object({ kind: z.literal('file'), name: z.string() })

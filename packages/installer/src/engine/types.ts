@@ -215,8 +215,8 @@ export type EngineQueries = {
    * and that it holds, its pairing file). Asks Apple for the team's certificates.
    */
   checkSideStore(query: CheckSideStoreQuery): Promise<SideStoreCheck>
-  /** A catalog app's latest release on each of its channels (its details): version, .ipa link, size and date. */
-  catalogReleases(appId: string): Promise<CatalogRelease[]>
+  /** A catalog app's latest release on each of its channels, or one channel: version, link, checksum, size and date. */
+  catalogReleases(appId: string, channel?: Channel): Promise<CatalogRelease[]>
   /** What the on-device checklist needs about the device's apps (LocalDevVPN installed). */
   deviceApps(udid: string): Promise<DeviceApps>
   /** Makes the Developer Mode switch appear in the device's Settings. */

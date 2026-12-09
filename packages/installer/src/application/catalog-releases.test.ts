@@ -28,10 +28,34 @@ describe('catalogReleases', () => {
       expect.objectContaining({
         channel: 'stable',
         version: '1.0',
-        downloadUrl: 'https://example.com/a.ipa'
+        downloadUrl: 'https://example.com/a.ipa',
+        sha256: 'a'.repeat(64)
       })
     ])
     expect(harness.catalog.calls.resolved).toEqual(['stikdebug:stable'])
+  })
+
+  it('can answer one channel without asking GitHub about the other', async () => {
+    const harness = createHarness()
+    Object.assign(harness.catalog.catalog, {
+      manifest: async () => ({
+        version: 1,
+        apps: [
+          {
+            id: 'sidestore',
+            name: 'SideStore',
+            bundleId: 'com.SideStore.SideStore',
+            kind: 'sidestore',
+            channels: { stable: release, nightly: release }
+          }
+        ]
+      })
+    })
+
+    expect(await harness.engine.catalogReleases('sidestore', 'stable')).toEqual(
+      [expect.objectContaining({ channel: 'stable' })]
+    )
+    expect(harness.catalog.calls.resolved).toEqual(['sidestore:stable'])
   })
 
   it('keeps a channel that answers when another fails', async () => {
