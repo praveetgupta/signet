@@ -5,11 +5,13 @@ name: Release
 # notes come from docs/releases/<version>.md. Every file gets a Sigstore signature (<file>.sigstore.json) made with
 # this workflow's GitHub identity, so anyone can check it was built here from that tag. The macOS app is signed with
 # Signet's self-signed certificate (secrets MAC_CODESIGN_P12 and MAC_CODESIGN_PASSWORD), so the keychain
-# recognises every version. A pull request that changes the packaging builds them too, without publishing, so a
-# release never finds out first.
+# recognises every version. A pull request that changes the packaging, or a manual run on main, builds them too
+# without publishing, so a release never finds out first.
 on:
   push:
     tags: ['v*']
+  # Packages can be checked on main without making a release; publishing still happens only from a tag.
+  workflow_dispatch:
   pull_request:
     paths:
       - .github/workflows/release.yml
