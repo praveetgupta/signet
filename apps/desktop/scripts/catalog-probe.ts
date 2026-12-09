@@ -1,4 +1,5 @@
-// Maintainer tool: checks the catalog against the real manifest and GitHub (no account needed).
+// Maintainer tool: checks this checkout's catalog against GitHub (no account needed; set GITHUB_TOKEN when the
+// unauthenticated API rate limit is exhausted).
 //
 //   pnpm --filter @signet/desktop catalog-probe              # resolve every app and channel
 //   pnpm --filter @signet/desktop catalog-probe download sidestore stable   # also download (to a temp cache)
@@ -14,7 +15,7 @@ import {
   createCatalog,
   type DownloadProgress
 } from '@signet/catalog'
-import { SignetError } from '@signet/kernel'
+import { type HttpClient, SignetError } from '@signet/kernel'
 
 const CHANNELS = ['stable', 'nightly'] as const
 
@@ -77,9 +78,25 @@ const download = async (
 
 const [command = 'resolve', appId, channel] = process.argv.slice(2)
 const cacheDir = await mkdtemp(join(tmpdir(), 'signet-catalog-'))
+const nodeHttp = createNodeHttpClient()
+const githubToken = process.env.GITHUB_TOKEN ?? process.env.GITHUB_USER_TOKEN
+const http: HttpClient = {
+  request: (request) =>
+    nodeHttp.request({
+      ...request,
+      headers: {
+        ...request.headers,
+        ...(githubToken && request.url.startsWith('https://api.github.com/')
+          ? { authorization: `Bearer ${githubToken}` }
+          : {})
+      }
+    })
+}
 const catalog = createCatalog({
-  http: createNodeHttpClient(),
-  store: createFileDownloadStore(cacheDir)
+  http,
+  store: createFileDownloadStore(cacheDir),
+  // Always the checkout's built-in manifest: probing a catalog change must not read the older copy published on main.
+  config: { manifestUrl: 'http://127.0.0.1:9/catalog-unavailable' }
 })
 
 await printEveryRelease(catalog)
