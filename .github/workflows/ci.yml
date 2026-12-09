@@ -15,6 +15,7 @@ permissions:
 jobs:
   check:
     name: check (${{ matrix.os }})
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -43,6 +44,7 @@ jobs:
   # Electron 44 fetches its binary on first launch, not on install, and the build never launches it.
   desktop-build:
     name: desktop build (${{ matrix.os }})
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -63,6 +65,7 @@ jobs:
   macos-codesign:
     name: macos codesign parity
     runs-on: macos-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
@@ -94,6 +97,7 @@ jobs:
   ui-browser:
     name: ui layout and accessibility
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
       options: --user 1001 --ipc=host

@@ -42,6 +42,7 @@ jobs:
           - os: ubuntu-latest
             target: --linux
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     # macOS signing certificate, from two repository secrets (Settings › Secrets and variables › Actions):
     #   MAC_CODESIGN_P12       the self-signed "Signet Self-Signed Code Signing" certificate with its private key,
     #                          a .p12 file encoded with `base64 -i signet-codesign.p12` (RSA 3072, valid until 2036)
@@ -126,6 +127,7 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
       # Sigstore signs with the workflow's OIDC identity: no key to keep.
