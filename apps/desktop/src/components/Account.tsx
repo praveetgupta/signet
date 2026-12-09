@@ -18,6 +18,7 @@ export function Account({ status, accounts, overview, onChanged }: AccountProps)
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [pendingDestructive, setPendingDestructive] = useState<{ kind: "certificate" | "appid"; id: string; label: string }>();
 
   async function signIn(event: React.FormEvent) {
     event.preventDefault();
@@ -53,6 +54,45 @@ export function Account({ status, accounts, overview, onChanged }: AccountProps)
     try {
       await engine(["login", "--logout"]);
       setMessage("Signed out on this computer.");
+      onChanged();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function useAccount(accountEmail: string) {
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      await engine(["login", "--use", accountEmail]);
+      setMessage(`Now using ${accountEmail}.`);
+      onChanged();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function completeDestructiveAction() {
+    if (!pendingDestructive) return;
+    setBusy(true);
+    setError("");
+    setMessage("");
+    try {
+      if (pendingDestructive.kind === "certificate") {
+        const result = await engine<Record<string, unknown>>(["revoke-cert", pendingDestructive.id], undefined, { timeoutMs: 2 * 60_000 });
+        setMessage(result.invalidates_local_apps
+          ? "Certificate revoked. Apps signed on this computer may stop opening until they are refreshed with a new certificate."
+          : "Certificate revoked.");
+      } else {
+        await engine(["delete-app-id", pendingDestructive.id], undefined, { timeoutMs: 2 * 60_000 });
+        setMessage("App ID deleted. This frees the name for reuse; it does not refund this week's registration quota.");
+      }
+      setPendingDestructive(undefined);
       onChanged();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
@@ -129,9 +169,14 @@ export function Account({ status, accounts, overview, onChanged }: AccountProps)
             {accounts?.accounts?.length ? (
               <div className="metric-list">
                 {accounts.accounts.map((item) => (
-                  <div className="metric" key={item.email}>
-                    <span className="metric-label">{item.email}</span>
-                    <span className="metric-value">{item.active ? "Active" : item.team_id || "Saved"}</span>
+                  <div className="account-row" key={item.email}>
+                    <div>
+                      <strong>{item.email}</strong>
+                      <span>{item.active ? "Active" : item.team_id || "Saved"}</span>
+                    </div>
+                    {!item.active && (
+                      <button className="button secondary small" type="button" disabled={busy} onClick={() => void useAccount(item.email)}>Use</button>
+                    )}
                   </div>
                 ))}
               </div>
@@ -161,12 +206,54 @@ export function Account({ status, accounts, overview, onChanged }: AccountProps)
                 <div className="metric"><span className="metric-label">Registered devices</span><span className="metric-value">{overview.devices.length}</span></div>
                 {overview.certificates.length > 0 && (
                   <div className="certificate-list">
-                    {overview.certificates.slice(0, 4).map((certificate) => (
-                      <div className="certificate-row" key={certificate.serial || certificate.machine || certificate.name}>
-                        <strong>{certificate.ours ? "Signet certificate" : certificate.machine || certificate.name || "Certificate"}</strong>
-                        <span>{certificate.in_use_here ? "Used on this computer" : certificate.ours ? "Created by Signet elsewhere" : "Created outside Signet"}</span>
-                      </div>
-                    ))}
+                    {overview.certificates.slice(0, 4).map((certificate) => {
+                      const serial = certificate.serial || "";
+                      const label = certificate.ours ? "Signet certificate" : certificate.machine || certificate.name || "Certificate";
+                      return (
+                        <div className="certificate-row" key={serial || label}>
+                          <div>
+                            <strong>{label}</strong>
+                            <span>{certificate.in_use_here ? "Used on this computer" : certificate.ours ? "Created by Signet elsewhere" : "Created outside Signet"}</span>
+                          </div>
+                          {serial && (
+                            <button className="button secondary small" type="button" disabled={busy} onClick={() => setPendingDestructive({ kind: "certificate", id: serial, label })}>Revoke</button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+                {overview.app_ids.length > 0 && (
+                  <div className="certificate-list">
+                    {overview.app_ids.slice(0, 5).map((appId) => {
+                      const id = appId.id || "";
+                      const label = appId.name || appId.identifier || "App ID";
+                      return (
+                        <div className="certificate-row" key={id || appId.identifier}>
+                          <div>
+                            <strong>{label}</strong>
+                            <span>{appId.identifier || "Registered identifier"}</span>
+                          </div>
+                          {id && (
+                            <button className="button secondary small" type="button" disabled={busy} onClick={() => setPendingDestructive({ kind: "appid", id, label })}>Delete</button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+                {pendingDestructive && (
+                  <div className="notice" style={{ marginTop: 12 }}>
+                    <strong>{pendingDestructive.kind === "certificate" ? "Revoke this certificate?" : "Delete this App ID?"}</strong>
+                    <div>
+                      {pendingDestructive.kind === "certificate"
+                        ? `${pendingDestructive.label} will stop signing apps. Apps signed with it may stop opening until they are refreshed with a new certificate.`
+                        : `${pendingDestructive.label} will be removed. This frees the name, not one of this week's new registration slots.`}
+                    </div>
+                    <div className="header-actions" style={{ marginTop: 10 }}>
+                      <button className="button danger" type="button" disabled={busy} onClick={completeDestructiveAction}>{pendingDestructive.kind === "certificate" ? "Confirm revoke" : "Confirm delete"}</button>
+                      <button className="button secondary" type="button" disabled={busy} onClick={() => setPendingDestructive(undefined)}>Cancel</button>
+                    </div>
                   </div>
                 )}
                 <p className="quota-note">Deleting an App ID frees its name, not one of this week's new registrations. Signet keeps those numbers separate because Apple does.</p>
