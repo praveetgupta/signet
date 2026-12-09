@@ -24,6 +24,29 @@ fn engine_source_dir() -> PathBuf {
         .unwrap_or_else(|_| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../engine"))
 }
 
+fn looks_like_executable(path: &PathBuf) -> bool {
+    let mut file = match std::fs::File::open(path) {
+        Ok(file) => file,
+        Err(_) => return false,
+    };
+    let mut magic = [0_u8; 4];
+    if std::io::Read::read_exact(&mut file, &mut magic).is_err() {
+        return false;
+    }
+    matches!(
+        magic,
+        [0x7f, b'E', b'L', b'F']
+            | [b'M', b'Z', _, _]
+            | [b'#', b'!', _, _]
+            | [0xfe, 0xed, 0xfa, 0xce]
+            | [0xfe, 0xed, 0xfa, 0xcf]
+            | [0xce, 0xfa, 0xed, 0xfe]
+            | [0xcf, 0xfa, 0xed, 0xfe]
+            | [0xca, 0xfe, 0xba, 0xbe]
+            | [0xca, 0xfe, 0xba, 0xbf]
+    )
+}
+
 fn bundled_engine_binary() -> Option<PathBuf> {
     let executable = std::env::current_exe().ok()?;
     let directory = executable.parent()?;
@@ -33,7 +56,7 @@ fn bundled_engine_binary() -> Option<PathBuf> {
         "signet-engine"
     };
     let candidate = directory.join(name);
-    candidate.exists().then_some(candidate)
+    (candidate.exists() && looks_like_executable(&candidate)).then_some(candidate)
 }
 
 fn engine_command() -> Command {
@@ -407,6 +430,8 @@ impl EngineActor {
         command.stdout(std::process::Stdio::piped());
         command.stderr(std::process::Stdio::piped());
         command.kill_on_drop(true);
+        #[cfg(unix)]
+        command.process_group(0);
 
         let mut child = command
             .spawn()
@@ -476,11 +501,33 @@ impl EngineActor {
         drop(process.stdin);
         let exited = tokio::time::timeout(Duration::from_secs(2), process.child.wait()).await;
         if exited.is_err() {
-            let _ = process.child.kill().await;
+            kill_process_tree(&mut process.child).await;
         }
         let stderr = process.stderr.lock().await.clone();
         redact_text(&stderr, &HashMap::new())
     }
+}
+
+async fn kill_process_tree(child: &mut Child) {
+    if let Some(pid) = child.id() {
+        #[cfg(unix)]
+        {
+            let group = format!("-{pid}");
+            let _ = Command::new("kill")
+                .args(["-KILL", group.as_str()])
+                .status()
+                .await;
+        }
+        #[cfg(windows)]
+        {
+            let pid_text = pid.to_string();
+            let _ = Command::new("taskkill")
+                .args(["/PID", pid_text.as_str(), "/T", "/F"])
+                .status()
+                .await;
+        }
+    }
+    let _ = child.kill().await;
 }
 
 fn redact_text(text: &str, env: &HashMap<String, String>) -> String {
