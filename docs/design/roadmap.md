@@ -4,6 +4,16 @@
 
 > Historical note: milestones and pull-request references through phase 11 are inherited from IPAForge's upstream engineering history. They describe the engine Signet forked, not Signet release numbers or Signet-validated hardware coverage. Signet's current hardware-validation status is in [../validation.md](../validation.md).
 
+## Signet's forward plan
+
+1. Validate the real-hardware matrix in [../validation.md](../validation.md): Windows and macOS pairing, catalog/local/URL installs, Wi-Fi, refresh, quota and recovery paths.
+2. Keep hardening privacy, recovery, diagnostics, the curated catalog and release provenance without implying that automated tests replace device validation.
+3. Add trusted platform signatures before a paid or stable release: an Apple Developer ID with notarisation and the hardened runtime, plus the Windows publisher certificate chosen in [windows-distribution.md](windows-distribution.md).
+4. Replace machine-assisted translation drafts with reviewed community translations, prioritising the languages Signet's users actually report.
+5. Move to a beta only after meaningful hardware rows are validated, then to 1.0 after trusted signing, update reliability and recovery behavior are proven in use.
+
+## Inherited engineering milestones
+
 Each milestone is a **phase**. Phases are ordered by dependency. Phases 2 and 3 (device, Apple) can run in parallel.
 
 ## Product features (v1.0)
@@ -110,14 +120,14 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
     - [x] the macOS build is signed on pull requests too and its signature checked in CI; the window opens before the keychain is touched, which happens on first use; Accounts says when Apple IDs can't be saved; a credit at the foot of the sidebar; every workflow action pinned to a commit (#62)
     - [x] release files like other sideloaders ship: macOS `.zip` per architecture, Windows `.msi`, Linux deb and rpm for arm64 too, update metadata (`latest*.yml`, blockmaps), and a keyless Sigstore signature for every file, checked on pull requests before publishing (#63)
     - [x] the macOS app signed with Signet's own self-signed certificate (afterSign hook, certificate in repository secrets, its SHA-1 pinned and checked in CI), so the keychain trusts every version; step-by-step first-open instructions (#64)
-    - [x] release 0.1.0-alpha.2: the first release with the self-signed macOS app, the extra installers and Sigstore signatures (#65)
-    - [x] release 0.1.0-alpha.3: app sources, detailed install progress and the Apps section with SideStore-style refresh (#69)
-    - [x] release 0.1.0-alpha.4: Repair SideStore, SideStore QR codes, the on-device checklist, faster Wi-Fi installs, and the first version that updates itself, every update checked against its release's Sigstore signature (#75)
-    - [x] release 0.1.0-alpha.5, the first from the Signet organization: updates look for releases there (accepting signatures from the repository's old name too), the website and the AGPL-3.0 licence (#77)
-    - [x] release 0.1.0-alpha.6: anisette servers in Settings, sign-in that asks less, Refresh keeping the version, SideStore's remote pairing, and github.com/praveetgupta/signet rebuilding by itself (#85)
-    - [x] release 0.1.0-alpha.7: the Developer Portal, pairing files per app, saving signed `.ipa` files, `.p12` export and import, installs that never hang on a locked device, Patreon and the new Discord invite (#94)
-    - [x] release 0.1.0-alpha.8: the setup guide and tour, Wi-Fi without usbmuxd, the iOS 17.4+ tunnel over USB and Wi-Fi, Apple TV and Vision Pro pairing, expired apps whose profile iOS removed, and paid teams no longer stopped by the App ID limit (#95-#107)
-    - [x] release 0.1.0-alpha.9: the device check no longer hangs when a device is silent on remote pairing, and dependency security updates (#110, #112)
+    - [x] upstream IPAForge release 0.1.0-alpha.2: the first release with the self-signed macOS app, the extra installers and Sigstore signatures (#65)
+    - [x] upstream IPAForge release 0.1.0-alpha.3: app sources, detailed install progress and the Apps section with SideStore-style refresh (#69)
+    - [x] upstream IPAForge release 0.1.0-alpha.4: Repair SideStore, SideStore QR codes, the on-device checklist, faster Wi-Fi installs, and the first version that updates itself, every update checked against its release's Sigstore signature (#75)
+    - [x] upstream IPAForge release 0.1.0-alpha.5, the first from the Signet organization: updates look for releases there (accepting signatures from the repository's old name too), the website and the AGPL-3.0 licence (#77)
+    - [x] upstream IPAForge release 0.1.0-alpha.6: anisette servers in Settings, sign-in that asks less, Refresh keeping the version, SideStore's remote pairing, and github.com/praveetgupta/signet rebuilding by itself (#85)
+    - [x] upstream IPAForge release 0.1.0-alpha.7: the Developer Portal, pairing files per app, saving signed `.ipa` files, `.p12` export and import, installs that never hang on a locked device, Patreon and the new Discord invite (#94)
+    - [x] upstream IPAForge release 0.1.0-alpha.8: the setup guide and tour, Wi-Fi without usbmuxd, the iOS 17.4+ tunnel over USB and Wi-Fi, Apple TV and Vision Pro pairing, expired apps whose profile iOS removed, and paid teams no longer stopped by the App ID limit (#95-#107)
+    - [x] upstream IPAForge release 0.1.0-alpha.9: the device check no longer hangs when a device is silent on remote pairing, and dependency security updates (#110, #112)
     - [x] auto-update on launch with electron-updater from the GitHub releases: the window waits behind an update screen while Signet checks, downloads (with progress) and installs the new version, then reopens; offline or a slow check opens the app, a failed download offers Try again, the release page or going on; copies from a .msi, .deb or .rpm, which can't update themselves, name the file to download. The state reaches the UI over its own MessagePort (`serveUpdates`/`createUpdateClient` in `@signet/rpc`). What's new opens once after an update (the notes in New, Changed, Fixed and Removed lists) and the changelog page lists every version; the notes are in English, bundled in the UI (#74)
     - [x] every update is checked before it installs: its file must carry a Sigstore signature from `release.yml` on that version's own tag (sigstore-js against Sigstore's public logs), else the update screen says it failed; an install that fails before Signet quits says so too. Two small pnpm patches (`patches/`) name SHA-256 where `@sigstore/core` and `@tufjs/models` verify EC and RSA signatures without a hash: OpenSSL assumes it, Electron's BoringSSL refuses (`NO_DEFAULT_DIGEST`) (#74)
     - [x] the certificates the OS trusts (company proxies, self-hosted anisette servers with their own CA) are trusted for Apple and anisette requests and by Node's default, alongside Node's bundled roots and Apple's (`tls.getCACertificates('system')`) (#74)
