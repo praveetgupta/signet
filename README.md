@@ -26,6 +26,9 @@ Get the latest alpha from [GitHub Releases](https://github.com/praveetgupta/sign
 - Keeps credentials in OS-backed secret storage where available and writes shareable logs without passwords, tokens, or device identifiers.
 - Updates itself only from signed Signet releases published by this repository's release workflow.
 
+## Privacy
+
+Signet has no analytics, tracking, advertising, crash-reporting service, or Signet account. Credentials and device data stay on your computer except for the Apple, catalog, update, anisette, and app-source services needed for the action you choose. Read the full [privacy notice](docs/privacy.md).
 
 ## Legal and platform boundaries
 

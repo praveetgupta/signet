@@ -70,7 +70,7 @@ signet/
 | `apps/desktop/src/renderer/engine-port.ts` | Renderer: receives the ports and wraps each in a `Transport` for `createEngineClient` and `createUpdateClient` |
 | `apps/desktop/src/renderer/main.tsx` | Electron renderer: connects the `EngineClient` and the update client, then mounts `@signet/ui` with the browser services and a hash history |
 | `apps/desktop/electron-builder.yml` | Installers (DMG and zip, NSIS and MSI, AppImage, deb, rpm) and the update metadata: `pnpm --filter @signet/desktop dist` |
-| `.github/workflows/release.yml` | On a `v*` tag: builds the installers on all three systems and publishes the GitHub release (notes from `docs/releases/<version>.md`), then asks github.com/praveetgupta/signet to rebuild |
+| `.github/workflows/release.yml` | On a `v*` tag: builds the installers on all three systems and publishes the GitHub release (notes from `docs/releases/<version>.md`), and signs every published file with Sigstore |
 | `apps/desktop/electron.vite.config.ts` | electron-vite builds for main, preload and renderer (`pnpm --filter @signet/desktop dev` / `build`) |
 | `packages/ui/src/services/engine/fake/fake-engine.ts` | The fake Engine the browser dev host and UI tests use (`?scenario=` in dev) |
 | `packages/installer/src/application/device-watch.ts` | The device feed (usbmuxd `Listen`, reconnect, fallback polling) behind `engine.watchDevices` |
@@ -107,6 +107,7 @@ signet/
 | Translations | docs/translations.md | What is translated, how a language is added and shipped |
 | Code of Conduct | docs/CODE_OF_CONDUCT.md | Contributor Covenant 2.1 |
 | Security Policy | docs/SECURITY.md | Private vulnerability reporting |
+| Privacy | docs/privacy.md | Local data, network services, and no-telemetry policy |
 | Signer format spec | docs/design/signer-spec.md | Byte-level iOS code-signing reference |
 
 ## Design documents

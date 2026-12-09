@@ -113,6 +113,10 @@ Signet places the pairing file and certificate SideStore needs automatically.
   - **Linux:** remove the AppImage or the package.
 - **Your saved accounts** are kept in the system keychain. Sign them out in **Manage → Accounts** before uninstalling if you want them gone.
 
+## Privacy
+
+Signet has no analytics or tracking. Read [Privacy](privacy.md) for the local data it stores and the Apple, GitHub, Sigstore, anisette, catalog, and app-source services it contacts.
+
 ## Problems?
 
 - [Device](device.md) explains device errors, and [Apple Account](apple-account.md) explains sign-in errors. Each error message names its code.
