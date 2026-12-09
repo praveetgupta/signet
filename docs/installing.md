@@ -30,6 +30,12 @@ cosign verify-blob Signet-<version>-mac-arm64.dmg \
 
 The macOS app is signed with Signet's stable self-signed certificate, so versions have a consistent local code-signing identity. That is not Apple notarisation and does not prove the download came from this repository, so treat the Sigstore signature above as the release-authenticity check. The [code signing policy](code-signing-policy.md) explains exactly what each signature means.
 
+Newer releases also carry GitHub build-provenance attestations. With a current GitHub CLI, this verifies that the file came from this repository's GitHub Actions build:
+
+```bash
+gh attestation verify Signet-<version>-mac-arm64.dmg --repo praveetgupta/signet
+```
+
 Neither check replaces Apple's notarisation, so your system still asks before the first open (below).
 
 ### Opening Signet the first time

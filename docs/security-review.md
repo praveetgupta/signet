@@ -33,7 +33,7 @@
 ### Updates and release supply chain
 
 - Automatic updates install only files signed by this repository's release workflow for the matching version tag. The Sigstore identity and issuer are pinned; upstream IPAForge releases are not accepted.
-- Release files also carry `SHA256SUMS.txt` and individual Sigstore bundles for manual verification.
+- Release files also carry `SHA256SUMS.txt`, individual Sigstore bundles, and GitHub build-provenance attestations for manual verification.
 - The macOS self-signed certificate gives versions a stable local code-signing identity but is not Apple notarisation and is not treated as release-authenticity proof.
 - Release actions are pinned by commit SHA. The release workflow verifies macOS code signatures before upload.
 - Runtime dependency licenses are audited and shipped in `THIRD_PARTY_NOTICES.md`; `pnpm audit:security` runs in CI.
