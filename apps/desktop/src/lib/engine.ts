@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import type { AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, RefreshSummary, SignetSettings, InstallRecord } from "./types";
+import type { AccountOverview, AccountStatus, AccountsState, AppleInstallerDownload, AppleSupportStatus, DeviceInfo, AppIcons, DeviceSummary, DoctorReport, RefreshSummary, SignetSettings, InstallRecord } from "./types";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
@@ -61,6 +61,22 @@ function mockResponse(args: string[]): unknown {
   }
   if (command === "login" && args.includes("--status")) {
     return { authenticated: false, account_count: 0 };
+  }
+  if (command === "slots") {
+    return {
+      account: "avery@example.com",
+      team: { id: "TEAM123456", name: "Avery Example (Personal Team)", type: "Individual" },
+      certificates: [
+        { serial: "ABC123", machine: "Signet", type: "Development", ours: true, in_use_here: true }
+      ],
+      app_ids: [
+        { id: "1", identifier: "com.example.delta.TEAM123456", name: "Delta" },
+        { id: "2", identifier: "com.example.sidestore.TEAM123456", name: "SideStore" }
+      ],
+      registered_app_ids: 2,
+      weekly_app_id_limit: 10,
+      devices: [{ id: "device", name: "Avery’s iPhone", platform: "iOS" }]
+    };
   }
   if (command === "login" && args.includes("--accounts")) {
     return { accounts: [], active: null };
@@ -254,6 +270,18 @@ export function validateAccountStatus(value: unknown): AccountStatus {
     throw new Error("Signet engine returned an invalid authentication state");
   }
   return account as unknown as AccountStatus;
+}
+
+
+export function validateAccountOverview(value: unknown): AccountOverview {
+  const overview = requireRecord(value, "account overview");
+  requireArray(overview.certificates, "certificates");
+  requireArray(overview.app_ids, "app identifiers");
+  requireArray(overview.devices, "registered devices");
+  if (typeof overview.registered_app_ids !== "number" || typeof overview.weekly_app_id_limit !== "number") {
+    throw new Error("Signet engine returned invalid account quota fields");
+  }
+  return overview as unknown as AccountOverview;
 }
 
 export function validateAccountsState(value: unknown): AccountsState {

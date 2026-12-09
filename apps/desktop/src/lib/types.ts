@@ -49,6 +49,41 @@ export interface RefreshSummary {
 
 export type AppIcons = Record<string, string>;
 
+
+export interface AccountCertificate {
+  serial?: string;
+  name?: string;
+  machine?: string;
+  type?: string;
+  expires?: string;
+  status?: string;
+  ours?: boolean;
+  in_use_here?: boolean;
+}
+
+export interface AccountAppId {
+  id?: string;
+  identifier?: string;
+  name?: string;
+}
+
+export interface AccountDevice {
+  id?: string;
+  name?: string;
+  udid?: string;
+  platform?: string;
+}
+
+export interface AccountOverview {
+  account?: string;
+  team?: { id?: string; name?: string; type?: string };
+  certificates: AccountCertificate[];
+  app_ids: AccountAppId[];
+  registered_app_ids: number;
+  weekly_app_id_limit: number;
+  devices: AccountDevice[];
+}
+
 export interface SignetSettings {
   auto_refresh: boolean;
   keep_signed: boolean;

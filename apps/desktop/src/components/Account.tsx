@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { KeyRound, LogIn, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import { engine } from "../lib/engine";
-import type { AccountStatus, AccountsState } from "../lib/types";
+import type { AccountOverview, AccountStatus, AccountsState } from "../lib/types";
 
 interface AccountProps {
   status?: AccountStatus;
   accounts?: AccountsState;
+  overview?: AccountOverview;
   onChanged: () => void;
 }
 
-export function Account({ status, accounts, onChanged }: AccountProps) {
+export function Account({ status, accounts, overview, onChanged }: AccountProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -139,6 +140,41 @@ export function Account({ status, accounts, onChanged }: AccountProps) {
                 <div className="empty-state-icon"><KeyRound size={28} /></div>
                 <h2>No saved accounts</h2>
                 <p>Sign in once and Signet can reuse the local session until Apple asks for verification again.</p>
+              </div>
+            )}
+          </section>
+
+          <section className="card pad">
+            <div className="card-title">
+              <div>
+                <h2>Developer capacity</h2>
+                <p>What this Apple ID already uses before Signet spends more of it.</p>
+              </div>
+            </div>
+            {overview ? (
+              <div className="metric-list">
+                <div className="metric"><span className="metric-label">Team</span><span className="metric-value">{overview.team?.name || overview.team?.id || "Unknown"}</span></div>
+                <div className="metric"><span className="metric-label">Team type</span><span className="metric-value">{overview.team?.type || "Unknown"}</span></div>
+                <div className="metric"><span className="metric-label">Certificates</span><span className="metric-value">{overview.certificates.length}</span></div>
+                <div className="metric"><span className="metric-label">Registered App IDs</span><span className="metric-value">{overview.registered_app_ids}</span></div>
+                <div className="metric"><span className="metric-label">Weekly new App IDs</span><span className="metric-value">about {overview.weekly_app_id_limit}</span></div>
+                <div className="metric"><span className="metric-label">Registered devices</span><span className="metric-value">{overview.devices.length}</span></div>
+                {overview.certificates.length > 0 && (
+                  <div className="certificate-list">
+                    {overview.certificates.slice(0, 4).map((certificate) => (
+                      <div className="certificate-row" key={certificate.serial || certificate.machine || certificate.name}>
+                        <strong>{certificate.ours ? "Signet certificate" : certificate.machine || certificate.name || "Certificate"}</strong>
+                        <span>{certificate.in_use_here ? "Used on this computer" : certificate.ours ? "Created by Signet elsewhere" : "Created outside Signet"}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <p className="quota-note">Deleting an App ID frees its name, not one of this week's new registrations. Signet keeps those numbers separate because Apple does.</p>
+              </div>
+            ) : (
+              <div className="empty-state compact">
+                <h2>No account inventory yet</h2>
+                <p>After sign-in, Signet can show certificates, App IDs, devices, and renewal cost before provisioning.</p>
               </div>
             )}
           </section>

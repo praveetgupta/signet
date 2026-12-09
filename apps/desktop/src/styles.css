@@ -1033,6 +1033,42 @@ h1 {
   background: color-mix(in srgb, var(--danger) 10%, transparent);
 }
 
+
+.certificate-list {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.certificate-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.07);
+  font-size: 12px;
+}
+
+.certificate-row span,
+.quota-note {
+  color: var(--text-tertiary);
+}
+
+.quota-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.empty-state.compact {
+  padding: 18px;
+}
+
+.empty-state.compact h2 {
+  font-size: 17px;
+}
+
 .footer-note {
   margin-top: 24px;
   color: var(--text-tertiary);

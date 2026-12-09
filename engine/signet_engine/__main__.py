@@ -238,10 +238,13 @@ def _cmd_app_icons(args: argparse.Namespace) -> int:
 
 def _cmd_uninstall(args: argparse.Namespace) -> int:
     apps.uninstall(args.bundle_id, args.udid)
+    forgotten = refresh.forget(args.bundle_id)
     if args.json:
-        _emit(args, {"ok": True, "uninstalled": args.bundle_id})
+        _emit(args, {"ok": True, "uninstalled": args.bundle_id, "removed_from_registry": forgotten})
     else:
         print(f"Uninstalled {args.bundle_id}.")
+        if forgotten:
+            print("Removed from Signet's renewal list.")
     return 0
 
 

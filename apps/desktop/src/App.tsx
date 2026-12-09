@@ -6,8 +6,8 @@ import { Library } from "./components/Library";
 import { Settings } from "./components/Settings";
 import { Sidebar } from "./components/Sidebar";
 import { Sideload } from "./components/Sideload";
-import { engine, isDesktopRuntime, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateAppleSupportStatus, validateSettings, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
-import type { AccountStatus, AccountsState, AppleSupportStatus, DeviceInfo, SignetSettings, DeviceSummary, DoctorReport, InstallRecord, Page, ProgressItem } from "./lib/types";
+import { engine, isDesktopRuntime, onEngineEvent, onEngineProgress, validateAccountStatus, validateAccountsState, validateAccountOverview, validateAppleSupportStatus, validateSettings, validateDeviceInfo, validateDevices, validateDoctorReport, validateInstalls } from "./lib/engine";
+import type { AccountOverview, AccountStatus, AccountsState, AppleSupportStatus, DeviceInfo, SignetSettings, DeviceSummary, DoctorReport, InstallRecord, Page, ProgressItem } from "./lib/types";
 
 async function optional<T>(operation: () => Promise<T>): Promise<T | undefined> {
   try {
@@ -26,6 +26,7 @@ export default function App() {
   const [deviceInfo, setDeviceInfo] = useState<DeviceInfo>();
   const [account, setAccount] = useState<AccountStatus>();
   const [accounts, setAccounts] = useState<AccountsState>();
+  const [accountOverview, setAccountOverview] = useState<AccountOverview>();
   const [installs, setInstalls] = useState<InstallRecord[]>([]);
   const [progress, setProgress] = useState<ProgressItem[]>([]);
   const [refreshing, setRefreshing] = useState(false);
@@ -50,14 +51,15 @@ export default function App() {
         setBridgeError(cause instanceof Error ? cause.message : String(cause));
       }
 
-      const [doctorReport, devices, accountStatus, accountList, installList, support, preferenceState] = await Promise.all([
+      const [doctorReport, devices, accountStatus, accountList, installList, support, preferenceState, overview] = await Promise.all([
         optional(() => engine<DoctorReport>(["doctor"], undefined, { validate: validateDoctorReport })),
         optional(() => engine<DeviceSummary[]>(["devices"], undefined, { validate: validateDevices })),
         optional(() => engine<AccountStatus>(["login", "--status"], undefined, { validate: validateAccountStatus })),
         optional(() => engine<AccountsState>(["login", "--accounts"], undefined, { validate: validateAccountsState })),
         optional(() => engine<InstallRecord[]>(["installs"], undefined, { validate: validateInstalls })),
         optional(() => engine<AppleSupportStatus>(["apple-support"], undefined, { validate: validateAppleSupportStatus })),
-        optional(() => engine<SignetSettings>(["settings"], undefined, { validate: validateSettings }))
+        optional(() => engine<SignetSettings>(["settings"], undefined, { validate: validateSettings })),
+        optional(() => engine<AccountOverview>(["slots"], undefined, { timeoutMs: 60_000, validate: validateAccountOverview }))
       ]);
 
       if (doctorReport) setDoctor(doctorReport);
@@ -65,6 +67,7 @@ export default function App() {
       if (preferenceState) setSettings(preferenceState);
       if (accountStatus) setAccount(accountStatus);
       if (accountList) setAccounts(accountList);
+      setAccountOverview(overview);
       if (Array.isArray(installList)) setInstalls(installList);
 
       if (Array.isArray(devices) && devices.length > 0) {
@@ -158,7 +161,7 @@ export default function App() {
         {page === "home" && <Home doctor={doctor} deviceInfo={deviceInfo} account={account} installs={installs} onNavigate={setPage} onRefresh={refresh} />}
         {page === "sideload" && <Sideload progress={progress} onProgressClear={() => setProgress([])} />}
         {page === "library" && <Library installs={installs} onChanged={refresh} />}
-        {page === "account" && <Account status={account} accounts={accounts} onChanged={refresh} />}
+        {page === "account" && <Account status={account} accounts={accounts} overview={accountOverview} onChanged={refresh} />}
         {page === "diagnostics" && <Diagnostics doctor={doctor} appleSupport={appleSupport} onRun={refresh} />}
         {page === "settings" && <Settings />}
         {refreshing && <div style={{ position: "fixed", right: 22, bottom: 18, color: "var(--text-tertiary)", fontSize: 12 }}>Refreshing…</div>}
