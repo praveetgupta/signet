@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { ErrorCode, SignetError } from '@signet/kernel'
 import { renderAppHook } from '@ui/__tests__/hook-wrapper.tsx'
+import { usePreloadRows } from '@ui/features/preload/home/hooks/use-preload-rows.ts'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useAccounts } from '@ui/hooks/queries/use-accounts.ts'
 import { useAppIdQuota } from '@ui/hooks/queries/use-app-id-quota.ts'
@@ -135,6 +136,48 @@ describe('query hooks over the fake Engine', () => {
           accountId: WORK,
           source: { kind: 'file', path: '/picked/My App.ipa' }
         }),
+      { engine }
+    )
+    await serverStarted
+
+    rendered.unmount()
+
+    await vi.waitFor(() => expect(serverAborted).toBe(true))
+  })
+
+  it('cancels a Preload row inspection when the row query loses its observer', async () => {
+    let started: () => void = () => {}
+    const serverStarted = new Promise<void>((resolve) => {
+      started = resolve
+    })
+    let serverAborted = false
+    const engine = createFakeEngineClient({
+      overrides: {
+        planInstall: (_input, options) =>
+          new Promise(() => {
+            started()
+            options?.signal?.addEventListener(
+              'abort',
+              () => {
+                serverAborted = true
+              },
+              { once: true }
+            )
+          })
+      }
+    })
+    const rendered = renderAppHook(
+      () =>
+        usePreloadRows(
+          [
+            {
+              id: 'one',
+              label: 'My App.ipa',
+              source: { kind: 'file', path: '/picked/My App.ipa' }
+            }
+          ],
+          { udid: FAKE_IPHONE, accountId: WORK }
+        ),
       { engine }
     )
     await serverStarted

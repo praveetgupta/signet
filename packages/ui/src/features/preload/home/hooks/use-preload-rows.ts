@@ -26,7 +26,9 @@ export const usePreloadRows = (
 
       return {
         queryKey: queryKeys.planInstall(input),
-        queryFn: input ? () => engine.planInstall(input) : skipToken,
+        queryFn: input
+          ? ({ signal }) => engine.planInstall(input, { signal })
+          : skipToken,
         retry: false
       }
     })
