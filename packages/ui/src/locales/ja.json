@@ -361,6 +361,12 @@
     },
     "modeHint": "ライト、ダーク、またはシステムに合わせる。",
     "paletteHint": "アプリ全体の色(ライトとダーク)。",
+    "updates": {
+      "title": "アップデート",
+      "hint": "Signetは起動時にアップデートを確認します。ここでも確認できます。",
+      "upToDate": "Signetは最新です。",
+      "check": "今すぐ確認"
+    },
     "about": {
       "title": "Signetについて",
       "version": "バージョン {version}",

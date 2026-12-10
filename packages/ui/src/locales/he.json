@@ -361,6 +361,12 @@
     },
     "modeHint": "בהיר, כהה, או לפי המערכת שלך.",
     "paletteHint": "הצבעים של כל האפליקציה, בבהיר ובכהה.",
+    "updates": {
+      "title": "עדכונים",
+      "hint": "Signet בודק עדכונים כשהוא נפתח. אפשר לבדוק גם כאן.",
+      "upToDate": "Signet מעודכן.",
+      "check": "בדיקה עכשיו"
+    },
     "about": {
       "title": "על Signet",
       "version": "גרסה {version}",

@@ -361,6 +361,12 @@
     },
     "modeHint": "Világos, sötét, vagy ahogy a rendszered.",
     "paletteHint": "Az egész alkalmazás színei, világosban és sötétben.",
+    "updates": {
+      "title": "Frissítések",
+      "hint": "A Signet megnyitáskor ellenőrzi a frissítéseket. Itt is ellenőrizhet.",
+      "upToDate": "A Signet naprakész.",
+      "check": "Ellenőrzés most"
+    },
     "about": {
       "title": "A Signet névjegye",
       "version": "{version} verzió",

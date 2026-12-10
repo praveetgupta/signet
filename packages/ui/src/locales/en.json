@@ -345,6 +345,12 @@
         "save": "Save"
       }
     },
+    "updates": {
+      "title": "Updates",
+      "hint": "Signet checks when it opens. You can check here too.",
+      "upToDate": "Signet is up to date.",
+      "check": "Check now"
+    },
     "about": {
       "title": "About Signet",
       "version": "Version {version}",

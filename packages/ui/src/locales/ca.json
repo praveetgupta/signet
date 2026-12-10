@@ -361,6 +361,12 @@
     },
     "modeHint": "Clar, fosc o com tingui el sistema.",
     "paletteHint": "Els colors de tota l’app, en clar i en fosc.",
+    "updates": {
+      "title": "Actualitzacions",
+      "hint": "El Signet comprova actualitzacions en obrir-se. També ho pots comprovar aquí.",
+      "upToDate": "El Signet està actualitzat.",
+      "check": "Comprova-ho ara"
+    },
     "about": {
       "title": "Quant a Signet",
       "version": "Versió {version}",

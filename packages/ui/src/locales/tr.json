@@ -361,6 +361,12 @@
     },
     "modeHint": "Açık, koyu ya da sisteminiz nasılsa öyle.",
     "paletteHint": "Tüm uygulamanın renkleri, açık ve koyu modda.",
+    "updates": {
+      "title": "Güncellemeler",
+      "hint": "Signet açıldığında güncellemeleri denetler. Buradan da denetleyebilirsiniz.",
+      "upToDate": "Signet güncel.",
+      "check": "Şimdi denetle"
+    },
     "about": {
       "title": "Signet Hakkında",
       "version": "Sürüm {version}",

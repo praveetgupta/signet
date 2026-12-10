@@ -361,6 +361,12 @@
     },
     "modeHint": "Terang, gelap, atau mengikuti sistemmu.",
     "paletteHint": "Warna seluruh aplikasi, dalam mode terang dan gelap.",
+    "updates": {
+      "title": "Pembaruan",
+      "hint": "Signet memeriksa pembaruan saat dibuka. Anda juga dapat memeriksa di sini.",
+      "upToDate": "Signet sudah diperbarui.",
+      "check": "Periksa sekarang"
+    },
     "about": {
       "title": "Tentang Signet",
       "version": "Versi {version}",

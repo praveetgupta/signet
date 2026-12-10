@@ -361,6 +361,12 @@
     },
     "modeHint": "Svijetlo, tamno ili kao tvoj sustav.",
     "paletteHint": "Boje cijele aplikacije, u svijetlom i tamnom načinu.",
+    "updates": {
+      "title": "Ažuriranja",
+      "hint": "Signet provjerava ažuriranja prilikom otvaranja. Možete provjeriti i ovdje.",
+      "upToDate": "Signet je ažuran.",
+      "check": "Provjeri sada"
+    },
     "about": {
       "title": "O aplikaciji Signet",
       "version": "Verzija {version}",

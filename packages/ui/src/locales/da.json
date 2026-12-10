@@ -361,6 +361,12 @@
     },
     "modeHint": "Lys, mørk eller som dit system.",
     "paletteHint": "Farverne i hele appen, i lys og mørk.",
+    "updates": {
+      "title": "Opdateringer",
+      "hint": "Signet søger efter opdateringer, når det åbnes. Du kan også søge her.",
+      "upToDate": "Signet er opdateret.",
+      "check": "Søg nu"
+    },
     "about": {
       "title": "Om Signet",
       "version": "Version {version}",

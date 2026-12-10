@@ -361,6 +361,12 @@
     },
     "modeHint": "淺色、深色，或跟隨系統。",
     "paletteHint": "整個 App 的色彩，含淺色與深色。",
+    "updates": {
+      "title": "更新",
+      "hint": "Signet 開啟時會檢查更新。你也可以在這裡檢查。",
+      "upToDate": "Signet 已是最新版本。",
+      "check": "立即檢查"
+    },
     "about": {
       "title": "關於 Signet",
       "version": "版本 {version}",

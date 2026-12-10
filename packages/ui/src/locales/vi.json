@@ -361,6 +361,12 @@
     },
     "modeHint": "Sáng, tối, hoặc theo hệ thống của bạn.",
     "paletteHint": "Màu sắc của toàn bộ ứng dụng, ở chế độ sáng và tối.",
+    "updates": {
+      "title": "Bản cập nhật",
+      "hint": "Signet kiểm tra bản cập nhật khi mở. Bạn cũng có thể kiểm tra tại đây.",
+      "upToDate": "Signet đã được cập nhật.",
+      "check": "Kiểm tra ngay"
+    },
     "about": {
       "title": "Giới thiệu về Signet",
       "version": "Phiên bản {version}",

@@ -361,6 +361,12 @@
     },
     "modeHint": "Licht, donker of zoals je systeem.",
     "paletteHint": "De kleuren van de hele app, in licht en donker.",
+    "updates": {
+      "title": "Updates",
+      "hint": "Signet controleert op updates wanneer het wordt geopend. Je kunt ook hier controleren.",
+      "upToDate": "Signet is up-to-date.",
+      "check": "Nu controleren"
+    },
     "about": {
       "title": "Over Signet",
       "version": "Versie {version}",

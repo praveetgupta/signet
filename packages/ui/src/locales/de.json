@@ -361,6 +361,12 @@
     },
     "modeHint": "Hell, dunkel oder wie dein System.",
     "paletteHint": "Die Farben der ganzen App, hell und dunkel.",
+    "updates": {
+      "title": "Updates",
+      "hint": "Signet sucht beim Öffnen nach Updates. Du kannst auch hier suchen.",
+      "upToDate": "Signet ist aktuell.",
+      "check": "Jetzt prüfen"
+    },
     "about": {
       "title": "Über Signet",
       "version": "Version {version}",

@@ -361,6 +361,12 @@
     },
     "modeHint": "Jasny, ciemny albo taki jak w systemie.",
     "paletteHint": "Kolory całej aplikacji, w trybie jasnym i ciemnym.",
+    "updates": {
+      "title": "Aktualizacje",
+      "hint": "Signet sprawdza aktualizacje przy otwieraniu. Możesz też sprawdzić tutaj.",
+      "upToDate": "Signet jest aktualny.",
+      "check": "Sprawdź teraz"
+    },
     "about": {
       "title": "Informacje o Signet",
       "version": "Wersja {version}",

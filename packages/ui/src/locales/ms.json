@@ -361,6 +361,12 @@
     },
     "modeHint": "Cerah, gelap, atau mengikut sistem anda.",
     "paletteHint": "Warna seluruh apl, dalam mod cerah dan gelap.",
+    "updates": {
+      "title": "Kemas kini",
+      "hint": "Signet menyemak kemas kini apabila dibuka. Anda juga boleh menyemak di sini.",
+      "upToDate": "Signet adalah terkini.",
+      "check": "Semak sekarang"
+    },
     "about": {
       "title": "Perihal Signet",
       "version": "Versi {version}",

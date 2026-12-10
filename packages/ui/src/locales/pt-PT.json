@@ -361,6 +361,12 @@
     },
     "modeHint": "Claro, escuro, ou conforme o teu sistema.",
     "paletteHint": "As cores de toda a app, em claro e escuro.",
+    "updates": {
+      "title": "Atualizações",
+      "hint": "O Signet verifica atualizações ao abrir. Também pode verificar aqui.",
+      "upToDate": "O Signet está atualizado.",
+      "check": "Verificar agora"
+    },
     "about": {
       "title": "Acerca do Signet",
       "version": "Versão {version}",

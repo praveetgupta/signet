@@ -361,6 +361,12 @@
     },
     "modeHint": "Luminos, întunecat sau ca sistemul tău.",
     "paletteHint": "Culorile întregii aplicații, pe luminos și pe întunecat.",
+    "updates": {
+      "title": "Actualizări",
+      "hint": "Signet verifică actualizările la deschidere. Poți verifica și aici.",
+      "upToDate": "Signet este actualizat.",
+      "check": "Verifică acum"
+    },
     "about": {
       "title": "Despre Signet",
       "version": "Versiunea {version}",

@@ -361,6 +361,12 @@
     },
     "modeHint": "Vaalea, tumma tai järjestelmän mukainen.",
     "paletteHint": "Koko sovelluksen värit, vaaleana ja tummana.",
+    "updates": {
+      "title": "Päivitykset",
+      "hint": "Signet tarkistaa päivitykset avautuessaan. Voit tarkistaa myös tässä.",
+      "upToDate": "Signet on ajan tasalla.",
+      "check": "Tarkista nyt"
+    },
     "about": {
       "title": "Tietoa Signetistä",
       "version": "Versio {version}",

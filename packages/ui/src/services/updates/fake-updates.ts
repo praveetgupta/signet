@@ -38,7 +38,38 @@ const sampleStates: Readonly<Record<string, UpdateState>> = {
   }
 }
 
-export const updatesFromSearch = (search: string): UpdateSource =>
-  createFixedUpdateSource(
-    sampleStates[new URLSearchParams(search).get('update') ?? '']
-  )
+const SETTLED = new Set(['idle', 'failed', 'manual'])
+const SCRIPTED_CHECK_MS = 700
+
+/** The browser pretend-updater: idle until asked, then a short check finds the sample manual update. */
+const createScriptedUpdates = (): UpdateSource => {
+  let state: UpdateState = { phase: 'idle' }
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const listeners = new Set<(state: UpdateState) => void>()
+  const set = (next: UpdateState) => {
+    state = next
+    for (const listener of [...listeners]) listener(next)
+  }
+
+  return {
+    current: () => state,
+    subscribe: (listener) => {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    retry: () => {
+      if (!SETTLED.has(state.phase)) return
+      if (timer) clearTimeout(timer)
+      set({ phase: 'checking' })
+      timer = setTimeout(() => {
+        set(sampleStates.manual ?? { phase: 'idle' })
+      }, SCRIPTED_CHECK_MS)
+    }
+  }
+}
+
+export const updatesFromSearch = (search: string): UpdateSource => {
+  const sample = sampleStates[new URLSearchParams(search).get('update') ?? '']
+
+  return sample ? createFixedUpdateSource(sample) : createScriptedUpdates()
+}

@@ -361,6 +361,12 @@
     },
     "modeHint": "Svetlý, tmavý, alebo podľa systému.",
     "paletteHint": "Farby celej aplikácie, vo svetlom aj tmavom režime.",
+    "updates": {
+      "title": "Aktualizácie",
+      "hint": "Signet kontroluje aktualizácie pri otvorení. Môžete skontrolovať aj tu.",
+      "upToDate": "Signet je aktuálny.",
+      "check": "Skontrolovať teraz"
+    },
     "about": {
       "title": "O aplikácii Signet",
       "version": "Verzia {version}",

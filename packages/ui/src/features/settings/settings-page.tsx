@@ -5,6 +5,7 @@ import { AboutSettings } from '@ui/features/settings/components/about-settings.t
 import { AppearanceSettings } from '@ui/features/settings/components/appearance-settings.tsx'
 import { DownloadCacheSettings } from '@ui/features/settings/components/download-cache-settings.tsx'
 import { SetupGuideSettings } from '@ui/features/settings/components/setup-guide-settings.tsx'
+import { UpdateSettings } from '@ui/features/settings/components/update-settings.tsx'
 import { settingsTabLabelKeys } from '@ui/features/settings/constants.ts'
 import { useSettingsTab } from '@ui/features/settings/hooks/use-settings-tab.ts'
 import { useAnisetteServers } from '@ui/hooks/queries/use-anisette-servers.ts'
@@ -19,6 +20,7 @@ export const SettingsPage = () => {
       labelKey: settingsTabLabelKeys.general,
       panel: (
         <>
+          <UpdateSettings />
           <AppearanceSettings />
           <DownloadCacheSettings />
           <SetupGuideSettings />
