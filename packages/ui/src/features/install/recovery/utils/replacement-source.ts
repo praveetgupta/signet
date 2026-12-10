@@ -6,6 +6,8 @@ import type {
 export type ReplacementFacts = {
   readonly replaces?: string | undefined
   readonly customize?: InstallCustomization | undefined
+  /** The exact version a refresh/update or already-approved install must remain. */
+  readonly version?: string | undefined
 }
 
 /** The picked file as the failed app's source, keeping the install/update choices that belong to the app rather than the file. */
@@ -25,6 +27,7 @@ export const replacementSource = (
     kind: 'file',
     path,
     ...(replaces ? { replaces } : {}),
-    ...(customize ? { customize } : {})
+    ...(customize ? { customize } : {}),
+    ...(facts.version ? { version: facts.version } : {})
   }
 }

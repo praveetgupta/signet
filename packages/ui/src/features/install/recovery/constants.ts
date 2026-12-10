@@ -165,7 +165,11 @@ export const fixes = {
     howKey: 'recovery.fix.chooseAnotherChannel.how',
     buttonKey: 'recovery.fix.chooseAnotherChannel.button'
   },
-  [R.ImportIpa]: { kind: 'later' },
+  [R.ImportIpa]: {
+    kind: 'import',
+    howKey: 'recovery.fix.importIpa.how',
+    buttonKey: 'recovery.fix.importIpa.button'
+  },
   [R.UpdateSignet]: { kind: 'later' },
   // Always offered under every failure, next to Copy diagnostics.
   [R.ReportIssue]: { kind: 'later' }

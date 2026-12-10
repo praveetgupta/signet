@@ -907,6 +907,10 @@
         "how": "Válassz egy csere-.ipa-fájlt ezen a számítógépen. A telepítés vele indul újra.",
         "button": ".ipa-fájl kiválasztása…"
       },
+      "importIpa": {
+        "how": "Válassza ki az ehhez a telepítéshez szükséges .ipa-fájlt ezen a számítógépen. A telepítés azzal újrakezdődik.",
+        "button": ".ipa importálása…"
+      },
       "verifyEmail": {
         "how": "Erősítsd meg ennek az Apple ID-nek az e-mail-címét az Apple weboldalán:"
       },

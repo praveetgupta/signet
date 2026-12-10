@@ -907,6 +907,10 @@
         "how": "在这台电脑上选择一个替换用的 .ipa。安装会以它重新开始。",
         "button": "选择 .ipa…"
       },
+      "importIpa": {
+        "how": "在此电脑上选择此次安装所需的 .ipa 文件。安装将使用该文件重新开始。",
+        "button": "导入 .ipa…"
+      },
       "verifyEmail": {
         "how": "请在 Apple 网站上验证此 Apple ID 的电子邮件地址："
       },

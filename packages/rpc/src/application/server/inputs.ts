@@ -17,7 +17,7 @@ import type {
   PlanInstallInput,
   RefreshAppsInput
 } from '@signet/installer'
-import { compact } from '@signet/kernel'
+import { compact, isSignetError, SignetError } from '@signet/kernel'
 
 /** What turning a named IPA into a source needs: the resolver, the Engine (for kept IPAs) and the device. */
 export type SourceContext = {
@@ -84,6 +84,7 @@ export const toAppSource = async (
     file,
     origin: { kind: 'file' as const, name: file.name },
     replaces: source.replaces,
+    version: source.version,
     customize: exactCustomization(source.customize)
   })
 }
@@ -102,6 +103,17 @@ export const toPlanInstallInput = async (
     )
   })
 
+/** Marks an input-resolution failure with the app it belongs to, since it happens before the run has steps. */
+const withSourceIndex = (error: unknown, index: number): unknown => {
+  if (!isSignetError(error)) return error
+
+  return new SignetError(error.code, {
+    message: error.message,
+    cause: error.cause,
+    data: { ...error.data, sourceIndex: index }
+  })
+}
+
 const toAppSources = async (
   input: InstallAppsCall,
   context: Omit<SourceContext, 'udid'>,
@@ -110,10 +122,14 @@ const toAppSources = async (
   const apps: AppSource[] = []
 
   // One at a time: a picked file or kept-IPA lookup can fail, and a failure should not leave others running.
-  for (const source of input.apps)
-    apps.push(
-      await toAppSource(source, { ...context, udid: input.udid }, signal)
-    )
+  for (const [index, source] of input.apps.entries())
+    try {
+      apps.push(
+        await toAppSource(source, { ...context, udid: input.udid }, signal)
+      )
+    } catch (error) {
+      throw withSourceIndex(error, index)
+    }
 
   return apps
 }

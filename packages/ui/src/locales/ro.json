@@ -907,6 +907,10 @@
         "how": "Alege un fișier .ipa de înlocuire de pe acest computer. Instalarea începe din nou cu el.",
         "button": "Alege un fișier .ipa…"
       },
+      "importIpa": {
+        "how": "Alege fișierul .ipa de care are nevoie această instalare pe acest computer. Instalarea va reîncepe cu el.",
+        "button": "Importă un .ipa…"
+      },
       "verifyEmail": {
         "how": "Verifică adresa de e-mail a acestui Apple ID pe site-ul Apple:"
       },

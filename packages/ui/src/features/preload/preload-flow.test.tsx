@@ -698,6 +698,54 @@ describe('the Preload page', () => {
     ])
   }, 20_000)
 
+  it('imports the IPA an install could not get, keeping the approved version', async () => {
+    const user = userEvent.setup()
+    const engine = createFakeEngineClient({
+      scenario: 'wrong-app',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const installs = vi.spyOn(engine, 'installApps')
+    const chooser = vi.spyOn(engine, 'chooseIpas')
+    await renderApp('/preload', { engine })
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+
+    await user.click(installButton())
+    const box = await screen.findByRole('alert')
+    await user.click(
+      within(box).getByRole('button', {
+        name: t('recovery.fix.importIpa.button')
+      })
+    )
+
+    expect(
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: t('preload.run.title.completed', { count: 1, app: 'MyGame' })
+        },
+        { timeout: 10_000 }
+      )
+    ).toBeDefined()
+    expect(chooser).toHaveBeenCalledWith({
+      multiple: false,
+      title: t('recovery.import-ipa')
+    })
+    expect(installs).toHaveBeenCalledTimes(2)
+    expect(installs.mock.calls[1]?.[0].apps).toEqual([
+      {
+        kind: 'file',
+        path: '/Users/you/Downloads/MyGame.ipa',
+        version: '2.10.0'
+      }
+    ])
+  }, 20_000)
+
   it('tells the Install page that apps are being installed', async () => {
     const user = userEvent.setup()
     const { history } = await renderApp('/preload')

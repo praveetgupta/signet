@@ -45,6 +45,20 @@ describe('replacementSource', () => {
     })
   })
 
+  it('keeps a required version only when the recovery passes one', () => {
+    expect(
+      replacementSource(
+        '/Users/you/new.ipa',
+        { kind: 'url', url: 'https://example.com/old.ipa' },
+        { version: '2.0' }
+      )
+    ).toEqual({
+      kind: 'file',
+      path: '/Users/you/new.ipa',
+      version: '2.0'
+    })
+  })
+
   it('drops version and checksum state that described the old download', () => {
     expect(
       replacementSource('/Users/you/new.ipa', {

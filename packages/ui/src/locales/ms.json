@@ -907,6 +907,10 @@
         "how": "Pilih fail .ipa ganti pada komputer ini. Pemasangan bermula semula dengannya.",
         "button": "Pilih fail .ipa…"
       },
+      "importIpa": {
+        "how": "Pilih fail .ipa yang diperlukan oleh pemasangan ini pada komputer ini. Pemasangan akan bermula semula dengannya.",
+        "button": "Import .ipa…"
+      },
       "verifyEmail": {
         "how": "Sahkan alamat e-mel Apple ID ini di laman web Apple:"
       },

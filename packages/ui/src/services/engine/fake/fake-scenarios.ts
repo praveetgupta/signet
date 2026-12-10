@@ -42,6 +42,7 @@ export const fakeScenarioIds = [
   'offline',
   'checksum',
   'bad-ipa',
+  'wrong-app',
   'unsupported-ios',
   'anisette',
   'logs',
@@ -62,6 +63,7 @@ export const fakeFailures: Partial<Record<FakeScenarioId, FakeFailure>> = {
   offline: { stepId: 'resolve-0', code: ErrorCode.Offline },
   checksum: { stepId: 'download-0', code: ErrorCode.ChecksumMismatch },
   'bad-ipa': { stepId: 'inspect-0', code: ErrorCode.InvalidBundle },
+  'wrong-app': { stepId: 'inspect-0', code: ErrorCode.WrongApp },
   'unsupported-ios': { stepId: 'inspect-0', code: ErrorCode.UnsupportedIos },
   anisette: { stepId: 'sign-in', code: ErrorCode.AnisetteUnavailable }
 }

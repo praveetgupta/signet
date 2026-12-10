@@ -605,6 +605,30 @@ describe('runs', () => {
     ])
   })
 
+  it('carries a replacement file’s app and version requirements into the run', async () => {
+    const { client, control } = setup()
+    const handle = client.installApps({
+      ...ACCOUNT,
+      apps: [
+        {
+          kind: 'file',
+          path: '/picked/App.ipa',
+          replaces: 'com.example.app',
+          version: '2.0'
+        }
+      ]
+    })
+    await nextPrompt(handle)
+    handle.cancel()
+    await handle.result
+
+    expect(control.appInputs[0]?.apps[0]).toMatchObject({
+      kind: 'file',
+      replaces: 'com.example.app',
+      version: '2.0'
+    })
+  })
+
   it('refuses to answer when no question waits, like the Engine', () => {
     const { client } = setup()
     const handle = installApps(client)
@@ -710,6 +734,27 @@ describe('runs', () => {
     )
     await expect(other.result).rejects.toMatchObject({
       code: ErrorCode.InvalidRpcMessage
+    })
+  })
+
+  it('marks an input-resolution failure with the app it belongs to', async () => {
+    const { client, engine } = setup()
+    engine.installedSource = async () => {
+      throw new SignetError(ErrorCode.KeptIpaMissing)
+    }
+
+    await expect(
+      client.refreshApps({
+        ...ACCOUNT,
+        profiles: [],
+        apps: [
+          { kind: 'catalog', appId: 'sidestore' },
+          { kind: 'installed', bundleId: 'com.other.TEAM' }
+        ]
+      }).result
+    ).rejects.toMatchObject({
+      code: ErrorCode.KeptIpaMissing,
+      data: { sourceIndex: 1 }
     })
   })
 

@@ -907,6 +907,10 @@
         "how": "Tria un fitxer .ipa de reemplaçament en aquest ordinador. La instal·lació torna a començar amb ell.",
         "button": "Tria un fitxer .ipa…"
       },
+      "importIpa": {
+        "how": "Trieu el fitxer .ipa que necessita aquesta instal·lació en aquest ordinador. La instal·lació tornarà a començar amb ell.",
+        "button": "Importa un .ipa…"
+      },
       "verifyEmail": {
         "how": "Verifica l’adreça de correu d’aquest Apple ID al web d’Apple:"
       },

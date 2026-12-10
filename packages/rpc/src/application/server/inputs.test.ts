@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { toAppSource } from '@rpc/application/server/inputs.ts'
 import { ipaSourceSchema } from '@rpc/domain/protocol/inputs.ts'
 import type { Engine } from '@signet/installer'
+import { bytesFileSource } from '@signet/kernel'
 
 describe('toAppSource', () => {
   it('carries a direct link into the Engine without downloading it at the rpc boundary', async () => {
@@ -24,6 +25,34 @@ describe('toAppSource', () => {
       url,
       sha256: 'a'.repeat(64),
       version: '1.2'
+    })
+  })
+
+  it('keeps a replacement file’s required version on the Engine source', async () => {
+    const input = {
+      kind: 'file' as const,
+      path: '/Users/you/App.ipa',
+      replaces: 'com.example.app',
+      version: '2.0'
+    }
+    expect(ipaSourceSchema.parse(input)).toMatchObject({ version: '2.0' })
+
+    const source = await toAppSource(
+      input,
+      {
+        resolveIpa: vi.fn(async () =>
+          bytesFileSource('App.ipa', new Uint8Array())
+        ),
+        engine: {} as Engine,
+        udid: 'udid'
+      },
+      new AbortController().signal
+    )
+
+    expect(source).toMatchObject({
+      kind: 'file',
+      replaces: 'com.example.app',
+      version: '2.0'
     })
   })
 

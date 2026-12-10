@@ -907,6 +907,10 @@
         "how": "Hãy chọn một tệp .ipa thay thế trên máy tính này. Cài đặt sẽ bắt đầu lại với tệp đó.",
         "button": "Chọn một tệp .ipa…"
       },
+      "importIpa": {
+        "how": "Chọn tệp .ipa mà lần cài đặt này cần trên máy tính này. Quá trình cài đặt sẽ bắt đầu lại với tệp đó.",
+        "button": "Nhập .ipa…"
+      },
       "verifyEmail": {
         "how": "Hãy xác minh địa chỉ email của Apple ID này trên trang web của Apple:"
       },

@@ -907,6 +907,10 @@
         "how": "Pick a replacement .ipa on this computer. The install starts again with it.",
         "button": "Choose an .ipa…"
       },
+      "importIpa": {
+        "how": "Pick the .ipa this install needs on this computer. The install starts again with it.",
+        "button": "Import an .ipa…"
+      },
       "verifyEmail": {
         "how": "Verify the email address of this Apple ID at Apple’s website:"
       },

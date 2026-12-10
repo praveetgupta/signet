@@ -18,11 +18,13 @@ describe('recoveryFixes', () => {
     expect(recoveryFixes(['trust-computer', 'retry']).others).toEqual(['retry'])
   })
 
-  it('shows replacement-IPA recovery in apps runs', () => {
-    expect(recoveryFixes(['choose-another-ipa'], 'apps')).toEqual({
-      first: 'choose-another-ipa',
-      others: []
-    })
+  it('shows replacement and import IPA recovery in apps runs', () => {
+    expect(recoveryFixes(['choose-another-ipa', 'import-ipa'], 'apps')).toEqual(
+      {
+        first: 'choose-another-ipa',
+        others: ['import-ipa']
+      }
+    )
   })
 
   it('shows team recovery, leaving out only fixes whose screen comes later', () => {

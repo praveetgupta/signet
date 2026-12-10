@@ -907,6 +907,10 @@
         "how": "Odaberi zamjensku .ipa datoteku na ovom računalu. Instalacija počinje ponovno s njom.",
         "button": "Odaberi .ipa datoteku…"
       },
+      "importIpa": {
+        "how": "Odaberite .ipa datoteku potrebnu za ovu instalaciju na ovom računalu. Instalacija će ponovno započeti s njom.",
+        "button": "Uvezi .ipa…"
+      },
       "verifyEmail": {
         "how": "Potvrdi e-adresu ovog Apple ID-ja na Appleovoj web stranici:"
       },

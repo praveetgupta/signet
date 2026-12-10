@@ -907,6 +907,10 @@
         "how": "Vyber náhradní soubor .ipa v tomto počítači. Instalace s ním začne znovu.",
         "button": "Vybrat soubor .ipa…"
       },
+      "importIpa": {
+        "how": "Vyberte soubor .ipa, který tato instalace potřebuje, v tomto počítači. Instalace s ním začne znovu.",
+        "button": "Importovat .ipa…"
+      },
       "verifyEmail": {
         "how": "Ověř e-mailovou adresu tohoto Apple ID na webu Applu:"
       },

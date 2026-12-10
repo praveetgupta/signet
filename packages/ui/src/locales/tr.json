@@ -907,6 +907,10 @@
         "how": "Bu bilgisayarda yedek bir .ipa seçin. Yükleme onunla yeniden başlar.",
         "button": "Bir .ipa seç…"
       },
+      "importIpa": {
+        "how": "Bu bilgisayarda bu kurulumun gerektirdiği .ipa dosyasını seçin. Kurulum onunla yeniden başlar.",
+        "button": ".ipa içe aktar…"
+      },
       "verifyEmail": {
         "how": "Bu Apple ID’nin e-posta adresini Apple’ın web sitesinde doğrulayın:"
       },

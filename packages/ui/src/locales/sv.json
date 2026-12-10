@@ -907,6 +907,10 @@
         "how": "Välj en ersättnings-.ipa på den här datorn. Installationen börjar om med den.",
         "button": "Välj en .ipa…"
       },
+      "importIpa": {
+        "how": "Välj den .ipa-fil som installationen behöver på den här datorn. Installationen börjar om med den.",
+        "button": "Importera en .ipa…"
+      },
       "verifyEmail": {
         "how": "Verifiera e-postadressen för det här Apple-ID:t på Apples webbplats:"
       },

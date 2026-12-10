@@ -52,25 +52,32 @@ export const RecoveryBox = ({ run, failure, target }: RecoveryBoxProps) => {
     restart({ teamId })
   }
   const ipaIndex =
-    run.kind === 'apps' ? failedAppIndex(failure.stepId) : undefined
+    run.kind === 'apps'
+      ? failedAppIndex(failure.stepId, failure.error.data)
+      : undefined
   const failedApp =
     run.kind === 'apps' && ipaIndex !== undefined
       ? run.apps[ipaIndex]
       : undefined
   const canReplaceIpa = failedApp !== undefined
-  const onChooseIpa = () => {
+  const pickIpa = (forImport: boolean) => () => {
     if (run.kind !== 'apps' || ipaIndex === undefined) return
     engine
       .chooseIpas({
         multiple: false,
-        title: t('recovery.choose-another-ipa')
+        title: t(
+          forImport ? 'recovery.import-ipa' : 'recovery.choose-another-ipa'
+        )
       })
       .then(([picked]) => {
         const current = run.apps[ipaIndex]
         if (!picked || !current) return
+        const sourceVersion =
+          'version' in current.source ? current.source.version : undefined
         const source = replacementSource(picked.path, current.source, {
           replaces: current.replaces,
-          customize: current.customize
+          customize: current.customize,
+          ...(forImport ? { version: sourceVersion ?? current.version } : {})
         })
         restart({
           replaceApp: {
@@ -84,17 +91,24 @@ export const RecoveryBox = ({ run, failure, target }: RecoveryBoxProps) => {
       })
       .catch(() => logger.warn('could not open the file dialog'))
   }
+  const onChooseIpa = pickIpa(false)
+  const onImportIpa = pickIpa(true)
   const handlers = useFixHandlers(
     run,
     onChooseAccount,
     onChooseTeam,
-    onChooseIpa
+    onChooseIpa,
+    onImportIpa
   )
   const { labelValues, nextAppIdSlot } = useRecoveryContext(run)
   const { code } = failure.error
   const actions = engine
     .classify(failure.error)
-    .recovery.filter((action) => action !== R.ChooseAnotherIpa || canReplaceIpa)
+    .recovery.filter(
+      (action) =>
+        (action !== R.ChooseAnotherIpa && action !== R.ImportIpa) ||
+        canReplaceIpa
+    )
   const { first, others } = recoveryFixes(
     actions,
     run.kind,

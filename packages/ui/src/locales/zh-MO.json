@@ -907,6 +907,10 @@
         "how": "在這部電腦選擇一個替換用的 .ipa。安裝會以它重新開始。",
         "button": "選擇 .ipa…"
       },
+      "importIpa": {
+        "how": "在此電腦選擇此次安裝所需的 .ipa 檔案。安裝將使用該檔案重新開始。",
+        "button": "匯入 .ipa…"
+      },
       "verifyEmail": {
         "how": "請在 Apple 網站驗證此 Apple ID 的電郵地址："
       },

@@ -10,7 +10,7 @@ const channelSchema = z.enum(['stable', 'nightly'])
 /** Refresh or Update: the original bundle id of the installed app the IPA must be (anything else is refused). */
 const replaces = textSchema.optional()
 
-/** Refresh: the installed version, which a refresh never changes. */
+/** Refresh or Update: the exact version this IPA must be, when changing versions would violate the run. */
 const version = textSchema.max(128).optional()
 
 /** Advanced install choices: identity, and whether optional extensions are removed before signing. */
@@ -38,6 +38,7 @@ const fileIpaSchema = z.object({
   kind: z.literal('file'),
   path: textSchema,
   replaces,
+  version,
   customize: customizeSchema.optional()
 })
 

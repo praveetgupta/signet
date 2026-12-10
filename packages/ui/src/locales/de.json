@@ -907,6 +907,10 @@
         "how": "Wähle eine Ersatz-.ipa auf diesem Computer. Die Installation beginnt mit ihr neu.",
         "button": "Eine .ipa wählen…"
       },
+      "importIpa": {
+        "how": "Wählen Sie die .ipa-Datei, die diese Installation benötigt, auf diesem Computer. Die Installation beginnt damit erneut.",
+        "button": ".ipa importieren…"
+      },
       "verifyEmail": {
         "how": "Bestätige die E-Mail-Adresse dieser Apple-ID auf der Website von Apple:"
       },

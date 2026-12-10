@@ -907,6 +907,10 @@
         "how": "Velg en erstatnings-.ipa på denne datamaskinen. Installasjonen starter på nytt med den.",
         "button": "Velg en .ipa…"
       },
+      "importIpa": {
+        "how": "Velg .ipa-filen som denne installasjonen trenger, på denne datamaskinen. Installasjonen starter på nytt med den.",
+        "button": "Importer en .ipa…"
+      },
       "verifyEmail": {
         "how": "Bekreft e-postadressen til denne Apple-ID-en på Apples nettsted:"
       },
