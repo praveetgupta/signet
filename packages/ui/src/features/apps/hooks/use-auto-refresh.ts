@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useAppActions } from '@ui/features/apps/hooks/use-app-actions.ts'
 import { useApps } from '@ui/features/apps/hooks/use-apps.ts'
 import type { AppView } from '@ui/features/apps/types.ts'
+import { automaticAttention } from '@ui/features/apps/utils/attention.ts'
 import { dueAt } from '@ui/features/apps/utils/expiry.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
+import { useWindowFocus } from '@ui/hooks/use-window-focus.ts'
 import { isRunActive } from '@ui/state/active-run/run-view.ts'
 import {
   autoRefreshAttemptKey,
@@ -35,7 +38,13 @@ export const useAutoRefresh = () => {
   const { device, account, settings, managed, due } = useApps()
   const { run } = useRun()
   const { refresh } = useAppActions()
-  const { backgroundMode, logger } = useUiServices()
+  const { backgroundMode, logger, notifications } = useUiServices()
+  const { t } = useTranslation()
+  const focused = useWindowFocus()
+  const questionTitle = t('apps.auto.notifyQuestion.title')
+  const questionBody = t('apps.auto.notifyQuestion.body')
+  const failedTitle = t('apps.auto.notifyFailed.title')
+  const failedBody = t('apps.auto.notifyFailed.body')
   const tried = useRef(new Map<string, AutoRefreshAttempt>())
   const automaticFinalAttempts = useRef(new Set<string>())
   // Waking re-renders: the next due time is worked out again, and with it the next timer.
@@ -79,13 +88,27 @@ export const useAutoRefresh = () => {
     run.automatic === true &&
     run.view.status === 'waiting'
   useEffect(() => {
-    if (!waitingForAnswer || backgroundMode?.reveal === undefined) return
-    backgroundMode.reveal().catch((error: unknown) =>
-      logger.warn('could not reveal Signet for an automatic-refresh question', {
-        error
-      })
-    )
-  }, [waitingForAnswer, backgroundMode, logger])
+    if (!waitingForAnswer) return
+    void automaticAttention({
+      focused,
+      input: {
+        kind: 'automatic-refresh-question',
+        title: questionTitle,
+        body: questionBody
+      },
+      notifications,
+      backgroundMode,
+      logger
+    })
+  }, [
+    waitingForAnswer,
+    focused,
+    questionTitle,
+    questionBody,
+    notifications,
+    backgroundMode,
+    logger
+  ])
 
   // The first failures can be passing network/device trouble and are retried quietly. When the bounded tries are
   // spent, the existing failure and its recovery must not stay behind the tray while the app expires.
@@ -101,13 +124,30 @@ export const useAutoRefresh = () => {
   useEffect(() => {
     if (!automaticFailed || automaticFailedTeam === undefined) return
     automaticFinalAttempts.current.delete(automaticFailedTeam)
-    logger.warn('automatic refresh failed on its final retry; showing Signet')
-    backgroundMode?.reveal?.().catch((error: unknown) =>
-      logger.warn('could not reveal Signet after automatic refresh failed', {
-        error
-      })
+    logger.warn(
+      'automatic refresh failed on its final retry; getting attention'
     )
-  }, [automaticFailed, automaticFailedTeam, backgroundMode, logger])
+    void automaticAttention({
+      focused,
+      input: {
+        kind: 'automatic-refresh-failed',
+        title: failedTitle,
+        body: failedBody
+      },
+      notifications,
+      backgroundMode,
+      logger
+    })
+  }, [
+    automaticFailed,
+    automaticFailedTeam,
+    focused,
+    failedTitle,
+    failedBody,
+    notifications,
+    backgroundMode,
+    logger
+  ])
 
   // Wake up when the next app enters the refresh window, or when a failed try may be made again.
   const next = managed

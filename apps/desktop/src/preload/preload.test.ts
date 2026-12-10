@@ -10,6 +10,10 @@ import {
   LOGIN_AT_LOGIN_SET_CHANNEL
 } from '@desktop/shared/background-mode.ts'
 import { FILE_REFERENCES_GLOBAL } from '@desktop/shared/file-references.ts'
+import {
+  ATTENTION_NOTIFICATION_CHANNEL,
+  NOTIFICATIONS_GLOBAL
+} from '@desktop/shared/notifications.ts'
 import { RPC_PORT_CHANNEL } from '@desktop/shared/rpc-channel.ts'
 import type { LoginAtLoginState } from '@desktop/shared/types.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
@@ -22,6 +26,7 @@ const electron = vi.hoisted(() => ({
       if (channel === 'signet:background-mode:set') return undefined
       if (channel === 'signet:login-at-login:get') return 'approval-needed'
       if (channel === 'signet:login-at-login:set') return 'on'
+      if (channel === ATTENTION_NOTIFICATION_CHANNEL) return true
 
       return 'file-game'
     })
@@ -63,14 +68,14 @@ describe('forwardPorts', () => {
 })
 
 describe('the preload', () => {
-  it('listens only for the rpc and update ports, and exposes only dropped-file ids and background mode', async () => {
+  it('listens only for the rpc and update ports, and exposes only dropped-file ids, background mode and attention notifications', async () => {
     vi.stubGlobal('postMessage', vi.fn())
     await import('@desktop/preload/index.ts')
 
     expect(
       electron.ipcRenderer.on.mock.calls.map(([channel]) => channel)
     ).toEqual([RPC_PORT_CHANNEL, UPDATES_PORT_CHANNEL])
-    expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledTimes(2)
+    expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledTimes(3)
     const [fileKey, fileApi] = electron.contextBridge.exposeInMainWorld.mock
       .calls[0] as unknown as [
       string,
@@ -98,6 +103,29 @@ describe('the preload', () => {
       }
     ]
     expect(backgroundKey).toBe(BACKGROUND_MODE_GLOBAL)
+    const [notificationsKey, notificationsApi] = electron.contextBridge
+      .exposeInMainWorld.mock.calls[2] as unknown as [
+      string,
+      {
+        showAttention(input: {
+          kind: string
+          title: string
+          body: string
+        }): Promise<boolean>
+      }
+    ]
+    expect(notificationsKey).toBe(NOTIFICATIONS_GLOBAL)
+    expect(Object.keys(notificationsApi)).toEqual(['showAttention'])
+    const attention = {
+      kind: 'automatic-refresh-question',
+      title: 'title',
+      body: 'body'
+    }
+    await expect(notificationsApi.showAttention(attention)).resolves.toBe(true)
+    expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
+      ATTENTION_NOTIFICATION_CHANNEL,
+      attention
+    )
     expect(Object.keys(backgroundApi)).toEqual([
       'isEnabled',
       'setEnabled',

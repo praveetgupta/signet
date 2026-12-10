@@ -1292,6 +1292,14 @@
       "days": "{count, plural, other {còn # ngày}}",
       "background": "Chạy trong nền",
       "backgroundBody": "Khi bạn đóng cửa sổ, Signet vẫn nằm trong thanh menu hoặc khay hệ thống để tính năng tự động làm mới có thể tiếp tục. Nhấp vào biểu tượng để mở lại hoặc dùng menu của nó để thoát hoàn toàn.",
+      "notifyQuestion": {
+        "title": "Signet cần sự chú ý của bạn",
+        "body": "Quá trình tự động làm mới ứng dụng đang chờ câu trả lời."
+      },
+      "notifyFailed": {
+        "title": "Không thể làm mới ứng dụng",
+        "body": "Mở Signet để hoàn tất làm mới ứng dụng của bạn."
+      },
       "backgroundToggle": "Tiếp tục chạy",
       "login": "Mở khi đăng nhập",
       "loginBody": "Signet mở khi bạn đăng nhập vào máy tính này. Nếu tùy chọn nền đang bật, ứng dụng khởi động ẩn; nếu không, ứng dụng mở bình thường.",

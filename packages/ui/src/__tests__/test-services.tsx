@@ -17,6 +17,7 @@ import { createMemoryFileSaver } from '@ui/services/system/file-saver.ts'
 import { createMemoryLinkOpener } from '@ui/services/system/link-opener.ts'
 import { createFixedLocaleSource } from '@ui/services/system/locale-source.ts'
 import type {
+  AttentionNotificationsHost,
   BackgroundModeHost,
   ColorScheme,
   ColorSchemeSource,
@@ -70,6 +71,8 @@ export type TestServicesOptions = {
   readonly system?: HostSystem
   /** The desktop host's close-to-background preference; absent by default. */
   readonly backgroundMode?: BackgroundModeHost
+  /** Native attention notifications; absent by default. */
+  readonly notifications?: AttentionNotificationsHost
 }
 
 const ENGLISH = ['en-US']
@@ -85,7 +88,8 @@ export const createTestServices = ({
   updates = createFixedUpdateSource(),
   appVersion = '0.0.0-test',
   system = 'linux',
-  backgroundMode
+  backgroundMode,
+  notifications
 }: TestServicesOptions = {}) => {
   const records: LogRecord[] = []
   const scheme = createControllableScheme('light')
@@ -115,6 +119,7 @@ export const createTestServices = ({
     links,
     system,
     ...(backgroundMode ? { backgroundMode } : {}),
+    ...(notifications ? { notifications } : {}),
     appVersion,
     updates
   }

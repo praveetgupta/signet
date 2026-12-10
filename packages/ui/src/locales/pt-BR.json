@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# dia restante} other {# dias restantes}}",
       "background": "Executar em segundo plano",
       "backgroundBody": "Ao fechar a janela, o Signet permanece na barra de menus ou na bandeja do sistema para que a renovação automática continue. Clique no ícone para abri-lo novamente ou use o menu para encerrá-lo completamente.",
+      "notifyQuestion": {
+        "title": "O Signet precisa da sua atenção",
+        "body": "A renovação automática de apps está aguardando uma resposta."
+      },
+      "notifyFailed": {
+        "title": "Não foi possível renovar os apps",
+        "body": "Abra o Signet para concluir a renovação dos seus apps."
+      },
       "backgroundToggle": "Continuar executando",
       "login": "Abrir ao iniciar sessão",
       "loginBody": "O Signet abre quando você inicia sessão neste computador. Se a opção de segundo plano estiver ativada, ele começa oculto; caso contrário, abre normalmente.",

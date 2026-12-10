@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# den} few {# dny} other {# dní}}",
       "background": "Spustit na pozadí",
       "backgroundBody": "Když zavřete okno, Signet zůstane v řádku nabídek nebo v systémové liště, aby automatická aktualizace mohla pokračovat. Kliknutím na ikonu jej znovu otevřete nebo jej pomocí nabídky zcela ukončete.",
+      "notifyQuestion": {
+        "title": "Signet potřebuje vaši pozornost",
+        "body": "Automatická obnova aplikací čeká na odpověď."
+      },
+      "notifyFailed": {
+        "title": "Aplikace se nepodařilo obnovit",
+        "body": "Otevřete Signet a dokončete obnovu aplikací."
+      },
       "backgroundToggle": "Ponechat spuštěné",
       "login": "Otevřít při přihlášení",
       "loginBody": "Signet se otevře při vašem přihlášení k tomuto počítači. Je-li zapnutá možnost na pozadí, spustí se skrytě; jinak se otevře normálně.",

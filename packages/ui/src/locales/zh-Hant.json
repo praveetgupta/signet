@@ -1292,6 +1292,14 @@
       "days": "{count, plural, other {剩 # 天}}",
       "background": "在背景執行",
       "backgroundBody": "關閉視窗後，Signet 會留在選單列或系統匣中，讓自動更新繼續進行。按一下圖示即可再次開啟，或從選單完全結束。",
+      "notifyQuestion": {
+        "title": "Signet 需要你處理",
+        "body": "自動 App 更新正在等待回答。"
+      },
+      "notifyFailed": {
+        "title": "App 無法更新",
+        "body": "打開 Signet 以完成 App 更新。"
+      },
       "backgroundToggle": "繼續執行",
       "login": "登入時打開",
       "loginBody": "當你登入這部電腦時，Signet 會打開。如果背景選項已開啟，它會隱藏啟動；否則會正常打開。",

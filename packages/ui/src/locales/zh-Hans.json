@@ -1292,6 +1292,14 @@
       "days": "{count, plural, other {剩 # 天}}",
       "background": "在后台运行",
       "backgroundBody": "关闭窗口后，Signet 会留在菜单栏或系统托盘中，以便自动更新继续进行。点击图标可再次打开，或从菜单中完全退出。",
+      "notifyQuestion": {
+        "title": "Signet 需要你处理",
+        "body": "自动 App 更新正在等待回答。"
+      },
+      "notifyFailed": {
+        "title": "App 无法更新",
+        "body": "打开 Signet 以完成 App 更新。"
+      },
       "backgroundToggle": "保持运行",
       "login": "登录时打开",
       "loginBody": "当你登录这台电脑时，Signet 会打开。如果后台选项已开启，它会隐藏启动；否则会正常打开。",

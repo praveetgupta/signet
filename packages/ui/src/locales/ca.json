@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# dia restant} other {# dies restants}}",
       "background": "Executa en segon pla",
       "backgroundBody": "Quan tanques la finestra, Signet roman a la barra de menús o a la safata del sistema perquè l’actualització automàtica continuï. Fes clic a la icona per tornar-lo a obrir o utilitza el menú per sortir-ne del tot.",
+      "notifyQuestion": {
+        "title": "Signet necessita la teva atenció",
+        "body": "L’actualització automàtica d’apps espera una resposta."
+      },
+      "notifyFailed": {
+        "title": "No s’han pogut actualitzar les apps",
+        "body": "Obre Signet per acabar d’actualitzar les apps."
+      },
       "backgroundToggle": "Mantén-lo en execució",
       "login": "Obre en iniciar la sessió",
       "loginBody": "El Signet s’obre quan inicieu la sessió en aquest ordinador. Si l’opció de segon pla està activada, s’inicia amagat; si no, s’obre normalment.",

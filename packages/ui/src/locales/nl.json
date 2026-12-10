@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# dag over heeft} other {# dagen over heeft}}",
       "background": "Op de achtergrond uitvoeren",
       "backgroundBody": "Wanneer je het venster sluit, blijft Signet in de menubalk of het systeemvak zodat automatisch vernieuwen kan doorgaan. Klik op het pictogram om het opnieuw te openen of gebruik het menu om het volledig af te sluiten.",
+      "notifyQuestion": {
+        "title": "Signet heeft je aandacht nodig",
+        "body": "Automatische app-vernieuwing wacht op een antwoord."
+      },
+      "notifyFailed": {
+        "title": "Apps konden niet worden vernieuwd",
+        "body": "Open Signet om het vernieuwen van je apps te voltooien."
+      },
       "backgroundToggle": "Actief houden",
       "login": "Openen bij inloggen",
       "loginBody": "Signet opent wanneer je op deze computer inlogt. Als de achtergrondoptie aan staat, start de app verborgen; anders opent ze normaal.",

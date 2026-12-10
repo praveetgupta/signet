@@ -1,8 +1,10 @@
 import { useIsMutating, useMutation } from '@tanstack/react-query'
+import { useTranslation } from 'react-i18next'
 
 import { ErrorCode, SignetError } from '@signet/kernel'
 import { REFRESH_PLAN_KEY } from '@ui/features/apps/constants.ts'
 import type { AppView } from '@ui/features/apps/types.ts'
+import { automaticAttention } from '@ui/features/apps/utils/attention.ts'
 import { refreshBatch } from '@ui/features/apps/utils/refresh-batch.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import { useActiveAccount, useDeviceInUse } from '@ui/hooks/use-selection.ts'
@@ -74,7 +76,8 @@ type RefreshOptions = {
  */
 export const useAppActions = () => {
   const { startApps } = useRun()
-  const { engine, logger, backgroundMode } = useUiServices()
+  const { engine, logger, backgroundMode, notifications } = useUiServices()
+  const { t } = useTranslation()
   const device = useDeviceInUse()
   const account = useActiveAccount()
   // Asking Apple takes a few seconds: the rows say so, and Refresh can't be pressed again meanwhile.
@@ -85,20 +88,28 @@ export const useAppActions = () => {
   })
   const isPlanning = useIsMutating({ mutationKey: REFRESH_PLAN_KEY }) > 0
 
-  const revealForAutomaticRefresh = async (
+  const attentionForAutomaticRefresh = async (
     reason: 'sign-in' | 'failure'
   ): Promise<boolean> => {
-    if (backgroundMode?.reveal === undefined) return true
-    try {
-      await backgroundMode.reveal()
-      return true
-    } catch (error) {
-      logger.warn('automatic refresh could not show the window; trying later', {
-        error,
-        reason
-      })
-      return false
-    }
+    const question = reason === 'sign-in'
+
+    return automaticAttention({
+      focused: document.hasFocus(),
+      input: {
+        kind: question
+          ? 'automatic-refresh-question'
+          : 'automatic-refresh-failed',
+        title: question
+          ? t('apps.auto.notifyQuestion.title')
+          : t('apps.auto.notifyFailed.title'),
+        body: question
+          ? t('apps.auto.notifyQuestion.body')
+          : t('apps.auto.notifyFailed.body')
+      },
+      notifications,
+      backgroundMode,
+      logger
+    })
   }
 
   /** Whether a missing non-interactive plan answer may become a visible run. */
@@ -117,7 +128,7 @@ export const useAppActions = () => {
       { account: account?.id }
     )
 
-    return revealForAutomaticRefresh(signInNeeded ? 'sign-in' : 'failure')
+    return attentionForAutomaticRefresh(signInNeeded ? 'sign-in' : 'failure')
   }
 
   /** Plans and starts one team's refresh; returns whether its run was given to the run store. */

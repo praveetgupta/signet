@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
       "background": "Rulează în fundal",
       "backgroundBody": "Când închizi fereastra, Signet rămâne în bara de meniu sau în zona de notificare, astfel încât reînnoirea automată să poată continua. Apasă pictograma pentru a-l deschide din nou sau folosește meniul pentru a-l închide complet.",
+      "notifyQuestion": {
+        "title": "Signet are nevoie de atenția ta",
+        "body": "Reînnoirea automată a aplicațiilor așteaptă un răspuns."
+      },
+      "notifyFailed": {
+        "title": "Aplicațiile nu au putut fi reînnoite",
+        "body": "Deschide Signet pentru a finaliza reînnoirea aplicațiilor."
+      },
       "backgroundToggle": "Menține rularea",
       "login": "Deschide la autentificare",
       "loginBody": "Signet se deschide când te autentifici pe acest computer. Dacă opțiunea de fundal este activată, pornește ascuns; altfel se deschide normal.",

@@ -1292,6 +1292,14 @@
       "days": "{count, plural, other {# hari lagi}}",
       "background": "Jalankan di latar belakang",
       "backgroundBody": "Apabila anda menutup tetingkap, Signet kekal dalam bar menu atau dulang sistem supaya penyegaran automatik dapat berterusan. Klik ikonnya untuk membukanya semula atau gunakan menunya untuk keluar sepenuhnya.",
+      "notifyQuestion": {
+        "title": "Signet memerlukan perhatian anda",
+        "body": "Penyegaran aplikasi automatik sedang menunggu jawapan."
+      },
+      "notifyFailed": {
+        "title": "Aplikasi tidak dapat disegarkan",
+        "body": "Buka Signet untuk menyempurnakan penyegaran aplikasi anda."
+      },
       "backgroundToggle": "Teruskan berjalan",
       "login": "Buka semasa log masuk",
       "loginBody": "Signet dibuka apabila anda log masuk ke komputer ini. Jika pilihan latar belakang aktif, ia bermula tersembunyi; jika tidak, ia dibuka seperti biasa.",

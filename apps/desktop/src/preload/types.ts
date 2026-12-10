@@ -35,3 +35,13 @@ export type BackgroundModeBridgeDeps = {
     invoke(channel: string, enabled?: boolean): Promise<unknown>
   }
 }
+
+/** The parts of Electron's `contextBridge` and `ipcRenderer` the notification bridge uses. */
+export type NotificationBridgeDeps = {
+  readonly contextBridge: {
+    exposeInMainWorld(key: string, api: unknown): void
+  }
+  readonly ipcRenderer: {
+    invoke(channel: string, input?: unknown): Promise<unknown>
+  }
+}

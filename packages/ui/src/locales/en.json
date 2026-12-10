@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# day left} other {# days left}}",
       "background": "Run in the background",
       "backgroundBody": "When you close the window, Signet stays in the menu bar or system tray so automatic refresh can continue. Click its icon to open it again, or use its menu to quit completely.",
+      "notifyQuestion": {
+        "title": "Signet needs your attention",
+        "body": "Automatic app refresh is waiting for an answer."
+      },
+      "notifyFailed": {
+        "title": "Apps couldn't be refreshed",
+        "body": "Open Signet to finish refreshing your apps."
+      },
       "backgroundToggle": "Keep running",
       "login": "Open at login",
       "loginBody": "Signet opens when you log in to this computer. If the background option is on, it starts hidden; otherwise it opens normally.",

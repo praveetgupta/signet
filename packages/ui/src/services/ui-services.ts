@@ -8,6 +8,7 @@ import type { FileSaver } from '@ui/services/system/file-saver.ts'
 import type { LinkOpener } from '@ui/services/system/link-opener.ts'
 import type { LocaleSource } from '@ui/services/system/locale-source.ts'
 import type {
+  AttentionNotificationsHost,
   BackgroundModeHost,
   ColorSchemeSource,
   HostSystem
@@ -36,6 +37,8 @@ export type UiServices = {
   readonly system: HostSystem
   /** The desktop host's close-to-background preference; absent in a plain browser and in tests unless provided. */
   readonly backgroundMode?: BackgroundModeHost
+  /** Native attention notifications for an unattended run; absent where the host cannot show them. */
+  readonly notifications?: AttentionNotificationsHost
   /** Shown in copied diagnostics, in the sidebar and in What's new. */
   readonly appVersion: string
   /** Updating Signet on launch: the main process's updater in the desktop app, idle (or scripted) elsewhere. */

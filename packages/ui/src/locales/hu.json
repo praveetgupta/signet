@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# nap marad} other {# nap marad}}",
       "background": "Futtatás a háttérben",
       "backgroundBody": "Amikor bezárja az ablakot, a Signet a menüsorban vagy a tálcán marad, így az automatikus megújítás folytatódhat. Kattintson az ikonra az újbóli megnyitáshoz, vagy a menüből teljesen bezárhatja.",
+      "notifyQuestion": {
+        "title": "A Signet figyelmet kér",
+        "body": "Az automatikus alkalmazásmegújítás válaszra vár."
+      },
+      "notifyFailed": {
+        "title": "Az alkalmazásokat nem sikerült megújítani",
+        "body": "Nyissa meg a Signetet az alkalmazások megújításának befejezéséhez."
+      },
       "backgroundToggle": "Maradjon futtatva",
       "login": "Megnyitás bejelentkezéskor",
       "loginBody": "A Signet megnyílik, amikor bejelentkezik erre a számítógépre. Ha a háttérbeállítás be van kapcsolva, rejtve indul; különben normálisan nyílik meg.",

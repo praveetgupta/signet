@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# jour restant} other {# jours restants}}",
       "background": "Exécuter en arrière-plan",
       "backgroundBody": "Quand vous fermez la fenêtre, Signet reste dans la barre des menus ou dans la zone de notification pour que l’actualisation automatique continue. Cliquez sur son icône pour le rouvrir ou utilisez son menu pour le quitter complètement.",
+      "notifyQuestion": {
+        "title": "Signet a besoin de votre attention",
+        "body": "Le renouvellement automatique des apps attend une réponse."
+      },
+      "notifyFailed": {
+        "title": "Les apps n’ont pas pu être renouvelées",
+        "body": "Ouvrez Signet pour terminer le renouvellement de vos apps."
+      },
       "backgroundToggle": "Continuer l’exécution",
       "login": "Ouvrir à la connexion",
       "loginBody": "Signet s’ouvre lorsque vous vous connectez à cet ordinateur. Si l’option d’arrière-plan est activée, il démarre masqué ; sinon, il s’ouvre normalement.",

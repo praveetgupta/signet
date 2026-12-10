@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# giorno} other {# giorni}}",
       "background": "Esegui in background",
       "backgroundBody": "Quando chiudi la finestra, Signet resta nella barra dei menu o nell’area di sistema così il rinnovo automatico può continuare. Fai clic sull’icona per riaprirlo oppure usa il suo menu per chiuderlo completamente.",
+      "notifyQuestion": {
+        "title": "Signet richiede la tua attenzione",
+        "body": "Il rinnovo automatico delle app è in attesa di una risposta."
+      },
+      "notifyFailed": {
+        "title": "Impossibile rinnovare le app",
+        "body": "Apri Signet per completare il rinnovo delle app."
+      },
       "backgroundToggle": "Mantieni in esecuzione",
       "login": "Apri all’accesso",
       "loginBody": "Signet si apre quando accedi a questo computer. Se l’opzione in background è attiva, si avvia nascosto; altrimenti si apre normalmente.",

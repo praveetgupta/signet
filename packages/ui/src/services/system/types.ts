@@ -21,3 +21,12 @@ export type BackgroundModeHost = {
   loginState?(): Promise<LoginAtLoginState>
   setLoginEnabled?(enabled: boolean): Promise<LoginAtLoginState>
 }
+
+/** A notification whose only job is to bring the user back when an unattended run needs them. */
+export type AttentionNotificationsHost = {
+  showAttention(input: {
+    kind: 'automatic-refresh-question' | 'automatic-refresh-failed'
+    title: string
+    body: string
+  }): Promise<boolean>
+}

@@ -16,6 +16,7 @@ import {
   ipcMain,
   Menu,
   MessageChannelMain,
+  Notification,
   nativeImage,
   net,
   safeStorage,
@@ -46,6 +47,8 @@ import {
   createLoginItemsController,
   shouldLaunchHidden
 } from '@desktop/main/login-items/controller.ts'
+import { serveAttentionNotifications } from '@desktop/main/notifications/serve.ts'
+import { registerWindowsNotificationIdentity } from '@desktop/main/notifications/windows-identity.ts'
 import { createIpaChooser } from '@desktop/main/rpc/choose-ipas.ts'
 import { createSaveFolderChooser } from '@desktop/main/rpc/choose-save-folder.ts'
 import { createIpaFileRegistry } from '@desktop/main/rpc/ipa-file-registry.ts'
@@ -250,6 +253,8 @@ const start = (logging: MainLogging): void => {
     .whenReady()
     .then(() => {
       restrictPermissions(session.defaultSession, logger)
+      if (process.platform === 'win32')
+        registerWindowsNotificationIdentity(app, logger)
       logger.info('ready', {
         electron: process.versions.electron,
         platform: process.platform
@@ -334,6 +339,18 @@ const start = (logging: MainLogging): void => {
       })
       backgroundReadyForClose = () => background.shouldHideOnClose()
       serveBackgroundMode(ipcMain, background, loginItems, reveal)
+      serveAttentionNotifications(ipcMain, {
+        isSupported: () => Notification.isSupported(),
+        create: (input) => new Notification(input),
+        reveal,
+        ...(process.platform === 'win32'
+          ? {
+              handleActivation: (listener: () => void) =>
+                Notification.handleActivation(listener)
+            }
+          : {}),
+        logger
+      })
       reopenWindow = () => open()
       app.on('activate', () => {
         if (!isQuitting) reveal()

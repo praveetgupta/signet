@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# dan} few {# dana} other {# dana}}",
       "background": "Pokreni u pozadini",
       "backgroundBody": "Kada zatvorite prozor, Signet ostaje u traci izbornika ili sistemskoj traci kako bi automatsko osvježavanje moglo nastaviti. Kliknite ikonu da ga ponovno otvorite ili upotrijebite izbornik za potpuno zatvaranje.",
+      "notifyQuestion": {
+        "title": "Signet treba vašu pozornost",
+        "body": "Automatska obnova aplikacija čeka odgovor."
+      },
+      "notifyFailed": {
+        "title": "Aplikacije nije bilo moguće obnoviti",
+        "body": "Otvorite Signet da dovršite obnovu aplikacija."
+      },
       "backgroundToggle": "Nastavi rad",
       "login": "Otvori pri prijavi",
       "loginBody": "Signet se otvara kada se prijavite na ovaj računar. Ako je pozadinska opcija uključena, pokreće se skriven; inače se otvara normalno.",

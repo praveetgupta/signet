@@ -3,7 +3,7 @@
 // app refreshed by hand or by itself, a failed refresh, and the automatic-refresh settings.
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import { ErrorCode, SignetError } from '@signet/kernel'
 import { StepLabel } from '@signet/rpc'
@@ -37,6 +37,12 @@ const open = async (options: TestServicesOptions = {}) => {
   await screen.findByRole('list', { name: t('apps.list.title') })
 
   return user
+}
+
+/** These attention tests play a hidden desktop window; jsdom otherwise reports focus. */
+const hideWindowFocus = () => {
+  const focus = vi.spyOn(document, 'hasFocus').mockReturnValue(false)
+  onTestFinished(() => focus.mockRestore())
 }
 
 const rowOf = async (name: string) =>
@@ -358,6 +364,7 @@ describe('the Apps page', () => {
   })
 
   it('reveals the desktop window when automatic refresh waits for an answer', async () => {
+    hideWindowFocus()
     const reveal = vi.fn(async () => undefined)
 
     await renderApp('/apps', {
@@ -372,7 +379,81 @@ describe('the Apps page', () => {
     await waitFor(() => expect(reveal).toHaveBeenCalled(), { timeout: 3000 })
   })
 
+  it('uses a native notification instead of revealing for an automatic question', async () => {
+    hideWindowFocus()
+    const reveal = vi.fn(async () => undefined)
+    const showAttention = vi.fn(async () => true)
+
+    await renderApp('/apps', {
+      scenario: 'apps-expired-certificate-limit',
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal
+      },
+      notifications: { showAttention }
+    })
+
+    await waitFor(() => expect(showAttention).toHaveBeenCalled(), {
+      timeout: 3000
+    })
+    expect(showAttention).toHaveBeenCalledWith({
+      kind: 'automatic-refresh-question',
+      title: t('apps.auto.notifyQuestion.title'),
+      body: t('apps.auto.notifyQuestion.body')
+    })
+    expect(reveal).not.toHaveBeenCalled()
+  })
+
+  it('falls back to revealing when a notification is unavailable', async () => {
+    hideWindowFocus()
+    const reveal = vi.fn(async () => undefined)
+    const showAttention = vi.fn(async () => false)
+
+    await renderApp('/apps', {
+      scenario: 'apps-expired-certificate-limit',
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal
+      },
+      notifications: { showAttention }
+    })
+
+    await waitFor(() => expect(showAttention).toHaveBeenCalled(), {
+      timeout: 3000
+    })
+    await waitFor(() => expect(reveal).toHaveBeenCalled(), { timeout: 3000 })
+  })
+
+  it('gets no attention while the window already has focus', async () => {
+    const reveal = vi.fn(async () => undefined)
+    const showAttention = vi.fn(async () => true)
+
+    await renderApp('/apps', {
+      scenario: 'apps-expired-certificate-limit',
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal
+      },
+      notifications: { showAttention }
+    })
+
+    expect(
+      await screen.findByRole(
+        'dialog',
+        { name: t('prompts.revoke.title') },
+        { timeout: 3000 }
+      )
+    ).toBeDefined()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(showAttention).not.toHaveBeenCalled()
+    expect(reveal).not.toHaveBeenCalled()
+  })
+
   it('lets automatic refresh ask visibly when the Apple session expired', async () => {
+    hideWindowFocus()
     const backing = createFakeEngine({
       scenario: 'apps-expired-session-expired',
       delayMs: 0,
@@ -412,7 +493,55 @@ describe('the Apps page', () => {
     expect(revealOrder).toBeLessThan(refreshOrder)
   })
 
+  it('notifies before automatic reauthentication instead of revealing', async () => {
+    hideWindowFocus()
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-session-expired',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    const reveal = vi.fn(async () => undefined)
+    const showAttention = vi.fn(async () => true)
+
+    await renderApp('/apps', {
+      engine,
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal
+      },
+      notifications: { showAttention }
+    })
+
+    expect(
+      await screen.findByRole(
+        'dialog',
+        { name: t('prompts.password.title') },
+        { timeout: 3000 }
+      )
+    ).toBeDefined()
+    expect(refreshRuns).toHaveBeenCalled()
+    expect(showAttention).toHaveBeenCalledWith({
+      kind: 'automatic-refresh-question',
+      title: t('apps.auto.notifyQuestion.title'),
+      body: t('apps.auto.notifyQuestion.body')
+    })
+    expect(reveal).not.toHaveBeenCalled()
+    const attentionOrder = showAttention.mock.invocationCallOrder[0]
+    const refreshOrder = refreshRuns.mock.invocationCallOrder[0]
+    if (attentionOrder === undefined || refreshOrder === undefined)
+      throw new Error('attention and refresh call order missing')
+    expect(attentionOrder).toBeLessThan(refreshOrder)
+  })
+
   it('postpones an expired-session refresh when the window cannot be shown', async () => {
+    hideWindowFocus()
     const backing = createFakeEngine({
       scenario: 'apps-expired-session-expired',
       delayMs: 0,
@@ -483,6 +612,7 @@ describe('the Apps page', () => {
   })
 
   it('makes the final failed certificate check visible instead of expiring silently', async () => {
+    hideWindowFocus()
     const backing = createFakeEngine({
       scenario: 'apps-expired-plan-offline',
       delayMs: 0,
@@ -517,7 +647,8 @@ describe('the Apps page', () => {
     expect(revealOrder).toBeLessThan(refreshOrder)
   })
 
-  it('reveals an automatic refresh that still fails on its final retry', async () => {
+  it('notifies when an automatic refresh still fails on its final retry', async () => {
+    hideWindowFocus()
     const backing = createFakeEngine({
       scenario: 'apps-expired',
       delayMs: 0,
@@ -547,6 +678,7 @@ describe('the Apps page', () => {
       overrides: backing
     })
     const reveal = vi.fn(async () => undefined)
+    const showAttention = vi.fn(async () => true)
 
     await renderApp('/apps', {
       engine,
@@ -554,11 +686,20 @@ describe('the Apps page', () => {
         isEnabled: vi.fn(async () => false),
         setEnabled: vi.fn(async () => undefined),
         reveal
-      }
+      },
+      notifications: { showAttention }
     })
     await screen.findByRole('list', { name: t('apps.list.title') })
 
-    await waitFor(() => expect(reveal).toHaveBeenCalled(), { timeout: 3000 })
+    await waitFor(() => expect(showAttention).toHaveBeenCalled(), {
+      timeout: 3000
+    })
+    expect(showAttention).toHaveBeenCalledWith({
+      kind: 'automatic-refresh-failed',
+      title: t('apps.auto.notifyFailed.title'),
+      body: t('apps.auto.notifyFailed.body')
+    })
+    expect(reveal).not.toHaveBeenCalled()
     await waitFor(() => expect(refreshRuns).toHaveBeenCalledTimes(3))
     expect(
       screen.getByText(

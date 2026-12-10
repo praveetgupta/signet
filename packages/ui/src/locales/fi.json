@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# päivä} other {# päivää}}",
       "background": "Suorita taustalla",
       "backgroundBody": "Kun suljet ikkunan, Signet pysyy valikkorivillä tai ilmaisinalueella, jotta automaattinen uusiminen voi jatkua. Avaa se uudelleen klikkaamalla kuvaketta tai lopeta se kokonaan valikosta.",
+      "notifyQuestion": {
+        "title": "Signet tarvitsee huomiotasi",
+        "body": "Automaattinen appien uusiminen odottaa vastausta."
+      },
+      "notifyFailed": {
+        "title": "Appeja ei voitu uusia",
+        "body": "Avaa Signet viimeistelläksesi appiesi uusimisen."
+      },
       "backgroundToggle": "Pidä käynnissä",
       "login": "Avaa kirjautumisen yhteydessä",
       "loginBody": "Signet avautuu, kun kirjaudut tälle tietokoneelle. Jos tausta-asetus on päällä, se käynnistyy piilossa; muuten se avautuu normaalisti.",

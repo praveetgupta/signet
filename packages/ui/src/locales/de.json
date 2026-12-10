@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# verbleibendem Tag} other {# verbleibenden Tagen}}",
       "background": "Im Hintergrund ausführen",
       "backgroundBody": "Wenn du das Fenster schließt, bleibt Signet in der Menüleiste oder im Systeminfobereich, damit die automatische Erneuerung weiterlaufen kann. Klicke auf das Symbol, um es wieder zu öffnen, oder beende es über das Menü vollständig.",
+      "notifyQuestion": {
+        "title": "Signet benötigt deine Aufmerksamkeit",
+        "body": "Die automatische App-Erneuerung wartet auf eine Antwort."
+      },
+      "notifyFailed": {
+        "title": "Apps konnten nicht erneuert werden",
+        "body": "Öffne Signet, um die Erneuerung deiner Apps abzuschließen."
+      },
       "backgroundToggle": "Weiter ausführen",
       "login": "Beim Anmelden öffnen",
       "loginBody": "Signet wird geöffnet, wenn du dich an diesem Computer anmeldest. Wenn die Hintergrundoption aktiv ist, startet es ausgeblendet; sonst öffnet es normal.",

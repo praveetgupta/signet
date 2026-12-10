@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# dag igjen} other {# dager igjen}}",
       "background": "Kjør i bakgrunnen",
       "backgroundBody": "Når du lukker vinduet, blir Signet værende i menylinjen eller systemstatusfeltet, slik at automatisk fornyelse kan fortsette. Klikk på ikonet for å åpne det igjen, eller bruk menyen til å avslutte det helt.",
+      "notifyQuestion": {
+        "title": "Signet trenger oppmerksomheten din",
+        "body": "Automatisk appfornyelse venter på et svar."
+      },
+      "notifyFailed": {
+        "title": "Appene kunne ikke fornyes",
+        "body": "Åpne Signet for å fullføre fornyelsen av appene dine."
+      },
       "backgroundToggle": "Fortsett å kjøre",
       "login": "Åpne ved innlogging",
       "loginBody": "Signet åpnes når du logger på denne datamaskinen. Hvis bakgrunnsvalget er på, starter den skjult; ellers åpnes den som vanlig.",

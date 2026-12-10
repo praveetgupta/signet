@@ -13,7 +13,10 @@ import { createDownloadFileSaver } from '@ui/services/system/file-saver.ts'
 import { hostSystem } from '@ui/services/system/host-system.ts'
 import { createWindowLinkOpener } from '@ui/services/system/link-opener.ts'
 import { createNavigatorLocaleSource } from '@ui/services/system/locale-source.ts'
-import type { BackgroundModeHost } from '@ui/services/system/types.ts'
+import type {
+  AttentionNotificationsHost,
+  BackgroundModeHost
+} from '@ui/services/system/types.ts'
 import type { UiServices } from '@ui/services/ui-services.ts'
 import { createFixedUpdateSource } from '@ui/services/updates/fixed-update-source.ts'
 
@@ -28,6 +31,8 @@ export type BrowserServicesOptions = {
   readonly updates?: UpdateSource
   /** The desktop host's close-to-background preference, when its preload exposed one. */
   readonly backgroundMode?: BackgroundModeHost
+  /** The desktop host's native attention notifications, when its preload exposed them. */
+  readonly notifications?: AttentionNotificationsHost
 }
 
 /**
@@ -42,7 +47,8 @@ export const createBrowserServices = (
     appVersion,
     droppedFileId = async (file) => file.name,
     updates = createFixedUpdateSource(),
-    backgroundMode
+    backgroundMode,
+    notifications
   }: BrowserServicesOptions
 ): UiServices => {
   // Every record goes to the Engine's log buffer (it keeps those at its own level), so the log viewer shows the
@@ -70,6 +76,7 @@ export const createBrowserServices = (
     links: createWindowLinkOpener(host),
     system: hostSystem(host.navigator.userAgent),
     ...(backgroundMode ? { backgroundMode } : {}),
+    ...(notifications ? { notifications } : {}),
     appVersion,
     updates
   }

@@ -1292,6 +1292,14 @@
       "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
       "background": "Uruchom w tle",
       "backgroundBody": "Po zamknięciu okna Signet pozostaje w pasku menu lub w zasobniku systemowym, dzięki czemu automatyczne odświeżanie może trwać. Kliknij ikonę, aby otworzyć je ponownie, albo użyj menu, aby zamknąć je całkowicie.",
+      "notifyQuestion": {
+        "title": "Signet wymaga Twojej uwagi",
+        "body": "Automatyczne odnawianie aplikacji czeka na odpowiedź."
+      },
+      "notifyFailed": {
+        "title": "Nie udało się odnowić aplikacji",
+        "body": "Otwórz Signet, aby dokończyć odnawianie aplikacji."
+      },
       "backgroundToggle": "Utrzymuj uruchomione",
       "login": "Otwieraj przy logowaniu",
       "loginBody": "Signet otwiera się po zalogowaniu na tym komputerze. Jeśli opcja działania w tle jest włączona, uruchamia się ukryty; w przeciwnym razie otwiera się normalnie.",

@@ -32,6 +32,7 @@ The minimum matrix before a stable release is:
 | Expiry/refresh | App expiry display, manual refresh, automatic refresh where enabled, and behavior after the free-app/App ID quota is reached |
 | Failure recovery | Locked device, disconnected cable, wrong 2FA code, device not trusted, missing Developer Mode, full disk/network interruption |
 | Updates | Alpha-to-alpha automatic update on macOS `.zip`, Windows `.exe`, and Linux AppImage; update signature refusal for an altered file where practical |
+| Desktop background | macOS/Windows close-to-tray, tray reopen/quit, hidden login launch, renderer recovery, and automatic-refresh attention notification delivery/click plus fallback when notifications are unavailable |
 
 Apple TV and Vision Pro pairing/install support exists in the engine but is explicitly unvalidated until tested on those devices.
 
