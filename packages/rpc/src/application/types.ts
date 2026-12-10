@@ -1,6 +1,7 @@
 import type { RpcConfig } from '@rpc/domain/config.ts'
 import type { ChooseIpas } from '@rpc/domain/ports/choose-ipas.ts'
 import type { ChooseSaveFolder } from '@rpc/domain/ports/choose-save-folder.ts'
+import type { DownloadCache } from '@rpc/domain/ports/download-cache.ts'
 import type { LogSource } from '@rpc/domain/ports/log-source.ts'
 import type { ResolveIpa } from '@rpc/domain/ports/resolve-ipa.ts'
 import type { Transport } from '@rpc/domain/ports/transport.ts'
@@ -27,6 +28,8 @@ export type RpcServerOptions = {
   readonly chooseIpas?: ChooseIpas
   /** The host's folder dialog for Save signed .ipa instead; without it, saving can't start. */
   readonly chooseSaveFolder?: ChooseSaveFolder
+  /** The host's IPA download cache; without it, cache management answers null. */
+  readonly downloadCache?: DownloadCache
   readonly logger?: Logger
 }
 

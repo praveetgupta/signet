@@ -368,6 +368,18 @@
         "validation": "Validação",
         "signing": "Assinatura de código"
       }
+    },
+    "cache": {
+      "title": "Cache de downloads",
+      "rowTitle": "Downloads de apps em cache",
+      "hint": "Arquivos de apps baixados que o Signet mantém para retomar ou repetir instalações.",
+      "busy": "Disponível quando nenhuma instalação ou atualização está em execução.",
+      "size": "{size} em {count, plural, one {# arquivo} other {# arquivos}}",
+      "clear": "Limpar cache",
+      "confirmTitle": "Limpar cache de downloads?",
+      "confirmBody": "Isso remove arquivos de apps baixados e downloads interrompidos. Apps instalados, Apple IDs, arquivos de emparelhamento e IPAs assinados salvos explicitamente não são afetados. Os apps serão baixados novamente quando necessário.",
+      "cleared": "{size} removidos de {count, plural, one {# arquivo} other {# arquivos}}",
+      "error": "Não foi possível limpar o cache de downloads."
     }
   },
   "theme": {

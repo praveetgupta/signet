@@ -368,7 +368,19 @@
       "about": "About"
     },
     "modeHint": "Light, dark, or as your system is.",
-    "paletteHint": "The colours of the whole app, in light and dark."
+    "paletteHint": "The colours of the whole app, in light and dark.",
+    "cache": {
+      "title": "Download cache",
+      "rowTitle": "Cached app downloads",
+      "hint": "Downloaded app files Signet keeps so installs can resume or run again.",
+      "busy": "Available when no install or refresh is running.",
+      "size": "{size} in {count, plural, one {# file} other {# files}}",
+      "clear": "Clear cache",
+      "confirmTitle": "Clear download cache?",
+      "confirmBody": "This removes downloaded app files and interrupted downloads. Installed apps, Apple IDs, pairing files and saved signed IPAs are not affected. Apps download again when needed.",
+      "cleared": "Cleared {size} from {count, plural, one {# file} other {# files}}",
+      "error": "The download cache could not be cleared."
+    }
   },
   "theme": {
     "mode": {

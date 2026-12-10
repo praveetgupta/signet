@@ -35,6 +35,7 @@ export const createRpcServer = ({
   logs,
   chooseIpas,
   chooseSaveFolder,
+  downloadCache,
   logger = silentLogger
 }: RpcServerOptions): RpcServer => {
   const log = logger.child({ scope: 'rpc' })
@@ -84,7 +85,9 @@ export const createRpcServer = ({
     'log-level': (request) => logRequests.level(request.level),
     log: (request) => logRequests.write(request.record as LogRecord),
     'choose-ipas': () => chooseIpas?.() ?? [],
-    'choose-save-folder': () => saveFolders.choose()
+    'choose-save-folder': () => saveFolders.choose(),
+    'download-cache': () => downloadCache?.stats() ?? null,
+    'clear-download-cache': () => downloadCache?.clear() ?? null
   }
 
   const sendError = (id: string, error: SignetError): void => {

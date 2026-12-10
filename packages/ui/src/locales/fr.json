@@ -368,6 +368,18 @@
         "validation": "Validation",
         "signing": "Signature de code"
       }
+    },
+    "cache": {
+      "title": "Cache de téléchargement",
+      "rowTitle": "Téléchargements d’apps en cache",
+      "hint": "Fichiers d’apps téléchargés que Signet conserve pour reprendre ou relancer des installations.",
+      "busy": "Disponible lorsqu’aucune installation ni actualisation n’est en cours.",
+      "size": "{size} dans {count, plural, one {# fichier} other {# fichiers}}",
+      "clear": "Vider le cache",
+      "confirmTitle": "Vider le cache de téléchargement ?",
+      "confirmBody": "Cela supprime les fichiers d’apps téléchargés et les téléchargements interrompus. Les apps installées, les identifiants Apple, les fichiers de jumelage et les IPA signés explicitement enregistrés ne sont pas affectés. Les apps seront retéléchargées si nécessaire.",
+      "cleared": "Cache vidé : {size} provenant de {count, plural, one {# fichier} other {# fichiers}}",
+      "error": "Impossible de vider le cache de téléchargement."
     }
   },
   "theme": {

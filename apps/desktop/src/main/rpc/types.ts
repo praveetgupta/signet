@@ -5,6 +5,7 @@ import type { FileSource, Logger } from '@signet/kernel'
 import type {
   ChooseIpas,
   ChooseSaveFolder,
+  DownloadCache,
   LogSource,
   ResolveIpa
 } from '@signet/rpc'
@@ -43,6 +44,8 @@ export type ServeEngineDeps<P> = {
   readonly chooseIpas?: ChooseIpas
   /** The folder dialog for Save signed .ipa instead (main process only). */
   readonly chooseSaveFolder?: ChooseSaveFolder
+  /** The IPA download cache the Settings page can measure and clear. */
+  readonly downloadCache?: DownloadCache
   readonly logger: Logger
   /** `() => new MessageChannelMain()` */
   readonly createChannel: () => ChannelPair<P>

@@ -21,6 +21,7 @@ import {
 } from 'electron'
 import electronUpdater from 'electron-updater'
 
+import { createFileDownloadCache } from '@desktop/main/adapters/download-cache.ts'
 import {
   cleanupInterruptedDownloads,
   createFileDownloadStore
@@ -91,6 +92,7 @@ const createEngineConnector = ({ logger, logs }: MainLogging) => {
             : dialog.showOpenDialog(settings)
         }
       }),
+      downloadCache: createFileDownloadCache(join(dataDir, 'downloads')),
       chooseSaveFolder: createSaveFolderChooser({
         showOpenDialog: (options) => {
           const window = BrowserWindow.fromWebContents(contents)

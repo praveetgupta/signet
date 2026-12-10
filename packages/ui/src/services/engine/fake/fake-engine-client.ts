@@ -36,6 +36,7 @@ export const createFakeEngineClient = ({
   const { logger: engineLogger, ...logs } = createFakeLogs(
     options.scenario ?? 'happy'
   )
+  let downloadCache = { bytes: 24_000_000, files: 2 }
   createRpcServer({
     engine: withRunLogging(
       { ...createFakeEngine(options), ...overrides },
@@ -45,6 +46,14 @@ export const createFakeEngineClient = ({
     resolveIpa: createFakeResolveIpa(options.delayMs ?? DEFAULT_DELAY_MS),
     chooseIpas: async () => FAKE_CHOSEN_IPAS,
     chooseSaveFolder: async () => FAKE_SAVE_FOLDER,
+    downloadCache: {
+      stats: async () => downloadCache,
+      clear: async () => {
+        const removed = downloadCache
+        downloadCache = { bytes: 0, files: 0 }
+        return removed
+      }
+    },
     logs,
     logger: engineLogger
   })

@@ -541,3 +541,38 @@ describe('file download store', () => {
     }
   })
 })
+
+describe('file download cache', () => {
+  it('measures completed and hidden partial files, then clears the whole cache root', async () => {
+    const { createFileDownloadCache } = await import(
+      '@desktop/main/adapters/download-cache.ts'
+    )
+    const dir = await mkdtemp(join(tmpdir(), 'signet-cache-'))
+    try {
+      await mkdir(join(dir, 'nested'), { recursive: true })
+      await writeFile(join(dir, 'nested', 'complete.ipa'), '1234')
+      await writeFile(join(dir, 'nested', 'part.ipa.partial'), '12')
+      const cache = createFileDownloadCache(dir)
+
+      await expect(cache.stats()).resolves.toEqual({ bytes: 6, files: 2 })
+      await expect(cache.clear()).resolves.toEqual({ bytes: 6, files: 2 })
+      await expect(cache.stats()).resolves.toEqual({ bytes: 0, files: 0 })
+      await expect(
+        readFile(join(dir, 'nested', 'complete.ipa'))
+      ).rejects.toThrow()
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('answers an empty cache when the directory does not exist yet', async () => {
+    const { createFileDownloadCache } = await import(
+      '@desktop/main/adapters/download-cache.ts'
+    )
+    const dir = join(tmpdir(), `signet-cache-missing-${Date.now()}`)
+    const cache = createFileDownloadCache(dir)
+
+    await expect(cache.stats()).resolves.toEqual({ bytes: 0, files: 0 })
+    await expect(cache.clear()).resolves.toEqual({ bytes: 0, files: 0 })
+  })
+})

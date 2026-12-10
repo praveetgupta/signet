@@ -185,5 +185,9 @@ export const requestSchema = z.discriminatedUnion('type', [
   /** The host's file dialog for IPAs; the answer names the files the user picked. */
   request('choose-ipas', {}),
   /** The host's folder dialog for Save signed .ipa instead; the answer is the folder's id and name, or null. */
-  request('choose-save-folder', {})
+  request('choose-save-folder', {}),
+  /** Bytes and files in the host's IPA download cache; null when the host cannot manage it. */
+  request('download-cache', {}),
+  /** Empty the host's IPA download cache; the answer is how much was removed, or null when unsupported. */
+  request('clear-download-cache', {})
 ])

@@ -117,6 +117,7 @@ Signet places the pairing file and certificate SideStore needs automatically.
   - **Windows:** Settings › Apps;
   - **macOS:** drag Signet to the Bin;
   - **Linux:** remove the AppImage or the package.
+- **Download cache:** Settings → General shows how much space downloaded app files use. **Clear cache** removes those downloads and interrupted-download leftovers; apps download again when needed. It does not remove installed apps, Apple IDs, pairing files, or signed IPAs you explicitly saved.
 - **Your saved accounts** are kept in the system keychain. Sign them out in **Manage → Accounts** before uninstalling if you want them gone.
 
 ## Privacy

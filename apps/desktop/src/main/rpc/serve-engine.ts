@@ -17,6 +17,7 @@ export const serveEngine = <P>(
     logs,
     chooseIpas,
     chooseSaveFolder,
+    downloadCache,
     logger,
     createChannel
   }: ServeEngineDeps<P>
@@ -33,7 +34,8 @@ export const serveEngine = <P>(
       logger,
       ...(logs ? { logs } : {}),
       ...(chooseIpas ? { chooseIpas } : {}),
-      ...(chooseSaveFolder ? { chooseSaveFolder } : {})
+      ...(chooseSaveFolder ? { chooseSaveFolder } : {}),
+      ...(downloadCache ? { downloadCache } : {})
     })
     contents.postMessage(RPC_PORT_CHANNEL, null, [port2])
     logger.info('engine connected to the renderer')

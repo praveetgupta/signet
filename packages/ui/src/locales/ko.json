@@ -368,6 +368,18 @@
         "validation": "검증",
         "signing": "코드 서명"
       }
+    },
+    "cache": {
+      "title": "다운로드 캐시",
+      "rowTitle": "캐시된 앱 다운로드",
+      "hint": "설치를 재개하거나 다시 실행할 수 있도록 Signet이 보관하는 다운로드한 앱 파일입니다.",
+      "busy": "설치 또는 새로 고침이 실행 중이지 않을 때 사용할 수 있습니다.",
+      "size": "{count, plural, other {{size}(#개 파일)}}",
+      "clear": "캐시 비우기",
+      "confirmTitle": "다운로드 캐시를 비우시겠습니까?",
+      "confirmBody": "다운로드한 앱 파일과 중단된 다운로드를 삭제합니다. 설치된 앱, Apple ID, 페어링 파일, 명시적으로 저장한 서명된 IPA는 영향을 받지 않습니다. 필요할 때 앱을 다시 다운로드합니다.",
+      "cleared": "{count, plural, other {#개 파일에서 {size}를 삭제했습니다}}",
+      "error": "다운로드 캐시를 비울 수 없습니다."
     }
   },
   "theme": {

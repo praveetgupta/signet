@@ -74,6 +74,11 @@ export type EngineLogs = {
   write(record: LogRecord): void
 }
 
+export type DownloadCacheStats = {
+  readonly bytes: number
+  readonly files: number
+}
+
 /** A folder the user picked for Save signed .ipa instead: an id the Engine knows it by, and its name to show. */
 export type ChosenFolder = {
   readonly id: string
@@ -136,6 +141,10 @@ export type EngineClient = Omit<EngineQueries, 'planInstall'> & {
   /** Runs locally: errors arrive as SignetErrors with their code, data and cause chain intact. */
   classify(error: unknown): Diagnosis
   readonly logs: EngineLogs
+  /** The host's IPA download cache, or null when the host cannot manage it. */
+  downloadCache(): Promise<DownloadCacheStats | null>
+  /** Empties the host's IPA download cache and reports what was removed, or null when unsupported. */
+  clearDownloadCache(): Promise<DownloadCacheStats | null>
   /** Opens the host's file dialog for IPAs (none when cancelled, or when the host has no dialog). */
   chooseIpas(): Promise<readonly ChosenIpa[]>
   /** Opens the host's folder dialog for Save signed .ipa instead (nothing when cancelled, or without a dialog). */

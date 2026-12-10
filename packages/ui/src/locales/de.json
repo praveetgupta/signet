@@ -368,6 +368,18 @@
         "validation": "Validierung",
         "signing": "Code-Signierung"
       }
+    },
+    "cache": {
+      "title": "Download-Cache",
+      "rowTitle": "Zwischengespeicherte App-Downloads",
+      "hint": "Von Signet behaltene App-Dateien, damit Installationen fortgesetzt oder erneut ausgeführt werden können.",
+      "busy": "Verfügbar, wenn keine Installation oder Aktualisierung läuft.",
+      "size": "{size} in {count, plural, one {# Datei} other {# Dateien}}",
+      "clear": "Cache leeren",
+      "confirmTitle": "Download-Cache leeren?",
+      "confirmBody": "Dies entfernt heruntergeladene App-Dateien und unterbrochene Downloads. Installierte Apps, Apple-IDs, Pairing-Dateien und ausdrücklich gespeicherte signierte IPAs bleiben unverändert. Apps werden bei Bedarf erneut geladen.",
+      "cleared": "{size} aus {count, plural, one {# Datei} other {# Dateien}} entfernt",
+      "error": "Der Download-Cache konnte nicht geleert werden."
     }
   },
   "theme": {

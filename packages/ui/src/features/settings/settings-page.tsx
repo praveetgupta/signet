@@ -3,6 +3,7 @@ import { PageTabs } from '@ui/components/page-tabs.tsx'
 import { AnisetteSettings } from '@ui/features/settings/anisette/components/anisette-settings.tsx'
 import { AboutSettings } from '@ui/features/settings/components/about-settings.tsx'
 import { AppearanceSettings } from '@ui/features/settings/components/appearance-settings.tsx'
+import { DownloadCacheSettings } from '@ui/features/settings/components/download-cache-settings.tsx'
 import { SetupGuideSettings } from '@ui/features/settings/components/setup-guide-settings.tsx'
 import { settingsTabLabelKeys } from '@ui/features/settings/constants.ts'
 import { useSettingsTab } from '@ui/features/settings/hooks/use-settings-tab.ts'
@@ -19,6 +20,7 @@ export const SettingsPage = () => {
       panel: (
         <>
           <AppearanceSettings />
+          <DownloadCacheSettings />
           <SetupGuideSettings />
         </>
       )

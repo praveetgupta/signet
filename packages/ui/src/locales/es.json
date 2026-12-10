@@ -368,6 +368,18 @@
         "validation": "Validación",
         "signing": "Firma de código"
       }
+    },
+    "cache": {
+      "title": "Caché de descargas",
+      "rowTitle": "Descargas de apps en caché",
+      "hint": "Archivos de apps descargados que Signet conserva para reanudar o repetir instalaciones.",
+      "busy": "Disponible cuando no hay ninguna instalación o actualización en curso.",
+      "size": "{size} en {count, plural, one {# archivo} other {# archivos}}",
+      "clear": "Vaciar caché",
+      "confirmTitle": "¿Vaciar la caché de descargas?",
+      "confirmBody": "Esto elimina los archivos de apps descargados y las descargas interrumpidas. Las apps instaladas, los Apple ID, los archivos de emparejamiento y los IPA firmados guardados explícitamente no se ven afectados. Las apps se descargarán de nuevo cuando sea necesario.",
+      "cleared": "Se eliminaron {size} de {count, plural, one {# archivo} other {# archivos}}",
+      "error": "No se pudo vaciar la caché de descargas."
     }
   },
   "theme": {

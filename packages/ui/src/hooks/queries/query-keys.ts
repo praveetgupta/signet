@@ -57,6 +57,8 @@ export const queryKeys = {
   systemCheck: ['system-check'] as const,
   planInstall: (input: RemotePlanInstallInput | undefined) =>
     ['plan', input ?? null] as const,
+  /** The host's IPA download cache (Settings). */
+  downloadCache: ['download-cache'] as const,
   /** The anisette servers, the choice and SideStore's list's age (Settings). */
   anisette: ['anisette'] as const,
   /** Pages of the Engine's log buffer for one filter; never cached between visits to Logs. */

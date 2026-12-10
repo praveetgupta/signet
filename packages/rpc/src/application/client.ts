@@ -25,6 +25,7 @@ import type {
 import type {
   ChosenFolder,
   ChosenIpa,
+  DownloadCacheStats,
   EngineClient,
   EngineLogs,
   RemoteCommandOptions,
@@ -312,6 +313,14 @@ export const createEngineClient = (
     watchDevices,
     classify,
     logs,
+    downloadCache: () =>
+      requests.send({
+        type: 'download-cache'
+      }) as Promise<DownloadCacheStats | null>,
+    clearDownloadCache: () =>
+      requests.send({
+        type: 'clear-download-cache'
+      }) as Promise<DownloadCacheStats | null>,
     chooseIpas: () =>
       requests.send({ type: 'choose-ipas' }) as Promise<readonly ChosenIpa[]>,
     chooseSaveFolder: async () =>

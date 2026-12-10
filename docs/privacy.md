@@ -2,7 +2,7 @@
 
 # Privacy
 
-Last updated: 9 December 2026
+Last updated: 10 December 2026
 
 Signet is a desktop application, not an account service. It has **no analytics, tracking, advertising, crash-reporting service, or Signet account**. The project does not receive your Apple ID, password, verification codes, device identifier, installed-app list, or files unless you deliberately include them in a GitHub issue or another support message.
 
@@ -20,7 +20,7 @@ That folder can contain:
 - `anisette.json` — the pseudonymous machine identity used for Apple sign-in. It is not an Apple credential.
 - `sources.json` — app sources you enabled or added.
 - `installed.json` and `kept/` — installation metadata and original app files kept so installed apps can be refreshed.
-- `downloads/` — verified catalog and URL downloads.
+- `downloads/` — verified catalog and URL downloads, plus hidden interrupted-download data that lets a failed download resume. **Settings → General → Download cache** shows its size and can clear it.
 - `scratch/` — temporary signing and installation work.
 - `sigstore/` — public verification material used when checking Signet updates.
 
@@ -55,6 +55,7 @@ Apple, GitHub, Sigstore, SideStore, anisette-server operators, app-source operat
 - Use Signet without saving your Apple password; Signet will ask again when a saved session expires.
 - Sign out of an Apple ID in the app to remove its saved account session and password.
 - Remove app sources you added.
+- Clear the download cache in Settings. This does not remove installed apps, accounts, pairing files, or signed IPAs you explicitly saved.
 - Use another anisette server or host your own.
 - Delete Signet's application-data folder to remove local application state.
 
