@@ -30,6 +30,8 @@ export const RecoveryAction = {
   AllowLocalNetwork: 'allow-local-network',
   ReinstallApp: 'reinstall-app',
   ChooseAnotherIpa: 'choose-another-ipa',
+  /** The install list itself has conflicting choices; editing it is the fix. */
+  EditApps: 'edit-apps',
   ChooseAnotherChannel: 'choose-another-channel',
   ImportIpa: 'import-ipa',
   UpdateSignet: 'update-signet',

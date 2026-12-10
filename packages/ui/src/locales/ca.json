@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Encara no hi ha cap certificat en aquest ordinador",
         "body": "Aquest ordinador conserva el certificat de l’equip un cop hi instal·la una app. Instal·la primer una app o importa un .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Dues aplicacions utilitzarien la mateixa identitat",
+        "body": "Cada aplicació en una execució necessita el seu propi identificador de paquet. Canvia o esborra un identificador personalitzat i torna-ho a provar."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Obre Configuració del sistema › Privacitat i seguretat › Xarxa local, activa Signet i torna-ho a provar. O connecta el dispositiu amb un cable."
+      },
+      "editApps": {
+        "how": "Torna a carregar prèviament, canvia o esborra un identificador de paquet personalitzat i torna a començar."
       }
     },
     "reportHint": "S’obre una incidència nova a GitHub amb els diagnòstics ja emplenats. No s’envia res fins que no la trametis.",
-    "allow-local-network": "Permet l’accés a la xarxa local"
+    "allow-local-network": "Permet l’accés a la xarxa local",
+    "edit-apps": "Editeu la llista d'aplicacions"
   },
   "devices": {
     "engine": {

@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Bu bilgisayarda henüz sertifika yok",
         "body": "Bu bilgisayar, takımın sertifikasıyla bir uygulama yüklediğinde onu saklar. Önce bir uygulama yükleyin ya da bir .p12 içe aktarın."
+      },
+      "duplicate_bundle_ids": {
+        "title": "İki uygulama aynı kimliği kullanır",
+        "body": "Tek çalıştırmadaki her uygulamanın kendi paket tanımlayıcısına ihtiyacı vardır. Özel tanımlayıcılardan birini değiştirin veya temizleyin, ardından tekrar deneyin."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ’ı açın, Signet’u etkinleştirin, sonra yeniden deneyin. Ya da cihazı kabloyla bağlayın."
+      },
+      "editApps": {
+        "how": "Ön Yükleme'ye döndüğünüzde özel paket tanımlayıcılarından birini değiştirin veya temizleyin, ardından yeniden başlayın."
       }
     },
     "reportHint": "Tanılama bilgileri doldurulmuş yeni bir GitHub sorunu açar. Siz göndermeden hiçbir şey gönderilmez.",
-    "allow-local-network": "Yerel ağ erişimine izin verin"
+    "allow-local-network": "Yerel ağ erişimine izin verin",
+    "edit-apps": "Uygulama listesini düzenleyin"
   },
   "devices": {
     "engine": {

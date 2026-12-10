@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Aún no hay certificado en este ordenador",
         "body": "Este ordenador guarda el certificado del equipo cuando instala una app con él. Instala primero una app o importa un .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Dos aplicaciones usarían la misma identidad",
+        "body": "Cada aplicación en una ejecución necesita su propio identificador de paquete. Cambie o borre un identificador personalizado y vuelva a intentarlo."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Abre Ajustes del Sistema › Privacidad y seguridad › Red local, activa Signet e inténtalo de nuevo. O conecta el dispositivo con un cable."
+      },
+      "editApps": {
+        "how": "Vuelva a precargar, cambie o borre un identificador de paquete personalizado y luego comience de nuevo."
       }
     },
     "reportHint": "Abre una incidencia nueva en GitHub con el diagnóstico ya rellenado. No se envía nada hasta que la envíes.",
-    "allow-local-network": "Permitir el acceso a la red local"
+    "allow-local-network": "Permitir el acceso a la red local",
+    "edit-apps": "Editar la lista de aplicaciones"
   },
   "devices": {
     "engine": {

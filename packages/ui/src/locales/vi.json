@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Chưa có chứng chỉ trên máy tính này",
         "body": "Máy tính này giữ chứng chỉ của nhóm sau khi cài một ứng dụng bằng nó. Hãy cài một ứng dụng trước, hoặc nhập tệp .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Hai ứng dụng sẽ sử dụng cùng một danh tính",
+        "body": "Mỗi ứng dụng trong một lần chạy cần có mã định danh gói riêng. Hãy thay đổi hoặc xóa một số nhận dạng tùy chỉnh rồi thử lại."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Hãy mở Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ, bật Signet, rồi thử lại. Hoặc kết nối thiết bị bằng cáp."
+      },
+      "editApps": {
+        "how": "Quay lại Tải trước, thay đổi hoặc xóa một mã nhận dạng gói tùy chỉnh, sau đó bắt đầu lại."
       }
     },
     "reportHint": "Mở một issue GitHub mới với thông tin chẩn đoán đã điền sẵn. Không có gì được gửi cho đến khi bạn gửi issue.",
-    "allow-local-network": "Cho phép truy cập mạng cục bộ"
+    "allow-local-network": "Cho phép truy cập mạng cục bộ",
+    "edit-apps": "Chỉnh sửa danh sách ứng dụng"
   },
   "devices": {
     "engine": {

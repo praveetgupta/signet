@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Na ovom računalu još nema certifikata",
         "body": "Ovo računalo zadržava certifikat tima nakon što instalira aplikaciju s njim. Prvo instaliraj aplikaciju ili uvezi .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Dvije bi aplikacije koristile isti identitet",
+        "body": "Svaka aplikacija u jednom izvođenju treba vlastiti identifikator paketa. Promijenite ili obrišite jedan prilagođeni identifikator, a zatim pokušajte ponovno."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Otvori Postavke sustava › Privatnost i sigurnost › Lokalna mreža, uključi Signet, zatim pokušaj ponovno. Ili spoji uređaj kabelom."
+      },
+      "editApps": {
+        "how": "Natrag na Preload, promijenite ili obrišite jedan prilagođeni identifikator paketa, a zatim počnite ispočetka."
       }
     },
     "reportHint": "Otvara novi GitHub issue s popunjenom dijagnostikom. Ništa se ne šalje dok ga ne pošalješ.",
-    "allow-local-network": "Dopusti pristup lokalnoj mreži"
+    "allow-local-network": "Dopusti pristup lokalnoj mreži",
+    "edit-apps": "Uredite popis aplikacija"
   },
   "devices": {
     "engine": {

@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Még nincs tanúsítvány ezen a számítógépen",
         "body": "Ez a számítógép megtartja a csapat tanúsítványát, miután telepít vele egy alkalmazást. Telepíts előbb egy alkalmazást, vagy importálj egy .p12-t."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Két alkalmazás ugyanazt az identitást használja",
+        "body": "Egy futtatásban minden alkalmazásnak saját kötegazonosítóra van szüksége. Módosítson vagy töröljön egy egyéni azonosítót, majd próbálkozzon újra."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Nyisd meg a Rendszerbeállítások › Adatvédelem és biztonság › Helyi hálózat részt, kapcsold be az Signet-ot, majd próbáld újra. Vagy csatlakoztasd az eszközt kábellel."
+      },
+      "editApps": {
+        "how": "Visszatérve az előtöltésre, módosítsa vagy törölje az egyéni csomagazonosítót, majd kezdje újra."
       }
     },
     "reportHint": "Új GitHub-hibajegyet nyit a kitöltött diagnosztikával. Semmi nem kerül elküldésre, amíg be nem küldöd.",
-    "allow-local-network": "Helyi hálózati hozzáférés engedélyezése"
+    "allow-local-network": "Helyi hálózati hozzáférés engedélyezése",
+    "edit-apps": "Szerkessze az alkalmazáslistát"
   },
   "devices": {
     "engine": {

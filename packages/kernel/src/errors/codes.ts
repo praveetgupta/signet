@@ -123,6 +123,8 @@ export const ErrorCode = {
   CertificateMachineIdMissing: 'installer.certificate_machine_id_missing',
   /** The account has several teams and none was chosen or remembered. */
   TeamRequired: 'installer.team_required',
+  /** Two apps in one run would be signed with the same final main bundle identifier. */
+  DuplicateBundleIds: 'installer.duplicate_bundle_ids',
   /** Refresh: the app wasn't installed by Signet here, or its kept IPA is gone; it has to be added again. */
   KeptIpaMissing: 'installer.kept_ipa_missing',
   WrongApp: 'installer.wrong_app',

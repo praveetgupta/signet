@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Intet certifikat på denne computer endnu",
         "body": "Denne computer gemmer holdets certifikat, når den installerer en app med det. Installer først en app, eller importér en .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "To apps ville bruge den samme identitet",
+        "body": "Hver app i én kørsel har brug for sin egen bundle-id. Skift eller ryd et brugerdefineret id, og prøv derefter igen."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Åbn Systemindstillinger › Anonymitet og sikkerhed › Lokalt netværk, slå Signet til, og prøv igen. Eller tilslut enheden med et kabel."
+      },
+      "editApps": {
+        "how": "Tilbage på Preload, skift eller ryd én brugerdefineret bundle-id, og start derefter igen."
       }
     },
     "reportHint": "Åbner et nyt GitHub-issue med diagnostikken udfyldt. Intet sendes, før du indsender det.",
-    "allow-local-network": "Tillad adgang til lokalt netværk"
+    "allow-local-network": "Tillad adgang til lokalt netværk",
+    "edit-apps": "Rediger applisten"
   },
   "devices": {
     "engine": {

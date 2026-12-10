@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Nog geen certificaat op deze computer",
         "body": "Deze computer bewaart het certificaat van het team zodra hij er een app mee installeert. Installeer eerst een app of importeer een .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Twee apps zouden dezelfde identiteit gebruiken",
+        "body": "Elke app in één run heeft een eigen bundel-ID nodig. Wijzig of wis één aangepaste ID en probeer het opnieuw."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Open Systeeminstellingen › Privacy en beveiliging › Lokaal netwerk, zet Signet aan en probeer het daarna opnieuw. Of verbind het apparaat met een kabel."
+      },
+      "editApps": {
+        "how": "Terug bij Preload wijzigt of wist u één aangepaste bundel-ID en begint u opnieuw."
       }
     },
     "reportHint": "Opent een nieuw GitHub-issue met de diagnostiek al ingevuld. Er wordt niets verstuurd voordat je het indient.",
-    "allow-local-network": "Toegang tot het lokale netwerk toestaan"
+    "allow-local-network": "Toegang tot het lokale netwerk toestaan",
+    "edit-apps": "Bewerk de applijst"
   },
   "devices": {
     "engine": {

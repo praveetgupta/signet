@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Ingen sertifikat på denne datamaskinen ennå",
         "body": "Denne datamaskinen beholder teamets sertifikat når den har installert en app med det. Installer en app først, eller importer en .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "To apper vil bruke samme identitet",
+        "body": "Hver app i en kjøring trenger sin egen buntidentifikator. Endre eller slett én egendefinert identifikator, og prøv på nytt."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Åpne Systeminnstillinger › Personvern og sikkerhet › Lokalt nettverk, slå på Signet og prøv igjen. Eller koble til enheten med kabel."
+      },
+      "editApps": {
+        "how": "Tilbake på forhåndsinnlast, endre eller fjern én egendefinert pakkeidentifikator, og start på nytt."
       }
     },
     "reportHint": "Åpner et nytt GitHub-issue med diagnostikken utfylt. Ingenting sendes før du sender det inn.",
-    "allow-local-network": "Tillat tilgang til lokalt nettverk"
+    "allow-local-network": "Tillat tilgang til lokalt nettverk",
+    "edit-apps": "Rediger applisten"
   },
   "devices": {
     "engine": {

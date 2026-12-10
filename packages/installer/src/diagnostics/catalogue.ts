@@ -128,6 +128,8 @@ export const RECOVERY_CATALOGUE = {
   'installer.prompt_cancelled': [R.Retry],
   'installer.certificate_machine_id_missing': [R.RevokeCertificate, R.Retry],
   'installer.team_required': [R.ChooseTeam],
+  // The run can't fix input the user must edit back on Preload; its error text says what to change.
+  'installer.duplicate_bundle_ids': [R.EditApps],
 
   // rpc: the UI and the Engine disagree (a version mismatch or a bug), or the Engine went away
   'rpc.invalid_message': [R.UpdateSignet, R.ReportIssue],

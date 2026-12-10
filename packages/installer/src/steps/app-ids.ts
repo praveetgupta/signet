@@ -14,6 +14,7 @@ import { StepWeight } from '@installer/domain/step-weights.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
 import { required } from '@installer/steps/app-job.ts'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 export const appIdsStep = (runtime: FlowRuntime): Step<InstallState> => ({
   id: 'app-ids',
@@ -30,6 +31,17 @@ export const appIdsStep = (runtime: FlowRuntime): Step<InstallState> => ({
         customizationOf(job.source)
       )
     }))
+    const mainIds = apps.map((job) => job.identity.newMainBundleId)
+    const duplicates = [
+      ...new Set(
+        mainIds.filter((bundleId, index) => mainIds.indexOf(bundleId) !== index)
+      )
+    ]
+    if (duplicates.length > 0)
+      throw new SignetError(ErrorCode.DuplicateBundleIds, {
+        data: { bundleIds: duplicates }
+      })
+
     const developer = await runtime.developer(state.accountId)
     const plan = await developer.planAppIds(
       team,

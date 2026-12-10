@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "V tomto počítači zatiaľ nie je žiadny certifikát",
         "body": "Tento počítač si ponechá certifikát tímu, keď s ním nainštaluje aplikáciu. Najprv nainštaluj aplikáciu alebo importuj .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Dve aplikácie by používali rovnakú identitu",
+        "body": "Každá aplikácia v jednom spustení potrebuje svoj vlastný identifikátor balíka. Zmeňte alebo vymažte jeden vlastný identifikátor a skúste to znova."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Otvor Nastavenia systému › Súkromie a zabezpečenie › Lokálna sieť, zapni Signet a skús to znova. Alebo pripoj zariadenie káblom."
+      },
+      "editApps": {
+        "how": "Vráťte sa na predbežné načítanie, zmeňte alebo vymažte jeden vlastný identifikátor balíka a potom začnite znova."
       }
     },
     "reportHint": "Otvorí nový issue na GitHub s vyplnenou diagnostikou. Kým ho neodošleš, nič sa neposiela.",
-    "allow-local-network": "Povoliť prístup k lokálnej sieti"
+    "allow-local-network": "Povoliť prístup k lokálnej sieti",
+    "edit-apps": "Upravte zoznam aplikácií"
   },
   "devices": {
     "engine": {

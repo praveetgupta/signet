@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Tällä tietokoneella ei ole vielä varmennetta",
         "body": "Tämä tietokone säilyttää tiimin varmenteen, kun se asentaa sillä sovelluksen. Asenna ensin sovellus tai tuo .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Kaksi sovellusta käyttäisivät samaa identiteettiä",
+        "body": "Jokainen yhden ajon sovellus tarvitsee oman pakettitunnisteen. Muuta tai tyhjennä yksi mukautettu tunniste ja yritä sitten uudelleen."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Avaa Järjestelmäasetukset › Tietosuoja ja turvallisuus › Paikallisverkko, kytke Signet päälle ja yritä uudelleen. Tai yhdistä laite kaapelilla."
+      },
+      "editApps": {
+        "how": "Palaa esilataukseen, muuta tai tyhjennä yksi mukautettu paketin tunniste ja aloita sitten uudelleen."
       }
     },
     "reportHint": "Avaa uuden GitHub-issuen, johon diagnostiikka on valmiiksi täytetty. Mitään ei lähetetä, ennen kuin lähetät sen.",
-    "allow-local-network": "Salli paikallisverkon käyttö"
+    "allow-local-network": "Salli paikallisverkon käyttö",
+    "edit-apps": "Muokkaa sovellusluetteloa"
   },
   "devices": {
     "engine": {

@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "此電腦上尚無憑證",
         "body": "此電腦在用團隊憑證安裝應用程式後才會保留它。請先安裝一個應用程式，或匯入 .p12。"
+      },
+      "duplicate_bundle_ids": {
+        "title": "兩個應用程式將使用相同的身份",
+        "body": "一次運行中的每個應用程式都需要自己的包標識符。變更或清除一個自訂標識符，然後重試。"
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "開啟「系統設定 › 私隱與安全性 › 本地網絡」，開啟 Signet，然後再試。或用線連接裝置。"
+      },
+      "editApps": {
+        "how": "返回預加載，更改或清除一個自訂捆綁包標識符，然後重新開始。"
       }
     },
     "reportHint": "會開啟新的 GitHub issue，並填入診斷資料。在你提交之前不會傳送任何內容。",
-    "allow-local-network": "允許本地網絡存取"
+    "allow-local-network": "允許本地網絡存取",
+    "edit-apps": "編輯應用程式列表"
   },
   "devices": {
     "engine": {

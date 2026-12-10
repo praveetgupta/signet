@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "此电脑上尚无证书",
         "body": "此电脑会在用团队的证书安装 App 后保留该证书。请先安装一个 App，或导入 .p12。"
+      },
+      "duplicate_bundle_ids": {
+        "title": "两个应用程序将使用相同的身份",
+        "body": "一次运行中的每个应用程序都需要自己的包标识符。更改或清除一个自定义标识符，然后重试。"
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "打开「系统设置 › 隐私与安全性 › 局域网」，打开 Signet，然后再试一次。或改用连接线连接设备。"
+      },
+      "editApps": {
+        "how": "返回预加载，更改或清除一个自定义捆绑包标识符，然后重新开始。"
       }
     },
     "reportHint": "会打开填入诊断信息的新 GitHub issue。在您提交之前不会发送任何内容。",
-    "allow-local-network": "允许局域网访问"
+    "allow-local-network": "允许局域网访问",
+    "edit-apps": "编辑应用程序列表"
   },
   "devices": {
     "engine": {

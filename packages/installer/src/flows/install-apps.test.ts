@@ -34,7 +34,12 @@ const install = (apps: AppSource[]) => ({
 
 describe('installApps', () => {
   it('installs catalog apps and files in sequence with one sign-in and one certificate', async () => {
-    const h = createHarness()
+    const h = createHarness({
+      signerIds: {
+        'one.ipa': 'com.example.one',
+        'two.ipa': 'com.example.two'
+      }
+    })
     const result = await h.engine.installApps(
       install([
         file('one.ipa'),
@@ -47,9 +52,9 @@ describe('installApps', () => {
     expect(h.devices.calls.installs.map((f) => f.name)).toHaveLength(3)
     expect(h.apple.calls.created).toHaveLength(1)
     expect(h.signer.calls.signed.map((r) => r.newMainBundleId)).toEqual([
-      `com.example.app.${FREE_TEAM.id}`,
+      `com.example.one.${FREE_TEAM.id}`,
       `com.SideStore.SideStore.${FREE_TEAM.id}`,
-      `com.example.app.${FREE_TEAM.id}`
+      `com.example.two.${FREE_TEAM.id}`
     ])
     // Only the checksum-verified catalog release gets the certificate.
     expect(h.signer.calls.signed.map((r) => sharesCertificate(r))).toEqual([
@@ -108,6 +113,28 @@ describe('installApps', () => {
     expect(h.signer.calls.signed.at(-1)?.newMainBundleId).toBe(
       customize.bundleId
     )
+  })
+
+  it('refuses duplicate final bundle identities before any App ID is provisioned', async () => {
+    const h = createHarness()
+    const customize = { bundleId: 'dev.signet.same' }
+    const result = await h.engine.installApps(
+      install([
+        { ...file('one.ipa'), customize },
+        { ...file('two.ipa'), customize }
+      ]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('failed')
+    if (result.status !== 'failed') return
+    expect(result.failedStep).toBe('app-ids')
+    expect(result.error).toMatchObject({
+      code: ErrorCode.DuplicateBundleIds,
+      data: { bundleIds: ['dev.signet.same'] }
+    })
+    expect(h.apple.calls.provisioned).toEqual([])
+    expect(h.devices.calls.installs).toEqual([])
   })
 
   it('refuses a Refresh or Update download that is another app, before any Apple call', async () => {
@@ -198,7 +225,11 @@ describe('installApps', () => {
 
   it('checks the App ID budget for every app before provisioning any of them', async () => {
     const h = createHarness({
-      apple: { appIdPlan: { enough: false, available: 1 } }
+      apple: { appIdPlan: { enough: false, available: 1 } },
+      signerIds: {
+        'one.ipa': 'com.example.one',
+        'two.ipa': 'com.example.two'
+      }
     })
     const result = await h.engine.installApps(
       install([file('one.ipa'), file('two.ipa')]),

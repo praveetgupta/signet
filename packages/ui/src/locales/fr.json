@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Pas encore de certificat sur cet ordinateur",
         "body": "Cet ordinateur conserve le certificat de l’équipe une fois qu’il a installé une app avec. Installe d’abord une app, ou importe un .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Deux applications utiliseraient la même identité",
+        "body": "Chaque application en une seule exécution a besoin de son propre identifiant de bundle. Modifiez ou effacez un identifiant personnalisé, puis réessayez."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Ouvre Réglages Système › Confidentialité et sécurité › Réseau local, active Signet, puis réessaie. Ou branche l’appareil avec un câble."
+      },
+      "editApps": {
+        "how": "De retour sur Preload, modifiez ou effacez un identifiant de bundle personnalisé, puis recommencez."
       }
     },
     "reportHint": "Ouvre une nouvelle issue GitHub avec les diagnostics remplis. Rien n’est envoyé tant que tu ne la soumets pas.",
-    "allow-local-network": "Autoriser l’accès au réseau local"
+    "allow-local-network": "Autoriser l’accès au réseau local",
+    "edit-apps": "Modifier la liste des applications"
   },
   "devices": {
     "engine": {

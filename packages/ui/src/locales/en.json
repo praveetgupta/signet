@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "No certificate on this computer yet",
         "body": "This computer keeps the team’s certificate once it installs an app with it. Install an app first, or import a .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Two apps would use the same identity",
+        "body": "Each app in one run needs its own bundle identifier. Change or clear one custom identifier, then try again."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Open System Settings › Privacy & Security › Local Network, turn on Signet, then try again. Or connect the device with a cable."
+      },
+      "editApps": {
+        "how": "Back on Preload, change or clear one custom bundle identifier, then start again."
       }
     },
     "reportHint": "Opens a new GitHub issue with the diagnostics filled in. Nothing is sent until you submit it.",
-    "allow-local-network": "Allow local network access"
+    "allow-local-network": "Allow local network access",
+    "edit-apps": "Edit the app list"
   },
   "devices": {
     "engine": {

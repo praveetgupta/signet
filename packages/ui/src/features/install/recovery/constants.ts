@@ -149,6 +149,10 @@ export const fixes = {
     buttonKey: 'recovery.retry'
   },
   [R.ChooseAnotherIpa]: { kind: 'later' },
+  [R.EditApps]: {
+    kind: 'info',
+    howKey: 'recovery.fix.editApps.how'
+  },
   [R.ChooseAnotherChannel]: {
     kind: 'channel',
     howKey: 'recovery.fix.chooseAnotherChannel.how',

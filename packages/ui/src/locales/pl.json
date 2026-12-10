@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Ten komputer nie ma jeszcze certyfikatu",
         "body": "Ten komputer zachowuje certyfikat zespołu, gdy zainstaluje z nim aplikację. Najpierw zainstaluj aplikację albo zaimportuj plik .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Dwie aplikacje korzystałyby z tej samej tożsamości",
+        "body": "Każda aplikacja w jednym uruchomieniu potrzebuje własnego identyfikatora pakietu. Zmień lub wyczyść jeden niestandardowy identyfikator, a następnie spróbuj ponownie."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Otwórz Ustawienia systemowe › Prywatność i ochrona › Sieć lokalna, włącz Signet i spróbuj ponownie. Możesz też podłączyć urządzenie kablem."
+      },
+      "editApps": {
+        "how": "Wróć do wstępnego ładowania, zmień lub wyczyść jeden niestandardowy identyfikator pakietu, a następnie zacznij od nowa."
       }
     },
     "reportHint": "Otwiera nowe zgłoszenie na GitHubie z wypełnioną diagnostyką. Nic nie jest wysyłane, dopóki go nie wyślesz.",
-    "allow-local-network": "Zezwól na dostęp do sieci lokalnej"
+    "allow-local-network": "Zezwól na dostęp do sieci lokalnej",
+    "edit-apps": "Edytuj listę aplikacji"
   },
   "devices": {
     "engine": {

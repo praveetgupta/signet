@@ -788,6 +788,10 @@
       "certificate_not_stored": {
         "title": "Inget certifikat på den här datorn än",
         "body": "Den här datorn behåller teamets certifikat när den har installerat en app med det. Installera en app först, eller importera en .p12."
+      },
+      "duplicate_bundle_ids": {
+        "title": "Två appar skulle använda samma identitet",
+        "body": "Varje app i en körning behöver sin egen paketidentifierare. Ändra eller rensa en anpassad identifierare och försök sedan igen."
       }
     },
     "rpc": {
@@ -937,10 +941,14 @@
       },
       "allowLocalNetwork": {
         "how": "Öppna Systeminställningar › Integritet och säkerhet › Lokalt nätverk, slå på Signet och försök igen. Eller anslut enheten med en kabel."
+      },
+      "editApps": {
+        "how": "Tillbaka på Preload, ändra eller rensa en anpassad paketidentifierare och börja sedan om."
       }
     },
     "reportHint": "Öppnar ett nytt GitHub-ärende med diagnostiken ifylld. Inget skickas förrän du skickar in det.",
-    "allow-local-network": "Tillåt åtkomst till lokalt nätverk"
+    "allow-local-network": "Tillåt åtkomst till lokalt nätverk",
+    "edit-apps": "Redigera applistan"
   },
   "devices": {
     "engine": {
