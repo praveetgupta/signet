@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 
 import { ManualUpdateDialog } from '@ui/features/updates/components/manual-update-dialog.tsx'
 import { NativeBuildDialog } from '@ui/features/updates/components/native-build-dialog.tsx'
@@ -17,6 +17,11 @@ export const UpdateGate = ({ children }: UpdateGateProps) => {
   const state = useUpdateState()
   const [isDismissed, setIsDismissed] = useState(false)
   const onDismiss = () => setIsDismissed(true)
+
+  // An explicit check after recovery is a new request: a manual-update note dismissed on launch may come back.
+  useEffect(() => {
+    if (state.phase === 'checking') setIsDismissed(false)
+  }, [state.phase])
 
   if (blockingPhases[state.phase] && !(isDismissed && state.phase === 'failed'))
     return <UpdateScreen state={state} onSkip={onDismiss} />

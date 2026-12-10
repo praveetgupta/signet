@@ -911,6 +911,9 @@
         "how": "Valitse tämän asennuksen tarvitsema .ipa-tiedosto tällä tietokoneella. Asennus alkaa uudelleen sillä.",
         "button": "Tuo .ipa…"
       },
+      "updateSignet": {
+        "how": "Tarkista uudempi Signet-versio ja asenna se, ja palaa sitten tähän asennukseen."
+      },
       "verifyEmail": {
         "how": "Vahvista tämän Apple ID:n sähköpostiosoite Applen verkkosivustolla:"
       },

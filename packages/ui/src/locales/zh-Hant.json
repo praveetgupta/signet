@@ -911,6 +911,9 @@
         "how": "在此電腦選擇此次安裝所需的 .ipa 檔案。安裝將使用該檔案重新開始。",
         "button": "匯入 .ipa…"
       },
+      "updateSignet": {
+        "how": "檢查並安裝更新版本的 Signet，然後返回此次安裝。"
+      },
       "verifyEmail": {
         "how": "請在 Apple 網站上驗證此 Apple ID 的電子郵件地址："
       },

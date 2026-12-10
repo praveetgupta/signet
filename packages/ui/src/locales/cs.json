@@ -911,6 +911,9 @@
         "how": "Vyberte soubor .ipa, který tato instalace potřebuje, v tomto počítači. Instalace s ním začne znovu.",
         "button": "Importovat .ipa…"
       },
+      "updateSignet": {
+        "how": "Zkontrolujte novější verzi Signetu a nainstalujte ji, poté se vraťte k této instalaci."
+      },
       "verifyEmail": {
         "how": "Ověř e-mailovou adresu tohoto Apple ID na webu Applu:"
       },

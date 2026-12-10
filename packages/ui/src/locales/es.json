@@ -911,6 +911,9 @@
         "how": "Elige el archivo .ipa que necesita esta instalación en este ordenador. La instalación volverá a empezar con él.",
         "button": "Importar un .ipa…"
       },
+      "updateSignet": {
+        "how": "Busca una versión más nueva de Signet e instálala; después vuelve a esta instalación."
+      },
       "verifyEmail": {
         "how": "Verifica el correo de este Apple ID en el sitio web de Apple:"
       },

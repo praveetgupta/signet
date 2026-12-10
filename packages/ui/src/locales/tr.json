@@ -911,6 +911,9 @@
         "how": "Bu bilgisayarda bu kurulumun gerektirdiği .ipa dosyasını seçin. Kurulum onunla yeniden başlar.",
         "button": ".ipa içe aktar…"
       },
+      "updateSignet": {
+        "how": "Daha yeni bir Signet sürümünü denetleyip kurun, sonra bu kuruluma dönün."
+      },
       "verifyEmail": {
         "how": "Bu Apple ID’nin e-posta adresini Apple’ın web sitesinde doğrulayın:"
       },

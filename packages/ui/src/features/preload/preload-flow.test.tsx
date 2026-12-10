@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
 import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
+import { createFixedUpdateSource } from '@ui/services/updates/fixed-update-source.ts'
 
 type User = ReturnType<typeof userEvent.setup>
 
@@ -744,6 +745,30 @@ describe('the Preload page', () => {
         version: '2.10.0'
       }
     ])
+  }, 20_000)
+
+  it('checks for a Signet update when recovery says this version may be too old', async () => {
+    const user = userEvent.setup()
+    const engine = createFakeEngineClient({
+      scenario: 'source-gone',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const updates = createFixedUpdateSource()
+    await renderApp('/preload', { engine, updates })
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+
+    await user.click(installButton())
+    const box = await screen.findByRole('alert')
+    await user.click(
+      within(box).getByRole('button', { name: t('recovery.update-signet') })
+    )
+
+    expect(updates.retries()).toBe(1)
   }, 20_000)
 
   it('tells the Install page that apps are being installed', async () => {

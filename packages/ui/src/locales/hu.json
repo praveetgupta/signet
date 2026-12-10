@@ -911,6 +911,9 @@
         "how": "Válassza ki az ehhez a telepítéshez szükséges .ipa-fájlt ezen a számítógépen. A telepítés azzal újrakezdődik.",
         "button": ".ipa importálása…"
       },
+      "updateSignet": {
+        "how": "Keressen újabb Signet-verziót és telepítse, majd térjen vissza ehhez a telepítéshez."
+      },
       "verifyEmail": {
         "how": "Erősítsd meg ennek az Apple ID-nek az e-mail-címét az Apple weboldalán:"
       },

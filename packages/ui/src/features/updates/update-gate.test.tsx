@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
-import type { UpdateState } from '@signet/rpc'
+import type { UpdateSource, UpdateState } from '@signet/rpc'
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
 import { createFakeEngine } from '@ui/services/engine/fake/fake-engine.ts'
@@ -21,6 +21,26 @@ const renderWith = (state: UpdateState) => {
     ...app,
     updates
   }))
+}
+
+/** An updater whose state the test can move, as the host would. */
+const controllableUpdates = (initial: UpdateState) => {
+  let state = initial
+  const listeners = new Set<(state: UpdateState) => void>()
+  const updates: UpdateSource = {
+    current: () => state,
+    subscribe: (listener) => {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    retry: () => {}
+  }
+  const set = (next: UpdateState) => {
+    state = next
+    for (const listener of [...listeners]) listener(next)
+  }
+
+  return { updates, set }
 }
 
 const sidebar = () =>
@@ -148,18 +168,28 @@ describe('UpdateGate', () => {
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
   })
 
-  it('closes the new-version note on Later', async () => {
+  it('shows the new-version note again when an explicit check follows Later', async () => {
     const user = userEvent.setup()
-    await renderWith({
+    const manual: UpdateState = {
       phase: 'manual',
       version: NEXT,
       packageType: 'deb',
       url: RELEASE
-    })
+    }
+    const { updates, set } = controllableUpdates(manual)
+    await renderApp('/install', { updates })
 
     await user.click(
       await screen.findByRole('button', { name: t('updates.manual.later') })
     )
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull())
+
+    set({ phase: 'checking' })
+    expect(
+      await screen.findByRole('main', { name: t('updates.screen.label') })
+    ).toBeDefined()
+    set(manual)
+
+    expect(await screen.findByRole('alertdialog')).toBeDefined()
   })
 })

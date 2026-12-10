@@ -911,6 +911,9 @@
         "how": "Chọn tệp .ipa mà lần cài đặt này cần trên máy tính này. Quá trình cài đặt sẽ bắt đầu lại với tệp đó.",
         "button": "Nhập .ipa…"
       },
+      "updateSignet": {
+        "how": "Kiểm tra và cài đặt phiên bản Signet mới hơn, rồi quay lại lần cài đặt này."
+      },
       "verifyEmail": {
         "how": "Hãy xác minh địa chỉ email của Apple ID này trên trang web của Apple:"
       },

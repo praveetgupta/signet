@@ -911,6 +911,9 @@
         "how": "Odaberite .ipa datoteku potrebnu za ovu instalaciju na ovom računalu. Instalacija će ponovno započeti s njom.",
         "button": "Uvezi .ipa…"
       },
+      "updateSignet": {
+        "how": "Provjerite postoji li novija inačica Signeta i instalirajte je, zatim se vratite na ovu instalaciju."
+      },
       "verifyEmail": {
         "how": "Potvrdi e-adresu ovog Apple ID-ja na Appleovoj web stranici:"
       },

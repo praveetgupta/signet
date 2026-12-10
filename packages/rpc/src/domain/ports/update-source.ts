@@ -8,6 +8,6 @@ export type UpdateSource = {
   current(): UpdateState
   /** Every change of state, until the returned function is called. */
   subscribe(listener: (state: UpdateState) => void): () => void
-  /** After a failure: check and download again. */
+  /** Check again: after a failure, or when recovery explicitly asks for a Signet update. */
   retry(): void
 }

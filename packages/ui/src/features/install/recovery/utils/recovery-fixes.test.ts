@@ -33,7 +33,7 @@ describe('recoveryFixes', () => {
       others: ['check-network', 'retry']
     })
     expect(recoveryFixes(['update-signet', 'report-issue'])).toEqual({
-      first: undefined,
+      first: 'update-signet',
       others: []
     })
   })

@@ -192,6 +192,36 @@ describe('createUpdateService', () => {
     expect(service.current().phase).toBe('downloading')
   })
 
+  it('checks again from idle when the user explicitly asks', async () => {
+    const updater = fakeUpdater(undefined)
+    const { service } = start(updater.port)
+    await vi.runAllTimersAsync()
+    expect(service.current()).toEqual({ phase: 'idle' })
+
+    service.retry()
+    await vi.runAllTimersAsync()
+
+    expect(updater.port.check).toHaveBeenCalledTimes(2)
+    expect(service.current()).toEqual({ phase: 'idle' })
+  })
+
+  it('does not race a download or install already running', async () => {
+    const updater = fakeUpdater(NEXT)
+    const { service } = start(updater.port)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(service.current().phase).toBe('downloading')
+
+    service.retry()
+    expect(updater.port.check).toHaveBeenCalledTimes(1)
+
+    updater.finish()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(service.current().phase).toBe('installing')
+    service.retry()
+
+    expect(updater.port.check).toHaveBeenCalledTimes(1)
+  })
+
   it('opens the app when the check fails (offline)', async () => {
     const port: UpdaterPort = {
       check: () => Promise.reject(new Error('net::ERR_INTERNET_DISCONNECTED')),

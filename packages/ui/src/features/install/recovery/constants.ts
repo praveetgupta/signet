@@ -170,7 +170,10 @@ export const fixes = {
     howKey: 'recovery.fix.importIpa.how',
     buttonKey: 'recovery.fix.importIpa.button'
   },
-  [R.UpdateSignet]: { kind: 'later' },
+  [R.UpdateSignet]: {
+    kind: 'update',
+    howKey: 'recovery.fix.updateSignet.how'
+  },
   // Always offered under every failure, next to Copy diagnostics.
   [R.ReportIssue]: { kind: 'later' }
 } satisfies Record<R, Fix>

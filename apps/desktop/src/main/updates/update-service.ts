@@ -143,7 +143,13 @@ export const createUpdateService = ({
     },
     start,
     retry: () => {
-      if (state.phase === 'failed') start()
+      // An explicit check is safe from a settled state; never race a check, download or install already running.
+      if (
+        state.phase === 'idle' ||
+        state.phase === 'failed' ||
+        state.phase === 'manual'
+      )
+        start()
     }
   }
 }

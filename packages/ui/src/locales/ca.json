@@ -911,6 +911,9 @@
         "how": "Trieu el fitxer .ipa que necessita aquesta instal·lació en aquest ordinador. La instal·lació tornarà a començar amb ell.",
         "button": "Importa un .ipa…"
       },
+      "updateSignet": {
+        "how": "Comproveu si hi ha una versió més nova de Signet i instal·leu-la; després torneu a aquesta instal·lació."
+      },
       "verifyEmail": {
         "how": "Verifica l’adreça de correu d’aquest Apple ID al web d’Apple:"
       },

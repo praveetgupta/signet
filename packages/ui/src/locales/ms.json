@@ -911,6 +911,9 @@
         "how": "Pilih fail .ipa yang diperlukan oleh pemasangan ini pada komputer ini. Pemasangan akan bermula semula dengannya.",
         "button": "Import .ipa…"
       },
+      "updateSignet": {
+        "how": "Semak versi Signet yang lebih baharu dan pasangkannya, kemudian kembali kepada pemasangan ini."
+      },
       "verifyEmail": {
         "how": "Sahkan alamat e-mel Apple ID ini di laman web Apple:"
       },
