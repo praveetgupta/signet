@@ -55,7 +55,13 @@ export type Source = {
 /** Why a source produced no release (kept for the final error). */
 export type Skip = {
   readonly source: string
-  readonly reason: 'gone' | 'no-asset' | 'no-checksum' | 'rate-limited'
+  readonly reason:
+    | 'gone'
+    | 'no-asset'
+    | 'no-checksum'
+    | 'rate-limited'
+    | 'offline'
+    | 'unavailable'
 }
 
 export type Attempt =

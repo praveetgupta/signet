@@ -735,6 +735,52 @@ describe('release resolution', () => {
     expect(release).toMatchObject({ from: 'mirror', sha256: ipaSha })
   })
 
+  it('tries a mirror when the primary source cannot be reached', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/LiveContainer/LiveContainer/releases/latest':
+        () => {
+          throw new SignetError(ErrorCode.Offline, {
+            data: { host: 'api.github.com' }
+          })
+        },
+      'LiveContainerMirror/LiveContainer/releases/latest': () =>
+        respond(200, githubRelease('LiveContainer+SideStore.ipa', ipaSha))
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(
+      catalog.resolve('livecontainer-sidestore', 'stable')
+    ).resolves.toMatchObject({ from: 'mirror', sha256: ipaSha })
+    expect(
+      http.requested.some((url) =>
+        url.includes('github.com/LiveContainer/LiveContainer/releases/latest')
+      )
+    ).toBe(true)
+  })
+
+  it('reports offline when no release source can be reached', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+        throw new SignetError(ErrorCode.Offline, {
+          data: { host: 'api.github.com' }
+        })
+      }
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('sidestore', 'stable')).rejects.toMatchObject({
+      code: ErrorCode.Offline
+    })
+  })
+
   it('uses the catalog checksum for a pinned release whose asset has no GitHub digest', async () => {
     const http = fakeHttp({
       'ish-app/ish/releases/tags/builds%2F494': () =>

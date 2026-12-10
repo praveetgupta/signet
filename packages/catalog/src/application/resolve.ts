@@ -97,11 +97,13 @@ const fromGithub = async (
   try {
     lookup = await lookupGithub(deps, location, version, signal)
   } catch (error) {
-    if (
-      error instanceof SignetError &&
-      error.code === ErrorCode.GithubRateLimited
-    )
+    if (!(error instanceof SignetError)) throw error
+    if (error.code === ErrorCode.GithubRateLimited)
       return { skip: { source: repo, reason: 'rate-limited' } }
+    if (error.code === ErrorCode.Offline)
+      return { skip: { source: repo, reason: 'offline' } }
+    if (error.code === ErrorCode.CatalogUnavailable)
+      return { skip: { source: repo, reason: 'unavailable' } }
     throw error
   }
   if (lookup.kind !== 'found')
@@ -147,6 +149,10 @@ const noReleaseError = (
   const rateLimited = skipped.find((skip) => skip.reason === 'rate-limited')
   let code: ErrorCode = ErrorCode.ReleaseSourceGone
   if (rateLimited) code = ErrorCode.GithubRateLimited
+  else if (skipped.some((skip) => skip.reason === 'offline'))
+    code = ErrorCode.Offline
+  else if (skipped.some((skip) => skip.reason === 'unavailable'))
+    code = ErrorCode.CatalogUnavailable
   else if (skipped.some((skip) => skip.reason === 'no-checksum'))
     code = ErrorCode.ChecksumMissing
 
