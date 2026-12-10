@@ -435,6 +435,137 @@ describe('release resolution', () => {
     )
   })
 
+  it('uses the release page when the API cannot be reached', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+        throw new SignetError(ErrorCode.Offline, {
+          data: { host: 'api.github.com' }
+        })
+      },
+      'github.com/SideStore/SideStore/releases/latest': () =>
+        respond(
+          200,
+          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0">'
+        ),
+      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0': () =>
+        respond(
+          200,
+          `<li><a href="/SideStore/SideStore/releases/download/0.7.0/SideStore.ipa" rel="nofollow">
+            <span class="text-bold">SideStore.ipa</span>
+          </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
+        ),
+      '/releases/download/0.7.0/SideStore.ipa': () =>
+        respond(200, '', { 'content-length': String(ipa.byteLength) })
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('sidestore', 'stable')).resolves.toMatchObject(
+      {
+        version: '0.7.0',
+        fileName: 'SideStore.ipa',
+        sha256: ipaSha
+      }
+    )
+  })
+
+  it('uses the release page when the API times out, without hiding cancellation', async () => {
+    const timeoutHttp = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+        throw new DOMException('timed out', 'TimeoutError')
+      },
+      'github.com/SideStore/SideStore/releases/latest': () =>
+        respond(
+          200,
+          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0">'
+        ),
+      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0': () =>
+        respond(
+          200,
+          `<li><a href="/SideStore/SideStore/releases/download/0.7.0/SideStore.ipa" rel="nofollow">
+            <span class="text-bold">SideStore.ipa</span>
+          </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
+        ),
+      '/releases/download/0.7.0/SideStore.ipa': () =>
+        respond(200, '', { 'content-length': String(ipa.byteLength) })
+    })
+    const catalog = createCatalog({
+      http: timeoutHttp.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('sidestore', 'stable')).resolves.toMatchObject(
+      {
+        version: '0.7.0',
+        fileName: 'SideStore.ipa',
+        sha256: ipaSha
+      }
+    )
+
+    const controller = new AbortController()
+    controller.abort()
+    const cancelled = createCatalog({
+      http: timeoutHttp.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    const before = timeoutHttp.requested.length
+    await expect(
+      cancelled.resolve('sidestore', 'stable', controller.signal)
+    ).rejects.toMatchObject({ name: 'TimeoutError' })
+    expect(
+      timeoutHttp.requested
+        .slice(before)
+        .some((url) =>
+          url.includes('github.com/SideStore/SideStore/releases/latest')
+        )
+    ).toBe(false)
+  })
+
+  it('keeps cancellation during the release-page fallback as cancellation', async () => {
+    const controller = new AbortController()
+    const http = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
+      'github.com/SideStore/SideStore/releases/latest': () => {
+        controller.abort()
+        throw new DOMException('cancelled', 'AbortError')
+      }
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(
+      catalog.resolve('sidestore', 'stable', controller.signal)
+    ).rejects.toMatchObject({ name: 'AbortError' })
+  })
+
+  it('turns an API timeout into catalog unavailability when the page cannot answer', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+        throw new DOMException('timed out', 'TimeoutError')
+      },
+      'github.com/SideStore/SideStore/releases/latest': () =>
+        respond(200, '<html>no assets here</html>')
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('sidestore', 'stable')).rejects.toMatchObject({
+      code: ErrorCode.CatalogUnavailable
+    })
+  })
+
   it('uses the release page for a pinned fixed-tag release whose asset predates GitHub digests', async () => {
     const http = fakeHttp({
       'api.github.com/repos/rileytestut/Delta/releases/tags/v1.6': () =>

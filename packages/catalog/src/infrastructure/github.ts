@@ -15,6 +15,7 @@ import {
   compact,
   ErrorCode,
   type HttpResponse,
+  isAbortError,
   readBody,
   SignetError,
   utf8Decode
@@ -89,10 +90,64 @@ const sha256Of = (digest: string | null | undefined): string | undefined =>
     ? digest.slice(SHA256_PREFIX.length).toLowerCase()
     : undefined
 
-const canUseReleasePage = (error: unknown): boolean =>
-  error instanceof SignetError &&
-  (error.code === ErrorCode.GithubRateLimited ||
-    error.code === ErrorCode.CatalogUnavailable)
+const canUseReleasePage = (
+  error: unknown,
+  signal: AbortSignal | undefined
+): boolean => {
+  if (signal?.aborted) return false
+  if (isAbortError(error)) return true
+
+  return (
+    error instanceof SignetError &&
+    (error.code === ErrorCode.Offline ||
+      error.code === ErrorCode.GithubRateLimited ||
+      error.code === ErrorCode.CatalogUnavailable)
+  )
+}
+
+/** A lookup timeout is a catalog availability failure, not the user's cancellation. */
+const lookupFailure = (
+  error: unknown,
+  query: GithubQuery,
+  signal: AbortSignal | undefined
+): unknown =>
+  !signal?.aborted && isAbortError(error)
+    ? new SignetError(ErrorCode.CatalogUnavailable, {
+        message: `GitHub did not answer in time for ${query.repo}`,
+        cause: error,
+        data: { repo: query.repo }
+      })
+    : error
+
+/** The strict release-page answer when the API failure is transient, or undefined when the caller keeps that failure. */
+const releasePageFallback = async (
+  deps: CatalogDeps,
+  query: GithubQuery,
+  error: unknown,
+  signal: AbortSignal | undefined
+): Promise<GithubLookup | undefined> => {
+  if (!canUseReleasePage(error, signal)) return undefined
+  try {
+    const fallback = await findGithubAssetHtml(deps, query, signal)
+    if (fallback.kind !== 'found') return undefined
+    deps.logger.warn(
+      'used the GitHub release page after the API could not answer',
+      {
+        repo: query.repo,
+        asset: query.asset
+      }
+    )
+    return fallback
+  } catch (fallbackError) {
+    if (signal?.aborted) throw fallbackError
+    deps.logger.warn('GitHub release page fallback could not answer', {
+      repo: query.repo,
+      cause: fallbackError
+    })
+  }
+
+  return undefined
+}
 
 export const findGithubAsset = async (
   deps: CatalogDeps,
@@ -103,27 +158,9 @@ export const findGithubAsset = async (
   try {
     release = await fetchRelease(deps, query, signal)
   } catch (error) {
-    if (canUseReleasePage(error)) {
-      try {
-        const fallback = await findGithubAssetHtml(deps, query, signal)
-        if (fallback.kind === 'found') {
-          deps.logger.warn(
-            'used the GitHub release page after the API could not answer',
-            {
-              repo: query.repo,
-              asset: query.asset
-            }
-          )
-          return fallback
-        }
-      } catch (fallbackError) {
-        deps.logger.warn('GitHub release page fallback could not answer', {
-          repo: query.repo,
-          cause: fallbackError
-        })
-      }
-    }
-    throw error
+    const fallback = await releasePageFallback(deps, query, error, signal)
+    if (fallback) return fallback
+    throw lookupFailure(error, query, signal)
   }
   if (!release) return { kind: 'gone' }
   const asset = release.assets.find((candidate) =>
