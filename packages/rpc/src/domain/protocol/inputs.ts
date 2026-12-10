@@ -55,7 +55,7 @@ export const publicHttpsUrlSchema = z.url({ protocol: /^https$/ }).refine(
 const urlIpaSchema = z.object({
   kind: z.literal('url'),
   url: publicHttpsUrlSchema,
-  /** Optional publisher-supplied SHA-256, lowercase hex; verified before the download is kept. */
+  /** Optional SHA-256, lowercase hex, the download must match before it is kept or reused. */
   sha256: z
     .string()
     .regex(/^[0-9a-f]{64}$/)

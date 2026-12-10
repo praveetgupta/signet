@@ -59,6 +59,8 @@ export type DirectDownloadOptions = {
 
 export type DirectDownloadResult = {
   readonly file: FileSource
+  /** Lowercase SHA-256 of the exact bytes returned, whether the caller supplied one or not. */
+  readonly sha256: string
   /** No network bytes were needed for this answer (a verified completed entry, or one completed before interruption). */
   readonly cached: boolean
 }

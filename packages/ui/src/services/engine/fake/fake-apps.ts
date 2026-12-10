@@ -124,6 +124,7 @@ export const fakePlanFor = (
 
   return {
     team,
+    ...(app.isDirect ? { downloadSha256: 'f'.repeat(64) } : {}),
     inspection: {
       app: {
         path: `Payload/${app.name}.app`,

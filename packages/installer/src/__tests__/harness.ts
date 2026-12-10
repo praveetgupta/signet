@@ -51,7 +51,12 @@ export const createHarness = (options: HarnessOptions = {}) => {
       const name =
         new URL(request.url).pathname.split('/').at(-1) ?? 'direct.ipa'
 
-      return { file: ipaFile(name), cached: false }
+      return {
+        file: ipaFile(name),
+        sha256:
+          'fcab7fcc2b4cffd9bb45003bfc2e468a04ef6f77ca8200a7341f027631584d25',
+        cached: false
+      }
     }
   }
   const engine = createEngine({

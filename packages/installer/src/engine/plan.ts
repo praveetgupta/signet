@@ -1,7 +1,7 @@
 // A read-only preview of installing one app: what the IPA is, whether the device can run it, the identity it would
 // get, the App IDs it needs against the budget, the free-app slots on the device and whether a certificate can be
-// reused. Nothing is written to Apple or the device (a catalog app is downloaded into the download cache to be
-// inspected).
+// reused. Nothing is written to Apple or the device (a catalog app or direct link is downloaded into the
+// download cache to be inspected).
 import { createCertificateStore } from '@installer/application/certificate-store.ts'
 import {
   customizationOf,
@@ -31,11 +31,17 @@ import {
 } from '@signet/kernel'
 import { checkCompatibility, type TargetDevice } from '@signet/signer'
 
+type PlannedFile = {
+  readonly file: FileSource
+  readonly downloadSha256?: string
+}
+
 const sourceFile = async (
   deps: InstallerDeps,
   source: AppSource
-): Promise<FileSource> => {
-  if (source.kind === 'file' || source.kind === 'installed') return source.file
+): Promise<PlannedFile> => {
+  if (source.kind === 'file' || source.kind === 'installed')
+    return { file: source.file }
   if (source.kind === 'url') {
     if (!deps.directDownloads)
       throw new SignetError(ErrorCode.DownloadFailed, {
@@ -43,20 +49,22 @@ const sourceFile = async (
         data: { reason: 'unsupported-host' }
       })
 
-    return (
-      await deps.directDownloads.download(
-        compact({ url: source.url, sha256: source.sha256 })
-      )
-    ).file
+    const download = await deps.directDownloads.download(
+      compact({ url: source.url, sha256: source.sha256 })
+    )
+
+    return { file: download.file, downloadSha256: download.sha256 }
   }
   const channel =
     source.channel ?? (await deps.catalog.recommendedChannel(source.appId))
 
-  return (
-    await deps.catalog.download(
-      await deps.catalog.resolve(source.appId, channel)
-    )
-  ).file
+  return {
+    file: (
+      await deps.catalog.download(
+        await deps.catalog.resolve(source.appId, channel)
+      )
+    ).file
+  }
 }
 
 const targetDevice = async (
@@ -126,7 +134,8 @@ const buildPlan = async (
   input: PlanInstallInput
 ): Promise<InstallPlan> => {
   const { deps } = runtime
-  const file = await sourceFile(deps, input.source)
+  const planned = await sourceFile(deps, input.source)
+  const file = planned.file
   const inspection = await deps.signer.inspect(file)
   const compatibility = checkCompatibility(
     inspection,
@@ -147,6 +156,7 @@ const buildPlan = async (
   return compact({
     team,
     inspection,
+    downloadSha256: planned.downloadSha256,
     compatibility,
     identity,
     installedVersion: await installedVersion(

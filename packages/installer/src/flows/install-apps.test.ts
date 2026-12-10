@@ -99,7 +99,7 @@ describe('installApps', () => {
           options?.onProgress?.({ received: 1, total: 2 })
           options?.onProgress?.({ received: 2, total: 2 })
 
-          return { file: ipaFile('Thing.ipa'), cached: true }
+          return { file: ipaFile('Thing.ipa'), sha256: SHA256, cached: true }
         }
       }
     })

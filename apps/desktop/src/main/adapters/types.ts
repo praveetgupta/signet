@@ -44,6 +44,7 @@ export type DirectResumeState = {
   readonly received: number
   readonly hash: Hash
   readonly file?: FileSource
+  readonly sha256?: string
 }
 
 export type DirectBodyAnswer = {

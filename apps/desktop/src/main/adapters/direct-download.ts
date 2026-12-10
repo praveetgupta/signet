@@ -187,16 +187,15 @@ const verifiedCache = async (
   key: string,
   sha256: string | undefined,
   maxBytes: number
-): Promise<FileSource | undefined> => {
+): Promise<{ file: FileSource; sha256: string } | undefined> => {
   if (!sha256) return undefined
   const cached = await store.get(key)
   if (!cached) return undefined
   const actual = await hashFile(cached)
+  const digest = actual.hash.digest('hex')
   const matches =
-    actual.size === cached.size &&
-    actual.size <= maxBytes &&
-    actual.hash.digest('hex') === sha256
-  if (matches) return cached
+    actual.size === cached.size && actual.size <= maxBytes && digest === sha256
+  if (matches) return { file: cached, sha256: digest }
 
   await store.delete(key)
 
@@ -228,15 +227,16 @@ const readResume = async (
     return emptyResume()
   }
 
-  const hashed = sha256 ? await hashFile(partial) : undefined
-  const hash = hashed?.hash ?? createHash('sha256')
+  const hashed = await hashFile(partial)
+  const hash = hashed.hash
   if (partial.size === metadata.size) {
-    const matches = !sha256 || hash.digest('hex') === sha256
+    const digest = hash.digest('hex')
+    const matches = !sha256 || digest === sha256
     if (matches) {
       const file = await store.completePartial(key)
       await store.deletePartial(metadataKey(key))
 
-      return { metadata, received: partial.size, hash, file }
+      return { metadata, received: partial.size, hash, file, sha256: digest }
     }
     await clearResume(store, key)
 
@@ -372,14 +372,15 @@ const requestDirect = async (
 const verifyChecksum = (
   hash: ReturnType<typeof createHash>,
   sha256: string | undefined
-): void => {
-  if (!sha256) return
+): string => {
   const actual = hash.digest('hex')
-  if (actual !== sha256)
+  if (sha256 && actual !== sha256)
     throw new SignetError(ErrorCode.ChecksumMismatch, {
       message: 'the downloaded IPA does not match its SHA-256',
       data: { expected: sha256, actual }
     })
+
+  return actual
 }
 
 const dropsPartial = (error: unknown): boolean => {
@@ -407,11 +408,13 @@ const downloadUnresumable = async (
     options.onProgress?.({ received })
   )
 
+  let digest: string | undefined
   const file = await deps.store.put(key, measure.stream, async () => {
-    verifyChecksum(hash, ipa.sha256)
+    digest = verifyChecksum(hash, ipa.sha256)
   })
+  if (!digest) throw new SignetError(ErrorCode.Unexpected, {})
 
-  return { file, cached: false }
+  return { file, sha256: digest, cached: false }
 }
 
 const downloadOnce = async (
@@ -422,9 +425,12 @@ const downloadOnce = async (
   const { store, maxBytes = DEFAULT_CATALOG_CONFIG.maxDownloadBytes } = deps
   const key = urlKey(ipa.url)
   const cached = await verifiedCache(store, key, ipa.sha256, maxBytes)
-  if (cached) return { file: cached, cached: true }
+  if (cached) return { ...cached, cached: true }
   const resume = await readResume(store, key, ipa.sha256, maxBytes)
-  if (resume.file) return { file: resume.file, cached: true }
+  if (resume.file) {
+    if (!resume.sha256) throw new SignetError(ErrorCode.Unexpected, {})
+    return { file: resume.file, sha256: resume.sha256, cached: true }
+  }
 
   const answer = await requestDirect(
     deps,
@@ -442,7 +448,7 @@ const downloadOnce = async (
     answer.offset > 0 &&
     answer.offset === resume.received &&
     Boolean(resume.metadata)
-  const hash = resumed && ipa.sha256 ? resume.hash : createHash('sha256')
+  const hash = resumed ? resume.hash : createHash('sha256')
   if (resumed)
     options.onProgress?.({
       received: resume.received,
@@ -457,6 +463,7 @@ const downloadOnce = async (
   )
 
   await writeMetadata(store, key, answer.metadata)
+  let digest: string | undefined
   try {
     await store.putPartial(key, measure.stream, answer.offset)
     const received = measure.received()
@@ -466,7 +473,7 @@ const downloadOnce = async (
         data: { received, total }
       })
     }
-    verifyChecksum(hash, ipa.sha256)
+    digest = verifyChecksum(hash, ipa.sha256)
   } catch (error) {
     if (dropsPartial(error)) await clearResume(store, key)
     throw error
@@ -474,8 +481,9 @@ const downloadOnce = async (
 
   const file = await store.completePartial(key)
   await store.deletePartial(metadataKey(key))
+  if (!digest) throw new SignetError(ErrorCode.Unexpected, {})
 
-  return { file, cached: false }
+  return { file, sha256: digest, cached: false }
 }
 
 const retryableDownloadFailure = (error: unknown): boolean => {

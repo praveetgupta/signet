@@ -563,7 +563,7 @@ describe('the Preload page', () => {
     )
   })
 
-  it('shows a direct link download step without claiming a checksum it did not have', async () => {
+  it('shows a direct link download as a real install step', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')
     await addLink(user, 'https://example.com/Cool.ipa')
@@ -576,7 +576,7 @@ describe('the Preload page', () => {
     const steps = await screen.findByRole('list', { name: 'Cool' })
     await waitFor(() =>
       expect(steps.textContent).toContain(
-        t('install.run.report.downloadUnverified', { size: '28 MB' })
+        t('install.run.report.download', { size: '28 MB' })
       )
     )
   })

@@ -80,6 +80,9 @@ describe('engine queries', () => {
     expect(plan.identity.newMainBundleId).toBe(
       `com.example.app.${FREE_TEAM.id}`
     )
+    expect(plan.downloadSha256).toBe(
+      'fcab7fcc2b4cffd9bb45003bfc2e468a04ef6f77ca8200a7341f027631584d25'
+    )
     expect(h.directCalls).toEqual([
       {
         request: { url, sha256: 'a'.repeat(64) },

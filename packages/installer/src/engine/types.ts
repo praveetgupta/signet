@@ -70,6 +70,8 @@ export type CertificateStatus = {
 export type InstallPlan = {
   readonly team: Team
   readonly inspection: IpaInspection
+  /** Direct links only: the SHA-256 of the exact bytes inspected, so a mutable link can install those same bytes. */
+  readonly downloadSha256?: string
   /** Why the device cannot run the app (the error installing would stop with); absent when it can. */
   readonly compatibility?: CompatibilityProblem
   readonly identity: SideloadIdentityPlan

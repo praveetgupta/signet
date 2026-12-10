@@ -137,7 +137,7 @@ export type AppSource =
       readonly kind: 'url'
       /** The full HTTPS URL, including any signed-download query needed for this one download. */
       readonly url: string
-      /** Optional publisher-supplied SHA-256, verified before the download is kept or reused. */
+      /** Optional SHA-256 the download must match: publisher-supplied, or pinned to the inspected bytes. */
       readonly sha256?: string
       /** Refresh or Update: the original bundle id of the installed app this download must be. */
       readonly replaces?: string
