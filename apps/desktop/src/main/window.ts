@@ -1,13 +1,11 @@
 import { join } from 'node:path'
 
-import {
-  app,
-  BrowserWindow,
-  type RenderProcessGoneDetails,
-  screen,
-  type WebContents
-} from 'electron'
+import { app, BrowserWindow, screen, type WebContents } from 'electron'
 
+import type {
+  RendererGoneHandler,
+  RendererUnresponsiveHandler
+} from '@desktop/main/types.ts'
 import type { Logger } from '@signet/kernel'
 
 const WINDOW_MAX_WIDTH = 1440
@@ -38,10 +36,8 @@ const RENDERER_HTML_PATH = join(import.meta.dirname, '../renderer/index.html')
 /** Set by `electron-vite dev` to the renderer's dev server; ignored in a packaged app. */
 const DEV_SERVER_URL_ENV = 'ELECTRON_RENDERER_URL'
 
-export type RendererGoneHandler = (
-  window: BrowserWindow,
-  details: RenderProcessGoneDetails
-) => void
+/** A renderer may answer again after a short busy spell; half a minute of silence is a freeze, not work. */
+export const RENDERER_UNRESPONSIVE_GRACE_MS = 30_000
 
 /** Closing hides only for a user opt-in outside a quit/update install; quitting and replacing the app must close. */
 export const shouldHideWindowOnClose = ({
@@ -75,6 +71,7 @@ export const createMainWindow = async (
     shouldHideOnClose?: () => boolean
     startHidden?: boolean
     onRendererGone?: RendererGoneHandler
+    onRendererUnresponsive?: RendererUnresponsiveHandler
   } = {}
 ): Promise<BrowserWindow> => {
   const initialSize = initialWindowSize()
@@ -101,13 +98,41 @@ export const createMainWindow = async (
   window.once('ready-to-show', () => {
     if (!options.startHidden) window.show()
   })
+  let unresponsiveTimer: ReturnType<typeof setTimeout> | undefined
+  const clearUnresponsiveTimer = () => {
+    if (unresponsiveTimer !== undefined) clearTimeout(unresponsiveTimer)
+    unresponsiveTimer = undefined
+  }
+  const rendererIsGone = () =>
+    window.isDestroyed() || window.webContents.isDestroyed()
+
+  window.webContents.on('unresponsive', () => {
+    if (unresponsiveTimer !== undefined) return
+    logger.warn('the renderer is unresponsive', {
+      recoveryAfterMs: RENDERER_UNRESPONSIVE_GRACE_MS
+    })
+    unresponsiveTimer = setTimeout(() => {
+      unresponsiveTimer = undefined
+      if (rendererIsGone()) return
+      logger.error('the renderer stayed unresponsive; recovering it', {
+        afterMs: RENDERER_UNRESPONSIVE_GRACE_MS
+      })
+      options.onRendererUnresponsive?.(window)
+    }, RENDERER_UNRESPONSIVE_GRACE_MS)
+  })
+  window.webContents.on('responsive', () => {
+    if (unresponsiveTimer === undefined) return
+    clearUnresponsiveTimer()
+    logger.info('the renderer became responsive again')
+  })
+  window.once('closed', clearUnresponsiveTimer)
   window.webContents.on('render-process-gone', (_event, details) => {
+    clearUnresponsiveTimer()
     logger.error('the renderer process is gone', {
       reason: details.reason,
       exitCode: details.exitCode
     })
-    if (!window.isDestroyed() && !window.webContents.isDestroyed())
-      options.onRendererGone?.(window, details)
+    if (!rendererIsGone()) options.onRendererGone?.(window, details)
   })
   connect(window.webContents)
   await loadRenderer(window, logger)

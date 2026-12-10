@@ -1,17 +1,18 @@
-import type { RenderProcessGoneDetails } from 'electron'
-
 import type {
   RendererRecoveryDecision,
+  RendererRecoveryDetails,
   RendererRecoveryHandlerDeps,
   RendererRecoveryRequest,
   RendererRecoverySnapshot,
-  RendererRecoveryWindow
+  RendererRecoveryWindow,
+  UnresponsiveRendererRecoveryDeps
 } from '@desktop/main/window-recovery/types.ts'
 
-/** Renderer exits Signet may recover from by loading the page again; clean exits and deliberate kills are left alone. */
+/** Renderer stops Signet may recover from by loading the page again; clean exits and deliberate kills are left alone. */
 export const RECOVERABLE_RENDERER_REASONS: ReadonlySet<
-  RenderProcessGoneDetails['reason']
+  RendererRecoveryDetails['reason']
 > = new Set([
+  'unresponsive',
   'abnormal-exit',
   'crashed',
   'integrity-failure',
@@ -62,7 +63,7 @@ export const createRendererRecoveryHandler = ({
 
   return (
     window: RendererRecoveryWindow,
-    details: RenderProcessGoneDetails
+    details: RendererRecoveryDetails
   ): void => {
     const decision = decideRendererRecovery({
       reason: details.reason,
@@ -90,6 +91,48 @@ export const createRendererRecoveryHandler = ({
     } catch (error) {
       logger.error('could not reload the stopped renderer', { error })
       window.destroy()
+    }
+  }
+}
+
+/**
+ * Electron documents recovery from `unresponsive` as force-crashing the unusable renderer, then reloading so the
+ * page starts in a new process. That forced end is reported as `render-process-gone` too; consume it once here so
+ * it is neither ignored as a deliberate kill nor counted as a second crash.
+ */
+export const createUnresponsiveRendererRecovery = ({
+  logger,
+  isQuitting,
+  recover
+}: UnresponsiveRendererRecoveryDeps) => {
+  let expectingForcedRendererGone = false
+
+  return {
+    gone(
+      window: RendererRecoveryWindow,
+      details: RendererRecoveryDetails
+    ): void {
+      if (!expectingForcedRendererGone) {
+        recover(window, details)
+        return
+      }
+      expectingForcedRendererGone = false
+      logger.info('the unresponsive renderer process was restarted', {
+        reason: details.reason
+      })
+    },
+    unresponsive(window: RendererRecoveryWindow): void {
+      if (isQuitting()) return
+      expectingForcedRendererGone = true
+      try {
+        window.webContents.forcefullyCrashRenderer()
+      } catch (error) {
+        expectingForcedRendererGone = false
+        logger.error('could not restart the unresponsive renderer process', {
+          error
+        })
+      }
+      recover(window, { reason: 'unresponsive', exitCode: 0 })
     }
   }
 }

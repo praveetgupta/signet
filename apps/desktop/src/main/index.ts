@@ -58,6 +58,10 @@ import {
   restrictPermissions
 } from '@desktop/main/security.ts'
 import { trustSystemCertificates } from '@desktop/main/system-trust.ts'
+import type {
+  RendererGoneHandler,
+  RendererUnresponsiveHandler
+} from '@desktop/main/types.ts'
 import { electronUpdaterPort } from '@desktop/main/updates/electron-updater.ts'
 import { createFetchJson } from '@desktop/main/updates/fetch-json.ts'
 import { installKind } from '@desktop/main/updates/install-kind.ts'
@@ -66,10 +70,12 @@ import { createSigstoreVerifier } from '@desktop/main/updates/sigstore-verifier.
 import { createUpdateService } from '@desktop/main/updates/update-service.ts'
 import {
   createMainWindow,
-  type RendererGoneHandler,
   shouldHideWindowOnClose
 } from '@desktop/main/window.ts'
-import { createRendererRecoveryHandler } from '@desktop/main/window-recovery/controller.ts'
+import {
+  createRendererRecoveryHandler,
+  createUnresponsiveRendererRecovery
+} from '@desktop/main/window-recovery/controller.ts'
 import { revealWindow } from '@desktop/main/window-reveal.ts'
 import type { Logger } from '@signet/kernel'
 
@@ -210,12 +216,14 @@ const openWindow = (
   connect: (contents: WebContents) => void,
   shouldHideOnClose: () => boolean = () => false,
   startHidden = false,
-  onRendererGone?: RendererGoneHandler
+  onRendererGone?: RendererGoneHandler,
+  onRendererUnresponsive?: RendererUnresponsiveHandler
 ): void => {
   createMainWindow(logger, connect, {
     shouldHideOnClose,
     startHidden,
-    ...(onRendererGone ? { onRendererGone } : {})
+    ...(onRendererGone ? { onRendererGone } : {}),
+    ...(onRendererUnresponsive ? { onRendererUnresponsive } : {})
   }).catch((error: unknown) =>
     logger.error('could not open the window', { error })
   )
@@ -272,17 +280,24 @@ const start = (logging: MainLogging): void => {
         })
       // The crash budget belongs to one window: automatic reloads cannot loop, while a window the user deliberately
       // opens again after that gets a fresh chance rather than being closed for an old crash.
-      const open = (startHidden = false) =>
+      const open = (startHidden = false) => {
+        const recovery = createUnresponsiveRendererRecovery({
+          logger,
+          isQuitting: () => isQuitting,
+          recover: createRendererRecoveryHandler({
+            logger,
+            isQuitting: () => isQuitting
+          })
+        })
         openWindow(
           logger,
           connect,
           shouldHideOnClose,
           startHidden,
-          createRendererRecoveryHandler({
-            logger,
-            isQuitting: () => isQuitting
-          })
+          recovery.gone,
+          recovery.unresponsive
         )
+      }
       const reveal = () =>
         revealWindow({
           openWindow: open,

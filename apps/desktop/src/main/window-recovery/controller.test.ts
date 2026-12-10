@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   createRendererRecoveryHandler,
+  createUnresponsiveRendererRecovery,
   decideRendererRecovery,
   RENDERER_RECOVERY_WINDOW_MS
 } from '@desktop/main/window-recovery/controller.ts'
@@ -15,6 +16,7 @@ const details = (
 
 const logger = () =>
   ({
+    info: vi.fn(),
     warn: vi.fn(),
     error: vi.fn()
   }) as unknown as Logger
@@ -25,6 +27,7 @@ const windowFake = () => {
     destroy: vi.fn(),
     webContents: {
       isDestroyed: vi.fn(() => false),
+      forcefullyCrashRenderer: vi.fn(),
       reload: vi.fn()
     }
   }
@@ -49,6 +52,17 @@ describe('the renderer-recovery decision', () => {
         state
       }).action
     ).toBe('ignore')
+  })
+
+  it('treats a renderer that stayed unresponsive as recoverable', () => {
+    const decision = decideRendererRecovery({
+      reason: 'unresponsive',
+      isQuitting: false,
+      now: 1,
+      state: { attempts: 0, since: 0 }
+    })
+
+    expect(decision.action).toBe('reload')
   })
 
   it('allows two reloads inside the window, then stops', () => {
@@ -158,5 +172,71 @@ describe('the renderer-recovery handler', () => {
     handler(window, details('crashed'))
 
     expect(window.destroy).toHaveBeenCalledOnce()
+  })
+})
+
+describe('unresponsive renderer recovery', () => {
+  it('force-crashes the unusable process, reloads through the shared budget, and consumes its gone event', () => {
+    const window = windowFake()
+    const recover = vi.fn()
+    const recovery = createUnresponsiveRendererRecovery({
+      logger: logger(),
+      isQuitting: () => false,
+      recover
+    })
+
+    recovery.unresponsive(window)
+
+    expect(window.webContents.forcefullyCrashRenderer).toHaveBeenCalledOnce()
+    expect(recover).toHaveBeenCalledWith(window, {
+      reason: 'unresponsive',
+      exitCode: 0
+    })
+
+    recovery.gone(window, { reason: 'killed', exitCode: 0 })
+    expect(recover).toHaveBeenCalledTimes(1)
+
+    recovery.gone(window, { reason: 'crashed', exitCode: 1 })
+    expect(recover).toHaveBeenCalledTimes(2)
+  })
+
+  it('still tries the normal reload when the frozen process cannot be force-crashed', () => {
+    const window = windowFake()
+    vi.mocked(window.webContents.forcefullyCrashRenderer).mockImplementation(
+      () => {
+        throw new Error('already gone')
+      }
+    )
+    const recover = vi.fn()
+    const recovery = createUnresponsiveRendererRecovery({
+      logger: logger(),
+      isQuitting: () => false,
+      recover
+    })
+
+    recovery.unresponsive(window)
+
+    expect(recover).toHaveBeenCalledWith(window, {
+      reason: 'unresponsive',
+      exitCode: 0
+    })
+
+    recovery.gone(window, { reason: 'crashed', exitCode: 1 })
+    expect(recover).toHaveBeenCalledTimes(2)
+  })
+
+  it('does not restart a frozen renderer while the app is quitting', () => {
+    const window = windowFake()
+    const recover = vi.fn()
+    const recovery = createUnresponsiveRendererRecovery({
+      logger: logger(),
+      isQuitting: () => true,
+      recover
+    })
+
+    recovery.unresponsive(window)
+
+    expect(window.webContents.forcefullyCrashRenderer).not.toHaveBeenCalled()
+    expect(recover).not.toHaveBeenCalled()
   })
 })

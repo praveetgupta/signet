@@ -49,12 +49,14 @@ vi.mock('electron', () => electronMock)
 
 import {
   createMainWindow,
+  RENDERER_UNRESPONSIVE_GRACE_MS,
   shouldHideWindowOnClose
 } from '@desktop/main/window.ts'
 import type { Logger } from '@signet/kernel'
 
 const logger = {
   info: vi.fn(),
+  warn: vi.fn(),
   error: vi.fn()
 } as unknown as Logger
 const connect = vi.fn()
@@ -136,5 +138,43 @@ describe('renderer recovery wiring', () => {
     )
 
     expect(onRendererGone).not.toHaveBeenCalled()
+  })
+})
+
+describe('renderer responsiveness wiring', () => {
+  it('reports a renderer that stays unresponsive past the grace period', async () => {
+    vi.useFakeTimers()
+    try {
+      const onRendererUnresponsive = vi.fn()
+      await createMainWindow(logger, connect, { onRendererUnresponsive })
+      const window = latestWindow()
+
+      window?.contentsHandlers.get('unresponsive')?.({}, {})
+      vi.advanceTimersByTime(RENDERER_UNRESPONSIVE_GRACE_MS - 1)
+      expect(onRendererUnresponsive).not.toHaveBeenCalled()
+      vi.advanceTimersByTime(1)
+
+      expect(onRendererUnresponsive).toHaveBeenCalledWith(window)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('does not recover a renderer that becomes responsive again in time', async () => {
+    vi.useFakeTimers()
+    try {
+      const onRendererUnresponsive = vi.fn()
+      await createMainWindow(logger, connect, { onRendererUnresponsive })
+      const window = latestWindow()
+
+      window?.contentsHandlers.get('unresponsive')?.({}, {})
+      vi.advanceTimersByTime(RENDERER_UNRESPONSIVE_GRACE_MS / 2)
+      window?.contentsHandlers.get('responsive')?.({}, {})
+      vi.advanceTimersByTime(RENDERER_UNRESPONSIVE_GRACE_MS * 2)
+
+      expect(onRendererUnresponsive).not.toHaveBeenCalled()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
