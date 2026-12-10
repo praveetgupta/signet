@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · ตรวจสอบ checksum แล้ว",
+        "downloadUnverified": "{size} · ไม่ได้ระบุ checksum",
         "downloadCached": "{size} · จากแคชการดาวน์โหลด",
         "app": "{app} · {extensions, plural, =0 {ไม่มีส่วนขยาย} other {ส่วนขยาย # รายการ}}",
         "session": {

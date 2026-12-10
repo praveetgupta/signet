@@ -35,6 +35,8 @@ export const originOf = (job: AppJob): AppOrigin => {
       releaseSha256: job.release?.sha256
     })
   if (source.kind === 'installed') return source.record.origin
+  if (source.kind === 'url')
+    return { kind: 'url', url: urlWithoutSecrets(source.url) }
 
   return source.origin ?? { kind: 'file', name: source.file.name }
 }

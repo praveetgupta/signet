@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · ellenőrzőösszeg rendben",
+        "downloadUnverified": "{size} · nincs megadva ellenőrzőösszeg",
         "downloadCached": "{size} · a letöltési gyorsítótárból",
         "app": "{app} · {extensions, plural, =0 {nincs bővítmény} one {# bővítmény} other {# bővítmény}}",
         "session": {

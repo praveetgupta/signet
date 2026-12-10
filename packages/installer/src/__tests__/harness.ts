@@ -6,9 +6,11 @@ import {
   fakeCatalog,
   fakeDevices,
   fakeSigner,
+  ipaFile,
   memoryScratch,
   memorySecrets
 } from '@installer/__tests__/fakes.ts'
+import type { DirectDownloads } from '@installer/domain/ports/types.ts'
 import { createEngine } from '@installer/engine.ts'
 import type { PromptHandler, PromptRequest } from '@installer/pipeline/types.ts'
 import { ErrorCode, SignetError } from '@signet/kernel'
@@ -17,6 +19,7 @@ export type HarnessOptions = {
   readonly device?: FakeDeviceOptions
   readonly apple?: FakeAppleOptions
   readonly signerIds?: Readonly<Record<string, string>>
+  readonly directDownloads?: DirectDownloads
 }
 
 export const createHarness = (options: HarnessOptions = {}) => {
@@ -38,6 +41,19 @@ export const createHarness = (options: HarnessOptions = {}) => {
       return `${folder}/${name}`
     }
   }
+  const directCalls: {
+    request: Parameters<DirectDownloads['download']>[0]
+    options: Parameters<DirectDownloads['download']>[1]
+  }[] = []
+  const directDownloads: DirectDownloads = options.directDownloads ?? {
+    download: async (request, downloadOptions) => {
+      directCalls.push({ request, options: downloadOptions })
+      const name =
+        new URL(request.url).pathname.split('/').at(-1) ?? 'direct.ipa'
+
+      return { file: ipaFile(name), cached: false }
+    }
+  }
   const engine = createEngine({
     devices: devices.manager,
     apple: apple.apple,
@@ -45,10 +61,21 @@ export const createHarness = (options: HarnessOptions = {}) => {
     secrets,
     scratch,
     signer: signer.signer,
-    signedIpaFolder
+    signedIpaFolder,
+    directDownloads
   })
 
-  return { engine, devices, apple, catalog, signer, secrets, scratch, saved }
+  return {
+    engine,
+    devices,
+    apple,
+    catalog,
+    signer,
+    secrets,
+    scratch,
+    saved,
+    directCalls
+  }
 }
 
 export type Answers = Readonly<

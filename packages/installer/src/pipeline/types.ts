@@ -25,6 +25,8 @@ export type StepDetail =
       readonly kind: 'download'
       readonly bytes: number
       readonly cached: boolean
+      /** Catalog downloads are always verified; a direct link is verified only when it carried a SHA-256. */
+      readonly verified?: boolean
     }
   | {
       readonly kind: 'app'

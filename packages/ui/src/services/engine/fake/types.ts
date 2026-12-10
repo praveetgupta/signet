@@ -134,18 +134,32 @@ export type FakeApp = {
   readonly version: string
   readonly extensions: number
   readonly isCatalog: boolean
+  /** A direct link: downloaded in the run like the real Engine. */
+  readonly isDirect?: boolean | undefined
+  /** Whether its download carried a SHA-256 (catalog apps leave this undefined: always verified). */
+  readonly checksumVerified?: boolean | undefined
   /** On the device already, in this version. */
   readonly installedVersion?: string | undefined
   /** The device's iOS is too old for it. */
   readonly needsIos?: string | undefined
 }
 
-/** An app source as the fake Engine gets it: a catalog app, or a file the rpc server already opened. */
+/** An app source as the fake Engine gets it: a catalog app, a direct link, or a file the rpc server opened. */
 export type FakeAppSource =
   | {
       readonly kind: 'catalog'
       readonly appId: string
       readonly channel?: 'stable' | 'nightly' | undefined
+      readonly customize?: {
+        readonly displayName?: string | undefined
+        readonly bundleId?: string | undefined
+        readonly stripExtensions?: boolean | undefined
+      }
+    }
+  | {
+      readonly kind: 'url'
+      readonly url: string
+      readonly sha256?: string | undefined
       readonly customize?: {
         readonly displayName?: string | undefined
         readonly bundleId?: string | undefined

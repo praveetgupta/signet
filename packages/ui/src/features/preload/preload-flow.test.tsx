@@ -563,6 +563,24 @@ describe('the Preload page', () => {
     )
   })
 
+  it('shows a direct link download step without claiming a checksum it did not have', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addLink(user, 'https://example.com/Cool.ipa')
+    await row('Cool')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+
+    await user.click(installButton())
+    const steps = await screen.findByRole('list', { name: 'Cool' })
+    await waitFor(() =>
+      expect(steps.textContent).toContain(
+        t('install.run.report.downloadUnverified', { size: '28 MB' })
+      )
+    )
+  })
+
   it("says why an app can't be installed, and blocks Install until it is removed", async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

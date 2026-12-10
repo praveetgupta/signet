@@ -3,7 +3,10 @@ import type { InstalledStore } from '@installer/domain/ports/installed-store.ts'
 import type { KeptIpaStore } from '@installer/domain/ports/kept-ipa-store.ts'
 import type { ScratchStore } from '@installer/domain/ports/scratch-store.ts'
 import type { SignedIpaFolder } from '@installer/domain/ports/signed-ipa-folder.ts'
-import type { IpaSigner } from '@installer/domain/ports/types.ts'
+import type {
+  DirectDownloads,
+  IpaSigner
+} from '@installer/domain/ports/types.ts'
 import type { AppleAccounts } from '@signet/apple'
 import type { Catalog } from '@signet/catalog'
 import type { DeviceManager } from '@signet/device'
@@ -22,6 +25,8 @@ export type InstallerDeps = {
   /** Each installed app's original IPA, signed again by Refresh. */
   readonly kept: KeptIpaStore
   readonly signer: IpaSigner
+  /** Downloads user-supplied direct IPA links inside install runs; without it, such a link fails before any Apple call. */
+  readonly directDownloads?: DirectDownloads
   /** Where "Save signed .ipa instead" writes; without it, a run that saves fails before signing anything. */
   readonly signedIpaFolder?: SignedIpaFolder
   readonly logger: Logger

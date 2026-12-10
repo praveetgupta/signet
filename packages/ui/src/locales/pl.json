@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · suma kontrolna zweryfikowana",
+        "downloadUnverified": "{size} · nie podano sumy kontrolnej",
         "downloadCached": "{size} · z pamięci podręcznej pobrań",
         "app": "{app} · {extensions, plural, =0 {bez rozszerzeń} one {# rozszerzenie} few {# rozszerzenia} many {# rozszerzeń} other {# rozszerzenia}}",
         "session": {

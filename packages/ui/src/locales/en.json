@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · checksum verified",
+        "downloadUnverified": "{size} · no checksum supplied",
         "downloadCached": "{size} · from the download cache",
         "app": "{app} · {extensions, plural, =0 {no extensions} one {# extension} other {# extensions}}",
         "session": {

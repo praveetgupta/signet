@@ -109,7 +109,7 @@ A `FileSource` cannot cross the channel, so the UI names an IPA instead:
 | Source | Resolved by |
 |---|---|
 | `{ kind: "file", path }` | `resolveIpa`: the desktop opens the file where it is |
-| `{ kind: "url", url }` | `resolveIpa`: the desktop downloads it (HTTPS only) into the download cache |
+| `{ kind: "url", url }` | carried into the Engine as a direct-link source; its install/refresh run downloads it (HTTPS only) as a visible step |
 | `{ kind: "catalog", appId, channel? }` | Nobody: the flows download and verify catalog apps themselves |
 | `{ kind: "installed", bundleId }` | The Engine (`installedSource`): the app's kept IPA and record, for Refresh |
 

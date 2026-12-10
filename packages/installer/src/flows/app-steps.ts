@@ -3,7 +3,11 @@
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import type { AppSource, InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
-import { downloadStep, resolveReleaseStep } from '@installer/steps/acquire.ts'
+import {
+  downloadDirectStep,
+  downloadStep,
+  resolveReleaseStep
+} from '@installer/steps/acquire.ts'
 import { appIdsStep } from '@installer/steps/app-ids.ts'
 import { certificateStep } from '@installer/steps/certificate.ts'
 import { certificateSharingStep } from '@installer/steps/certificate-sharing.ts'
@@ -33,6 +37,12 @@ export const prepareAppSteps = (
       inspectStep(runtime, index)
     ]
   if (source.kind === 'installed') return [inspectStep(runtime, index)]
+  if (source.kind === 'url')
+    return [
+      downloadDirectStep(runtime, index),
+      inspectStep(runtime, index),
+      certificateSharingStep(runtime, index)
+    ]
 
   return [inspectStep(runtime, index), certificateSharingStep(runtime, index)]
 }

@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · チェックサム確認済み",
+        "downloadUnverified": "{size} · チェックサムなし",
         "downloadCached": "{size} · ダウンロードキャッシュから",
         "app": "{app} · {extensions, plural, =0 {拡張機能なし} other {拡張機能#個}}",
         "session": {

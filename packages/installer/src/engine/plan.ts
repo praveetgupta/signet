@@ -23,14 +23,32 @@ import type {
 import { findSideStoreTarget } from '@installer/sidestore/target.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { DeveloperServices, Team } from '@signet/apple'
-import { compact, type FileSource } from '@signet/kernel'
+import {
+  compact,
+  ErrorCode,
+  type FileSource,
+  SignetError
+} from '@signet/kernel'
 import { checkCompatibility, type TargetDevice } from '@signet/signer'
 
 const sourceFile = async (
   deps: InstallerDeps,
   source: AppSource
 ): Promise<FileSource> => {
-  if (source.kind !== 'catalog') return source.file
+  if (source.kind === 'file' || source.kind === 'installed') return source.file
+  if (source.kind === 'url') {
+    if (!deps.directDownloads)
+      throw new SignetError(ErrorCode.DownloadFailed, {
+        message: 'this host cannot download direct links',
+        data: { reason: 'unsupported-host' }
+      })
+
+    return (
+      await deps.directDownloads.download(
+        compact({ url: source.url, sha256: source.sha256 })
+      )
+    ).file
+  }
   const channel =
     source.channel ?? (await deps.catalog.recommendedChannel(source.appId))
 

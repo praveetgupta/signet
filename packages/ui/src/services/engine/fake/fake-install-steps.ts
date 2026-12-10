@@ -51,7 +51,7 @@ const bytes = (fraction: number) => ({
 })
 
 export const download =
-  (world: FakeWorld): StepBody =>
+  (world: FakeWorld, verified?: boolean): StepBody =>
   async (_state, context) => {
     if (world.scenario === 'retry' && !world.failed.has('download-0')) {
       world.failed.add('download-0')
@@ -61,7 +61,12 @@ export const download =
       }
     }
     await ticking(bytes)(context)
-    context.detail({ kind: 'download', bytes: FAKE_IPA_SIZE, cached: false })
+    context.detail({
+      kind: 'download',
+      bytes: FAKE_IPA_SIZE,
+      cached: false,
+      ...(verified === undefined ? {} : { verified })
+    })
     return undefined
   }
 

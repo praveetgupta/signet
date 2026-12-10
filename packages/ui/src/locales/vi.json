@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · đã xác minh checksum",
+        "downloadUnverified": "{size} · không có checksum",
         "downloadCached": "{size} · từ bộ nhớ đệm tải xuống",
         "app": "{app} · {extensions, plural, =0 {không có tiện ích mở rộng} other {# tiện ích mở rộng}}",
         "session": {

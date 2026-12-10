@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · sjekksum bekreftet",
+        "downloadUnverified": "{size} · ingen sjekksum oppgitt",
         "downloadCached": "{size} · fra nedlastingsbufferet",
         "app": "{app} · {extensions, plural, =0 {ingen utvidelser} one {# utvidelse} other {# utvidelser}}",
         "session": {

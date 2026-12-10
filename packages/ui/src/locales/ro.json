@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · suma de control verificată",
+        "downloadUnverified": "{size} · nu a fost furnizată o sumă de control",
         "downloadCached": "{size} · din descărcările păstrate",
         "app": "{app} · {extensions, plural, =0 {fără extensii} one {# extensie} few {# extensii} other {# de extensii}}",
         "session": {

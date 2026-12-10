@@ -1,5 +1,5 @@
 // Engine inputs as they cross the channel. An IPA cannot (a FileSource is a handle on the Engine's side), so the UI
-// names it: a file path, a URL, or a catalog app; the server turns the first two into files through `ResolveIpa`.
+// names it: a file path, a URL, or a catalog app; the server resolves a picked path and carries a URL into the run.
 
 import { z } from 'zod'
 

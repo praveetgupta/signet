@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · चेकसम सत्यापित",
+        "downloadUnverified": "{size} · कोई चेकसम प्रदान नहीं किया गया",
         "downloadCached": "{size} · डाउनलोड कैश से",
         "app": "{app} · {extensions, plural, =0 {कोई एक्सटेंशन नहीं} one {# एक्सटेंशन} other {# एक्सटेंशन}}",
         "session": {

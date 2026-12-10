@@ -1,6 +1,6 @@
-// Wire inputs into Engine inputs: named IPAs become files that remember where they came from (catalog apps stay
-// catalog sources, the flows download them), an installed app becomes its kept IPA (Refresh), and optional fields
-// lose their `undefined`s.
+// Wire inputs into Engine inputs: picked IPAs become files that remember where they came from, catalog apps and
+// direct links stay downloadable sources so their flows can show real download steps, an installed app becomes its
+// kept IPA (Refresh), and optional fields lose their `undefined`s.
 
 import type {
   InstallAppsCall,
@@ -17,7 +17,7 @@ import type {
   PlanInstallInput,
   RefreshAppsInput
 } from '@signet/installer'
-import { compact, urlWithoutSecrets } from '@signet/kernel'
+import { compact } from '@signet/kernel'
 
 /** What turning a named IPA into a source needs: the resolver, the Engine (for kept IPAs) and the device. */
 export type SourceContext = {
@@ -67,17 +67,23 @@ export const toAppSource = async (
   if (source.kind === 'installed')
     return context.engine.installedSource(context.udid, source.bundleId)
 
+  if (source.kind === 'url')
+    return compact({
+      kind: 'url' as const,
+      url: source.url,
+      sha256: source.sha256,
+      replaces: source.replaces,
+      version: source.version,
+      customize: exactCustomization(source.customize)
+    })
+
   const file = await context.resolveIpa(source, signal)
 
   return compact({
     kind: 'file' as const,
     file,
-    origin:
-      source.kind === 'url'
-        ? { kind: 'url' as const, url: urlWithoutSecrets(source.url) }
-        : { kind: 'file' as const, name: file.name },
+    origin: { kind: 'file' as const, name: file.name },
     replaces: source.replaces,
-    version: source.kind === 'url' ? source.version : undefined,
     customize: exactCustomization(source.customize)
   })
 }
@@ -103,7 +109,7 @@ const toAppSources = async (
 ): Promise<AppSource[]> => {
   const apps: AppSource[] = []
 
-  // One at a time: each may be a download, and a failure should not leave others running.
+  // One at a time: a picked file or kept-IPA lookup can fail, and a failure should not leave others running.
   for (const source of input.apps)
     apps.push(
       await toAppSource(source, { ...context, udid: input.udid }, signal)

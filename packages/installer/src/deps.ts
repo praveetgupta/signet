@@ -19,6 +19,9 @@ export const resolveInstallerDeps = (
     installed: input.installed ?? createMemoryInstalledStore(),
     kept: input.kept ?? createMemoryKeptIpaStore(),
     signer: input.signer ?? createDefaultSigner(logger),
+    ...(input.directDownloads
+      ? { directDownloads: input.directDownloads }
+      : {}),
     ...(input.signedIpaFolder
       ? { signedIpaFolder: input.signedIpaFolder }
       : {}),

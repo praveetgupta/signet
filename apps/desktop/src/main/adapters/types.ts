@@ -1,3 +1,7 @@
+import type { Hash } from 'node:crypto'
+
+import type { FileSource } from '@signet/kernel'
+
 export type DownloadCacheEviction = {
   readonly scannedBytes: number
   readonly removedFiles: number
@@ -25,4 +29,25 @@ export type CompletedCacheEntry = {
   readonly path: string
   readonly size: number
   readonly mtimeMs: number
+}
+
+/** Resume facts kept beside a hidden direct-IPA partial, because the URL itself does not carry a trustworthy size. */
+export type DirectDownloadMetadata = {
+  readonly version: 1
+  readonly size: number
+  readonly etag?: string
+  readonly lastModified?: string
+}
+
+export type DirectResumeState = {
+  readonly metadata?: DirectDownloadMetadata
+  readonly received: number
+  readonly hash: Hash
+  readonly file?: FileSource
+}
+
+export type DirectBodyAnswer = {
+  readonly body: ReadableStream<Uint8Array>
+  readonly offset: number
+  readonly metadata: DirectDownloadMetadata | undefined
 }

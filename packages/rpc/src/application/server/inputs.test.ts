@@ -1,28 +1,29 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { toAppSource } from '@rpc/application/server/inputs.ts'
 import { ipaSourceSchema } from '@rpc/domain/protocol/inputs.ts'
 import type { Engine } from '@signet/installer'
-import { bytesFileSource } from '@signet/kernel'
 
 describe('toAppSource', () => {
-  it('uses a link query for its download but drops it from the remembered origin', async () => {
+  it('carries a direct link into the Engine without downloading it at the rpc boundary', async () => {
+    const resolveIpa = vi.fn()
+    const url = 'https://example.com/apps/App.ipa?token=secret#fragment'
     const source = await toAppSource(
+      { kind: 'url', url, sha256: 'a'.repeat(64), version: '1.2' },
       {
-        kind: 'url',
-        url: 'https://example.com/apps/App.ipa?token=secret#fragment'
-      },
-      {
-        resolveIpa: async () => bytesFileSource('App.ipa', new Uint8Array()),
+        resolveIpa,
         engine: {} as Engine,
         udid: 'udid'
       },
       new AbortController().signal
     )
 
-    expect(source).toMatchObject({
-      kind: 'file',
-      origin: { kind: 'url', url: 'https://example.com/apps/App.ipa' }
+    expect(resolveIpa).not.toHaveBeenCalled()
+    expect(source).toEqual({
+      kind: 'url',
+      url,
+      sha256: 'a'.repeat(64),
+      version: '1.2'
     })
   })
 
@@ -38,7 +39,7 @@ describe('toAppSource', () => {
         }
       },
       {
-        resolveIpa: async () => bytesFileSource('App.ipa', new Uint8Array()),
+        resolveIpa: vi.fn(),
         engine: {} as Engine,
         udid: 'udid'
       },
@@ -46,7 +47,7 @@ describe('toAppSource', () => {
     )
 
     expect(source).toMatchObject({
-      kind: 'file',
+      kind: 'url',
       customize: {
         displayName: 'Custom App',
         bundleId: 'dev.signet.custom',

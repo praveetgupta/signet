@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · סכום הביקורת אומת",
+        "downloadUnverified": "{size} · לא סופק סכום ביקורת",
         "downloadCached": "{size} · ממטמון ההורדות",
         "app": "{app} · {extensions, plural, =0 {ללא הרחבות} one {הרחבה אחת} two {שתי הרחבות} other {# הרחבות}}",
         "session": {

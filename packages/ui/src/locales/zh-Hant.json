@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · 已驗證檢查碼",
+        "downloadUnverified": "{size} · 未提供檢查碼",
         "downloadCached": "{size} · 來自下載快取",
         "app": "{app} · {extensions, plural, =0 {無擴充功能} other {# 個擴充功能}}",
         "session": {

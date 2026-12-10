@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · cap semak disahkan",
+        "downloadUnverified": "{size} · tiada cap semak diberikan",
         "downloadCached": "{size} · daripada cache muat turun",
         "app": "{app} · {extensions, plural, =0 {tiada sambungan} other {# sambungan}}",
         "session": {

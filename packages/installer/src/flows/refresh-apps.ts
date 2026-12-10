@@ -39,7 +39,7 @@ export type RefreshAppsInput = {
 export const REFRESH_APPS = 'refreshApps'
 
 const jobFor = (source: AppSource): AppJob => {
-  if (source.kind === 'catalog') return { source }
+  if (source.kind === 'catalog' || source.kind === 'url') return { source }
   if (source.kind === 'file') return { source, file: source.file }
 
   return compact({ source, file: source.file, trust: source.record.trust })

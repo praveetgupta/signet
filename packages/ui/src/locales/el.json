@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · το άθροισμα ελέγχου επαληθεύτηκε",
+        "downloadUnverified": "{size} · δεν δόθηκε άθροισμα ελέγχου",
         "downloadCached": "{size} · από την προσωρινή μνήμη λήψεων",
         "app": "{app} · {extensions, plural, =0 {χωρίς επεκτάσεις} one {# επέκταση} other {# επεκτάσεις}}",
         "session": {

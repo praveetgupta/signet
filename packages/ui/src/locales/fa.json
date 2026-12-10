@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · چک‌سام تأیید شد",
+        "downloadUnverified": "{size} · چک‌سام ارائه نشده است",
         "downloadCached": "{size} · از حافظه‌ی نهان دانلود",
         "app": "{app} · {extensions, plural, =0 {بدون افزونه} one {# افزونه} other {# افزونه}}",
         "session": {

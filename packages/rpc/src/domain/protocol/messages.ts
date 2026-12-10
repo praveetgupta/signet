@@ -32,7 +32,11 @@ export const stepDetailSchema = z.discriminatedUnion('kind', [
     version: z.string(),
     channel: z.enum(['stable', 'nightly'])
   }),
-  detail('download', { bytes: count, cached: z.boolean() }),
+  detail('download', {
+    bytes: count,
+    cached: z.boolean(),
+    verified: z.boolean().optional()
+  }),
   detail('app', {
     name: z.string(),
     version: z.string().optional(),

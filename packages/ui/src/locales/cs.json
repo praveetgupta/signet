@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · kontrolní součet ověřen",
+        "downloadUnverified": "{size} · kontrolní součet nebyl dodán",
         "downloadCached": "{size} · z mezipaměti stahování",
         "app": "{app} · {extensions, plural, =0 {bez rozšíření} one {# rozšíření} few {# rozšíření} other {# rozšíření}}",
         "session": {

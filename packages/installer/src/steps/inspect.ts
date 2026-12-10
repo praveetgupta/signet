@@ -29,10 +29,14 @@ export const inspectStep = (
     const file = required(job.file, 'IPA file')
     const inspection = await runtime.deps.signer.inspect(file, context.signal)
     const replaces =
-      job.source.kind === 'file' ? job.source.replaces : undefined
+      job.source.kind === 'file' || job.source.kind === 'url'
+        ? job.source.replaces
+        : undefined
 
     const version =
-      job.source.kind === 'catalog' || job.source.kind === 'file'
+      job.source.kind === 'catalog' ||
+      job.source.kind === 'file' ||
+      job.source.kind === 'url'
         ? job.source.version
         : undefined
 

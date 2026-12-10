@@ -397,12 +397,23 @@ describe('runs', () => {
         event({ kind: 'app-ids', created: 1, reused: 0, left: 9 })
       ).success
     ).toBe(true)
+    expect(
+      messageSchema.safeParse(
+        event({
+          kind: 'download',
+          bytes: 1,
+          cached: false,
+          verified: false
+        })
+      ).success
+    ).toBe(true)
     for (const invalid of [
       { kind: 'app-ids', created: -1, reused: 0, left: 9 },
       { kind: 'app-ids', created: 1.5, reused: 0, left: 9 },
       { kind: 'session', how: 'guessed' },
       { kind: 'pairing', apps: [1] },
       { kind: 'release', version: '1.0' },
+      { kind: 'download', bytes: 1, cached: false, verified: 'yes' },
       { kind: 'unknown' }
     ])
       expect(messageSchema.safeParse(event(invalid)).success).toBe(false)
@@ -472,7 +483,7 @@ describe('runs', () => {
     ])
   })
 
-  it('resolves every app of a preload, URLs included', async () => {
+  it('carries every app of a preload into the run, with URLs still undownloaded', async () => {
     const { client, control, resolveIpa } = setup()
     const url = { kind: 'url', url: 'https://example.com/a.ipa' } as const
     const handle = client.installApps({
@@ -483,9 +494,9 @@ describe('runs', () => {
     handle.cancel()
     await handle.result
 
-    expect(resolveIpa.mock.calls.map(([ipa]) => ipa)).toEqual([url])
+    expect(resolveIpa).not.toHaveBeenCalled()
     expect(control.appInputs[0]?.apps.map((app) => app.kind)).toEqual([
-      'file',
+      'url',
       'catalog'
     ])
   })

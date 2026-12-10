@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · kontrolni zbroj provjeren",
+        "downloadUnverified": "{size} · kontrolni zbroj nije naveden",
         "downloadCached": "{size} · iz predmemorije preuzimanja",
         "app": "{app} · {extensions, plural, =0 {bez proširenja} one {# proširenje} few {# proširenja} other {# proširenja}}",
         "session": {

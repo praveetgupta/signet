@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · 체크섬 확인됨",
+        "downloadUnverified": "{size} · 체크섬이 제공되지 않음",
         "downloadCached": "{size} · 다운로드 캐시에서",
         "app": "{app} · {extensions, plural, =0 {확장 없음} other {확장 #개}}",
         "session": {

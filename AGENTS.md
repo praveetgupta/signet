@@ -49,7 +49,7 @@ signet/
 | `packages/device/src/index.ts` | Public device API (`createDeviceManager`: pairing, install, profiles, app files, checks) |
 | `packages/device/src/application/device-link.ts` | The one routing point for connections and services: usbmuxd, straight over Wi-Fi, or through the device tunnel (`route: "tunnel"`, and the fallback when lockdown refuses a service) |
 | `packages/device/src/infrastructure/tunnel/tcp-stack.ts` | The userspace TCP client inside the iOS 17.4+ tunnel (one packet per write, MTU cap); `tcp-connection.ts` holds one connection's state machine |
-| `apps/desktop/src/main/adapters/` | Node adapters: usbmuxd transport, pinned TLS, file source, and for Wi-Fi without usbmuxd direct TCP and the mDNS socket (`network/`) |
+| `apps/desktop/src/main/adapters/` | Node adapters: usbmuxd transport, pinned TLS, file source, direct IPA downloads, and for Wi-Fi without usbmuxd direct TCP and the mDNS socket (`network/`) |
 | `apps/desktop/scripts/device-probe.ts` | Maintainer CLI against a real device |
 | `packages/apple/src/index.ts` | Public Apple API (`createAppleAccounts`: anisette, sign-in + 2FA, app tokens, saved accounts) |
 | `apps/desktop/scripts/apple-probe.ts` | Maintainer CLI: sign in with real Apple IDs |
@@ -58,7 +58,7 @@ signet/
 | `catalog/sources.json` | What can be installed and where releases come from (fetched by the app from `main`) |
 | `packages/catalog/src/index.ts` | Public catalog API (`createCatalog`: manifest, release resolution with mirrors, verified downloads) |
 | `packages/rpc/src/index.ts` | Public RPC API (`createRpcServer`, `createEngineClient`, `EngineClient`, `Transport`, in-memory transport; the update channel: `serveUpdates`, `createUpdateClient`, `UpdateSource`) |
-| `apps/desktop/src/main/rpc/` | Electron `MessagePortMain` transport and the IPA resolver (file path, URL download) |
+| `apps/desktop/src/main/rpc/` | Electron `MessagePortMain` transport and the IPA resolver (file paths; direct URLs use the download adapter inside install runs) |
 | `apps/desktop/src/main/updates/` | Updating on launch: electron-updater behind a port, the Sigstore check of every update, how this copy was installed, the update state served to the window |
 | `apps/desktop/src/main/system-trust.ts` | Adds the OS's trusted certificates to Node's default at startup (company proxies, self-hosted anisette servers) |
 | `packages/ui/src/features/whats-new/constants.ts` | Release notes for every version (English), shown in What's new and on the changelog page |

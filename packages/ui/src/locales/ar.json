@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · تم التحقق من المجموع الاختباري",
+        "downloadUnverified": "{size} · لم يتم توفير مجموع اختباري",
         "downloadCached": "{size} · من ذاكرة التنزيلات",
         "app": "{app} · {extensions, plural, =0 {بلا ملحقات} one {ملحق واحد} two {ملحقان} few {# ملحقات} many {# ملحقًا} other {# ملحق}}",
         "session": {

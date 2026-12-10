@@ -121,7 +121,7 @@ export type InstallCustomization = {
   readonly stripExtensions?: boolean
 }
 
-/** Where an app comes from: a catalog app (checksum-verified download), a file, or an app installed before. */
+/** Where an app comes from: a catalog app (checksum-verified download), a direct link, a file, or an app installed before. */
 export type AppSource =
   | {
       readonly kind: 'catalog'
@@ -131,6 +131,18 @@ export type AppSource =
       readonly version?: string
       /** Refresh: the catalog release/tag the bundle version came from, when they differ (PPSSPP's v2.0 is 20000.0.0). */
       readonly releaseVersion?: string
+      readonly customize?: InstallCustomization
+    }
+  | {
+      readonly kind: 'url'
+      /** The full HTTPS URL, including any signed-download query needed for this one download. */
+      readonly url: string
+      /** Optional publisher-supplied SHA-256, verified before the download is kept or reused. */
+      readonly sha256?: string
+      /** Refresh or Update: the original bundle id of the installed app this download must be. */
+      readonly replaces?: string
+      /** Refresh: the installed version, which a refresh never changes; any other version is refused. */
+      readonly version?: string
       readonly customize?: InstallCustomization
     }
   | {

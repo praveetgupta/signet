@@ -229,11 +229,7 @@ export const createFakeEngine = ({
         input.apps.flatMap((app) => (app.kind === 'catalog' ? [app] : []))
       )
       updated(
-        input.apps.flatMap((app) =>
-          app.kind === 'file' && app.origin?.kind === 'url'
-            ? [app.origin.url]
-            : []
-        )
+        input.apps.flatMap((app) => (app.kind === 'url' ? [app.url] : []))
       )
     })
 

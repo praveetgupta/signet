@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · tarkistussumma vahvistettu",
+        "downloadUnverified": "{size} · tarkistussummaa ei annettu",
         "downloadCached": "{size} · latausvälimuistista",
         "app": "{app} · {extensions, plural, =0 {ei laajennuksia} one {# laajennus} other {# laajennusta}}",
         "session": {

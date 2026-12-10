@@ -68,6 +68,26 @@ describe('engine queries', () => {
     expect(plan.appIds.create).toEqual(['dev.signet.custom'])
   })
 
+  it('uses the direct-download host when previewing a link', async () => {
+    const h = createHarness()
+    const url = 'https://example.com/apps/Thing.ipa?token=secret'
+    const plan = await h.engine.planInstall({
+      udid: UDID,
+      accountId: ACCOUNT,
+      source: { kind: 'url', url, sha256: 'a'.repeat(64) }
+    })
+
+    expect(plan.identity.newMainBundleId).toBe(
+      `com.example.app.${FREE_TEAM.id}`
+    )
+    expect(h.directCalls).toEqual([
+      {
+        request: { url, sha256: 'a'.repeat(64) },
+        options: undefined
+      }
+    ])
+  })
+
   it('says which version is on the device when the app is already installed', async () => {
     const bundleId = `com.example.game.${FREE_TEAM.id}`
     const h = createHarness({

@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · контрольная сумма проверена",
+        "downloadUnverified": "{size} · контрольная сумма не указана",
         "downloadCached": "{size} · из кэша загрузок",
         "app": "{app} · {extensions, plural, =0 {без расширений} one {# расширение} few {# расширения} many {# расширений} other {# расширения}}",
         "session": {

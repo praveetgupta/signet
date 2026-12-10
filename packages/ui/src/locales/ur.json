@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · چیک سم کی تصدیق ہو گئی",
+        "downloadUnverified": "{size} · کوئی چیک سم فراہم نہیں کی گئی",
         "downloadCached": "{size} · ڈاؤن لوڈ کیش سے",
         "app": "{app} · {extensions, plural, =0 {کوئی ایکسٹینشن نہیں} one {# ایکسٹینشن} other {# ایکسٹینشنز}}",
         "session": {

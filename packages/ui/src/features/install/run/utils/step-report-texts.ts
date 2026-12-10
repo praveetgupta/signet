@@ -1,6 +1,7 @@
 import { modelName } from '@ui/features/devices/utils/model-name.ts'
 import { connectionKeys } from '@ui/features/install/run/constants.ts'
 import type { StepReportTexts } from '@ui/features/install/run/types.ts'
+import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
 /**
  * What each kind of step report says, in words: the model and iOS checked, the release found, the session used,
@@ -19,13 +20,14 @@ export const stepReportTexts: StepReportTexts = {
       version: report.version,
       channel: t(`install.channel.${report.channel}`)
     }),
-  download: (report, { t, fileSize }) =>
-    t(
-      report.cached
-        ? 'install.run.report.downloadCached'
-        : 'install.run.report.download',
-      { size: fileSize(report.bytes) }
-    ),
+  download: (report, { t, fileSize }) => {
+    let key: TranslationKey = 'install.run.report.download'
+    if (report.cached) key = 'install.run.report.downloadCached'
+    else if (report.verified === false)
+      key = 'install.run.report.downloadUnverified'
+
+    return t(key, { size: fileSize(report.bytes) })
+  },
   app: (report, { t }) =>
     t('install.run.report.app', {
       app: report.version ? `${report.name} ${report.version}` : report.name,

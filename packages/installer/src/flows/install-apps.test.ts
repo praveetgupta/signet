@@ -6,11 +6,13 @@ import {
   FREE_TEAM,
   inspectionFor,
   ipaFile,
+  SHA256,
   sharesCertificate,
   UDID
 } from '@installer/__tests__/fakes.ts'
 import { createHarness, scripted } from '@installer/__tests__/harness.ts'
 import { readMarker } from '@installer/application/installed/marker.ts'
+import type { DirectDownloads } from '@installer/domain/ports/types.ts'
 import { PromptKind } from '@installer/domain/prompts.ts'
 import type { AppSource } from '@installer/domain/types.ts'
 import { ErrorCode } from '@signet/kernel'
@@ -83,6 +85,80 @@ describe('installApps', () => {
       false
     ])
     expect(h.signer.calls.bundles).toBe(0)
+  })
+
+  it('downloads a direct link as a run step and remembers its public link', async () => {
+    const downloads: {
+      request: unknown
+      options: Parameters<DirectDownloads['download']>[1]
+    }[] = []
+    const h = createHarness({
+      directDownloads: {
+        download: async (request, options) => {
+          downloads.push({ request, options })
+          options?.onProgress?.({ received: 1, total: 2 })
+          options?.onProgress?.({ received: 2, total: 2 })
+
+          return { file: ipaFile('Thing.ipa'), cached: true }
+        }
+      }
+    })
+    const events: import('@installer/engine/types.ts').RunEvent[] = []
+    const url = 'https://example.com/apps/Thing.ipa?token=secret#fragment'
+    const run = h.engine.installApps(
+      install([{ kind: 'url', url, sha256: SHA256 }]),
+      { onPrompt: scripted() }
+    )
+    run.subscribe((event) => events.push(event))
+    const result = await run.result
+
+    expect(result.status).toBe('completed')
+    expect(downloads).toHaveLength(1)
+    expect(downloads[0]?.request).toEqual({ url, sha256: SHA256 })
+    expect(downloads[0]?.options?.signal).toBeInstanceOf(AbortSignal)
+    expect(
+      events.filter(
+        (event) =>
+          event.type === 'step-progress' && event.stepId === 'download-0'
+      )
+    ).toEqual([
+      expect.objectContaining({
+        fraction: 0.5,
+        detail: expect.objectContaining({ received: 1, total: 2 })
+      }),
+      expect.objectContaining({
+        fraction: 1,
+        detail: expect.objectContaining({ received: 2, total: 2 })
+      })
+    ])
+    expect(
+      events.find(
+        (event) => event.type === 'step-detail' && event.stepId === 'download-0'
+      )
+    ).toMatchObject({
+      detail: {
+        kind: 'download',
+        bytes: 2,
+        cached: true,
+        verified: true
+      }
+    })
+    expect(
+      h.signer.calls.signed.map((request) => sharesCertificate(request))
+    ).toEqual([false])
+
+    const installed = await h.engine.installedSource(
+      UDID,
+      `com.example.app.${FREE_TEAM.id}`
+    )
+    expect(installed.kind).toBe('installed')
+    if (installed.kind !== 'installed') return
+    expect(installed.record.origin).toEqual({
+      kind: 'url',
+      url: 'https://example.com/apps/Thing.ipa'
+    })
+    if (result.status === 'completed')
+      expect(JSON.stringify(result.state)).not.toContain('token=secret')
   })
 
   it('signs the replacement identity and remembers its display name for refresh', async () => {

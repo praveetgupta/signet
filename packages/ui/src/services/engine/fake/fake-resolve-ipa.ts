@@ -1,5 +1,5 @@
-// The fake host's side of named IPAs: there is no file system, so a picked file is an empty file with its name,
-// and a link takes a moment to "download" first, so the Preload page shows it working.
+// The fake host's side of named IPAs: there is no file system, so a picked file is an empty file with its name.
+// Direct links no longer arrive here; the fake run shows their download step like the real Engine.
 import { bytesFileSource, type FileSource } from '@signet/kernel'
 import type { ExternalIpa } from '@signet/rpc'
 

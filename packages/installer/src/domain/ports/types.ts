@@ -40,3 +40,33 @@ export type IpaSigner = {
     request: SignRequest
   ): Promise<ReadableStream<Uint8Array>>
 }
+
+/** A direct .ipa URL the host can download for the installer. */
+export type DirectDownloadRequest = {
+  readonly url: string
+  readonly sha256?: string | undefined
+}
+
+export type DirectDownloadProgress = {
+  readonly received: number
+  readonly total?: number | undefined
+}
+
+export type DirectDownloadOptions = {
+  readonly signal?: AbortSignal | undefined
+  readonly onProgress?: ((progress: DirectDownloadProgress) => void) | undefined
+}
+
+export type DirectDownloadResult = {
+  readonly file: FileSource
+  /** No network bytes were needed for this answer (a verified completed entry, or one completed before interruption). */
+  readonly cached: boolean
+}
+
+/** Host-mediated HTTPS download of a user-supplied direct link, with resumable cache bytes hidden until verified. */
+export type DirectDownloads = {
+  download(
+    request: DirectDownloadRequest,
+    options?: DirectDownloadOptions
+  ): Promise<DirectDownloadResult>
+}

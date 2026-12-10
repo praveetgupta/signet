@@ -41,8 +41,18 @@ const prepareSteps = (
             version: app.version,
             channel: 'stable'
           })
-        ),
-        step(world, `download-${index}`, StepLabel.download, 6, download(world))
+        )
+      ]
+    : []),
+  ...(app.isCatalog || app.isDirect
+    ? [
+        step(
+          world,
+          `download-${index}`,
+          StepLabel.download,
+          6,
+          download(world, app.isDirect ? app.checksumVerified : undefined)
+        )
       ]
     : []),
   step(

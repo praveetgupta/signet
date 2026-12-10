@@ -1,6 +1,7 @@
 // Composition root for the Engine: the Node adapters wired into every context, then into the installer.
 import { join } from 'node:path'
 
+import { createDirectDownloader } from '@desktop/main/adapters/direct-download.ts'
 import { createFileDownloadStore } from '@desktop/main/adapters/file-download-store.ts'
 import { createFileKeptIpaStore } from '@desktop/main/adapters/file-kept-ipa-store.ts'
 import { createFileScratchStore } from '@desktop/main/adapters/file-scratch-store.ts'
@@ -33,6 +34,8 @@ export const createDesktopEngine = ({
   logger = silentLogger
 }: DesktopEngineOptions): Engine => {
   const http = createNodeHttpClient()
+  const store =
+    downloadStore ?? createFileDownloadStore(join(dataDir, 'downloads'))
 
   return createEngine({
     devices: createDeviceManager({
@@ -48,8 +51,7 @@ export const createDesktopEngine = ({
     }),
     catalog: createCatalog({
       http,
-      store:
-        downloadStore ?? createFileDownloadStore(join(dataDir, 'downloads')),
+      store,
       // App sources aren't secret: the same 0600 key/value file the anisette identity uses, a file of their own.
       sourceStore: createFileSecretStore(join(dataDir, 'sources.json')),
       logger
@@ -61,6 +63,7 @@ export const createDesktopEngine = ({
     kept: createFileKeptIpaStore(join(dataDir, 'kept')),
     // Save signed .ipa instead: into the folder the user picked in the dialog.
     signedIpaFolder: createFileSignedIpaFolder(),
+    directDownloads: createDirectDownloader({ http, store }),
     logger
   })
 }

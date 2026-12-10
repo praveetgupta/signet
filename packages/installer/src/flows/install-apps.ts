@@ -41,11 +41,11 @@ export type InstallAppsInput = {
 export const INSTALL_APPS = 'installApps'
 
 /**
- * A user's file is ready to inspect; a catalog app is downloaded first. An app installed before is signed again
- * from its kept IPA, with the certificate trust it had (so the run doesn't ask again).
+ * A user's file is ready to inspect; a catalog app or direct link is downloaded first. An app installed before is
+ * signed again from its kept IPA, with the certificate trust it had (so the run doesn't ask again).
  */
 const jobFor = (source: AppSource): AppJob => {
-  if (source.kind === 'catalog') return { source }
+  if (source.kind === 'catalog' || source.kind === 'url') return { source }
   if (source.kind === 'file') return { source, file: source.file }
 
   return compact({ source, file: source.file, trust: source.record.trust })

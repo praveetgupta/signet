@@ -8,6 +8,7 @@ import {
   FREE_TEAM,
   installedApp,
   profile,
+  SHA256,
   UDID
 } from '@installer/__tests__/fakes.ts'
 import { createHarness, scripted } from '@installer/__tests__/harness.ts'
@@ -278,6 +279,31 @@ describe('refreshApps', () => {
 
     expect((await run.result).status).toBe('completed')
     expect(requested).toEqual(['v2.0'])
+  })
+
+  it('downloads a direct link inside the refresh run before inspecting it', async () => {
+    const harness = harnessWith(marked(VALID))
+    const url = 'https://example.com/apps/App.ipa?token=secret'
+    const run = harness.engine.refreshApps(
+      {
+        udid: UDID,
+        accountId: ACCOUNT,
+        profiles: [],
+        apps: [
+          {
+            kind: 'url',
+            url,
+            sha256: SHA256,
+            replaces: 'com.example.app'
+          }
+        ]
+      },
+      { onPrompt: scripted() }
+    )
+
+    expect((await run.result).status).toBe('completed')
+    expect(harness.directCalls[0]?.request).toEqual({ url, sha256: SHA256 })
+    expect(harness.devices.calls.installs).toHaveLength(1)
   })
 
   it('refuses to install a version other than the one on the device, installing nothing', async () => {

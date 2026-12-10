@@ -1,7 +1,5 @@
-import type { Hash } from 'node:crypto'
-
 import type { Engine } from '@signet/installer'
-import type { FileSource, Logger } from '@signet/kernel'
+import type { Logger } from '@signet/kernel'
 import type {
   ChooseIpas,
   ChooseSaveFolder,
@@ -73,25 +71,4 @@ export type ChooseIpasDeps = {
     readonly canceled: boolean
     readonly filePaths: readonly string[]
   }>
-}
-
-/** Resume facts kept beside a hidden direct-IPA partial, because the URL itself does not carry a trustworthy size. */
-export type DirectDownloadMetadata = {
-  readonly version: 1
-  readonly size: number
-  readonly etag?: string
-  readonly lastModified?: string
-}
-
-export type DirectResumeState = {
-  readonly metadata?: DirectDownloadMetadata
-  readonly received: number
-  readonly hash: Hash
-  readonly file?: FileSource
-}
-
-export type DirectBodyAnswer = {
-  readonly body: ReadableStream<Uint8Array>
-  readonly offset: number
-  readonly metadata: DirectDownloadMetadata | undefined
 }

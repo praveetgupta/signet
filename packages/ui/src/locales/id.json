@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · checksum terverifikasi",
+        "downloadUnverified": "{size} · checksum tidak diberikan",
         "downloadCached": "{size} · dari cache unduhan",
         "app": "{app} · {extensions, plural, =0 {tanpa ekstensi} other {# ekstensi}}",
         "session": {

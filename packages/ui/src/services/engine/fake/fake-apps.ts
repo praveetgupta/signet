@@ -74,7 +74,12 @@ export const fakeAppFor = (source: FakeAppSource): FakeApp => {
       ? { ...app, version: 'nightly-20261018' }
       : app
   }
-  const { name } = source.file
+  const name =
+    source.kind === 'url'
+      ? decodeURIComponent(
+          new URL(source.url).pathname.split('/').pop() ?? 'download.ipa'
+        )
+      : source.file.name
   if (name.includes('NotAnApp'))
     throw new SignetError(ErrorCode.InvalidBundle, { data: { name } })
   if (name.includes('Encrypted'))
@@ -84,6 +89,8 @@ export const fakeAppFor = (source: FakeAppSource): FakeApp => {
     version: '1.0',
     extensions: name.includes('Widget') ? 1 : 0,
     isCatalog: false,
+    isDirect: source.kind === 'url',
+    checksumVerified: source.kind === 'url' && source.sha256 !== undefined,
     needsIos: name.includes('Future') ? '27.0' : undefined
   }
 }

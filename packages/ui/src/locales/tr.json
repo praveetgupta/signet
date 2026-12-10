@@ -189,6 +189,7 @@
         "device": "{model} · iOS {ios} · {connection}",
         "release": "{app} {version} · {channel}",
         "download": "{size} · sağlama toplamı doğrulandı",
+        "downloadUnverified": "{size} · sağlama toplamı belirtilmedi",
         "downloadCached": "{size} · indirme önbelleğinden",
         "app": "{app} · {extensions, plural, =0 {uzantı yok} one {# uzantı} other {# uzantı}}",
         "session": {
