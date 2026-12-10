@@ -1,5 +1,6 @@
 // Opens the IPAs the UI names: a picked file is read where it is; a URL is downloaded into the download store first.
 // Direct downloads resume only when the server gave a trustworthy length and Range answer; unverified bytes stay hidden.
+// Completed direct downloads are reused only for a caller-supplied SHA-256 that the cached bytes still match.
 // Catalog apps never get here: the install flows download and verify them themselves.
 import { createHash } from 'node:crypto'
 
@@ -167,18 +168,42 @@ const parseMetadata = (
 
 const hashFile = async (file: FileSource) => {
   const hash = createHash('sha256')
+  let size = 0
   const reader = file.stream().getReader()
   try {
     for (;;) {
       const { done, value } = await reader.read()
       if (done) break
+      size += value.byteLength
       hash.update(value)
     }
   } finally {
     reader.releaseLock()
   }
 
-  return hash
+  return { hash, size }
+}
+
+/** Reuses a completed direct download only when its cached bytes still prove the caller's checksum. */
+const verifiedCache = async (
+  store: DownloadStore,
+  key: string,
+  sha256: string | undefined,
+  maxBytes: number
+): Promise<FileSource | undefined> => {
+  if (!sha256) return undefined
+  const cached = await store.get(key)
+  if (!cached) return undefined
+  const actual = await hashFile(cached)
+  const matches =
+    actual.size === cached.size &&
+    actual.size <= maxBytes &&
+    actual.hash.digest('hex') === sha256
+  if (matches) return cached
+
+  await store.delete(key)
+
+  return undefined
 }
 
 /** Reads the hidden partial and its metadata, and either reuses it safely or drops inconsistent state. */
@@ -206,7 +231,8 @@ const readResume = async (
     return emptyResume()
   }
 
-  const hash = sha256 ? await hashFile(partial) : createHash('sha256')
+  const hashed = sha256 ? await hashFile(partial) : undefined
+  const hash = hashed?.hash ?? createHash('sha256')
   if (partial.size === metadata.size) {
     const matches = !sha256 || hash.digest('hex') === sha256
     if (matches) {
@@ -393,6 +419,8 @@ const downloadOnce = async (
 ): Promise<FileSource> => {
   const { store, maxBytes = DEFAULT_CATALOG_CONFIG.maxDownloadBytes } = deps
   const key = urlKey(ipa.url)
+  const cached = await verifiedCache(store, key, ipa.sha256, maxBytes)
+  if (cached) return cached
   const resume = await readResume(store, key, ipa.sha256, maxBytes)
   if (resume.file) return resume.file
 

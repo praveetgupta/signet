@@ -326,6 +326,57 @@ describe('createIpaResolver', () => {
     expect(requests).toBe(3)
   })
 
+  it('reuses a completed direct download only when its checksum matches', async () => {
+    const sha256 =
+      'b7a8a844a613be796bc1892dc480f9d92c50d32a5713a87758e5c5addc4ec814'
+    let requests = 0
+    const http: HttpClient = {
+      request: async () => {
+        requests += 1
+        return {
+          status: 200,
+          headers: { 'content-length': '10' },
+          body: bodyOf('downloaded')
+        }
+      }
+    }
+    const dir = await tempDir()
+    const resolve = createIpaResolver({
+      http,
+      store: createFileDownloadStore(dir)
+    })
+    const signal = new AbortController().signal
+    const url = 'https://example.com/apps/Thing.ipa'
+    const ipa = {
+      kind: 'url' as const,
+      url,
+      sha256
+    }
+
+    const first = await resolve(ipa, signal)
+    const second = await resolve(ipa, signal)
+
+    expect(second.name).toBe(first.name)
+    expect(second.size).toBe(first.size)
+    expect(new TextDecoder().decode(await second.slice(0, second.size))).toBe(
+      'downloaded'
+    )
+    expect(requests).toBe(1)
+
+    const key = `urls/${createHash('sha256').update(url).digest('hex')}/Thing.ipa`
+    await writeFile(join(dir, key), 'corrupted!')
+    await resolve(ipa, signal)
+    expect(requests).toBe(2)
+
+    const unverified = {
+      kind: 'url' as const,
+      url: 'https://example.com/apps/Other.ipa'
+    }
+    await resolve(unverified, signal)
+    await resolve(unverified, signal)
+    expect(requests).toBe(4)
+  })
+
   it('verifies an optional SHA-256 before keeping a direct download', async () => {
     const sha256 =
       'b7a8a844a613be796bc1892dc480f9d92c50d32a5713a87758e5c5addc4ec814'
