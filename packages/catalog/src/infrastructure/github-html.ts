@@ -1,6 +1,7 @@
 // Last-resort GitHub release lookup through the public release page when the REST API cannot answer at all. It is
-// deliberately strict and only ever supplies the same repository's asset link and GitHub-displayed digest; malformed
-// or changed markup makes the caller keep the original API failure rather than trusting a guess.
+// deliberately strict and only ever supplies the same project's asset link and GitHub-displayed digest, following a
+// repository rename only through GitHub's own release markup; malformed or changed markup makes the caller keep the
+// original API failure rather than trusting a guess.
 import { matchesAssetName } from '@catalog/infrastructure/asset-name.ts'
 import type {
   GithubAsset,
@@ -84,8 +85,11 @@ const htmlText = async (
   return utf8Decode(body)
 }
 
-const latestTag = (html: string): string => {
-  const marker = 'releases/expanded_assets/'
+const releaseFragmentLocation = (
+  html: string,
+  webOrigin: string
+): readonly [string, string] => {
+  const marker = '/releases/expanded_assets/'
   let position = 0
   for (;;) {
     const fragmentStart = html.indexOf('<include-fragment', position)
@@ -95,12 +99,40 @@ const latestTag = (html: string): string => {
     const fragment = html.slice(fragmentStart, fragmentEnd)
     const src = /\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/.exec(fragment)
     const value = src?.[1] ?? src?.[2]
-    const markerAt = value?.indexOf(marker) ?? -1
-    if (value && markerAt !== -1)
-      return decodePathPart(
-        decodeEntities(value.slice(markerAt + marker.length))
-      )
-    position = fragmentEnd + 1
+    if (!value?.includes(marker)) {
+      position = fragmentEnd + 1
+      continue
+    }
+
+    let url: URL
+    try {
+      url = new URL(decodeEntities(value), webOrigin)
+    } catch {
+      throw unavailable('GitHub release page named its assets incorrectly', {})
+    }
+    const parts = url.pathname.split('/')
+    const owner = parts[1]
+    const repo = parts[2]
+    const tag = parts[5]
+    if (
+      url.origin !== webOrigin ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash ||
+      parts.length !== 6 ||
+      !owner ||
+      !repo ||
+      parts[3] !== 'releases' ||
+      parts[4] !== 'expanded_assets' ||
+      !tag
+    )
+      throw unavailable('GitHub release page named its assets incorrectly', {})
+
+    return [
+      `${decodePathPart(owner)}/${decodePathPart(repo)}`,
+      decodePathPart(tag)
+    ]
   }
 
   throw unavailable('GitHub release page did not name its assets', {})
@@ -147,32 +179,92 @@ const boldSpanText = (inner: string): string | undefined => {
   }
 }
 
+const releaseDownload = (
+  href: string,
+  webOrigin: string,
+  version: string
+): readonly [string, string, string] | undefined => {
+  let url: URL
+  try {
+    url = new URL(decodeEntities(href), webOrigin)
+  } catch {
+    return undefined
+  }
+  const parts = url.pathname.split('/')
+  const owner = parts[1]
+  const repo = parts[2]
+  const tag = parts[5]
+  const name = parts[6]
+  if (
+    url.origin !== webOrigin ||
+    url.username ||
+    url.password ||
+    parts.length !== 7 ||
+    !owner ||
+    !repo ||
+    parts[3] !== 'releases' ||
+    parts[4] !== 'download' ||
+    !tag ||
+    decodePathPart(tag) !== version ||
+    !name
+  )
+    return undefined
+
+  return [
+    `${decodePathPart(owner)}/${decodePathPart(repo)}`,
+    url.toString(),
+    decodePathPart(name)
+  ]
+}
+
+/** The one repository every download link in this release fragment belongs to, when the fragment has assets. */
+const releaseRepo = (
+  html: string,
+  webOrigin: string,
+  version: string
+): string | undefined => {
+  const repos = new Set<string>()
+  for (const block of html.split('<li').slice(1)) {
+    const link = firstAnchor(block)
+    if (!link) continue
+    const download = releaseDownload(link.href, webOrigin, version)
+    if (download) repos.add(download[0].toLowerCase())
+  }
+  if (repos.size === 0) return undefined
+  const repo = [...repos][0]
+  if (repos.size !== 1 || !repo)
+    throw unavailable(
+      'GitHub release assets named more than one repository',
+      {}
+    )
+
+  return repo
+}
+
 const parseAssets = (
   html: string,
   query: GithubQuery,
+  repo: string,
+  version: string,
   webOrigin: string
 ): GithubHtmlAsset[] => {
-  const prefix = `/${query.repo.toLowerCase()}/releases/download/`
+  const expectedRepo = repo.toLowerCase()
   const assets: GithubHtmlAsset[] = []
   for (const block of html.split('<li').slice(1)) {
     const link = firstAnchor(block)
     const label = link ? boldSpanText(link.inner) : undefined
     if (!link || label === undefined) continue
-    const url = new URL(decodeEntities(link.href), webOrigin)
-    if (
-      url.origin !== webOrigin ||
-      url.username ||
-      url.password ||
-      !url.pathname.toLowerCase().startsWith(prefix)
-    )
-      continue
+    const download = releaseDownload(link.href, webOrigin, version)
+    if (!download || download[0].toLowerCase() !== expectedRepo) continue
+    const fileName = download[2]
+    if (!matchesAssetName(fileName, query.asset)) continue
     const name = decodeEntities(stripTags(label)).trim()
-    if (!matchesAssetName(name, query.asset)) continue
+    if (name !== fileName) continue
     const digest = /sha256:([0-9a-f]{64})/i.exec(block)?.[1]
     assets.push(
       compact({
         name,
-        url: url.toString(),
+        url: download[1],
         sha256: digest?.toLowerCase()
       })
     )
@@ -218,17 +310,29 @@ export const findGithubAssetHtml = async (
   signal?: AbortSignal
 ): Promise<GithubLookup> => {
   const web = deps.config.githubWeb.replace(/\/$/, '')
-  const version =
-    query.tag ??
-    latestTag(
-      await htmlText(deps, `${web}/${query.repo}/releases/latest`, signal)
+  const webOrigin = new URL(web).origin
+  let repo = query.repo
+  let version = query.tag
+  if (!version) {
+    const located = releaseFragmentLocation(
+      await htmlText(deps, `${web}/${query.repo}/releases/latest`, signal),
+      webOrigin
     )
+    repo = located[0]
+    version = located[1]
+  }
   const html = await htmlText(
     deps,
-    `${web}/${query.repo}/releases/expanded_assets/${encodeURIComponent(version)}`,
+    `${web}/${repo}/releases/expanded_assets/${encodeURIComponent(version)}`,
     signal
   )
-  const parsed = parseAssets(html, query, new URL(web).origin)
+  const markupRepo = releaseRepo(html, webOrigin, version)
+  if (markupRepo) {
+    if (query.tag) repo = markupRepo
+    else if (markupRepo.toLowerCase() !== repo.toLowerCase())
+      throw unavailable('GitHub release assets named another repository', {})
+  }
+  const parsed = parseAssets(html, query, repo, version, webOrigin)
   const asset = parsed[0]
   if (!asset) return { kind: 'no-asset', version }
   const size = await exactSize(deps, asset.url, signal)

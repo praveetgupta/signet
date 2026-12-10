@@ -467,6 +467,77 @@ describe('release resolution', () => {
     ).toBe(false)
   })
 
+  it('follows a renamed GitHub repository through the release page fallback', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/khcrysalis/Feather/releases/latest': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
+      'github.com/khcrysalis/Feather/releases/latest': () =>
+        respond(
+          200,
+          '<include-fragment src="https://github.com/claration/feather/releases/expanded_assets/v2.10.1">'
+        ),
+      'github.com/claration/feather/releases/expanded_assets/v2.10.1': () =>
+        respond(
+          200,
+          `<li><a href="/claration/feather/releases/download/v2.10.1/Feather.ipa" rel="nofollow">
+            <span class="text-bold">Feather.ipa</span>
+          </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
+        ),
+      '/claration/feather/releases/download/v2.10.1/Feather.ipa': () =>
+        respond(200, '', { 'content-length': String(ipa.byteLength) })
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('feather', 'stable')).resolves.toMatchObject({
+      version: 'v2.10.1',
+      fileName: 'Feather.ipa',
+      size: ipa.byteLength,
+      sha256: ipaSha
+    })
+  })
+
+  it('follows a renamed repository for a pinned fixed-tag release', async () => {
+    const remote = structuredClone(DEFAULT_MANIFEST)
+    const stable = remote.apps.find((app) => app.id === 'feather')?.channels
+      .stable
+    if (stable && 'github' in stable) stable.github.tag = 'v2.10.1'
+    const http = fakeHttp({
+      'sources.json': () => respond(200, JSON.stringify(remote)),
+      'api.github.com/repos/khcrysalis/Feather/releases/tags/v2.10.1': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
+      'github.com/khcrysalis/Feather/releases/expanded_assets/v2.10.1': () =>
+        respond(
+          200,
+          `<li><a href="/claration/feather/releases/download/v2.10.1/Feather.ipa" rel="nofollow">
+            <span class="text-bold">Feather.ipa</span>
+          </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
+        ),
+      '/claration/feather/releases/download/v2.10.1/Feather.ipa': () =>
+        respond(200, '', { 'content-length': String(ipa.byteLength) })
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/sources.json' }
+    })
+
+    await expect(catalog.resolve('feather', 'stable')).resolves.toMatchObject({
+      version: 'v2.10.1',
+      fileName: 'Feather.ipa',
+      size: ipa.byteLength,
+      sha256: ipaSha
+    })
+    expect(
+      http.requested.some(
+        (url) => url === 'https://github.com/khcrysalis/Feather/releases/latest'
+      )
+    ).toBe(false)
+  })
+
   it('matches a wildcard asset through the release page when the API is unavailable', async () => {
     const http = fakeHttp({
       'api.github.com/repos/hrydgard/ppsspp/releases/latest': () =>
