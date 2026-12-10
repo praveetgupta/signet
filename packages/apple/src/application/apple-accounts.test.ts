@@ -8,6 +8,7 @@ import {
   createLogger,
   ErrorCode,
   type LogRecord,
+  REDACTED,
   SignetError
 } from '@signet/kernel'
 
@@ -131,7 +132,7 @@ describe('resumeAccount', () => {
     )
     expect(refusal?.level).toBe('info')
     expect(refusal?.fields).toMatchObject({
-      account: ID,
+      account: REDACTED,
       code: ErrorCode.SessionExpired,
       request: 'apptokens',
       gsaCode: -22406,
@@ -142,7 +143,7 @@ describe('resumeAccount', () => {
     )
   })
 
-  it('never logs the session, its tokens or the password', async () => {
+  it('never logs the account, session, tokens or password', async () => {
     const { services, records } = setup({
       password: PASSWORD,
       tokenError: expired
@@ -150,6 +151,7 @@ describe('resumeAccount', () => {
     await resumeAccount(services, ID)
 
     const text = logged(records)
+    expect(text).not.toContain(ID)
     expect(text).not.toContain(PASSWORD)
     expect(text).not.toContain('test-idms-token')
     expect(text).not.toContain('test-renewed-token')

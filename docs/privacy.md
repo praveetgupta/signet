@@ -24,7 +24,7 @@ That folder can contain:
 - `scratch/` — temporary signing and installation work.
 - `sigstore/` — public verification material used when checking Signet updates.
 
-Application logs are kept in memory for the log viewer and are redacted before display: passwords, tokens, private keys, device identifiers, cookies, and similar fields are masked. Diagnostics are not uploaded automatically. A GitHub issue is opened only when you choose it, and nothing is posted until you submit it there.
+Application logs are kept in memory for the log viewer and are redacted before display: passwords, tokens, private keys, Apple IDs, device identifiers, cookies, and similar fields are masked. Diagnostics are not uploaded automatically. A GitHub issue is opened only when you choose it, and nothing is posted until you submit it there.
 
 Uninstalling the application does not necessarily remove this application-data folder. Sign accounts out in the app before uninstalling, or remove the folder yourself, if you want the local data deleted.
 

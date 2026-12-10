@@ -11,11 +11,14 @@ export const LEVEL_ORDER: Readonly<Record<LogLevel, number>> = {
 /** Masked wherever they appear in a key (`Password`, `sessionToken`, `privateKey`). */
 export const SENSITIVE_WORDS = ['password', 'token', 'secret', 'private_?key']
 
-/** Masked only as the whole key (`key` but not `bundleKey`), or as its prefix where marked `.*`. */
+/** Masked only as the whole key (`key` but not `bundleKey`), or as its prefix where marked `.*`; includes Apple-account identifiers. */
 export const SENSITIVE_KEYS = [
   'key',
   'serial(?:_?number)?',
   'udid',
+  'account(?:[_-]?id)?',
+  'apple[_-]?id',
+  'email',
   'x-apple-i-md.*',
   'x-mme-device-id',
   'authorization',

@@ -67,10 +67,16 @@ describe('createLogger', () => {
       headers: { 'X-Apple-I-MD': 'otp' }
     })
     expect(records[0]?.fields).toEqual({
-      appleId: 'a@b.c',
+      appleId: REDACTED,
       password: REDACTED,
       headers: { 'X-Apple-I-MD': REDACTED }
     })
+  })
+
+  it('masks an email address interpolated into the message itself', () => {
+    const { logger, records } = collect('debug')
+    logger.info('signed in person@example.com')
+    expect(records[0]?.msg).toBe(`signed in ${REDACTED}`)
   })
 
   it('never throws when the sink throws', () => {
@@ -94,7 +100,7 @@ describe('redact', () => {
       privateKey: 'k'
     }
     expect(redact(input)).toEqual({
-      account: { Password: REDACTED, sessionToken: REDACTED, name: 'ok' },
+      account: REDACTED,
       devices: [{ UDID: REDACTED, model: 'iPhone' }],
       privateKey: REDACTED
     })
@@ -111,6 +117,20 @@ describe('redact', () => {
       url: REDACTED,
       downloadUrl: REDACTED,
       nested: { sourceUrl: 'https://example.com/apps.json' }
+    })
+  })
+
+  it('masks email addresses wherever they appear in a string, keeping the rest readable', () => {
+    expect(
+      redact({
+        id: 'person@example.com',
+        message: 'signed in person@example.com, then person2@test.example.org',
+        ordinary: 'version 1.2 and file@home'
+      })
+    ).toEqual({
+      id: REDACTED,
+      message: `signed in ${REDACTED}, then ${REDACTED}`,
+      ordinary: 'version 1.2 and file@home'
     })
   })
 
@@ -151,6 +171,10 @@ describe('redact', () => {
   it.each([
     'apiSecret',
     'private_key',
+    'account',
+    'accountId',
+    'appleId',
+    'email',
     'key',
     'serial_number',
     'SerialNumber',

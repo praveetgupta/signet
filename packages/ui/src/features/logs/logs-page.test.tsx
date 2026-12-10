@@ -135,6 +135,7 @@ describe('the Logs page', () => {
     expect(lines[2]).toMatch(/Z INFO {2}apple anisette server picked \{/)
     expect(lines[3]).toContain('[redacted]')
     expect(lines[3]).not.toContain('fake-password')
+    expect(lines[3]).not.toContain('demo@example.com')
     expect(lines[3]).not.toContain('fake-token')
     expect(lines[3]).not.toContain('fake-udid')
 

@@ -21,7 +21,7 @@ export type CreateLoggerOptions = {
    */
   readonly level?: LogLevel | (() => LogLevel)
   readonly sink: LogSink
-  /** Field-name pattern to mask; defaults to credentials, keys and device identifiers. */
+  /** Field-name pattern to mask; defaults to credentials, keys, Apple-account identifiers and device identifiers. */
   readonly redactPattern?: RegExp
   readonly clock?: Clock
   readonly bindings?: LogFields
@@ -80,7 +80,7 @@ export const createLogger = (options: CreateLoggerOptions): Logger => {
       ts: clock.now().toISOString(),
       level,
       scope: typeof scope === 'string' ? scope : undefined,
-      msg,
+      msg: redact(msg, pattern) as string,
       fields: redact(rest, pattern) as LogFields
     }
   }

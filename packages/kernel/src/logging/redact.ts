@@ -4,7 +4,7 @@ export const REDACTED = '[redacted]'
 
 /**
  * Field names whose values are always masked, matched case-insensitively.
- * Covers credentials, key material, Apple anisette/device headers and device identifiers.
+ * Covers credentials, key material, Apple-account identifiers and addresses, anisette/device headers and device identifiers.
  */
 export const DEFAULT_REDACT_PATTERN = new RegExp(
   `${SENSITIVE_WORDS.join('|')}|^(?:${SENSITIVE_KEYS.join('|')})$`,
@@ -13,6 +13,9 @@ export const DEFAULT_REDACT_PATTERN = new RegExp(
 
 const MAX_DEPTH = 6
 const URL_FIELD = /^(?:[a-z0-9]*url)$/i
+/** Apple IDs are email addresses for most users; mask one even when it arrives under a generic key such as `id`. */
+const EMAIL_PATTERN =
+  /\b[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}\b/gi
 
 /** A URL carrying a query or fragment can carry a signed-download token; never put it in shareable logs. */
 const urlValue = (value: unknown): unknown => {
@@ -21,6 +24,9 @@ const urlValue = (value: unknown): unknown => {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return value
   return url.search || url.hash ? REDACTED : value
 }
+
+const stringValue = (value: string): string =>
+  value.replace(EMAIL_PATTERN, REDACTED)
 
 const errorShape = (error: Error): Record<string, unknown> => {
   const shape: Record<string, unknown> = {
@@ -56,8 +62,10 @@ const walk = (
   seen: WeakSet<object>
 ): unknown => {
   if (typeof value === 'function') return '[function]'
-  if (value === null || typeof value !== 'object')
+  if (value === null || typeof value !== 'object') {
+    if (typeof value === 'string') return stringValue(value)
     return typeof value === 'bigint' ? `${value}n` : value
+  }
   if (value instanceof Uint8Array || value instanceof ArrayBuffer)
     return `<${value.byteLength} bytes>`
   if (value instanceof Date) return value.toISOString()
