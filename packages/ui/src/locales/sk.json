@@ -23,7 +23,8 @@
     "noDevicesHint": "Pripoj iPhone alebo iPad káblom a odomkni ho.",
     "openDevices": "Otvoriť Zariadenia",
     "tour": "Ukáž mi, kde čo je",
-    "pairByCode": "Spárovať Apple TV alebo Vision Pro…"
+    "pairByCode": "Spárovať Apple TV alebo Vision Pro…",
+    "checking": "Kontroluje sa…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Najprv pripoj zariadenie.",
       "noSideStore": "SideStore beží na iPhone a iPade. Aplikácie na Apple TV alebo Vision Pro nainštaluješ cez Predinštaláciu.",
-      "checking": "Kontrolujem zariadenie…",
+      "checking": "Kontroluje sa zariadenie a Apple ID…",
       "device": "Dostupné, keď bude zariadenie pripravené.",
       "noAccount": "Najprv pridaj Apple ID.",
       "blocked": "Najprv použi iné Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# balík podpísaný} few {# balíky podpísané} other {# balíkov podpísaných}} · komprimované pre Wi-Fi",
         "phase": {
           "uploading": "Nahrávanie do zariadenia",
-          "installing": "Inštalácia"
+          "installing": "Inštalácia",
+          "done": "Nainštalované"
         },
         "pairing": "Uložené do {apps}",
         "shared": "Certifikát zdieľaný",

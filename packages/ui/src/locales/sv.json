@@ -23,7 +23,8 @@
     "noDevicesHint": "Anslut en iPhone eller iPad med en kabel och lås upp den.",
     "openDevices": "Öppna Enheter",
     "tour": "Visa mig runt",
-    "pairByCode": "Para ihop Apple TV eller Vision Pro…"
+    "pairByCode": "Para ihop Apple TV eller Vision Pro…",
+    "checking": "Kontrollerar…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Anslut en enhet först.",
       "noSideStore": "SideStore körs på iPhone och iPad. Använd Förladda för att installera appar på en Apple TV eller Vision Pro.",
-      "checking": "Kontrollerar enheten…",
+      "checking": "Enheten och Apple-ID:t kontrolleras…",
       "device": "Tillgängligt när enheten är redo.",
       "noAccount": "Lägg till ett Apple-ID först.",
       "blocked": "Använd ett annat Apple-ID först.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# bundle signerad} other {# bundles signerade}} · komprimerade för Wi-Fi",
         "phase": {
           "uploading": "Laddar upp till enheten",
-          "installing": "Installerar"
+          "installing": "Installerar",
+          "done": "Installerad"
         },
         "pairing": "Utlagd i {apps}",
         "shared": "Certifikatet delades",

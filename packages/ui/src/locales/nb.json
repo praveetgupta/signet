@@ -23,7 +23,8 @@
     "noDevicesHint": "Koble en iPhone eller iPad til med en kabel og lås den opp.",
     "openDevices": "Åpne Enheter",
     "tour": "Vis meg rundt",
-    "pairByCode": "Par Apple TV eller Vision Pro…"
+    "pairByCode": "Par Apple TV eller Vision Pro…",
+    "checking": "Sjekker…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Koble til en enhet først.",
       "noSideStore": "SideStore kjører på iPhone og iPad. Bruk Forhåndslast for å installere apper på en Apple TV eller Vision Pro.",
-      "checking": "Sjekker enheten…",
+      "checking": "Sjekker enheten og Apple-IDen…",
       "device": "Tilgjengelig når enheten er klar.",
       "noAccount": "Legg til en Apple-ID først.",
       "blocked": "Bruk en annen Apple-ID først.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# pakke signert} other {# pakker signert}} · komprimert for Wi-Fi",
         "phase": {
           "uploading": "Laster opp til enheten",
-          "installing": "Installerer"
+          "installing": "Installerer",
+          "done": "Installert"
         },
         "pairing": "Plassert i {apps}",
         "shared": "Sertifikatet er delt",

@@ -23,7 +23,8 @@
     "noDevicesHint": "یک iPhone یا iPad را با کابل وصل کنید و قفل آن را باز کنید.",
     "openDevices": "باز کردن دستگاه‌ها",
     "tour": "مرا راهنمایی کن",
-    "pairByCode": "جفت‌سازی Apple TV یا Vision Pro…"
+    "pairByCode": "جفت‌سازی Apple TV یا Vision Pro…",
+    "checking": "در حال بررسی…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "اول یک دستگاه وصل کنید.",
       "noSideStore": "SideStore روی iPhone و iPad اجرا می‌شود. برای نصب برنامه روی Apple TV یا Vision Pro از پیش‌بارگذاری استفاده کنید.",
-      "checking": "در حال بررسی دستگاه…",
+      "checking": "در حال بررسی دستگاه و Apple ID…",
       "device": "وقتی دستگاه آماده شود در دسترس خواهد بود.",
       "noAccount": "اول یک Apple ID اضافه کنید.",
       "blocked": "اول از Apple ID دیگری استفاده کنید.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# بسته امضا شد} other {# بسته امضا شد}} · فشرده برای Wi-Fi",
         "phase": {
           "uploading": "در حال ارسال به دستگاه",
-          "installing": "در حال نصب"
+          "installing": "در حال نصب",
+          "done": "نصب شد"
         },
         "pairing": "در {apps} قرار گرفت",
         "shared": "گواهی به اشتراک گذاشته شد",

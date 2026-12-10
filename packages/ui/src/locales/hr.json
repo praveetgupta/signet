@@ -23,7 +23,8 @@
     "noDevicesHint": "Spoji iPhone ili iPad kabelom i otključaj ga.",
     "openDevices": "Otvori uređaje",
     "tour": "Pokaži mi okolo",
-    "pairByCode": "Upari Apple TV ili Vision Pro…"
+    "pairByCode": "Upari Apple TV ili Vision Pro…",
+    "checking": "Provjeravanje…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Prvo spoji uređaj.",
       "noSideStore": "SideStore radi na iPhoneu i iPadu. Za instalaciju aplikacija na Apple TV ili Vision Pro koristi Predinstalaciju.",
-      "checking": "Provjera uređaja…",
+      "checking": "Provjerava se uređaj i Apple ID…",
       "device": "Dostupno kad uređaj bude spreman.",
       "noAccount": "Prvo dodaj Apple ID.",
       "blocked": "Prvo koristi drugi Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {potpisan # paket} few {potpisana # paketa} other {potpisano # paketa}} · komprimirano za Wi-Fi",
         "phase": {
           "uploading": "Slanje na uređaj",
-          "installing": "Instalacija"
+          "installing": "Instalacija",
+          "done": "Instalirano"
         },
         "pairing": "Postavljeno u {apps}",
         "shared": "Certifikat je podijeljen",

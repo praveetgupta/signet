@@ -23,7 +23,8 @@
     "noDevicesHint": "iPhone या iPad को केबल से जोड़ें और उसे अनलॉक करें।",
     "openDevices": "डिवाइस खोलें",
     "tour": "मुझे घुमाकर दिखाएँ",
-    "pairByCode": "Apple TV या Vision Pro पेयर करें…"
+    "pairByCode": "Apple TV या Vision Pro पेयर करें…",
+    "checking": "जाँच की जा रही है…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "पहले कोई डिवाइस जोड़ें।",
       "noSideStore": "SideStore iPhone और iPad पर चलता है। Apple TV या Vision Pro पर ऐप इंस्टॉल करने के लिए प्रीलोड का उपयोग करें।",
-      "checking": "डिवाइस जाँचा जा रहा है…",
+      "checking": "डिवाइस और Apple ID की जाँच की जा रही है…",
       "device": "डिवाइस तैयार होने पर उपलब्ध होगा।",
       "noAccount": "पहले एक Apple ID जोड़ें।",
       "blocked": "पहले कोई दूसरी Apple ID इस्तेमाल करें।",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# बंडल साइन हुआ} other {# बंडल साइन हुए}} · Wi-Fi के लिए कंप्रेस किया गया",
         "phase": {
           "uploading": "डिवाइस पर अपलोड हो रहा है",
-          "installing": "इंस्टॉल हो रहा है"
+          "installing": "इंस्टॉल हो रहा है",
+          "done": "इंस्टॉल किया गया"
         },
         "pairing": "{apps} में रखा गया",
         "shared": "सर्टिफ़िकेट साझा किया गया",

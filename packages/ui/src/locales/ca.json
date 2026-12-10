@@ -23,7 +23,8 @@
     "noDevicesHint": "Connecta un iPhone o un iPad amb un cable i desbloqueja’l.",
     "openDevices": "Obre Dispositius",
     "tour": "Fes-me una visita guiada",
-    "pairByCode": "Aparella un Apple TV o un Vision Pro…"
+    "pairByCode": "Aparella un Apple TV o un Vision Pro…",
+    "checking": "Comprovant…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Connecta primer un dispositiu.",
       "noSideStore": "SideStore funciona en iPhone i iPad. Fes servir Precàrrega per instal·lar apps en un Apple TV o un Vision Pro.",
-      "checking": "S’està comprovant el dispositiu…",
+      "checking": "S’està comprovant el dispositiu i l’Apple ID…",
       "device": "Disponible quan el dispositiu estigui a punt.",
       "noAccount": "Afegeix primer un Apple ID.",
       "blocked": "Fes servir primer un altre Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# paquet signat} other {# paquets signats}} · comprimit per a Wi-Fi",
         "phase": {
           "uploading": "Pujant al dispositiu",
-          "installing": "Instal·lant"
+          "installing": "Instal·lant",
+          "done": "Instal·lat"
         },
         "pairing": "Col·locat a {apps}",
         "shared": "Certificat compartit",

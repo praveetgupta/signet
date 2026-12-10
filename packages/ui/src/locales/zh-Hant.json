@@ -23,7 +23,8 @@
     "noDevicesHint": "用傳輸線連接 iPhone 或 iPad，並解鎖裝置。",
     "openDevices": "開啟「裝置」",
     "tour": "帶我逛逛",
-    "pairByCode": "配對 Apple TV 或 Vision Pro…"
+    "pairByCode": "配對 Apple TV 或 Vision Pro…",
+    "checking": "正在檢查…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "請先連接裝置。",
       "noSideStore": "SideStore 可在 iPhone 與 iPad 上執行。若要在 Apple TV 或 Vision Pro 上安裝 App，請使用「預載」。",
-      "checking": "正在檢查裝置…",
+      "checking": "正在檢查裝置與 Apple ID…",
       "device": "裝置就緒後即可使用。",
       "noAccount": "請先新增 Apple ID。",
       "blocked": "請先改用其他 Apple ID。",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, other {已簽署 # 個套件}} · 已為 Wi-Fi 壓縮",
         "phase": {
           "uploading": "正在上傳到裝置",
-          "installing": "正在安裝"
+          "installing": "正在安裝",
+          "done": "已安裝"
         },
         "pairing": "已放置於 {apps}",
         "shared": "憑證已共用",

@@ -23,7 +23,8 @@
     "noDevicesHint": "کسی iPhone یا iPad کو کیبل سے جوڑیں اور اسے ان لاک کریں۔",
     "openDevices": "ڈیوائسز کھولیں",
     "tour": "مجھے گھما کر دکھائیں",
-    "pairByCode": "Apple TV یا Vision Pro پیئر کریں…"
+    "pairByCode": "Apple TV یا Vision Pro پیئر کریں…",
+    "checking": "جانچ ہو رہی ہے…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "پہلے کوئی ڈیوائس جوڑیں۔",
       "noSideStore": "SideStore iPhone اور iPad پر چلتا ہے۔ Apple TV یا Vision Pro پر ایپس انسٹال کرنے کے لیے پری لوڈ استعمال کریں۔",
-      "checking": "ڈیوائس کی جانچ جاری ہے…",
+      "checking": "ڈیوائس اور Apple ID کی جانچ ہو رہی ہے…",
       "device": "ڈیوائس تیار ہونے پر دستیاب ہوگا۔",
       "noAccount": "پہلے ایک Apple ID شامل کریں۔",
       "blocked": "پہلے کوئی دوسری Apple ID استعمال کریں۔",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# بنڈل سائن ہوا} other {# بنڈلز سائن ہوئے}} · Wi-Fi کے لیے کمپریس کیا گیا",
         "phase": {
           "uploading": "ڈیوائس پر اپ لوڈ ہو رہا ہے",
-          "installing": "انسٹال ہو رہی ہے"
+          "installing": "انسٹال ہو رہی ہے",
+          "done": "انسٹال ہو گیا"
         },
         "pairing": "{apps} میں رکھی گئی",
         "shared": "سرٹیفکیٹ شیئر کیا گیا",

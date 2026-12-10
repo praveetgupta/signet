@@ -71,7 +71,7 @@ export const DevicePicker = () => {
           </Dropdown.Section>
         ) : (
           <Dropdown.Section>
-            <EmptyItem />
+            <EmptyItem isChecking={devicesQuery.isPending} />
           </Dropdown.Section>
         )}
         <Dropdown.Section>

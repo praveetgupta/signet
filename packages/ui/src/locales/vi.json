@@ -23,7 +23,8 @@
     "noDevicesHint": "Kết nối iPhone hoặc iPad bằng cáp và mở khóa thiết bị.",
     "openDevices": "Mở Thiết bị",
     "tour": "Xem hướng dẫn nhanh",
-    "pairByCode": "Ghép nối Apple TV hoặc Vision Pro…"
+    "pairByCode": "Ghép nối Apple TV hoặc Vision Pro…",
+    "checking": "Đang kiểm tra…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Hãy kết nối thiết bị trước.",
       "noSideStore": "SideStore chạy trên iPhone và iPad. Hãy dùng Tải trước để cài ứng dụng lên Apple TV hoặc Vision Pro.",
-      "checking": "Đang kiểm tra thiết bị…",
+      "checking": "Đang kiểm tra thiết bị và Apple ID…",
       "device": "Khả dụng khi thiết bị đã sẵn sàng.",
       "noAccount": "Hãy thêm Apple ID trước.",
       "blocked": "Hãy dùng Apple ID khác trước.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, other {Đã ký # gói}} · nén cho Wi-Fi",
         "phase": {
           "uploading": "Đang tải lên thiết bị",
-          "installing": "Đang cài đặt"
+          "installing": "Đang cài đặt",
+          "done": "Đã cài đặt"
         },
         "pairing": "Đã đặt vào {apps}",
         "shared": "Đã chia sẻ chứng chỉ",

@@ -23,7 +23,8 @@
     "noDevicesHint": "iPhone이나 iPad를 케이블로 연결하고 잠금을 해제하세요.",
     "openDevices": "기기 열기",
     "tour": "둘러보기",
-    "pairByCode": "Apple TV 또는 Vision Pro 페어링…"
+    "pairByCode": "Apple TV 또는 Vision Pro 페어링…",
+    "checking": "확인 중…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "먼저 기기를 연결하세요.",
       "noSideStore": "SideStore는 iPhone과 iPad에서 실행돼요. Apple TV나 Vision Pro에는 미리 넣기로 앱을 설치하세요.",
-      "checking": "기기 확인 중…",
+      "checking": "기기와 Apple ID 확인 중…",
       "device": "기기가 준비되면 사용할 수 있어요.",
       "noAccount": "먼저 Apple ID를 추가하세요.",
       "blocked": "먼저 다른 Apple ID를 사용하세요.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, other {번들 #개 서명함}} · Wi-Fi용으로 압축함",
         "phase": {
           "uploading": "기기로 업로드 중",
-          "installing": "설치 중"
+          "installing": "설치 중",
+          "done": "설치됨"
         },
         "pairing": "{apps}에 넣음",
         "shared": "인증서 공유됨",

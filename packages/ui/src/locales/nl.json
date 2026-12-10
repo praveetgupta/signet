@@ -23,7 +23,8 @@
     "noDevicesHint": "Verbind een iPhone of iPad met een kabel en ontgrendel hem.",
     "openDevices": "Apparaten openen",
     "tour": "Rondleiding",
-    "pairByCode": "Apple TV of Vision Pro koppelen…"
+    "pairByCode": "Apple TV of Vision Pro koppelen…",
+    "checking": "Controleren…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Verbind eerst een apparaat.",
       "noSideStore": "SideStore draait op iPhone en iPad. Gebruik Vooraf laden om apps op een Apple TV of Vision Pro te installeren.",
-      "checking": "Het apparaat wordt gecontroleerd…",
+      "checking": "Het apparaat en de Apple ID worden gecontroleerd…",
       "device": "Beschikbaar zodra het apparaat klaar is.",
       "noAccount": "Voeg eerst een Apple ID toe.",
       "blocked": "Gebruik eerst een andere Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# bundel ondertekend} other {# bundels ondertekend}} · gecomprimeerd voor Wi-Fi",
         "phase": {
           "uploading": "Naar het apparaat uploaden",
-          "installing": "Installeren"
+          "installing": "Installeren",
+          "done": "Geïnstalleerd"
         },
         "pairing": "Geplaatst in {apps}",
         "shared": "Certificaat gedeeld",

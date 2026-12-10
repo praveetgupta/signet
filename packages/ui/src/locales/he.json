@@ -23,7 +23,8 @@
     "noDevicesHint": "חבר iPhone או iPad בכבל ובטל את נעילתו.",
     "openDevices": "פתיחת מכשירים",
     "tour": "הצג לי סיור",
-    "pairByCode": "צימוד Apple TV או Vision Pro…"
+    "pairByCode": "צימוד Apple TV או Vision Pro…",
+    "checking": "בודק…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "חבר מכשיר קודם.",
       "noSideStore": "SideStore פועל על iPhone ו-iPad. השתמש ב'טעינה מראש' כדי להתקין אפליקציות ב-Apple TV או ב-Vision Pro.",
-      "checking": "בודק את המכשיר…",
+      "checking": "בודקים את המכשיר ואת Apple ID…",
       "device": "זמין כשהמכשיר יהיה מוכן.",
       "noAccount": "הוסף Apple ID קודם.",
       "blocked": "השתמש קודם ב-Apple ID אחר.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {חבילה אחת נחתמה} two {שתי חבילות נחתמו} other {# חבילות נחתמו}} · דחוסות עבור Wi-Fi",
         "phase": {
           "uploading": "מעלה למכשיר",
-          "installing": "מתקין"
+          "installing": "מתקין",
+          "done": "הותקן"
         },
         "pairing": "הונח ב-{apps}",
         "shared": "התעודה שותפה",

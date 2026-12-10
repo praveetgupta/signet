@@ -73,7 +73,7 @@ export const AccountPicker = () => {
           </Dropdown.Section>
         ) : (
           <Dropdown.Section>
-            <NoAccounts />
+            <NoAccounts isChecking={accountsQuery.isPending} />
           </Dropdown.Section>
         )}
         <Dropdown.Section>

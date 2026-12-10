@@ -23,7 +23,8 @@
     "noDevicesHint": "Підключіть iPhone або iPad кабелем і розблокуйте його.",
     "openDevices": "Відкрити «Пристрої»",
     "tour": "Покажіть, що тут де",
-    "pairByCode": "Створити пару з Apple TV або Vision Pro…"
+    "pairByCode": "Створити пару з Apple TV або Vision Pro…",
+    "checking": "Перевірка…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Спочатку підключіть пристрій.",
       "noSideStore": "SideStore працює на iPhone і iPad. Щоб встановити застосунки на Apple TV або Vision Pro, скористайтеся «Попереднім завантаженням».",
-      "checking": "Перевіряємо пристрій…",
+      "checking": "Перевірка пристрою та Apple ID…",
       "device": "Буде доступно, коли пристрій буде готовий.",
       "noAccount": "Спочатку додайте Apple ID.",
       "blocked": "Спочатку скористайтеся іншим Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# пакет підписано} few {# пакети підписано} many {# пакетів підписано} other {# пакета підписано}} · стиснуто для Wi-Fi",
         "phase": {
           "uploading": "Передаємо на пристрій",
-          "installing": "Встановлення"
+          "installing": "Встановлення",
+          "done": "Встановлено"
         },
         "pairing": "Розміщено в {apps}",
         "shared": "Сертифікатом поділилися",

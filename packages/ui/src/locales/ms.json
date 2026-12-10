@@ -23,7 +23,8 @@
     "noDevicesHint": "Sambungkan iPhone atau iPad dengan kabel dan buka kunci peranti.",
     "openDevices": "Buka Peranti",
     "tour": "Tunjukkan saya sekeliling",
-    "pairByCode": "Pasangkan Apple TV atau Vision Pro…"
+    "pairByCode": "Pasangkan Apple TV atau Vision Pro…",
+    "checking": "Menyemak…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Sambungkan peranti dahulu.",
       "noSideStore": "SideStore berjalan pada iPhone dan iPad. Gunakan Pramuat untuk memasang apl pada Apple TV atau Vision Pro.",
-      "checking": "Menyemak peranti…",
+      "checking": "Menyemak peranti dan Apple ID…",
       "device": "Tersedia apabila peranti sudah sedia.",
       "noAccount": "Tambah Apple ID dahulu.",
       "blocked": "Gunakan Apple ID lain dahulu.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, other {# bundle ditandatangani}} · dimampatkan untuk Wi-Fi",
         "phase": {
           "uploading": "Memuat naik ke peranti",
-          "installing": "Memasang"
+          "installing": "Memasang",
+          "done": "Dipasang"
         },
         "pairing": "Diletakkan dalam {apps}",
         "shared": "Sijil dikongsi",

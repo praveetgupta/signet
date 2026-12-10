@@ -23,7 +23,8 @@
     "noDevicesHint": "وصّل iPhone أو iPad بكابل وافتح قفله.",
     "openDevices": "فتح الأجهزة",
     "tour": "خذني في جولة",
-    "pairByCode": "اقتران Apple TV أو Vision Pro…"
+    "pairByCode": "اقتران Apple TV أو Vision Pro…",
+    "checking": "جارٍ التحقق…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "وصّل جهازًا أولًا.",
       "noSideStore": "يعمل SideStore على iPhone وiPad. لتثبيت التطبيقات على Apple TV أو Vision Pro، استخدم التحميل المسبق.",
-      "checking": "جارٍ التحقق من الجهاز…",
+      "checking": "جارٍ التحقق من الجهاز وApple ID…",
       "device": "متاح عندما يكون الجهاز جاهزًا.",
       "noAccount": "أضف معرّف Apple أولًا.",
       "blocked": "استخدم معرّف Apple آخر أولًا.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, zero {لم توقَّع أي حزمة} one {وُقّعت حزمة واحدة} two {وُقّعت حزمتان} few {وُقّعت # حزم} many {وُقّعت # حزمة} other {وُقّعت # حزمة}} · مضغوط لـ Wi-Fi",
         "phase": {
           "uploading": "جارٍ الرفع إلى الجهاز",
-          "installing": "جارٍ التثبيت"
+          "installing": "جارٍ التثبيت",
+          "done": "تم التثبيت"
         },
         "pairing": "وُضع في {apps}",
         "shared": "تمت مشاركة الشهادة",

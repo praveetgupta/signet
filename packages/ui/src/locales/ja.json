@@ -23,7 +23,8 @@
     "noDevicesHint": "iPhoneまたはiPadをケーブルで接続し、ロックを解除してください。",
     "openDevices": "デバイスを開く",
     "tour": "ツアーを見る",
-    "pairByCode": "Apple TVまたはVision Proをペアリング…"
+    "pairByCode": "Apple TVまたはVision Proをペアリング…",
+    "checking": "確認中…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "先にデバイスを接続してください。",
       "noSideStore": "SideStoreはiPhoneとiPadで動作します。Apple TVやVision Proにアプリを入れるには、プリロードを使ってください。",
-      "checking": "デバイスを確認中…",
+      "checking": "デバイスとApple IDを確認中…",
       "device": "デバイスの準備ができると使えます。",
       "noAccount": "先にApple IDを追加してください。",
       "blocked": "先に別のApple IDを使ってください。",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, other {#個のバンドルに署名}} · Wi-Fi用に圧縮",
         "phase": {
           "uploading": "デバイスへ転送中",
-          "installing": "インストール中"
+          "installing": "インストール中",
+          "done": "インストール済み"
         },
         "pairing": "{apps}に配置",
         "shared": "証明書を共有しました",

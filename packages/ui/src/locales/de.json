@@ -23,7 +23,8 @@
     "noDevicesHint": "Verbinde ein iPhone oder iPad per Kabel und entsperre es.",
     "openDevices": "Geräte öffnen",
     "tour": "Tour starten",
-    "pairByCode": "Apple TV oder Vision Pro koppeln …"
+    "pairByCode": "Apple TV oder Vision Pro koppeln …",
+    "checking": "Wird geprüft…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Verbinde zuerst ein Gerät.",
       "noSideStore": "SideStore läuft auf iPhone und iPad. Apps für Apple TV oder Vision Pro installierst du unter Vorladen.",
-      "checking": "Gerät wird geprüft…",
+      "checking": "Gerät und Apple-ID werden geprüft…",
       "device": "Verfügbar, sobald das Gerät bereit ist.",
       "noAccount": "Füge zuerst eine Apple-ID hinzu.",
       "blocked": "Verwende zuerst eine andere Apple-ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# Bundle signiert} other {# Bundles signiert}} · für WLAN komprimiert",
         "phase": {
           "uploading": "Wird auf das Gerät übertragen",
-          "installing": "Wird installiert"
+          "installing": "Wird installiert",
+          "done": "Installiert"
         },
         "pairing": "Abgelegt in {apps}",
         "shared": "Zertifikat geteilt",

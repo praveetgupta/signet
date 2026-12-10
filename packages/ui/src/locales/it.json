@@ -23,7 +23,8 @@
     "noDevicesHint": "Collega un iPhone o un iPad con un cavo e sbloccalo.",
     "openDevices": "Apri Dispositivi",
     "tour": "Fammi fare un giro",
-    "pairByCode": "Associa Apple TV o Vision Pro…"
+    "pairByCode": "Associa Apple TV o Vision Pro…",
+    "checking": "Controllo…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Collega prima un dispositivo.",
       "noSideStore": "SideStore funziona su iPhone e iPad. Usa Precarica per installare app su un Apple TV o un Vision Pro.",
-      "checking": "Controllo del dispositivo…",
+      "checking": "Controllo del dispositivo e dell’Apple ID…",
       "device": "Disponibile quando il dispositivo è pronto.",
       "noAccount": "Aggiungi prima un Apple ID.",
       "blocked": "Usa prima un altro Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# bundle firmato} other {# bundle firmati}} · compressi per il Wi-Fi",
         "phase": {
           "uploading": "Invio al dispositivo",
-          "installing": "Installazione"
+          "installing": "Installazione",
+          "done": "Installato"
         },
         "pairing": "Inserito in {apps}",
         "shared": "Certificato condiviso",

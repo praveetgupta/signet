@@ -23,7 +23,8 @@
     "noDevicesHint": "Podłącz iPhone'a lub iPada kablem i odblokuj go.",
     "openDevices": "Otwórz Urządzenia",
     "tour": "Pokaż mi, co jest gdzie",
-    "pairByCode": "Sparuj Apple TV lub Vision Pro…"
+    "pairByCode": "Sparuj Apple TV lub Vision Pro…",
+    "checking": "Sprawdzanie…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Najpierw podłącz urządzenie.",
       "noSideStore": "SideStore działa na iPhonie i iPadzie. Aby zainstalować aplikacje na Apple TV lub Vision Pro, użyj Preload.",
-      "checking": "Sprawdzanie urządzenia…",
+      "checking": "Sprawdzanie urządzenia i Apple ID…",
       "device": "Dostępne, gdy urządzenie będzie gotowe.",
       "noAccount": "Najpierw dodaj Apple ID.",
       "blocked": "Najpierw użyj innego Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {Podpisano # pakiet} few {Podpisano # pakiety} many {Podpisano # pakietów} other {Podpisano # pakietu}} · skompresowano dla Wi-Fi",
         "phase": {
           "uploading": "Wysyłanie na urządzenie",
-          "installing": "Instalowanie"
+          "installing": "Instalowanie",
+          "done": "Zainstalowano"
         },
         "pairing": "Umieszczono w: {apps}",
         "shared": "Certyfikat udostępniony",

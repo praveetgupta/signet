@@ -23,7 +23,8 @@
     "noDevicesHint": "Yhdistä iPhone tai iPad kaapelilla ja avaa sen lukitus.",
     "openDevices": "Avaa Laitteet",
     "tour": "Näytä ympäristö",
-    "pairByCode": "Muodosta pari Apple TV:n tai Vision Pron kanssa…"
+    "pairByCode": "Muodosta pari Apple TV:n tai Vision Pron kanssa…",
+    "checking": "Tarkistetaan…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Yhdistä ensin laite.",
       "noSideStore": "SideStore toimii iPhonessa ja iPadissa. Asenna sovelluksia Apple TV:hen tai Vision Prohon Esilatauksella.",
-      "checking": "Tarkistetaan laitetta…",
+      "checking": "Laitetta ja Apple ID:tä tarkistetaan…",
       "device": "Käytettävissä, kun laite on valmis.",
       "noAccount": "Lisää ensin Apple ID.",
       "blocked": "Käytä ensin toista Apple ID:tä.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# paketti allekirjoitettu} other {# pakettia allekirjoitettu}} · pakattu Wi-Fiä varten",
         "phase": {
           "uploading": "Lähetetään laitteelle",
-          "installing": "Asennetaan"
+          "installing": "Asennetaan",
+          "done": "Asennettu"
         },
         "pairing": "Sijoitettu kohteeseen {apps}",
         "shared": "Varmenne jaettu",

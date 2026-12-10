@@ -23,7 +23,8 @@
     "noDevicesHint": "Branche un iPhone ou un iPad avec un câble et déverrouille-le.",
     "openDevices": "Ouvrir Appareils",
     "tour": "Faire le tour",
-    "pairByCode": "Associer une Apple TV ou un Vision Pro…"
+    "pairByCode": "Associer une Apple TV ou un Vision Pro…",
+    "checking": "Vérification…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Branche d’abord un appareil.",
       "noSideStore": "SideStore fonctionne sur iPhone et iPad. Utilise Préchargement pour installer des apps sur une Apple TV ou un Vision Pro.",
-      "checking": "Vérification de l’appareil…",
+      "checking": "Vérification de l’appareil et de l’Apple ID…",
       "device": "Disponible dès que l’appareil est prêt.",
       "noAccount": "Ajoute d’abord un Apple ID.",
       "blocked": "Utilise d’abord un autre Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# bundle signé} other {# bundles signés}} · compressé pour le Wi-Fi",
         "phase": {
           "uploading": "Envoi vers l’appareil",
-          "installing": "Installation"
+          "installing": "Installation",
+          "done": "Installé"
         },
         "pairing": "Placé dans {apps}",
         "shared": "Certificat partagé",

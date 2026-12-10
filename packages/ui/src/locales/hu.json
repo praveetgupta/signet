@@ -23,7 +23,8 @@
     "noDevicesHint": "Csatlakoztass egy iPhone-t vagy iPadet kábellel, és oldd fel a zárolását.",
     "openDevices": "Eszközök megnyitása",
     "tour": "Körbevezetés",
-    "pairByCode": "Apple TV vagy Vision Pro párosítása…"
+    "pairByCode": "Apple TV vagy Vision Pro párosítása…",
+    "checking": "Ellenőrzés…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Előbb csatlakoztass egy eszközt.",
       "noSideStore": "A SideStore iPhone-on és iPaden fut. Apple TV-re vagy Vision Próra az Előtöltéssel telepíthetsz alkalmazásokat.",
-      "checking": "Eszköz ellenőrzése…",
+      "checking": "Az eszköz és az Apple ID ellenőrzése…",
       "device": "Akkor érhető el, ha az eszköz készen áll.",
       "noAccount": "Előbb adj hozzá egy Apple ID-t.",
       "blocked": "Előbb használj másik Apple ID-t.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# csomag aláírva} other {# csomag aláírva}} · Wi-Fi-hez tömörítve",
         "phase": {
           "uploading": "Feltöltés az eszközre",
-          "installing": "Telepítés"
+          "installing": "Telepítés",
+          "done": "Telepítve"
         },
         "pairing": "Elhelyezve itt: {apps}",
         "shared": "Tanúsítvány megosztva",

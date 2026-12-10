@@ -23,7 +23,8 @@
     "noDevicesHint": "Conectează un iPhone sau iPad prin cablu și deblochează-l.",
     "openDevices": "Deschide Dispozitive",
     "tour": "Arată-mi aplicația",
-    "pairByCode": "Asociază Apple TV sau Vision Pro…"
+    "pairByCode": "Asociază Apple TV sau Vision Pro…",
+    "checking": "Se verifică…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Conectează întâi un dispozitiv.",
       "noSideStore": "SideStore rulează pe iPhone și iPad. Pentru aplicații pe Apple TV sau Vision Pro, folosește Preîncărcare.",
-      "checking": "Se verifică dispozitivul…",
+      "checking": "Se verifică dispozitivul și Apple ID-ul…",
       "device": "Disponibil când dispozitivul este pregătit.",
       "noAccount": "Adaugă întâi un Apple ID.",
       "blocked": "Folosește întâi alt Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# pachet semnat} few {# pachete semnate} other {# de pachete semnate}} · comprimat pentru Wi-Fi",
         "phase": {
           "uploading": "Se încarcă pe dispozitiv",
-          "installing": "Se instalează"
+          "installing": "Se instalează",
+          "done": "Instalat"
         },
         "pairing": "Plasat în {apps}",
         "shared": "Certificat partajat",

@@ -23,7 +23,8 @@
     "noDevicesHint": "Bir iPhone veya iPad’i kabloyla bağlayın ve kilidini açın.",
     "openDevices": "Cihazları aç",
     "tour": "Bana etrafı göster",
-    "pairByCode": "Apple TV veya Vision Pro eşleştir…"
+    "pairByCode": "Apple TV veya Vision Pro eşleştir…",
+    "checking": "Denetleniyor…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Önce bir cihaz bağlayın.",
       "noSideStore": "SideStore iPhone ve iPad üzerinde çalışır. Apple TV veya Vision Pro’ya uygulama yüklemek için Ön yükleme’yi kullanın.",
-      "checking": "Cihaz denetleniyor…",
+      "checking": "Aygıt ve Apple ID denetleniyor…",
       "device": "Cihaz hazır olunca kullanılabilir.",
       "noAccount": "Önce bir Apple ID ekleyin.",
       "blocked": "Önce başka bir Apple ID kullanın.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {# paket imzalandı} other {# paket imzalandı}} · Wi-Fi için sıkıştırıldı",
         "phase": {
           "uploading": "Cihaza gönderiliyor",
-          "installing": "Yükleniyor"
+          "installing": "Yükleniyor",
+          "done": "Yüklendi"
         },
         "pairing": "{apps} içine yerleştirildi",
         "shared": "Sertifika paylaşıldı",

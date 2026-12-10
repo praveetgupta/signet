@@ -23,7 +23,8 @@
     "noDevicesHint": "เชื่อมต่อ iPhone หรือ iPad ด้วยสายเคเบิล แล้วปลดล็อกเครื่อง",
     "openDevices": "เปิดหน้าอุปกรณ์",
     "tour": "พาชมรอบแอป",
-    "pairByCode": "จับคู่ Apple TV หรือ Vision Pro…"
+    "pairByCode": "จับคู่ Apple TV หรือ Vision Pro…",
+    "checking": "กำลังตรวจสอบ…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "เชื่อมต่ออุปกรณ์ก่อน",
       "noSideStore": "SideStore ทำงานบน iPhone และ iPad ใช้โหลดล่วงหน้าเพื่อติดตั้งแอปบน Apple TV หรือ Vision Pro",
-      "checking": "กำลังตรวจสอบอุปกรณ์…",
+      "checking": "กำลังตรวจสอบอุปกรณ์และ Apple ID…",
       "device": "ใช้ได้เมื่ออุปกรณ์พร้อม",
       "noAccount": "เพิ่ม Apple ID ก่อน",
       "blocked": "ใช้ Apple ID อื่นก่อน",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, other {เซ็นแล้ว # บันเดิล}} · บีบอัดสำหรับ Wi-Fi",
         "phase": {
           "uploading": "กำลังอัปโหลดไปยังอุปกรณ์",
-          "installing": "กำลังติดตั้ง"
+          "installing": "กำลังติดตั้ง",
+          "done": "ติดตั้งแล้ว"
         },
         "pairing": "วางไว้ใน {apps}",
         "shared": "แชร์ใบรับรองแล้ว",

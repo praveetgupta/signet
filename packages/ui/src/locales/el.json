@@ -23,7 +23,8 @@
     "noDevicesHint": "Σύνδεσε ένα iPhone ή iPad με καλώδιο και ξεκλείδωσέ το.",
     "openDevices": "Άνοιγμα Συσκευών",
     "tour": "Ξενάγηση",
-    "pairByCode": "Σύζευξη Apple TV ή Vision Pro…"
+    "pairByCode": "Σύζευξη Apple TV ή Vision Pro…",
+    "checking": "Έλεγχος…"
   },
   "nav": {
     "group": {
@@ -117,7 +118,7 @@
     "readiness": {
       "noDevice": "Σύνδεσε πρώτα μια συσκευή.",
       "noSideStore": "Το SideStore τρέχει σε iPhone και iPad. Χρησιμοποίησε την Προφόρτωση για να εγκαταστήσεις εφαρμογές σε Apple TV ή Vision Pro.",
-      "checking": "Έλεγχος της συσκευής…",
+      "checking": "Έλεγχος της συσκευής και του Apple ID…",
       "device": "Διαθέσιμο όταν η συσκευή είναι έτοιμη.",
       "noAccount": "Πρόσθεσε πρώτα ένα Apple ID.",
       "blocked": "Χρησιμοποίησε πρώτα άλλο Apple ID.",
@@ -207,7 +208,8 @@
         "signedCompressed": "{count, plural, one {υπογράφηκε # πακέτο} other {υπογράφηκαν # πακέτα}} · συμπιεσμένα για Wi-Fi",
         "phase": {
           "uploading": "Μεταφόρτωση στη συσκευή",
-          "installing": "Εγκατάσταση"
+          "installing": "Εγκατάσταση",
+          "done": "Εγκαταστάθηκε"
         },
         "pairing": "Τοποθετήθηκε στο {apps}",
         "shared": "Το πιστοποιητικό κοινοποιήθηκε",
