@@ -138,6 +138,8 @@ describe('the Logs page', () => {
     expect(lines[3]).not.toContain('demo@example.com')
     expect(lines[3]).not.toContain('fake-token')
     expect(lines[3]).not.toContain('fake-udid')
+    expect(lines[3]).not.toContain('/Users/demo')
+    expect(lines[3]).toContain('/Users/[redacted]/Downloads/App.ipa')
 
     await user.click(screen.getByRole('button', { name: t('logs.save') }))
     const save = await screen.findByRole('alertdialog')

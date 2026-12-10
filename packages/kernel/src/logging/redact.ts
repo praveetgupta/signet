@@ -16,6 +16,10 @@ const URL_FIELD = /^(?:[a-z0-9]*url)$/i
 /** Apple IDs are email addresses for most users; mask one even when it arrives under a generic key such as `id`. */
 const EMAIL_PATTERN =
   /\b[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}\b/gi
+/** The account-name segment of a macOS/Linux home path, leaving the useful rest of the path readable. */
+const UNIX_HOME_PATTERN = /(\/(?:Users|home)\/)[^/\s\\'"),]+/g
+/** The account-name segment of a Windows home path; spaces are allowed because Windows profile names can have them. */
+const WINDOWS_HOME_PATTERN = /((?:\b[a-z]:)?\\Users\\)[^\\/'"),]+/gi
 
 /** A URL carrying a query or fragment can carry a signed-download token; never put it in shareable logs. */
 const urlValue = (value: unknown): unknown => {
@@ -26,7 +30,10 @@ const urlValue = (value: unknown): unknown => {
 }
 
 const stringValue = (value: string): string =>
-  value.replace(EMAIL_PATTERN, REDACTED)
+  value
+    .replace(EMAIL_PATTERN, REDACTED)
+    .replace(UNIX_HOME_PATTERN, `$1${REDACTED}`)
+    .replace(WINDOWS_HOME_PATTERN, `$1${REDACTED}`)
 
 const errorShape = (error: Error): Record<string, unknown> => {
   const shape: Record<string, unknown> = {

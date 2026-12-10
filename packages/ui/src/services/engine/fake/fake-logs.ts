@@ -25,7 +25,8 @@ const seedStartup = (logger: Logger): void => {
     appleId: 'demo@example.com',
     password: 'fake-password',
     sessionToken: 'fake-token',
-    udid: 'fake-udid'
+    udid: 'fake-udid',
+    path: '/Users/demo/Downloads/App.ipa'
   })
 }
 

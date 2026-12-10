@@ -134,6 +134,24 @@ describe('redact', () => {
     })
   })
 
+  it('masks the account name in macOS, Linux and Windows home paths', () => {
+    expect(
+      redact({
+        macos: "open '/Users/alice/Downloads/App.ipa' failed",
+        linux: 'open /home/bob/app.ipa failed',
+        windows: "open 'C:\\Users\\Alice A\\Documents\\App.ipa' failed",
+        windowsForward: 'C:/Users/Alice/App.ipa',
+        ordinary: '/usr/share/app.ipa'
+      })
+    ).toEqual({
+      macos: `open '/Users/${REDACTED}/Downloads/App.ipa' failed`,
+      linux: `open /home/${REDACTED}/app.ipa failed`,
+      windows: `open 'C:\\Users\\${REDACTED}\\Documents\\App.ipa' failed`,
+      windowsForward: `C:/Users/${REDACTED}/App.ipa`,
+      ordinary: '/usr/share/app.ipa'
+    })
+  })
+
   it('does not mutate its input', () => {
     const input = { password: 'x', nested: { token: 'y' } }
     const snapshot = structuredClone(input)
