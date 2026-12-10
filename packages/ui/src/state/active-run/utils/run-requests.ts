@@ -54,22 +54,25 @@ export const launchRun = (
     options
   )
 
-/** The same request started again with another Apple ID, or (SideStore only) the other channel. */
+/** The same request started again with another Apple ID or team, or (SideStore only) the other channel. */
 export const patchedRequest = (
   request: RunRequest,
-  { accountId, channel, tryAnyway }: RestartPatch
+  { accountId, teamId, channel, tryAnyway }: RestartPatch
 ): RunRequest =>
   request.kind === 'sidestore'
     ? {
         ...request,
         input: {
           ...request.input,
-          ...compact({ accountId, channel, tryAnyway })
+          ...compact({ accountId, teamId, channel, tryAnyway })
         }
       }
     : {
         ...request,
-        input: { ...request.input, ...compact({ accountId, tryAnyway }) }
+        input: {
+          ...request.input,
+          ...compact({ accountId, teamId, tryAnyway })
+        }
       }
 
 /** What the log says about a run that starts: what it installs, never who or where. */

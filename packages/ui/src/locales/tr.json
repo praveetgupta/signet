@@ -899,6 +899,10 @@
         "how": "Kayıtlı Apple ID’lerinizden birini seçin. Yükleme onunla yeniden başlar.",
         "button": "Bir Apple ID seç…"
       },
+      "chooseTeam": {
+        "how": "Bu Apple ID’nin başka bir ekibini seçin. Yükleme onunla yeniden başlar.",
+        "button": "Bir ekip seç…"
+      },
       "verifyEmail": {
         "how": "Bu Apple ID’nin e-posta adresini Apple’ın web sitesinde doğrulayın:"
       },

@@ -899,6 +899,10 @@
         "how": "Vælg et af dine gemte Apple ID'er. Installationen starter igen med det.",
         "button": "Vælg et Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Vælg et andet af dette Apple-ids teams. Installationen starter forfra med det.",
+        "button": "Vælg et team…"
+      },
       "verifyEmail": {
         "how": "Bekræft e-mailadressen for dette Apple ID på Apples websted:"
       },

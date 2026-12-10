@@ -899,6 +899,10 @@
         "how": "Vyber jedno zo svojich uložených Apple ID. Inštalácia sa s ním začne znova.",
         "button": "Vybrať Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Vyber iný tím tohto Apple ID. Inštalácia sa s ním začne znova.",
+        "button": "Vybrať tím…"
+      },
       "verifyEmail": {
         "how": "Over e-mailovú adresu tohto Apple ID na webe Apple:"
       },

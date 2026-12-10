@@ -13,6 +13,7 @@ export type FixKind =
   | 'settings'
   | 'pair'
   | 'account'
+  | 'team'
   | 'channel'
   | 'tryAnyway'
   | 'info'

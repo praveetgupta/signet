@@ -79,8 +79,11 @@ export const fixes = {
     link: APPLE_DEVELOPER_URL,
     buttonKey: 'recovery.fix.done'
   },
-  // The Engine remembers the team per Apple ID, so starting again wouldn't ask: shown once there is a team picker.
-  [R.ChooseTeam]: { kind: 'later' },
+  [R.ChooseTeam]: {
+    kind: 'team',
+    howKey: 'recovery.fix.chooseTeam.how',
+    buttonKey: 'recovery.fix.chooseTeam.button'
+  },
   [R.RevokeCertificate]: {
     kind: 'resume',
     howKey: 'recovery.fix.revokeCertificate.how',

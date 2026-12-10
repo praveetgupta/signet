@@ -899,6 +899,10 @@
         "how": "Pilih salah satu Apple ID tersimpan anda. Pemasangan bermula semula dengannya.",
         "button": "Pilih Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Pilih satu lagi pasukan Apple ID ini. Pemasangan bermula semula dengannya.",
+        "button": "Pilih pasukan…"
+      },
       "verifyEmail": {
         "how": "Sahkan alamat e-mel Apple ID ini di laman web Apple:"
       },

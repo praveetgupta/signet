@@ -899,6 +899,10 @@
         "how": "Kies een van je opgeslagen Apple ID's. De installatie begint er opnieuw mee.",
         "button": "Kies een Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Kies een van de andere teams van deze Apple ID. De installatie begint daarmee opnieuw.",
+        "button": "Kies een team…"
+      },
       "verifyEmail": {
         "how": "Verifieer het e-mailadres van deze Apple ID op de website van Apple:"
       },

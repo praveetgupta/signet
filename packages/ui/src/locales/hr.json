@@ -899,6 +899,10 @@
         "how": "Odaberi jedan od svojih spremljenih Apple ID-jeva. Instalacija počinje ponovno s njim.",
         "button": "Odaberi Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Odaberi neki drugi tim ovog Apple ID-ja. Instalacija počinje ponovno s njim.",
+        "button": "Odaberi tim…"
+      },
       "verifyEmail": {
         "how": "Potvrdi e-adresu ovog Apple ID-ja na Appleovoj web stranici:"
       },

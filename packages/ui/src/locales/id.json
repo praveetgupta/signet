@@ -899,6 +899,10 @@
         "how": "Pilih salah satu Apple ID tersimpanmu. Pemasangan dimulai lagi dengannya.",
         "button": "Pilih Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Pilih tim lain dari Apple ID ini. Pemasangan dimulai lagi dengannya.",
+        "button": "Pilih tim…"
+      },
       "verifyEmail": {
         "how": "Verifikasi alamat email Apple ID ini di situs web Apple:"
       },

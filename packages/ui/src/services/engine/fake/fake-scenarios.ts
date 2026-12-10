@@ -37,6 +37,7 @@ export const fakeScenarioIds = [
   'retry',
   'device-locked',
   'app-id-quota',
+  'team-limit',
   'profile-banned',
   'offline',
   'checksum',
@@ -55,6 +56,7 @@ export const fakeScenarioIds = [
 export const fakeFailures: Partial<Record<FakeScenarioId, FakeFailure>> = {
   'device-locked': { stepId: 'install-0', code: ErrorCode.DeviceLocked },
   'app-id-quota': { stepId: 'app-ids', code: ErrorCode.AppIdQuotaExceeded },
+  'team-limit': { stepId: 'app-ids', code: ErrorCode.DeviceLimit },
   'profile-banned': { stepId: 'install-0', code: ErrorCode.ProfileBanned },
   offline: { stepId: 'resolve-0', code: ErrorCode.Offline },
   checksum: { stepId: 'download-0', code: ErrorCode.ChecksumMismatch },

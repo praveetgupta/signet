@@ -899,6 +899,10 @@
         "how": "從你已儲存的 Apple ID 中選一個。安裝會以它重新開始。",
         "button": "選擇 Apple ID…"
       },
+      "chooseTeam": {
+        "how": "請從此 Apple ID 選擇另一個團隊。安裝會以該團隊重新開始。",
+        "button": "選擇團隊…"
+      },
       "verifyEmail": {
         "how": "請在 Apple 網站驗證此 Apple ID 的電郵地址："
       },

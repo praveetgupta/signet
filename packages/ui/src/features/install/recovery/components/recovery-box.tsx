@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { ChooseTeamDialog } from '@ui/features/install/recovery/components/choose-team-dialog.tsx'
 import { FirstFix } from '@ui/features/install/recovery/components/first-fix.tsx'
 import { FixButton } from '@ui/features/install/recovery/components/fix-button.tsx'
 import { ReportProblem } from '@ui/features/install/recovery/components/report-problem.tsx'
@@ -31,14 +32,21 @@ export const RecoveryBox = ({ run, failure, target }: RecoveryBoxProps) => {
   const { restart } = useRun()
   const { select } = useSelection()
   const [isChoosingAccount, setChoosingAccount] = useState(false)
+  const [isChoosingTeam, setChoosingTeam] = useState(false)
   const onChooseAccount = () => setChoosingAccount(true)
   const onCloseAccounts = () => setChoosingAccount(false)
+  const onChooseTeam = () => setChoosingTeam(true)
+  const onCloseTeams = () => setChoosingTeam(false)
   const onAccountChosen = (accountId: string) => {
     setChoosingAccount(false)
     select('account', accountId)
     restart({ accountId })
   }
-  const handlers = useFixHandlers(run, onChooseAccount)
+  const onTeamChosen = (teamId: string) => {
+    setChoosingTeam(false)
+    restart({ teamId })
+  }
+  const handlers = useFixHandlers(run, onChooseAccount, onChooseTeam)
   const { labelValues, nextAppIdSlot } = useRecoveryContext(run)
   const { code } = failure.error
   const { first, others } = recoveryFixes(
@@ -105,6 +113,14 @@ export const RecoveryBox = ({ run, failure, target }: RecoveryBoxProps) => {
           udid={run.input.udid}
           onChoose={onAccountChosen}
           onClose={onCloseAccounts}
+        />
+      ) : null}
+      {isChoosingTeam ? (
+        <ChooseTeamDialog
+          accountId={run.input.accountId}
+          currentId={run.input.teamId}
+          onChoose={onTeamChosen}
+          onClose={onCloseTeams}
         />
       ) : null}
     </div>

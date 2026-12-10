@@ -899,6 +899,10 @@
         "how": "Tria un dels teus Apple ID desats. La instal·lació torna a començar amb aquest.",
         "button": "Tria un Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Tria un altre equip d’aquest Apple ID. La instal·lació torna a començar amb ell.",
+        "button": "Tria un equip…"
+      },
       "verifyEmail": {
         "how": "Verifica l’adreça de correu d’aquest Apple ID al web d’Apple:"
       },

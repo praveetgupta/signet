@@ -169,9 +169,10 @@ export type ActiveRun = RunRequest & {
 /** A SideStore run, as the Install page shows it. */
 export type SideStoreRun = Extract<ActiveRun, { kind: 'sidestore' }>
 
-/** What starting again may change: the Apple ID, and for SideStore the channel. */
+/** What starting again may change: the Apple ID or team, and for SideStore the channel. */
 export type RestartPatch = {
   readonly accountId?: string
+  readonly teamId?: string
   readonly channel?: Channel
   /** Create App IDs though Apple's (negative) count says none are left. */
   readonly tryAnyway?: boolean

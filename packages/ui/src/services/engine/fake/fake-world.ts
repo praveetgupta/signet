@@ -46,6 +46,12 @@ const accountsFor = (scenario: FakeScenarioId): Account[] => {
   if (scenario === 'no-accounts') return []
   const accounts = fakeAccounts()
   if (scenario === 'devices') return accounts.map(bannedOnIphone)
+  if (scenario === 'team-limit')
+    return accounts.map((account) =>
+      account.id === 'work@example.com'
+        ? { ...account, teamId: PERSONAL_TEAM.id }
+        : account
+    )
   if (scenario !== 'accounts' && scenario !== 'code-needed') return accounts
   return [...accounts.map(bannedOnIphone), EXPIRED_ACCOUNT]
 }
@@ -88,7 +94,9 @@ export const createFakeWorld = (
 }
 
 export const teamsFor = (world: FakeWorld, accountId: string): Team[] =>
-  accountId === 'studio@example.com' || world.scenario === 'two-teams'
+  accountId === 'studio@example.com' ||
+  world.scenario === 'two-teams' ||
+  world.scenario === 'team-limit'
     ? [PERSONAL_TEAM, STUDIO_TEAM]
     : [PERSONAL_TEAM]
 

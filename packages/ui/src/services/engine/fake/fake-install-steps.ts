@@ -114,8 +114,12 @@ export const chooseTeam =
   async (state, context) => {
     const teams = teamsFor(world, state.accountId)
     const [only] = teams
+    const remembered = world.accounts.find(
+      (account) => account.id === state.accountId
+    )?.teamId
     const teamId =
       state.teamId ??
+      remembered ??
       (teams.length === 1 && only
         ? only.id
         : await context.prompt<string>({

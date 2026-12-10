@@ -899,6 +899,10 @@
         "how": "Wähle eine deiner gespeicherten Apple-IDs. Die Installation beginnt damit neu.",
         "button": "Apple-ID wählen…"
       },
+      "chooseTeam": {
+        "how": "Wähle ein anderes Team dieser Apple-ID. Die Installation beginnt damit neu.",
+        "button": "Team wählen…"
+      },
       "verifyEmail": {
         "how": "Bestätige die E-Mail-Adresse dieser Apple-ID auf der Website von Apple:"
       },

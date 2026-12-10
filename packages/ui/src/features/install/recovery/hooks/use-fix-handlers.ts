@@ -9,12 +9,13 @@ import type { ActiveRun } from '@ui/state/active-run/types.ts'
 
 /**
  * What each kind of fix does for a failed run: continue from the checkpoint (or start again without one), ask the
- * device to trust this computer and then continue, open the Apple ID picker, start again on the other channel, or
+ * device to trust this computer and then continue, open the Apple ID or team picker, start again on the other channel, or
  * open the anisette servers in Settings.
  */
 export const useFixHandlers = (
   run: ActiveRun,
-  onChooseAccount: () => void
+  onChooseAccount: () => void,
+  onChooseTeam: () => void
 ): FixHandlers & { readonly isPairing: boolean } => {
   const { resume, restart } = useRun()
   const pair = usePairDevice(run.input.udid)
@@ -25,6 +26,7 @@ export const useFixHandlers = (
     resume: onContinue,
     pair: () => pair.mutate(undefined, { onSuccess: onContinue }),
     account: onChooseAccount,
+    team: onChooseTeam,
     tryAnyway: () => restart({ tryAnyway: true }),
     channel: () => {
       if (run.kind === 'sidestore')

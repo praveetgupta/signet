@@ -899,6 +899,10 @@
         "how": "保存済みのApple IDを選んでください。そのApple IDでインストールをやり直します。",
         "button": "Apple IDを選択…"
       },
+      "chooseTeam": {
+        "how": "このApple IDの別のチームを選んでください。そのチームでインストールをやり直します。",
+        "button": "チームを選択…"
+      },
       "verifyEmail": {
         "how": "AppleのWebサイトでこのApple IDのメールアドレスを確認してください："
       },

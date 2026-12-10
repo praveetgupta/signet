@@ -899,6 +899,10 @@
         "how": "Alege unul dintre Apple ID-urile salvate. Instalarea începe din nou cu el.",
         "button": "Alege un Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Alege una dintre celelalte echipe ale acestui Apple ID. Instalarea începe din nou cu ea.",
+        "button": "Alege o echipă…"
+      },
       "verifyEmail": {
         "how": "Verifică adresa de e-mail a acestui Apple ID pe site-ul Apple:"
       },

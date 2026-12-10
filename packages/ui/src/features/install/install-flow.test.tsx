@@ -2,11 +2,15 @@
 // scenario.
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { t } from '@ui/__tests__/test-i18n.ts'
-import { renderApp } from '@ui/__tests__/test-services.tsx'
+import {
+  renderApp,
+  type TestServicesOptions
+} from '@ui/__tests__/test-services.tsx'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
+import { STUDIO_TEAM } from '@ui/services/engine/fake/fake-data.ts'
 import { createFakeDeviceFeed } from '@ui/services/engine/fake/fake-devices.ts'
 import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 import type { FakeScenarioId } from '@ui/services/engine/fake/types.ts'
@@ -16,9 +20,15 @@ const APP = 'SideStore'
 const installButton = () =>
   screen.findByRole('button', { name: t('install.home.install', { app: APP }) })
 
-const startInstall = async (scenario?: FakeScenarioId) => {
+const startInstall = async (
+  scenario?: FakeScenarioId,
+  options: Omit<TestServicesOptions, 'scenario'> = {}
+) => {
   const user = userEvent.setup()
-  const rendered = await renderApp('/install', scenario ? { scenario } : {})
+  const rendered = await renderApp('/install', {
+    ...options,
+    ...(scenario ? { scenario } : {})
+  })
   const button = await installButton()
   await waitFor(() => expect(button.hasAttribute('disabled')).toBe(false))
   await user.click(button)
@@ -229,6 +239,34 @@ describe('installing SideStore', () => {
     )
     // studio@ has two teams: the new run asks which one signs.
     expect(await findDialog('prompts.team.title')).toBeDefined()
+  })
+
+  it('offers another team when the remembered one is full, and starts again with it', async () => {
+    const engine = createFakeEngineClient({
+      scenario: 'team-limit',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const installs = vi.spyOn(engine, 'installSideStore')
+    const { user } = await startInstall(undefined, { engine })
+    const box = await screen.findByRole('alert')
+    await user.click(
+      within(box).getByRole('button', {
+        name: t('recovery.fix.chooseTeam.button')
+      })
+    )
+    const dialog = await findDialog('prompts.team.title')
+    const current = within(dialog).getByRole('button', {
+      name: /Personal team/
+    })
+    expect(current.hasAttribute('disabled')).toBe(true)
+    await user.click(
+      within(dialog).getByRole('button', { name: /Example Studio/ })
+    )
+
+    expect(await completedTitle()).toBeDefined()
+    expect(installs.mock.calls.length).toBeGreaterThan(1)
+    expect(installs.mock.calls[1]?.[0].teamId).toBe(STUDIO_TEAM.id)
   })
 
   it('starts again on the other channel when the app needs a newer iOS', async () => {

@@ -899,6 +899,10 @@
         "how": "Valitse yksi tallennetuista Apple ID:istäsi. Asennus alkaa uudelleen sillä.",
         "button": "Valitse Apple ID…"
       },
+      "chooseTeam": {
+        "how": "Valitse jokin muu tämän Apple ID:n tiimeistä. Asennus alkaa uudelleen sillä.",
+        "button": "Valitse tiimi…"
+      },
       "verifyEmail": {
         "how": "Vahvista tämän Apple ID:n sähköpostiosoite Applen verkkosivustolla:"
       },

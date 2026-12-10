@@ -899,6 +899,10 @@
         "how": "저장된 Apple ID 중 하나를 고르세요. 그 Apple ID로 설치를 처음부터 다시 시작해요.",
         "button": "Apple ID 선택…"
       },
+      "chooseTeam": {
+        "how": "이 Apple ID의 다른 팀을 고르세요. 그 팀으로 설치를 다시 시작해요.",
+        "button": "팀 선택…"
+      },
       "verifyEmail": {
         "how": "Apple 웹사이트에서 이 Apple ID의 이메일 주소를 인증하세요."
       },

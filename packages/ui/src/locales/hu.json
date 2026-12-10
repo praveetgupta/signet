@@ -899,6 +899,10 @@
         "how": "Válaszd ki az egyik mentett Apple ID-det. A telepítés vele indul újra.",
         "button": "Apple ID kiválasztása…"
       },
+      "chooseTeam": {
+        "how": "Válaszd ki ennek az Apple ID-nek egy másik csapatát. A telepítés vele indul újra.",
+        "button": "Csapat kiválasztása…"
+      },
       "verifyEmail": {
         "how": "Erősítsd meg ennek az Apple ID-nek az e-mail-címét az Apple weboldalán:"
       },

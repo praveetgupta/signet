@@ -18,10 +18,10 @@ describe('recoveryFixes', () => {
     expect(recoveryFixes(['trust-computer', 'retry']).others).toEqual(['retry'])
   })
 
-  it('leaves out fixes whose screen comes later', () => {
+  it('shows team recovery, leaving out only fixes whose screen comes later', () => {
     expect(recoveryFixes(['choose-team', 'check-network', 'retry'])).toEqual({
-      first: 'check-network',
-      others: []
+      first: 'choose-team',
+      others: ['check-network', 'retry']
     })
     expect(recoveryFixes(['update-signet', 'report-issue'])).toEqual({
       first: undefined,

@@ -899,6 +899,10 @@
         "how": "Välj ett av dina sparade Apple-ID:n. Installationen börjar om med det.",
         "button": "Välj ett Apple-ID…"
       },
+      "chooseTeam": {
+        "how": "Välj ett annat av det här Apple-ID:ts team. Installationen börjar om med det.",
+        "button": "Välj ett team…"
+      },
       "verifyEmail": {
         "how": "Verifiera e-postadressen för det här Apple-ID:t på Apples webbplats:"
       },
