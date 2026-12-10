@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -152,6 +153,179 @@ describe('createIpaResolver', () => {
     expect(missingAnswers).toBe(1)
   })
 
+  it('resumes an interrupted direct download with a validated range request', async () => {
+    const bytes = 'downloaded'
+    const ranges: Array<string | undefined> = []
+    let requests = 0
+    const http: HttpClient = {
+      request: async (request) => {
+        requests += 1
+        const range = request.headers?.Range
+        ranges.push(range)
+        if (!range)
+          return {
+            status: 200,
+            headers: { 'content-length': String(bytes.length) },
+            body: bodyOf(bytes.slice(0, 5))
+          }
+
+        return {
+          status: 206,
+          headers: {
+            'content-range': `bytes 5-${bytes.length - 1}/${bytes.length}`,
+            'content-length': String(bytes.length - 5)
+          },
+          body: bodyOf(bytes.slice(5))
+        }
+      }
+    }
+    const resolve = createIpaResolver({
+      http,
+      store: createFileDownloadStore(await tempDir()),
+      sleep: async () => {}
+    })
+
+    const file = await resolve(
+      { kind: 'url', url: 'https://example.com/apps/Thing.ipa' },
+      new AbortController().signal
+    )
+
+    expect(new TextDecoder().decode(await file.slice(0, file.size))).toBe(bytes)
+    expect(requests).toBe(2)
+    expect(ranges).toEqual([undefined, 'bytes=5-'])
+  })
+
+  it('keeps a cancelled direct download resumable for the next attempt', async () => {
+    const bytes = 'downloaded'
+    const url = 'https://example.com/apps/Thing.ipa'
+    const key = `urls/${createHash('sha256').update(url).digest('hex')}/Thing.ipa`
+    const store = createFileDownloadStore(await tempDir())
+    let requests = 0
+    const http: HttpClient = {
+      request: async (request) => {
+        requests += 1
+        if (requests === 1) {
+          const body = new ReadableStream<Uint8Array>({
+            start: (controller) => {
+              controller.enqueue(new TextEncoder().encode(bytes.slice(0, 5)))
+              request.signal?.addEventListener(
+                'abort',
+                () => controller.error(request.signal?.reason),
+                { once: true }
+              )
+            }
+          })
+
+          return {
+            status: 200,
+            headers: { 'content-length': String(bytes.length) },
+            body
+          }
+        }
+        expect(request.headers?.Range).toBe('bytes=5-')
+
+        return {
+          status: 206,
+          headers: {
+            'content-range': `bytes 5-${bytes.length - 1}/${bytes.length}`
+          },
+          body: bodyOf(bytes.slice(5))
+        }
+      }
+    }
+    const resolve = createIpaResolver({
+      http,
+      store,
+      sleep: async () => {}
+    })
+    const first = new AbortController()
+    const cancelled = resolve({ kind: 'url', url }, first.signal)
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      if ((await store.partial(key))?.size === 5) break
+      await new Promise((resolveWait) => setTimeout(resolveWait, 5))
+    }
+    expect((await store.partial(key))?.size).toBe(5)
+    first.abort()
+
+    await expect(cancelled).rejects.toMatchObject({ name: 'AbortError' })
+    expect((await store.partial(key))?.size).toBe(5)
+    const file = await resolve(
+      { kind: 'url', url },
+      new AbortController().signal
+    )
+    expect(new TextDecoder().decode(await file.slice(0, file.size))).toBe(bytes)
+    expect(requests).toBe(2)
+  })
+
+  it('promotes a complete direct partial left by an interrupted process without downloading again', async () => {
+    const url = 'https://example.com/apps/Thing.ipa'
+    const key = `urls/${createHash('sha256').update(url).digest('hex')}/Thing.ipa`
+    const store = createFileDownloadStore(await tempDir())
+    await store.putPartial(
+      `${key}.resume.json`,
+      bodyOf(JSON.stringify({ version: 1, size: 10 })),
+      0
+    )
+    await store.putPartial(key, bodyOf('downloaded'), 0)
+    let requests = 0
+    const resolve = createIpaResolver({
+      http: {
+        request: async () => {
+          requests += 1
+          return { status: 200, headers: {}, body: bodyOf('') }
+        }
+      },
+      store
+    })
+
+    const file = await resolve(
+      { kind: 'url', url },
+      new AbortController().signal
+    )
+
+    expect(new TextDecoder().decode(await file.slice(0, file.size))).toBe(
+      'downloaded'
+    )
+    expect(requests).toBe(0)
+  })
+
+  it('restarts a direct download when the server answers a bad range', async () => {
+    const bytes = 'downloaded'
+    let requests = 0
+    const http: HttpClient = {
+      request: async (request) => {
+        requests += 1
+        if (request.headers?.Range && requests === 2)
+          return {
+            status: 206,
+            headers: {
+              'content-range': `bytes 4-${bytes.length - 1}/${bytes.length}`
+            },
+            body: bodyOf(bytes.slice(5))
+          }
+
+        return {
+          status: 200,
+          headers: { 'content-length': String(bytes.length) },
+          body: bodyOf(requests === 1 ? bytes.slice(0, 5) : bytes)
+        }
+      }
+    }
+    const resolve = createIpaResolver({
+      http,
+      store: createFileDownloadStore(await tempDir()),
+      sleep: async () => {}
+    })
+
+    const file = await resolve(
+      { kind: 'url', url: 'https://example.com/apps/Thing.ipa' },
+      new AbortController().signal
+    )
+
+    expect(new TextDecoder().decode(await file.slice(0, file.size))).toBe(bytes)
+    expect(requests).toBe(3)
+  })
+
   it('verifies an optional SHA-256 before keeping a direct download', async () => {
     const sha256 =
       'b7a8a844a613be796bc1892dc480f9d92c50d32a5713a87758e5c5addc4ec814'
@@ -223,7 +397,7 @@ describe('createIpaResolver', () => {
     const http: HttpClient = {
       request: async () => ({
         status: 200,
-        headers: {},
+        headers: { 'content-length': '5' },
         body: bodyOf('123456')
       })
     }
@@ -243,7 +417,7 @@ describe('createIpaResolver', () => {
       data: { maxBytes: 5 }
     })
     const entries = await readdir(dir, { recursive: true })
-    expect(entries.some((entry) => String(entry).includes('.partial-'))).toBe(
+    expect(entries.some((entry) => String(entry).includes('.partial'))).toBe(
       false
     )
   })

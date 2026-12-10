@@ -15,6 +15,7 @@ import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
 import {
   bytesFileSource,
+  type Clock,
   ErrorCode,
   type FileSource,
   type HttpRequest,
@@ -77,28 +78,61 @@ const fakeHttp = (routes: Record<string, () => HttpResponse>) => {
 
 const memoryStore = (): DownloadStore & {
   entries: Map<string, Uint8Array>
+  partials: Map<string, Uint8Array>
 } => {
   const entries = new Map<string, Uint8Array>()
+  const partials = new Map<string, Uint8Array>()
+  const readStream = async (stream: ReadableStream<Uint8Array>) => {
+    const chunks: Uint8Array[] = []
+    for await (const chunk of stream) chunks.push(chunk)
+    const bytes = new Uint8Array(chunks.reduce((n, c) => n + c.byteLength, 0))
+    let offset = 0
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset)
+      offset += chunk.byteLength
+    }
+
+    return bytes
+  }
 
   return {
     entries,
+    partials,
     get: async (key) => {
       const bytes = entries.get(key)
 
       return bytes ? bytesFileSource(key, bytes) : undefined
     },
     put: async (key, stream, verify): Promise<FileSource> => {
-      const chunks: Uint8Array[] = []
-      for await (const chunk of stream) chunks.push(chunk)
-      const bytes = new Uint8Array(chunks.reduce((n, c) => n + c.byteLength, 0))
-      let offset = 0
-      for (const chunk of chunks) {
-        bytes.set(chunk, offset)
-        offset += chunk.byteLength
-      }
+      const bytes = await readStream(stream)
       await verify()
       entries.set(key, bytes)
       return bytesFileSource(key, bytes)
+    },
+    partial: async (key) => {
+      const bytes = partials.get(key)
+
+      return bytes ? bytesFileSource(key, bytes) : undefined
+    },
+    putPartial: async (key, stream, offset) => {
+      const incoming = await readStream(stream)
+      const existing = offset === 0 ? undefined : partials.get(key)
+      if (offset > 0 && existing?.byteLength !== offset)
+        throw new Error('partial resume offset mismatch')
+      const bytes = new Uint8Array(offset + incoming.byteLength)
+      if (existing) bytes.set(existing, 0)
+      bytes.set(incoming, offset)
+      partials.set(key, bytes)
+    },
+    completePartial: async (key) => {
+      const bytes = partials.get(key)
+      if (!bytes) throw new Error('no partial download')
+      partials.delete(key)
+      entries.set(key, bytes)
+      return bytesFileSource(key, bytes)
+    },
+    deletePartial: async (key) => {
+      partials.delete(key)
     },
     delete: async (key) => {
       entries.delete(key)
@@ -239,6 +273,40 @@ describe('release resolution', () => {
       expect.stringContaining('/releases/tags/0.6.2'),
       expect.stringContaining('/releases/tags/v0.6.2')
     ])
+  })
+
+  it('reuses a successful resolution briefly, so planning and installing do not ask GitHub twice', async () => {
+    let now = 1_000
+    const clock: Clock = { now: () => new Date(now) }
+    const http = fakeHttp({
+      'SideStore/SideStore/releases/latest': () =>
+        respond(200, githubRelease('SideStore.ipa', ipaSha))
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      clock,
+      config: {
+        manifestUrl: 'https://example.invalid/m.json',
+        releaseTtlMs: 1_000
+      }
+    })
+
+    await catalog.resolve('sidestore', 'stable')
+    await catalog.resolve('sidestore', 'stable')
+    expect(
+      http.requested.filter((url) =>
+        url.includes('SideStore/SideStore/releases/latest')
+      )
+    ).toHaveLength(1)
+
+    now += 1_001
+    await catalog.resolve('sidestore', 'stable')
+    expect(
+      http.requested.filter((url) =>
+        url.includes('SideStore/SideStore/releases/latest')
+      )
+    ).toHaveLength(2)
   })
 
   it('tries a mirror when GitHub rate-limits the primary source', async () => {
@@ -460,6 +528,114 @@ describe('downloads', () => {
       cached: false
     })
     expect(attempts).toBe(3)
+  })
+
+  it('resumes an interrupted download with a validated range request', async () => {
+    const ranges: Array<string | undefined> = []
+    let requests = 0
+    const store = memoryStore()
+    const catalog = createCatalog({
+      http: {
+        request: async (request) => {
+          requests += 1
+          const range = request.headers?.Range
+          ranges.push(range)
+          if (!range) return respond(200, ipa.subarray(0, 5))
+          return respond(206, ipa.subarray(5), {
+            'content-range': `bytes 5-${ipa.byteLength - 1}/${ipa.byteLength}`
+          })
+        }
+      },
+      store,
+      sleep: async () => {}
+    })
+
+    await expect(catalog.download(release)).resolves.toMatchObject({
+      sha256: ipaSha,
+      cached: false
+    })
+    expect(requests).toBe(2)
+    expect(ranges).toEqual([undefined, 'bytes=5-'])
+    expect(store.partials.size).toBe(0)
+  })
+
+  it('restarts instead of appending an invalid range answer', async () => {
+    let requests = 0
+    const store = memoryStore()
+    const catalog = createCatalog({
+      http: {
+        request: async (request) => {
+          requests += 1
+          if (!request.headers?.Range && requests === 1)
+            return respond(200, ipa.subarray(0, 5))
+          if (requests === 2)
+            return respond(206, ipa.subarray(5), {
+              'content-range': `bytes 4-${ipa.byteLength - 1}/${ipa.byteLength}`
+            })
+          return respond(200, ipa)
+        }
+      },
+      store,
+      sleep: async () => {}
+    })
+
+    await expect(catalog.download(release)).resolves.toMatchObject({
+      sha256: ipaSha
+    })
+    expect(requests).toBe(3)
+    expect(store.partials.size).toBe(0)
+  })
+
+  it('promotes a complete partial left by an interrupted process without downloading again', async () => {
+    const store = memoryStore()
+    const key = [
+      release.appId,
+      release.channel,
+      release.version,
+      release.sha256,
+      release.fileName
+    ].join('/')
+    store.partials.set(key, ipa)
+    let requests = 0
+    const catalog = createCatalog({
+      http: {
+        request: async () => {
+          requests += 1
+          return respond(200, ipa)
+        }
+      },
+      store
+    })
+
+    await expect(catalog.download(release)).resolves.toMatchObject({
+      sha256: ipaSha,
+      cached: false
+    })
+    expect(requests).toBe(0)
+    expect(store.entries.get(key)).toEqual(ipa)
+    expect(store.partials.size).toBe(0)
+  })
+
+  it('runs only one download for concurrent requests for the same release', async () => {
+    let requests = 0
+    const catalog = createCatalog({
+      http: {
+        request: async () => {
+          requests += 1
+          await new Promise((resolve) => setTimeout(resolve, 10))
+          return respond(200, ipa)
+        }
+      },
+      store: memoryStore()
+    })
+
+    const [first, second] = await Promise.all([
+      catalog.download(release),
+      catalog.download(release)
+    ])
+    expect(first.sha256).toBe(ipaSha)
+    expect(second).toMatchObject({ sha256: ipaSha, cached: true })
+    expect(requests).toBe(1)
   })
 
   it('retries a temporary server answer or dropped connection, never a missing file', async () => {

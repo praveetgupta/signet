@@ -1,5 +1,12 @@
 import { generateKeyPairSync } from 'node:crypto'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rm,
+  utimes,
+  writeFile
+} from 'node:fs/promises'
 import { connect, createServer, type Server, type Socket } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -423,19 +430,20 @@ describe('encrypted file secret store, when the keychain says no', () => {
 })
 
 describe('file download store', () => {
+  const stream = (text: string) =>
+    new ReadableStream<Uint8Array>({
+      start: (controller) => {
+        controller.enqueue(utf8Encode(text))
+        controller.close()
+      }
+    })
+
   it('keeps only verified downloads and never leaves partial files', async () => {
     const { createFileDownloadStore } = await import(
       '@desktop/main/adapters/file-download-store.ts'
     )
     const { readdir } = await import('node:fs/promises')
     const dir = await mkdtemp(join(tmpdir(), 'signet-dl-'))
-    const stream = (text: string) =>
-      new ReadableStream<Uint8Array>({
-        start: (controller) => {
-          controller.enqueue(utf8Encode(text))
-          controller.close()
-        }
-      })
     try {
       const store = createFileDownloadStore(dir)
       const file = await store.put(
@@ -457,6 +465,77 @@ describe('file download store', () => {
         (name) => String(name).includes('.partial-')
       )
       expect(leftovers).toEqual([])
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('keeps interrupted partial bytes hidden, resumes them, and promotes the verified file', async () => {
+    const { createFileDownloadStore } = await import(
+      '@desktop/main/adapters/file-download-store.ts'
+    )
+    const dir = await mkdtemp(join(tmpdir(), 'signet-dl-partial-'))
+    const key = 'sidestore/stable/0.7.0/abc/SideStore.ipa'
+    let sentFirstChunk = false
+    const interrupted = new ReadableStream<Uint8Array>({
+      pull: (controller) => {
+        if (sentFirstChunk) return
+        sentFirstChunk = true
+        controller.enqueue(utf8Encode('he'))
+        setTimeout(() => controller.error(new Error('connection dropped')), 10)
+      }
+    })
+
+    try {
+      const store = createFileDownloadStore(dir)
+      await expect(store.putPartial(key, interrupted, 0)).rejects.toThrow(
+        'connection dropped'
+      )
+      expect(await store.get(key)).toBeUndefined()
+      const partial = await store.partial(key)
+      expect(partial).toBeDefined()
+      expect(utf8Decode((await partial?.slice(0, 2)) ?? new Uint8Array())).toBe(
+        'he'
+      )
+
+      await store.putPartial(key, stream('llo'), 2)
+      const file = await store.completePartial(key)
+      expect(utf8Decode(await file.slice(0, 5))).toBe('hello')
+      expect(await store.partial(key)).toBeUndefined()
+      expect(await store.get(key)).toBeDefined()
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('cleans stale interrupted downloads without touching fresh or completed files', async () => {
+    const { cleanupInterruptedDownloads } = await import(
+      '@desktop/main/adapters/file-download-store.ts'
+    )
+    const dir = await mkdtemp(join(tmpdir(), 'signet-dl-clean-'))
+    const now = 1_800_000_000_000
+    try {
+      await mkdir(join(dir, 'nested'), { recursive: true })
+      const oldPartial = join(dir, 'nested', 'old.ipa.partial')
+      const oldTemporary = join(dir, 'nested', 'old.ipa.partial-random')
+      const freshPartial = join(dir, 'nested', 'fresh.ipa.partial')
+      const complete = join(dir, 'nested', 'complete.ipa')
+      await writeFile(oldPartial, 'old')
+      await writeFile(oldTemporary, 'old')
+      await writeFile(freshPartial, 'fresh')
+      await writeFile(complete, 'complete')
+      const oldTime = new Date(now - 2_000)
+      await utimes(oldPartial, oldTime, oldTime)
+      await utimes(oldTemporary, oldTime, oldTime)
+      await utimes(freshPartial, new Date(now), new Date(now))
+
+      await expect(cleanupInterruptedDownloads(dir, 1_000, now)).resolves.toBe(
+        2
+      )
+      await expect(readFile(oldPartial)).rejects.toThrow()
+      await expect(readFile(oldTemporary)).rejects.toThrow()
+      await expect(readFile(freshPartial, 'utf8')).resolves.toBe('fresh')
+      await expect(readFile(complete, 'utf8')).resolves.toBe('complete')
     } finally {
       await rm(dir, { recursive: true, force: true })
     }

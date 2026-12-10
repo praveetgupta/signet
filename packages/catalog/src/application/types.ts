@@ -1,3 +1,5 @@
+import type { sha256 } from '@noble/hashes/sha2.js'
+
 import type { ResolvedRelease } from '@catalog/domain/release.ts'
 import type {
   ReleaseLocation,
@@ -15,6 +17,19 @@ export type DownloadProgress = {
 export type DownloadOptions = {
   readonly onProgress?: (progress: DownloadProgress) => void
   readonly signal?: AbortSignal
+}
+
+export type Hash = ReturnType<typeof sha256.create>
+
+export type ResumeState = {
+  readonly hash: Hash
+  readonly received: number
+}
+
+export type BodyAnswer = {
+  readonly body: ReadableStream<Uint8Array>
+  /** Where these bytes start in the file. A server that ignores Range answers 200, so the write starts over. */
+  readonly offset: number
 }
 
 export type DownloadResult = {

@@ -21,7 +21,10 @@ import {
 } from 'electron'
 import electronUpdater from 'electron-updater'
 
-import { createFileDownloadStore } from '@desktop/main/adapters/file-download-store.ts'
+import {
+  cleanupInterruptedDownloads,
+  createFileDownloadStore
+} from '@desktop/main/adapters/file-download-store.ts'
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import { createDesktopEngine } from '@desktop/main/engine.ts'
 import { createMainLogging, type MainLogging } from '@desktop/main/logger.ts'
@@ -54,6 +57,14 @@ const createEngineConnector = ({ logger, logs }: MainLogging) => {
     logger
   })
   const engine = createDesktopEngine({ secrets, dataDir, logger })
+  void cleanupInterruptedDownloads(join(dataDir, 'downloads'))
+    .then((removed) => {
+      if (removed > 0)
+        logger.info('removed stale interrupted downloads', { count: removed })
+    })
+    .catch((error: unknown) =>
+      logger.warn('could not clean interrupted downloads', { error })
+    )
   const resolveIpa = createIpaResolver({
     http: createNodeHttpClient(),
     store: createFileDownloadStore(join(dataDir, 'downloads'))
@@ -182,4 +193,15 @@ const start = (logging: MainLogging): void => {
     .catch((error: unknown) => logger.error('could not start', { error }))
 }
 
-start(createMainLogging())
+// Downloads, secrets and saved state are not safe for two simultaneous engines, so Signet is one desktop app instance.
+if (app.requestSingleInstanceLock()) {
+  app.on('second-instance', () => {
+    const window = BrowserWindow.getAllWindows()[0]
+    if (!window) return
+    if (window.isMinimized()) window.restore()
+    window.focus()
+  })
+  start(createMainLogging())
+} else {
+  app.quit()
+}
