@@ -102,6 +102,52 @@ describe('planSideloadIdentity', () => {
     ).toBe(`group.${MAIN}.${TEAM}`)
   })
 
+  it('refuses duplicate bundle identifiers inside one app', () => {
+    const duplicated = inspection({
+      nested: [
+        {
+          path: 'PlugIns/One.appex',
+          kind: 'appex',
+          identifier: `${MAIN}.same`,
+          name: 'One'
+        },
+        {
+          path: 'PlugIns/Two.appex',
+          kind: 'appex',
+          identifier: `${MAIN}.same`,
+          name: 'Two'
+        }
+      ]
+    })
+
+    expect(() => planSideloadIdentity(duplicated, TEAM)).toThrow(
+      expect.objectContaining({
+        code: ErrorCode.DuplicateBundleIds,
+        data: { bundleIds: [`${MAIN}.${TEAM}.same`] }
+      })
+    )
+  })
+
+  it('refuses a nested bundle that uses the main identifier', () => {
+    const duplicated = inspection({
+      nested: [
+        {
+          path: 'PlugIns/Copy.appex',
+          kind: 'appex',
+          identifier: MAIN,
+          name: 'Copy'
+        }
+      ]
+    })
+
+    expect(() => planSideloadIdentity(duplicated, TEAM)).toThrow(
+      expect.objectContaining({
+        code: ErrorCode.DuplicateBundleIds,
+        data: { bundleIds: [`${MAIN}.${TEAM}`] }
+      })
+    )
+  })
+
   it("refuses a nested bundle outside the app's ID", () => {
     const stray = inspection({
       nested: [

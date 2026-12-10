@@ -8,7 +8,7 @@ import type {
   IpaInspection,
   SideloadIdentityPlan
 } from '@signer/domain/sideload/types.ts'
-import { compact } from '@signet/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const declaredAppGroups = (inspection: IpaInspection): string[] => [
   ...new Set([...inspection.appGroups, ...inspection.altAppGroups])
@@ -34,6 +34,17 @@ export const planSideloadIdentity = (
       name: bundle.name
     }))
   ]
+  const counts = new Map<string, number>()
+  for (const bundle of bundles)
+    counts.set(bundle.identifier, (counts.get(bundle.identifier) ?? 0) + 1)
+  const duplicates = [...counts]
+    .filter(([, count]) => count > 1)
+    .map(([id]) => id)
+  if (duplicates.length > 0)
+    throw new SignetError(ErrorCode.DuplicateBundleIds, {
+      message: 'two bundles in this app would use the same bundle identifier',
+      data: { bundleIds: duplicates }
+    })
 
   const oldGroups = declaredAppGroups(inspection)
   const appGroup =

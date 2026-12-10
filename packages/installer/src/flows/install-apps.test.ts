@@ -193,6 +193,38 @@ describe('installApps', () => {
     expect(stripped.signer.calls.signed[0]?.stripExtensions).toBe(true)
   })
 
+  it('refuses duplicate bundle identities inside one IPA before provisioning', async () => {
+    const h = createHarness()
+    const inspect = h.signer.signer.inspect.bind(h.signer.signer)
+    h.signer.signer.inspect = async (ipa, signal) => {
+      const inspection = await inspect(ipa, signal)
+      const extension = {
+        path: 'PlugIns/Same.appex',
+        kind: 'appex' as const,
+        identifier: `${inspection.app.identifier}.same`,
+        name: 'Same'
+      }
+
+      return {
+        ...inspection,
+        nested: [extension, { ...extension, path: 'PlugIns/SameAgain.appex' }]
+      }
+    }
+    const result = await h.engine.installApps(install([file('one.ipa')]), {
+      onPrompt: scripted()
+    }).result
+
+    expect(result.status).toBe('failed')
+    if (result.status !== 'failed') return
+    expect(result.failedStep).toBe('app-ids')
+    expect(result.error).toMatchObject({
+      code: ErrorCode.DuplicateBundleIds,
+      data: { bundleIds: [`com.example.app.${FREE_TEAM.id}.same`] }
+    })
+    expect(h.apple.calls.provisioned).toEqual([])
+    expect(h.devices.calls.installs).toEqual([])
+  })
+
   it('refuses duplicate final bundle identities before any App ID is provisioned', async () => {
     const h = createHarness()
     const customize = { bundleId: 'dev.signet.same' }
