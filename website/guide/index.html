@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up Signet — Windows, macOS and Linux guide</title>
+  <meta name="description" content="Install Signet, prepare your iPhone or iPad, and complete your first sideloading setup on Windows, macOS, or Linux.">
+  <meta name="theme-color" content="#0a84ff">
+  <link rel="canonical" href="https://praveetgupta.github.io/signet/guide/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Signet home">
+        <img src="../assets/icon.svg" alt="" width="34" height="34">
+        <span>Signet</span>
+      </a>
+      <div class="nav-links">
+        <a href="../#apps">Apps</a>
+        <a href="../#trust">Trust</a>
+        <a href="../#download">Download</a>
+        <a href="./" aria-current="page">Guide</a>
+        <a href="../verify/">Verify</a>
+      </div>
+      <a class="nav-action" href="https://github.com/praveetgupta/signet">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="doc-main">
+    <section class="doc-hero">
+      <p class="eyebrow">Setup guide</p>
+      <h1>Set up Signet in minutes.</h1>
+      <p>Install the app, prepare your iPhone or iPad, and understand the few Apple-required steps that no sideloading tool can honestly remove.</p>
+    </section>
+
+    <div class="doc-layout">
+      <aside class="doc-sidebar" aria-label="Guide contents">
+        <strong>On this page</strong>
+        <a href="#download">1. Download</a>
+        <a href="#computer">2. Prepare your computer</a>
+        <a href="#device">3. Prepare your device</a>
+        <a href="#first-run">4. First run</a>
+        <a href="#after-sidestore">5. After SideStore</a>
+        <a href="#maintenance">6. Updates and cleanup</a>
+        <a href="#help">Problems?</a>
+      </aside>
+
+      <div class="doc-content">
+        <div class="callout warning">
+          <strong>Alpha software.</strong> Signet’s packaging, tests and simulated flows are continuously validated, but real-device validation is still expanding. If something breaks on your hardware, please <a href="https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml">send a device validation report</a>.
+        </div>
+
+        <section class="doc-section" id="download">
+          <h2>1. Download Signet</h2>
+          <p>Download only from <a href="https://github.com/praveetgupta/signet/releases">Signet’s GitHub Releases page</a>. Do not use reuploaded builds.</p>
+          <div class="responsive-table">
+            <table>
+              <thead>
+                <tr><th>Your computer</th><th>Choose</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Windows 10/11 x64</td><td><code>Signet-…-win-x64.exe</code> (recommended) or <code>.msi</code></td></tr>
+                <tr><td>Mac with Apple silicon</td><td><code>Signet-…-mac-arm64.dmg</code></td></tr>
+                <tr><td>Mac with Intel</td><td><code>Signet-…-mac-x64.dmg</code></td></tr>
+                <tr><td>Linux x64 or arm64</td><td><code>.AppImage</code>, <code>.deb</code>, or <code>.rpm</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The <code>.zip</code>, <code>.blockmap</code> and <code>latest*.yml</code> files are for automatic updates; most people do not need them. Before installing, you can <a href="../verify/">verify the download</a>.</p>
+        </section>
+
+        <section class="doc-section" id="computer">
+          <h2>2. Prepare your computer</h2>
+          <div class="guide-grid">
+            <article>
+              <h3>Windows</h3>
+              <ol>
+                <li>Install <a href="https://apps.microsoft.com/detail/9np83lwlpz9k">Apple Devices</a> from the Microsoft Store, or iTunes from Apple. Signet needs Apple’s Mobile Device Service; it never bundles Apple’s proprietary files.</li>
+                <li>Run the Signet installer. If SmartScreen appears, choose <strong>More info → Run anyway</strong> after checking that the file came from Signet’s release page.</li>
+                <li>If Windows Firewall asks later, allow Signet on your private/local network so Wi-Fi device discovery can work.</li>
+              </ol>
+            </article>
+            <article>
+              <h3>macOS</h3>
+              <ol>
+                <li>Open the DMG and drag <strong>Signet</strong> into <strong>Applications</strong>.</li>
+                <li>On first open, macOS may say it could not check the app. Choose <strong>Done</strong>, then open <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong> beside Signet.</li>
+                <li>When macOS asks whether Signet may use <em>Signet Safe Storage</em>, choose <strong>Always Allow</strong> if you want Apple IDs to stay saved. Choosing Deny still works, but accounts last only until Signet quits.</li>
+                <li>Allow local-network access when asked; it is used to find your device over Wi-Fi.</li>
+              </ol>
+            </article>
+            <article>
+              <h3>Linux</h3>
+              <ol>
+                <li>Install <code>usbmuxd</code> with your distribution’s package manager if your setup does not already include it.</li>
+                <li>For an AppImage, run <code>chmod +x Signet-…-linux-*.AppImage</code> and open it. Or install the matching <code>.deb</code>/<code>.rpm</code>.</li>
+                <li>Without a working system keyring, Signet keeps account secrets only for the running session rather than writing them unprotected.</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section class="doc-section" id="device">
+          <h2>3. Prepare your iPhone or iPad</h2>
+          <ul class="check-list">
+            <li>Use iOS or iPadOS 15 or later, with a device passcode set.</li>
+            <li>Use a USB cable that carries data, not a charge-only cable.</li>
+            <li>Unlock the device, connect it, and tap <strong>Trust</strong> when asked.</li>
+            <li>On iOS 16 or later, enable <strong>Developer Mode</strong> in Settings → Privacy &amp; Security when Signet makes the switch appear; the device restarts once.</li>
+            <li>Use an Apple ID whose two-factor code can appear on a trusted Apple device. Apple currently refuses SMS-only verification for third-party tools.</li>
+          </ul>
+          <p>A free Apple ID works. Apple still applies its own limits: seven-day profiles, three active free-profile apps per device, and a rolling limit on new App IDs. Signet shows those constraints before acting instead of hiding them.</p>
+        </section>
+
+        <section class="doc-section" id="first-run">
+          <h2>4. First run</h2>
+          <ol class="number-list">
+            <li><strong>Open Signet.</strong> It checks for a verified update first; if offline, it opens normally and tries again later.</li>
+            <li><strong>Select your device and Apple ID.</strong> The setup guide walks through connection, trust, Developer Mode and sign-in one step at a time.</li>
+            <li><strong>Choose what to install.</strong> SideStore is the recommended starting point; LiveContainer + SideStore can reduce how many separate apps you install. Preload also accepts catalog apps, trusted AltStore-format sources, direct HTTPS IPA links, or local files.</li>
+            <li><strong>Read the plan.</strong> Signet shows App IDs, free-app slots, certificate reuse and compatibility before installation.</li>
+            <li><strong>Install.</strong> Progress is visible step by step, and failures offer recovery actions rather than dead ends.</li>
+          </ol>
+        </section>
+
+        <section class="doc-section" id="after-sidestore">
+          <h2>5. After SideStore is installed</h2>
+          <ol class="number-list">
+            <li>On the device, open <strong>Settings → General → VPN &amp; Device Management</strong> and trust the developer profile.</li>
+            <li>Install <strong>LocalDevVPN</strong> from the App Store; SideStore uses it for on-device refreshes.</li>
+            <li>Open SideStore and sign in. Signet has already placed the pairing file and certificate SideStore needs.</li>
+            <li>Keep Signet’s Apps page in mind for refresh timing, update checks, pairing files and repair.</li>
+          </ol>
+          <div class="callout">
+            <strong>Wi-Fi installs.</strong> After a successful cable pairing, Signet can usually install over Wi-Fi on the same network. USB remains the most reliable path when pairing or network discovery fails.
+          </div>
+        </section>
+
+        <section class="doc-section" id="maintenance">
+          <h2>6. Updates, cache and cleanup</h2>
+          <ul class="check-list">
+            <li>Signet checks for updates when it opens and verifies the update’s Sigstore identity before installing it.</li>
+            <li>The macOS app, Windows <code>.exe</code> and Linux AppImage can update themselves; <code>.msi</code>, <code>.deb</code> and <code>.rpm</code> installs point you to the replacement package instead.</li>
+            <li><strong>Settings → General</strong> shows download-cache size and can clear cached or interrupted downloads. This does not remove installed apps, accounts, pairing files, or signed IPAs you explicitly saved.</li>
+            <li>Uninstalling the app does not necessarily delete its application-data folder. Sign out of accounts first, or delete that folder, if you want local state removed.</li>
+          </ul>
+          <p>Read the <a href="https://github.com/praveetgupta/signet/blob/main/docs/privacy.md">privacy notice</a> for exactly what is stored locally and which services are contacted.</p>
+        </section>
+
+        <section class="doc-section" id="help">
+          <h2>Problems?</h2>
+          <p>Start with Signet’s Logs screen and the recovery action shown with the error. If you report an issue, include the error code and what platform/device/iOS version you used.</p>
+          <div class="callout danger">
+            <strong>Never post secrets.</strong> Do not share your Apple ID password, verification codes, pairing files, private keys, certificates, full device UDID, or signed URLs. Signet’s diagnostics are redacted, but you are still responsible for what you paste into public issues.
+          </div>
+          <p><a class="button secondary" href="https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml">Send a validation report</a> <a class="button secondary" href="https://github.com/praveetgupta/signet/issues/new/choose">Open another issue</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <img src="../assets/icon.svg" alt="" width="28" height="28">
+      <strong>Signet</strong>
+    </div>
+    <p>Open source under AGPL-3.0-or-later. Derived from IPAForge with attribution. Not affiliated with Apple.</p>
+    <nav aria-label="Footer navigation">
+      <a href="../">Home</a>
+      <a href="../verify/">Verify downloads</a>
+      <a href="https://github.com/praveetgupta/signet/blob/main/docs/privacy.md">Privacy</a>
+      <a href="https://github.com/praveetgupta/signet/issues">Issues</a>
+    </nav>
+  </footer>
+</body>
+</html>

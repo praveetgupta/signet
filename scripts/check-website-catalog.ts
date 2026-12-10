@@ -26,6 +26,22 @@ if (!html.includes(`<strong>${apps.length} curated apps</strong>`))
 if (missing.length > 0)
   problems.push(`website app grid is missing: ${missing.join(', ')}`)
 
+const guide = read('website/guide/index.html')
+const verify = read('website/verify/index.html')
+if (!html.includes('href="guide/"'))
+  problems.push('home page does not link the setup guide')
+if (!html.includes('href="verify/"'))
+  problems.push('home page does not link download verification')
+if (!guide.includes('id="first-run"') || !guide.includes('Apple Devices'))
+  problems.push(
+    'setup guide is missing first-run or Windows device-service guidance'
+  )
+if (
+  !verify.includes('cosign verify-blob') ||
+  !verify.includes('gh attestation verify')
+)
+  problems.push('verification guide is missing Sigstore or provenance commands')
+
 if (problems.length > 0) {
   for (const problem of problems) console.error(`[website-catalog] ${problem}`)
   process.exitCode = 1

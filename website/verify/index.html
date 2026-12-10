@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify Signet downloads — checksums, Sigstore and release provenance</title>
+  <meta name="description" content="Check that a Signet installer came from the official GitHub release workflow using SHA-256 checksums, Sigstore, and GitHub build provenance.">
+  <meta name="theme-color" content="#0a84ff">
+  <link rel="canonical" href="https://praveetgupta.github.io/signet/verify/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Signet home">
+        <img src="../assets/icon.svg" alt="" width="34" height="34">
+        <span>Signet</span>
+      </a>
+      <div class="nav-links">
+        <a href="../#apps">Apps</a>
+        <a href="../#trust">Trust</a>
+        <a href="../#download">Download</a>
+        <a href="../guide/">Guide</a>
+        <a href="./" aria-current="page">Verify</a>
+      </div>
+      <a class="nav-action" href="https://github.com/praveetgupta/signet">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="doc-main">
+    <section class="doc-hero">
+      <p class="eyebrow">Release verification</p>
+      <h1>Check what you downloaded.</h1>
+      <p>Every public Signet file is published with a SHA-256 checksum and a keyless Sigstore signature tied to this repository’s release workflow and tag.</p>
+    </section>
+
+    <div class="doc-layout">
+      <aside class="doc-sidebar" aria-label="Verification contents">
+        <strong>On this page</strong>
+        <a href="#rules">The rules</a>
+        <a href="#checksum">1. Checksum</a>
+        <a href="#sigstore">2. Sigstore</a>
+        <a href="#attestation">3. Provenance</a>
+        <a href="#platforms">Platform warnings</a>
+      </aside>
+
+      <div class="doc-content">
+        <section class="doc-section" id="rules">
+          <h2>The two rules that matter</h2>
+          <ul class="check-list">
+            <li>Download Signet only from <a href="https://github.com/praveetgupta/signet/releases">github.com/praveetgupta/signet/releases</a>.</li>
+            <li>A valid checksum or signature does not make a reuploaded file trustworthy unless the signature identity is exactly Signet’s release workflow on the expected tag.</li>
+          </ul>
+        </section>
+
+        <section class="doc-section" id="checksum">
+          <h2>1. Compare the SHA-256 checksum</h2>
+          <p>Download <code>SHA256SUMS.txt</code> from the same release and compare the line for your installer with the file you received.</p>
+          <div class="guide-grid two">
+            <article>
+              <h3>Windows PowerShell</h3>
+              <pre><code>Get-FileHash .\Signet-&lt;version&gt;-win-x64.exe -Algorithm SHA256</code></pre>
+            </article>
+            <article>
+              <h3>macOS or Linux</h3>
+              <pre><code>shasum -a 256 Signet-&lt;version&gt;-mac-arm64.dmg</code></pre>
+            </article>
+          </div>
+          <p>The hexadecimal digest must match exactly. A mismatch means delete the file and download again from the official release.</p>
+        </section>
+
+        <section class="doc-section" id="sigstore">
+          <h2>2. Verify the Sigstore signature</h2>
+          <p>Each file has a companion <code>&lt;file&gt;.sigstore.json</code>. With <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a> installed, verify both the bytes and the workflow identity:</p>
+          <pre><code>cosign verify-blob Signet-&lt;version&gt;-mac-arm64.dmg \
+  --bundle Signet-&lt;version&gt;-mac-arm64.dmg.sigstore.json \
+  --certificate-identity "https://github.com/praveetgupta/signet/.github/workflows/release.yml@refs/tags/v&lt;version&gt;" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com</code></pre>
+          <p>Replace every <code>&lt;version&gt;</code> with the release version: without the leading <code>v</code> in file names, and with the leading <code>v</code> in the tag. For release <code>v0.1.0-alpha.4</code>, the tag part is <code>refs/tags/v0.1.0-alpha.4</code>.</p>
+          <div class="callout">
+            <strong>What this proves:</strong> the exact file was signed by Signet’s GitHub release workflow for that tag and has not changed since. It is currently the strongest release-authenticity check.
+          </div>
+        </section>
+
+        <section class="doc-section" id="attestation">
+          <h2>3. Optionally verify GitHub build provenance</h2>
+          <p>Current releases also include GitHub build-provenance attestations. With a current GitHub CLI:</p>
+          <pre><code>gh attestation verify Signet-&lt;version&gt;-mac-arm64.dmg --repo praveetgupta/signet</code></pre>
+          <p>This is an additional check that the file came from this repository’s GitHub Actions build. Signet’s automatic updater still uses the stricter tag-bound Sigstore identity before installing anything.</p>
+        </section>
+
+        <section class="doc-section" id="platforms">
+          <h2>What platform warnings still mean</h2>
+          <div class="guide-grid">
+            <article>
+              <h3>macOS</h3>
+              <p>Alpha builds carry Signet’s stable self-signed certificate so versions share a local identity. That is <strong>not</strong> Apple notarisation. Gatekeeper can still require <strong>Open Anyway</strong> on first launch until Developer ID notarisation is active.</p>
+            </article>
+            <article>
+              <h3>Windows</h3>
+              <p>Alpha installers are not yet signed with a public publisher certificate, so SmartScreen can warn. Even after a certificate is added, Microsoft reputation still has to accumulate; verification above remains important.</p>
+            </article>
+            <article>
+              <h3>Linux</h3>
+              <p>Linux packaging has no equivalent platform publisher check in this flow. Use the checksum and Sigstore bundle.</p>
+            </article>
+          </div>
+          <p>The exact release roles, planned trusted-signing requirements and update policy are in the <a href="https://github.com/praveetgupta/signet/blob/main/docs/code-signing-policy.md">code signing policy</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <img src="../assets/icon.svg" alt="" width="28" height="28">
+      <strong>Signet</strong>
+    </div>
+    <p>Open source under AGPL-3.0-or-later. Derived from IPAForge with attribution. Not affiliated with Apple.</p>
+    <nav aria-label="Footer navigation">
+      <a href="../">Home</a>
+      <a href="../guide/">Setup guide</a>
+      <a href="https://github.com/praveetgupta/signet/blob/main/docs/code-signing-policy.md">Code signing policy</a>
+      <a href="https://github.com/praveetgupta/signet/issues">Issues</a>
+    </nav>
+  </footer>
+</body>
+</html>
