@@ -11,6 +11,7 @@ import {
   clippedTranslations,
   textOutsideItsBox
 } from '@ui/__tests__/screens.ts'
+import { t } from '@ui/__tests__/test-i18n.ts'
 import type { LanguageId } from '@ui/i18n/languages/types.ts'
 
 const LANGUAGES: readonly LanguageId[] = ['en', 'de', 'ar', 'ja', 'en-XA']
@@ -39,6 +40,28 @@ describe('the minimum window', () => {
       const cardBox = (card as HTMLElement).getBoundingClientRect()
       const actionBox = (action as HTMLElement).getBoundingClientRect()
       expect(cardBox.bottom).toBeLessThanOrEqual(actionBox.top)
+    } finally {
+      await page.viewport(1280, 800)
+    }
+  })
+
+  it('keeps the Welcome requirements clear of Start at 900×600', async () => {
+    await page.viewport(900, 600)
+    try {
+      await screens['guide-welcome']({})
+      const title = [...document.querySelectorAll('main .card h2')].find(
+        (element) => element.textContent === t('guide.welcome.needTitle')
+      )
+      const card = title?.closest('.card')
+      const start = [...document.querySelectorAll('main button')].find(
+        (element) => element.textContent === t('guide.welcome.start')
+      )
+
+      expect(card).not.toBeNull()
+      expect(start).not.toBeNull()
+      const cardBox = (card as HTMLElement).getBoundingClientRect()
+      const startBox = (start as HTMLElement).getBoundingClientRect()
+      expect(cardBox.bottom).toBeLessThanOrEqual(startBox.top)
     } finally {
       await page.viewport(1280, 800)
     }

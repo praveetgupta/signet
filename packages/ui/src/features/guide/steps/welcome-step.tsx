@@ -23,25 +23,25 @@ export const WelcomeStep = () => {
     <>
       <section className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-gradient-to-br from-accent/16 via-surface to-surface-secondary shadow-sm">
         <div className="absolute -end-24 -top-28 size-72 rounded-full bg-accent/10 blur-3xl" />
-        <div className="relative flex items-center gap-8 p-7 lg:p-9">
+        <div className="relative flex items-center gap-8 p-7 lg:p-9 short:gap-5 short:p-4">
           <div className="min-w-0 flex-1">
             <StepHeader
               titleKey="guide.welcome.title"
               leadKey="guide.welcome.lead"
             />
           </div>
-          <AppLogo className="hidden size-28 drop-shadow-xl sm:block lg:size-36" />
+          <AppLogo className="hidden size-28 drop-shadow-xl sm:block lg:size-36 short:hidden" />
         </div>
       </section>
       <LanguageSettings />
-      <Card>
-        <Card.Content className="flex flex-col gap-4">
+      <Card className="short:gap-2 short:p-3">
+        <Card.Content className="flex flex-col gap-4 short:gap-3">
           <h2 className="font-semibold">{t('guide.welcome.needTitle')}</h2>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 short:gap-2 sm:grid-cols-3">
             {needs.map(({ icon: Icon, text }) => (
               <div
                 key={text}
-                className="flex min-w-0 items-start gap-3 rounded-2xl bg-surface-secondary p-4"
+                className="flex min-w-0 items-start gap-3 rounded-2xl bg-surface-secondary p-4 short:gap-2 short:p-2"
               >
                 <span className="rounded-full bg-accent-soft p-2 text-accent">
                   <Icon aria-hidden="true" className="size-4" />

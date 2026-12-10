@@ -11,8 +11,8 @@ export const LanguageSettings = () => {
   const hintId = useId()
 
   return (
-    <Card>
-      <Card.Content className="flex flex-col gap-3">
+    <Card className="short:gap-2 short:p-3">
+      <Card.Content className="flex flex-col gap-3 short:gap-2">
         <h2 id={titleId} className="font-semibold text-lg">
           {t('settings.language.title')}
         </h2>
