@@ -13,9 +13,9 @@ import {
   receivePort
 } from '@desktop/renderer/engine-port.ts'
 import {
-  FILE_PATHS_GLOBAL,
-  type FilePaths
-} from '@desktop/shared/file-paths.ts'
+  FILE_REFERENCES_GLOBAL,
+  type FileReferences
+} from '@desktop/shared/file-references.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
 import type { LogLevel } from '@signet/kernel'
 import { createEngineClient, createUpdateClient } from '@signet/rpc'
@@ -30,8 +30,10 @@ const container = document.getElementById(ROOT_ELEMENT_ID)
 if (!container) throw new Error(`missing #${ROOT_ELEMENT_ID} in index.html`)
 
 /** The preload's one function, if it is there (it always is in the app; not in a plain browser). */
-const filePaths = () =>
-  (window as unknown as Partial<Record<string, FilePaths>>)[FILE_PATHS_GLOBAL]
+const fileReferences = () =>
+  (window as unknown as Partial<Record<string, FileReferences>>)[
+    FILE_REFERENCES_GLOBAL
+  ]
 
 const mount = async () => {
   // Both listen before either port arrives: main posts them together.
@@ -45,8 +47,9 @@ const mount = async () => {
       createEngineClient(messagePortTransport(port), { logger }),
     updates: createUpdateClient(messagePortTransport(updatesPort)),
     appVersion: APP_VERSION,
-    // A path only for a file the user dropped; anything else gives "" (unusable).
-    droppedFilePath: (file) => filePaths()?.pathOf(file) || undefined
+    // A host-issued file id only for a dropped .ipa; anything else gives "" (unusable).
+    droppedFileId: async (file) =>
+      (await fileReferences()?.fileIdOf(file)) || undefined
   })
   // The language's messages load before the first render, so English never flashes.
   const language = await prepareLanguage(services)

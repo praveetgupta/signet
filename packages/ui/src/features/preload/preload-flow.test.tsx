@@ -694,7 +694,7 @@ describe('the Preload page', () => {
     expect(installs.mock.calls[1]?.[0].apps).toEqual([
       {
         kind: 'file',
-        path: '/Users/you/Downloads/MyGame.ipa'
+        fileId: 'fake-file-mygame'
       }
     ])
   }, 20_000)
@@ -741,7 +741,7 @@ describe('the Preload page', () => {
     expect(installs.mock.calls[1]?.[0].apps).toEqual([
       {
         kind: 'file',
-        path: '/Users/you/Downloads/MyGame.ipa',
+        fileId: 'fake-file-mygame',
         version: '2.10.0'
       }
     ])

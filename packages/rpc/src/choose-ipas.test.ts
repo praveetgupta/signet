@@ -21,7 +21,7 @@ const setup = (chooseIpas?: ChooseIpas) => {
 
 describe('engine.chooseIpas', () => {
   it("answers with the files the host's dialog picked, with the dialog's options", async () => {
-    const picked = [{ path: '/Users/me/Game.ipa', name: 'Game.ipa', size: 42 }]
+    const picked = [{ id: 'file-game', name: 'Game.ipa', size: 42 }]
     const chooseIpas = vi.fn(async () => picked)
     const client = setup(chooseIpas)
     const options = { multiple: false, title: 'Choose another IPA' }

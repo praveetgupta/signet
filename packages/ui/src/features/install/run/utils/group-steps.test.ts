@@ -18,7 +18,7 @@ const apps = [
     name: 'StikDebug',
     source: { kind: 'catalog' as const, appId: 'stikdebug' }
   },
-  { name: 'Game', source: { kind: 'file' as const, path: '/a/Game.ipa' } }
+  { name: 'Game', source: { kind: 'file' as const, fileId: '/a/Game.ipa' } }
 ]
 
 describe('groupSteps', () => {

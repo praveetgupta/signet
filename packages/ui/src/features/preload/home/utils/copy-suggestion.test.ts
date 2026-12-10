@@ -13,7 +13,7 @@ const row = (
     item: {
       id,
       label: 'Game.ipa',
-      source: { kind: 'file' as const, path: '/a/Game.ipa' }
+      source: { kind: 'file' as const, fileId: '/a/Game.ipa' }
     },
     status: 'ready',
     plan: {

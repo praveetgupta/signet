@@ -2,8 +2,8 @@
 //
 // The Engine is built once, with the Node adapters (`createDesktopEngine`). Each page load of the window gets a
 // fresh MessageChannelMain: the rpc server on one end, the other end posted to the page (`serveEngine`).
-// The renderer never opens files itself: importing IPAs opens a file dialog here, and the resolver accepts only
-// absolute .ipa paths.
+// The renderer never opens or names files itself: importing IPAs opens a file dialog here, a dropped file is
+// registered by the preload here, and the resolver accepts only the opaque file ids this process issued.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
@@ -13,6 +13,7 @@ import {
   app,
   BrowserWindow,
   dialog,
+  ipcMain,
   MessageChannelMain,
   net,
   safeStorage,
@@ -34,6 +35,8 @@ import { createDesktopEngine } from '@desktop/main/engine.ts'
 import { createMainLogging, type MainLogging } from '@desktop/main/logger.ts'
 import { createIpaChooser } from '@desktop/main/rpc/choose-ipas.ts'
 import { createSaveFolderChooser } from '@desktop/main/rpc/choose-save-folder.ts'
+import { createIpaFileRegistry } from '@desktop/main/rpc/ipa-file-registry.ts'
+import { serveIpaFileRegistration } from '@desktop/main/rpc/register-ipa-files.ts'
 import { createIpaResolver } from '@desktop/main/rpc/resolve-ipa.ts'
 import { serveEngine } from '@desktop/main/rpc/serve-engine.ts'
 import { createDesktopSecrets } from '@desktop/main/secrets.ts'
@@ -95,17 +98,20 @@ const createEngineConnector = ({ logger, logs }: MainLogging) => {
     .catch((error: unknown) =>
       logger.warn('could not clean the download cache', { error })
     )
+  const ipaFiles = createIpaFileRegistry()
   const resolveIpa = createIpaResolver({
+    files: ipaFiles,
     http: createNodeHttpClient(),
     store: downloadStore
   })
 
-  return (contents: WebContents) =>
+  const connect = (contents: WebContents) =>
     serveEngine(contents, {
       engine,
       resolveIpa,
       logs,
       chooseIpas: createIpaChooser({
+        files: ipaFiles,
         showOpenDialog: (options) => {
           const window = BrowserWindow.fromWebContents(contents)
           const settings = {
@@ -135,6 +141,8 @@ const createEngineConnector = ({ logger, logs }: MainLogging) => {
       logger,
       createChannel: () => new MessageChannelMain()
     })
+
+  return { connect, ipaFiles }
 }
 
 /** The text of a file, if it is there. */
@@ -202,12 +210,13 @@ const start = (logging: MainLogging): void => {
         electron: process.versions.electron,
         platform: process.platform
       })
-      const connectEngine = createEngineConnector(logging)
+      const engineConnector = createEngineConnector(logging)
+      serveIpaFileRegistration(ipcMain, engineConnector.ipaFiles)
       const updates = createUpdates(logger)
       // The window shows the update screen until the check is done, and the update if there is one.
       updates.start()
       const connect = (contents: WebContents) => {
-        connectEngine(contents)
+        engineConnector.connect(contents)
         serveUpdateState(contents, updates, () => new MessageChannelMain())
       }
       // Quitting to install an update replaces the app's files: no window may open from them meanwhile.

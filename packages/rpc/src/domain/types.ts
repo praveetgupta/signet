@@ -92,9 +92,9 @@ export type ChosenFolder = {
   readonly name: string
 }
 
-/** An IPA the user picked in the host's file dialog: where it is (to name it as a file source), its name and size. */
+/** An IPA the user picked in the host's file dialog: the host-issued file id, its name and size. */
 export type ChosenIpa = {
-  readonly path: string
+  readonly id: string
   readonly name: string
   readonly size: number
 }

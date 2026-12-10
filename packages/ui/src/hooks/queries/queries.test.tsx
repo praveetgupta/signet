@@ -139,7 +139,7 @@ describe('query hooks over the fake Engine', () => {
         usePlanInstall({
           udid: FAKE_IPHONE,
           accountId: WORK,
-          source: { kind: 'file', path: '/picked/My App.ipa' }
+          source: { kind: 'file', fileId: '/picked/My App.ipa' }
         }),
       { engine }
     )
@@ -178,7 +178,7 @@ describe('query hooks over the fake Engine', () => {
             {
               id: 'one',
               label: 'My App.ipa',
-              source: { kind: 'file', path: '/picked/My App.ipa' }
+              source: { kind: 'file', fileId: '/picked/My App.ipa' }
             }
           ],
           { udid: FAKE_IPHONE, accountId: WORK }

@@ -1,9 +1,9 @@
 // Engine inputs as they cross the channel. An IPA cannot (a FileSource is a handle on the Engine's side), so the UI
-// names it: a file path, a URL, or a catalog app; the server resolves a picked path and carries a URL into the run.
+// names it: a host-issued file id, a URL, or a catalog app; the server resolves the file id and carries a URL into the run.
 
 import { z } from 'zod'
 
-import { textSchema } from '@rpc/domain/protocol/common.ts'
+import { idSchema, textSchema } from '@rpc/domain/protocol/common.ts'
 
 const channelSchema = z.enum(['stable', 'nightly'])
 
@@ -36,7 +36,7 @@ const customizeSchema = z.object({
 
 const fileIpaSchema = z.object({
   kind: z.literal('file'),
-  path: textSchema,
+  fileId: idSchema,
   replaces,
   version,
   customize: customizeSchema.optional()

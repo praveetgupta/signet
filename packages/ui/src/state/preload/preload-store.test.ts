@@ -9,7 +9,7 @@ const stik = {
 const game = {
   label: 'MyGame.ipa',
   size: 48,
-  source: { kind: 'file' as const, path: '/Users/me/MyGame.ipa' }
+  source: { kind: 'file' as const, fileId: '/Users/me/MyGame.ipa' }
 }
 
 describe('createPreloadStore', () => {

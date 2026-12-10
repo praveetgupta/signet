@@ -15,10 +15,13 @@ export type PortTarget = {
   ): void
 }
 
-/** The parts of Electron's `contextBridge` and `webUtils` the file-path bridge uses. */
-export type FilePathBridge = {
+/** The parts of Electron's `contextBridge`, `ipcRenderer` and `webUtils` the file-reference bridge uses. */
+export type FileReferenceBridge = {
   readonly contextBridge: {
     exposeInMainWorld(key: string, api: unknown): void
+  }
+  readonly ipcRenderer: {
+    invoke(channel: string, path: string): Promise<unknown>
   }
   readonly webUtils: { getPathForFile(file: never): string }
 }

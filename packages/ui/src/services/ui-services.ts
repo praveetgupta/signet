@@ -25,10 +25,10 @@ export type UiServices = {
   /** Saves text as a file the user keeps (Save in Logs). */
   readonly files: FileSaver
   /**
-   * Where a file dropped on the window is, to name it to the Engine. Electron: its real path. A plain browser
-   * can't know, so it gives the file's name, which only the fake Engine accepts. Undefined: it can't be used.
+   * The host-issued id of a file dropped on the window, to name it to the Engine. Electron registers the real path
+   * in main and returns only the id. A plain browser gives the file's name, which only the fake Engine accepts.
    */
-  readonly droppedFilePath: (file: File) => string | undefined
+  readonly droppedFileId: (file: File) => Promise<string | undefined>
   /** Opens a web page in the user's browser. */
   readonly links: LinkOpener
   /** The system the host runs on, for fixes that differ between macOS, Windows and Linux. */

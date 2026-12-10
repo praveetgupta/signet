@@ -107,7 +107,7 @@ export const createTestServices = ({
       ),
     clipboard,
     files,
-    droppedFilePath: (file) => file.name,
+    droppedFileId: async (file) => file.name,
     links,
     system,
     appVersion,

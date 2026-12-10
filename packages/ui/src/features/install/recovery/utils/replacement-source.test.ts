@@ -17,7 +17,7 @@ describe('replacementSource', () => {
       })
     ).toEqual({
       kind: 'file',
-      path: '/Users/you/new.ipa',
+      fileId: '/Users/you/new.ipa',
       replaces: 'com.example.old',
       customize: {
         displayName: 'Mine',
@@ -39,7 +39,7 @@ describe('replacementSource', () => {
       )
     ).toEqual({
       kind: 'file',
-      path: '/Users/you/new.ipa',
+      fileId: '/Users/you/new.ipa',
       replaces: 'com.example.app',
       customize: { bundleId: 'dev.signet.custom' }
     })
@@ -54,7 +54,7 @@ describe('replacementSource', () => {
       )
     ).toEqual({
       kind: 'file',
-      path: '/Users/you/new.ipa',
+      fileId: '/Users/you/new.ipa',
       version: '2.0'
     })
   })
@@ -67,6 +67,6 @@ describe('replacementSource', () => {
         sha256: 'a'.repeat(64),
         version: '1.0'
       })
-    ).toEqual({ kind: 'file', path: '/Users/you/new.ipa' })
+    ).toEqual({ kind: 'file', fileId: '/Users/you/new.ipa' })
   })
 })

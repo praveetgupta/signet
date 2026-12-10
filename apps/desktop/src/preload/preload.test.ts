@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { forwardPorts } from '@desktop/preload/forward-port.ts'
-import { FILE_PATHS_GLOBAL } from '@desktop/shared/file-paths.ts'
+import { FILE_REFERENCES_GLOBAL } from '@desktop/shared/file-references.ts'
 import { RPC_PORT_CHANNEL } from '@desktop/shared/rpc-channel.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
 
 const electron = vi.hoisted(() => ({
-  ipcRenderer: { on: vi.fn() },
+  ipcRenderer: { on: vi.fn(), invoke: vi.fn(async () => 'file-game') },
   contextBridge: { exposeInMainWorld: vi.fn() },
   webUtils: { getPathForFile: vi.fn(() => '/Users/me/Game.ipa') }
 }))
@@ -14,6 +14,7 @@ const electron = vi.hoisted(() => ({
 vi.mock('electron', () => electron)
 
 afterEach(() => {
+  vi.clearAllMocks()
   vi.unstubAllGlobals()
   vi.resetModules()
 })
@@ -43,7 +44,7 @@ describe('forwardPorts', () => {
 })
 
 describe('the preload', () => {
-  it('listens only for the rpc and update ports, and gives the page one function: the path of a dropped file', async () => {
+  it('listens only for the rpc and update ports, and gives the page one function: the id of a dropped file', async () => {
     vi.stubGlobal('postMessage', vi.fn())
     await import('@desktop/preload/index.ts')
 
@@ -54,12 +55,36 @@ describe('the preload', () => {
     const [key, api] = electron.contextBridge.exposeInMainWorld.mock
       .calls[0] as unknown as [
       string,
-      Record<string, (file: unknown) => string>
+      Record<string, (file: unknown) => Promise<string>>
     ]
-    expect(key).toBe(FILE_PATHS_GLOBAL)
-    expect(Object.keys(api)).toEqual(['pathOf'])
+    expect(key).toBe(FILE_REFERENCES_GLOBAL)
+    expect(Object.keys(api)).toEqual(['fileIdOf'])
     const dropped = {}
-    expect(api.pathOf?.(dropped)).toBe('/Users/me/Game.ipa')
+    await expect(api.fileIdOf?.(dropped)).resolves.toBe('file-game')
     expect(electron.webUtils.getPathForFile).toHaveBeenCalledWith(dropped)
+    expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
+      'signet:register-ipa-file',
+      '/Users/me/Game.ipa'
+    )
+  })
+  it('does not register a dropped file that is not an .ipa', async () => {
+    vi.stubGlobal('postMessage', vi.fn())
+    electron.webUtils.getPathForFile.mockReturnValueOnce('/Users/me/secret.zip')
+    await import('@desktop/preload/expose-file-references.ts').then(
+      ({ exposeFileReferences }) =>
+        exposeFileReferences({
+          contextBridge: electron.contextBridge,
+          ipcRenderer: electron.ipcRenderer,
+          webUtils: electron.webUtils
+        })
+    )
+    const [, api] = electron.contextBridge.exposeInMainWorld.mock
+      .calls[0] as unknown as [
+      string,
+      Record<string, (file: unknown) => Promise<string>>
+    ]
+
+    await expect(api.fileIdOf?.({})).resolves.toBe('')
+    expect(electron.ipcRenderer.invoke).not.toHaveBeenCalled()
   })
 })

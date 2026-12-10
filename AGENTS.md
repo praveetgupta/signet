@@ -58,13 +58,13 @@ signet/
 | `catalog/sources.json` | What can be installed and where releases come from (fetched by the app from `main`) |
 | `packages/catalog/src/index.ts` | Public catalog API (`createCatalog`: manifest, release resolution with mirrors, verified downloads) |
 | `packages/rpc/src/index.ts` | Public RPC API (`createRpcServer`, `createEngineClient`, `EngineClient`, `Transport`, in-memory transport; the update channel: `serveUpdates`, `createUpdateClient`, `UpdateSource`) |
-| `apps/desktop/src/main/rpc/` | Electron `MessagePortMain` transport and the IPA resolver (file paths; direct URLs use the download adapter inside install runs) |
+| `apps/desktop/src/main/rpc/` | Electron `MessagePortMain` transport and the IPA resolver (opaque host-issued file ids; direct URLs use the download adapter inside install runs) |
 | `apps/desktop/src/main/updates/` | Updating on launch: electron-updater behind a port, the Sigstore check of every update, how this copy was installed, the update state served to the window |
 | `apps/desktop/src/main/system-trust.ts` | Adds the OS's trusted certificates to Node's default at startup (company proxies, self-hosted anisette servers) |
 | `packages/ui/src/features/whats-new/constants.ts` | Release notes for every version (English), shown in What's new and on the changelog page |
 | `apps/desktop/src/main/index.ts` | Electron main: app lifecycle, hardening, the Engine (`createDesktopEngine`, secrets via `main/secrets.ts`) and the window |
 | `apps/desktop/src/main/rpc/serve-engine.ts` | Serves the Engine to the window: a fresh `MessageChannelMain` per page load, `createRpcServer` on one end, the other posted to the page |
-| `apps/desktop/src/preload/forward-port.ts` | The preload's main job: forward the rpc and update ports to the page (`expose-file-paths.ts` adds its one function, a dropped file's path) |
+| `apps/desktop/src/preload/forward-port.ts` | The preload's main job: forward the rpc and update ports to the page (`expose-file-references.ts` adds its one function, a dropped .ipa's opaque file id) |
 | `apps/desktop/src/main/rpc/choose-ipas.ts` | The IPA file dialog behind "Choose files…" on the Preload page, in the main process |
 | `apps/desktop/src/main/rpc/choose-save-folder.ts` | The folder dialog behind Save signed .ipa instead (the RPC server keeps the path; the page gets an id) |
 | `apps/desktop/src/renderer/engine-port.ts` | Renderer: receives the ports and wraps each in a `Transport` for `createEngineClient` and `createUpdateClient` |

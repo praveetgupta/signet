@@ -8,7 +8,7 @@ import type {
 const sameAs = (item: NewPreloadItem) => {
   const { source } = item
   if (!source) return `refused:${item.label}`
-  if (source.kind === 'file') return `file:${source.path}`
+  if (source.kind === 'file') return `file:${source.fileId}`
   if (source.kind === 'url') return `url:${source.url}`
   if (source.kind === 'installed') return `installed:${source.bundleId}`
   return `catalog:${source.appId}`

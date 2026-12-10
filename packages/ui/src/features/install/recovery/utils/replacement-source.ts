@@ -12,7 +12,7 @@ export type ReplacementFacts = {
 
 /** The picked file as the failed app's source, keeping the install/update choices that belong to the app rather than the file. */
 export const replacementSource = (
-  path: string,
+  fileId: string,
   previous: AppSource,
   facts: ReplacementFacts = {}
 ): Extract<AppSource, { readonly kind: 'file' }> => {
@@ -25,7 +25,7 @@ export const replacementSource = (
 
   return {
     kind: 'file',
-    path,
+    fileId,
     ...(replaces ? { replaces } : {}),
     ...(customize ? { customize } : {}),
     ...(facts.version ? { version: facts.version } : {})

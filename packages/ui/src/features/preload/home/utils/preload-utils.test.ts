@@ -17,7 +17,7 @@ import type { InstallPlan } from '@ui/services/engine/types.ts'
 const item = {
   id: 'app-1',
   label: 'Game.ipa',
-  source: { kind: 'file' as const, path: '/a/Game.ipa' }
+  source: { kind: 'file' as const, fileId: '/a/Game.ipa' }
 }
 
 const plan = (overrides: Record<string, unknown> = {}) =>
@@ -162,7 +162,7 @@ describe('links and files', () => {
 
   it('turns away a dropped file that is not an .ipa or has no path', () => {
     expect(itemFromFile({ name: 'a.IPA', size: 1 }, '/x/a.IPA').source).toEqual(
-      { kind: 'file', path: '/x/a.IPA' }
+      { kind: 'file', fileId: '/x/a.IPA' }
     )
     expect(
       itemFromFile({ name: 'notes.txt', size: 1 }, '/x/notes.txt').refused

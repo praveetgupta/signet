@@ -1,8 +1,9 @@
 // The file dialog behind "Choose files…" on the Preload page. It runs here, in the main process: the window is
-// sandboxed and never sees the file system, it only gets the paths the user picked.
+// sandboxed and never sees the file system, it only gets file ids for the paths the user picked.
 import { stat } from 'node:fs/promises'
 import { basename } from 'node:path'
 
+import type { IpaFileRegistry } from '@desktop/main/rpc/ipa-file-registry.ts'
 import type { ChooseIpasDeps } from '@desktop/main/rpc/types.ts'
 import type { ChooseIpas } from '@signet/rpc'
 
@@ -10,7 +11,10 @@ import type { ChooseIpas } from '@signet/rpc'
 const IPA_FILTER = { name: 'IPA', extensions: ['ipa'] }
 
 export const createIpaChooser =
-  ({ showOpenDialog }: ChooseIpasDeps): ChooseIpas =>
+  ({
+    showOpenDialog,
+    files
+  }: ChooseIpasDeps & { files: IpaFileRegistry }): ChooseIpas =>
   async (options) => {
     const { canceled, filePaths } = await showOpenDialog({
       properties:
@@ -21,11 +25,18 @@ export const createIpaChooser =
       ...(options?.title ? { title: options.title } : {})
     })
     if (canceled) return []
-    return Promise.all(
-      filePaths.map(async (path) => ({
-        path,
-        name: basename(path),
-        size: (await stat(path)).size
-      }))
-    )
+    return (
+      await Promise.all(
+        filePaths.map(async (path) => {
+          const id = files.register(path)
+          if (!id) return undefined
+
+          return {
+            id,
+            name: basename(path),
+            size: (await stat(path)).size
+          }
+        })
+      )
+    ).filter((file) => file !== undefined)
   }

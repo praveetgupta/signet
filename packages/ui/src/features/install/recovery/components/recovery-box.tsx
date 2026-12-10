@@ -74,7 +74,7 @@ export const RecoveryBox = ({ run, failure, target }: RecoveryBoxProps) => {
         if (!picked || !current) return
         const sourceVersion =
           'version' in current.source ? current.source.version : undefined
-        const source = replacementSource(picked.path, current.source, {
+        const source = replacementSource(picked.id, current.source, {
           replaces: current.replaces,
           customize: current.customize,
           ...(forImport ? { version: sourceVersion ?? current.version } : {})

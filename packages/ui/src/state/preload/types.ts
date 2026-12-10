@@ -3,7 +3,7 @@ import type {
   InstallCustomization
 } from '@ui/services/engine/types.ts'
 
-/** Why an app was turned away before the Engine was asked: not an .ipa, or a dropped file with no path. */
+/** Why an app was turned away before the Engine was asked: not an .ipa, or a dropped file with no host file id. */
 export type PreloadRefusal = 'not-ipa' | 'unreadable'
 
 /** An app in the preload list: where it is, and what to call it until the Engine has read it. */

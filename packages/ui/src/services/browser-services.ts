@@ -21,8 +21,8 @@ export type BrowserServicesOptions = {
   /** Built by the host: over the memory transport in a browser, over the MessagePort in Electron. */
   readonly engine: (logger: UiServices['logger']) => EngineClient
   readonly appVersion: string
-  /** The Electron renderer's: the real path of a dropped file. Default: its name (for the fake Engine). */
-  readonly droppedFilePath?: (file: File) => string | undefined
+  /** The Electron renderer's: the host-issued id of a dropped file. Default: its name (for the fake Engine). */
+  readonly droppedFileId?: (file: File) => Promise<string | undefined>
   /** The Electron renderer's: the main process's updater. Default: idle, nothing to update. */
   readonly updates?: UpdateSource
 }
@@ -37,7 +37,7 @@ export const createBrowserServices = (
     logLevel,
     engine,
     appVersion,
-    droppedFilePath = (file) => file.name,
+    droppedFileId = async (file) => file.name,
     updates = createFixedUpdateSource()
   }: BrowserServicesOptions
 ): UiServices => {
@@ -62,7 +62,7 @@ export const createBrowserServices = (
     engine: client,
     clipboard: createNavigatorClipboard(host.navigator),
     files: createDownloadFileSaver({ document: host.document, URL }),
-    droppedFilePath,
+    droppedFileId,
     links: createWindowLinkOpener(host),
     system: hostSystem(host.navigator.userAgent),
     appVersion,

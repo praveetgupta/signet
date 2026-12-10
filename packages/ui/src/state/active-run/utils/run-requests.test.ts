@@ -52,7 +52,7 @@ describe('patchedRequest', () => {
   }
   const replacement = {
     kind: 'file' as const,
-    path: '/Users/you/new.ipa',
+    fileId: '/Users/you/new.ipa',
     replaces: 'com.example.old'
   }
   const request: Extract<RunRequest, { kind: 'apps' }> = {

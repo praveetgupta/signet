@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { createFileDownloadStore } from '@desktop/main/adapters/file-download-store.ts'
 import { portPair } from '@desktop/main/rpc/__tests__/port-pair.ts'
+import { createIpaFileRegistry } from '@desktop/main/rpc/ipa-file-registry.ts'
 import { messagePortTransport } from '@desktop/main/rpc/message-port-transport.ts'
 import { createIpaResolver } from '@desktop/main/rpc/resolve-ipa.ts'
 import type { Engine } from '@signet/installer'
@@ -51,45 +52,57 @@ describe('messagePortTransport', () => {
 })
 
 describe('createIpaResolver', () => {
-  it('opens a picked file, and refuses one that cannot be read', async () => {
+  it('opens a registered picked file, and refuses one that cannot be read', async () => {
     const dir = await tempDir()
     const path = join(dir, 'My App.ipa')
+    const missing = join(dir, 'missing.ipa')
     await writeFile(path, 'ipa bytes')
+    const files = createIpaFileRegistry()
+    const fileId = files.register(path) as string
+    const missingId = files.register(missing) as string
     const resolve = createIpaResolver({
+      files,
       http: { request: vi.fn() },
       store: createFileDownloadStore(dir)
     })
     const signal = new AbortController().signal
 
-    const file = await resolve({ kind: 'file', path }, signal)
+    const file = await resolve({ kind: 'file', fileId }, signal)
     expect({ name: file.name, size: file.size }).toEqual({
       name: 'My App.ipa',
       size: 9
     })
     await expect(
-      resolve({ kind: 'file', path: join(dir, 'missing.ipa') }, signal)
+      resolve({ kind: 'file', fileId: missingId }, signal)
     ).rejects.toMatchObject({
       code: ErrorCode.InvalidBundle
     })
   })
 
-  it('opens only absolute .ipa paths: the window cannot name any other file', async () => {
+  it('opens only registered .ipa files: a renderer cannot name any other file', async () => {
     const dir = await tempDir()
-    const secret = join(dir, 'secret.zip')
     const upper = join(dir, 'Upper.IPA')
-    await writeFile(secret, 'not for a device')
+    const unopened = join(dir, 'Unopened.ipa')
     await writeFile(upper, 'ipa bytes')
+    await writeFile(unopened, 'not for this renderer')
+    const files = createIpaFileRegistry()
+    const upperId = files.register(upper) as string
     const resolve = createIpaResolver({
+      files,
       http: { request: vi.fn() },
       store: createFileDownloadStore(dir)
     })
     const signal = new AbortController().signal
 
-    for (const path of [secret, 'relative/app.ipa', `${secret}.txt`])
+    for (const fileId of [
+      unopened,
+      'relative/app.ipa',
+      'ffffffff-ffff-ffff-ffff-ffffffffffff'
+    ])
       await expect(
-        resolve({ kind: 'file', path }, signal)
+        resolve({ kind: 'file', fileId }, signal)
       ).rejects.toMatchObject({ code: ErrorCode.InvalidBundle })
-    const file = await resolve({ kind: 'file', path: upper }, signal)
+    const file = await resolve({ kind: 'file', fileId: upperId }, signal)
     expect(file.name).toBe('Upper.IPA')
   })
 
@@ -102,7 +115,8 @@ describe('createIpaResolver', () => {
     }
     const resolve = createIpaResolver({
       http,
-      store: createFileDownloadStore(await tempDir())
+      store: createFileDownloadStore(await tempDir()),
+      files: createIpaFileRegistry()
     })
     const signal = new AbortController().signal
 
@@ -139,6 +153,7 @@ describe('createIpaResolver', () => {
     const temporary = createIpaResolver({
       http: temporaryHttp,
       store: createFileDownloadStore(await tempDir()),
+      files: createIpaFileRegistry(),
       sleep: async () => {}
     })
     const signal = new AbortController().signal
@@ -162,6 +177,7 @@ describe('createIpaResolver', () => {
         }
       },
       store: createFileDownloadStore(await tempDir()),
+      files: createIpaFileRegistry(),
       sleep: async () => {}
     })
     await expect(
@@ -202,6 +218,7 @@ describe('createIpaResolver', () => {
     const resolve = createIpaResolver({
       http,
       store: createFileDownloadStore(await tempDir()),
+      files: createIpaFileRegistry(),
       sleep: async () => {}
     })
 
@@ -256,7 +273,8 @@ describe('createIpaResolver', () => {
     const resolve = createIpaResolver({
       http,
       store,
-      sleep: async () => {}
+      sleep: async () => {},
+      files: createIpaFileRegistry()
     })
     const first = new AbortController()
     const cancelled = resolve({ kind: 'url', url }, first.signal)
@@ -295,7 +313,8 @@ describe('createIpaResolver', () => {
           return { status: 200, headers: {}, body: bodyOf('') }
         }
       },
-      store
+      store,
+      files: createIpaFileRegistry()
     })
 
     const file = await resolve(
@@ -334,6 +353,7 @@ describe('createIpaResolver', () => {
     const resolve = createIpaResolver({
       http,
       store: createFileDownloadStore(await tempDir()),
+      files: createIpaFileRegistry(),
       sleep: async () => {}
     })
 
@@ -363,7 +383,8 @@ describe('createIpaResolver', () => {
     const dir = await tempDir()
     const resolve = createIpaResolver({
       http,
-      store: createFileDownloadStore(dir)
+      store: createFileDownloadStore(dir),
+      files: createIpaFileRegistry()
     })
     const signal = new AbortController().signal
     const url = 'https://example.com/apps/Thing.ipa'
@@ -411,7 +432,8 @@ describe('createIpaResolver', () => {
     const dir = await tempDir()
     const resolve = createIpaResolver({
       http,
-      store: createFileDownloadStore(dir)
+      store: createFileDownloadStore(dir),
+      files: createIpaFileRegistry()
     })
     const signal = new AbortController().signal
 
@@ -449,6 +471,7 @@ describe('createIpaResolver', () => {
     const resolve = createIpaResolver({
       http,
       store: createFileDownloadStore(await tempDir()),
+      files: createIpaFileRegistry(),
       maxBytes: 5
     })
 
@@ -475,7 +498,8 @@ describe('createIpaResolver', () => {
     const resolve = createIpaResolver({
       http,
       store: createFileDownloadStore(dir),
-      maxBytes: 5
+      maxBytes: 5,
+      files: createIpaFileRegistry()
     })
 
     await expect(

@@ -21,7 +21,7 @@ import { bytesFileSource, ErrorCode, SignetError } from '@signet/kernel'
 
 const IPA_BYTES = new Uint8Array([1, 2, 3, 4])
 const ACCOUNT = { udid: 'UDID1', accountId: 'acct' }
-const FILE_APP = { kind: 'file', path: '/picked/My App.ipa' } as const
+const FILE_APP = { kind: 'file', fileId: 'file-my-app' } as const
 
 const setup = (
   chooseSaveFolder: () => Promise<string | undefined> = async () =>
@@ -612,7 +612,7 @@ describe('runs', () => {
       apps: [
         {
           kind: 'file',
-          path: '/picked/App.ipa',
+          fileId: 'file-app',
           replaces: 'com.example.app',
           version: '2.0'
         }
@@ -847,7 +847,7 @@ describe('device watch', () => {
     createRpcServer({ engine, transport: serverEnd, resolveIpa: vi.fn() })
     const peer = rawPeer(clientEnd)
     const subscribe = {
-      v: 1,
+      v: PROTOCOL_VERSION,
       type: 'subscribe',
       subscriptionId: 's1',
       topic: 'devices'
@@ -885,25 +885,25 @@ describe('invalid messages', () => {
     const peer = rawPeer(clientEnd)
 
     peer.send({
-      v: 1,
+      v: PROTOCOL_VERSION,
       id: 'a',
       type: 'query',
       call: { method: 'deleteEverything', args: [] }
     })
     peer.send({
-      v: 2,
+      v: 1,
       id: 'b',
       type: 'query',
       call: { method: 'listDevices', args: [] }
     })
     peer.send({
-      v: 1,
+      v: PROTOCOL_VERSION,
       id: 'c',
       type: 'answer',
       runId: 'no-such-run',
       answer: 'x'
     })
-    peer.send({ v: 1, type: 'query' })
+    peer.send({ v: PROTOCOL_VERSION, type: 'query' })
     peer.send('garbage')
     await peer.settle()
 
@@ -926,8 +926,8 @@ describe('invalid messages', () => {
     const devices = client.listDevices()
     await peer.settle()
     const id = peer.received[0]?.id
-    peer.send({ v: 1, type: 'response', value: [] })
-    peer.send({ v: 1, id, type: 'surprise' })
+    peer.send({ v: PROTOCOL_VERSION, type: 'response', value: [] })
+    peer.send({ v: PROTOCOL_VERSION, id, type: 'surprise' })
 
     await expect(devices).rejects.toMatchObject({
       code: ErrorCode.InvalidRpcMessage
@@ -942,7 +942,7 @@ describe('invalid messages', () => {
     const devices = client.listDevices()
     await peer.settle()
     peer.send({
-      v: 1,
+      v: PROTOCOL_VERSION,
       id: peer.received[0]?.id,
       type: 'error',
       error: { name: 'x', message: 'y', code: 'made.up' }

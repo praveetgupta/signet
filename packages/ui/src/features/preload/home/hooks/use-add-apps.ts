@@ -11,14 +11,19 @@ import type { Channel, SourceAppVersion } from '@ui/services/engine/types.ts'
 /** The four ways to add apps: dropped files, the host's file dialog, a link, and Browse apps. */
 export const useAddApps = () => {
   const engine = useEngine()
-  const { droppedFilePath, logger } = useUiServices()
+  const { droppedFileId, logger } = useUiServices()
   const { add } = usePreloadList()
   const [isChoosing, setChoosing] = useState(false)
 
   const addFiles = useCallback(
-    (files: readonly File[]) =>
-      add(files.map((file) => itemFromFile(file, droppedFilePath(file)))),
-    [add, droppedFilePath]
+    (files: readonly File[]) => {
+      void Promise.all(
+        files.map(async (file) =>
+          itemFromFile(file, await droppedFileId(file).catch(() => undefined))
+        )
+      ).then(add)
+    },
+    [add, droppedFileId]
   )
 
   const choose = () => {
@@ -27,10 +32,10 @@ export const useAddApps = () => {
       .chooseIpas()
       .then((chosen) =>
         add(
-          chosen.map(({ path, name, size }) => ({
+          chosen.map(({ id, name, size }) => ({
             label: name,
             size,
-            source: { kind: 'file' as const, path }
+            source: { kind: 'file' as const, fileId: id }
           }))
         )
       )

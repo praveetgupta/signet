@@ -31,7 +31,7 @@ describe('toAppSource', () => {
   it('keeps a replacement file’s required version on the Engine source', async () => {
     const input = {
       kind: 'file' as const,
-      path: '/Users/you/App.ipa',
+      fileId: '/Users/you/App.ipa',
       replaces: 'com.example.app',
       version: '2.0'
     }

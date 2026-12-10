@@ -8,11 +8,15 @@ import {
 import type { ExternalIpa } from '@signet/rpc'
 
 const DOWNLOAD_MS = 600
+const FAKE_MY_GAME_FILE_ID = 'fake-file-mygame'
 
 const lastSegment = (path: string) => path.split(/[\\/]/).pop() || path
 
 const nameOf = (ipa: ExternalIpa) => {
-  if (ipa.kind === 'file') return lastSegment(ipa.path)
+  if (ipa.kind === 'file')
+    return ipa.fileId === FAKE_MY_GAME_FILE_ID
+      ? 'MyGame.ipa'
+      : lastSegment(ipa.fileId)
   const linkName = lastSegment(new URL(ipa.url).pathname)
 
   return decodeUrlComponent(linkName) || linkName || 'download.ipa'
@@ -28,13 +32,13 @@ export const createFakeResolveIpa =
     return bytesFileSource(nameOf(ipa), new Uint8Array(0))
   }
 
-/** What the fake file dialog picks. */
 /** The folder the fake's dialog picks for Save signed .ipa instead. */
 export const FAKE_SAVE_FOLDER = '/Users/you/Signed apps'
 
+/** What the fake file dialog picks: an opaque file id plus only the metadata the dialog may show. */
 export const FAKE_CHOSEN_IPAS = [
   {
-    path: '/Users/you/Downloads/MyGame.ipa',
+    id: FAKE_MY_GAME_FILE_ID,
     name: 'MyGame.ipa',
     size: 48_000_000
   }
