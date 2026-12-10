@@ -9,6 +9,7 @@ import {
   localNetworkNoticeShown,
   logsShown,
   openAddAllToSideStore,
+  openCustomize,
   openPairDialog,
   openPairingFiles,
   pickPairable,
@@ -61,6 +62,11 @@ export const screens = {
   preload: async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await fillPreload()
+  },
+  'preload-customize': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await fillPreload()
+    await openCustomize()
   },
   'preload-save': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

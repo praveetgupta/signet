@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Hanya fail .ipa boleh dipasang.",
       "unreadable": "Signet tidak dapat membaca fail ini. Tambahkannya dengan Pilih fail… sebaliknya.",
-      "needsIos": "Memerlukan iOS {needs}; peranti ini mempunyai iOS {has}."
+      "needsIos": "Memerlukan iOS {needs}; peranti ini mempunyai iOS {has}.",
+      "duplicateIdentity": "Apl lain dalam senarai ini menggunakan pengecam berkas yang sama."
     },
     "summary": {
       "appIds": "{count, plural, other {# baharu}} · {left, plural, other {# lagi minggu ini}}",
@@ -1623,7 +1624,24 @@
       "open": "Buka setiap apl dari Skrin Utama."
     },
     "signAndSave": "{count, plural, other {Tandatangani dan simpan # apl}}",
-    "installAndSave": "{install} untuk dipasang · {save} untuk disimpan sebagai .ipa yang ditandatangani"
+    "installAndSave": "{install} untuk dipasang · {save} untuk disimpan sebagai .ipa yang ditandatangani",
+    "customize": {
+      "button": "Sesuaikan",
+      "title": "Sesuaikan {name}",
+      "body": "Biarkan medan kosong untuk menggunakan lalai selamat Signet. Pilihan anda ditulis ke dalam apl apabila ia ditandatangani.",
+      "nameLabel": "Nama apl",
+      "nameHint": "Ditunjukkan pada Skrin Utama.",
+      "bundleLabel": "Pengecam himpunan",
+      "bundleHint": "Pengecam lengkap, bukan akhiran.",
+      "bundlePending": "dipilih selepas apl disemak",
+      "warning": "Pengecam berkas yang berbeza memberikan pemasangan ini ID Aplnya sendiri. Ia tidak menamakan semula atau menggantikan pemasangan yang menggunakan pengecam lain.",
+      "invalidName": "Gunakan sehingga 100 aksara, tanpa pemisah baris.",
+      "invalidBundle": "Gunakan format DNS terbalik dengan huruf, nombor, sempang dan titik (contohnya, dev.example.MyApp).",
+      "duplicateBundle": "Apl lain dalam senarai ini sudah menggunakan pengecam ini.",
+      "reset": "Tetapkan semula",
+      "save": "Simpan pilihan",
+      "customized": "Disesuaikan"
+    }
   },
   "repair": {
     "title": "Baiki SideStore",

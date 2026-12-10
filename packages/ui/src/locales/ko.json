@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": ".ipa 파일만 설치할 수 있어요.",
       "unreadable": "Signet가 이 파일을 읽을 수 없어요. 대신 파일 선택…으로 추가하세요.",
-      "needsIos": "iOS {needs}이(가) 필요한데, 이 기기는 iOS {has}예요."
+      "needsIos": "iOS {needs}이(가) 필요한데, 이 기기는 iOS {has}예요.",
+      "duplicateIdentity": "이 목록의 다른 앱은 동일한 번들 식별자를 사용합니다."
     },
     "summary": {
       "appIds": "{count, plural, other {새로 #개}} · {left, plural, other {이번 주 #개 남음}}",
@@ -1623,7 +1624,24 @@
       "open": "홈 화면에서 각 앱을 여세요."
     },
     "signAndSave": "{count, plural, other {앱 #개 서명 후 저장}}",
-    "installAndSave": "{install}을(를) 설치 · {save}을(를) 서명된 .ipa로 저장"
+    "installAndSave": "{install}을(를) 설치 · {save}을(를) 서명된 .ipa로 저장",
+    "customize": {
+      "button": "사용자 정의",
+      "title": "{name} 사용자 정의",
+      "body": "Signet의 안전한 기본값을 사용하려면 필드를 비워 두세요. 귀하의 선택 사항은 서명 시 앱에 기록됩니다.",
+      "nameLabel": "앱 이름",
+      "nameHint": "홈 화면에 표시됩니다.",
+      "bundleLabel": "번들 식별자",
+      "bundleHint": "접미사가 아닌 완전한 식별자입니다.",
+      "bundlePending": "앱을 확인한 후 선택됨",
+      "warning": "다른 번들 식별자는 이 설치에 자체 앱 ID를 제공합니다. 다른 식별자를 사용한 설치의 이름을 바꾸거나 대체하지 않습니다.",
+      "invalidName": "줄 바꿈 없이 최대 100자를 사용하세요.",
+      "invalidBundle": "문자, 숫자, 하이픈, 점이 포함된 역방향 DNS 형식을 사용합니다(예: dev.example.MyApp).",
+      "duplicateBundle": "이 목록의 다른 앱은 이미 이 식별자를 사용하고 있습니다.",
+      "reset": "다시 놓기",
+      "save": "저장 옵션",
+      "customized": "맞춤형"
+    }
   },
   "repair": {
     "title": "SideStore 복구",

@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Mogu se instalirati samo .ipa datoteke.",
       "unreadable": "Signet ne može pročitati ovu datoteku. Umjesto toga dodaj je pomoću Odaberi datoteke…",
-      "needsIos": "Zahtijeva iOS {needs}; ovaj uređaj ima iOS {has}."
+      "needsIos": "Zahtijeva iOS {needs}; ovaj uređaj ima iOS {has}.",
+      "duplicateIdentity": "Druga aplikacija na ovom popisu koristi isti identifikator paketa."
     },
     "summary": {
       "appIds": "{count, plural, one {# novi} few {# nova} other {# novih}} · {left, plural, one {# preostao ovaj tjedan} few {# preostala ovaj tjedan} other {# preostalih ovaj tjedan}}",
@@ -1623,7 +1624,24 @@
       "open": "Otvori svaku aplikaciju s početnog zaslona."
     },
     "signAndSave": "{count, plural, one {Potpiši i spremi # aplikaciju} few {Potpiši i spremi # aplikacije} other {Potpiši i spremi # aplikacija}}",
-    "installAndSave": "{install} za instalaciju · {save} za spremanje kao potpisani .ipa"
+    "installAndSave": "{install} za instalaciju · {save} za spremanje kao potpisani .ipa",
+    "customize": {
+      "button": "Prilagodite",
+      "title": "Prilagodite {name}",
+      "body": "Ostavite polje prazno za korištenje sigurne zadane postavke Signeta. Vaši izbori upisuju se u aplikaciju kada se potpiše.",
+      "nameLabel": "Naziv aplikacije",
+      "nameHint": "Prikazuje se na početnom zaslonu.",
+      "bundleLabel": "Identifikator paketa",
+      "bundleHint": "Potpuni identifikator, a ne sufiks.",
+      "bundlePending": "odabrano nakon provjere aplikacije",
+      "warning": "Drugi identifikator paketa ovoj instalaciji daje vlastite ID-ove aplikacija. Ne preimenuje niti zamjenjuje instalaciju koja je koristila drugi identifikator.",
+      "invalidName": "Koristite do 100 znakova, bez prijeloma redaka.",
+      "invalidBundle": "Koristite obrnuti DNS format sa slovima, brojevima, crticama i točkama (na primjer, dev.example.MyApp).",
+      "duplicateBundle": "Druga aplikacija na ovom popisu već koristi ovaj identifikator.",
+      "reset": "Resetiraj",
+      "save": "Mogućnosti spremanja",
+      "customized": "Prilagođeno"
+    }
   },
   "repair": {
     "title": "Popravi SideStore",

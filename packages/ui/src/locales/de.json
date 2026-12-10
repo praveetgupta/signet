@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Nur .ipa-Dateien können installiert werden.",
       "unreadable": "Signet kann diese Datei nicht lesen. Füge sie stattdessen mit „Dateien auswählen…“ hinzu.",
-      "needsIos": "Benötigt iOS {needs}; dieses Gerät hat iOS {has}."
+      "needsIos": "Benötigt iOS {needs}; dieses Gerät hat iOS {has}.",
+      "duplicateIdentity": "Eine andere App in dieser Liste verwendet dieselbe Bundle-ID."
     },
     "summary": {
       "appIds": "{count, plural, one {# neu} other {# neu}} · {left, plural, one {diese Woche noch # frei} other {diese Woche noch # frei}}",
@@ -1623,7 +1624,24 @@
       "open": "Öffne jede App über den Home-Bildschirm."
     },
     "signAndSave": "{count, plural, one {# App signieren und sichern} other {# Apps signieren und sichern}}",
-    "installAndSave": "{install} zum Installieren · {save} als signierte .ipa"
+    "installAndSave": "{install} zum Installieren · {save} als signierte .ipa",
+    "customize": {
+      "button": "Anpassen",
+      "title": "Passen Sie {name} an",
+      "body": "Lassen Sie ein Feld leer, um die sichere Standardeinstellung von Signet zu verwenden. Ihre Auswahl wird beim Signieren in die App geschrieben.",
+      "nameLabel": "App-Name",
+      "nameHint": "Wird auf dem Startbildschirm angezeigt.",
+      "bundleLabel": "Bundle-ID",
+      "bundleHint": "Der vollständige Bezeichner, kein Suffix.",
+      "bundlePending": "ausgewählt, nachdem die App überprüft wurde",
+      "warning": "Eine andere Bundle-ID verleiht dieser Installation eigene App-IDs. Eine Installation, die eine andere Kennung verwendet hat, wird nicht umbenannt oder ersetzt.",
+      "invalidName": "Verwenden Sie bis zu 100 Zeichen ohne Zeilenumbrüche.",
+      "invalidBundle": "Verwenden Sie das Reverse-DNS-Format mit Buchstaben, Zahlen, Bindestrichen und Punkten (z. B. dev.example.MyApp).",
+      "duplicateBundle": "Eine andere App in dieser Liste verwendet diese Kennung bereits.",
+      "reset": "Zurücksetzen",
+      "save": "Optionen speichern",
+      "customized": "Maßgeschneidert"
+    }
   },
   "repair": {
     "title": "SideStore reparieren",

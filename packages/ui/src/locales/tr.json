@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Yalnızca .ipa dosyaları yüklenebilir.",
       "unreadable": "Signet bu dosyayı okuyamıyor. Bunun yerine Dosya seç… ile ekleyin.",
-      "needsIos": "iOS {needs} gerekiyor; bu cihazda iOS {has} var."
+      "needsIos": "iOS {needs} gerekiyor; bu cihazda iOS {has} var.",
+      "duplicateIdentity": "Bu listedeki başka bir uygulama aynı paket tanımlayıcısını kullanıyor."
     },
     "summary": {
       "appIds": "{count, plural, one {# yeni} other {# yeni}} · {left, plural, one {bu hafta # kaldı} other {bu hafta # kaldı}}",
@@ -1623,7 +1624,24 @@
       "open": "Her uygulamayı Ana Ekran’dan açın."
     },
     "signAndSave": "{count, plural, one {# uygulamayı imzala ve kaydet} other {# uygulamayı imzala ve kaydet}}",
-    "installAndSave": "{install} yüklenecek · {save} imzalı .ipa olarak kaydedilecek"
+    "installAndSave": "{install} yüklenecek · {save} imzalı .ipa olarak kaydedilecek",
+    "customize": {
+      "button": "Özelleştirmek",
+      "title": "{name}'ı özelleştir",
+      "body": "Signet'in güvenli varsayılanını kullanmak için bir alanı boş bırakın. Seçimleriniz imzalandığında uygulamaya yazılır.",
+      "nameLabel": "Uygulama adı",
+      "nameHint": "Ana Ekranda gösterilir.",
+      "bundleLabel": "Paket tanımlayıcı",
+      "bundleHint": "Tam tanımlayıcı, bir sonek değil.",
+      "bundlePending": "uygulama kontrol edildikten sonra seçilir",
+      "warning": "Farklı bir paket tanımlayıcısı bu kuruluma kendi Uygulama Kimliklerini verir. Başka bir tanımlayıcı kullanan bir kurulumu yeniden adlandırmaz veya değiştirmez.",
+      "invalidName": "Satır sonu olmadan en fazla 100 karakter kullanın.",
+      "invalidBundle": "Harfler, sayılar, kısa çizgiler ve noktalarla ters DNS biçimini kullanın (örneğin, dev.example.MyApp).",
+      "duplicateBundle": "Bu listedeki başka bir uygulama zaten bu tanımlayıcıyı kullanıyor.",
+      "reset": "Sıfırla",
+      "save": "Seçenekleri kaydet",
+      "customized": "Özelleştirilmiş"
+    }
   },
   "repair": {
     "title": "SideStore’u onar",

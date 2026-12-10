@@ -320,10 +320,13 @@ export const createFakeEngine = ({
     planInstall: async (input) => {
       const team = teamOf(world, input)
 
+      const source = input.source as FakeAppSource
+
       return fakePlanFor(
-        fakeAppFor(input.source as FakeAppSource),
+        fakeAppFor(source),
         team,
-        fakeIphoneCheck.info.productVersion
+        fakeIphoneCheck.info.productVersion,
+        source.kind === 'installed' ? undefined : source.customize
       ) as unknown as InstallPlan
     },
     installSideStore: (input, options) =>

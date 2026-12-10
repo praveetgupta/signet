@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Bare .ipa-filer kan installeres.",
       "unreadable": "Signet kan ikke lese denne filen. Legg den til med Velg filer… i stedet.",
-      "needsIos": "Krever iOS {needs}; denne enheten har iOS {has}."
+      "needsIos": "Krever iOS {needs}; denne enheten har iOS {has}.",
+      "duplicateIdentity": "En annen app i denne listen bruker den samme pakkeidentifikatoren."
     },
     "summary": {
       "appIds": "{count, plural, one {# ny} other {# nye}} · {left, plural, one {# igjen denne uken} other {# igjen denne uken}}",
@@ -1623,7 +1624,24 @@
       "open": "Åpne hver app fra Hjem-skjermen."
     },
     "signAndSave": "{count, plural, one {Signer og lagre # app} other {Signer og lagre # apper}}",
-    "installAndSave": "{install} som skal installeres · {save} som skal lagres som signert .ipa"
+    "installAndSave": "{install} som skal installeres · {save} som skal lagres som signert .ipa",
+    "customize": {
+      "button": "Tilpass",
+      "title": "Tilpass {name}",
+      "body": "La et felt stå tomt for å bruke Signets sikre standard. Valgene dine skrives inn i appen når den er signert.",
+      "nameLabel": "Appnavn",
+      "nameHint": "Vises på startskjermen.",
+      "bundleLabel": "Buntidentifikator",
+      "bundleHint": "Den fullstendige identifikatoren, ikke et suffiks.",
+      "bundlePending": "valgt etter at appen er sjekket",
+      "warning": "En annen pakkeidentifikator gir denne installasjonen sine egne app-ID-er. Den gir ikke nytt navn eller erstatter en installasjon som brukte en annen identifikator.",
+      "invalidName": "Bruk opptil 100 tegn, uten linjeskift.",
+      "invalidBundle": "Bruk omvendt DNS-format med bokstaver, tall, bindestreker og prikker (for eksempel dev.example.MyApp).",
+      "duplicateBundle": "En annen app på denne listen bruker allerede denne identifikatoren.",
+      "reset": "Tilbakestill",
+      "save": "Lagre alternativer",
+      "customized": "Tilpasset"
+    }
   },
   "repair": {
     "title": "Reparer SideStore",

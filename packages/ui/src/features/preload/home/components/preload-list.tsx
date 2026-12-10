@@ -2,15 +2,22 @@ import { useTranslation } from 'react-i18next'
 
 import { PreloadRow } from '@ui/features/preload/home/components/preload-row.tsx'
 import type { PreloadRow as Row } from '@ui/features/preload/home/types.ts'
+import type { InstallCustomization } from '@ui/services/engine/types.ts'
 
 type PreloadListProps = {
   rows: readonly Row[]
   onRemove: (id: string) => void
   onSave: (id: string, save: boolean) => void
+  onCustomize: (id: string, customize: InstallCustomization | undefined) => void
 }
 
 /** The apps to install, in the order they were added. */
-export const PreloadList = ({ rows, onRemove, onSave }: PreloadListProps) => {
+export const PreloadList = ({
+  rows,
+  onRemove,
+  onSave,
+  onCustomize
+}: PreloadListProps) => {
   const { t } = useTranslation()
 
   return (
@@ -36,8 +43,10 @@ export const PreloadList = ({ rows, onRemove, onSave }: PreloadListProps) => {
             <PreloadRow
               key={row.item.id}
               row={row}
+              rows={rows}
               onRemove={onRemove}
               onSave={onSave}
+              onCustomize={onCustomize}
             />
           ))}
         </ul>

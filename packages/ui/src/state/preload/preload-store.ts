@@ -49,6 +49,22 @@ export const createPreloadStore = (): PreloadStore => {
     remove: (id) => set(items.filter((item) => item.id !== id)),
     setSave: (id, save) =>
       set(items.map((item) => (item.id === id ? { ...item, save } : item))),
+    setCustomize: (id, customize) =>
+      set(
+        items.map((item) => {
+          if (
+            item.id !== id ||
+            !item.source ||
+            item.source.kind === 'installed'
+          )
+            return item
+          const source = { ...item.source }
+          if (customize) source.customize = customize
+          else delete source.customize
+
+          return { ...item, source }
+        })
+      ),
     clear: () => set([])
   }
 }

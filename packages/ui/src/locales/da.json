@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Kun .ipa-filer kan installeres.",
       "unreadable": "Signet kan ikke læse denne fil. Tilføj den i stedet med Vælg filer….",
-      "needsIos": "Kræver iOS {needs}; denne enhed har iOS {has}."
+      "needsIos": "Kræver iOS {needs}; denne enhed har iOS {has}.",
+      "duplicateIdentity": "En anden app på denne liste bruger den samme bundle-id."
     },
     "summary": {
       "appIds": "{count, plural, one {# ny} other {# nye}} · {left, plural, one {# tilbage denne uge} other {# tilbage denne uge}}",
@@ -1623,7 +1624,24 @@
       "open": "Åbn hver app fra hjemmeskærmen."
     },
     "signAndSave": "{count, plural, one {Signer og gem # app} other {Signer og gem # apps}}",
-    "installAndSave": "{install} til installation · {save} til at gemme som signeret .ipa"
+    "installAndSave": "{install} til installation · {save} til at gemme som signeret .ipa",
+    "customize": {
+      "button": "Tilpas",
+      "title": "Tilpas {name}",
+      "body": "Efterlad et felt tomt for at bruge Signets sikre standard. Dine valg skrives ind i appen, når den er underskrevet.",
+      "nameLabel": "App navn",
+      "nameHint": "Vises på startskærmen.",
+      "bundleLabel": "Bundle-id",
+      "bundleHint": "Den komplette identifikator, ikke et suffiks.",
+      "bundlePending": "valgt efter appen er kontrolleret",
+      "warning": "En anden bundle-id giver denne installation sine egne app-id'er. Den omdøber eller erstatter ikke en installation, der brugte en anden identifikator.",
+      "invalidName": "Brug op til 100 tegn uden linjeskift.",
+      "invalidBundle": "Brug omvendt DNS-format med bogstaver, tal, bindestreger og prikker (f.eks. dev.example.MyApp).",
+      "duplicateBundle": "En anden app på denne liste bruger allerede denne identifikator.",
+      "reset": "Nulstil",
+      "save": "Gem muligheder",
+      "customized": "Tilpasset"
+    }
   },
   "repair": {
     "title": "Reparer SideStore",

@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Só arquivos .ipa podem ser instalados.",
       "unreadable": "O Signet não consegue ler este arquivo. Adicione-o com Escolher arquivos….",
-      "needsIos": "Requer iOS {needs}; este dispositivo tem iOS {has}."
+      "needsIos": "Requer iOS {needs}; este dispositivo tem iOS {has}.",
+      "duplicateIdentity": "Outro aplicativo nesta lista usa o mesmo identificador de pacote."
     },
     "summary": {
       "appIds": "{count, plural, one {# novo} other {# novos}} · {left, plural, one {# restante esta semana} other {# restantes esta semana}}",
@@ -1623,7 +1624,24 @@
       "open": "Abra cada app pela Tela de Início."
     },
     "signAndSave": "{count, plural, one {Assinar e salvar # app} other {Assinar e salvar # apps}}",
-    "installAndSave": "{install} para instalar · {save} para salvar como .ipa assinado"
+    "installAndSave": "{install} para instalar · {save} para salvar como .ipa assinado",
+    "customize": {
+      "button": "Personalizar",
+      "title": "Personalizar {name}",
+      "body": "Deixe um campo vazio para usar o padrão seguro do Signet. Suas escolhas são gravadas no aplicativo quando ele é assinado.",
+      "nameLabel": "Nome do aplicativo",
+      "nameHint": "Exibido na tela inicial.",
+      "bundleLabel": "Identificador do pacote",
+      "bundleHint": "O identificador completo, não um sufixo.",
+      "bundlePending": "escolhido após o aplicativo ser verificado",
+      "warning": "Um identificador de pacote configurável diferente fornece a esta instalação seus próprios IDs de aplicativo. Ele não renomeia nem substitui uma instalação que usou outro identificador.",
+      "invalidName": "Use até 100 caracteres, sem quebras de linha.",
+      "invalidBundle": "Use o formato DNS reverso com letras, números, hífens e pontos (por exemplo, dev.example.MyApp).",
+      "duplicateBundle": "Outro aplicativo desta lista já usa esse identificador.",
+      "reset": "Reiniciar",
+      "save": "Salvar opções",
+      "customized": "Personalizado"
+    }
   },
   "repair": {
     "title": "Reparar o SideStore",

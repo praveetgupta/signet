@@ -5,6 +5,7 @@ import { InstallChips } from '@ui/features/preload/home/components/install-chips
 import { RowChip } from '@ui/features/preload/home/components/row-chip.tsx'
 import { pairingCatalogApps } from '@ui/features/preload/home/constants.ts'
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
+import { customizationOf } from '@ui/features/preload/home/utils/customization.ts'
 
 type RowChipsProps = { row: PreloadRow }
 
@@ -15,25 +16,38 @@ type RowChipsProps = { row: PreloadRow }
 export const RowChips = ({ row }: RowChipsProps) => {
   const { t } = useTranslation()
   const { status, plan, item } = row
-  if (status === 'waiting') return <RowChip>{t('preload.row.waiting')}</RowChip>
+  const customized = customizationOf(item.source) ? (
+    <RowChip tone="accent">{t('preload.customize.customized')}</RowChip>
+  ) : null
+  if (status === 'waiting')
+    return (
+      <>
+        {customized}
+        <RowChip>{t('preload.row.waiting')}</RowChip>
+      </>
+    )
   if (status === 'checking' || status === 'downloading')
     return (
-      <RowChip>
-        <Spinner size="sm" />
-        {t(
-          status === 'downloading'
-            ? 'preload.row.downloading'
-            : 'preload.row.checking'
-        )}
-      </RowChip>
+      <>
+        {customized}
+        <RowChip>
+          <Spinner size="sm" />
+          {t(
+            status === 'downloading'
+              ? 'preload.row.downloading'
+              : 'preload.row.checking'
+          )}
+        </RowChip>
+      </>
     )
-  if (status !== 'ready' || !plan) return null
+  if (status !== 'ready' || !plan) return customized
   const appIds = plan.appIds.create.length + plan.appIds.reuse.length
   const isPairingApp =
     item.source?.kind === 'catalog' && pairingCatalogApps.has(item.source.appId)
 
   return (
     <>
+      {customized}
       {item.source?.kind === 'url' && item.source.sha256 ? (
         <RowChip tone="accent">{t('preload.row.checksumVerified')}</RowChip>
       ) : null}

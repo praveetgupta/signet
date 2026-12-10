@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Seuls les fichiers .ipa peuvent être installés.",
       "unreadable": "Signet ne peut pas lire ce fichier. Ajoute-le plutôt avec Choisir des fichiers….",
-      "needsIos": "Nécessite iOS {needs} ; cet appareil a iOS {has}."
+      "needsIos": "Nécessite iOS {needs} ; cet appareil a iOS {has}.",
+      "duplicateIdentity": "Une autre application de cette liste utilise le même identifiant de bundle."
     },
     "summary": {
       "appIds": "{count, plural, one {# nouveau} other {# nouveaux}} · {left, plural, one {# restant cette semaine} other {# restants cette semaine}}",
@@ -1623,7 +1624,24 @@
       "open": "Ouvre chaque app depuis l’écran d’accueil."
     },
     "signAndSave": "{count, plural, one {Signer et enregistrer # app} other {Signer et enregistrer # apps}}",
-    "installAndSave": "{install} à installer · {save} à enregistrer en .ipa signé"
+    "installAndSave": "{install} à installer · {save} à enregistrer en .ipa signé",
+    "customize": {
+      "button": "Personnaliser",
+      "title": "Personnaliser {name}",
+      "body": "Laissez un champ vide pour utiliser la valeur par défaut sécurisée de Signet. Vos choix sont écrits dans l'application lors de sa signature.",
+      "nameLabel": "Nom de l'application",
+      "nameHint": "Affiché sur l’écran d’accueil.",
+      "bundleLabel": "Identifiant du lot",
+      "bundleHint": "L'identifiant complet, pas un suffixe.",
+      "bundlePending": "choisi après la vérification de l'application",
+      "warning": "Un identifiant de bundle différent donne à cette installation ses propres identifiants d'application. Il ne renomme ni ne remplace une installation qui utilisait un autre identifiant.",
+      "invalidName": "Utilisez jusqu'à 100 caractères, sans sauts de ligne.",
+      "invalidBundle": "Utilisez le format DNS inversé avec des lettres, des chiffres, des traits d'union et des points (par exemple, dev.example.MyApp).",
+      "duplicateBundle": "Une autre application de cette liste utilise déjà cet identifiant.",
+      "reset": "Réinitialiser",
+      "save": "Enregistrer les options",
+      "customized": "Personnalisé"
+    }
   },
   "repair": {
     "title": "Réparer SideStore",

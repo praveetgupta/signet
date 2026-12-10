@@ -1,6 +1,7 @@
 import { skipToken, useQueries } from '@tanstack/react-query'
 
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
+import { customizationOf } from '@ui/features/preload/home/utils/customization.ts'
 import { rowOf } from '@ui/features/preload/home/utils/row-of.ts'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useEngine } from '@ui/hooks/use-engine.ts'
@@ -31,7 +32,7 @@ export const usePreloadRows = (
     })
   })
 
-  return items.map((item, index) => {
+  const rows = items.map((item, index) => {
     const plan = plans[index]
 
     return rowOf(
@@ -43,5 +44,31 @@ export const usePreloadRows = (
       },
       target !== undefined
     )
+  })
+  const finalIds = rows.map((row) =>
+    row.status === 'ready'
+      ? (customizationOf(row.item.source)?.bundleId ??
+        row.plan?.identity.newMainBundleId)
+      : undefined
+  )
+  const duplicated = new Set(
+    finalIds.filter(
+      (bundleId, index) =>
+        bundleId !== undefined && finalIds.indexOf(bundleId) !== index
+    )
+  )
+
+  return rows.map((row, index) => {
+    const bundleId = finalIds[index]
+    if (!bundleId || !duplicated.has(bundleId)) return row
+
+    return {
+      ...row,
+      status: 'problem',
+      problem: {
+        kind: 'message',
+        key: 'preload.problem.duplicateIdentity'
+      }
+    }
   })
 }

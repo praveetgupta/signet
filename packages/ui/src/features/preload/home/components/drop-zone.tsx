@@ -20,9 +20,9 @@ export const DropZone = ({
 
   return (
     <div
-      className={`flex flex-col items-center gap-3 rounded-xl border border-dashed px-4 py-3 text-center transition-colors sm:flex-row sm:justify-between sm:text-left ${isOver ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
+      className={`flex flex-col items-center gap-3 rounded-xl border border-dashed px-4 py-3 text-center transition-colors lg:flex-row lg:justify-between lg:text-left ${isOver ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
     >
-      <div className="flex min-w-0 items-center justify-center gap-2 sm:justify-start">
+      <div className="flex min-w-0 items-center justify-center gap-2 lg:justify-start">
         <Upload aria-hidden="true" className="size-5 shrink-0 text-muted" />
         <p className="min-w-0 font-semibold">{t('preload.add.drop')}</p>
       </div>

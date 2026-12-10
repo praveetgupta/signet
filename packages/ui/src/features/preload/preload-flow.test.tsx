@@ -91,6 +91,200 @@ describe('the Preload page', () => {
     )
   }, 20_000)
 
+  it('validates, keeps and resets a custom app name and bundle identity', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+
+    const openOptions = async (name: string) => {
+      const item = await row(name)
+      await user.click(
+        within(item).getByRole('button', {
+          name: t('preload.customize.title', { name })
+        })
+      )
+      return screen.findByRole('dialog')
+    }
+    let dialog = await openOptions('Feather')
+    const nameField = within(dialog).getByLabelText(
+      t('preload.customize.nameLabel')
+    ) as HTMLInputElement
+    const bundleField = within(dialog).getByLabelText(
+      t('preload.customize.bundleLabel')
+    ) as HTMLInputElement
+    expect(nameField.placeholder).toBe('Feather')
+    expect(bundleField.placeholder).toBe('com.example.feather.A1B2C3D4E5')
+
+    await user.type(nameField, 'Feather Plus')
+    await user.type(bundleField, 'not-a-bundle')
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    expect(
+      await within(dialog).findByText(t('preload.customize.invalidBundle'))
+    ).toBeDefined()
+
+    await user.clear(bundleField)
+    await user.type(bundleField, 'dev.signet.featherplus')
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    const customized = await row('Feather Plus')
+    expect(customized.textContent).toContain(t('preload.customize.customized'))
+
+    dialog = await openOptions('Feather Plus')
+    expect(
+      (
+        within(dialog).getByLabelText(
+          t('preload.customize.nameLabel')
+        ) as HTMLInputElement
+      ).value
+    ).toBe('Feather Plus')
+    expect(
+      (
+        within(dialog).getByLabelText(
+          t('preload.customize.bundleLabel')
+        ) as HTMLInputElement
+      ).value
+    ).toBe('dev.signet.featherplus')
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.reset')
+      })
+    )
+    expect(
+      (
+        within(dialog).getByLabelText(
+          t('preload.customize.nameLabel')
+        ) as HTMLInputElement
+      ).value
+    ).toBe('')
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    const restored = await row('Feather')
+    expect(restored.textContent).not.toContain(
+      t('preload.customize.customized')
+    )
+
+    dialog = await openOptions('Feather')
+    await user.type(
+      within(dialog).getByLabelText(t('preload.customize.nameLabel')),
+      'Feather Plus'
+    )
+    await user.type(
+      within(dialog).getByLabelText(t('preload.customize.bundleLabel')),
+      'dev.signet.featherplus'
+    )
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    await row('Feather Plus')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+    await user.click(installButton())
+    expect(
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: t('preload.run.title.completed', {
+            count: 1,
+            app: 'Feather Plus'
+          })
+        },
+        { timeout: 10_000 }
+      )
+    ).toBeDefined()
+  }, 20_000)
+
+  it('refuses a bundle identifier another app in the list already uses', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Feather')
+    await addFromCatalog(user, 'Delta')
+    await row('Delta')
+
+    const openOptions = async (name: string) => {
+      await user.click(
+        within(await row(name)).getByRole('button', {
+          name: t('preload.customize.title', { name })
+        })
+      )
+      return screen.findByRole('dialog')
+    }
+    const saveOptions = async (dialog: HTMLElement) =>
+      user.click(
+        within(dialog).getByRole('button', {
+          name: t('preload.customize.save')
+        })
+      )
+    let dialog = await openOptions('Feather')
+    await user.type(
+      within(dialog).getByLabelText(t('preload.customize.bundleLabel')),
+      'dev.signet.sharedcopy'
+    )
+    await saveOptions(dialog)
+    await waitFor(() =>
+      expect(within(document.body).queryByRole('dialog')).toBeNull()
+    )
+
+    dialog = await openOptions('Delta')
+    await user.type(
+      within(dialog).getByLabelText(t('preload.customize.bundleLabel')),
+      'dev.signet.sharedcopy'
+    )
+    await saveOptions(dialog)
+    expect(
+      await within(dialog).findByText(t('preload.customize.duplicateBundle'))
+    ).toBeDefined()
+  }, 20_000)
+
+  it('blocks Install when a later row creates duplicate final bundle identities', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Delta')
+    await row('Delta')
+
+    await user.click(
+      within(await row('Delta')).getByRole('button', {
+        name: t('preload.customize.title', { name: 'Delta' })
+      })
+    )
+    const dialog = await screen.findByRole('dialog')
+    await user.type(
+      within(dialog).getByLabelText(t('preload.customize.bundleLabel')),
+      'com.example.ppsspp.A1B2C3D4E5'
+    )
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+    await addFromCatalog(user, 'PPSSPP')
+    const ppsspp = await row('PPSSPP')
+    await waitFor(() => {
+      expect(ppsspp.textContent).toContain(
+        t('preload.problem.duplicateIdentity')
+      )
+    })
+    const delta = await row('Delta')
+    expect(delta.textContent).toContain(t('preload.problem.duplicateIdentity'))
+    expect(installButton().hasAttribute('disabled')).toBe(true)
+  }, 20_000)
+
   it('validates and accepts an optional SHA-256 for a direct link', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

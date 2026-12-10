@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Nainstalovat lze jen soubory .ipa.",
       "unreadable": "Signet tento soubor nemůže přečíst. Přidej ho místo toho přes Vybrat soubory….",
-      "needsIos": "Vyžaduje iOS {needs}; toto zařízení má iOS {has}."
+      "needsIos": "Vyžaduje iOS {needs}; toto zařízení má iOS {has}.",
+      "duplicateIdentity": "Další aplikace v tomto seznamu používá stejný identifikátor balíčku."
     },
     "summary": {
       "appIds": "{count, plural, one {# nové} few {# nová} other {# nových}} · {left, plural, one {tento týden zbývá #} few {tento týden zbývají #} other {tento týden zbývá #}}",
@@ -1623,7 +1624,24 @@
       "open": "Každou aplikaci otevři z plochy."
     },
     "signAndSave": "{count, plural, one {Podepsat a uložit # aplikaci} few {Podepsat a uložit # aplikace} other {Podepsat a uložit # aplikací}}",
-    "installAndSave": "{install} k instalaci · {save} k uložení jako podepsané .ipa"
+    "installAndSave": "{install} k instalaci · {save} k uložení jako podepsané .ipa",
+    "customize": {
+      "button": "Přizpůsobit",
+      "title": "Přizpůsobit {name}",
+      "body": "Chcete-li použít bezpečné výchozí nastavení Signet, ponechte pole prázdné. Vaše volby jsou zapsány do aplikace, když je podepsána.",
+      "nameLabel": "Název aplikace",
+      "nameHint": "Zobrazeno na domovské obrazovce.",
+      "bundleLabel": "Identifikátor svazku",
+      "bundleHint": "Úplný identifikátor, nikoli přípona.",
+      "bundlePending": "vybrat po kontrole aplikace",
+      "warning": "Odlišný identifikátor balíčku dává této instalaci vlastní ID aplikace. Nepřejmenovává ani nenahrazuje instalaci, která používala jiný identifikátor.",
+      "invalidName": "Použijte až 100 znaků bez zalomení řádků.",
+      "invalidBundle": "Použijte reverzní formát DNS s písmeny, čísly, pomlčkami a tečkami (například dev.example.MyApp).",
+      "duplicateBundle": "Tento identifikátor již používá jiná aplikace v tomto seznamu.",
+      "reset": "Resetovat",
+      "save": "Uložit možnosti",
+      "customized": "Přizpůsobené"
+    }
   },
   "repair": {
     "title": "Opravit SideStore",

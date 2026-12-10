@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Można instalować tylko pliki .ipa.",
       "unreadable": "Signet nie może odczytać tego pliku. Dodaj go zamiast tego przez Wybierz pliki….",
-      "needsIos": "Wymaga iOS {needs}; to urządzenie ma iOS {has}."
+      "needsIos": "Wymaga iOS {needs}; to urządzenie ma iOS {has}.",
+      "duplicateIdentity": "Inna aplikacja na tej liście używa tego samego identyfikatora pakietu."
     },
     "summary": {
       "appIds": "{count, plural, one {# nowe} few {# nowe} many {# nowych} other {# nowego}} · {left, plural, one {# do wykorzystania w tym tygodniu} few {# do wykorzystania w tym tygodniu} many {# do wykorzystania w tym tygodniu} other {# do wykorzystania w tym tygodniu}}",
@@ -1623,7 +1624,24 @@
       "open": "Otwórz każdą aplikację z ekranu początkowego."
     },
     "signAndSave": "{count, plural, one {Podpisz i zapisz # aplikację} few {Podpisz i zapisz # aplikacje} many {Podpisz i zapisz # aplikacji} other {Podpisz i zapisz # aplikacji}}",
-    "installAndSave": "{install} do zainstalowania · {save} do zapisania jako podpisany .ipa"
+    "installAndSave": "{install} do zainstalowania · {save} do zapisania jako podpisany .ipa",
+    "customize": {
+      "button": "Dostosuj",
+      "title": "Dostosuj {name}",
+      "body": "Aby skorzystać z bezpiecznych ustawień domyślnych Signet, pozostaw pole puste. Twoje wybory zostaną zapisane w aplikacji po jej podpisaniu.",
+      "nameLabel": "Nazwa aplikacji",
+      "nameHint": "Wyświetlane na ekranie głównym.",
+      "bundleLabel": "Identyfikator pakietu",
+      "bundleHint": "Pełny identyfikator, a nie przyrostek.",
+      "bundlePending": "wybrany po sprawdzeniu aplikacji",
+      "warning": "Inny identyfikator pakietu nadaje tej instalacji własne identyfikatory aplikacji. Nie zmienia nazwy ani nie zastępuje instalacji, która korzystała z innego identyfikatora.",
+      "invalidName": "Użyj maksymalnie 100 znaków, bez podziału wiersza.",
+      "invalidBundle": "Użyj formatu odwrotnego DNS zawierającego litery, cyfry, łączniki i kropki (na przykład dev.example.MojaAplikacja).",
+      "duplicateBundle": "Inna aplikacja na tej liście używa już tego identyfikatora.",
+      "reset": "Nastawić",
+      "save": "Zapisz opcje",
+      "customized": "Dostosowane"
+    }
   },
   "repair": {
     "title": "Napraw SideStore",

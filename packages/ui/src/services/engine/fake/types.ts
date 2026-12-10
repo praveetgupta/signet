@@ -146,8 +146,19 @@ export type FakeAppSource =
       readonly kind: 'catalog'
       readonly appId: string
       readonly channel?: 'stable' | 'nightly' | undefined
+      readonly customize?: {
+        readonly displayName?: string | undefined
+        readonly bundleId?: string | undefined
+      }
     }
-  | { readonly kind: 'file'; readonly file: { readonly name: string } }
+  | {
+      readonly kind: 'file'
+      readonly file: { readonly name: string }
+      readonly customize?: {
+        readonly displayName?: string | undefined
+        readonly bundleId?: string | undefined
+      }
+    }
   | { readonly kind: 'installed'; readonly file: { readonly name: string } }
 
 /** An app source as an Engine command gets it (the rpc server already resolved it). */

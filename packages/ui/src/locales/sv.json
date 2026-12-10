@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Bara .ipa-filer kan installeras.",
       "unreadable": "Signet kan inte läsa den här filen. Lägg till den med Välj filer… i stället.",
-      "needsIos": "Kräver iOS {needs}; den här enheten har iOS {has}."
+      "needsIos": "Kräver iOS {needs}; den här enheten har iOS {has}.",
+      "duplicateIdentity": "En annan app i den här listan använder samma paketidentifierare."
     },
     "summary": {
       "appIds": "{count, plural, one {# ny} other {# nya}} · {left, plural, one {# kvar den här veckan} other {# kvar den här veckan}}",
@@ -1623,7 +1624,24 @@
       "open": "Öppna varje app från hemskärmen."
     },
     "signAndSave": "{count, plural, one {Signera och spara # app} other {Signera och spara # appar}}",
-    "installAndSave": "{install} att installera · {save} att spara som signerad .ipa"
+    "installAndSave": "{install} att installera · {save} att spara som signerad .ipa",
+    "customize": {
+      "button": "Anpassa",
+      "title": "Anpassa {name}",
+      "body": "Lämna ett fält tomt för att använda Signets säkra standard. Dina val skrivs in i appen när den är signerad.",
+      "nameLabel": "Appens namn",
+      "nameHint": "Visas på startskärmen.",
+      "bundleLabel": "Paketidentifierare",
+      "bundleHint": "Den fullständiga identifieraren, inte ett suffix.",
+      "bundlePending": "väljs efter att appen har kontrollerats",
+      "warning": "En annan paketidentifierare ger den här installationen sina egna app-ID:n. Den byter inte namn på eller ersätter en installation som använde en annan identifierare.",
+      "invalidName": "Använd upp till 100 tecken, utan radbrytningar.",
+      "invalidBundle": "Använd omvänt DNS-format med bokstäver, siffror, bindestreck och punkter (till exempel dev.example.MyApp).",
+      "duplicateBundle": "En annan app i den här listan använder redan denna identifierare.",
+      "reset": "Återställa",
+      "save": "Spara alternativ",
+      "customized": "Anpassad"
+    }
   },
   "repair": {
     "title": "Reparera SideStore",

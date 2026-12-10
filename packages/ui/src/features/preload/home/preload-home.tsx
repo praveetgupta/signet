@@ -33,7 +33,7 @@ import { isRunActive } from '@ui/state/active-run/run-view.ts'
  * uses, and Install. Sources: the app sources Browse apps reads.
  */
 export const PreloadHome = () => {
-  const { items, remove, setSave, clear } = usePreloadList()
+  const { items, remove, setSave, setCustomize, clear } = usePreloadList()
   const engine = useEngine()
   const { run, startApps } = useRun()
   const { target, deviceState, accountState, iosVersion } = usePlanTarget()
@@ -101,7 +101,12 @@ export const PreloadHome = () => {
               onAdd={addBrowsed}
               onManage={onManageSources}
             />
-            <PreloadList rows={rows} onRemove={remove} onSave={setSave} />
+            <PreloadList
+              rows={rows}
+              onRemove={remove}
+              onSave={setSave}
+              onCustomize={setCustomize}
+            />
             {totals.apps > 0 ? <PreloadSummary totals={totals} /> : null}
             <PreloadFooter
               readiness={readiness}

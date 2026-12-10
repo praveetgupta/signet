@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "只能安裝 .ipa 檔案。",
       "unreadable": "Signet 無法讀取此檔案。請改用「選擇檔案…」新增。",
-      "needsIos": "需要 iOS {needs}；此裝置為 iOS {has}。"
+      "needsIos": "需要 iOS {needs}；此裝置為 iOS {has}。",
+      "duplicateIdentity": "此清單中的另一個應用程式使用相同的套件標識符。"
     },
     "summary": {
       "appIds": "{count, plural, other {新增 #}} · {left, plural, other {本週尚餘 #}}",
@@ -1623,7 +1624,24 @@
       "open": "從主畫面開啟各個應用程式。"
     },
     "signAndSave": "{count, plural, other {簽署並儲存 # 個應用程式}}",
-    "installAndSave": "按 {install} 安裝 · 按 {save} 儲存為已簽署的 .ipa"
+    "installAndSave": "按 {install} 安裝 · 按 {save} 儲存為已簽署的 .ipa",
+    "customize": {
+      "button": "客製化",
+      "title": "自訂{name}",
+      "body": "將欄位留空以使用 Signet 的安全性預設值。您的選擇會在簽名後寫入應用程式中。",
+      "nameLabel": "應用程式名稱",
+      "nameHint": "顯示在主螢幕上。",
+      "bundleLabel": "捆綁包標識符",
+      "bundleHint": "完整的標識符，而不是後綴。",
+      "bundlePending": "檢查應用程式後選擇",
+      "warning": "不同的捆绑包标识符为该安装提供了自己的应用程序 ID。它不會重命名或替換使用其他標識符的安裝。",
+      "invalidName": "最多使用 100 個字符，不換行。",
+      "invalidBundle": "使用包含字母、數字、連字號和點的反向 DNS 格式（例如 dev.example.MyApp）。",
+      "duplicateBundle": "此清單中的另一個應用程式已使用此標識符。",
+      "reset": "重置",
+      "save": "儲存選項",
+      "customized": "客製化"
+    }
   },
   "repair": {
     "title": "修復 SideStore",

@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Alleen .ipa-bestanden kunnen worden geïnstalleerd.",
       "unreadable": "Signet kan dit bestand niet lezen. Voeg het in plaats daarvan toe met Bestanden kiezen….",
-      "needsIos": "Vereist iOS {needs}; dit apparaat heeft iOS {has}."
+      "needsIos": "Vereist iOS {needs}; dit apparaat heeft iOS {has}.",
+      "duplicateIdentity": "Een andere app in deze lijst gebruikt dezelfde bundel-ID."
     },
     "summary": {
       "appIds": "{count, plural, one {# nieuw} other {# nieuw}} · {left, plural, one {# over deze week} other {# over deze week}}",
@@ -1623,7 +1624,24 @@
       "open": "Open elke app vanaf het beginscherm."
     },
     "signAndSave": "{count, plural, one {# app ondertekenen en opslaan} other {# apps ondertekenen en opslaan}}",
-    "installAndSave": "{install} om te installeren · {save} om op te slaan als ondertekende .ipa"
+    "installAndSave": "{install} om te installeren · {save} om op te slaan als ondertekende .ipa",
+    "customize": {
+      "button": "Pas aan",
+      "title": "Pas {name} aan",
+      "body": "Laat een veld leeg om de veilige standaard van Signet te gebruiken. Uw keuzes worden in de app geschreven wanneer deze wordt ondertekend.",
+      "nameLabel": "App-naam",
+      "nameHint": "Weergegeven op het startscherm.",
+      "bundleLabel": "Bundel-ID",
+      "bundleHint": "De volledige identificatie, geen achtervoegsel.",
+      "bundlePending": "gekozen nadat de app is gecontroleerd",
+      "warning": "Een andere bundel-ID geeft deze installatie zijn eigen app-ID's. Het hernoemt of vervangt geen installatie die een andere identificatie gebruikte.",
+      "invalidName": "Gebruik maximaal 100 tekens, zonder regeleinden.",
+      "invalidBundle": "Gebruik de omgekeerde DNS-indeling met letters, cijfers, koppeltekens en punten (bijvoorbeeld dev.example.MyApp).",
+      "duplicateBundle": "Een andere app in deze lijst gebruikt deze ID al.",
+      "reset": "Opnieuw instellen",
+      "save": "Opties opslaan",
+      "customized": "Aangepast"
+    }
   },
   "repair": {
     "title": "SideStore repareren",

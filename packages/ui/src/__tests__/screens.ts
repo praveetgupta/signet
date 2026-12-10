@@ -224,6 +224,19 @@ export const tickSaveInstead = async () => {
   boxes[0]?.closest('ul')?.scrollIntoView({ block: 'start' })
 }
 
+/** The first app's advanced identity choices open in Preload. */
+export const openCustomize = async () => {
+  const button = await waitFor(() => {
+    const found = document.querySelector('main ul li button')
+    if (!(found instanceof HTMLElement)) throw new Error('no Customize yet')
+    return found
+  })
+  button.click()
+  await waitFor(() =>
+    expect(all('[role="dialog"] input').length).toBeGreaterThanOrEqual(2)
+  )
+}
+
 /** The Devices page with its checklist open (LocalDevVPN to install, so with its QR code). */
 export const checklistShown = () =>
   waitFor(() => expect(all('main svg[role="img"]')).toHaveLength(1))

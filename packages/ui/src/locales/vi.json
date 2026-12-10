@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Chỉ có thể cài đặt tệp .ipa.",
       "unreadable": "Signet không đọc được tệp này. Hãy thêm nó bằng Chọn tệp… thay thế.",
-      "needsIos": "Cần iOS {needs}; thiết bị này có iOS {has}."
+      "needsIos": "Cần iOS {needs}; thiết bị này có iOS {has}.",
+      "duplicateIdentity": "Một ứng dụng khác trong danh sách này sử dụng cùng một mã định danh gói."
     },
     "summary": {
       "appIds": "{count, plural, other {# mới}} · {left, plural, other {còn # trong tuần này}}",
@@ -1623,7 +1624,24 @@
       "open": "Hãy mở từng ứng dụng từ Màn hình chính."
     },
     "signAndSave": "{count, plural, other {Ký và lưu # ứng dụng}}",
-    "installAndSave": "{install} để cài đặt · {save} để lưu thành .ipa đã ký"
+    "installAndSave": "{install} để cài đặt · {save} để lưu thành .ipa đã ký",
+    "customize": {
+      "button": "Tùy chỉnh",
+      "title": "Tùy chỉnh {name}",
+      "body": "Để trống một trường để sử dụng mặc định an toàn của Signet. Lựa chọn của bạn được ghi vào ứng dụng khi nó được ký.",
+      "nameLabel": "Tên ứng dụng",
+      "nameHint": "Hiển thị trên Màn hình chính.",
+      "bundleLabel": "Mã định danh gói",
+      "bundleHint": "Mã định danh đầy đủ, không phải hậu tố.",
+      "bundlePending": "được chọn sau khi ứng dụng được kiểm tra",
+      "warning": "Một mã định danh gói khác cung cấp cho cài đặt này ID ứng dụng riêng. Nó không đổi tên hoặc thay thế cài đặt sử dụng mã định danh khác.",
+      "invalidName": "Sử dụng tối đa 100 ký tự, không ngắt dòng.",
+      "invalidBundle": "Sử dụng định dạng DNS ngược với các chữ cái, số, dấu gạch nối và dấu chấm (ví dụ: dev.example.MyApp).",
+      "duplicateBundle": "Một ứng dụng khác trong danh sách này đã sử dụng mã định danh này.",
+      "reset": "Cài lại",
+      "save": "Lưu tùy chọn",
+      "customized": "tùy chỉnh"
+    }
   },
   "repair": {
     "title": "Sửa chữa SideStore",

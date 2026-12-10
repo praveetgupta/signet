@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Hanya file .ipa yang bisa dipasang.",
       "unreadable": "Signet tidak bisa membaca file ini. Tambahkan dengan Pilih file… sebagai gantinya.",
-      "needsIos": "Butuh iOS {needs}; perangkat ini memakai iOS {has}."
+      "needsIos": "Butuh iOS {needs}; perangkat ini memakai iOS {has}.",
+      "duplicateIdentity": "Aplikasi lain dalam daftar ini menggunakan pengenal paket yang sama."
     },
     "summary": {
       "appIds": "{count, plural, other {# baru}} · {left, plural, other {# tersisa minggu ini}}",
@@ -1623,7 +1624,24 @@
       "open": "Buka setiap aplikasi dari Layar Utama."
     },
     "signAndSave": "{count, plural, other {Tandatangani dan simpan # aplikasi}}",
-    "installAndSave": "{install} untuk dipasang · {save} untuk disimpan sebagai .ipa bertanda tangan"
+    "installAndSave": "{install} untuk dipasang · {save} untuk disimpan sebagai .ipa bertanda tangan",
+    "customize": {
+      "button": "Sesuaikan",
+      "title": "Sesuaikan {name}",
+      "body": "Biarkan kolom kosong untuk menggunakan default aman Signet. Pilihan Anda ditulis ke dalam aplikasi saat ditandatangani.",
+      "nameLabel": "Nama aplikasi",
+      "nameHint": "Ditampilkan di Layar Beranda.",
+      "bundleLabel": "Pengidentifikasi bundel",
+      "bundleHint": "Pengidentifikasi lengkap, bukan akhiran.",
+      "bundlePending": "dipilih setelah aplikasi diperiksa",
+      "warning": "Pengidentifikasi bundel yang berbeda memberikan instalasi ini ID Aplikasinya sendiri. Itu tidak mengganti nama atau mengganti instalasi yang menggunakan pengenal lain.",
+      "invalidName": "Gunakan hingga 100 karakter, tanpa jeda baris.",
+      "invalidBundle": "Gunakan format DNS terbalik dengan huruf, angka, tanda hubung, dan titik (misalnya, dev.example.MyApp).",
+      "duplicateBundle": "Aplikasi lain dalam daftar ini sudah menggunakan pengenal ini.",
+      "reset": "Mengatur ulang",
+      "save": "Simpan opsi",
+      "customized": "Disesuaikan"
+    }
   },
   "repair": {
     "title": "Perbaiki SideStore",

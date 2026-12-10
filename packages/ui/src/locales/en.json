@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Only .ipa files can be installed.",
       "unreadable": "Signet can't read this file. Add it with Choose files… instead.",
-      "needsIos": "Needs iOS {needs}; this device has iOS {has}."
+      "needsIos": "Needs iOS {needs}; this device has iOS {has}.",
+      "duplicateIdentity": "Another app in this list uses the same bundle identifier."
     },
     "summary": {
       "appIds": "{count, plural, one {# new} other {# new}} · {left, plural, one {# left this week} other {# left this week}}",
@@ -1623,7 +1624,24 @@
       "open": "Open each app from the Home Screen."
     },
     "signAndSave": "{count, plural, one {Sign and save # app} other {Sign and save # apps}}",
-    "installAndSave": "{install} to install · {save} to save as signed .ipa"
+    "installAndSave": "{install} to install · {save} to save as signed .ipa",
+    "customize": {
+      "button": "Customize",
+      "title": "Customize {name}",
+      "body": "Leave a field empty to use Signet’s safe default. Your choices are written into the app when it is signed.",
+      "nameLabel": "App name",
+      "nameHint": "Shown on the Home Screen.",
+      "bundleLabel": "Bundle identifier",
+      "bundleHint": "The complete identifier, not a suffix.",
+      "bundlePending": "chosen after the app is checked",
+      "warning": "A different bundle identifier gives this installation its own App IDs. It does not rename or replace an installation that used another identifier.",
+      "invalidName": "Use up to 100 characters, without line breaks.",
+      "invalidBundle": "Use reverse-DNS format with letters, numbers, hyphens and dots (for example, dev.example.MyApp).",
+      "duplicateBundle": "Another app in this list already uses this identifier.",
+      "reset": "Reset",
+      "save": "Save options",
+      "customized": "Customized"
+    }
   },
   "repair": {
     "title": "Repair SideStore",

@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Només es poden instal·lar fitxers .ipa.",
       "unreadable": "Signet no pot llegir aquest fitxer. Afegeix-lo amb Tria fitxers… en lloc d’això.",
-      "needsIos": "Necessita iOS {needs}; aquest dispositiu té iOS {has}."
+      "needsIos": "Necessita iOS {needs}; aquest dispositiu té iOS {has}.",
+      "duplicateIdentity": "Una altra aplicació d'aquesta llista utilitza el mateix identificador de paquet."
     },
     "summary": {
       "appIds": "{count, plural, one {# de nou} other {# de nous}} · {left, plural, one {# disponible aquesta setmana} other {# disponibles aquesta setmana}}",
@@ -1623,7 +1624,24 @@
       "open": "Obre cada app des de la pantalla d’inici."
     },
     "signAndSave": "{count, plural, one {Signa i desa # app} other {Signa i desa # apps}}",
-    "installAndSave": "{install} per instal·lar · {save} per desar com a .ipa signat"
+    "installAndSave": "{install} per instal·lar · {save} per desar com a .ipa signat",
+    "customize": {
+      "button": "Personalitza",
+      "title": "Personalitza {name}",
+      "body": "Deixeu un camp buit per utilitzar el valor predeterminat segur de Signet. Les teves eleccions s'escriuen a l'aplicació quan es signa.",
+      "nameLabel": "Nom de l'aplicació",
+      "nameHint": "Es mostra a la pantalla d'inici.",
+      "bundleLabel": "Identificador del paquet",
+      "bundleHint": "L'identificador complet, no un sufix.",
+      "bundlePending": "triat després de comprovar l'aplicació",
+      "warning": "Un identificador de paquet diferent dóna a aquesta instal·lació els seus propis ID d'aplicació. No canvia el nom ni substitueix una instal·lació que utilitzava un altre identificador.",
+      "invalidName": "Utilitzeu fins a 100 caràcters, sense salts de línia.",
+      "invalidBundle": "Utilitzeu el format DNS invers amb lletres, números, guions i punts (per exemple, dev.example.MyApp).",
+      "duplicateBundle": "Una altra aplicació d'aquesta llista ja utilitza aquest identificador.",
+      "reset": "Restableix",
+      "save": "Desa opcions",
+      "customized": "Personalitzat"
+    }
   },
   "repair": {
     "title": "Repara SideStore",

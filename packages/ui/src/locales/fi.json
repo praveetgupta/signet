@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Vain .ipa-tiedostoja voi asentaa.",
       "unreadable": "Signet ei voi lukea tätä tiedostoa. Lisää se sen sijaan toiminnolla Valitse tiedostoja….",
-      "needsIos": "Vaatii iOS {needs}; tällä laitteella on iOS {has}."
+      "needsIos": "Vaatii iOS {needs}; tällä laitteella on iOS {has}.",
+      "duplicateIdentity": "Toinen tämän luettelon sovellus käyttää samaa paketin tunnistetta."
     },
     "summary": {
       "appIds": "{count, plural, one {# uusi} other {# uutta}} · {left, plural, one {# jäljellä tällä viikolla} other {# jäljellä tällä viikolla}}",
@@ -1623,7 +1624,24 @@
       "open": "Avaa kukin sovellus Koti-valikosta."
     },
     "signAndSave": "{count, plural, one {Allekirjoita ja tallenna # sovellus} other {Allekirjoita ja tallenna # sovellusta}}",
-    "installAndSave": "{install} asennettavaksi · {save} tallennettavaksi allekirjoitettuna .ipa-tiedostona"
+    "installAndSave": "{install} asennettavaksi · {save} tallennettavaksi allekirjoitettuna .ipa-tiedostona",
+    "customize": {
+      "button": "Mukauta",
+      "title": "Mukauta {name}",
+      "body": "Jätä kenttä tyhjäksi käyttääksesi Signetin turvallista oletusarvoa. Valintasi kirjoitetaan sovellukseen, kun se on allekirjoitettu.",
+      "nameLabel": "Sovelluksen nimi",
+      "nameHint": "Näkyy aloitusnäytössä.",
+      "bundleLabel": "Paketin tunniste",
+      "bundleHint": "Täydellinen tunniste, ei jälkiliite.",
+      "bundlePending": "valitaan sovelluksen tarkistamisen jälkeen",
+      "warning": "Eri paketin tunniste antaa tälle asennukselle omat sovellustunnukset. Se ei nimeä uudelleen tai korvaa asennusta, joka käytti toista tunnistetta.",
+      "invalidName": "Käytä enintään 100 merkkiä ilman rivinvaihtoja.",
+      "invalidBundle": "Käytä käänteistä DNS-muotoa kirjaimien, numeroiden, yhdysviivojen ja pisteiden kanssa (esimerkiksi dev.example.MyApp).",
+      "duplicateBundle": "Toinen tämän luettelon sovellus käyttää jo tätä tunnistetta.",
+      "reset": "Nollaa",
+      "save": "Tallenna valinnat",
+      "customized": "Mukautettu"
+    }
   },
   "repair": {
     "title": "Korjaa SideStore",

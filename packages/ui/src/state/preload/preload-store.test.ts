@@ -32,6 +32,29 @@ describe('createPreloadStore', () => {
     expect(seen).toEqual([2, 1, 0])
   })
 
+  it('sets, replaces and clears advanced identity choices on an app source', () => {
+    const store = createPreloadStore()
+    store.add([stik])
+    const id = store.getState()[0]?.id ?? ''
+
+    store.setCustomize(id, {
+      displayName: 'Custom App',
+      bundleId: 'dev.signet.custom'
+    })
+    expect(store.getState()[0]?.source).toMatchObject({
+      customize: { displayName: 'Custom App', bundleId: 'dev.signet.custom' }
+    })
+    store.setCustomize(id, { displayName: 'Only Name' })
+    expect(store.getState()[0]?.source).toMatchObject({
+      customize: { displayName: 'Only Name' }
+    })
+    const source = store.getState()[0]?.source
+    if (!source || source.kind === 'installed') throw new Error('no source')
+    expect(source.customize?.bundleId).toBeUndefined()
+    store.setCustomize(id, undefined)
+    expect(store.getState()[0]?.source).toEqual(stik.source)
+  })
+
   it('keeps a refused file by its name', () => {
     const store = createPreloadStore()
     store.add([{ label: 'notes.txt', refused: 'not-ipa' }])

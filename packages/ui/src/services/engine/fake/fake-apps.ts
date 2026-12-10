@@ -92,9 +92,14 @@ export const fakeAppFor = (source: FakeAppSource): FakeApp => {
 export const fakePlanFor = (
   app: FakeApp,
   team: unknown,
-  iosVersion: string
+  iosVersion: string,
+  customize?: {
+    readonly displayName?: string | undefined
+    readonly bundleId?: string | undefined
+  }
 ) => {
   const bundleId = `com.example.${app.name.toLowerCase().replace(/[^a-z0-9]+/g, '')}`
+  const teamId = (team as { readonly id: string }).id
   const ids = [
     bundleId,
     ...Array.from({ length: app.extensions }, (_, n) => `${bundleId}.ext${n}`)
@@ -129,7 +134,9 @@ export const fakePlanFor = (
           }
         }
       : {}),
-    identity: { newMainBundleId: `${bundleId}.TEAM` },
+    identity: {
+      newMainBundleId: customize?.bundleId ?? `${bundleId}.${teamId}`
+    },
     ...(app.installedVersion ? { installedVersion: app.installedVersion } : {}),
     appIds: {
       reuse: app.installedVersion ? ids : [],

@@ -57,6 +57,10 @@ export type InstallSideStoreInput = RemoteInstallSideStoreInput
 export type InstallAppsInput = RemoteInstallAppsInput
 /** An app to preload, as the Engine is told where it is: a picked file, a link, or a catalog app. */
 export type AppSource = IpaSource
+/** Advanced per-app identity choices accepted with a file, link or catalog source. */
+export type InstallCustomization = NonNullable<
+  Extract<IpaSource, { readonly kind: 'catalog' }>['customize']
+>
 export type InstallRun = ReturnType<EngineClient['installSideStore']>
 export type SignInRun = ReturnType<EngineClient['signIn']>
 /** An Apple TV or Vision Pro paired by code, as this computer remembers it. */

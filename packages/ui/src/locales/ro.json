@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Doar fișierele .ipa pot fi instalate.",
       "unreadable": "Signet nu poate citi acest fișier. Adaugă-l cu „Alege fișiere…”.",
-      "needsIos": "Necesită iOS {needs}; acest dispozitiv are iOS {has}."
+      "needsIos": "Necesită iOS {needs}; acest dispozitiv are iOS {has}.",
+      "duplicateIdentity": "O altă aplicație din această listă folosește același identificator de pachet."
     },
     "summary": {
       "appIds": "{count, plural, one {# nou} few {# noi} other {# noi}} · {left, plural, one {# rămas săptămâna aceasta} few {# rămase săptămâna aceasta} other {# rămase săptămâna aceasta}}",
@@ -1623,7 +1624,24 @@
       "open": "Deschide fiecare aplicație de pe ecranul principal."
     },
     "signAndSave": "{count, plural, one {Semnează și salvează # aplicație} few {Semnează și salvează # aplicații} other {Semnează și salvează # de aplicații}}",
-    "installAndSave": "{install} de instalat · {save} de salvat ca .ipa semnat"
+    "installAndSave": "{install} de instalat · {save} de salvat ca .ipa semnat",
+    "customize": {
+      "button": "Personalizați",
+      "title": "Personalizați {name}",
+      "body": "Lăsați un câmp gol pentru a utiliza valoarea implicită sigură a Signet. Opțiunile tale sunt scrise în aplicație atunci când este semnată.",
+      "nameLabel": "Numele aplicației",
+      "nameHint": "Afișat pe ecranul de pornire.",
+      "bundleLabel": "Identificatorul pachetului",
+      "bundleHint": "Identificatorul complet, nu un sufix.",
+      "bundlePending": "ales după ce aplicația este verificată",
+      "warning": "Un alt identificator de pachet oferă acestei instalări propriile ID-uri de aplicație. Nu redenumește și nu înlocuiește o instalare care a folosit un alt identificator.",
+      "invalidName": "Utilizați până la 100 de caractere, fără întreruperi de rând.",
+      "invalidBundle": "Utilizați formatul DNS invers cu litere, cifre, cratime și puncte (de exemplu, dev.example.MyApp).",
+      "duplicateBundle": "O altă aplicație din această listă folosește deja acest identificator.",
+      "reset": "Resetați",
+      "save": "Opțiuni de salvare",
+      "customized": "Personalizat"
+    }
   },
   "repair": {
     "title": "Repară SideStore",

@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Csak .ipa fájlok telepíthetők.",
       "unreadable": "Az Signet nem tudja beolvasni ezt a fájlt. Add hozzá inkább a Fájlok kiválasztása… paranccsal.",
-      "needsIos": "iOS {needs} kell hozzá; ezen az eszközön iOS {has} van."
+      "needsIos": "iOS {needs} kell hozzá; ezen az eszközön iOS {has} van.",
+      "duplicateIdentity": "A listában egy másik alkalmazás ugyanazt a kötegazonosítót használja."
     },
     "summary": {
       "appIds": "{count, plural, one {# új} other {# új}} · {left, plural, one {# maradt ezen a héten} other {# maradt ezen a héten}}",
@@ -1623,7 +1624,24 @@
       "open": "Nyisd meg az alkalmazásokat a Kezdőképernyőről."
     },
     "signAndSave": "{count, plural, one {# alkalmazás aláírása és mentése} other {# alkalmazás aláírása és mentése}}",
-    "installAndSave": "{install} telepítésre · {save} mentésre aláírt .ipa-ként"
+    "installAndSave": "{install} telepítésre · {save} mentésre aláírt .ipa-ként",
+    "customize": {
+      "button": "Testreszabás",
+      "title": "{name} testreszabása",
+      "body": "Hagyjon üresen egy mezőt a Signet biztonságos alapértelmezésének használatához. A választások az alkalmazásba íródnak az aláíráskor.",
+      "nameLabel": "Alkalmazás neve",
+      "nameHint": "Megjelenik a kezdőképernyőn.",
+      "bundleLabel": "Csomagazonosító",
+      "bundleHint": "A teljes azonosító, nem egy utótag.",
+      "bundlePending": "az alkalmazás ellenőrzése után kell kiválasztani",
+      "warning": "Egy másik kötegazonosító adja meg ennek a telepítésnek a saját alkalmazásazonosítóit. Nem nevez át vagy cserél le egy másik azonosítót használó telepítést.",
+      "invalidName": "Legfeljebb 100 karaktert használjon sortörés nélkül.",
+      "invalidBundle": "Használjon fordított DNS-formátumot betűkkel, számokkal, kötőjelekkel és pontokkal (például dev.example.MyApp).",
+      "duplicateBundle": "A listában egy másik alkalmazás már használja ezt az azonosítót.",
+      "reset": "Reset",
+      "save": "Mentse el az opciókat",
+      "customized": "Testreszabott"
+    }
   },
   "repair": {
     "title": "SideStore javítása",

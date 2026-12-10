@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "インストールできるのは.ipaファイルのみです。",
       "unreadable": "Signetはこのファイルを読み込めません。「ファイルを選択…」から追加してください。",
-      "needsIos": "iOS {needs}が必要です。このデバイスはiOS {has}です。"
+      "needsIos": "iOS {needs}が必要です。このデバイスはiOS {has}です。",
+      "duplicateIdentity": "このリスト内の別のアプリは同じバンドル識別子を使用します。"
     },
     "summary": {
       "appIds": "{count, plural, other {新規#個}} · {left, plural, other {今週の残り#個}}",
@@ -1623,7 +1624,24 @@
       "open": "各アプリをホーム画面から開いてください。"
     },
     "signAndSave": "{count, plural, other {#個のアプリに署名して保存}}",
-    "installAndSave": "インストール{install}件 · 署名済み.ipaとして保存{save}件"
+    "installAndSave": "インストール{install}件 · 署名済み.ipaとして保存{save}件",
+    "customize": {
+      "button": "カスタマイズ",
+      "title": "{name} をカスタマイズする",
+      "body": "Signet の安全なデフォルトを使用するには、フィールドを空のままにしておきます。選択内容は、署名時にアプリに書き込まれます。",
+      "nameLabel": "アプリ名",
+      "nameHint": "ホーム画面に表示されます。",
+      "bundleLabel": "バンドル識別子",
+      "bundleHint": "接尾辞ではなく完全な識別子。",
+      "bundlePending": "アプリのチェック後に選択",
+      "warning": "別のバンドル識別子により、このインストールに独自のアプリ ID が与えられます。別の識別子を使用したインストールの名前を変更したり、置き換えたりすることはありません。",
+      "invalidName": "改行なしで最大 100 文字を使用します。",
+      "invalidBundle": "文字、数字、ハイフン、ドットを使用した逆引き DNS 形式を使用します (例: dev.example.MyApp)。",
+      "duplicateBundle": "このリスト内の別のアプリがすでにこの識別子を使用しています。",
+      "reset": "リセット",
+      "save": "保存オプション",
+      "customized": "カスタマイズされた"
+    }
   },
   "repair": {
     "title": "SideStoreを修復",

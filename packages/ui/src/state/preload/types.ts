@@ -1,4 +1,7 @@
-import type { AppSource } from '@ui/services/engine/types.ts'
+import type {
+  AppSource,
+  InstallCustomization
+} from '@ui/services/engine/types.ts'
 
 /** Why an app was turned away before the Engine was asked: not an .ipa, or a dropped file with no path. */
 export type PreloadRefusal = 'not-ipa' | 'unreadable'
@@ -31,5 +34,10 @@ export type PreloadStore = {
   remove: (id: string) => void
   /** Save signed .ipa instead, or install (the default). */
   setSave: (id: string, save: boolean) => void
+  /** Advanced identity choices; undefined restores Signet's default identity. */
+  setCustomize: (
+    id: string,
+    customize: InstallCustomization | undefined
+  ) => void
   clear: () => void
 }

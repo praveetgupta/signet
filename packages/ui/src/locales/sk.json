@@ -1555,7 +1555,8 @@
     "problem": {
       "notIpa": "Nainštalovať sa dajú len súbory .ipa.",
       "unreadable": "Signet tento súbor nevie prečítať. Pridaj ho radšej cez Vybrať súbory….",
-      "needsIos": "Vyžaduje iOS {needs}; toto zariadenie má iOS {has}."
+      "needsIos": "Vyžaduje iOS {needs}; toto zariadenie má iOS {has}.",
+      "duplicateIdentity": "Iná aplikácia v tomto zozname používa rovnaký identifikátor balíka."
     },
     "summary": {
       "appIds": "{count, plural, one {# nové} few {# nové} other {# nových}} · {left, plural, one {tento týždeň zostáva #} few {tento týždeň zostávajú #} other {tento týždeň zostáva #}}",
@@ -1623,7 +1624,24 @@
       "open": "Každú aplikáciu otvor z domovskej obrazovky."
     },
     "signAndSave": "{count, plural, one {Podpísať a uložiť # aplikáciu} few {Podpísať a uložiť # aplikácie} other {Podpísať a uložiť # aplikácií}}",
-    "installAndSave": "{install} na inštaláciu · {save} na uloženie ako podpísaný .ipa"
+    "installAndSave": "{install} na inštaláciu · {save} na uloženie ako podpísaný .ipa",
+    "customize": {
+      "button": "Prispôsobiť",
+      "title": "Prispôsobiť {name}",
+      "body": "Ak chcete použiť bezpečné predvolené nastavenie Signet, nechajte pole prázdne. Vaše voľby sa zapíšu do aplikácie pri jej podpísaní.",
+      "nameLabel": "Názov aplikácie",
+      "nameHint": "Zobrazuje sa na domovskej obrazovke.",
+      "bundleLabel": "Identifikátor zväzku",
+      "bundleHint": "Úplný identifikátor, nie prípona.",
+      "bundlePending": "vybraté po kontrole aplikácie",
+      "warning": "Iný identifikátor balíka dáva tejto inštalácii vlastné ID aplikácie. Nepremenuje ani nenahradí inštaláciu, ktorá používala iný identifikátor.",
+      "invalidName": "Použite až 100 znakov bez zalamovania riadkov.",
+      "invalidBundle": "Použite reverzný formát DNS s písmenami, číslami, pomlčkami a bodkami (napríklad dev.example.MyApp).",
+      "duplicateBundle": "Iná aplikácia v tomto zozname už používa tento identifikátor.",
+      "reset": "Resetovať",
+      "save": "Uložiť možnosti",
+      "customized": "Prispôsobené"
+    }
   },
   "repair": {
     "title": "Oprava SideStore",
