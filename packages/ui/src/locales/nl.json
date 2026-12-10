@@ -1651,7 +1651,14 @@
       "customized": "Aangepast",
       "stripLabel": "Verwijder app-extensies",
       "stripHint": "Gebruikt minder app-ID's. Optionele extensies zoals widgets, deelacties en notificatiehandlers zijn niet geïnstalleerd. Bekijk apps worden bewaard.",
-      "stripped": "Extensies verwijderd"
+      "stripped": "Extensies verwijderd",
+      "copyName": "{name} kopiëren",
+      "copyBody": "Geef deze kopie een eigen bundel-ID. De voorgestelde naam en ID kunnen worden bewerkt voordat u opslaat.",
+      "copyNeedsBundle": "Een kopie heeft een eigen bundel-ID nodig."
+    },
+    "duplicate": {
+      "button": "Duplicaat",
+      "title": "Dupliceer {name}"
     }
   },
   "repair": {

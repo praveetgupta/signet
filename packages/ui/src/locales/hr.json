@@ -1651,7 +1651,14 @@
       "customized": "Prilagođeno",
       "stripLabel": "Uklonite proširenja aplikacije",
       "stripHint": "Koristi manje ID-ova aplikacija. Neobavezna proširenja kao što su widgeti, akcije dijeljenja i rukovatelji obavijestima nisu instalirani. Zadržane su aplikacije za sat.",
-      "stripped": "Ekstenzije uklonjene"
+      "stripped": "Ekstenzije uklonjene",
+      "copyName": "{name} kopija",
+      "copyBody": "Dajte ovoj kopiji vlastiti identifikator paketa. Predloženi naziv i identifikator mogu se uređivati ​​prije spremanja.",
+      "copyNeedsBundle": "Kopija treba vlastiti identifikator paketa."
+    },
+    "duplicate": {
+      "button": "Duplikat",
+      "title": "Duplikat {name}"
     }
   },
   "repair": {

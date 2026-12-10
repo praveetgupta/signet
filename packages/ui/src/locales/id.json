@@ -1651,7 +1651,14 @@
       "customized": "Disesuaikan",
       "stripLabel": "Hapus ekstensi aplikasi",
       "stripHint": "Menggunakan lebih sedikit ID Aplikasi. Ekstensi opsional seperti widget, tindakan berbagi, dan pengendali notifikasi tidak dipasang. Aplikasi jam tangan disimpan.",
-      "stripped": "Ekstensi dihapus"
+      "stripped": "Ekstensi dihapus",
+      "copyName": "salinan {name}",
+      "copyBody": "Berikan salinan ini pengidentifikasi bundelnya sendiri. Nama dan pengenal yang disarankan dapat diedit sebelum Anda menyimpannya.",
+      "copyNeedsBundle": "Salinan memerlukan pengidentifikasi bundelnya sendiri."
+    },
+    "duplicate": {
+      "button": "Duplikat",
+      "title": "Duplikat {name}"
     }
   },
   "repair": {

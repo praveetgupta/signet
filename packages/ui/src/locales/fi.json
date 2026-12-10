@@ -1651,7 +1651,14 @@
       "customized": "Mukautettu",
       "stripLabel": "Poista sovelluslaajennukset",
       "stripHint": "Käyttää vähemmän sovellustunnuksia. Valinnaisia ​​laajennuksia, kuten widgetejä, jakotoimintoja ja ilmoituskäsittelijöitä, ei ole asennettu. Kellosovellukset säilytetään.",
-      "stripped": "Laajennukset poistettu"
+      "stripped": "Laajennukset poistettu",
+      "copyName": "{name} kopio",
+      "copyBody": "Anna tälle kopiolle oma nipputunniste. Ehdotettu nimi ja tunniste ovat muokattavissa ennen tallentamista.",
+      "copyNeedsBundle": "Kopio tarvitsee oman nipputunnisteen."
+    },
+    "duplicate": {
+      "button": "Kopioi",
+      "title": "Kopio {name}"
     }
   },
   "repair": {

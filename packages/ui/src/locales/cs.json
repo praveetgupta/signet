@@ -1651,7 +1651,14 @@
       "customized": "Přizpůsobené",
       "stripLabel": "Odstraňte rozšíření o aplikaci",
       "stripHint": "Používá méně ID aplikací. Volitelná rozšíření, jako jsou widgety, akce sdílení a obslužné rutiny oznámení, nejsou nainstalována. Aplikace hodinek jsou zachovány.",
-      "stripped": "Rozšíření byla odstraněna"
+      "stripped": "Rozšíření byla odstraněna",
+      "copyName": "Kopie {name}",
+      "copyBody": "Dejte této kopii vlastní identifikátor svazku. Navrhovaný název a identifikátor lze před uložením upravit.",
+      "copyNeedsBundle": "Kopie potřebuje svůj vlastní identifikátor svazku."
+    },
+    "duplicate": {
+      "button": "Duplikát",
+      "title": "Duplikát {name}"
     }
   },
   "repair": {

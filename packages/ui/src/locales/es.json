@@ -1651,7 +1651,14 @@
       "customized": "Personalizado",
       "stripLabel": "Eliminar extensiones de aplicaciones",
       "stripHint": "Utiliza menos ID de aplicaciones. Las extensiones opcionales como widgets, acciones para compartir y controladores de notificaciones no están instaladas. Las aplicaciones del reloj se mantienen.",
-      "stripped": "Extensiones eliminadas"
+      "stripped": "Extensiones eliminadas",
+      "copyName": "{name} copia",
+      "copyBody": "Asigne a esta copia su propio identificador de paquete. El nombre y el identificador sugeridos se pueden editar antes de guardar.",
+      "copyNeedsBundle": "Una copia necesita su propio identificador de paquete."
+    },
+    "duplicate": {
+      "button": "Duplicado",
+      "title": "Duplicado {name}"
     }
   },
   "repair": {

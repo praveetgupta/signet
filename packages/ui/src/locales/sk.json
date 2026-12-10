@@ -1651,7 +1651,14 @@
       "customized": "Prispôsobené",
       "stripLabel": "Odstráňte rozšírenia o aplikáciu",
       "stripHint": "Používa menej ID aplikácií. Voliteľné rozšírenia, ako sú miniaplikácie, akcie zdieľania a obslužné programy upozornení, nie sú nainštalované. Aplikácie hodiniek sú zachované.",
-      "stripped": "Rozšírenia boli odstránené"
+      "stripped": "Rozšírenia boli odstránené",
+      "copyName": "{name} kópia",
+      "copyBody": "Dajte tejto kópii vlastný identifikátor balíka. Navrhovaný názov a identifikátor je možné pred uložením upraviť.",
+      "copyNeedsBundle": "Kópia potrebuje svoj vlastný identifikátor zväzku."
+    },
+    "duplicate": {
+      "button": "Duplicitné",
+      "title": "Duplikát {name}"
     }
   },
   "repair": {

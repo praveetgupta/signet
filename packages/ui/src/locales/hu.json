@@ -1651,7 +1651,14 @@
       "customized": "Testreszabott",
       "stripLabel": "Távolítsa el az alkalmazásbővítményeket",
       "stripHint": "Kevesebb alkalmazásazonosítót használ. Az opcionális bővítmények, például a widgetek, a megosztási műveletek és az értesítéskezelők nincsenek telepítve. Az óraalkalmazások megmaradnak.",
-      "stripped": "A bővítmények eltávolítva"
+      "stripped": "A bővítmények eltávolítva",
+      "copyName": "{name} példány",
+      "copyBody": "Adja meg ennek a példánynak a saját kötegazonosítóját. A javasolt név és azonosító szerkeszthető a mentés előtt.",
+      "copyNeedsBundle": "A másolatnak saját kötegazonosítóra van szüksége."
+    },
+    "duplicate": {
+      "button": "Másolat",
+      "title": "{name} másodpéldánya"
     }
   },
   "repair": {

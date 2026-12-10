@@ -1651,7 +1651,14 @@
       "customized": "Maßgeschneidert",
       "stripLabel": "App-Erweiterungen entfernen",
       "stripHint": "Verwendet weniger App-IDs. Optionale Erweiterungen wie Widgets, Freigabeaktionen und Benachrichtigungshandler werden nicht installiert. Watch-Apps bleiben erhalten.",
-      "stripped": "Erweiterungen entfernt"
+      "stripped": "Erweiterungen entfernt",
+      "copyName": "{name} Kopie",
+      "copyBody": "Geben Sie dieser Kopie eine eigene Bundle-ID. Der vorgeschlagene Name und die vorgeschlagene Kennung können vor dem Speichern bearbeitet werden.",
+      "copyNeedsBundle": "Eine Kopie benötigt eine eigene Bundle-ID."
+    },
+    "duplicate": {
+      "button": "Duplikat",
+      "title": "Duplikat {name}"
     }
   },
   "repair": {

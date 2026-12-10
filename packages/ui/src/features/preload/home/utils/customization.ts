@@ -9,6 +9,16 @@ const CONTROL_CHARACTER = /\p{Cc}/u
 const BUNDLE_ID_PATTERN =
   /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/
 
+export type BundleProblem = 'invalid' | 'duplicate' | 'required'
+
+/** The validation message for a bundle identifier in Customize. */
+export const bundleProblemKey = (problem: BundleProblem): TranslationKey => {
+  if (problem === 'duplicate') return 'preload.customize.duplicateBundle'
+  if (problem === 'required') return 'preload.customize.copyNeedsBundle'
+
+  return 'preload.customize.invalidBundle'
+}
+
 /** The choices on a preload source (Preload never uses an installed source). */
 export const customizationOf = (
   source: AppSource | undefined

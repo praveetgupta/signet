@@ -1651,7 +1651,14 @@
       "customized": "Özelleştirilmiş",
       "stripLabel": "Uygulama uzantılarını kaldır",
       "stripHint": "Daha az Uygulama Kimliği kullanır. Widget'lar, paylaşım eylemleri ve bildirim işleyicileri gibi isteğe bağlı uzantılar yüklü değildir. Saat uygulamaları tutulur.",
-      "stripped": "Uzantılar kaldırıldı"
+      "stripped": "Uzantılar kaldırıldı",
+      "copyName": "{name} kopya",
+      "copyBody": "Bu kopyaya kendi paket tanımlayıcısını verin. Önerilen ad ve tanımlayıcı, kaydetmeden önce düzenlenebilir.",
+      "copyNeedsBundle": "Bir kopyanın kendi paket tanımlayıcısına ihtiyacı vardır."
+    },
+    "duplicate": {
+      "button": "Kopyalamak",
+      "title": "Yinelenen {name}"
     }
   },
   "repair": {

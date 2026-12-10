@@ -46,6 +46,19 @@ export const createPreloadStore = (): PreloadStore => {
         ...fresh.map((item) => ({ ...item, id: `app-${++next}` }))
       ])
     },
+    copy: (id) => {
+      const original = items.find((item) => item.id === id)
+      if (
+        !original?.source ||
+        original.refused ||
+        original.source.kind === 'installed'
+      )
+        return undefined
+      const copied = { ...original, id: `app-${++next}` }
+      set([...items, copied])
+
+      return copied.id
+    },
     remove: (id) => set(items.filter((item) => item.id !== id)),
     setSave: (id, save) =>
       set(items.map((item) => (item.id === id ? { ...item, save } : item))),

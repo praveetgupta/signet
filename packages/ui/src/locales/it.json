@@ -1651,7 +1651,14 @@
       "customized": "Personalizzato",
       "stripLabel": "Rimuovi le estensioni dell'app",
       "stripHint": "Utilizza meno ID app. Le estensioni opzionali come widget, azioni di condivisione e gestori di notifiche non sono installate. Le app dell'orologio vengono mantenute.",
-      "stripped": "Estensioni rimosse"
+      "stripped": "Estensioni rimosse",
+      "copyName": "{name} copia",
+      "copyBody": "Assegna a questa copia il proprio identificatore di bundle. Il nome e l'identificatore suggeriti sono modificabili prima di salvare.",
+      "copyNeedsBundle": "Una copia necessita del proprio identificatore di bundle."
+    },
+    "duplicate": {
+      "button": "Duplicato",
+      "title": "Duplicato {name}"
     }
   },
   "repair": {

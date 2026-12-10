@@ -1651,7 +1651,14 @@
       "customized": "tùy chỉnh",
       "stripLabel": "Xóa tiện ích mở rộng ứng dụng",
       "stripHint": "Sử dụng ít ID ứng dụng hơn. Các tiện ích mở rộng tùy chọn như tiện ích, tác vụ chia sẻ và trình xử lý thông báo chưa được cài đặt. Các ứng dụng đồng hồ được lưu giữ.",
-      "stripped": "Đã xóa tiện ích mở rộng"
+      "stripped": "Đã xóa tiện ích mở rộng",
+      "copyName": "bản sao {name}",
+      "copyBody": "Cung cấp cho bản sao này mã định danh gói riêng của nó. Bạn có thể chỉnh sửa tên và mã nhận dạng được đề xuất trước khi lưu.",
+      "copyNeedsBundle": "Một bản sao cần có mã định danh gói riêng của nó."
+    },
+    "duplicate": {
+      "button": "Nhân bản",
+      "title": "Trùng lặp {name}"
     }
   },
   "repair": {

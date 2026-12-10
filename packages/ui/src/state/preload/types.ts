@@ -31,6 +31,8 @@ export type PreloadStore = {
   subscribe: (listener: () => void) => () => void
   /** Adds apps; one already in the list (same file, link or catalog app) isn't added twice. */
   add: (items: readonly NewPreloadItem[]) => void
+  /** Clones one app's source as a new row for an intentionally separate copy; undefined when it can't be copied. */
+  copy: (id: string) => string | undefined
   remove: (id: string) => void
   /** Save signed .ipa instead, or install (the default). */
   setSave: (id: string, save: boolean) => void

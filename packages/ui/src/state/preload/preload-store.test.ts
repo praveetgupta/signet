@@ -32,6 +32,26 @@ describe('createPreloadStore', () => {
     expect(seen).toEqual([2, 1, 0])
   })
 
+  it('copies an app source as a separate row without sharing later choices', () => {
+    const store = createPreloadStore()
+    store.add([stik])
+    const original = store.getState()[0]
+    if (!original) throw new Error('no original')
+
+    const copied = store.copy(original.id)
+    expect(copied).toBeDefined()
+    expect(copied).not.toBe(original.id)
+    expect(store.getState()).toHaveLength(2)
+    expect(store.getState()[1]?.source).toEqual(original.source)
+
+    store.setCustomize(copied ?? '', { bundleId: 'dev.signet.copy' })
+    expect(store.getState()[0]?.source).toEqual(stik.source)
+    expect(store.getState()[1]?.source).toMatchObject({
+      customize: { bundleId: 'dev.signet.copy' }
+    })
+    expect(store.copy('missing')).toBeUndefined()
+  })
+
   it('sets, replaces and clears advanced identity choices on an app source', () => {
     const store = createPreloadStore()
     store.add([stik])

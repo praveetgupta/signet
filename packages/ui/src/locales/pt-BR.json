@@ -1651,7 +1651,14 @@
       "customized": "Personalizado",
       "stripLabel": "Remover extensões de aplicativo",
       "stripHint": "Usa menos IDs de aplicativos. Extensões opcionais como widgets, ações de compartilhamento e manipuladores de notificação não são instaladas. Os aplicativos de relógio são mantidos.",
-      "stripped": "Extensões removidas"
+      "stripped": "Extensões removidas",
+      "copyName": "Cópia {name}",
+      "copyBody": "Dê a esta cópia seu próprio identificador de pacote. O nome e o identificador sugeridos podem ser editados antes de você salvar.",
+      "copyNeedsBundle": "Uma cópia precisa de seu próprio identificador de pacote."
+    },
+    "duplicate": {
+      "button": "Duplicado",
+      "title": "Duplicar {name}"
     }
   },
   "repair": {

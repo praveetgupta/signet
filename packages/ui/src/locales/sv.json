@@ -1651,7 +1651,14 @@
       "customized": "Anpassad",
       "stripLabel": "Ta bort apptillägg",
       "stripHint": "Använder färre app-ID:n. Valfria tillägg som widgets, delningsåtgärder och meddelandehanterare är inte installerade. Klockappar behålls.",
-      "stripped": "Förlängningar borttagna"
+      "stripped": "Förlängningar borttagna",
+      "copyName": "{name} kopia",
+      "copyBody": "Ge denna kopia en egen paketidentifierare. Det föreslagna namnet och identifieraren kan redigeras innan du sparar.",
+      "copyNeedsBundle": "En kopia behöver sin egen paketidentifierare."
+    },
+    "duplicate": {
+      "button": "Duplicera",
+      "title": "Dubblett {name}"
     }
   },
   "repair": {

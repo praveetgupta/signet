@@ -1651,7 +1651,14 @@
       "customized": "Personalizat",
       "stripLabel": "Eliminați extensiile de aplicație",
       "stripHint": "Utilizează mai puține ID-uri de aplicație. Extensiile opționale, cum ar fi widget-urile, acțiunile de partajare și gestionarea notificărilor nu sunt instalate. Aplicațiile pentru ceasuri sunt păstrate.",
-      "stripped": "Extensiile au fost eliminate"
+      "stripped": "Extensiile au fost eliminate",
+      "copyName": "{name} copie",
+      "copyBody": "Dați acestei copii propriul identificator de pachet. Numele și identificatorul sugerate pot fi editate înainte de a salva.",
+      "copyNeedsBundle": "O copie are nevoie de propriul identificator de pachet."
+    },
+    "duplicate": {
+      "button": "Duplicat",
+      "title": "Duplicați {name}"
     }
   },
   "repair": {

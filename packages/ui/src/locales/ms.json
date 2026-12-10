@@ -1651,7 +1651,14 @@
       "customized": "Disesuaikan",
       "stripLabel": "Alih keluar sambungan apl",
       "stripHint": "Menggunakan lebih sedikit ID Apl. Sambungan pilihan seperti widget, tindakan kongsi dan pengendali pemberitahuan tidak dipasang. Apl jam tangan disimpan.",
-      "stripped": "Sambungan dialih keluar"
+      "stripped": "Sambungan dialih keluar",
+      "copyName": "{name} salinan",
+      "copyBody": "Berikan salinan ini pengecam berkasnya sendiri. Nama dan pengecam yang dicadangkan boleh diedit sebelum anda menyimpan.",
+      "copyNeedsBundle": "Salinan memerlukan pengecam berkasnya sendiri."
+    },
+    "duplicate": {
+      "button": "Pendua",
+      "title": "Salin {name}"
     }
   },
   "repair": {

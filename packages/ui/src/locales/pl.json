@@ -1651,7 +1651,14 @@
       "customized": "Dostosowane",
       "stripLabel": "Usuń rozszerzenia aplikacji",
       "stripHint": "Używa mniejszej liczby identyfikatorów aplikacji. Opcjonalne rozszerzenia, takie jak widżety, akcje udostępniania i procedury obsługi powiadomień, nie są instalowane. Aplikacje zegarka zostaną zachowane.",
-      "stripped": "Usunięto rozszerzenia"
+      "stripped": "Usunięto rozszerzenia",
+      "copyName": "{name} kopia",
+      "copyBody": "Nadaj tej kopii własny identyfikator pakietu. Sugerowaną nazwę i identyfikator można edytować przed zapisaniem.",
+      "copyNeedsBundle": "Kopia potrzebuje własnego identyfikatora pakietu."
+    },
+    "duplicate": {
+      "button": "Duplikat",
+      "title": "Duplikat {name}"
     }
   },
   "repair": {

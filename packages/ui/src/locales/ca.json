@@ -1651,7 +1651,14 @@
       "customized": "Personalitzat",
       "stripLabel": "Elimina les extensions d'aplicacions",
       "stripHint": "Utilitza menys identificadors d'aplicació. Les extensions opcionals com ara ginys, accions per compartir i gestors de notificacions no estan instal·lades. Es conserven les aplicacions de rellotge.",
-      "stripped": "S'han eliminat les extensions"
+      "stripped": "S'han eliminat les extensions",
+      "copyName": "{name} còpia",
+      "copyBody": "Doneu a aquesta còpia el seu propi identificador de paquet. El nom i l'identificador suggerits es poden editar abans de desar.",
+      "copyNeedsBundle": "Una còpia necessita el seu propi identificador de paquet."
+    },
+    "duplicate": {
+      "button": "Duplicat",
+      "title": "Duplica {name}"
     }
   },
   "repair": {

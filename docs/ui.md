@@ -191,7 +191,7 @@ To add a palette, add its id to `paletteIds`, add its tokens to `palettes.ts` an
 
 The list (`state/preload/`, kept while you visit other sections) asks the Engine's `planInstall` for each app once the device and the Apple ID are ready, and shows what it says:
 
-- each app's name and version, how many App IDs it uses (with its extensions), whether it is new on the device or updates the version already there (keeping its data), and for SideStore that it gets the pairing file and certificate. **Customize** can change the Home Screen name or complete bundle identifier, or remove optional app extensions to use fewer App IDs; the row says when extensions will be removed, and Watch apps are kept;
+- each app's name and version, how many App IDs it uses (with its extensions), whether it is new on the device or updates the version already there (keeping its data), and for SideStore that it gets the pairing file and certificate. **Customize** can change the Home Screen name or complete bundle identifier, or remove optional app extensions to use fewer App IDs; the row says when extensions will be removed, and Watch apps are kept. **Duplicate** adds another row for the same app and opens Customize with a suggested distinct name and identifier; cancelling removes the new copy, and Save keeps it;
 - or why it can't be installed: needs a newer iOS (both versions said), an encrypted App Store app, not an app, a release that is gone. Each row can be removed.
 
 **This install** adds the ready apps up: new App IDs against what's left this week (and when the next frees), the free-app slots after the install (the run asks which app to remove when it would go over), the certificate and the team. **Install N apps** waits for:

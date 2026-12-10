@@ -1651,7 +1651,14 @@
       "customized": "定制",
       "stripLabel": "删除应用程序扩展",
       "stripHint": "使用更少的应用程序 ID。未安装可选扩展，例如小部件、共享操作和通知处理程序。手表应用程序被保留。",
-      "stripped": "扩展已删除"
+      "stripped": "扩展已删除",
+      "copyName": "{name} 副本",
+      "copyBody": "为该副本提供自己的包标识符。在保存之前可以编辑建议的名称和标识符。",
+      "copyNeedsBundle": "副本需要有自己的包标识符。"
+    },
+    "duplicate": {
+      "button": "复制",
+      "title": "重复 {name}"
     }
   },
   "repair": {

@@ -1,6 +1,5 @@
 import { Button } from '@heroui/react'
 import { X } from 'lucide-react'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AppIcon } from '@ui/components/app-icon.tsx'
@@ -9,6 +8,7 @@ import { RowChips } from '@ui/features/preload/home/components/row-chips.tsx'
 import { RowProblem } from '@ui/features/preload/home/components/row-problem.tsx'
 import { SaveIpaCheckbox } from '@ui/features/preload/home/components/save-ipa-checkbox.tsx'
 import type { PreloadRow as Row } from '@ui/features/preload/home/types.ts'
+import type { CopySuggestion } from '@ui/features/preload/home/utils/copy-suggestion.ts'
 import { customizationOf } from '@ui/features/preload/home/utils/customization.ts'
 import { sourceLine } from '@ui/features/preload/home/utils/source-line.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
@@ -20,6 +20,12 @@ type PreloadRowProps = {
   onRemove: (id: string) => void
   onSave: (id: string, save: boolean) => void
   onCustomize: (id: string, customize: InstallCustomization | undefined) => void
+  onDuplicate: (id: string) => void
+  customizingId: string | undefined
+  copyId: string | undefined
+  copyDraft: CopySuggestion | undefined
+  onOpenCustomize: (id: string) => void
+  onCloseCustomize: (id: string, saved: boolean) => void
 }
 
 /** An app in the list: its name and version once read, where it comes from, its facts or why it can't install. */
@@ -28,11 +34,17 @@ export const PreloadRow = ({
   rows,
   onRemove,
   onSave,
-  onCustomize
+  onCustomize,
+  onDuplicate,
+  customizingId,
+  copyId,
+  copyDraft,
+  onOpenCustomize,
+  onCloseCustomize
 }: PreloadRowProps) => {
   const { t } = useTranslation()
   const { fileSize } = useFormat()
-  const { item, plan, problem } = row
+  const { item, plan, problem, status } = row
   const customized = customizationOf(item.source)
   const name =
     customized?.displayName ?? plan?.inspection.app.name ?? item.label
@@ -52,10 +64,11 @@ export const PreloadRow = ({
     },
     fileSize
   )
-  const [isCustomizeOpen, setCustomizeOpen] = useState(false)
+  const isCustomizeOpen = customizingId === item.id
   const onPress = () => onRemove(item.id)
-  const onCustomizePress = () => setCustomizeOpen(true)
-  const onCustomizeClose = () => setCustomizeOpen(false)
+  const onCustomizePress = () => onOpenCustomize(item.id)
+  const onCustomizeClose = (saved: boolean) => onCloseCustomize(item.id, saved)
+  const onDuplicatePress = () => onDuplicate(item.id)
   const onSaveChange = (save: boolean) => onSave(item.id, save)
 
   return (
@@ -79,6 +92,16 @@ export const PreloadRow = ({
           </p>
         </div>
         <div className="flex items-center gap-1">
+          {item.source && !item.refused && status === 'ready' ? (
+            <Button
+              size="sm"
+              variant="tertiary"
+              aria-label={t('preload.duplicate.title', { name })}
+              onPress={onDuplicatePress}
+            >
+              {t('preload.duplicate.button')}
+            </Button>
+          ) : null}
           {item.source && !item.refused ? (
             <Button
               size="sm"
@@ -119,6 +142,8 @@ export const PreloadRow = ({
           rows={rows}
           onCustomize={onCustomize}
           onClose={onCustomizeClose}
+          copyMode={copyId === item.id}
+          suggestion={copyId === item.id ? copyDraft : undefined}
         />
       ) : null}
     </>

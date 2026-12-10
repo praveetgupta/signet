@@ -1651,7 +1651,14 @@
       "customized": "Tilpasset",
       "stripLabel": "Fjern apputvidelser",
       "stripHint": "Bruker færre app-ID-er. Valgfrie utvidelser som widgets, delingshandlinger og varslingsbehandlere er ikke installert. Klokkeapper beholdes.",
-      "stripped": "Forlengelser fjernet"
+      "stripped": "Forlengelser fjernet",
+      "copyName": "{name} kopi",
+      "copyBody": "Gi denne kopien sin egen pakkeidentifikator. Det foreslåtte navnet og identifikatoren kan redigeres før du lagrer.",
+      "copyNeedsBundle": "En kopi trenger sin egen buntidentifikator."
+    },
+    "duplicate": {
+      "button": "Kopiere",
+      "title": "Duplikat {name}"
     }
   },
   "repair": {

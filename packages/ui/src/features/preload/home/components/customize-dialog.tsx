@@ -13,7 +13,10 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
+import type { CopySuggestion } from '@ui/features/preload/home/utils/copy-suggestion.ts'
 import {
+  type BundleProblem,
+  bundleProblemKey,
   customizationOf,
   customizationProblems,
   duplicateBundleId,
@@ -25,7 +28,10 @@ type CustomizeDialogProps = {
   row: PreloadRow
   rows: readonly PreloadRow[]
   onCustomize: (id: string, customize: InstallCustomization | undefined) => void
-  onClose: () => void
+  /** `saved` distinguishes Save from every dismissal, so a just-created copy can be cancelled away. */
+  onClose: (saved: boolean) => void
+  copyMode?: boolean | undefined
+  suggestion?: CopySuggestion | undefined
 }
 
 /** Advanced per-app identity choices; empty fields keep Signet's default name and `<original>.<TEAMID>` identifier. */
@@ -33,26 +39,31 @@ export const CustomizeDialog = ({
   row,
   rows,
   onCustomize,
-  onClose
+  onClose,
+  copyMode = false,
+  suggestion
 }: CustomizeDialogProps) => {
   const { t } = useTranslation()
   const current = customizationOf(row.item.source)
-  const [displayName, setDisplayName] = useState(current?.displayName ?? '')
-  const [bundleId, setBundleId] = useState(current?.bundleId ?? '')
+  const [displayName, setDisplayName] = useState(
+    copyMode ? (suggestion?.displayName ?? '') : (current?.displayName ?? '')
+  )
+  const [bundleId, setBundleId] = useState(
+    copyMode ? (suggestion?.bundleId ?? '') : (current?.bundleId ?? '')
+  )
   const [stripExtensions, setStripExtensions] = useState(
     current?.stripExtensions === true
   )
   const [nameProblem, setNameProblem] = useState(false)
-  const [bundleProblem, setBundleProblem] = useState<
-    'invalid' | 'duplicate' | undefined
-  >()
+  const [bundleProblem, setBundleProblem] = useState<BundleProblem>()
   const originalName = row.plan?.inspection.app.name ?? row.item.label
   const defaultBundleId = row.plan
     ? `${row.plan.inspection.app.identifier}.${row.plan.team.id}`
     : t('preload.customize.bundlePending')
   const onOpenChange = (isOpen: boolean) => {
-    if (!isOpen) onClose()
+    if (!isOpen) onClose(false)
   }
+  const onCancel = () => onClose(false)
   const onDisplayNameChange = (value: string) => {
     setDisplayName(value)
     setNameProblem(false)
@@ -71,12 +82,16 @@ export const CustomizeDialog = ({
   const onFormSubmit = (event: FormEvent) => {
     event.preventDefault()
     const problems = customizationProblems(displayName, bundleId)
+    const required = copyMode && !bundleId.trim()
     const duplicate =
-      !problems.bundleId && duplicateBundleId(rows, row.item.id, bundleId)
-    if (problems.displayName || problems.bundleId || duplicate) {
+      !required &&
+      !problems.bundleId &&
+      duplicateBundleId(rows, row.item.id, bundleId)
+    if (problems.displayName || problems.bundleId || required || duplicate) {
       setNameProblem(problems.displayName !== undefined)
-      let nextBundleProblem: 'invalid' | 'duplicate' | undefined
-      if (problems.bundleId) nextBundleProblem = 'invalid'
+      let nextBundleProblem: BundleProblem | undefined
+      if (required) nextBundleProblem = 'required'
+      else if (problems.bundleId) nextBundleProblem = 'invalid'
       else if (duplicate) nextBundleProblem = 'duplicate'
       setBundleProblem(nextBundleProblem)
       return
@@ -86,7 +101,7 @@ export const CustomizeDialog = ({
       row.item.id,
       normalizeCustomization(displayName, bundleId, stripExtensions)
     )
-    onClose()
+    onClose(true)
   }
 
   return (
@@ -100,12 +115,21 @@ export const CustomizeDialog = ({
             >
               <Modal.Header>
                 <Modal.Heading>
-                  {t('preload.customize.title', { name: originalName })}
+                  {t(
+                    copyMode
+                      ? 'preload.duplicate.title'
+                      : 'preload.customize.title',
+                    { name: originalName }
+                  )}
                 </Modal.Heading>
               </Modal.Header>
               <Modal.Body className="flex flex-col gap-3">
                 <p className="text-muted text-sm">
-                  {t('preload.customize.body')}
+                  {t(
+                    copyMode
+                      ? 'preload.customize.copyBody'
+                      : 'preload.customize.body'
+                  )}
                 </p>
                 <TextField
                   value={displayName}
@@ -141,11 +165,7 @@ export const CustomizeDialog = ({
                   />
                   {bundleProblem ? (
                     <FieldError>
-                      {t(
-                        bundleProblem === 'duplicate'
-                          ? 'preload.customize.duplicateBundle'
-                          : 'preload.customize.invalidBundle'
-                      )}
+                      {t(bundleProblemKey(bundleProblem))}
                     </FieldError>
                   ) : null}
                 </TextField>
@@ -176,17 +196,19 @@ export const CustomizeDialog = ({
                 </p>
               </Modal.Body>
               <Modal.Footer className="flex flex-wrap justify-end gap-2">
-                <Button
-                  variant="ghost"
-                  className="mr-auto shrink-0"
-                  onPress={onReset}
-                >
-                  {t('preload.customize.reset')}
-                </Button>
+                {!copyMode ? (
+                  <Button
+                    variant="ghost"
+                    className="mr-auto shrink-0"
+                    onPress={onReset}
+                  >
+                    {t('preload.customize.reset')}
+                  </Button>
+                ) : null}
                 <Button
                   variant="tertiary"
                   className="shrink-0"
-                  onPress={onClose}
+                  onPress={onCancel}
                 >
                   {t('prompts.cancel')}
                 </Button>

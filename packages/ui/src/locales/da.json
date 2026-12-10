@@ -1651,7 +1651,14 @@
       "customized": "Tilpasset",
       "stripLabel": "Fjern appudvidelser",
       "stripHint": "Bruger færre app-id'er. Valgfrie udvidelser såsom widgets, delehandlinger og meddelelsesbehandlere er ikke installeret. Ur-apps bevares.",
-      "stripped": "Udvidelser fjernet"
+      "stripped": "Udvidelser fjernet",
+      "copyName": "{name} kopi",
+      "copyBody": "Giv denne kopi sin egen bundle-id. Det foreslåede navn og identifikator kan redigeres, før du gemmer.",
+      "copyNeedsBundle": "En kopi har brug for sin egen bundle-id."
+    },
+    "duplicate": {
+      "button": "Duplikere",
+      "title": "Dublet {name}"
     }
   },
   "repair": {

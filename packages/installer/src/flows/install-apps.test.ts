@@ -138,6 +138,27 @@ describe('installApps', () => {
     expect(h.signer.calls.signed.at(-1)?.stripExtensions).toBe(true)
   })
 
+  it('installs two copies of one app under distinct identities', async () => {
+    const h = createHarness()
+    const copyId = 'dev.signet.copy'
+    const result = await h.engine.installApps(
+      install([
+        file('one.ipa'),
+        { ...file('one.ipa'), customize: { bundleId: copyId } }
+      ]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(
+      h.signer.calls.signed.map((request) => request.newMainBundleId)
+    ).toEqual([`com.example.app.${FREE_TEAM.id}`, copyId])
+    expect(h.devices.calls.installs).toHaveLength(2)
+    expect((await h.engine.installedSource(UDID, copyId)).kind).toBe(
+      'installed'
+    )
+  })
+
   it('does not provision optional extensions when they are stripped', async () => {
     const plain = createHarness()
     await withExtension(plain)

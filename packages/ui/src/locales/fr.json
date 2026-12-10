@@ -1651,7 +1651,14 @@
       "customized": "Personnalisé",
       "stripLabel": "Supprimer les extensions d'application",
       "stripHint": "Utilise moins d’identifiants d’application. Les extensions facultatives telles que les widgets, les actions de partage et les gestionnaires de notifications ne sont pas installées. Les applications de montre sont conservées.",
-      "stripped": "Extensions supprimées"
+      "stripped": "Extensions supprimées",
+      "copyName": "Copie {name}",
+      "copyBody": "Donnez à cette copie son propre identifiant de bundle. Le nom et l'identifiant suggérés sont modifiables avant l'enregistrement.",
+      "copyNeedsBundle": "Une copie a besoin de son propre identifiant de bundle."
+    },
+    "duplicate": {
+      "button": "Double",
+      "title": "Dupliquer {name}"
     }
   },
   "repair": {

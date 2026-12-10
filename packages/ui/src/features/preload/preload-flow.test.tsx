@@ -91,6 +91,79 @@ describe('the Preload page', () => {
     )
   }, 20_000)
 
+  it('duplicates an app as an editable copy with its own identity', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+
+    await user.click(
+      within(await row('Feather')).getByRole('button', {
+        name: t('preload.duplicate.title', { name: 'Feather' })
+      })
+    )
+    const dialog = await screen.findByRole('dialog')
+    expect(
+      within(dialog).getByText(t('preload.customize.copyBody'))
+    ).toBeDefined()
+    const nameField = within(dialog).getByLabelText(
+      t('preload.customize.nameLabel')
+    ) as HTMLInputElement
+    const bundleField = within(dialog).getByLabelText(
+      t('preload.customize.bundleLabel')
+    ) as HTMLInputElement
+    expect(nameField.value).toBe('Feather copy')
+    expect(bundleField.value).toBe('com.example.feather.A1B2C3D4E5.copy')
+
+    await user.clear(bundleField)
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    expect(
+      await within(dialog).findByText(t('preload.customize.copyNeedsBundle'))
+    ).toBeDefined()
+    await user.type(bundleField, 'com.example.feather.A1B2C3D4E5.copy')
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    const copied = await row('Feather copy')
+    expect(copied.textContent).toContain(t('preload.customize.customized'))
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+    expect(installButton().textContent).toContain(
+      t('preload.install', { count: 2 })
+    )
+  }, 20_000)
+
+  it('cancelling a new copy removes it', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+
+    await user.click(
+      within(await row('Feather')).getByRole('button', {
+        name: t('preload.duplicate.title', { name: 'Feather' })
+      })
+    )
+    const dialog = await screen.findByRole('dialog')
+    await user.click(
+      within(dialog).getByRole('button', { name: t('prompts.cancel') })
+    )
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await waitFor(async () =>
+      expect(within(await list()).getAllByRole('listitem')).toHaveLength(1)
+    )
+    expect(screen.queryByText('Feather copy')).toBeNull()
+  }, 20_000)
+
   it('validates, keeps and resets a custom app name and bundle identity', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

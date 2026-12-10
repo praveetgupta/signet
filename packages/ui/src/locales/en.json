@@ -1651,7 +1651,14 @@
       "customized": "Customized",
       "stripLabel": "Remove app extensions",
       "stripHint": "Uses fewer App IDs. Optional extensions such as widgets, share actions and notification handlers are not installed. Watch apps are kept.",
-      "stripped": "Extensions removed"
+      "stripped": "Extensions removed",
+      "copyName": "{name} copy",
+      "copyBody": "Give this copy its own bundle identifier. The suggested name and identifier are editable before you save.",
+      "copyNeedsBundle": "A copy needs its own bundle identifier."
+    },
+    "duplicate": {
+      "button": "Duplicate",
+      "title": "Duplicate {name}"
     }
   },
   "repair": {

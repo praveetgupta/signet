@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { PageHeader } from '@ui/components/page-header.tsx'
 import { RunElsewhereNotice } from '@ui/components/run-elsewhere-notice.tsx'
@@ -19,6 +20,10 @@ import { useFileDrop } from '@ui/features/preload/home/hooks/use-file-drop.ts'
 import { usePlanTarget } from '@ui/features/preload/home/hooks/use-plan-target.ts'
 import { usePreloadRows } from '@ui/features/preload/home/hooks/use-preload-rows.ts'
 import type { PreloadTab } from '@ui/features/preload/home/types.ts'
+import {
+  type CopySuggestion,
+  copySuggestion
+} from '@ui/features/preload/home/utils/copy-suggestion.ts'
 import { preloadReadiness } from '@ui/features/preload/home/utils/preload-readiness.ts'
 import { preloadTotals } from '@ui/features/preload/home/utils/preload-totals.ts'
 import { runAppsOf } from '@ui/features/preload/home/utils/run-apps-of.ts'
@@ -33,7 +38,15 @@ import { isRunActive } from '@ui/state/active-run/run-view.ts'
  * uses, and Install. Sources: the app sources Browse apps reads.
  */
 export const PreloadHome = () => {
-  const { items, remove, setSave, setCustomize, clear } = usePreloadList()
+  const { t } = useTranslation()
+  const {
+    items,
+    copy: copyItem,
+    remove,
+    setSave,
+    setCustomize,
+    clear
+  } = usePreloadList()
   const engine = useEngine()
   const { run, startApps } = useRun()
   const { target, deviceState, accountState, iosVersion } = usePlanTarget()
@@ -41,6 +54,9 @@ export const PreloadHome = () => {
   const isOver = useFileDrop(addFiles)
   const [isLinkOpen, setLinkOpen] = useState(false)
   const [tab, setTab] = useState<PreloadTab>('apps')
+  const [customizingId, setCustomizingId] = useState<string>()
+  const [copyingId, setCopyingId] = useState<string>()
+  const [copyDraft, setCopyDraft] = useState<CopySuggestion>()
   const rows = usePreloadRows(items, target)
   const totals = preloadTotals(rows)
   const readiness = preloadReadiness(
@@ -53,6 +69,29 @@ export const PreloadHome = () => {
   const onLink = () => setLinkOpen(true)
   const onCloseLink = () => setLinkOpen(false)
   const onManageSources = () => setTab('sources')
+  const onDuplicate = (id: string) => {
+    const original = rows.find((row) => row.item.id === id)
+    if (!original) return
+    const copied = copyItem(id)
+    if (!copied) return
+    setCopyDraft(
+      copySuggestion(original, rows, (name) =>
+        t('preload.customize.copyName', { name })
+      )
+    )
+    setCopyingId(copied)
+    setCustomizingId(copied)
+  }
+  const onOpenCustomize = (id: string) => setCustomizingId(id)
+  const onCloseCustomize = (id: string, saved: boolean) => {
+    if (id === copyingId) {
+      if (!saved) remove(id)
+      setCopyingId(undefined)
+      setCopyDraft(undefined)
+    }
+    setCustomizingId(undefined)
+  }
+
   const onInstall = async () => {
     if (!target) return
     const apps = runAppsOf(rows)
@@ -106,6 +145,12 @@ export const PreloadHome = () => {
               onRemove={remove}
               onSave={setSave}
               onCustomize={setCustomize}
+              onDuplicate={onDuplicate}
+              customizingId={customizingId}
+              copyId={copyingId}
+              copyDraft={copyDraft}
+              onOpenCustomize={onOpenCustomize}
+              onCloseCustomize={onCloseCustomize}
             />
             {totals.apps > 0 ? <PreloadSummary totals={totals} /> : null}
             <PreloadFooter

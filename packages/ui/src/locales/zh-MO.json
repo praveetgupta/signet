@@ -1651,7 +1651,14 @@
       "customized": "客製化",
       "stripLabel": "刪除應用程式擴充",
       "stripHint": "使用更少的應用程式 ID。未安裝可選擴展，例如小部件、共用操作和通知處理程序。手錶應用程式被保留。",
-      "stripped": "擴充功能已刪除"
+      "stripped": "擴充功能已刪除",
+      "copyName": "{name} 副本",
+      "copyBody": "為該副本提供自己的包標識符。在儲存之前可以編輯建議的名稱和識別碼。",
+      "copyNeedsBundle": "副本需要有自己的包標識符。"
+    },
+    "duplicate": {
+      "button": "複製",
+      "title": "重複 {name}"
     }
   },
   "repair": {
