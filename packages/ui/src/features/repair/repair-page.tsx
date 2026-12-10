@@ -67,7 +67,10 @@ export const RepairPage = () => {
         variant: 'sidestore',
         channel: health?.channel ?? 'stable'
       },
-      options
+      {
+        ...options,
+        ...(health?.customize ? { customize: health.customize } : {})
+      }
     )
   }
 

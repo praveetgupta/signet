@@ -111,6 +111,26 @@ describe('Repair SideStore', () => {
     ).toBeDefined()
   })
 
+  it('repairs a customized SideStore found by its Signet mark', async () => {
+    const user = await open({ scenario: 'sidestore-custom' })
+
+    expect(
+      await screen.findByText(t('repair.plan.reinstall'), {}, REVEALED)
+    ).toBeDefined()
+
+    await user.click(
+      screen.getByRole('button', { name: t('repair.plan.start') })
+    )
+
+    expect(
+      await screen.findByRole(
+        'heading',
+        { name: t('repair.run.title.completed') },
+        REVEALED
+      )
+    ).toBeDefined()
+  }, 20_000)
+
   it('installs SideStore again when it lost its certificate, then checks again', async () => {
     const user = await open({ scenario: 'sidestore-broken' })
 

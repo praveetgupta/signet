@@ -56,7 +56,8 @@ export const sideStoreFlow = (
   const source: AppSource = compact({
     kind: 'catalog' as const,
     appId: VARIANTS[input.variant].appId,
-    channel: input.channel
+    channel: input.channel,
+    customize: input.customize
   })
 
   return {

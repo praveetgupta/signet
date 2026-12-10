@@ -39,6 +39,7 @@ export const rememberInstalled = async (
         udid: state.udid,
         bundleId,
         originalBundleId: inspection.app.identifier,
+        teamId: required(state.team, 'team').id,
         name: customize?.displayName ?? inspection.app.name,
         version: inspection.app.version,
         origin: originOf(job),

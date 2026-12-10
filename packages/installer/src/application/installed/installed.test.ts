@@ -75,6 +75,7 @@ describe('installed apps', () => {
       expiresAt: EXPIRES,
       record: {
         originalBundleId: 'com.example.app',
+        teamId: FREE_TEAM.id,
         origin: { kind: 'url', url: 'https://example.com/one.ipa' }
       }
     })

@@ -12,6 +12,8 @@ import {
 } from '@installer/__tests__/fakes.ts'
 import type { DirectDownloads } from '@installer/domain/ports/types.ts'
 import { createEngine } from '@installer/engine.ts'
+import { createMemoryInstalledStore } from '@installer/infrastructure/memory-installed-store.ts'
+import { createMemoryKeptIpaStore } from '@installer/infrastructure/memory-kept-ipa-store.ts'
 import type { PromptHandler, PromptRequest } from '@installer/pipeline/types.ts'
 import { ErrorCode, SignetError } from '@signet/kernel'
 
@@ -27,6 +29,8 @@ export const createHarness = (options: HarnessOptions = {}) => {
   const apple = fakeApple(options.apple)
   const catalog = fakeCatalog()
   const signer = fakeSigner(options.signerIds)
+  const installed = createMemoryInstalledStore()
+  const kept = createMemoryKeptIpaStore()
   const secrets = memorySecrets()
   const scratch = memoryScratch()
   // Save signed .ipa instead: what was written, by folder and name.
@@ -65,6 +69,8 @@ export const createHarness = (options: HarnessOptions = {}) => {
     catalog: catalog.catalog,
     secrets,
     scratch,
+    installed,
+    kept,
     signer: signer.signer,
     signedIpaFolder,
     directDownloads
@@ -78,6 +84,8 @@ export const createHarness = (options: HarnessOptions = {}) => {
     signer,
     secrets,
     scratch,
+    installed,
+    kept,
     saved,
     directCalls
   }

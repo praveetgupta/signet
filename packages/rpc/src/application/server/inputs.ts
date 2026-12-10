@@ -26,7 +26,7 @@ export type SourceContext = {
   readonly udid: string
 }
 
-const exactCustomization = (
+export const exactCustomization = (
   customize:
     | {
         readonly displayName?: string | undefined

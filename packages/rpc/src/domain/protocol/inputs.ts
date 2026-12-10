@@ -163,6 +163,7 @@ export const repairSideStoreInputSchema = z.object({
   teamId,
   channel: channelSchema.optional(),
   bundleId: textSchema,
+  customize: customizeSchema.optional(),
   reinstall: z.boolean(),
   profile: z.boolean(),
   pairing: z.boolean(),

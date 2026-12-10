@@ -37,9 +37,7 @@ export const useDeviceChecklist = (
     isLocked: view.check?.locked ?? false,
     developerMode: view.check?.developerMode,
     hasInstalled: (installed.data?.length ?? 0) > 0,
-    hasSideStore: (installed.data ?? []).some((app) =>
-      isSideStore(app.bundleId)
-    ),
+    hasSideStore: (installed.data ?? []).some((app) => isSideStore(app)),
     hasLocalDevVpn: apps.data?.localDevVpn ?? false,
     ticked
   })

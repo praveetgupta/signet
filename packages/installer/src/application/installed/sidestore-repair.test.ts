@@ -17,7 +17,12 @@ import {
 } from '@installer/application/installed/marker.ts'
 import { CERTIFICATE_ID_KEY } from '@installer/sidestore/constants.ts'
 import type { RemotePairingState } from '@signet/device'
-import { createDict, type PlistValue, serializeXmlPlist } from '@signet/kernel'
+import {
+  createDict,
+  type PlistValue,
+  serializeXmlPlist,
+  utf8Encode
+} from '@signet/kernel'
 
 vi.mock('@signet/signer', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@signet/signer')>()),
@@ -31,6 +36,10 @@ const REMOTE_PATH = 'Documents/PairingFile_RemoteRP.plist'
 
 type Setup = {
   readonly bundleId?: string
+  /** The team whose profile and marker identity the fixture carries. */
+  readonly teamId?: string
+  /** false: iOS has already removed its expired profile. */
+  readonly withProfile?: boolean
   /** The serial in Signet's mark; none: no mark. */
   readonly signedWith?: string
   /** `ALTCertificateID` in its Info.plist. */
@@ -47,6 +56,8 @@ type Setup = {
 
 const harnessFor = ({
   bundleId = SIDESTORE,
+  teamId = FREE_TEAM.id,
+  withProfile = true,
   signedWith,
   holds,
   pairedWith,
@@ -63,7 +74,15 @@ const harnessFor = ({
       markerFor(
         'com.SideStore.SideStore',
         { kind: 'catalog', appId: 'sidestore', channel: 'stable' },
-        signedWith
+        signedWith,
+        {
+          bundleId,
+          teamId,
+          customize:
+            bundleId === SIDESTORE
+              ? undefined
+              : { bundleId, displayName: 'My SideStore' }
+        }
       )
     ])
   if (holds) raw.push([CERTIFICATE_ID_KEY, holds])
@@ -83,7 +102,7 @@ const harnessFor = ({
           }
         ]
       ]),
-      profiles: [profile('sidestore', FREE_TEAM.id, bundleId)],
+      profiles: withProfile ? [profile('sidestore', teamId, bundleId)] : [],
       files: new Map([
         ...(pairedWith
           ? ([
@@ -190,9 +209,135 @@ describe('checkSideStore', () => {
     })
   })
 
+  it('finds a customized SideStore by its Signet mark, with its team and identity choices', async () => {
+    const bundleId = 'dev.signet.my-store'
+    const result = await check({
+      bundleId,
+      signedWith: VALID,
+      holds: VALID,
+      pairedWith: HOST_ID
+    })
+
+    expect(result.sideStore).toMatchObject({
+      bundleId,
+      signedBy: 'team',
+      customize: { bundleId, displayName: 'My SideStore' },
+      signing: 'valid',
+      pairing: 'this-computer'
+    })
+  })
+
+  it('finds a customized SideStore from its installed record even without a readable marker', async () => {
+    const bundleId = 'dev.signet.my-store'
+    const customize = { bundleId, displayName: 'My SideStore' }
+    const harness = harnessFor({
+      bundleId,
+      withProfile: false,
+      holds: VALID,
+      pairedWith: HOST_ID
+    })
+    await harness.installed.set(
+      `installed/${UDID}`,
+      utf8Encode(
+        JSON.stringify([
+          {
+            udid: UDID,
+            bundleId,
+            originalBundleId: 'com.SideStore.SideStore',
+            teamId: FREE_TEAM.id,
+            name: 'My SideStore',
+            version: '0.6.2',
+            origin: {
+              kind: 'catalog',
+              appId: 'sidestore',
+              channel: 'stable'
+            },
+            installedAt: new Date().toISOString(),
+            keptKey: `${UDID}/${bundleId}.ipa`,
+            customize
+          }
+        ])
+      )
+    )
+
+    const result = await harness.engine.checkSideStore({
+      udid: UDID,
+      accountId: ACCOUNT
+    })
+
+    expect(result.sideStore).toMatchObject({
+      bundleId,
+      signedBy: 'team',
+      customize,
+      signing: 'unknown'
+    })
+  })
+
+  it('knows a customized SideStore another Apple ID signed from the team in its embedded marker', async () => {
+    const bundleId = 'dev.signet.my-store'
+    const result = await check({
+      bundleId,
+      teamId: 'OTHERTEAM',
+      signedWith: VALID
+    })
+
+    expect(result.sideStore).toMatchObject({
+      bundleId,
+      signedBy: 'other-apple-id',
+      customize: { bundleId, displayName: 'My SideStore' },
+      signing: 'unknown'
+    })
+  })
+
+  it('knows a customized SideStore another Apple ID signed from its local record', async () => {
+    const bundleId = 'dev.signet.my-store'
+    const customize = { bundleId, displayName: 'My SideStore' }
+    const harness = harnessFor({ bundleId, withProfile: false })
+    await harness.installed.set(
+      `installed/${UDID}`,
+      utf8Encode(
+        JSON.stringify([
+          {
+            udid: UDID,
+            bundleId,
+            originalBundleId: 'com.SideStore.SideStore',
+            teamId: 'OTHERTEAM',
+            name: 'My SideStore',
+            version: '0.6.2',
+            origin: {
+              kind: 'catalog',
+              appId: 'sidestore',
+              channel: 'stable'
+            },
+            installedAt: new Date().toISOString(),
+            keptKey: `${UDID}/${bundleId}.ipa`,
+            customize
+          }
+        ])
+      )
+    )
+
+    const result = await harness.engine.checkSideStore({
+      udid: UDID,
+      accountId: ACCOUNT
+    })
+
+    expect(result.sideStore).toMatchObject({
+      bundleId,
+      signedBy: 'other-apple-id',
+      customize,
+      signing: 'unknown'
+    })
+  })
+
   it("knows a SideStore another Apple ID signed, and doesn't read a locked device", async () => {
     expect(
-      (await check({ bundleId: 'com.SideStore.SideStore.OTHERTEAM' })).sideStore
+      (
+        await check({
+          bundleId: 'com.SideStore.SideStore.OTHERTEAM',
+          teamId: 'OTHERTEAM'
+        })
+      ).sideStore
     ).toMatchObject({ signedBy: 'other-apple-id', signing: 'unknown' })
 
     const locked = await check({ locked: true })
@@ -223,6 +368,51 @@ describe('repairSideStore', () => {
     expect(
       harness.devices.calls.placed[0]?.map((target) => target.path)
     ).toEqual([PAIRING_PATH, 'Documents/ALTPairingFile.mobiledevicepairing'])
+  })
+
+  it('reinstalls a customized SideStore with the same identity', async () => {
+    const harness = harnessFor({})
+    const customize = {
+      bundleId: 'dev.signet.my-store',
+      displayName: 'My SideStore'
+    }
+    const result = await harness.engine.repairSideStore(
+      {
+        udid: UDID,
+        accountId: ACCOUNT,
+        bundleId: customize.bundleId,
+        customize,
+        reinstall: true,
+        profile: false,
+        pairing: false
+      },
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(harness.signer.calls.signed[0]?.newMainBundleId).toBe(
+      customize.bundleId
+    )
+    expect(harness.devices.calls.installs).toHaveLength(1)
+  })
+
+  it('keeps a custom final bundle ID even when its recorded choices are incomplete', async () => {
+    const harness = harnessFor({})
+    const bundleId = 'dev.signet.my-store'
+    const result = await harness.engine.repairSideStore(
+      {
+        udid: UDID,
+        accountId: ACCOUNT,
+        bundleId,
+        reinstall: true,
+        profile: false,
+        pairing: false
+      },
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(harness.signer.calls.signed[0]?.newMainBundleId).toBe(bundleId)
   })
 
   it('installs SideStore again from the catalog, with its pairing file', async () => {

@@ -3,7 +3,10 @@
 // its own, or it's out of date; else a new profile when it expired or is about to, and this computer's pairing file
 // when it's missing or another computer's.
 import type { FlowRuntime } from '@installer/application/runtime.ts'
-import type { InstallState } from '@installer/domain/types.ts'
+import type {
+  InstallCustomization,
+  InstallState
+} from '@installer/domain/types.ts'
 import type { Flow } from '@installer/flows/flow.ts'
 import { sideStoreFlow } from '@installer/flows/install-sidestore.ts'
 import { pipeline } from '@installer/pipeline/pipeline.ts'
@@ -21,8 +24,10 @@ export type RepairSideStoreInput = {
   readonly accountId: string
   readonly teamId?: string
   readonly channel?: Channel
-  /** SideStore as installed (`com.SideStore.SideStore.<TEAMID>`). */
+  /** SideStore as installed, including a custom final bundle ID. */
   readonly bundleId: string
+  /** Identity choices Signet installed it with; a reinstall must keep them so it replaces the same app and data. */
+  readonly customize?: InstallCustomization
   /** Install it again from the catalog; covers the other fixes. */
   readonly reinstall: boolean
   /** A new profile only (it expired, or is about to). */
@@ -34,6 +39,14 @@ export type RepairSideStoreInput = {
 }
 
 export const REPAIR_SIDESTORE = 'repairSideStore'
+
+/** A repair reinstalls the app it was asked to repair, never a stock copy beside it. */
+const identityToPreserve = (
+  input: RepairSideStoreInput
+): InstallCustomization => ({
+  ...input.customize,
+  bundleId: input.bundleId
+})
 
 export const repairSideStoreFlow = (
   runtime: FlowRuntime,
@@ -47,6 +60,7 @@ export const repairSideStoreFlow = (
         accountId: input.accountId,
         teamId: input.teamId,
         channel: input.channel,
+        customize: identityToPreserve(input),
         tryAnyway: input.tryAnyway,
         variant: 'sidestore' as const
       }),

@@ -136,6 +136,30 @@ const readOrigin = (dict: PlistDict): AppOrigin | undefined => {
   return undefined
 }
 
+/** The identity a current mark claims, before the signing team is known: enough to recognise a customized app. */
+export const readMarkerIdentity = (
+  raw: PlistDict,
+  bundleId: string
+):
+  | {
+      readonly originalBundleId: string
+      readonly teamId?: string | undefined
+    }
+  | undefined => {
+  const marker: PlistValue | undefined = raw[MARKER_KEY]
+
+  if (!isPlistDict(marker)) return undefined
+
+  const originalBundleId = text(marker, 'OriginalBundleID')
+  if (!originalBundleId || text(marker, 'BundleID') !== bundleId)
+    return undefined
+
+  return compact({
+    originalBundleId,
+    teamId: text(marker, 'TeamID')
+  })
+}
+
 /**
  * Signet's mark on an installed app (its Info.plist as the device returned it), if it has one. The mark comes from
  * the app itself, so it counts only when its recorded team and final bundle ID name the app it's in. A mark

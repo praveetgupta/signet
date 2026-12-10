@@ -3,6 +3,11 @@
 // and the pairing files in its Documents, the remote one checked with the device) and asks Apple which of the team's
 // certificates still sign.
 import { listInstalledApps } from '@installer/application/installed/list-installed.ts'
+import {
+  readMarker,
+  readMarkerIdentity
+} from '@installer/application/installed/marker.ts'
+import { readRecords } from '@installer/application/installed/records.ts'
 import { validCertificateSerials } from '@installer/application/installed/valid-certificates.ts'
 import {
   classicPairingOf,
@@ -13,6 +18,7 @@ import { createFlowRuntime } from '@installer/application/runtime.ts'
 import { queryTeam } from '@installer/application/team.ts'
 import type {
   InstalledApp,
+  InstalledRecord,
   SideStoreCheck,
   SideStoreHealth,
   SideStoreSigner
@@ -40,10 +46,16 @@ export type CheckSideStoreQuery = {
 const SIDESTORE_APP_ID = 'sidestore'
 const DEFAULT_CHANNEL: Channel = 'stable'
 
-/** SideStore's bundle id as installed: its own, or sideloaded as `<id>.<TEAMID>`. */
-const isSideStore = (bundleId: string): boolean =>
+/** SideStore's bundle id as installed without customization: its own, or sideloaded as `<id>.<TEAMID>`. */
+const isStockSideStore = (bundleId: string): boolean =>
   bundleId === SIDESTORE_BUNDLE_ID ||
   bundleId.startsWith(`${SIDESTORE_BUNDLE_ID}.`)
+
+/** SideStore as Signet marked or recorded it, however its final bundle ID was customized. */
+const isMarkedSideStore = (app: InstalledApp): boolean =>
+  isStockSideStore(app.bundleId) ||
+  app.marker?.originalBundleId === SIDESTORE_BUNDLE_ID ||
+  app.record?.originalBundleId === SIDESTORE_BUNDLE_ID
 
 const teamIdOf = (bundleId: string): string =>
   bundleId.slice(SIDESTORE_BUNDLE_ID.length + 1)
@@ -85,8 +97,16 @@ const latestVersion = async (
   }
 }
 
-const channelOf = (app: InstalledApp | undefined): Channel => {
-  const origin = app?.record?.origin ?? app?.marker?.origin
+const channelOf = (
+  app: InstalledApp | undefined,
+  embeddedMarker: InstalledApp['marker'] | undefined,
+  recorded: InstalledRecord | undefined
+): Channel => {
+  const origin =
+    app?.record?.origin ??
+    app?.marker?.origin ??
+    embeddedMarker?.origin ??
+    recorded?.origin
 
   return origin?.kind === 'catalog' && origin.channel
     ? origin.channel
@@ -118,10 +138,10 @@ const serialsFor = async (
 }
 
 const signingOf = (
-  app: InstalledApp | undefined,
+  marker: InstalledApp['marker'] | undefined,
   valid: ReadonlySet<string> | undefined
 ): SideStoreHealth['signing'] => {
-  const serial = app?.marker?.certificateSerial
+  const serial = marker?.certificateSerial
 
   if (!(serial && valid)) return 'unknown'
 
@@ -155,22 +175,55 @@ export const checkSideStore = async (
     // A locked device keeps its apps' containers closed: there's nothing more to read until it's unlocked.
     if (locked) return { locked, developerMode }
 
-    const installed = (await handle.listApps('User')).find((app) =>
-      isSideStore(app.bundleId)
+    const onDevice = await handle.listApps('User')
+    const listedApps = await listInstalledApps(
+      deps,
+      query.udid,
+      teams.map((candidate) => candidate.id)
     )
+    const markedListed = listedApps.filter(isMarkedSideStore)
+    const listed =
+      markedListed.find((app) => app.teamId === team.id) ?? markedListed.at(0)
+    const matchingRecords = (await readRecords(deps, query.udid)).filter(
+      (record) =>
+        record.originalBundleId === SIDESTORE_BUNDLE_ID &&
+        onDevice.some((app) => app.bundleId === record.bundleId)
+    )
+    const recorded =
+      matchingRecords.find((record) => record.teamId === team.id) ??
+      matchingRecords.at(0)
+    const markedCandidates = onDevice.flatMap((app) => {
+      const identity = readMarkerIdentity(app.raw, app.bundleId)
+
+      return identity?.originalBundleId === SIDESTORE_BUNDLE_ID
+        ? [{ app, identity }]
+        : []
+    })
+    const marked =
+      markedCandidates.find(({ identity }) => identity.teamId === team.id) ??
+      markedCandidates.at(0)
+    const embeddedMarker =
+      marked?.identity.teamId === undefined
+        ? undefined
+        : readMarker(marked.app.raw, {
+            bundleId: marked.app.bundleId,
+            teamId: marked.identity.teamId
+          })
+    const installed =
+      onDevice.find((app) => app.bundleId === listed?.bundleId) ??
+      onDevice.find((app) => app.bundleId === recorded?.bundleId) ??
+      marked?.app ??
+      onDevice.find((app) => isStockSideStore(app.bundleId))
 
     if (!installed) return { locked, developerMode }
 
-    const teamId = teamIdOf(installed.bundleId)
-    const listed = (
-      await listInstalledApps(
-        deps,
-        query.udid,
-        teams.map((candidate) => candidate.id)
-      )
-    ).find((app) => app.bundleId === installed.bundleId)
+    const teamId =
+      listed?.teamId ??
+      recorded?.teamId ??
+      marked?.identity.teamId ??
+      teamIdOf(installed.bundleId)
     const valid = await serialsFor(deps, developer, teams, teamId)
-    const channel = channelOf(listed)
+    const channel = channelOf(listed, embeddedMarker, recorded)
 
     return {
       locked,
@@ -182,7 +235,12 @@ export const checkSideStore = async (
         channel,
         signedBy: signerOf(teamId, team, teams),
         expiresAt: listed?.expiresAt,
-        signing: signingOf(listed, valid),
+        customize:
+          listed?.marker?.customize ??
+          listed?.record?.customize ??
+          recorded?.customize ??
+          embeddedMarker?.customize,
+        signing: signingOf(listed?.marker ?? embeddedMarker, valid),
         ownCertificate: ownCertificateOf(
           stringAt(installed.raw, CERTIFICATE_ID_KEY),
           valid

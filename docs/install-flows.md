@@ -59,13 +59,13 @@ After each app is installed, the Engine remembers it (`InstalledStore`, desktop:
 
 - **`checkSideStore({ udid, accountId, teamId? })`** reads, without changing anything:
   - the device: locked (then nothing else is read: an app's container stays closed) and Developer Mode;
-  - SideStore among the user apps (`com.SideStore.SideStore` or `com.SideStore.SideStore.<TEAMID>`): its version, and `signedBy`: the team in use, another of the Apple ID's teams, or another Apple ID;
+  - SideStore among the user apps: its stock final identity (`com.SideStore.SideStore` or `com.SideStore.SideStore.<TEAMID>`), or a customized final identity recognized by the original bundle ID in Signet's marker/record. Its version and custom identity choices are read with it, and `signedBy` comes from the team on its profile or marker/record rather than being parsed from a customized final bundle ID: the team in use, another of the Apple ID's teams, or another Apple ID;
   - its expiry, from its profile, and the latest catalog version on its channel (none when the catalog can't be reached);
   - `signing`: the certificate in its Signet mark against the signing team's valid certificates (listed, not revoked, not expired), or `unknown` without a mark;
   - `ownCertificate`: `ALTCertificateID` in its Info.plist (the serial of the certificate it refreshes with) against the same list: `valid`, `missing`, or `other` (it may have replaced it with one of its own);
   - `pairing`: the `HostID` in its pairing file against this computer's pair record: `this-computer`, `other-computer` or `missing`.
   - `remotePairing` (iOS 17.4 and later): its `PairingFile_RemoteRP.plist` against the remote pairing this computer saved, checked with the device (pair-verify): `accepted`, `rejected`, `other-computer` or `missing`; `not-needed` below iOS 17.4.
-- **`repairSideStore({ udid, accountId, teamId?, channel?, bundleId, reinstall, profile, pairing })`** runs the fixes in one run. With `reinstall`, the SideStore install's steps (pipeline `repairSideStore`), which bring a certificate, a profile and the pairing file. Otherwise, a new profile (`profiles-0`, as Refresh does) and/or this computer's pairing file (`pairing`), replacing what's there.
+- **`repairSideStore({ udid, accountId, teamId?, channel?, bundleId, customize?, reinstall, profile, pairing })`** runs the fixes in one run. `bundleId` is the actual final bundle ID found on the device, including a customized one, and `customize` is the identity recorded in Signet's marker/record. With `reinstall`, the SideStore install's steps (pipeline `repairSideStore`) keep those identity choices and the exact final `bundleId` being repaired, even if the rest of the record is incomplete—so the repaired app replaces the same installation and keeps its data; they bring a certificate, a profile and the pairing file. Otherwise, a new profile (`profiles-0`, as Refresh does) and/or this computer's pairing file (`pairing`), replacing what's there.
 
 ### Place pairing file
 

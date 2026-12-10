@@ -37,6 +37,15 @@ const initialState = (scenario: string): FakeSideStoreState => {
       version: LATEST,
       signedBy: 'team'
     }
+  if (scenario === 'sidestore-custom')
+    return {
+      signing: 'valid',
+      ownCertificate: 'missing',
+      pairing: 'missing',
+      remotePairing: 'rejected',
+      version: LATEST,
+      signedBy: 'team'
+    }
   if (scenario === 'sidestore-unknown')
     return {
       signing: 'unknown',
@@ -113,8 +122,11 @@ export const createFakeSideStore = (
   return {
     check: async (): Promise<SideStoreCheck> => {
       await world.appleAnswer()
-      const app = (await installed()).find((candidate) =>
-        candidate.bundleId.startsWith('com.SideStore.SideStore.')
+      const app = (await installed()).find(
+        (candidate) =>
+          candidate.bundleId.startsWith('com.SideStore.SideStore.') ||
+          candidate.marker?.originalBundleId === 'com.SideStore.SideStore' ||
+          candidate.record?.originalBundleId === 'com.SideStore.SideStore'
       )
 
       if (!app) return { locked: false, developerMode: 'on' }
@@ -135,6 +147,7 @@ export const createFakeSideStore = (
             state.expiredDays === undefined
               ? app.expiresAt
               : new Date(Date.now() - state.expiredDays * DAY_MS),
+          customize: app.marker?.customize ?? app.record?.customize,
           signing: state.signing,
           ownCertificate: state.ownCertificate,
           pairing: state.pairing,

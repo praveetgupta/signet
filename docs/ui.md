@@ -252,8 +252,8 @@ Without an Apple ID it says to sign in on Accounts; when the Apple ID needs sign
   - offered, as checkboxes: installing it again when the signing certificate can't be told, the certificate it holds may have been replaced (it can make its own after you sign in inside it), or it's out of date; replacing another computer's pairing file; adding the remote pairing when it has none or another computer's;
   - installing it again covers the rest (certificate, profile and pairing file come with it);
   - signed by another team or Apple ID, it's never installed again nor given a profile (a second SideStore would appear, without its data): a notice says to pick that Apple ID. The pairing file can still be placed.
-- **Repair** starts one run (`engine.repairSideStore`), shown on the page like a SideStore install (a SideStore run with a `repair` part in the run store). When it ends, the checks are read again (their query key is under the installed apps').
-- The fake Engine has scenarios `sidestore-broken`, `sidestore-unknown` and `sidestore-other-team` (and `no-apps` for none).
+- **Repair** starts one run (`engine.repairSideStore`), shown on the page like a SideStore install (a SideStore run with a `repair` part in the run store). A customized SideStore's recorded identity choices go with it, so installing it again repairs that same app rather than returning it to the stock name and bundle ID. When it ends, the checks are read again (their query key is under the installed apps').
+- The fake Engine has scenarios `sidestore-broken`, `sidestore-custom`, `sidestore-unknown` and `sidestore-other-team` (and `no-apps` for none).
 
 Routes are code-based (TanStack Router) in `src/router.tsx`: `/` redirects to `/install`, and there is one route per section in `src/sections.ts`, each with a page under `src/features/<section>/`, plus `/apps/sidestore` (Repair SideStore). A section's `group` decides where the sidebar shows it. Each navigation is logged at debug level under `ui.router`.
 

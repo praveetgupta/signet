@@ -31,6 +31,7 @@ const record = (
   udid: '',
   bundleId,
   originalBundleId,
+  teamId: TEAM,
   name,
   version,
   origin,
@@ -58,28 +59,40 @@ const cometPlayerDays = (scenario: string): number => {
 const seed = (scenario: string): FakeInstalledApp[] => {
   if (scenario === 'no-apps') return []
 
+  const customSideStore = scenario === 'sidestore-custom'
+  const sideStoreBundleId = customSideStore
+    ? 'dev.signet.my-store'
+    : `com.SideStore.SideStore.${TEAM}`
+  const sideStoreCustomize = customSideStore
+    ? { bundleId: sideStoreBundleId, displayName: 'My SideStore' }
+    : undefined
+
   return [
     {
-      bundleId: `com.SideStore.SideStore.${TEAM}`,
-      name: 'SideStore',
+      bundleId: sideStoreBundleId,
+      name: sideStoreCustomize?.displayName ?? 'SideStore',
       version: '0.7.0',
       teamId: TEAM,
       expiresAt: inDays(5),
-      record: record(
-        `com.SideStore.SideStore.${TEAM}`,
-        'com.SideStore.SideStore',
-        'SideStore',
-        '0.7.0',
-        {
-          kind: 'catalog',
-          appId: 'sidestore',
-          channel: 'stable'
-        }
-      ),
+      record: {
+        ...record(
+          sideStoreBundleId,
+          'com.SideStore.SideStore',
+          sideStoreCustomize?.displayName ?? 'SideStore',
+          '0.7.0',
+          {
+            kind: 'catalog',
+            appId: 'sidestore',
+            channel: 'stable'
+          }
+        ),
+        ...(sideStoreCustomize ? { customize: sideStoreCustomize } : {})
+      },
       marker: {
         originalBundleId: 'com.SideStore.SideStore',
         origin: { kind: 'catalog', appId: 'sidestore', channel: 'stable' },
-        certificateSerial: CERTIFICATE
+        certificateSerial: CERTIFICATE,
+        ...(sideStoreCustomize ? { customize: sideStoreCustomize } : {})
       }
     },
     {

@@ -188,6 +188,8 @@ export type InstalledRecord = {
   readonly bundleId: string
   /** As the IPA has it. */
   readonly originalBundleId: string
+  /** The team that signed it; absent only in records written before Signet remembered it. */
+  readonly teamId?: string
   readonly name: string
   readonly version?: string
   readonly origin: AppOrigin
@@ -257,6 +259,8 @@ export type SideStoreHealth = {
   readonly channel: Channel
   readonly signedBy: SideStoreSigner
   readonly expiresAt?: Date
+  /** Identity choices Signet installed it with, so installing it again repairs the same app rather than a stock copy. */
+  readonly customize?: InstallCustomization
   readonly signing: 'valid' | 'revoked' | 'unknown'
   /** The certificate inside SideStore: valid, missing, or not one of the team's valid ones (it may have replaced it). */
   readonly ownCertificate: 'valid' | 'missing' | 'other'

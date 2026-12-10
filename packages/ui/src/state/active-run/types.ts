@@ -10,6 +10,7 @@ import type {
   AppSource,
   Channel,
   InstallAppsInput,
+  InstallCustomization,
   InstallSideStoreInput
 } from '@ui/services/engine/types.ts'
 
@@ -126,6 +127,8 @@ export type RefreshKind =
 /** What Repair SideStore fixes: SideStore as installed, installed again, a new profile, the pairing file. */
 export type RepairOptions = {
   readonly bundleId: string
+  /** Identity choices the installed SideStore has; a reinstall must keep replacing that same app. */
+  readonly customize?: InstallCustomization | undefined
   readonly reinstall: boolean
   readonly profile: boolean
   readonly pairing: boolean

@@ -91,7 +91,7 @@ export const AppRow = ({
                 {t('apps.refresh')}
               </Button>
             ) : null}
-            {isSideStore(app.bundleId) ? <CheckSideStoreButton /> : null}
+            {isSideStore(app) ? <CheckSideStoreButton /> : null}
             <Button
               size="sm"
               variant="tertiary"

@@ -26,6 +26,7 @@ export const fakeScenarioIds = [
   'sources-added',
   'checklist-todo',
   'sidestore-broken',
+  'sidestore-custom',
   'sidestore-unknown',
   'sidestore-other-team',
   'wrong-password',

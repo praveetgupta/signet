@@ -447,7 +447,11 @@ describe('runs', () => {
     const found = await client.checkSideStore(ACCOUNT)
     const handle = client.repairSideStore({
       ...ACCOUNT,
-      bundleId: 'com.SideStore.SideStore.TEAM',
+      bundleId: 'dev.signet.my-store',
+      customize: {
+        bundleId: 'dev.signet.my-store',
+        displayName: 'My SideStore'
+      },
       reinstall: false,
       profile: false,
       pairing: true
@@ -457,7 +461,14 @@ describe('runs', () => {
     await handle.result
 
     expect(found.sideStore?.pairing).toBe('missing')
-    expect(control.repairInputs[0]).toMatchObject({ pairing: true })
+    expect(control.repairInputs[0]).toMatchObject({
+      pairing: true,
+      bundleId: 'dev.signet.my-store',
+      customize: {
+        bundleId: 'dev.signet.my-store',
+        displayName: 'My SideStore'
+      }
+    })
   })
 
   it('plans a refresh, then refreshes profiles and installs the kept IPAs again', async () => {

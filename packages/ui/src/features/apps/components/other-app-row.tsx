@@ -77,7 +77,7 @@ export const OtherAppRow = ({
           ) : null}
           {runState ? <AppRunLine state={runState} name={app.name} /> : null}
         </div>
-        {(refresh || isSideStore(view.app.bundleId)) && !runState ? (
+        {(refresh || isSideStore(view.app)) && !runState ? (
           <div className="col-start-2 flex flex-wrap gap-2 @xl:col-start-3 @xl:row-start-1 @xl:justify-end">
             {refresh ? (
               <Button
@@ -89,7 +89,7 @@ export const OtherAppRow = ({
                 {t('apps.refresh')}
               </Button>
             ) : null}
-            {isSideStore(view.app.bundleId) ? <CheckSideStoreButton /> : null}
+            {isSideStore(view.app) ? <CheckSideStoreButton /> : null}
           </div>
         ) : null}
       </div>

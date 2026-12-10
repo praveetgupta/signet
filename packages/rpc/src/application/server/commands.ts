@@ -1,6 +1,7 @@
 // Starts the Engine command a request names, once its inputs are ready.
 
 import {
+  exactCustomization,
   toInstallAppsInput,
   toRefreshAppsInput
 } from '@rpc/application/server/inputs.ts'
@@ -41,7 +42,13 @@ const commandStarters = (
       typed(options)
     ),
   repairSideStore: async (input, options) =>
-    engine.repairSideStore(compact(input), typed(options)),
+    engine.repairSideStore(
+      compact({
+        ...input,
+        customize: exactCustomization(input.customize)
+      }),
+      typed(options)
+    ),
   placePairing: async (input, options) =>
     engine.placePairing(compact(input), typed(options)),
   signIn: async (input, options) =>

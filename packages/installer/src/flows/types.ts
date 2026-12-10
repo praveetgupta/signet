@@ -1,4 +1,7 @@
-import type { AccountState } from '@installer/domain/types.ts'
+import type {
+  AccountState,
+  InstallCustomization
+} from '@installer/domain/types.ts'
 import type { SavedAccount } from '@signet/apple'
 import type { Channel } from '@signet/catalog'
 import type {
@@ -18,6 +21,8 @@ export type InstallSideStoreInput = {
   /** Default: the channel the catalog recommends for the device's iOS version. */
   readonly channel?: Channel
   readonly variant: SideStoreVariant
+  /** Identity choices to restore (Repair); a fresh install normally uses Signet's default identity. */
+  readonly customize?: InstallCustomization
   /** Create App IDs even though Apple's count says none are left, when that count was negative (Try anyway). */
   readonly tryAnyway?: boolean
 }

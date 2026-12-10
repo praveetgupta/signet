@@ -41,6 +41,7 @@ describe('installed records', () => {
       udid: 'udid',
       bundleId: 'org.ppsspp.ppsspp.TEAMID',
       originalBundleId: 'org.ppsspp.ppsspp',
+      teamId: 'TEAMID',
       name: 'PPSSPP',
       version: '20000.0.0',
       origin: {
@@ -60,6 +61,7 @@ describe('installed records', () => {
 
     const records = await readRecords({ installed: installedStore }, 'udid')
 
+    expect(records[0]?.teamId).toBe('TEAMID')
     expect(records[0]?.origin).toEqual(record.origin)
   })
 })

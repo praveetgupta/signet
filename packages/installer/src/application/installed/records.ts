@@ -39,6 +39,7 @@ const recordSchema = z.object({
   udid: z.string(),
   bundleId: z.string(),
   originalBundleId: z.string(),
+  teamId: z.string().optional(),
   name: z.string(),
   version: z.string().optional(),
   origin: originSchema,

@@ -117,8 +117,11 @@ export const listInstalledApps = async (
       .flatMap((app) => {
         const profile = profiles.get(app.bundleId)
         const record = recordOf.get(app.bundleId)
+        const recordedTeam =
+          record?.teamId && teams.has(record.teamId) ? record.teamId : undefined
         const teamId =
           profile?.teamId ??
+          recordedTeam ??
           renamedFor(app.bundleId, teams) ??
           markedTeamFor(app.raw, app.bundleId, teams)
 
