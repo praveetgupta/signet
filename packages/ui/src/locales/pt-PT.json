@@ -86,7 +86,8 @@
         "description": "Renova e instala apps no próprio dispositivo. Usa 2 App IDs."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Executa muitas apps dentro de uma só, para além do limite de 3 apps. Usa 5 App IDs."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} está em {device}.",
       "trust": "No dispositivo: Definições › Geral › VPN e Gestão de Dispositivos › confiar em {appleId}.",
       "open": "Abre o SideStore: o ficheiro de emparelhamento e o teu certificado já lá estão.",
-      "done": "Concluído"
+      "done": "Concluído",
+      "validation": "Partilhar validação do dispositivo"
     },
     "cancelled": {
       "title": "Parou em “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Definições",
       "general": "Geral",
-      "anisette": "Servidores anisette"
+      "anisette": "Servidores anisette",
+      "about": "Acerca"
     },
     "modeHint": "Claro, escuro, ou conforme o teu sistema.",
-    "paletteHint": "As cores de toda a app, em claro e escuro."
+    "paletteHint": "As cores de toda a app, em claro e escuro.",
+    "about": {
+      "title": "Acerca do Signet",
+      "version": "Versão {version}",
+      "description": "O Signet instala aplicações open source no iPhone e iPad sem Xcode nem uma conta Apple Developer paga.",
+      "legal": "Open source e atribuição",
+      "legalBody": "O Signet é AGPL-3.0-or-later. Deriva do IPAForge e preserva a atribuição do projeto original; o código-fonte, a licença e os avisos acompanham cada instalador.",
+      "trust": "Confiança das versões",
+      "trustBody": "Os instaladores são compilados pelo fluxo público de lançamento e podem ser verificados com Sigstore. A notarização para macOS e a assinatura de publicador Windows ainda são limitações da versão alfa.",
+      "links": {
+        "source": "Código-fonte",
+        "license": "Licença",
+        "notice": "Atribuição",
+        "privacy": "Privacidade",
+        "security": "Revisão de segurança",
+        "validation": "Validação",
+        "signing": "Assinatura de código"
+      }
+    },
+    "cache": {
+      "title": "Cache de transferências",
+      "rowTitle": "Transferências de aplicações em cache",
+      "hint": "Ficheiros de aplicações transferidos que o Signet guarda para retomar ou repetir instalações.",
+      "busy": "Disponível quando nenhuma instalação ou atualização está em execução.",
+      "size": "{size} em {count, plural, one {# ficheiro} other {# ficheiros}}",
+      "clear": "Limpar cache",
+      "confirmTitle": "Limpar a cache de transferências?",
+      "confirmBody": "Isto remove ficheiros de aplicações transferidos e transferências interrompidas. As aplicações instaladas, os Apple ID, os ficheiros de emparelhamento e os IPA assinados guardados explicitamente não são afetados. As aplicações serão transferidas novamente quando necessário.",
+      "cleared": "{size} removidos de {count, plural, one {# ficheiro} other {# ficheiros}}",
+      "error": "Não foi possível limpar a cache de transferências."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "A verificar com a Apple…",
       "waiting": "À espera da sua vez",
-      "done": "Concluído"
+      "done": "Concluído",
+      "validation": "Partilhar validação do dispositivo"
     },
     "failed": {
       "title": "A renovação não terminou: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Criar um novo",
       "newRemoteWaiting": "Se o teu dispositivo perguntar, toca em Confiar e introduz o código.",
       "tag": "Sem ficheiro de emparelhamento",
-      "tagOne": "{name} não tem ficheiro de emparelhamento: abre Ficheiros de emparelhamento"
+      "tagOne": "{name} não tem ficheiro de emparelhamento: abre Ficheiros de emparelhamento",
+      "validation": "Partilhar validação do dispositivo"
     },
     "cancelRefresh": "Cancelar renovação"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer com o SideStore lá dentro.",
       "stikdebug": "Ativa o JIT, no dispositivo, para as apps que precisam dele.",
       "feather": "Assina e instala apps no dispositivo com o teu certificado.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Execute uma pequena shell Alpine Linux inteiramente no seu dispositivo.",
+      "utm": "Execute máquinas virtuais e emule outras arquiteturas de computador.",
+      "livecontainer": "Executa muitas apps dentro de uma só, para além do limite de 3 apps.",
+      "delta": "Joga jogos clássicos de consola com estados de gravação e suporte para comandos.",
+      "ppsspp": "Joga jogos PSP com renderização em alta resolução e suporte para comandos.",
+      "manicemu": "Joga jogos retro em muitos sistemas com estados de gravação, comandos e uma biblioteca cuidada.",
+      "aidoku": "Lê manga com uma biblioteca personalizável e transferências offline.",
+      "code": "Edita código num IDE semelhante ao desktop feito para iPhone e iPad.",
+      "reynard": "Navega na web com Gecko, extensões do Firefox, proteção contra rastreio e DNS over HTTPS.",
+      "fladder": "Reproduz filmes, séries e música a partir do teu próprio servidor Jellyfin."
     },
     "browse": {
       "title": "Explorar apps",
@@ -1435,7 +1478,9 @@
       "inList": "Na lista",
       "close": "Fechar",
       "loadingReleases": "A procurar as suas versões…",
-      "noReleases": "Não é possível ler as suas versões neste momento. Verifica a ligação e abre-a novamente."
+      "noReleases": "Não é possível ler as suas versões neste momento. Verifica a ligação e abre-a novamente.",
+      "downloadSource": "Fonte de transferência",
+      "license": "Licença"
     },
     "sources": {
       "description": "Onde o Explorar apps encontra apps. As fontes integradas são mantidas pelo Signet; adiciona outras pela respetiva ligação (formato AltStore).",
@@ -1459,7 +1504,8 @@
       "off": "Desativada",
       "note": "O Signet não revê as apps das fontes que adicionas. Adiciona apenas fontes em que confies.",
       "refreshOne": "Atualizar",
-      "removeOne": "Remover"
+      "removeOne": "Remover",
+      "suggest": "Sugerir uma aplicação do catálogo"
     },
     "addSource": {
       "title": "Adicionar uma fonte",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Adiciona apenas fontes em que confies",
       "warningBody": "O Signet não revê as apps das fontes que adicionas. Cada app continua a ser verificada antes de ser instalada.",
       "back": "Voltar",
-      "confirm": "Adicionar fonte"
+      "confirm": "Adicionar fonte",
+      "noCredentials": "Remove o nome de utilizador ou a palavra-passe da ligação. O Signet não guarda credenciais em ligações de fontes."
     },
     "removeSource": {
       "title": "Remover {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "De {name}",
       "saveInstead": "Guardar antes o .ipa assinado",
       "saveInsteadOne": "Guardar {name} como .ipa assinado em vez de o instalar",
-      "savedOnComputer": "Guardado neste computador, não instalado"
+      "savedOnComputer": "Guardado neste computador, não instalado",
+      "checksumVerified": "SHA-256 verificado"
     },
     "problem": {
       "notIpa": "Só podem ser instalados ficheiros .ipa.",
@@ -1532,7 +1580,14 @@
       "add": "Adicionar",
       "httpsOnly": "Só podem ser transferidas ligações https.",
       "invalid": "Isso não é uma ligação.",
-      "notIpa": "A ligação tem de apontar para um ficheiro .ipa."
+      "notIpa": "A ligação tem de apontar para um ficheiro .ipa.",
+      "noCredentials": "Remove o nome de utilizador ou a palavra-passe da ligação. O Signet não guarda credenciais em ligações de transferência.",
+      "required": "Introduz uma ligação.",
+      "checksumLabel": "Checksum SHA-256 (opcional)",
+      "checksumPlaceholder": "64 caracteres hexadecimais",
+      "checksumInvalid": "Um checksum SHA-256 tem 64 caracteres hexadecimais.",
+      "checksumHint": "Quando o editor da aplicação fornece um checksum, cola-o aqui e o Signet recusará uma transferência que não corresponda.",
+      "queryHint": "A query string de uma ligação é usada apenas para esta transferência; query strings e fragmentos não são guardados com a aplicação, pelo que tokens de ligações assinadas não são armazenados."
     },
     "elsewhere": {
       "apps": "Estão a ser instaladas apps",
@@ -1559,7 +1614,8 @@
         "failed": "Falharam",
         "done": "Concluídas",
         "active": "Em curso",
-        "pending": "À espera"
+        "pending": "À espera",
+        "validation": "Partilhar validação do dispositivo"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Fonte {at} de {count}",
     "back": "Voltar",
     "done": "Concluído",
-    "offer": "{count, plural, one {Adiciona também ao SideStore a fonte que adicionaste aqui, para ele mostrar as suas apps no iPhone.} other {Adiciona também ao SideStore as # fontes que adicionaste aqui, para ele mostrar as suas apps no iPhone.}}"
+    "offer": "{count, plural, one {Adiciona também ao SideStore a fonte que adicionaste aqui, para ele mostrar as suas apps no iPhone.} other {Adiciona também ao SideStore as # fontes que adicionaste aqui, para ele mostrar as suas apps no iPhone.}}",
+    "validation": "Partilhar validação do dispositivo"
   },
   "checklist": {
     "title": "Em {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Mostra-me a app",
       "text": "Faz esta visita novamente a partir daqui, quando quiseres. O guia de configuração está em Definições."
-    }
+    },
+    "validation": "Partilhar validação do dispositivo"
   },
   "pairByCode": {
     "steps": {

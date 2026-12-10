@@ -86,7 +86,8 @@
         "description": "Renova i instal·la apps al dispositiu pel seu compte. Fa servir 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Executa moltes apps dins d’una de sola, més enllà del límit de 3 apps. Fa servir 5 App ID."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} és a {device}.",
       "trust": "Al dispositiu: Configuració › General › VPN i gestió de dispositius › confia en {appleId}.",
       "open": "Obre SideStore: el fitxer d’aparellament i el teu certificat ja són a dins.",
-      "done": "Fet"
+      "done": "Fet",
+      "validation": "Comparteix la validació del dispositiu"
     },
     "cancelled": {
       "title": "S’ha aturat a «{step}».",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Configuració",
       "general": "General",
-      "anisette": "Servidors d’anisette"
+      "anisette": "Servidors d’anisette",
+      "about": "Quant a"
     },
     "modeHint": "Clar, fosc o com tingui el sistema.",
-    "paletteHint": "Els colors de tota l’app, en clar i en fosc."
+    "paletteHint": "Els colors de tota l’app, en clar i en fosc.",
+    "about": {
+      "title": "Quant a Signet",
+      "version": "Versió {version}",
+      "description": "Signet instal·la aplicacions de codi obert a l’iPhone i l’iPad sense Xcode ni un compte d’Apple Developer de pagament.",
+      "legal": "Codi obert i atribució",
+      "legalBody": "Signet té llicència AGPL-3.0-or-later. Deriva d’IPAForge i conserva l’atribució del projecte original; el codi font, la llicència i els avisos s’inclouen amb cada instal·lador.",
+      "trust": "Confiança de les versions",
+      "trustBody": "Els instal·ladors es compilen amb el flux públic de publicació i es poden verificar amb Sigstore. La notarització de macOS i la signatura de l’editor de Windows encara són limitacions de la versió alfa.",
+      "links": {
+        "source": "Codi font",
+        "license": "Llicència",
+        "notice": "Atribució",
+        "privacy": "Privacitat",
+        "security": "Revisió de seguretat",
+        "validation": "Validació",
+        "signing": "Signatura de codi"
+      }
+    },
+    "cache": {
+      "title": "Memòria cau de baixades",
+      "rowTitle": "Baixades d’apps a la memòria cau",
+      "hint": "Fitxers d’apps baixats que Signet conserva per reprendre o tornar a executar instal·lacions.",
+      "busy": "Disponible quan no s’està executant cap instal·lació ni actualització.",
+      "size": "{size} en {count, plural, one {# fitxer} other {# fitxers}}",
+      "clear": "Buida la memòria cau",
+      "confirmTitle": "Vols buidar la memòria cau de baixades?",
+      "confirmBody": "Això elimina els fitxers d’apps baixats i les baixades interrompudes. Les apps instal·lades, els Apple ID, els fitxers d’emparellament i els IPA signats desats explícitament no es veuen afectats. Les apps es tornaran a baixar quan calgui.",
+      "cleared": "S’han eliminat {size} de {count, plural, one {# fitxer} other {# fitxers}}",
+      "error": "No s’ha pogut buidar la memòria cau de baixades."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Comprovant amb Apple…",
       "waiting": "Esperant el seu torn",
-      "done": "Fet"
+      "done": "Fet",
+      "validation": "Comparteix la validació del dispositiu"
     },
     "failed": {
       "title": "La renovació no ha acabat: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Crea’n un de nou",
       "newRemoteWaiting": "Si el dispositiu t’ho demana, toca Confia i introdueix-ne el codi.",
       "tag": "Sense fitxer d’aparellament",
-      "tagOne": "{name} no té cap fitxer d’aparellament: obre Fitxers d’aparellament"
+      "tagOne": "{name} no té cap fitxer d’aparellament: obre Fitxers d’aparellament",
+      "validation": "Comparteix la validació del dispositiu"
     },
     "cancelRefresh": "Cancel·la la renovació"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer amb SideStore a dins.",
       "stikdebug": "Activa JIT al dispositiu per a les apps que el necessiten.",
       "feather": "Signa i instal·la apps al dispositiu amb el teu certificat.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Executa una petita shell d’Alpine Linux completament al teu dispositiu.",
+      "utm": "Executa màquines virtuals i emula altres arquitectures d’ordinador.",
+      "livecontainer": "Executa moltes apps dins d’una de sola, més enllà del límit de 3 apps.",
+      "delta": "Juga a jocs clàssics de consola amb estats de desat i compatibilitat amb comandaments.",
+      "ppsspp": "Juga a jocs de PSP amb renderització d’alta resolució i compatibilitat amb comandaments.",
+      "manicemu": "Juga a jocs retro en molts sistemes amb estats de desat, comandaments i una biblioteca polida.",
+      "aidoku": "Llegeix manga amb una biblioteca personalitzable i baixades fora de línia.",
+      "code": "Edita codi en un IDE semblant al d’escriptori pensat per a iPhone i iPad.",
+      "reynard": "Navega per la web amb Gecko, extensions de Firefox, protecció contra el seguiment i DNS over HTTPS.",
+      "fladder": "Reprodueix pel·lícules, sèries i música des del teu servidor Jellyfin."
     },
     "browse": {
       "title": "Explora apps",
@@ -1435,7 +1478,9 @@
       "inList": "A la llista",
       "close": "Tanca",
       "loadingReleases": "Cercant-ne les versions…",
-      "noReleases": "Ara mateix no se’n poden llegir les versions. Comprova la connexió i torna-la a obrir."
+      "noReleases": "Ara mateix no se’n poden llegir les versions. Comprova la connexió i torna-la a obrir.",
+      "downloadSource": "Font de baixada",
+      "license": "Llicència"
     },
     "sources": {
       "description": "On Explora apps troba apps. Signet manté les fonts integrades; afegeix-ne d’altres amb el seu enllaç (format AltStore).",
@@ -1459,7 +1504,8 @@
       "off": "Desactivada",
       "note": "Signet no revisa les apps de les fonts que afegeixes. Afegeix només fonts de confiança.",
       "refreshOne": "Actualitza",
-      "removeOne": "Elimina"
+      "removeOne": "Elimina",
+      "suggest": "Suggereix una app per al catàleg"
     },
     "addSource": {
       "title": "Afegeix una font",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Afegeix només fonts de confiança",
       "warningBody": "Signet no revisa les apps de les fonts que afegeixes. Cada app es comprova igualment abans d’instal·lar-la.",
       "back": "Enrere",
-      "confirm": "Afegeix la font"
+      "confirm": "Afegeix la font",
+      "noCredentials": "Elimina el nom d’usuari o la contrasenya de l’enllaç. Signet no conserva credencials als enllaços de fonts."
     },
     "removeSource": {
       "title": "Vols eliminar {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "De {name}",
       "saveInstead": "Desa en lloc d’això un .ipa signat",
       "saveInsteadOne": "Desa {name} com a .ipa signat en lloc d’instal·lar-la",
-      "savedOnComputer": "Desat en aquest ordinador, no instal·lat"
+      "savedOnComputer": "Desat en aquest ordinador, no instal·lat",
+      "checksumVerified": "SHA-256 verificat"
     },
     "problem": {
       "notIpa": "Només es poden instal·lar fitxers .ipa.",
@@ -1532,7 +1580,14 @@
       "add": "Afegeix",
       "httpsOnly": "Només es poden descarregar enllaços https.",
       "invalid": "Això no és un enllaç.",
-      "notIpa": "L’enllaç ha d’apuntar a un fitxer .ipa."
+      "notIpa": "L’enllaç ha d’apuntar a un fitxer .ipa.",
+      "noCredentials": "Elimina el nom d’usuari o la contrasenya de l’enllaç. Signet no conserva credencials als enllaços de baixada.",
+      "required": "Introdueix un enllaç.",
+      "checksumLabel": "Suma de comprovació SHA-256 (opcional)",
+      "checksumPlaceholder": "64 caràcters hexadecimals",
+      "checksumInvalid": "Una suma de comprovació SHA-256 té 64 caràcters hexadecimals.",
+      "checksumHint": "Quan l’editor de l’app proporciona una suma de comprovació, enganxa-la aquí i Signet rebutjarà una baixada que no hi coincideixi.",
+      "queryHint": "La cadena de consulta d’un enllaç només s’utilitza per a aquesta baixada; les cadenes de consulta i els fragments no es conserven amb l’app, de manera que els tokens d’enllaços signats no s’emmagatzemen."
     },
     "elsewhere": {
       "apps": "S’estan instal·lant apps",
@@ -1559,7 +1614,8 @@
         "failed": "Han fallat",
         "done": "Fetes",
         "active": "En curs",
-        "pending": "En espera"
+        "pending": "En espera",
+        "validation": "Comparteix la validació del dispositiu"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Font {at} de {count}",
     "back": "Enrere",
     "done": "Fet",
-    "offer": "{count, plural, one {Afegeix també a SideStore la font que has afegit aquí, perquè en mostri les apps a l’iPhone.} other {Afegeix també a SideStore les # fonts que has afegit aquí, perquè en mostri les apps a l’iPhone.}}"
+    "offer": "{count, plural, one {Afegeix també a SideStore la font que has afegit aquí, perquè en mostri les apps a l’iPhone.} other {Afegeix també a SideStore les # fonts que has afegit aquí, perquè en mostri les apps a l’iPhone.}}",
+    "validation": "Comparteix la validació del dispositiu"
   },
   "checklist": {
     "title": "A {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Fes-me una visita guiada",
       "text": "Fes aquesta visita una altra vegada des d’aquí quan vulguis. La guia de configuració és a Configuració."
-    }
+    },
+    "validation": "Comparteix la validació del dispositiu"
   },
   "pairByCode": {
     "steps": {

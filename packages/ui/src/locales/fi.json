@@ -86,7 +86,8 @@
         "description": "Päivittää ja asentaa sovelluksia laitteella itse. Käyttää 2 App ID:tä."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Ajaa useita sovelluksia yhden sisällä, 3 sovelluksen rajan yli. Käyttää 5 App ID:tä."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} on laitteella {device}.",
       "trust": "Laitteella: Asetukset › Yleiset › VPN ja laitehallinta › luota tiliin {appleId}.",
       "open": "Avaa SideStore: pariliitostiedosto ja varmenteesi ovat jo sen sisällä.",
-      "done": "Valmis"
+      "done": "Valmis",
+      "validation": "Jaa laitevahvistus"
     },
     "cancelled": {
       "title": "Pysähtyi kohtaan “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Asetukset",
       "general": "Yleiset",
-      "anisette": "Anisette-palvelimet"
+      "anisette": "Anisette-palvelimet",
+      "about": "Tietoja"
     },
     "modeHint": "Vaalea, tumma tai järjestelmän mukainen.",
-    "paletteHint": "Koko sovelluksen värit, vaaleana ja tummana."
+    "paletteHint": "Koko sovelluksen värit, vaaleana ja tummana.",
+    "about": {
+      "title": "Tietoa Signetistä",
+      "version": "Versio {version}",
+      "description": "Signet asentaa avoimen lähdekoodin sovelluksia iPhoneen ja iPadiin ilman Xcodea tai maksullista Apple Developer -tiliä.",
+      "legal": "Avoin lähdekoodi ja lähdemaininta",
+      "legalBody": "Signet on AGPL-3.0-or-later. Se on johdettu IPAForgesta ja säilyttää alkuperäisprojektin lähdemaininnan; lähdekoodi, lisenssi ja ilmoitukset sisältyvät jokaiseen asennusohjelmaan.",
+      "trust": "Julkaisujen luotettavuus",
+      "trustBody": "Asennusohjelmat rakentaa julkinen julkaisuputki, ja ne voidaan varmistaa Sigstorella. macOS-notarointi ja Windows-julkaisijan allekirjoitus ovat edelleen alfan rajoituksia.",
+      "links": {
+        "source": "Lähdekoodi",
+        "license": "Lisenssi",
+        "notice": "Lähdemaininta",
+        "privacy": "Yksityisyys",
+        "security": "Tietoturva-arvio",
+        "validation": "Vahvistus",
+        "signing": "Koodin allekirjoitus"
+      }
+    },
+    "cache": {
+      "title": "Latausvälimuisti",
+      "rowTitle": "Välimuistissa olevat sovelluslataukset",
+      "hint": "Signetin säilyttämät ladatut sovellustiedostot, jotta asennuksia voidaan jatkaa tai suorittaa uudelleen.",
+      "busy": "Käytettävissä, kun asennus tai päivitys ei ole käynnissä.",
+      "size": "{size} ({count, plural, one {# tiedosto} other {# tiedostoa}})",
+      "clear": "Tyhjennä välimuisti",
+      "confirmTitle": "Tyhjennetäänkö latausvälimuisti?",
+      "confirmBody": "Tämä poistaa ladatut sovellustiedostot ja keskeytyneet lataukset. Asennetut sovellukset, Apple ID:t, pariliitostiedostot ja nimenomaisesti tallennetut allekirjoitetut IPA-tiedostot eivät muutu. Sovellukset ladataan tarvittaessa uudelleen.",
+      "cleared": "{size} poistettiin ({count, plural, one {# tiedosto} other {# tiedostoa}})",
+      "error": "Latausvälimuistia ei voitu tyhjentää."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Tarkistetaan Applelta…",
       "waiting": "Odottaa vuoroaan",
-      "done": "Valmis"
+      "done": "Valmis",
+      "validation": "Jaa laitevahvistus"
     },
     "failed": {
       "title": "Uudistus ei valmistunut: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Tee uusi",
       "newRemoteWaiting": "Jos laitteesi kysyy, napauta Luota ja syötä sen pääsykoodi.",
       "tag": "Ei pariliitostiedostoa",
-      "tagOne": "Sovelluksella {name} ei ole pariliitostiedostoa: avaa Pariliitostiedostot"
+      "tagOne": "Sovelluksella {name} ei ole pariliitostiedostoa: avaa Pariliitostiedostot",
+      "validation": "Jaa laitevahvistus"
     },
     "cancelRefresh": "Peruuta uudistus"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer, jonka sisällä on SideStore.",
       "stikdebug": "Ottaa JIT:n käyttöön sitä tarvitsevissa sovelluksissa laitteella.",
       "feather": "Allekirjoittaa ja asentaa sovelluksia laitteella varmenteellasi.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Suorita pieni Alpine Linux -komentotulkki kokonaan laitteellasi.",
+      "utm": "Suorita virtuaalikoneita ja emuloi muita tietokonearkkitehtuureja.",
+      "livecontainer": "Ajaa useita sovelluksia yhden sisällä, 3 sovelluksen rajan yli.",
+      "delta": "Pelaa klassisia konsolipelejä tallennustiloilla ja ohjaintuella.",
+      "ppsspp": "Pelaa PSP-pelejä korkearesoluutisella renderöinnillä ja ohjaintuella.",
+      "manicemu": "Pelaa retropelejä monilla järjestelmillä tallennustiloilla, ohjaimilla ja viimeistellyllä kirjastolla.",
+      "aidoku": "Lue mangaa muokattavalla kirjastolla ja offline-latauksilla.",
+      "code": "Muokkaa koodia työpöytämäisessä IDE:ssä, joka on tehty iPhonelle ja iPadille.",
+      "reynard": "Selaa verkkoa Geckolla, Firefox-laajennuksilla, seurannanestolla ja DNS over HTTPS:llä.",
+      "fladder": "Toista elokuvia, sarjoja ja musiikkia omasta Jellyfin-palvelimestasi."
     },
     "browse": {
       "title": "Selaa sovelluksia",
@@ -1435,7 +1478,9 @@
       "inList": "Listalla",
       "close": "Sulje",
       "loadingReleases": "Haetaan sen julkaisuja…",
-      "noReleases": "Sen julkaisuja ei voi nyt lukea. Tarkista yhteys ja avaa se uudelleen."
+      "noReleases": "Sen julkaisuja ei voi nyt lukea. Tarkista yhteys ja avaa se uudelleen.",
+      "downloadSource": "Latauslähde",
+      "license": "Lisenssi"
     },
     "sources": {
       "description": "Mistä Selaa sovelluksia löytää sovelluksia. Sisäänrakennettuja lähteitä ylläpitää Signet; lisää muita niiden linkillä (AltStore-muoto).",
@@ -1459,7 +1504,8 @@
       "off": "Pois",
       "note": "Signet ei tarkista lisäämiesi lähteiden sovelluksia. Lisää vain lähteitä, joihin luotat.",
       "refreshOne": "Päivitä",
-      "removeOne": "Poista"
+      "removeOne": "Poista",
+      "suggest": "Ehdota luettelosovellusta"
     },
     "addSource": {
       "title": "Lisää lähde",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Lisää vain lähteitä, joihin luotat",
       "warningBody": "Signet ei tarkista lisäämiesi lähteiden sovelluksia. Jokainen sovellus tarkistetaan silti ennen asennusta.",
       "back": "Takaisin",
-      "confirm": "Lisää lähde"
+      "confirm": "Lisää lähde",
+      "noCredentials": "Poista käyttäjänimi tai salasana linkistä. Signet ei säilytä tunnistetietoja lähdelinkeissä."
     },
     "removeSource": {
       "title": "Poistetaanko {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Lähde: {name}",
       "saveInstead": "Tallenna allekirjoitettu .ipa sen sijaan",
       "saveInsteadOne": "Tallenna {name} allekirjoitettuna .ipa-tiedostona asentamisen sijaan",
-      "savedOnComputer": "Tallennettu tälle tietokoneelle, ei asennettu"
+      "savedOnComputer": "Tallennettu tälle tietokoneelle, ei asennettu",
+      "checksumVerified": "SHA-256 vahvistettu"
     },
     "problem": {
       "notIpa": "Vain .ipa-tiedostoja voi asentaa.",
@@ -1532,7 +1580,14 @@
       "add": "Lisää",
       "httpsOnly": "Vain https-linkkejä voi ladata.",
       "invalid": "Tuo ei ole linkki.",
-      "notIpa": "Linkin täytyy osoittaa .ipa-tiedostoon."
+      "notIpa": "Linkin täytyy osoittaa .ipa-tiedostoon.",
+      "noCredentials": "Poista käyttäjänimi tai salasana linkistä. Signet ei säilytä tunnistetietoja latauslinkeissä.",
+      "required": "Anna linkki.",
+      "checksumLabel": "SHA-256-tarkistesumma (valinnainen)",
+      "checksumPlaceholder": "64 heksadesimaalimerkkiä",
+      "checksumInvalid": "SHA-256-tarkistesumma koostuu 64 heksadesimaalimerkistä.",
+      "checksumHint": "Kun sovelluksen julkaisija antaa tarkistesumman, liitä se tähän; Signet hylkää latauksen, joka ei vastaa sitä.",
+      "queryHint": "Linkin kyselymerkkijonoa käytetään vain tähän lataukseen; kyselymerkkijonoja ja fragmentteja ei säilytetä sovelluksen mukana, joten allekirjoitettujen linkkien tokeneita ei tallenneta."
     },
     "elsewhere": {
       "apps": "Sovelluksia asennetaan",
@@ -1559,7 +1614,8 @@
         "failed": "Epäonnistui",
         "done": "Valmis",
         "active": "Käynnissä",
-        "pending": "Odottaa"
+        "pending": "Odottaa",
+        "validation": "Jaa laitevahvistus"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Lähde {at} / {count}",
     "back": "Takaisin",
     "done": "Valmis",
-    "offer": "{count, plural, one {Lisää täällä lisäämäsi lähde myös SideStoreen, jotta se näyttää sen sovellukset iPhonessa.} other {Lisää täällä lisäämäsi # lähdettä myös SideStoreen, jotta se näyttää niiden sovellukset iPhonessa.}}"
+    "offer": "{count, plural, one {Lisää täällä lisäämäsi lähde myös SideStoreen, jotta se näyttää sen sovellukset iPhonessa.} other {Lisää täällä lisäämäsi # lähdettä myös SideStoreen, jotta se näyttää niiden sovellukset iPhonessa.}}",
+    "validation": "Jaa laitevahvistus"
   },
   "checklist": {
     "title": "Laitteella {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Näytä ympäristö",
       "text": "Käy tämä esittely uudelleen täältä milloin tahansa. Käyttöönotto-opas on Asetuksissa."
-    }
+    },
+    "validation": "Jaa laitevahvistus"
   },
   "pairByCode": {
     "steps": {

@@ -86,7 +86,8 @@
         "description": "Reîmprospătează și instalează singur aplicații pe dispozitiv. Folosește 2 App ID-uri."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Rulează multe aplicații într-una, peste limita de 3 aplicații. Folosește 5 App ID-uri."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} este pe {device}.",
       "trust": "Pe dispozitiv: Configurări › General › VPN și administrare dispozitiv › ai încredere în {appleId}.",
       "open": "Deschide SideStore: fișierul de asociere și certificatul tău sunt deja în ea.",
-      "done": "Gata"
+      "done": "Gata",
+      "validation": "Partajează validarea dispozitivului"
     },
     "cancelled": {
       "title": "Oprit la „{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Setări",
       "general": "General",
-      "anisette": "Servere anisette"
+      "anisette": "Servere anisette",
+      "about": "Despre"
     },
     "modeHint": "Luminos, întunecat sau ca sistemul tău.",
-    "paletteHint": "Culorile întregii aplicații, pe luminos și pe întunecat."
+    "paletteHint": "Culorile întregii aplicații, pe luminos și pe întunecat.",
+    "about": {
+      "title": "Despre Signet",
+      "version": "Versiunea {version}",
+      "description": "Signet instalează aplicații open-source pe iPhone și iPad fără Xcode sau un cont Apple Developer plătit.",
+      "legal": "Open source și atribuire",
+      "legalBody": "Signet este AGPL-3.0-or-later. Este derivat din IPAForge și păstrează atribuirea proiectului original; codul sursă, licența și mențiunile sunt incluse în fiecare program de instalare.",
+      "trust": "Încrederea în versiuni",
+      "trustBody": "Programele de instalare sunt construite de fluxul public de lansare și pot fi verificate cu Sigstore. Notarizarea macOS și semnarea editorului Windows rămân limitări ale versiunii alfa.",
+      "links": {
+        "source": "Cod sursă",
+        "license": "Licență",
+        "notice": "Atribuire",
+        "privacy": "Confidențialitate",
+        "security": "Revizuire de securitate",
+        "validation": "Validare",
+        "signing": "Semnarea codului"
+      }
+    },
+    "cache": {
+      "title": "Cache de descărcări",
+      "rowTitle": "Fișiere de aplicații în cache",
+      "hint": "Fișierele de aplicații descărcate pe care Signet le păstrează pentru ca instalările să poată fi reluate sau rulate din nou.",
+      "busy": "Disponibil când nu rulează nicio instalare sau reîmprospătare.",
+      "size": "{size} ({count, plural, one {# fișier} few {# fișiere} other {# de fișiere}})",
+      "clear": "Golește cache-ul",
+      "confirmTitle": "Golești cache-ul de descărcări?",
+      "confirmBody": "Aceasta elimină fișierele de aplicații descărcate și descărcările întrerupte. Aplicațiile instalate, Apple ID-urile, fișierele de asociere și IPA-urile semnate salvate explicit nu sunt afectate. Aplicațiile se descarcă din nou atunci când este necesar.",
+      "cleared": "S-au eliminat {size} ({count, plural, one {# fișier} few {# fișiere} other {# de fișiere}})",
+      "error": "Cache-ul de descărcări nu a putut fi golit."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Se verifică la Apple…",
       "waiting": "Își așteaptă rândul",
-      "done": "Gata"
+      "done": "Gata",
+      "validation": "Partajează validarea dispozitivului"
     },
     "failed": {
       "title": "Reîmprospătarea nu s-a încheiat: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Fă una nouă",
       "newRemoteWaiting": "Dacă dispozitivul întreabă, apasă Am încredere și introdu codul.",
       "tag": "Fără fișier de asociere",
-      "tagOne": "{name} nu are fișier de asociere: deschide Fișiere de asociere"
+      "tagOne": "{name} nu are fișier de asociere: deschide Fișiere de asociere",
+      "validation": "Partajează validarea dispozitivului"
     },
     "cancelRefresh": "Anulează reîmprospătarea"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer cu SideStore în interior.",
       "stikdebug": "Activează JIT pentru aplicațiile care au nevoie, pe dispozitiv.",
       "feather": "Semnează și instalează aplicații pe dispozitiv cu certificatul tău.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Rulează un mic shell Alpine Linux integral pe dispozitivul tău.",
+      "utm": "Rulează mașini virtuale și emulează alte arhitecturi de computer.",
+      "livecontainer": "Rulează multe aplicații într-una singură, peste limita de 3 aplicații.",
+      "delta": "Joacă jocuri clasice de consolă cu stări de salvare și suport pentru controlere.",
+      "ppsspp": "Joacă jocuri PSP cu randare la rezoluție înaltă și suport pentru controlere.",
+      "manicemu": "Joacă jocuri retro pe multe sisteme cu stări de salvare, controlere și o bibliotecă îngrijită.",
+      "aidoku": "Citește manga cu o bibliotecă personalizabilă și descărcări offline.",
+      "code": "Editează cod într-un IDE asemănător desktopului, creat pentru iPhone și iPad.",
+      "reynard": "Navighează pe web cu Gecko, extensii Firefox, protecție împotriva urmăririi și DNS over HTTPS.",
+      "fladder": "Redă filme, seriale și muzică de pe propriul server Jellyfin."
     },
     "browse": {
       "title": "Răsfoiește aplicații",
@@ -1435,7 +1478,9 @@
       "inList": "În listă",
       "close": "Închide",
       "loadingReleases": "Se caută versiunile…",
-      "noReleases": "Versiunile nu pot fi citite acum. Verifică conexiunea și deschide din nou."
+      "noReleases": "Versiunile nu pot fi citite acum. Verifică conexiunea și deschide din nou.",
+      "downloadSource": "Sursa descărcării",
+      "license": "Licență"
     },
     "sources": {
       "description": "De unde ia „Răsfoiește aplicații” aplicațiile. Sursele integrate sunt întreținute de Signet; adaugă altele prin linkul lor (format AltStore).",
@@ -1459,7 +1504,8 @@
       "off": "Dezactivată",
       "note": "Signet nu verifică aplicațiile din sursele pe care le adaugi. Adaugă doar surse în care ai încredere.",
       "refreshOne": "Reîmprospătează",
-      "removeOne": "Elimină"
+      "removeOne": "Elimină",
+      "suggest": "Sugerează o aplicație pentru catalog"
     },
     "addSource": {
       "title": "Adaugă o sursă",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Adaugă doar surse în care ai încredere",
       "warningBody": "Signet nu verifică aplicațiile din sursele pe care le adaugi. Fiecare aplicație este totuși verificată înainte de instalare.",
       "back": "Înapoi",
-      "confirm": "Adaugă sursa"
+      "confirm": "Adaugă sursa",
+      "noCredentials": "Elimină numele de utilizator sau parola din link. Signet nu păstrează acreditări în linkurile surselor."
     },
     "removeSource": {
       "title": "Elimini {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Din {name}",
       "saveInstead": "Salvează .ipa semnat în loc",
       "saveInsteadOne": "Salvează {name} ca .ipa semnat în loc să-l instalezi",
-      "savedOnComputer": "Salvat pe acest computer, neinstalat"
+      "savedOnComputer": "Salvat pe acest computer, neinstalat",
+      "checksumVerified": "SHA-256 verificat"
     },
     "problem": {
       "notIpa": "Doar fișierele .ipa pot fi instalate.",
@@ -1532,7 +1580,14 @@
       "add": "Adaugă",
       "httpsOnly": "Doar linkurile https pot fi descărcate.",
       "invalid": "Acesta nu este un link.",
-      "notIpa": "Linkul trebuie să ducă la un fișier .ipa."
+      "notIpa": "Linkul trebuie să ducă la un fișier .ipa.",
+      "noCredentials": "Elimină numele de utilizator sau parola din link. Signet nu păstrează acreditări în linkurile de descărcare.",
+      "required": "Introdu un link.",
+      "checksumLabel": "Sumă de control SHA-256 (opțional)",
+      "checksumPlaceholder": "64 de caractere hexadecimale",
+      "checksumInvalid": "O sumă de control SHA-256 are 64 de caractere hexadecimale.",
+      "checksumHint": "Când editorul aplicației furnizează o sumă de control, lipește-o aici, iar Signet va refuza o descărcare care nu se potrivește.",
+      "queryHint": "Interogarea unui link este folosită doar pentru această descărcare; interogările și fragmentele nu sunt păstrate cu aplicația, astfel că tokenurile linkurilor semnate nu sunt stocate."
     },
     "elsewhere": {
       "apps": "Se instalează aplicații",
@@ -1559,7 +1614,8 @@
         "failed": "Eșuat",
         "done": "Gata",
         "active": "În curs",
-        "pending": "În așteptare"
+        "pending": "În așteptare",
+        "validation": "Partajează validarea dispozitivului"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Sursa {at} din {count}",
     "back": "Înapoi",
     "done": "Gata",
-    "offer": "{count, plural, one {Adaugă și în SideStore sursa adăugată aici, ca să-i arate aplicațiile pe iPhone.} few {Adaugă și în SideStore cele # surse adăugate aici, ca să le arate aplicațiile pe iPhone.} other {Adaugă și în SideStore cele # de surse adăugate aici, ca să le arate aplicațiile pe iPhone.}}"
+    "offer": "{count, plural, one {Adaugă și în SideStore sursa adăugată aici, ca să-i arate aplicațiile pe iPhone.} few {Adaugă și în SideStore cele # surse adăugate aici, ca să le arate aplicațiile pe iPhone.} other {Adaugă și în SideStore cele # de surse adăugate aici, ca să le arate aplicațiile pe iPhone.}}",
+    "validation": "Partajează validarea dispozitivului"
   },
   "checklist": {
     "title": "Pe {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Arată-mi aplicația",
       "text": "Reia acest tur de aici, oricând. Ghidul de configurare e în Setări."
-    }
+    },
+    "validation": "Partajează validarea dispozitivului"
   },
   "pairByCode": {
     "steps": {

@@ -86,7 +86,8 @@
         "description": "Maga frissíti és telepíti az alkalmazásokat az eszközön. 2 App ID-t használ."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Sok alkalmazást futtat egyetlen alkalmazáson belül, a 3 alkalmazásos korláton túl. 5 App ID-t használ."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "A(z) {app} fent van ezen: {device}.",
       "trust": "Az eszközön: Beállítások › Általános › VPN és eszközkezelés › bízz meg itt: {appleId}.",
       "open": "Nyisd meg a SideStore-t: a párosítási fájl és a tanúsítványod már benne van.",
-      "done": "Kész"
+      "done": "Kész",
+      "validation": "Eszközvalidáció megosztása"
     },
     "cancelled": {
       "title": "Megállt itt: „{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Beállítások",
       "general": "Általános",
-      "anisette": "Anisette szerverek"
+      "anisette": "Anisette szerverek",
+      "about": "Névjegy"
     },
     "modeHint": "Világos, sötét, vagy ahogy a rendszered.",
-    "paletteHint": "Az egész alkalmazás színei, világosban és sötétben."
+    "paletteHint": "Az egész alkalmazás színei, világosban és sötétben.",
+    "about": {
+      "title": "A Signet névjegye",
+      "version": "{version} verzió",
+      "description": "A Signet Xcode és fizetős Apple Developer-fiók nélkül telepít nyílt forráskódú alkalmazásokat iPhone-ra és iPadre.",
+      "legal": "Nyílt forráskód és forrásmegjelölés",
+      "legalBody": "A Signet licence AGPL-3.0-or-later. Az IPAForge-ból származik, és megőrzi az eredeti projekt forrásmegjelölését; a forráskód, a licenc és a közlemények minden telepítőhöz tartoznak.",
+      "trust": "Kiadások megbízhatósága",
+      "trustBody": "A telepítőket a nyilvános kiadási folyamat készíti, és Sigstore-val ellenőrizhetők. A macOS-notarizálás és a Windows-kiadói aláírás továbbra is alfa-korlátozás.",
+      "links": {
+        "source": "Forráskód",
+        "license": "Licenc",
+        "notice": "Forrásmegjelölés",
+        "privacy": "Adatvédelem",
+        "security": "Biztonsági felülvizsgálat",
+        "validation": "Validáció",
+        "signing": "Kód aláírása"
+      }
+    },
+    "cache": {
+      "title": "Letöltési gyorsítótár",
+      "rowTitle": "Gyorsítótárazott alkalmazásletöltések",
+      "hint": "A Signet által megőrzött letöltött alkalmazásfájlok, hogy a telepítések folytathatók vagy újrafuttathatók legyenek.",
+      "busy": "Akkor érhető el, amikor nem fut telepítés vagy frissítés.",
+      "size": "{size} ({count, plural, one {# fájl} other {# fájl}})",
+      "clear": "Gyorsítótár törlése",
+      "confirmTitle": "Törli a letöltési gyorsítótárat?",
+      "confirmBody": "Ez eltávolítja a letöltött alkalmazásfájlokat és a megszakadt letöltéseket. A telepített alkalmazások, Apple ID-k, párosítási fájlok és kifejezetten mentett aláírt IPA-k nem érintettek. Az alkalmazások szükség esetén újra letöltődnek.",
+      "cleared": "{size} törölve ({count, plural, one {# fájl} other {# fájl}})",
+      "error": "A letöltési gyorsítótárat nem sikerült törölni."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Ellenőrzés az Apple-nél…",
       "waiting": "Várakozik a sorára",
-      "done": "Kész"
+      "done": "Kész",
+      "validation": "Eszközvalidáció megosztása"
     },
     "failed": {
       "title": "A megújítás nem fejeződött be: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Új készítése",
       "newRemoteWaiting": "Ha az eszköz kéri, koppints a Megbízom gombra, és add meg a jelkódját.",
       "tag": "Nincs párosítási fájl",
-      "tagOne": "A(z) {name} nem rendelkezik párosítási fájllal: nyisd meg a Párosítási fájlokat"
+      "tagOne": "A(z) {name} nem rendelkezik párosítási fájllal: nyisd meg a Párosítási fájlokat",
+      "validation": "Eszközvalidáció megosztása"
     },
     "cancelRefresh": "Megújítás megszakítása"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer, benne a SideStore-ral.",
       "stikdebug": "Bekapcsolja a JIT-et az azt igénylő alkalmazásoknak az eszközön.",
       "feather": "A tanúsítványoddal aláírja és telepíti az alkalmazásokat az eszközön.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Futtasson egy kis Alpine Linux-shellt teljesen a készülékén.",
+      "utm": "Futtasson virtuális gépeket, és emuláljon más számítógép-architektúrákat.",
+      "livecontainer": "Sok alkalmazást futtat egyetlen alkalmazáson belül, a 3 alkalmazásos korláton túl.",
+      "delta": "Játsszon klasszikus konzolos játékokkal mentési állapotokkal és vezérlőtámogatással.",
+      "ppsspp": "Játsszon PSP-játékokkal nagy felbontású megjelenítéssel és vezérlőtámogatással.",
+      "manicemu": "Játsszon retró játékokkal számos rendszeren mentési állapotokkal, vezérlőkkel és gondozott könyvtárral.",
+      "aidoku": "Olvasson mangát testreszabható könyvtárral és offline letöltésekkel.",
+      "code": "Szerkesszen kódot iPhone-ra és iPadre készült, asztali géphez hasonló IDE-ben.",
+      "reynard": "Böngésszen a weben Gecko-val, Firefox-bővítményekkel, nyomkövetés-védelemmel és DNS over HTTPS-szel.",
+      "fladder": "Játsszon le filmeket, sorozatokat és zenét a saját Jellyfin-kiszolgálójáról."
     },
     "browse": {
       "title": "Alkalmazások böngészése",
@@ -1435,7 +1478,9 @@
       "inList": "A listában",
       "close": "Bezárás",
       "loadingReleases": "Kiadásainak keresése…",
-      "noReleases": "A kiadásai most nem olvashatók. Ellenőrizd a kapcsolatot, és nyisd meg újra."
+      "noReleases": "A kiadásai most nem olvashatók. Ellenőrizd a kapcsolatot, és nyisd meg újra.",
+      "downloadSource": "Letöltési forrás",
+      "license": "Licenc"
     },
     "sources": {
       "description": "Itt találja az alkalmazásokat az Alkalmazások böngészése. A beépített forrásokat az Signet gondozza; másokat a hivatkozásukkal adhatsz hozzá (AltStore formátum).",
@@ -1459,7 +1504,8 @@
       "off": "Ki",
       "note": "Az Signet nem vizsgálja az általad hozzáadott források alkalmazásait. Csak megbízható forrást adj hozzá.",
       "refreshOne": "Megújítás",
-      "removeOne": "Eltávolítás"
+      "removeOne": "Eltávolítás",
+      "suggest": "Katalógusalkalmazás javaslata"
     },
     "addSource": {
       "title": "Forrás hozzáadása",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Csak megbízható forrást adj hozzá",
       "warningBody": "Az Signet nem vizsgálja az általad hozzáadott források alkalmazásait. Minden alkalmazást ellenőriz a telepítés előtt.",
       "back": "Vissza",
-      "confirm": "Forrás hozzáadása"
+      "confirm": "Forrás hozzáadása",
+      "noCredentials": "Távolítsa el a felhasználónevet vagy jelszót a hivatkozásból. A Signet nem tárol hitelesítő adatokat a forráshivatkozásokban."
     },
     "removeSource": {
       "title": "Eltávolítod: {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Forrás: {name}",
       "saveInstead": "Inkább aláírt .ipa mentése",
       "saveInsteadOne": "{name} mentése aláírt .ipa-ként telepítés helyett",
-      "savedOnComputer": "Ezen a számítógépen mentve, nem telepítve"
+      "savedOnComputer": "Ezen a számítógépen mentve, nem telepítve",
+      "checksumVerified": "SHA-256 ellenőrizve"
     },
     "problem": {
       "notIpa": "Csak .ipa fájlok telepíthetők.",
@@ -1532,7 +1580,14 @@
       "add": "Hozzáadás",
       "httpsOnly": "Csak https hivatkozások tölthetők le.",
       "invalid": "Ez nem hivatkozás.",
-      "notIpa": "A hivatkozásnak egy .ipa fájlra kell mutatnia."
+      "notIpa": "A hivatkozásnak egy .ipa fájlra kell mutatnia.",
+      "noCredentials": "Távolítsa el a felhasználónevet vagy jelszót a hivatkozásból. A Signet nem tárol hitelesítő adatokat a letöltési hivatkozásokban.",
+      "required": "Adjon meg egy hivatkozást.",
+      "checksumLabel": "SHA-256-ellenőrzőösszeg (nem kötelező)",
+      "checksumPlaceholder": "64 hexadecimális karakter",
+      "checksumInvalid": "A SHA-256-ellenőrzőösszeg 64 hexadecimális karakterből áll.",
+      "checksumHint": "Ha az alkalmazás kiadója ellenőrzőösszeget ad meg, illessze be ide, és a Signet elutasítja a nem egyező letöltést.",
+      "queryHint": "A hivatkozás lekérdezési karakterlánca csak ehhez a letöltéshez használatos; a lekérdezési karakterláncokat és töredékeket nem őrzi meg az alkalmazással, így az aláírt hivatkozások tokenjei nem kerülnek tárolásra."
     },
     "elsewhere": {
       "apps": "Alkalmazások telepítése folyamatban",
@@ -1559,7 +1614,8 @@
         "failed": "Sikertelen",
         "done": "Kész",
         "active": "Folyamatban",
-        "pending": "Várakozik"
+        "pending": "Várakozik",
+        "validation": "Eszközvalidáció megosztása"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "{at}. forrás / {count}",
     "back": "Vissza",
     "done": "Kész",
-    "offer": "{count, plural, one {Add hozzá a SideStore-hoz az itt hozzáadott forrást is, hogy az iPhone-on megjelenítse az alkalmazásait.} other {Add hozzá a SideStore-hoz az itt hozzáadott # forrást is, hogy az iPhone-on megjelenítse az alkalmazásaikat.}}"
+    "offer": "{count, plural, one {Add hozzá a SideStore-hoz az itt hozzáadott forrást is, hogy az iPhone-on megjelenítse az alkalmazásait.} other {Add hozzá a SideStore-hoz az itt hozzáadott # forrást is, hogy az iPhone-on megjelenítse az alkalmazásaikat.}}",
+    "validation": "Eszközvalidáció megosztása"
   },
   "checklist": {
     "title": "Ezen: {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Körbevezetés",
       "text": "Bármikor újra végigmehetsz ezen a bemutatón innen. A beállítási útmutató a Beállításokban van."
-    }
+    },
+    "validation": "Eszközvalidáció megosztása"
   },
   "pairByCode": {
     "steps": {

@@ -34,7 +34,19 @@ export const matchLocale = <T extends string>(
   for (const tag of preferred) {
     const normalized = canonical(tag)
     if (!normalized) continue
-    for (const candidate of fallbackChain(normalized)) {
+    const chains = [fallbackChain(normalized)]
+    try {
+      // "zh-CN" carries no script subtag, but the writing system is what chooses
+      // between the shipped Chinese translations. Unicode likely-subtags fills it in.
+      const maximized = canonical(
+        new Intl.Locale(normalized).maximize().toString()
+      )
+      if (maximized && maximized !== normalized)
+        chains.push(fallbackChain(maximized))
+    } catch {
+      // `canonical` accepted the tag, so maximization is only a best-effort refinement.
+    }
+    for (const candidate of chains.flat()) {
       const match = byCanonical.get(candidate)
       if (match) return match
     }

@@ -86,7 +86,8 @@
         "description": "Sam odświeża i instaluje aplikacje na urządzeniu. Zużywa 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Uruchamia wiele aplikacji wewnątrz jednej, ponad limit 3 aplikacji. Zużywa 5 App ID."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} jest na urządzeniu {device}.",
       "trust": "Na urządzeniu: Ustawienia › Ogólne › Zarządzanie VPN i urządzeniem › zaufaj {appleId}.",
       "open": "Otwórz SideStore: plik parowania i Twój certyfikat są już w środku.",
-      "done": "Gotowe"
+      "done": "Gotowe",
+      "validation": "Udostępnij walidację urządzenia"
     },
     "cancelled": {
       "title": "Zatrzymano na kroku „{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Ustawienia",
       "general": "Ogólne",
-      "anisette": "Serwery anisette"
+      "anisette": "Serwery anisette",
+      "about": "Informacje"
     },
     "modeHint": "Jasny, ciemny albo taki jak w systemie.",
-    "paletteHint": "Kolory całej aplikacji, w trybie jasnym i ciemnym."
+    "paletteHint": "Kolory całej aplikacji, w trybie jasnym i ciemnym.",
+    "about": {
+      "title": "Informacje o Signet",
+      "version": "Wersja {version}",
+      "description": "Signet instaluje aplikacje open source na iPhonie i iPadzie bez Xcode ani płatnego konta Apple Developer.",
+      "legal": "Open source i uznanie autorstwa",
+      "legalBody": "Signet jest objęty licencją AGPL-3.0-or-later. Powstał na podstawie IPAForge i zachowuje informacje o projekcie macierzystym; kod źródłowy, licencja i uwagi są dołączone do każdego instalatora.",
+      "trust": "Wiarygodność wydań",
+      "trustBody": "Instalatory są budowane przez publiczny proces wydawniczy i można je zweryfikować za pomocą Sigstore. Notaryzacja macOS i podpis wydawcy Windows pozostają ograniczeniami wersji alfa.",
+      "links": {
+        "source": "Kod źródłowy",
+        "license": "Licencja",
+        "notice": "Uznanie autorstwa",
+        "privacy": "Prywatność",
+        "security": "Przegląd bezpieczeństwa",
+        "validation": "Walidacja",
+        "signing": "Podpisywanie kodu"
+      }
+    },
+    "cache": {
+      "title": "Pamięć podręczna pobierania",
+      "rowTitle": "Pliki aplikacji w pamięci podręcznej",
+      "hint": "Pobrane pliki aplikacji, które Signet zachowuje, aby instalacje można było wznowić lub uruchomić ponownie.",
+      "busy": "Dostępne, gdy nie trwa instalacja ani odświeżanie.",
+      "size": "{size} ({count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}})",
+      "clear": "Wyczyść pamięć podręczną",
+      "confirmTitle": "Wyczyścić pamięć podręczną pobierania?",
+      "confirmBody": "Spowoduje to usunięcie pobranych plików aplikacji i przerwanych pobrań. Zainstalowane aplikacje, Apple ID, pliki parowania i jawnie zapisane podpisane pliki IPA nie zostaną zmienione. Aplikacje zostaną pobrane ponownie, gdy będzie to potrzebne.",
+      "cleared": "Usunięto {size} ({count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}})",
+      "error": "Nie można wyczyścić pamięci podręcznej pobierania."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Sprawdzanie w Apple…",
       "waiting": "Czeka na swoją kolej",
-      "done": "Gotowe"
+      "done": "Gotowe",
+      "validation": "Udostępnij walidację urządzenia"
     },
     "failed": {
       "title": "Odświeżanie nie zakończyło się: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Utwórz nowe",
       "newRemoteWaiting": "Jeśli urządzenie zapyta, dotknij Ufaj i wpisz jego kod.",
       "tag": "Brak pliku parowania",
-      "tagOne": "{name} nie ma pliku parowania: otwórz Pliki parowania"
+      "tagOne": "{name} nie ma pliku parowania: otwórz Pliki parowania",
+      "validation": "Udostępnij walidację urządzenia"
     },
     "cancelRefresh": "Anuluj odświeżanie"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer z SideStore w środku.",
       "stikdebug": "Włącza JIT na urządzeniu dla aplikacji, które go potrzebują.",
       "feather": "Podpisuje i instaluje aplikacje na urządzeniu Twoim certyfikatem.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Uruchamiaj małą powłokę Alpine Linux całkowicie na swoim urządzeniu.",
+      "utm": "Uruchamiaj maszyny wirtualne i emuluj inne architektury komputerowe.",
+      "livecontainer": "Uruchamia wiele aplikacji wewnątrz jednej, ponad limit 3 aplikacji.",
+      "delta": "Graj w klasyczne gry konsolowe ze stanami zapisu i obsługą kontrolerów.",
+      "ppsspp": "Graj w gry PSP z renderowaniem w wysokiej rozdzielczości i obsługą kontrolerów.",
+      "manicemu": "Graj w gry retro na wielu systemach ze stanami zapisu, kontrolerami i dopracowaną biblioteką.",
+      "aidoku": "Czytaj mangę z konfigurowalną biblioteką i pobieraniem offline.",
+      "code": "Edytuj kod w środowisku IDE podobnym do desktopowego, zaprojektowanym dla iPhone’a i iPada.",
+      "reynard": "Przeglądaj internet z Gecko, rozszerzeniami Firefoksa, ochroną przed śledzeniem i DNS over HTTPS.",
+      "fladder": "Odtwarzaj filmy, seriale i muzykę z własnego serwera Jellyfin."
     },
     "browse": {
       "title": "Przeglądaj aplikacje",
@@ -1435,7 +1478,9 @@
       "inList": "Na liście",
       "close": "Zamknij",
       "loadingReleases": "Wyszukiwanie jej wydań…",
-      "noReleases": "Jej wydań nie można teraz odczytać. Sprawdź połączenie i otwórz ją ponownie."
+      "noReleases": "Jej wydań nie można teraz odczytać. Sprawdź połączenie i otwórz ją ponownie.",
+      "downloadSource": "Źródło pobierania",
+      "license": "Licencja"
     },
     "sources": {
       "description": "Skąd Przeglądaj aplikacje bierze aplikacje. Wbudowane źródła utrzymuje Signet; inne dodasz przez ich link (format AltStore).",
@@ -1459,7 +1504,8 @@
       "off": "Wyłączone",
       "note": "Signet nie sprawdza aplikacji w dodanych przez Ciebie źródłach. Dodawaj tylko źródła, którym ufasz.",
       "refreshOne": "Odśwież",
-      "removeOne": "Usuń"
+      "removeOne": "Usuń",
+      "suggest": "Zaproponuj aplikację do katalogu"
     },
     "addSource": {
       "title": "Dodaj źródło",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Dodawaj tylko źródła, którym ufasz",
       "warningBody": "Signet nie sprawdza aplikacji w dodanych przez Ciebie źródłach. Każda aplikacja jest nadal sprawdzana przed instalacją.",
       "back": "Wstecz",
-      "confirm": "Dodaj źródło"
+      "confirm": "Dodaj źródło",
+      "noCredentials": "Usuń nazwę użytkownika lub hasło z linku. Signet nie przechowuje danych logowania w linkach źródeł."
     },
     "removeSource": {
       "title": "Usunąć {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Z {name}",
       "saveInstead": "Zamiast tego zapisz podpisany .ipa",
       "saveInsteadOne": "Zapisz {name} jako podpisany .ipa zamiast instalować",
-      "savedOnComputer": "Zapisano na tym komputerze, nie zainstalowano"
+      "savedOnComputer": "Zapisano na tym komputerze, nie zainstalowano",
+      "checksumVerified": "SHA-256 zweryfikowano"
     },
     "problem": {
       "notIpa": "Można instalować tylko pliki .ipa.",
@@ -1532,7 +1580,14 @@
       "add": "Dodaj",
       "httpsOnly": "Można pobierać tylko linki https.",
       "invalid": "To nie jest link.",
-      "notIpa": "Link musi wskazywać plik .ipa."
+      "notIpa": "Link musi wskazywać plik .ipa.",
+      "noCredentials": "Usuń nazwę użytkownika lub hasło z linku. Signet nie przechowuje danych logowania w linkach pobierania.",
+      "required": "Wpisz link.",
+      "checksumLabel": "Suma kontrolna SHA-256 (opcjonalna)",
+      "checksumPlaceholder": "64 znaki szesnastkowe",
+      "checksumInvalid": "Suma kontrolna SHA-256 składa się z 64 znaków szesnastkowych.",
+      "checksumHint": "Gdy wydawca aplikacji podaje sumę kontrolną, wklej ją tutaj, a Signet odrzuci pobranie, które się nie zgadza.",
+      "queryHint": "Ciąg zapytania linku jest używany tylko do tego pobrania; ciągi zapytań i fragmenty nie są zachowywane z aplikacją, więc tokeny podpisanych linków nie są zapisywane."
     },
     "elsewhere": {
       "apps": "Trwa instalowanie aplikacji",
@@ -1559,7 +1614,8 @@
         "failed": "Niepowodzenia",
         "done": "Gotowe",
         "active": "W toku",
-        "pending": "Oczekujące"
+        "pending": "Oczekujące",
+        "validation": "Udostępnij walidację urządzenia"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Źródło {at} z {count}",
     "back": "Wstecz",
     "done": "Gotowe",
-    "offer": "{count, plural, one {Dodaj źródło dodane tutaj także do SideStore, aby pokazywał jego aplikacje na iPhonie.} few {Dodaj # źródła dodane tutaj także do SideStore, aby pokazywał ich aplikacje na iPhonie.} many {Dodaj # źródeł dodanych tutaj także do SideStore, aby pokazywał ich aplikacje na iPhonie.} other {Dodaj # źródła dodanego tutaj także do SideStore, aby pokazywał ich aplikacje na iPhonie.}}"
+    "offer": "{count, plural, one {Dodaj źródło dodane tutaj także do SideStore, aby pokazywał jego aplikacje na iPhonie.} few {Dodaj # źródła dodane tutaj także do SideStore, aby pokazywał ich aplikacje na iPhonie.} many {Dodaj # źródeł dodanych tutaj także do SideStore, aby pokazywał ich aplikacje na iPhonie.} other {Dodaj # źródła dodanego tutaj także do SideStore, aby pokazywał ich aplikacje na iPhonie.}}",
+    "validation": "Udostępnij walidację urządzenia"
   },
   "checklist": {
     "title": "Na urządzeniu {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Pokaż mi, co jest gdzie",
       "text": "Przejdź ten przegląd jeszcze raz stąd, w dowolnej chwili. Przewodnik konfiguracji jest w Ustawieniach."
-    }
+    },
+    "validation": "Udostępnij walidację urządzenia"
   },
   "pairByCode": {
     "steps": {

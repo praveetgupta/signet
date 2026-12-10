@@ -86,7 +86,8 @@
         "description": "Sám obnovuje a instaluje aplikace na zařízení. Používá 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Spouští mnoho aplikací v jedné, mimo limit 3 aplikací. Používá 5 App ID."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} je na zařízení {device}.",
       "trust": "Na zařízení: Nastavení › Obecné › VPN a správa zařízení › důvěřuj {appleId}.",
       "open": "Otevři SideStore: párovací soubor i tvůj certifikát už jsou uvnitř.",
-      "done": "Hotovo"
+      "done": "Hotovo",
+      "validation": "Sdílet ověření zařízení"
     },
     "cancelled": {
       "title": "Zastaveno u kroku „{step}“.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Nastavení",
       "general": "Obecné",
-      "anisette": "Servery Anisette"
+      "anisette": "Servery Anisette",
+      "about": "O aplikaci"
     },
     "modeHint": "Světlý, tmavý, nebo podle systému.",
-    "paletteHint": "Barvy celé aplikace, ve světlém i tmavém režimu."
+    "paletteHint": "Barvy celé aplikace, ve světlém i tmavém režimu.",
+    "about": {
+      "title": "O aplikaci Signet",
+      "version": "Verze {version}",
+      "description": "Signet instaluje open-source aplikace na iPhone a iPad bez Xcode nebo placeného účtu Apple Developer.",
+      "legal": "Open source a uvedení původu",
+      "legalBody": "Signet je licencován pod AGPL-3.0-or-later. Je odvozen z IPAForge a zachovává uvedení původního projektu; zdrojový kód, licence a oznámení jsou součástí každého instalátoru.",
+      "trust": "Důvěryhodnost vydání",
+      "trustBody": "Instalátory sestavuje veřejný vydávací workflow a lze je ověřit pomocí Sigstore. Notarizace macOS a podpis vydavatele pro Windows zůstávají omezeními verze alfa.",
+      "links": {
+        "source": "Zdrojový kód",
+        "license": "Licence",
+        "notice": "Uvedení původu",
+        "privacy": "Soukromí",
+        "security": "Bezpečnostní kontrola",
+        "validation": "Ověření",
+        "signing": "Podepisování kódu"
+      }
+    },
+    "cache": {
+      "title": "Mezipaměť stahování",
+      "rowTitle": "Soubory aplikací v mezipaměti",
+      "hint": "Stažené soubory aplikací, které Signet uchovává, aby bylo možné instalace obnovit nebo spustit znovu.",
+      "busy": "Dostupné, když neprobíhá instalace ani obnovení.",
+      "size": "{size} ({count, plural, one {# soubor} few {# soubory} many {# souborů} other {# souboru}})",
+      "clear": "Vymazat mezipaměť",
+      "confirmTitle": "Vymazat mezipaměť stahování?",
+      "confirmBody": "Tím se odstraní stažené soubory aplikací a přerušená stahování. Nainstalované aplikace, Apple ID, párovací soubory a výslovně uložené podepsané soubory IPA se nezmění. Aplikace se v případě potřeby stáhnou znovu.",
+      "cleared": "Odstraněno {size} ({count, plural, one {# soubor} few {# soubory} many {# souborů} other {# souboru}})",
+      "error": "Mezipaměť stahování se nepodařilo vymazat."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Ověřuji u Applu…",
       "waiting": "Čeká na řadu",
-      "done": "Hotovo"
+      "done": "Hotovo",
+      "validation": "Sdílet ověření zařízení"
     },
     "failed": {
       "title": "Obnovení nebylo dokončeno: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Vytvořit nové",
       "newRemoteWaiting": "Pokud se zařízení zeptá, klepni na Důvěřovat a zadej jeho přístupový kód.",
       "tag": "Žádný párovací soubor",
-      "tagOne": "{name} nemá párovací soubor: otevři Párovací soubory"
+      "tagOne": "{name} nemá párovací soubor: otevři Párovací soubory",
+      "validation": "Sdílet ověření zařízení"
     },
     "cancelRefresh": "Zrušit obnovení"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer se SideStore uvnitř.",
       "stikdebug": "Zapíná na zařízení JIT pro aplikace, které ho potřebují.",
       "feather": "Podepisuje a instaluje aplikace na zařízení tvým certifikátem.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Spouštějte malý shell Alpine Linux zcela na svém zařízení.",
+      "utm": "Spouštějte virtuální stroje a emulujte jiné počítačové architektury.",
+      "livecontainer": "Spouští mnoho aplikací v jedné, mimo limit 3 aplikací.",
+      "delta": "Hrajte klasické konzolové hry s uloženými pozicemi a podporou ovladačů.",
+      "ppsspp": "Hrajte hry pro PSP s vykreslováním ve vysokém rozlišení a podporou ovladačů.",
+      "manicemu": "Hrajte retro hry na mnoha systémech s uloženými pozicemi, ovladači a vyladěnou knihovnou.",
+      "aidoku": "Čtěte mangu s přizpůsobitelnou knihovnou a offline stahováním.",
+      "code": "Upravujte kód v desktopově laděném IDE vytvořeném pro iPhone a iPad.",
+      "reynard": "Procházejte web s Geckem, rozšířeními Firefoxu, ochranou proti sledování a DNS over HTTPS.",
+      "fladder": "Přehrávejte filmy, seriály a hudbu z vlastního serveru Jellyfin."
     },
     "browse": {
       "title": "Procházet aplikace",
@@ -1435,7 +1478,9 @@
       "inList": "V seznamu",
       "close": "Zavřít",
       "loadingReleases": "Vyhledávám jeho vydání…",
-      "noReleases": "Jeho vydání se teď nedají přečíst. Zkontroluj připojení a otevři ho znovu."
+      "noReleases": "Jeho vydání se teď nedají přečíst. Zkontroluj připojení a otevři ho znovu.",
+      "downloadSource": "Zdroj stahování",
+      "license": "Licence"
     },
     "sources": {
       "description": "Odkud Procházení aplikací bere aplikace. Vestavěné zdroje spravuje Signet; další přidej podle jejich odkazu (formát AltStore).",
@@ -1459,7 +1504,8 @@
       "off": "Vypnuto",
       "note": "Signet nekontroluje aplikace ve zdrojích, které přidáš. Přidávej jen zdroje, kterým důvěřuješ.",
       "refreshOne": "Obnovit",
-      "removeOne": "Odebrat"
+      "removeOne": "Odebrat",
+      "suggest": "Navrhnout aplikaci do katalogu"
     },
     "addSource": {
       "title": "Přidat zdroj",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Přidávej jen zdroje, kterým důvěřuješ",
       "warningBody": "Signet nekontroluje aplikace ve zdrojích, které přidáš. Každá aplikace se před instalací stejně kontroluje.",
       "back": "Zpět",
-      "confirm": "Přidat zdroj"
+      "confirm": "Přidat zdroj",
+      "noCredentials": "Odeberte z odkazu uživatelské jméno nebo heslo. Signet neukládá přihlašovací údaje v odkazech zdrojů."
     },
     "removeSource": {
       "title": "Odebrat {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Z {name}",
       "saveInstead": "Místo toho uložit podepsané .ipa",
       "saveInsteadOne": "Uložit {name} jako podepsané .ipa místo instalace",
-      "savedOnComputer": "Uloženo na tomto počítači, neinstalováno"
+      "savedOnComputer": "Uloženo na tomto počítači, neinstalováno",
+      "checksumVerified": "SHA-256 ověřeno"
     },
     "problem": {
       "notIpa": "Nainstalovat lze jen soubory .ipa.",
@@ -1532,7 +1580,14 @@
       "add": "Přidat",
       "httpsOnly": "Stáhnout lze jen odkazy https.",
       "invalid": "To není odkaz.",
-      "notIpa": "Odkaz musí vést na soubor .ipa."
+      "notIpa": "Odkaz musí vést na soubor .ipa.",
+      "noCredentials": "Odeberte z odkazu uživatelské jméno nebo heslo. Signet neukládá přihlašovací údaje v odkazech ke stažení.",
+      "required": "Zadejte odkaz.",
+      "checksumLabel": "Kontrolní součet SHA-256 (volitelný)",
+      "checksumPlaceholder": "64 šestnáctkových znaků",
+      "checksumInvalid": "Kontrolní součet SHA-256 má 64 šestnáctkových znaků.",
+      "checksumHint": "Pokud vydavatel aplikace poskytuje kontrolní součet, vložte jej sem a Signet odmítne stahování, které neodpovídá.",
+      "queryHint": "Query string odkazu se použije pouze pro toto stahování; query stringy ani fragmenty se s aplikací neukládají, takže tokeny podepsaných odkazů nejsou ukládány."
     },
     "elsewhere": {
       "apps": "Instalují se aplikace",
@@ -1559,7 +1614,8 @@
         "failed": "Selhalo",
         "done": "Hotovo",
         "active": "Probíhá",
-        "pending": "Čeká"
+        "pending": "Čeká",
+        "validation": "Sdílet ověření zařízení"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Zdroj {at} z {count}",
     "back": "Zpět",
     "done": "Hotovo",
-    "offer": "{count, plural, one {Přidej zdroj, který jsi tady přidal, i do SideStore, aby jeho aplikace zobrazoval na iPhonu.} few {Přidej # zdroje, které jsi tady přidal, i do SideStore, aby jejich aplikace zobrazoval na iPhonu.} other {Přidej # zdrojů, které jsi tady přidal, i do SideStore, aby jejich aplikace zobrazoval na iPhonu.}}"
+    "offer": "{count, plural, one {Přidej zdroj, který jsi tady přidal, i do SideStore, aby jeho aplikace zobrazoval na iPhonu.} few {Přidej # zdroje, které jsi tady přidal, i do SideStore, aby jejich aplikace zobrazoval na iPhonu.} other {Přidej # zdrojů, které jsi tady přidal, i do SideStore, aby jejich aplikace zobrazoval na iPhonu.}}",
+    "validation": "Sdílet ověření zařízení"
   },
   "checklist": {
     "title": "Na {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Ukaž mi to tu",
       "text": "Tuto prohlídku si odtud můžeš kdykoli projít znovu. Průvodce nastavením je v Nastavení."
-    }
+    },
+    "validation": "Sdílet ověření zařízení"
   },
   "pairByCode": {
     "steps": {

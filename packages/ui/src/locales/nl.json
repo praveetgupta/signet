@@ -86,7 +86,8 @@
         "description": "Vernieuwt en installeert apps zelf op het apparaat. Gebruikt 2 App-ID's."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Draait veel apps binnen één app, voorbij de limiet van 3 apps. Gebruikt 5 App-ID's."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} staat op {device}.",
       "trust": "Op het apparaat: Instellingen › Algemeen › VPN en apparaatbeheer › vertrouw {appleId}.",
       "open": "Open SideStore: het koppelbestand en je certificaat zitten er al in.",
-      "done": "Klaar"
+      "done": "Klaar",
+      "validation": "Deel apparaatvalidatie"
     },
     "cancelled": {
       "title": "Gestopt bij “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Instellingen",
       "general": "Algemeen",
-      "anisette": "Anisette-servers"
+      "anisette": "Anisette-servers",
+      "about": "Over"
     },
     "modeHint": "Licht, donker of zoals je systeem.",
-    "paletteHint": "De kleuren van de hele app, in licht en donker."
+    "paletteHint": "De kleuren van de hele app, in licht en donker.",
+    "about": {
+      "title": "Over Signet",
+      "version": "Versie {version}",
+      "description": "Signet installeert open-source-apps op iPhone en iPad zonder Xcode of een betaald Apple Developer-account.",
+      "legal": "Open source en naamsvermelding",
+      "legalBody": "Signet is AGPL-3.0-or-later. Het is afgeleid van IPAForge en behoudt de naamsvermelding van het oorspronkelijke project; broncode, licentie en kennisgevingen worden bij elk installatieprogramma geleverd.",
+      "trust": "Betrouwbaarheid van releases",
+      "trustBody": "Installatieprogramma’s worden gebouwd door de openbare release-workflow en kunnen met Sigstore worden geverifieerd. macOS-notarisering en Windows-uitgeversignering zijn nog alpha-beperkingen.",
+      "links": {
+        "source": "Broncode",
+        "license": "Licentie",
+        "notice": "Naamsvermelding",
+        "privacy": "Privacy",
+        "security": "Beveiligingsreview",
+        "validation": "Validatie",
+        "signing": "Codeondertekening"
+      }
+    },
+    "cache": {
+      "title": "Downloadcache",
+      "rowTitle": "Gecachte app-downloads",
+      "hint": "Gedownloade app-bestanden die Signet bewaart zodat installaties kunnen worden hervat of opnieuw uitgevoerd.",
+      "busy": "Beschikbaar wanneer er geen installatie of vernieuwing wordt uitgevoerd.",
+      "size": "{size} in {count, plural, one {# bestand} other {# bestanden}}",
+      "clear": "Cache wissen",
+      "confirmTitle": "Downloadcache wissen?",
+      "confirmBody": "Dit verwijdert gedownloade app-bestanden en onderbroken downloads. Geïnstalleerde apps, Apple ID’s, koppelbestanden en expliciet opgeslagen ondertekende IPA’s blijven ongewijzigd. Apps worden opnieuw gedownload wanneer dat nodig is.",
+      "cleared": "{size} verwijderd uit {count, plural, one {# bestand} other {# bestanden}}",
+      "error": "De downloadcache kon niet worden gewist."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Bij Apple controleren…",
       "waiting": "Wacht op zijn beurt",
-      "done": "Klaar"
+      "done": "Klaar",
+      "validation": "Deel apparaatvalidatie"
     },
     "failed": {
       "title": "Vernieuwen is niet voltooid: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Een nieuwe maken",
       "newRemoteWaiting": "Tik op Vertrouw en voer de toegangscode in als je apparaat erom vraagt.",
       "tag": "Geen koppelbestand",
-      "tagOne": "{name} heeft geen koppelbestand: open Koppelbestanden"
+      "tagOne": "{name} heeft geen koppelbestand: open Koppelbestanden",
+      "validation": "Deel apparaatvalidatie"
     },
     "cancelRefresh": "Vernieuwen annuleren"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer met SideStore erin.",
       "stikdebug": "Schakelt JIT in op het apparaat voor apps die het nodig hebben.",
       "feather": "Ondertekent en installeert apps op het apparaat met je certificaat.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Voer een kleine Alpine Linux-shell volledig op je apparaat uit.",
+      "utm": "Voer virtuele machines uit en emuleer andere computerarchitecturen.",
+      "livecontainer": "Draait veel apps binnen één app, voorbij de limiet van 3 apps.",
+      "delta": "Speel klassieke consolegames met savestates en controllerondersteuning.",
+      "ppsspp": "Speel PSP-games met weergave in hoge resolutie en controllerondersteuning.",
+      "manicemu": "Speel retrogames op veel systemen met savestates, controllers en een verzorgde bibliotheek.",
+      "aidoku": "Lees manga met een aanpasbare bibliotheek en offline downloads.",
+      "code": "Bewerk code in een desktopachtige IDE voor iPhone en iPad.",
+      "reynard": "Surf op het web met Gecko, Firefox-extensies, trackingbescherming en DNS over HTTPS.",
+      "fladder": "Speel films, series en muziek af van je eigen Jellyfin-server."
     },
     "browse": {
       "title": "Apps bladeren",
@@ -1435,7 +1478,9 @@
       "inList": "In de lijst",
       "close": "Sluiten",
       "loadingReleases": "De releases worden opgezocht…",
-      "noReleases": "De releases kunnen nu niet worden gelezen. Controleer de verbinding en open hem opnieuw."
+      "noReleases": "De releases kunnen nu niet worden gelezen. Controleer de verbinding en open hem opnieuw.",
+      "downloadSource": "Downloadbron",
+      "license": "Licentie"
     },
     "sources": {
       "description": "Waar Apps bladeren apps vindt. Ingebouwde bronnen worden door Signet bijgehouden; voeg andere toe via hun link (AltStore-formaat).",
@@ -1459,7 +1504,8 @@
       "off": "Uit",
       "note": "Signet beoordeelt de apps in bronnen die je toevoegt niet. Voeg alleen bronnen toe die je vertrouwt.",
       "refreshOne": "Vernieuwen",
-      "removeOne": "Verwijderen"
+      "removeOne": "Verwijderen",
+      "suggest": "Stel een catalogusapp voor"
     },
     "addSource": {
       "title": "Een bron toevoegen",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Voeg alleen bronnen toe die je vertrouwt",
       "warningBody": "Signet beoordeelt de apps in bronnen die je toevoegt niet. Elke app wordt nog steeds gecontroleerd voordat hij wordt geïnstalleerd.",
       "back": "Terug",
-      "confirm": "Bron toevoegen"
+      "confirm": "Bron toevoegen",
+      "noCredentials": "Verwijder de gebruikersnaam of het wachtwoord uit de link. Signet bewaart geen inloggegevens in bronlinks."
     },
     "removeSource": {
       "title": "{name} verwijderen?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Van {name}",
       "saveInstead": "In plaats daarvan ondertekende .ipa opslaan",
       "saveInsteadOne": "{name} als ondertekende .ipa opslaan in plaats van installeren",
-      "savedOnComputer": "Op deze computer opgeslagen, niet geïnstalleerd"
+      "savedOnComputer": "Op deze computer opgeslagen, niet geïnstalleerd",
+      "checksumVerified": "SHA-256 geverifieerd"
     },
     "problem": {
       "notIpa": "Alleen .ipa-bestanden kunnen worden geïnstalleerd.",
@@ -1532,7 +1580,14 @@
       "add": "Toevoegen",
       "httpsOnly": "Alleen https-links kunnen worden gedownload.",
       "invalid": "Dat is geen link.",
-      "notIpa": "De link moet naar een .ipa-bestand wijzen."
+      "notIpa": "De link moet naar een .ipa-bestand wijzen.",
+      "noCredentials": "Verwijder de gebruikersnaam of het wachtwoord uit de link. Signet bewaart geen inloggegevens in downloadlinks.",
+      "required": "Voer een link in.",
+      "checksumLabel": "SHA-256-checksum (optioneel)",
+      "checksumPlaceholder": "64 hexadecimale tekens",
+      "checksumInvalid": "Een SHA-256-checksum bestaat uit 64 hexadecimale tekens.",
+      "checksumHint": "Wanneer de uitgever van de app een checksum verstrekt, plak je die hier; Signet weigert een download die niet overeenkomt.",
+      "queryHint": "De querystring van een link wordt alleen voor deze download gebruikt; querystrings en fragmenten worden niet bij de app bewaard, dus tokens van ondertekende links worden niet opgeslagen."
     },
     "elsewhere": {
       "apps": "Er worden apps geïnstalleerd",
@@ -1559,7 +1614,8 @@
         "failed": "Mislukt",
         "done": "Klaar",
         "active": "Bezig",
-        "pending": "Wachtend"
+        "pending": "Wachtend",
+        "validation": "Deel apparaatvalidatie"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Bron {at} van {count}",
     "back": "Terug",
     "done": "Klaar",
-    "offer": "{count, plural, one {Voeg de bron die je hier hebt toegevoegd ook toe aan SideStore, zodat de apps ervan op de iPhone worden getoond.} other {Voeg de # bronnen die je hier hebt toegevoegd ook toe aan SideStore, zodat de apps ervan op de iPhone worden getoond.}}"
+    "offer": "{count, plural, one {Voeg de bron die je hier hebt toegevoegd ook toe aan SideStore, zodat de apps ervan op de iPhone worden getoond.} other {Voeg de # bronnen die je hier hebt toegevoegd ook toe aan SideStore, zodat de apps ervan op de iPhone worden getoond.}}",
+    "validation": "Deel apparaatvalidatie"
   },
   "checklist": {
     "title": "Op {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Rondleiding",
       "text": "Volg deze rondleiding hier op elk moment opnieuw. De installatiegids staat in Instellingen."
-    }
+    },
+    "validation": "Deel apparaatvalidatie"
   },
   "pairByCode": {
     "steps": {

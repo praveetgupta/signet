@@ -86,7 +86,8 @@
         "description": "Förnyar och installerar appar på enheten själv. Använder 2 App-ID:n."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Kör många appar inuti en, förbi gränsen på 3 appar. Använder 5 App-ID:n."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} finns på {device}.",
       "trust": "På enheten: Inställningar › Allmänt › VPN och enhetshantering › lita på {appleId}.",
       "open": "Öppna SideStore: ihopparningsfilen och ditt certifikat finns redan där.",
-      "done": "Klart"
+      "done": "Klart",
+      "validation": "Dela enhetsvalidering"
     },
     "cancelled": {
       "title": "Stoppades vid “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Inställningar",
       "general": "Allmänt",
-      "anisette": "Anisette-servrar"
+      "anisette": "Anisette-servrar",
+      "about": "Om"
     },
     "modeHint": "Ljust, mörkt eller som ditt system är.",
-    "paletteHint": "Färgerna i hela appen, i ljust och mörkt."
+    "paletteHint": "Färgerna i hela appen, i ljust och mörkt.",
+    "about": {
+      "title": "Om Signet",
+      "version": "Version {version}",
+      "description": "Signet installerar appar med öppen källkod på iPhone och iPad utan Xcode eller ett betalt Apple Developer-konto.",
+      "legal": "Öppen källkod och erkännande",
+      "legalBody": "Signet är AGPL-3.0-or-later. Det är härlett från IPAForge och bevarar ursprungsprojektets erkännande; källkod, licens och meddelanden ingår i varje installationsprogram.",
+      "trust": "Tillförlitlighet hos utgåvor",
+      "trustBody": "Installationsprogrammen byggs av det offentliga utgivningsflödet och kan verifieras med Sigstore. macOS-notarisering och Windows-utgivarsignering är fortfarande alfabegränsningar.",
+      "links": {
+        "source": "Källkod",
+        "license": "Licens",
+        "notice": "Erkännande",
+        "privacy": "Integritet",
+        "security": "Säkerhetsgranskning",
+        "validation": "Validering",
+        "signing": "Kodsignering"
+      }
+    },
+    "cache": {
+      "title": "Nedladdningscache",
+      "rowTitle": "Cachade appnedladdningar",
+      "hint": "Nedladdade appfiler som Signet behåller så att installationer kan återupptas eller köras igen.",
+      "busy": "Tillgängligt när ingen installation eller uppdatering körs.",
+      "size": "{size} i {count, plural, one {# fil} other {# filer}}",
+      "clear": "Rensa cache",
+      "confirmTitle": "Rensa nedladdningscachen?",
+      "confirmBody": "Detta tar bort nedladdade appfiler och avbrutna nedladdningar. Installerade appar, Apple-ID:n, ihopparningsfiler och uttryckligen sparade signerade IPA-filer påverkas inte. Apparna laddas ned igen vid behov.",
+      "cleared": "Rensade {size} från {count, plural, one {# fil} other {# filer}}",
+      "error": "Nedladdningscachen kunde inte rensas."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Kontrollerar med Apple…",
       "waiting": "Väntar på sin tur",
-      "done": "Klart"
+      "done": "Klart",
+      "validation": "Dela enhetsvalidering"
     },
     "failed": {
       "title": "Förnyelsen blev inte klar: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Skapa en ny",
       "newRemoteWaiting": "Om din enhet frågar, tryck på Lita på och ange dess lösenkod.",
       "tag": "Ingen ihopparningsfil",
-      "tagOne": "{name} har ingen ihopparningsfil: öppna Ihopparningsfiler"
+      "tagOne": "{name} har ingen ihopparningsfil: öppna Ihopparningsfiler",
+      "validation": "Dela enhetsvalidering"
     },
     "cancelRefresh": "Avbryt förnyelsen"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer med SideStore inuti.",
       "stikdebug": "Slår på JIT på enheten för appar som behöver det.",
       "feather": "Signerar och installerar appar på enheten med ditt certifikat.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Kör ett litet Alpine Linux-skal helt på din enhet.",
+      "utm": "Kör virtuella maskiner och emulera andra datorarkitekturer.",
+      "livecontainer": "Kör många appar inuti en, förbi gränsen på 3 appar.",
+      "delta": "Spela klassiska konsolspel med sparställen och handkontrollstöd.",
+      "ppsspp": "Spela PSP-spel med rendering i hög upplösning och handkontrollstöd.",
+      "manicemu": "Spela retrospel på många system med sparställen, handkontroller och ett välorganiserat bibliotek.",
+      "aidoku": "Läs manga med ett anpassningsbart bibliotek och nedladdningar offline.",
+      "code": "Redigera kod i en datorlik IDE byggd för iPhone och iPad.",
+      "reynard": "Surfa på webben med Gecko, Firefox-tillägg, spårningsskydd och DNS över HTTPS.",
+      "fladder": "Spela filmer, serier och musik från din egen Jellyfin-server."
     },
     "browse": {
       "title": "Bläddra bland appar",
@@ -1435,7 +1478,9 @@
       "inList": "I listan",
       "close": "Stäng",
       "loadingReleases": "Slår upp dess versioner…",
-      "noReleases": "Dess versioner kan inte läsas just nu. Kontrollera anslutningen och öppna den igen."
+      "noReleases": "Dess versioner kan inte läsas just nu. Kontrollera anslutningen och öppna den igen.",
+      "downloadSource": "Nedladdningskälla",
+      "license": "Licens"
     },
     "sources": {
       "description": "Var Bläddra bland appar hittar appar. Inbyggda källor underhålls av Signet; lägg till andra med deras länk (AltStore-format).",
@@ -1459,7 +1504,8 @@
       "off": "Av",
       "note": "Signet granskar inte appar i källor du lägger till. Lägg bara till källor du litar på.",
       "refreshOne": "Uppdatera",
-      "removeOne": "Ta bort"
+      "removeOne": "Ta bort",
+      "suggest": "Föreslå en katalogapp"
     },
     "addSource": {
       "title": "Lägg till en källa",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Lägg bara till källor du litar på",
       "warningBody": "Signet granskar inte apparna i källor du lägger till. Varje app kontrolleras ändå innan den installeras.",
       "back": "Tillbaka",
-      "confirm": "Lägg till källa"
+      "confirm": "Lägg till källa",
+      "noCredentials": "Ta bort användarnamnet eller lösenordet från länken. Signet sparar inte inloggningsuppgifter i källänkar."
     },
     "removeSource": {
       "title": "Ta bort {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Från {name}",
       "saveInstead": "Spara signerad .ipa i stället",
       "saveInsteadOne": "Spara {name} som en signerad .ipa i stället för att installera den",
-      "savedOnComputer": "Sparad på den här datorn, inte installerad"
+      "savedOnComputer": "Sparad på den här datorn, inte installerad",
+      "checksumVerified": "SHA-256 verifierad"
     },
     "problem": {
       "notIpa": "Bara .ipa-filer kan installeras.",
@@ -1532,7 +1580,14 @@
       "add": "Lägg till",
       "httpsOnly": "Bara https-länkar kan laddas ned.",
       "invalid": "Det är ingen länk.",
-      "notIpa": "Länken måste peka på en .ipa-fil."
+      "notIpa": "Länken måste peka på en .ipa-fil.",
+      "noCredentials": "Ta bort användarnamnet eller lösenordet från länken. Signet sparar inte inloggningsuppgifter i nedladdningslänkar.",
+      "required": "Ange en länk.",
+      "checksumLabel": "SHA-256-kontrollsumma (valfri)",
+      "checksumPlaceholder": "64 hexadecimala tecken",
+      "checksumInvalid": "En SHA-256-kontrollsumma består av 64 hexadecimala tecken.",
+      "checksumHint": "När appens utgivare tillhandahåller en kontrollsumma klistrar du in den här, så avvisar Signet en nedladdning som inte matchar.",
+      "queryHint": "En länks frågesträng används bara för den här nedladdningen; frågesträngar och fragment sparas inte med appen, så token från signerade länkar lagras inte."
     },
     "elsewhere": {
       "apps": "Appar installeras",
@@ -1559,7 +1614,8 @@
         "failed": "Misslyckades",
         "done": "Klart",
         "active": "Pågår",
-        "pending": "Väntar"
+        "pending": "Väntar",
+        "validation": "Dela enhetsvalidering"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Källa {at} av {count}",
     "back": "Tillbaka",
     "done": "Klart",
-    "offer": "{count, plural, one {Lägg till källan du lade till här i SideStore också, så att den visar dess appar på iPhone.} other {Lägg till de # källor du lade till här i SideStore också, så att den visar deras appar på iPhone.}}"
+    "offer": "{count, plural, one {Lägg till källan du lade till här i SideStore också, så att den visar dess appar på iPhone.} other {Lägg till de # källor du lade till här i SideStore också, så att den visar deras appar på iPhone.}}",
+    "validation": "Dela enhetsvalidering"
   },
   "checklist": {
     "title": "På {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Visa mig runt",
       "text": "Gör den här rundturen igen härifrån, när som helst. Installationsguiden finns i Inställningar."
-    }
+    },
+    "validation": "Dela enhetsvalidering"
   },
   "pairByCode": {
     "steps": {

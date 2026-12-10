@@ -86,7 +86,8 @@
         "description": "Tự làm mới và cài đặt ứng dụng trên thiết bị. Dùng 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Chạy nhiều ứng dụng bên trong một ứng dụng, vượt qua giới hạn 3 ứng dụng. Dùng 5 App ID."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} đã có trên {device}.",
       "trust": "Trên thiết bị: Cài đặt › Cài đặt chung › VPN & Quản lý thiết bị › tin cậy {appleId}.",
       "open": "Mở SideStore: tệp ghép nối và chứng chỉ của bạn đã có sẵn bên trong.",
-      "done": "Xong"
+      "done": "Xong",
+      "validation": "Chia sẻ xác thực thiết bị"
     },
     "cancelled": {
       "title": "Đã dừng ở “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Cài đặt",
       "general": "Chung",
-      "anisette": "Máy chủ anisette"
+      "anisette": "Máy chủ anisette",
+      "about": "Giới thiệu"
     },
     "modeHint": "Sáng, tối, hoặc theo hệ thống của bạn.",
-    "paletteHint": "Màu sắc của toàn bộ ứng dụng, ở chế độ sáng và tối."
+    "paletteHint": "Màu sắc của toàn bộ ứng dụng, ở chế độ sáng và tối.",
+    "about": {
+      "title": "Giới thiệu về Signet",
+      "version": "Phiên bản {version}",
+      "description": "Signet cài đặt các ứng dụng nguồn mở trên iPhone và iPad mà không cần Xcode hoặc tài khoản Apple Developer trả phí.",
+      "legal": "Nguồn mở và ghi nhận",
+      "legalBody": "Signet được cấp phép AGPL-3.0-or-later. Nó được phát triển từ IPAForge và giữ nguyên ghi nhận dự án gốc; mã nguồn, giấy phép và các thông báo đi kèm với mọi trình cài đặt.",
+      "trust": "Độ tin cậy của bản phát hành",
+      "trustBody": "Các trình cài đặt được xây dựng bởi quy trình phát hành công khai và có thể xác minh bằng Sigstore. Chứng nhận macOS và ký nhà phát hành Windows vẫn là giới hạn của bản alpha.",
+      "links": {
+        "source": "Mã nguồn",
+        "license": "Giấy phép",
+        "notice": "Ghi nhận",
+        "privacy": "Quyền riêng tư",
+        "security": "Đánh giá bảo mật",
+        "validation": "Xác thực",
+        "signing": "Ký mã"
+      }
+    },
+    "cache": {
+      "title": "Bộ nhớ đệm tải xuống",
+      "rowTitle": "Tải xuống ứng dụng trong bộ nhớ đệm",
+      "hint": "Các tệp ứng dụng đã tải xuống mà Signet giữ lại để có thể tiếp tục hoặc chạy lại quá trình cài đặt.",
+      "busy": "Khả dụng khi không có quá trình cài đặt hoặc làm mới nào đang chạy.",
+      "size": "{size} trong {count, plural, other {# tệp}}",
+      "clear": "Xóa bộ nhớ đệm",
+      "confirmTitle": "Xóa bộ nhớ đệm tải xuống?",
+      "confirmBody": "Thao tác này xóa các tệp ứng dụng đã tải xuống và các lượt tải bị gián đoạn. Các ứng dụng đã cài đặt, Apple ID, tệp ghép nối và IPA đã ký được lưu rõ ràng không bị ảnh hưởng. Ứng dụng sẽ được tải xuống lại khi cần.",
+      "cleared": "Đã xóa {size} khỏi {count, plural, other {# tệp}}",
+      "error": "Không thể xóa bộ nhớ đệm tải xuống."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Đang kiểm tra với Apple…",
       "waiting": "Đang chờ đến lượt",
-      "done": "Xong"
+      "done": "Xong",
+      "validation": "Chia sẻ xác thực thiết bị"
     },
     "failed": {
       "title": "Làm mới chưa hoàn tất: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Tạo cái mới",
       "newRemoteWaiting": "Nếu thiết bị hỏi, hãy chạm vào Tin cậy và nhập mật mã.",
       "tag": "Không có tệp ghép nối",
-      "tagOne": "{name} không có tệp ghép nối: hãy mở Tệp ghép nối"
+      "tagOne": "{name} không có tệp ghép nối: hãy mở Tệp ghép nối",
+      "validation": "Chia sẻ xác thực thiết bị"
     },
     "cancelRefresh": "Hủy làm mới"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer có SideStore bên trong.",
       "stikdebug": "Bật JIT cho các ứng dụng cần nó, trên thiết bị.",
       "feather": "Ký và cài đặt ứng dụng trên thiết bị bằng chứng chỉ của bạn.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Chạy một shell Alpine Linux nhỏ hoàn toàn trên thiết bị của bạn.",
+      "utm": "Chạy máy ảo và mô phỏng các kiến trúc máy tính khác.",
+      "livecontainer": "Chạy nhiều ứng dụng bên trong một ứng dụng, vượt qua giới hạn 3 ứng dụng.",
+      "delta": "Chơi các trò chơi console cổ điển với trạng thái lưu và hỗ trợ tay cầm.",
+      "ppsspp": "Chơi các trò chơi PSP với kết xuất độ phân giải cao và hỗ trợ tay cầm.",
+      "manicemu": "Chơi trò chơi retro trên nhiều hệ máy với trạng thái lưu, tay cầm và thư viện hoàn thiện.",
+      "aidoku": "Đọc manga với thư viện tùy biến và tải xuống ngoại tuyến.",
+      "code": "Chỉnh sửa mã trong IDE giống máy tính để bàn được xây dựng cho iPhone và iPad.",
+      "reynard": "Duyệt web với Gecko, tiện ích Firefox, bảo vệ chống theo dõi và DNS over HTTPS.",
+      "fladder": "Phát phim, chương trình và nhạc từ máy chủ Jellyfin của riêng bạn."
     },
     "browse": {
       "title": "Duyệt ứng dụng",
@@ -1435,7 +1478,9 @@
       "inList": "Trong danh sách",
       "close": "Đóng",
       "loadingReleases": "Đang tra cứu các bản phát hành của nó…",
-      "noReleases": "Hiện không đọc được các bản phát hành của nó. Hãy kiểm tra kết nối và mở lại."
+      "noReleases": "Hiện không đọc được các bản phát hành của nó. Hãy kiểm tra kết nối và mở lại.",
+      "downloadSource": "Nguồn tải xuống",
+      "license": "Giấy phép"
     },
     "sources": {
       "description": "Nơi Duyệt ứng dụng tìm ứng dụng. Nguồn tích hợp sẵn do Signet duy trì; hãy thêm nguồn khác bằng liên kết của chúng (định dạng AltStore).",
@@ -1459,7 +1504,8 @@
       "off": "Tắt",
       "note": "Signet không xem xét các ứng dụng trong nguồn bạn thêm. Chỉ thêm nguồn bạn tin tưởng.",
       "refreshOne": "Làm mới",
-      "removeOne": "Xóa"
+      "removeOne": "Xóa",
+      "suggest": "Đề xuất ứng dụng cho danh mục"
     },
     "addSource": {
       "title": "Thêm nguồn",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Chỉ thêm nguồn bạn tin tưởng",
       "warningBody": "Signet không xem xét các ứng dụng trong nguồn bạn thêm. Mỗi ứng dụng vẫn được kiểm tra trước khi cài đặt.",
       "back": "Quay lại",
-      "confirm": "Thêm nguồn"
+      "confirm": "Thêm nguồn",
+      "noCredentials": "Xóa tên người dùng hoặc mật khẩu khỏi liên kết. Signet không lưu thông tin xác thực trong liên kết nguồn."
     },
     "removeSource": {
       "title": "Xóa {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Từ {name}",
       "saveInstead": "Lưu tệp .ipa đã ký thay vì cài",
       "saveInsteadOne": "Lưu {name} thành tệp .ipa đã ký thay vì cài đặt",
-      "savedOnComputer": "Đã lưu trên máy tính này, chưa cài đặt"
+      "savedOnComputer": "Đã lưu trên máy tính này, chưa cài đặt",
+      "checksumVerified": "SHA-256 đã xác minh"
     },
     "problem": {
       "notIpa": "Chỉ có thể cài đặt tệp .ipa.",
@@ -1532,7 +1580,14 @@
       "add": "Thêm",
       "httpsOnly": "Chỉ có thể tải xuống từ liên kết https.",
       "invalid": "Đó không phải liên kết.",
-      "notIpa": "Liên kết phải trỏ đến một tệp .ipa."
+      "notIpa": "Liên kết phải trỏ đến một tệp .ipa.",
+      "noCredentials": "Xóa tên người dùng hoặc mật khẩu khỏi liên kết. Signet không lưu thông tin xác thực trong liên kết tải xuống.",
+      "required": "Nhập một liên kết.",
+      "checksumLabel": "Checksum SHA-256 (tùy chọn)",
+      "checksumPlaceholder": "64 ký tự thập lục phân",
+      "checksumInvalid": "Checksum SHA-256 gồm 64 ký tự thập lục phân.",
+      "checksumHint": "Khi nhà phát hành ứng dụng cung cấp checksum, hãy dán vào đây và Signet sẽ từ chối lượt tải xuống không khớp.",
+      "queryHint": "Chuỗi truy vấn của liên kết chỉ được dùng cho lượt tải xuống này; chuỗi truy vấn và phân đoạn không được giữ cùng ứng dụng, vì vậy token của liên kết đã ký không được lưu trữ."
     },
     "elsewhere": {
       "apps": "Đang cài đặt ứng dụng",
@@ -1559,7 +1614,8 @@
         "failed": "Thất bại",
         "done": "Xong",
         "active": "Đang thực hiện",
-        "pending": "Đang chờ"
+        "pending": "Đang chờ",
+        "validation": "Chia sẻ xác thực thiết bị"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Nguồn {at} trên {count}",
     "back": "Quay lại",
     "done": "Xong",
-    "offer": "{count, plural, other {Hãy thêm # nguồn bạn đã thêm ở đây vào SideStore nữa, để nó hiển thị các ứng dụng của chúng trên iPhone.}}"
+    "offer": "{count, plural, other {Hãy thêm # nguồn bạn đã thêm ở đây vào SideStore nữa, để nó hiển thị các ứng dụng của chúng trên iPhone.}}",
+    "validation": "Chia sẻ xác thực thiết bị"
   },
   "checklist": {
     "title": "Trên {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Xem hướng dẫn nhanh",
       "text": "Xem lại hướng dẫn này từ đây bất cứ lúc nào. Hướng dẫn thiết lập nằm trong Cài đặt."
-    }
+    },
+    "validation": "Chia sẻ xác thực thiết bị"
   },
   "pairByCode": {
     "steps": {

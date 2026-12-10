@@ -86,7 +86,8 @@
         "description": "Fornyer og installerer apps på enheden helt selv. Bruger 2 App ID'er."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Kører mange apps inde i én, ud over grænsen på 3 apps. Bruger 5 App ID'er."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} er på {device}.",
       "trust": "På enheden: Indstillinger › Generelt › VPN og enhedsstyring › stol på {appleId}.",
       "open": "Åbn SideStore: parringsfilen og dit certifikat ligger allerede indeni.",
-      "done": "Færdig"
+      "done": "Færdig",
+      "validation": "Del enhedsvalidering"
     },
     "cancelled": {
       "title": "Stoppet ved “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Indstillinger",
       "general": "Generelt",
-      "anisette": "Anisette-servere"
+      "anisette": "Anisette-servere",
+      "about": "Om"
     },
     "modeHint": "Lys, mørk eller som dit system.",
-    "paletteHint": "Farverne i hele appen, i lys og mørk."
+    "paletteHint": "Farverne i hele appen, i lys og mørk.",
+    "about": {
+      "title": "Om Signet",
+      "version": "Version {version}",
+      "description": "Signet installerer open source-apps på iPhone og iPad uden Xcode eller en betalt Apple Developer-konto.",
+      "legal": "Open source og attribuering",
+      "legalBody": "Signet er AGPL-3.0-or-later. Det er afledt af IPAForge og bevarer attribueringen af det oprindelige projekt; kildekode, licens og meddelelser følger med hvert installationsprogram.",
+      "trust": "Troværdighed af udgivelser",
+      "trustBody": "Installationsprogrammerne bygges af den offentlige udgivelsesproces og kan verificeres med Sigstore. macOS-notarisering og Windows-udgiversignering er stadig alfabegrænsninger.",
+      "links": {
+        "source": "Kildekode",
+        "license": "Licens",
+        "notice": "Attribuering",
+        "privacy": "Privatliv",
+        "security": "Sikkerhedsgennemgang",
+        "validation": "Validering",
+        "signing": "Kodesignering"
+      }
+    },
+    "cache": {
+      "title": "Downloadcache",
+      "rowTitle": "Cachelagrede app-downloads",
+      "hint": "Downloadede appfiler, som Signet gemmer, så installationer kan genoptages eller køres igen.",
+      "busy": "Tilgængelig, når der ikke kører en installation eller opdatering.",
+      "size": "{size} i {count, plural, one {# fil} other {# filer}}",
+      "clear": "Ryd cache",
+      "confirmTitle": "Ryd downloadcachen?",
+      "confirmBody": "Dette fjerner downloadede appfiler og afbrudte downloads. Installerede apps, Apple ID’er, parringsfiler og udtrykkeligt gemte signerede IPA-filer påvirkes ikke. Apps downloades igen, når det er nødvendigt.",
+      "cleared": "Ryddede {size} fra {count, plural, one {# fil} other {# filer}}",
+      "error": "Downloadcachen kunne ikke ryddes."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Tjekker hos Apple…",
       "waiting": "Venter på tur",
-      "done": "Færdig"
+      "done": "Færdig",
+      "validation": "Del enhedsvalidering"
     },
     "failed": {
       "title": "Fornyelsen blev ikke færdig: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Lav en ny",
       "newRemoteWaiting": "Hvis din enhed spørger, så tryk på Tillid, og indtast dens kode.",
       "tag": "Ingen parringsfil",
-      "tagOne": "{name} har ingen parringsfil: åbn Parringsfiler"
+      "tagOne": "{name} har ingen parringsfil: åbn Parringsfiler",
+      "validation": "Del enhedsvalidering"
     },
     "cancelRefresh": "Annuller fornyelse"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer med SideStore indeni.",
       "stikdebug": "Slår JIT til på enheden for apps, der har brug for det.",
       "feather": "Signerer og installerer apps på enheden med dit certifikat.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Kør en lille Alpine Linux-shell helt på din enhed.",
+      "utm": "Kør virtuelle maskiner og emuler andre computerarkitekturer.",
+      "livecontainer": "Kører mange apps inde i én, ud over grænsen på 3 apps.",
+      "delta": "Spil klassiske konsolspil med gemmepunkter og controllerunderstøttelse.",
+      "ppsspp": "Spil PSP-spil med rendering i høj opløsning og controllerunderstøttelse.",
+      "manicemu": "Spil retrospil på mange systemer med gemmepunkter, controllere og et velplejet bibliotek.",
+      "aidoku": "Læs manga med et tilpasseligt bibliotek og offline-downloads.",
+      "code": "Rediger kode i en desktoplignende IDE bygget til iPhone og iPad.",
+      "reynard": "Surf på nettet med Gecko, Firefox-udvidelser, beskyttelse mod sporing og DNS over HTTPS.",
+      "fladder": "Afspil film, serier og musik fra din egen Jellyfin-server."
     },
     "browse": {
       "title": "Gennemse apps",
@@ -1435,7 +1478,9 @@
       "inList": "På listen",
       "close": "Luk",
       "loadingReleases": "Slår dens udgivelser op…",
-      "noReleases": "Dens udgivelser kan ikke læses lige nu. Tjek forbindelsen, og åbn den igen."
+      "noReleases": "Dens udgivelser kan ikke læses lige nu. Tjek forbindelsen, og åbn den igen.",
+      "downloadSource": "Downloadkilde",
+      "license": "Licens"
     },
     "sources": {
       "description": "Hvor Gennemse apps finder apps. Indbyggede kilder vedligeholdes af Signet; tilføj andre med deres link (AltStore-format).",
@@ -1459,7 +1504,8 @@
       "off": "Fra",
       "note": "Signet gennemgår ikke apps i kilder, du tilføjer. Tilføj kun kilder, du stoler på.",
       "refreshOne": "Opdater",
-      "removeOne": "Fjern"
+      "removeOne": "Fjern",
+      "suggest": "Foreslå en katalogapp"
     },
     "addSource": {
       "title": "Tilføj en kilde",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Tilføj kun kilder, du stoler på",
       "warningBody": "Signet gennemgår ikke apps i kilder, du tilføjer. Hver app tjekkes stadig, før den installeres.",
       "back": "Tilbage",
-      "confirm": "Tilføj kilde"
+      "confirm": "Tilføj kilde",
+      "noCredentials": "Fjern brugernavnet eller adgangskoden fra linket. Signet gemmer ikke legitimationsoplysninger i kildelinks."
     },
     "removeSource": {
       "title": "Fjern {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Fra {name}",
       "saveInstead": "Gem signeret .ipa i stedet",
       "saveInsteadOne": "Gem {name} som en signeret .ipa i stedet for at installere den",
-      "savedOnComputer": "Gemt på denne computer, ikke installeret"
+      "savedOnComputer": "Gemt på denne computer, ikke installeret",
+      "checksumVerified": "SHA-256 verificeret"
     },
     "problem": {
       "notIpa": "Kun .ipa-filer kan installeres.",
@@ -1532,7 +1580,14 @@
       "add": "Tilføj",
       "httpsOnly": "Kun https-links kan downloades.",
       "invalid": "Det er ikke et link.",
-      "notIpa": "Linket skal pege på en .ipa-fil."
+      "notIpa": "Linket skal pege på en .ipa-fil.",
+      "noCredentials": "Fjern brugernavnet eller adgangskoden fra linket. Signet gemmer ikke legitimationsoplysninger i downloadlinks.",
+      "required": "Indtast et link.",
+      "checksumLabel": "SHA-256-checksum (valgfri)",
+      "checksumPlaceholder": "64 hexadecimale tegn",
+      "checksumInvalid": "En SHA-256-checksum består af 64 hexadecimale tegn.",
+      "checksumHint": "Når appens udgiver angiver en checksum, skal du indsætte den her, så afviser Signet en download, der ikke matcher.",
+      "queryHint": "Et links forespørgselsstreng bruges kun til denne download; forespørgselsstrenge og fragmenter beholdes ikke med appen, så tokens fra signerede links gemmes ikke."
     },
     "elsewhere": {
       "apps": "Apps bliver installeret",
@@ -1559,7 +1614,8 @@
         "failed": "Mislykkedes",
         "done": "Færdig",
         "active": "I gang",
-        "pending": "Venter"
+        "pending": "Venter",
+        "validation": "Del enhedsvalidering"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Kilde {at} af {count}",
     "back": "Tilbage",
     "done": "Færdig",
-    "offer": "{count, plural, one {Føj også den kilde, du tilføjede her, til SideStore, så den viser dens apps på iPhonen.} other {Føj også de # kilder, du tilføjede her, til SideStore, så den viser deres apps på iPhonen.}}"
+    "offer": "{count, plural, one {Føj også den kilde, du tilføjede her, til SideStore, så den viser dens apps på iPhonen.} other {Føj også de # kilder, du tilføjede her, til SideStore, så den viser deres apps på iPhonen.}}",
+    "validation": "Del enhedsvalidering"
   },
   "checklist": {
     "title": "På {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Vis mig rundt",
       "text": "Tag denne rundvisning igen herfra når som helst. Opsætningsguiden findes under Indstillinger."
-    }
+    },
+    "validation": "Del enhedsvalidering"
   },
   "pairByCode": {
     "steps": {

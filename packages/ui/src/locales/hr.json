@@ -86,7 +86,8 @@
         "description": "Sam osvježava i instalira aplikacije na uređaju. Koristi 2 App ID-ja."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Pokreće mnogo aplikacija unutar jedne, mimo ograničenja od 3 aplikacije. Koristi 5 App ID-jeva."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} je na uređaju {device}.",
       "trust": "Na uređaju: Postavke › Općenito › VPN i upravljanje uređajem › vjeruj {appleId}.",
       "open": "Otvori SideStore: datoteka za uparivanje i tvoj certifikat već su unutra.",
-      "done": "Gotovo"
+      "done": "Gotovo",
+      "validation": "Podijeli validaciju uređaja"
     },
     "cancelled": {
       "title": "Zaustavljeno na koraku “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Postavke",
       "general": "Općenito",
-      "anisette": "Anisette poslužitelji"
+      "anisette": "Anisette poslužitelji",
+      "about": "O aplikaciji"
     },
     "modeHint": "Svijetlo, tamno ili kao tvoj sustav.",
-    "paletteHint": "Boje cijele aplikacije, u svijetlom i tamnom načinu."
+    "paletteHint": "Boje cijele aplikacije, u svijetlom i tamnom načinu.",
+    "about": {
+      "title": "O aplikaciji Signet",
+      "version": "Verzija {version}",
+      "description": "Signet instalira open-source aplikacije na iPhone i iPad bez Xcodea ili plaćenog Apple Developer računa.",
+      "legal": "Otvoreni kod i priznanje",
+      "legalBody": "Signet je licenciran pod AGPL-3.0-or-later. Izveden je iz IPAForgea i čuva priznanje izvornog projekta; izvorni kod, licenca i napomene isporučuju se sa svakim instalacijskim programom.",
+      "trust": "Pouzdanost izdanja",
+      "trustBody": "Instalacijske programe gradi javni proces izdanja i mogu se provjeriti pomoću Sigstorea. macOS notarizacija i potpis izdavača za Windows i dalje su ograničenja alfa verzije.",
+      "links": {
+        "source": "Izvorni kod",
+        "license": "Licenca",
+        "notice": "Priznanje",
+        "privacy": "Privatnost",
+        "security": "Sigurnosni pregled",
+        "validation": "Validacija",
+        "signing": "Potpisivanje koda"
+      }
+    },
+    "cache": {
+      "title": "Predmemorija preuzimanja",
+      "rowTitle": "Datoteke aplikacija u predmemoriji",
+      "hint": "Preuzete datoteke aplikacija koje Signet čuva kako bi se instalacije mogle nastaviti ili ponovno pokrenuti.",
+      "busy": "Dostupno kada ne traje instalacija ili osvježavanje.",
+      "size": "{size} ({count, plural, one {# datoteka} few {# datoteke} many {# datoteka} other {# datoteke}})",
+      "clear": "Očisti predmemoriju",
+      "confirmTitle": "Očistiti predmemoriju preuzimanja?",
+      "confirmBody": "Time se uklanjaju preuzete datoteke aplikacija i prekinuta preuzimanja. Instalirane aplikacije, Apple ID-ovi, datoteke za uparivanje i izričito spremljeni potpisani IPA-i nisu pogođeni. Aplikacije će se po potrebi ponovno preuzeti.",
+      "cleared": "Uklonjeno {size} ({count, plural, one {# datoteka} few {# datoteke} many {# datoteka} other {# datoteke}})",
+      "error": "Predmemoriju preuzimanja nije bilo moguće očistiti."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Provjera kod Applea…",
       "waiting": "Čeka svoj red",
-      "done": "Gotovo"
+      "done": "Gotovo",
+      "validation": "Podijeli validaciju uređaja"
     },
     "failed": {
       "title": "Osvježavanje nije završilo: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Napravi novo",
       "newRemoteWaiting": "Ako uređaj pita, dodirni Vjeruj i unesi njegovu šifru.",
       "tag": "Nema datoteke za uparivanje",
-      "tagOne": "{name} nema datoteku za uparivanje: otvori Datoteke za uparivanje"
+      "tagOne": "{name} nema datoteku za uparivanje: otvori Datoteke za uparivanje",
+      "validation": "Podijeli validaciju uređaja"
     },
     "cancelRefresh": "Otkaži osvježavanje"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer sa SideStoreom unutar sebe.",
       "stikdebug": "Uključuje JIT za aplikacije koje ga trebaju, na uređaju.",
       "feather": "Potpisuje i instalira aplikacije na uređaju tvojim certifikatom.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Pokrenite malu Alpine Linux ljusku u potpunosti na svom uređaju.",
+      "utm": "Pokrećite virtualne strojeve i emulirajte druge računalne arhitekture.",
+      "livecontainer": "Pokreće mnogo aplikacija unutar jedne, mimo ograničenja od 3 aplikacije.",
+      "delta": "Igrajte klasične konzolne igre sa spremljenim stanjima i podrškom za kontrolere.",
+      "ppsspp": "Igrajte PSP igre s prikazom visoke razlučivosti i podrškom za kontrolere.",
+      "manicemu": "Igrajte retro igre na mnogim sustavima sa spremljenim stanjima, kontrolerima i dotjeranom bibliotekom.",
+      "aidoku": "Čitajte mangu s prilagodljivom bibliotekom i preuzimanjem za offline.",
+      "code": "Uređujte kod u IDE-u nalik desktopu, izrađenom za iPhone i iPad.",
+      "reynard": "Pregledavajte web uz Gecko, Firefox proširenja, zaštitu od praćenja i DNS over HTTPS.",
+      "fladder": "Reproducirajte filmove, serije i glazbu s vlastitog Jellyfin servera."
     },
     "browse": {
       "title": "Pregled aplikacija",
@@ -1435,7 +1478,9 @@
       "inList": "Na popisu",
       "close": "Zatvori",
       "loadingReleases": "Traženje njegovih izdanja…",
-      "noReleases": "Njegova izdanja trenutno se ne mogu pročitati. Provjeri vezu i ponovno ga otvori."
+      "noReleases": "Njegova izdanja trenutno se ne mogu pročitati. Provjeri vezu i ponovno ga otvori.",
+      "downloadSource": "Izvor preuzimanja",
+      "license": "Licenca"
     },
     "sources": {
       "description": "Odakle Pregled aplikacija dohvaća aplikacije. Ugrađene izvore održava Signet; ostale dodaj prema poveznici (AltStore format).",
@@ -1459,7 +1504,8 @@
       "off": "Isključeno",
       "note": "Signet ne pregledava aplikacije u izvorima koje dodaš. Dodaj samo izvore kojima vjeruješ.",
       "refreshOne": "Osvježi",
-      "removeOne": "Ukloni"
+      "removeOne": "Ukloni",
+      "suggest": "Predloži aplikaciju za katalog"
     },
     "addSource": {
       "title": "Dodaj izvor",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Dodaj samo izvore kojima vjeruješ",
       "warningBody": "Signet ne pregledava aplikacije u izvorima koje dodaš. Svaka se aplikacija i dalje provjerava prije instalacije.",
       "back": "Natrag",
-      "confirm": "Dodaj izvor"
+      "confirm": "Dodaj izvor",
+      "noCredentials": "Uklonite korisničko ime ili lozinku iz veze. Signet ne čuva vjerodajnice u vezama izvora."
     },
     "removeSource": {
       "title": "Ukloniti {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Iz izvora {name}",
       "saveInstead": "Umjesto toga spremi potpisani .ipa",
       "saveInsteadOne": "Spremi {name} kao potpisani .ipa umjesto instalacije",
-      "savedOnComputer": "Spremljeno na ovo računalo, nije instalirano"
+      "savedOnComputer": "Spremljeno na ovo računalo, nije instalirano",
+      "checksumVerified": "SHA-256 provjeren"
     },
     "problem": {
       "notIpa": "Mogu se instalirati samo .ipa datoteke.",
@@ -1532,7 +1580,14 @@
       "add": "Dodaj",
       "httpsOnly": "Mogu se preuzeti samo https poveznice.",
       "invalid": "To nije poveznica.",
-      "notIpa": "Poveznica mora upućivati na .ipa datoteku."
+      "notIpa": "Poveznica mora upućivati na .ipa datoteku.",
+      "noCredentials": "Uklonite korisničko ime ili lozinku iz veze. Signet ne čuva vjerodajnice u vezama za preuzimanje.",
+      "required": "Unesite vezu.",
+      "checksumLabel": "SHA-256 kontrolni zbroj (neobavezno)",
+      "checksumPlaceholder": "64 heksadesimalna znaka",
+      "checksumInvalid": "SHA-256 kontrolni zbroj ima 64 heksadesimalna znaka.",
+      "checksumHint": "Kada izdavač aplikacije navede kontrolni zbroj, zalijepite ga ovdje i Signet će odbiti preuzimanje koje se ne podudara.",
+      "queryHint": "Query string veze koristi se samo za ovo preuzimanje; query stringovi i fragmenti ne čuvaju se uz aplikaciju, pa se tokeni potpisanih veza ne pohranjuju."
     },
     "elsewhere": {
       "apps": "Aplikacije se instaliraju",
@@ -1559,7 +1614,8 @@
         "failed": "Nije uspjelo",
         "done": "Gotovo",
         "active": "U tijeku",
-        "pending": "Čeka"
+        "pending": "Čeka",
+        "validation": "Podijeli validaciju uređaja"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Izvor {at} od {count}",
     "back": "Natrag",
     "done": "Gotovo",
-    "offer": "{count, plural, one {Dodaj izvor koji si ovdje dodao/la i u SideStore, da prikazuje njegove aplikacije na iPhoneu.} few {Dodaj # izvora koje si ovdje dodao/la i u SideStore, da prikazuje njihove aplikacije na iPhoneu.} other {Dodaj # izvora koje si ovdje dodao/la i u SideStore, da prikazuje njihove aplikacije na iPhoneu.}}"
+    "offer": "{count, plural, one {Dodaj izvor koji si ovdje dodao/la i u SideStore, da prikazuje njegove aplikacije na iPhoneu.} few {Dodaj # izvora koje si ovdje dodao/la i u SideStore, da prikazuje njihove aplikacije na iPhoneu.} other {Dodaj # izvora koje si ovdje dodao/la i u SideStore, da prikazuje njihove aplikacije na iPhoneu.}}",
+    "validation": "Podijeli validaciju uređaja"
   },
   "checklist": {
     "title": "Na uređaju {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Pokaži mi okolo",
       "text": "Ponovno pokreni ovaj obilazak odavde, bilo kada. Vodič za postavljanje je u Postavkama."
-    }
+    },
+    "validation": "Podijeli validaciju uređaja"
   },
   "pairByCode": {
     "steps": {

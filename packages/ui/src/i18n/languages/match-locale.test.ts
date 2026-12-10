@@ -3,7 +3,15 @@ import { describe, expect, it } from 'vitest'
 import { matchLocale } from '@ui/i18n/languages/match-locale.ts'
 
 const SHIPPED = ['en', 'de', 'ro', 'ru', 'ar', 'ja'] as const
-const WITH_REGIONS = ['en', 'pt', 'pt-BR', 'zh-Hant', 'ar'] as const
+const WITH_REGIONS = [
+  'en',
+  'pt',
+  'pt-BR',
+  'zh-Hans',
+  'zh-Hant',
+  'zh-MO',
+  'ar'
+] as const
 
 describe('matchLocale', () => {
   it.each([
@@ -28,6 +36,12 @@ describe('matchLocale', () => {
     { preferred: ['pt-br'], expected: 'pt-BR' },
     { preferred: ['pt-PT'], expected: 'pt' },
     { preferred: ['zh-Hant-HK'], expected: 'zh-Hant' },
+    { preferred: ['zh-CN'], expected: 'zh-Hans' },
+    { preferred: ['zh-Hans-CN'], expected: 'zh-Hans' },
+    { preferred: ['zh-SG'], expected: 'zh-Hans' },
+    { preferred: ['zh-HK'], expected: 'zh-Hant' },
+    { preferred: ['zh-TW'], expected: 'zh-Hant' },
+    { preferred: ['zh-MO'], expected: 'zh-MO' },
     { preferred: ['ar-EG'], expected: 'ar' },
     { preferred: ['xx-YY'], expected: 'en' }
   ])(

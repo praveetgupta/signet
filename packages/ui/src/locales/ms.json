@@ -86,7 +86,8 @@
         "description": "Menyegar semula dan memasang apl pada peranti dengan sendirinya. Menggunakan 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Menjalankan banyak apl di dalam satu apl, melepasi had 3 apl. Menggunakan 5 App ID."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} berada pada {device}.",
       "trust": "Pada peranti: Tetapan › Umum › Pengurusan VPN & Peranti › percayai {appleId}.",
       "open": "Buka SideStore: fail pemasangan dan sijil anda sudah berada di dalamnya.",
-      "done": "Selesai"
+      "done": "Selesai",
+      "validation": "Kongsi pengesahan peranti"
     },
     "cancelled": {
       "title": "Berhenti pada “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Tetapan",
       "general": "Umum",
-      "anisette": "Pelayan anisette"
+      "anisette": "Pelayan anisette",
+      "about": "Perihal"
     },
     "modeHint": "Cerah, gelap, atau mengikut sistem anda.",
-    "paletteHint": "Warna seluruh apl, dalam mod cerah dan gelap."
+    "paletteHint": "Warna seluruh apl, dalam mod cerah dan gelap.",
+    "about": {
+      "title": "Perihal Signet",
+      "version": "Versi {version}",
+      "description": "Signet memasang aplikasi sumber terbuka pada iPhone dan iPad tanpa Xcode atau akaun Apple Developer berbayar.",
+      "legal": "Sumber terbuka dan atribusi",
+      "legalBody": "Signet berlesen AGPL-3.0-or-later. Ia diperoleh daripada IPAForge dan mengekalkan atribusi projek asal; kod sumber, lesen dan notis disertakan dengan setiap pemasang.",
+      "trust": "Kepercayaan keluaran",
+      "trustBody": "Pemasang dibina oleh aliran kerja keluaran awam dan boleh disahkan dengan Sigstore. Pengesahan macOS dan penandatanganan penerbit Windows masih merupakan batasan alfa.",
+      "links": {
+        "source": "Kod sumber",
+        "license": "Lesen",
+        "notice": "Atribusi",
+        "privacy": "Privasi",
+        "security": "Semakan keselamatan",
+        "validation": "Pengesahan",
+        "signing": "Penandatanganan kod"
+      }
+    },
+    "cache": {
+      "title": "Cache muat turun",
+      "rowTitle": "Muat turun aplikasi dalam cache",
+      "hint": "Fail aplikasi yang dimuat turun dan disimpan oleh Signet supaya pemasangan boleh disambung atau dijalankan semula.",
+      "busy": "Tersedia apabila tiada pemasangan atau penyegaran sedang berjalan.",
+      "size": "{size} dalam {count, plural, other {# fail}}",
+      "clear": "Kosongkan cache",
+      "confirmTitle": "Kosongkan cache muat turun?",
+      "confirmBody": "Ini mengalih keluar fail aplikasi yang dimuat turun dan muat turun yang terganggu. Aplikasi yang dipasang, Apple ID, fail pemasangan dan IPA bertandatangan yang disimpan secara eksplisit tidak terjejas. Aplikasi akan dimuat turun semula apabila perlu.",
+      "cleared": "{size} dikosongkan daripada {count, plural, other {# fail}}",
+      "error": "Cache muat turun tidak dapat dikosongkan."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Menyemak dengan Apple…",
       "waiting": "Menunggu giliran",
-      "done": "Selesai"
+      "done": "Selesai",
+      "validation": "Kongsi pengesahan peranti"
     },
     "failed": {
       "title": "Segar semula tidak selesai: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Buat yang baharu",
       "newRemoteWaiting": "Jika peranti anda bertanya, ketik Percayai dan masukkan kod laluannya.",
       "tag": "Tiada fail pemasangan",
-      "tagOne": "{name} tiada fail pemasangan: buka Fail pemasangan"
+      "tagOne": "{name} tiada fail pemasangan: buka Fail pemasangan",
+      "validation": "Kongsi pengesahan peranti"
     },
     "cancelRefresh": "Batalkan segar semula"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer dengan SideStore di dalamnya.",
       "stikdebug": "Menghidupkan JIT untuk apl yang memerlukannya, pada peranti.",
       "feather": "Menandatangani dan memasang apl pada peranti dengan sijil anda.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Jalankan shell Alpine Linux kecil sepenuhnya pada peranti anda.",
+      "utm": "Jalankan mesin maya dan emulasikan seni bina komputer lain.",
+      "livecontainer": "Menjalankan banyak apl di dalam satu apl, melepasi had 3 apl.",
+      "delta": "Mainkan permainan konsol klasik dengan keadaan simpanan dan sokongan alat kawalan.",
+      "ppsspp": "Mainkan permainan PSP dengan rendering resolusi tinggi dan sokongan alat kawalan.",
+      "manicemu": "Mainkan permainan retro merentasi banyak sistem dengan keadaan simpanan, alat kawalan dan pustaka yang kemas.",
+      "aidoku": "Baca manga dengan pustaka boleh disesuaikan dan muat turun luar talian.",
+      "code": "Edit kod dalam IDE seperti desktop yang dibina untuk iPhone dan iPad.",
+      "reynard": "Layari web dengan Gecko, sambungan Firefox, perlindungan penjejakan dan DNS over HTTPS.",
+      "fladder": "Mainkan filem, rancangan dan muzik daripada pelayan Jellyfin anda sendiri."
     },
     "browse": {
       "title": "Semak imbas apl",
@@ -1435,7 +1478,9 @@
       "inList": "Dalam senarai",
       "close": "Tutup",
       "loadingReleases": "Mencari keluarannya…",
-      "noReleases": "Keluarannya tidak dapat dibaca sekarang. Semak sambungan dan buka semula."
+      "noReleases": "Keluarannya tidak dapat dibaca sekarang. Semak sambungan dan buka semula.",
+      "downloadSource": "Sumber muat turun",
+      "license": "Lesen"
     },
     "sources": {
       "description": "Tempat Semak imbas apl menemui apl. Sumber terbina dalam dikekalkan oleh Signet; tambah yang lain melalui pautannya (format AltStore).",
@@ -1459,7 +1504,8 @@
       "off": "Mati",
       "note": "Signet tidak menyemak apl dalam sumber yang anda tambah. Tambah hanya sumber yang anda percayai.",
       "refreshOne": "Segar semula",
-      "removeOne": "Buang"
+      "removeOne": "Buang",
+      "suggest": "Cadangkan aplikasi katalog"
     },
     "addSource": {
       "title": "Tambah sumber",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Tambah hanya sumber yang anda percayai",
       "warningBody": "Signet tidak menyemak apl dalam sumber yang anda tambah. Setiap apl tetap disemak sebelum dipasang.",
       "back": "Kembali",
-      "confirm": "Tambah sumber"
+      "confirm": "Tambah sumber",
+      "noCredentials": "Alih keluar nama pengguna atau kata laluan daripada pautan. Signet tidak menyimpan kelayakan dalam pautan sumber."
     },
     "removeSource": {
       "title": "Buang {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Daripada {name}",
       "saveInstead": "Simpan .ipa yang ditandatangani sebaliknya",
       "saveInsteadOne": "Simpan {name} sebagai .ipa yang ditandatangani dan bukannya memasangnya",
-      "savedOnComputer": "Disimpan pada komputer ini, tidak dipasang"
+      "savedOnComputer": "Disimpan pada komputer ini, tidak dipasang",
+      "checksumVerified": "SHA-256 disahkan"
     },
     "problem": {
       "notIpa": "Hanya fail .ipa boleh dipasang.",
@@ -1532,7 +1580,14 @@
       "add": "Tambah",
       "httpsOnly": "Hanya pautan https boleh dimuat turun.",
       "invalid": "Itu bukan pautan.",
-      "notIpa": "Pautan mesti menunjuk ke fail .ipa."
+      "notIpa": "Pautan mesti menunjuk ke fail .ipa.",
+      "noCredentials": "Alih keluar nama pengguna atau kata laluan daripada pautan. Signet tidak menyimpan kelayakan dalam pautan muat turun.",
+      "required": "Masukkan pautan.",
+      "checksumLabel": "Checksum SHA-256 (pilihan)",
+      "checksumPlaceholder": "64 aksara heksadesimal",
+      "checksumInvalid": "Checksum SHA-256 terdiri daripada 64 aksara heksadesimal.",
+      "checksumHint": "Apabila penerbit aplikasi menyediakan checksum, tampalkannya di sini dan Signet akan menolak muat turun yang tidak sepadan.",
+      "queryHint": "Rentetan pertanyaan pautan hanya digunakan untuk muat turun ini; rentetan pertanyaan dan fragmen tidak disimpan bersama aplikasi, jadi token pautan bertandatangan tidak disimpan."
     },
     "elsewhere": {
       "apps": "Apl sedang dipasang",
@@ -1559,7 +1614,8 @@
         "failed": "Gagal",
         "done": "Selesai",
         "active": "Sedang berjalan",
-        "pending": "Menunggu"
+        "pending": "Menunggu",
+        "validation": "Kongsi pengesahan peranti"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Sumber {at} daripada {count}",
     "back": "Kembali",
     "done": "Selesai",
-    "offer": "{count, plural, other {Tambah # sumber yang anda tambah di sini ke SideStore juga, supaya ia menunjukkan apl-aplnya pada iPhone.}}"
+    "offer": "{count, plural, other {Tambah # sumber yang anda tambah di sini ke SideStore juga, supaya ia menunjukkan apl-aplnya pada iPhone.}}",
+    "validation": "Kongsi pengesahan peranti"
   },
   "checklist": {
     "title": "Pada {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Tunjukkan saya sekeliling",
       "text": "Ambil lawatan ini semula dari sini, pada bila-bila masa. Panduan persediaan ada dalam Tetapan."
-    }
+    },
+    "validation": "Kongsi pengesahan peranti"
   },
   "pairByCode": {
     "steps": {

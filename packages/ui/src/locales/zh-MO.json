@@ -86,7 +86,8 @@
         "description": "自行在裝置上刷新及安裝應用程式。使用 2 個 App ID。"
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "在一個應用程式內運行多個應用程式，突破 3 個應用程式的上限。使用 5 個 App ID。"
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} 已安裝到 {device}。",
       "trust": "在裝置上：設定 › 一般 › VPN 與裝置管理 › 信任 {appleId}。",
       "open": "開啟 SideStore：配對檔案和你的憑證已在其中。",
-      "done": "完成"
+      "done": "完成",
+      "validation": "分享裝置驗證"
     },
     "cancelled": {
       "title": "已停在「{step}」。",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "設定",
       "general": "一般",
-      "anisette": "Anisette 伺服器"
+      "anisette": "Anisette 伺服器",
+      "about": "關於"
     },
     "modeHint": "淺色、深色，或跟隨系統。",
-    "paletteHint": "整個應用程式的色彩，包括淺色和深色。"
+    "paletteHint": "整個應用程式的色彩，包括淺色和深色。",
+    "about": {
+      "title": "關於 Signet",
+      "version": "版本 {version}",
+      "description": "Signet 無需 Xcode 或付費 Apple Developer 帳號，即可在 iPhone 和 iPad 上安裝開源 App。",
+      "legal": "開源與署名",
+      "legalBody": "Signet 採用 AGPL-3.0-or-later。它衍生自 IPAForge 並保留上游署名；原始碼、授權與聲明皆隨每個安裝程式提供。",
+      "trust": "版本信任",
+      "trustBody": "安裝程式由公開的發佈工作流程建置，並可使用 Sigstore 驗證。macOS 公證與 Windows 發行者簽名仍是 alpha 版的限制。",
+      "links": {
+        "source": "原始碼",
+        "license": "授權",
+        "notice": "署名",
+        "privacy": "隱私",
+        "security": "安全審查",
+        "validation": "驗證",
+        "signing": "程式碼簽名"
+      }
+    },
+    "cache": {
+      "title": "下載快取",
+      "rowTitle": "已快取的 App 下載",
+      "hint": "Signet 保留的已下載 App 檔案，讓安裝可以繼續或重新執行。",
+      "busy": "沒有安裝或重新整理正在執行時可用。",
+      "size": "{count, plural, other {{size}（# 個檔案）}}",
+      "clear": "清除快取",
+      "confirmTitle": "清除下載快取？",
+      "confirmBody": "這會移除已下載的 App 檔案和中斷的下載。已安裝的 App、Apple ID、配對檔案，以及明確儲存的已簽署 IPA 都不受影響。需要時會重新下載 App。",
+      "cleared": "{count, plural, other {已從 # 個檔案清除 {size}}}",
+      "error": "無法清除下載快取。"
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "正在向 Apple 查核…",
       "waiting": "等待輪到它",
-      "done": "完成"
+      "done": "完成",
+      "validation": "分享裝置驗證"
     },
     "failed": {
       "title": "刷新未完成：{reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "建立新的",
       "newRemoteWaiting": "如裝置詢問，請點一下「信任」並輸入其密碼。",
       "tag": "沒有配對檔案",
-      "tagOne": "{name} 沒有配對檔案：開啟「配對檔案」"
+      "tagOne": "{name} 沒有配對檔案：開啟「配對檔案」",
+      "validation": "分享裝置驗證"
     },
     "cancelRefresh": "取消刷新"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "內含 SideStore 的 LiveContainer。",
       "stikdebug": "在裝置上為需要 JIT 的應用程式開啟 JIT。",
       "feather": "用你的憑證在裝置上簽署並安裝應用程式。",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "完全在您的裝置上執行小型 Alpine Linux shell。",
+      "utm": "執行虛擬機器並模擬其他電腦架構。",
+      "livecontainer": "在一個應用程式內運行多個應用程式，突破 3 個應用程式的上限。",
+      "delta": "以即時存檔和控制器支援遊玩經典主機遊戲。",
+      "ppsspp": "以高解析度渲染和控制器支援遊玩 PSP 遊戲。",
+      "manicemu": "以即時存檔、控制器和精緻的資料庫遊玩多種系統的復古遊戲。",
+      "aidoku": "以可自訂的資料庫和離線下載閱讀漫畫。",
+      "code": "在專為 iPhone 和 iPad 打造的桌面風格 IDE 中編輯程式碼。",
+      "reynard": "以 Gecko、Firefox 擴充功能、追蹤防護和 DNS over HTTPS 瀏覽網頁。",
+      "fladder": "從您自己的 Jellyfin 伺服器播放電影、節目和音樂。"
     },
     "browse": {
       "title": "瀏覽應用程式",
@@ -1435,7 +1478,9 @@
       "inList": "已在清單中",
       "close": "關閉",
       "loadingReleases": "正在查詢其版本…",
-      "noReleases": "目前無法讀取其版本。請檢查連線後再開啟。"
+      "noReleases": "目前無法讀取其版本。請檢查連線後再開啟。",
+      "downloadSource": "下載來源",
+      "license": "授權"
     },
     "sources": {
       "description": "「瀏覽應用程式」尋找應用程式的位置。內建來源由 Signet 維護；其他來源可用連結新增（AltStore 格式）。",
@@ -1459,7 +1504,8 @@
       "off": "關",
       "note": "Signet 不會審核你新增的來源中的應用程式。只新增你信任的來源。",
       "refreshOne": "刷新",
-      "removeOne": "移除"
+      "removeOne": "移除",
+      "suggest": "建議目錄 App"
     },
     "addSource": {
       "title": "新增來源",
@@ -1476,7 +1522,8 @@
       "warningTitle": "只新增你信任的來源",
       "warningBody": "Signet 不會審核你新增的來源中的應用程式。每個應用程式在安裝前仍會經過檢查。",
       "back": "返回",
-      "confirm": "新增來源"
+      "confirm": "新增來源",
+      "noCredentials": "請移除連結中的使用者名稱或密碼。Signet 不會在來源連結中保存憑證。"
     },
     "removeSource": {
       "title": "移除 {name}？",
@@ -1502,7 +1549,8 @@
       "fromSource": "來自 {name}",
       "saveInstead": "改為儲存已簽署的 .ipa",
       "saveInsteadOne": "將 {name} 儲存為已簽署的 .ipa，而不安裝",
-      "savedOnComputer": "已儲存在此電腦上，未安裝"
+      "savedOnComputer": "已儲存在此電腦上，未安裝",
+      "checksumVerified": "SHA-256 已驗證"
     },
     "problem": {
       "notIpa": "只能安裝 .ipa 檔案。",
@@ -1532,7 +1580,14 @@
       "add": "新增",
       "httpsOnly": "只能下載 https 連結。",
       "invalid": "那不是連結。",
-      "notIpa": "連結必須指向 .ipa 檔案。"
+      "notIpa": "連結必須指向 .ipa 檔案。",
+      "noCredentials": "請移除連結中的使用者名稱或密碼。Signet 不會在下載連結中保存憑證。",
+      "required": "請輸入連結。",
+      "checksumLabel": "SHA-256 校驗碼（選用）",
+      "checksumPlaceholder": "64 個十六進位字元",
+      "checksumInvalid": "SHA-256 校驗碼為 64 個十六進位字元。",
+      "checksumHint": "當 App 發行者提供校驗碼時，請貼在這裡；Signet 會拒絕不符合的下載。",
+      "queryHint": "連結的查詢字串只用於此次下載；查詢字串與片段不會隨 App 保存，因此簽署連結權杖不會被儲存。"
     },
     "elsewhere": {
       "apps": "正在安裝應用程式",
@@ -1559,7 +1614,8 @@
         "failed": "失敗",
         "done": "完成",
         "active": "進行中",
-        "pending": "等待中"
+        "pending": "等待中",
+        "validation": "分享裝置驗證"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "來源 {at} / {count}",
     "back": "返回",
     "done": "完成",
-    "offer": "{count, plural, other {也把你在這裡新增的 # 個來源新增到 SideStore，讓它在 iPhone 上顯示其應用程式。}}"
+    "offer": "{count, plural, other {也把你在這裡新增的 # 個來源新增到 SideStore，讓它在 iPhone 上顯示其應用程式。}}",
+    "validation": "分享裝置驗證"
   },
   "checklist": {
     "title": "在 {device} 上 · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "帶我逛逛",
       "text": "隨時可從這裡再次進行此導覽。設定指南在「設定」中。"
-    }
+    },
+    "validation": "分享裝置驗證"
   },
   "pairByCode": {
     "steps": {

@@ -86,7 +86,8 @@
         "description": "Memperbarui dan memasang aplikasi di perangkat secara mandiri. Memakai 2 App ID."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Menjalankan banyak aplikasi di dalam satu aplikasi, melampaui batas 3 aplikasi. Memakai 5 App ID."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} sudah ada di {device}.",
       "trust": "Di perangkat: Pengaturan › Umum › VPN & Manajemen Perangkat › percayai {appleId}.",
       "open": "Buka SideStore: file pairing dan sertifikatmu sudah ada di dalamnya.",
-      "done": "Selesai"
+      "done": "Selesai",
+      "validation": "Bagikan validasi perangkat"
     },
     "cancelled": {
       "title": "Berhenti di “{step}”.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Pengaturan",
       "general": "Umum",
-      "anisette": "Server anisette"
+      "anisette": "Server anisette",
+      "about": "Tentang"
     },
     "modeHint": "Terang, gelap, atau mengikuti sistemmu.",
-    "paletteHint": "Warna seluruh aplikasi, dalam mode terang dan gelap."
+    "paletteHint": "Warna seluruh aplikasi, dalam mode terang dan gelap.",
+    "about": {
+      "title": "Tentang Signet",
+      "version": "Versi {version}",
+      "description": "Signet memasang aplikasi sumber terbuka di iPhone dan iPad tanpa Xcode atau akun Apple Developer berbayar.",
+      "legal": "Sumber terbuka dan atribusi",
+      "legalBody": "Signet berlisensi AGPL-3.0-or-later. Signet diturunkan dari IPAForge dan mempertahankan atribusi proyek asal; kode sumber, lisensi, dan pemberitahuan disertakan dalam setiap pemasang.",
+      "trust": "Kepercayaan rilis",
+      "trustBody": "Pemasang dibangun oleh alur kerja rilis publik dan dapat diverifikasi dengan Sigstore. Notarisasi macOS dan penandatanganan penerbit Windows masih menjadi keterbatasan alfa.",
+      "links": {
+        "source": "Kode sumber",
+        "license": "Lisensi",
+        "notice": "Atribusi",
+        "privacy": "Privasi",
+        "security": "Tinjauan keamanan",
+        "validation": "Validasi",
+        "signing": "Penandatanganan kode"
+      }
+    },
+    "cache": {
+      "title": "Cache unduhan",
+      "rowTitle": "Unduhan aplikasi dalam cache",
+      "hint": "File aplikasi yang diunduh dan disimpan Signet agar instalasi dapat dilanjutkan atau dijalankan lagi.",
+      "busy": "Tersedia saat tidak ada instalasi atau penyegaran yang sedang berjalan.",
+      "size": "{size} dalam {count, plural, other {# file}}",
+      "clear": "Bersihkan cache",
+      "confirmTitle": "Bersihkan cache unduhan?",
+      "confirmBody": "Ini menghapus file aplikasi yang diunduh dan unduhan yang terhenti. Aplikasi terpasang, Apple ID, file pairing, dan IPA bertanda tangan yang disimpan secara eksplisit tidak terpengaruh. Aplikasi akan diunduh lagi saat diperlukan.",
+      "cleared": "{size} dibersihkan dari {count, plural, other {# file}}",
+      "error": "Cache unduhan tidak dapat dibersihkan."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Memeriksa ke Apple…",
       "waiting": "Menunggu giliran",
-      "done": "Selesai"
+      "done": "Selesai",
+      "validation": "Bagikan validasi perangkat"
     },
     "failed": {
       "title": "Refresh tidak selesai: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Buat yang baru",
       "newRemoteWaiting": "Jika perangkat bertanya, ketuk Percayai dan masukkan kode sandinya.",
       "tag": "Tanpa file pairing",
-      "tagOne": "{name} tidak punya file pairing: buka File pairing"
+      "tagOne": "{name} tidak punya file pairing: buka File pairing",
+      "validation": "Bagikan validasi perangkat"
     },
     "cancelRefresh": "Batalkan refresh"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "LiveContainer dengan SideStore di dalamnya.",
       "stikdebug": "Mengaktifkan JIT untuk aplikasi yang membutuhkannya, di perangkat.",
       "feather": "Menandatangani dan memasang aplikasi di perangkat dengan sertifikatmu.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Jalankan shell Alpine Linux kecil sepenuhnya di perangkat Anda.",
+      "utm": "Jalankan mesin virtual dan emulasikan arsitektur komputer lain.",
+      "livecontainer": "Menjalankan banyak aplikasi di dalam satu aplikasi, melampaui batas 3 aplikasi.",
+      "delta": "Mainkan game konsol klasik dengan save state dan dukungan kontroler.",
+      "ppsspp": "Mainkan game PSP dengan rendering resolusi tinggi dan dukungan kontroler.",
+      "manicemu": "Mainkan game retro di banyak sistem dengan save state, kontroler, dan pustaka yang rapi.",
+      "aidoku": "Baca manga dengan pustaka yang dapat disesuaikan dan unduhan offline.",
+      "code": "Edit kode dalam IDE mirip desktop yang dibuat untuk iPhone dan iPad.",
+      "reynard": "Jelajahi web dengan Gecko, ekstensi Firefox, perlindungan pelacakan, dan DNS over HTTPS.",
+      "fladder": "Putar film, acara, dan musik dari server Jellyfin Anda sendiri."
     },
     "browse": {
       "title": "Jelajahi aplikasi",
@@ -1435,7 +1478,9 @@
       "inList": "Ada di daftar",
       "close": "Tutup",
       "loadingReleases": "Mencari rilisnya…",
-      "noReleases": "Rilisnya tidak bisa dibaca sekarang. Periksa koneksi dan buka lagi."
+      "noReleases": "Rilisnya tidak bisa dibaca sekarang. Periksa koneksi dan buka lagi.",
+      "downloadSource": "Sumber unduhan",
+      "license": "Lisensi"
     },
     "sources": {
       "description": "Tempat Jelajahi aplikasi menemukan aplikasi. Sumber bawaan dikelola Signet; tambahkan yang lain lewat tautannya (format AltStore).",
@@ -1459,7 +1504,8 @@
       "off": "Nonaktif",
       "note": "Signet tidak meninjau aplikasi di sumber yang kamu tambahkan. Tambahkan hanya sumber yang kamu percaya.",
       "refreshOne": "Refresh",
-      "removeOne": "Hapus"
+      "removeOne": "Hapus",
+      "suggest": "Usulkan aplikasi katalog"
     },
     "addSource": {
       "title": "Tambah sumber",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Tambahkan hanya sumber yang kamu percaya",
       "warningBody": "Signet tidak meninjau aplikasi di sumber yang kamu tambahkan. Setiap aplikasi tetap diperiksa sebelum dipasang.",
       "back": "Kembali",
-      "confirm": "Tambah sumber"
+      "confirm": "Tambah sumber",
+      "noCredentials": "Hapus nama pengguna atau kata sandi dari tautan. Signet tidak menyimpan kredensial dalam tautan sumber."
     },
     "removeSource": {
       "title": "Hapus {name}?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Dari {name}",
       "saveInstead": "Simpan .ipa bertanda tangan saja",
       "saveInsteadOne": "Simpan {name} sebagai .ipa bertanda tangan, tanpa memasangnya",
-      "savedOnComputer": "Disimpan di komputer ini, tidak dipasang"
+      "savedOnComputer": "Disimpan di komputer ini, tidak dipasang",
+      "checksumVerified": "SHA-256 terverifikasi"
     },
     "problem": {
       "notIpa": "Hanya file .ipa yang bisa dipasang.",
@@ -1532,7 +1580,14 @@
       "add": "Tambah",
       "httpsOnly": "Hanya tautan https yang bisa diunduh.",
       "invalid": "Itu bukan tautan.",
-      "notIpa": "Tautan harus mengarah ke file .ipa."
+      "notIpa": "Tautan harus mengarah ke file .ipa.",
+      "noCredentials": "Hapus nama pengguna atau kata sandi dari tautan. Signet tidak menyimpan kredensial dalam tautan unduhan.",
+      "required": "Masukkan tautan.",
+      "checksumLabel": "Checksum SHA-256 (opsional)",
+      "checksumPlaceholder": "64 karakter heksadesimal",
+      "checksumInvalid": "Checksum SHA-256 terdiri dari 64 karakter heksadesimal.",
+      "checksumHint": "Saat penerbit aplikasi menyediakan checksum, tempelkan di sini dan Signet akan menolak unduhan yang tidak cocok.",
+      "queryHint": "String kueri tautan hanya digunakan untuk unduhan ini; string kueri dan fragmen tidak disimpan bersama aplikasi, sehingga token tautan bertanda tangan tidak disimpan."
     },
     "elsewhere": {
       "apps": "Aplikasi sedang dipasang",
@@ -1559,7 +1614,8 @@
         "failed": "Gagal",
         "done": "Selesai",
         "active": "Sedang berjalan",
-        "pending": "Menunggu"
+        "pending": "Menunggu",
+        "validation": "Bagikan validasi perangkat"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Sumber {at} dari {count}",
     "back": "Kembali",
     "done": "Selesai",
-    "offer": "{count, plural, other {Tambahkan # sumber yang kamu tambahkan di sini ke SideStore juga, agar menampilkan aplikasinya di iPhone.}}"
+    "offer": "{count, plural, other {Tambahkan # sumber yang kamu tambahkan di sini ke SideStore juga, agar menampilkan aplikasinya di iPhone.}}",
+    "validation": "Bagikan validasi perangkat"
   },
   "checklist": {
     "title": "Di {device} · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Ajak saya keliling",
       "text": "Ikuti tur ini lagi dari sini, kapan saja. Panduan penyiapan ada di Pengaturan."
-    }
+    },
+    "validation": "Bagikan validasi perangkat"
   },
   "pairByCode": {
     "steps": {

@@ -86,7 +86,8 @@
         "description": "Uygulamaları cihazda kendi kendine yeniler ve yükler. 2 App ID kullanır."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Birçok uygulamayı tek bir uygulamanın içinde çalıştırır, 3 uygulama sınırını aşar. 5 App ID kullanır."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app}, {device} cihazında.",
       "trust": "Cihazda: Ayarlar › Genel › VPN ve Aygıt Yönetimi › {appleId} hesabına güvenin.",
       "open": "SideStore’u açın: eşleştirme dosyası ve sertifikanız zaten içinde.",
-      "done": "Bitti"
+      "done": "Bitti",
+      "validation": "Cihaz doğrulamasını paylaş"
     },
     "cancelled": {
       "title": "“{step}” adımında durduruldu.",
@@ -344,10 +346,41 @@
     "tabs": {
       "label": "Ayarlar",
       "general": "Genel",
-      "anisette": "Anisette sunucuları"
+      "anisette": "Anisette sunucuları",
+      "about": "Hakkında"
     },
     "modeHint": "Açık, koyu ya da sisteminiz nasılsa öyle.",
-    "paletteHint": "Tüm uygulamanın renkleri, açık ve koyu modda."
+    "paletteHint": "Tüm uygulamanın renkleri, açık ve koyu modda.",
+    "about": {
+      "title": "Signet Hakkında",
+      "version": "Sürüm {version}",
+      "description": "Signet, Xcode veya ücretli Apple Developer hesabı olmadan iPhone ve iPad’e açık kaynaklı uygulamalar yükler.",
+      "legal": "Açık kaynak ve atıf",
+      "legalBody": "Signet AGPL-3.0-or-later lisanslıdır. IPAForge’dan türetilmiştir ve asıl projenin atfını korur; kaynak kodu, lisans ve bildirimler her yükleyiciyle birlikte gelir.",
+      "trust": "Sürüm güveni",
+      "trustBody": "Yükleyiciler herkese açık sürüm iş akışıyla oluşturulur ve Sigstore ile doğrulanabilir. macOS noter onayı ve Windows yayıncı imzalaması hâlâ alfa sınırlamalarıdır.",
+      "links": {
+        "source": "Kaynak kodu",
+        "license": "Lisans",
+        "notice": "Atıf",
+        "privacy": "Gizlilik",
+        "security": "Güvenlik incelemesi",
+        "validation": "Doğrulama",
+        "signing": "Kod imzalama"
+      }
+    },
+    "cache": {
+      "title": "İndirme önbelleği",
+      "rowTitle": "Önbelleğe alınmış uygulama indirmeleri",
+      "hint": "Signet’in yüklemelerin sürdürülebilmesi veya yeniden çalıştırılabilmesi için sakladığı indirilmiş uygulama dosyaları.",
+      "busy": "Bir yükleme veya yenileme çalışmıyorken kullanılabilir.",
+      "size": "{size} ({count, plural, one {# dosya} other {# dosya}})",
+      "clear": "Önbelleği temizle",
+      "confirmTitle": "İndirme önbelleği temizlensin mi?",
+      "confirmBody": "Bu, indirilen uygulama dosyalarını ve yarım kalan indirmeleri kaldırır. Yüklü uygulamalar, Apple ID’ler, eşleştirme dosyaları ve açıkça kaydedilmiş imzalı IPA’lar etkilenmez. Uygulamalar gerektiğinde yeniden indirilir.",
+      "cleared": "{size} temizlendi ({count, plural, one {# dosya} other {# dosya}})",
+      "error": "İndirme önbelleği temizlenemedi."
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1206,8 @@
     "run": {
       "checking": "Apple ile denetleniyor…",
       "waiting": "Sırası bekleniyor",
-      "done": "Bitti"
+      "done": "Bitti",
+      "validation": "Cihaz doğrulamasını paylaş"
     },
     "failed": {
       "title": "Yenileme tamamlanmadı: {reason}",
@@ -1270,7 +1304,8 @@
       "newRemoteConfirm": "Yenisini yap",
       "newRemoteWaiting": "Cihazınız isterse Güven’e dokunun ve parolasını girin.",
       "tag": "Eşleştirme dosyası yok",
-      "tagOne": "{name} uygulamasının eşleştirme dosyası yok: Eşleştirme dosyaları’nı açın"
+      "tagOne": "{name} uygulamasının eşleştirme dosyası yok: Eşleştirme dosyaları’nı açın",
+      "validation": "Cihaz doğrulamasını paylaş"
     },
     "cancelRefresh": "Yenilemeyi iptal et"
   },
@@ -1397,8 +1432,16 @@
       "livecontainerSidestore": "İçinde SideStore bulunan LiveContainer.",
       "stikdebug": "JIT gerektiren uygulamalar için cihazda JIT’i açar.",
       "feather": "Uygulamaları cihazda sertifikanızla imzalar ve yükler.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Küçük bir Alpine Linux kabuğunu tamamen aygıtınızda çalıştırın.",
+      "utm": "Sanal makineler çalıştırın ve diğer bilgisayar mimarilerini emüle edin.",
+      "livecontainer": "Birçok uygulamayı tek bir uygulamanın içinde çalıştırır, 3 uygulama sınırını aşar.",
+      "delta": "Kayıt durumları ve kumanda desteğiyle klasik konsol oyunları oynayın.",
+      "ppsspp": "Yüksek çözünürlüklü işleme ve kumanda desteğiyle PSP oyunları oynayın.",
+      "manicemu": "Kayıt durumları, kumandalar ve gösterişli bir kitaplıkla birçok sistemde retro oyunlar oynayın.",
+      "aidoku": "Özelleştirilebilir kitaplık ve çevrimdışı indirmelerle manga okuyun.",
+      "code": "iPhone ve iPad için geliştirilmiş masaüstü benzeri bir IDE’de kod düzenleyin.",
+      "reynard": "Gecko, Firefox uzantıları, izleme koruması ve DNS over HTTPS ile webde gezinin.",
+      "fladder": "Kendi Jellyfin sunucunuzdan film, dizi ve müzik oynatın."
     },
     "browse": {
       "title": "Uygulamalara göz at",
@@ -1435,7 +1478,9 @@
       "inList": "Listede",
       "close": "Kapat",
       "loadingReleases": "Sürümleri aranıyor…",
-      "noReleases": "Sürümleri şu anda okunamıyor. Bağlantıyı denetleyin ve yeniden açın."
+      "noReleases": "Sürümleri şu anda okunamıyor. Bağlantıyı denetleyin ve yeniden açın.",
+      "downloadSource": "İndirme kaynağı",
+      "license": "Lisans"
     },
     "sources": {
       "description": "Uygulamalara göz at’ın uygulamaları bulduğu yerler. Yerleşik kaynakları Signet yönetir; diğerlerini bağlantılarıyla ekleyin (AltStore biçimi).",
@@ -1459,7 +1504,8 @@
       "off": "Kapalı",
       "note": "Signet, eklediğiniz kaynaklardaki uygulamaları incelemez. Yalnızca güvendiğiniz kaynakları ekleyin.",
       "refreshOne": "Yenile",
-      "removeOne": "Kaldır"
+      "removeOne": "Kaldır",
+      "suggest": "Katalog uygulaması öner"
     },
     "addSource": {
       "title": "Kaynak ekle",
@@ -1476,7 +1522,8 @@
       "warningTitle": "Yalnızca güvendiğiniz kaynakları ekleyin",
       "warningBody": "Signet, eklediğiniz kaynaklardaki uygulamaları incelemez. Yine de her uygulama yüklenmeden önce denetlenir.",
       "back": "Geri",
-      "confirm": "Kaynak ekle"
+      "confirm": "Kaynak ekle",
+      "noCredentials": "Bağlantıdan kullanıcı adını veya parolayı kaldırın. Signet kaynak bağlantılarında kimlik bilgilerini saklamaz."
     },
     "removeSource": {
       "title": "{name} kaldırılsın mı?",
@@ -1502,7 +1549,8 @@
       "fromSource": "Kaynak: {name}",
       "saveInstead": "Bunun yerine imzalı .ipa kaydet",
       "saveInsteadOne": "{name} uygulamasını yüklemek yerine imzalı .ipa olarak kaydet",
-      "savedOnComputer": "Bu bilgisayara kaydedildi, yüklenmedi"
+      "savedOnComputer": "Bu bilgisayara kaydedildi, yüklenmedi",
+      "checksumVerified": "SHA-256 doğrulandı"
     },
     "problem": {
       "notIpa": "Yalnızca .ipa dosyaları yüklenebilir.",
@@ -1532,7 +1580,14 @@
       "add": "Ekle",
       "httpsOnly": "Yalnızca https bağlantıları indirilebilir.",
       "invalid": "Bu bir bağlantı değil.",
-      "notIpa": "Bağlantı bir .ipa dosyasını göstermelidir."
+      "notIpa": "Bağlantı bir .ipa dosyasını göstermelidir.",
+      "noCredentials": "Bağlantıdan kullanıcı adını veya parolayı kaldırın. Signet indirme bağlantılarında kimlik bilgilerini saklamaz.",
+      "required": "Bir bağlantı girin.",
+      "checksumLabel": "SHA-256 sağlama toplamı (isteğe bağlı)",
+      "checksumPlaceholder": "64 onaltılık karakter",
+      "checksumInvalid": "SHA-256 sağlama toplamı 64 onaltılık karakterden oluşur.",
+      "checksumHint": "Uygulama yayımcısı sağlama toplamı sağladığında buraya yapıştırın; Signet eşleşmeyen indirmeyi reddeder.",
+      "queryHint": "Bağlantının sorgu dizesi yalnızca bu indirme için kullanılır; sorgu dizeleri ve parçalar uygulamayla saklanmaz, bu nedenle imzalı bağlantı belirteçleri depolanmaz."
     },
     "elsewhere": {
       "apps": "Uygulamalar yükleniyor",
@@ -1559,7 +1614,8 @@
         "failed": "Başarısız",
         "done": "Bitti",
         "active": "Sürüyor",
-        "pending": "Bekliyor"
+        "pending": "Bekliyor",
+        "validation": "Cihaz doğrulamasını paylaş"
       }
     },
     "done": {
@@ -1728,7 +1784,8 @@
     "step": "Kaynak {at} / {count}",
     "back": "Geri",
     "done": "Bitti",
-    "offer": "{count, plural, one {Burada eklediğiniz kaynağı SideStore’a da ekleyin, böylece uygulamalarını iPhone’da gösterir.} other {Burada eklediğiniz # kaynağı SideStore’a da ekleyin, böylece uygulamalarını iPhone’da gösterir.}}"
+    "offer": "{count, plural, one {Burada eklediğiniz kaynağı SideStore’a da ekleyin, böylece uygulamalarını iPhone’da gösterir.} other {Burada eklediğiniz # kaynağı SideStore’a da ekleyin, böylece uygulamalarını iPhone’da gösterir.}}",
+    "validation": "Cihaz doğrulamasını paylaş"
   },
   "checklist": {
     "title": "{device} üzerinde · iOS {ios}",
@@ -2153,7 +2210,8 @@
     "showAround": {
       "title": "Bana etrafı göster",
       "text": "Bu turu istediğiniz zaman buradan yeniden başlatın. Kurulum rehberi Ayarlar’da."
-    }
+    },
+    "validation": "Cihaz doğrulamasını paylaş"
   },
   "pairByCode": {
     "steps": {
