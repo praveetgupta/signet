@@ -24,9 +24,11 @@ import electronUpdater from 'electron-updater'
 import { createFileDownloadCache } from '@desktop/main/adapters/download-cache.ts'
 import {
   cleanupInterruptedDownloads,
-  createFileDownloadStore
+  createFileDownloadStore,
+  evictDownloadCache
 } from '@desktop/main/adapters/file-download-store.ts'
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
+import type { DownloadCacheEviction } from '@desktop/main/adapters/types.ts'
 import { createDesktopEngine } from '@desktop/main/engine.ts'
 import { createMainLogging, type MainLogging } from '@desktop/main/logger.ts'
 import { createIpaChooser } from '@desktop/main/rpc/choose-ipas.ts'
@@ -48,27 +50,53 @@ import { createUpdateService } from '@desktop/main/updates/update-service.ts'
 import { createMainWindow } from '@desktop/main/window.ts'
 import type { Logger } from '@signet/kernel'
 
+/** Enough room for several large apps, while keeping old unused downloads from growing without bound. */
+const DOWNLOAD_CACHE_MAX_BYTES = 4 * 1024 * 1024 * 1024
+
 /** Wires the Engine (needs the app to be ready: safeStorage) and returns how a window connects to it. */
 const createEngineConnector = ({ logger, logs }: MainLogging) => {
   const dataDir = app.getPath('userData')
+  const downloadsDir = join(dataDir, 'downloads')
+  const logEviction = (result: DownloadCacheEviction): void => {
+    if (result.removedFiles > 0 || result.failedFiles > 0)
+      logger.info('evicted old cached downloads', {
+        bytes: result.removedBytes,
+        files: result.removedFiles,
+        failed: result.failedFiles
+      })
+  }
   const secrets = createDesktopSecrets({
     dataDir,
     safeStorage,
     platform: process.platform,
     logger
   })
-  const engine = createDesktopEngine({ secrets, dataDir, logger })
-  void cleanupInterruptedDownloads(join(dataDir, 'downloads'))
-    .then((removed) => {
+  const downloadStore = createFileDownloadStore(downloadsDir, {
+    maxBytes: DOWNLOAD_CACHE_MAX_BYTES,
+    onEvicted: logEviction,
+    onEvictionError: (error) =>
+      logger.warn('could not evict old cached downloads', { error })
+  })
+  const engine = createDesktopEngine({
+    secrets,
+    dataDir,
+    downloadStore,
+    logger
+  })
+  void cleanupInterruptedDownloads(downloadsDir)
+    .then(async (removed) => {
       if (removed > 0)
         logger.info('removed stale interrupted downloads', { count: removed })
+      logEviction(
+        await evictDownloadCache(downloadsDir, DOWNLOAD_CACHE_MAX_BYTES)
+      )
     })
     .catch((error: unknown) =>
-      logger.warn('could not clean interrupted downloads', { error })
+      logger.warn('could not clean the download cache', { error })
     )
   const resolveIpa = createIpaResolver({
     http: createNodeHttpClient(),
-    store: createFileDownloadStore(join(dataDir, 'downloads'))
+    store: downloadStore
   })
 
   return (contents: WebContents) =>

@@ -10,7 +10,7 @@ import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import { createNodeUsbmuxTransport } from '@desktop/main/adapters/usbmux-transport.ts'
 import { createWebSocketFactory } from '@desktop/main/adapters/web-socket.ts'
 import { createAppleAccounts } from '@signet/apple'
-import { createCatalog } from '@signet/catalog'
+import { createCatalog, type DownloadStore } from '@signet/catalog'
 import { createDeviceManager } from '@signet/device'
 import { createEngine, type Engine } from '@signet/installer'
 import { type Logger, type SecretStore, silentLogger } from '@signet/kernel'
@@ -21,12 +21,15 @@ export type DesktopEngineOptions = {
   /** Downloads go to `<dataDir>/downloads`, signed IPAs wait in `<dataDir>/scratch`, app sources in `<dataDir>/sources.json`, installed apps in `<dataDir>/installed.json` with their IPAs in
    * `<dataDir>/kept`. */
   readonly dataDir: string
+  /** Shared with direct URL downloads when the desktop composition root bounds the cache. */
+  readonly downloadStore?: DownloadStore
   readonly logger?: Logger
 }
 
 export const createDesktopEngine = ({
   secrets,
   dataDir,
+  downloadStore,
   logger = silentLogger
 }: DesktopEngineOptions): Engine => {
   const http = createNodeHttpClient()
@@ -45,7 +48,8 @@ export const createDesktopEngine = ({
     }),
     catalog: createCatalog({
       http,
-      store: createFileDownloadStore(join(dataDir, 'downloads')),
+      store:
+        downloadStore ?? createFileDownloadStore(join(dataDir, 'downloads')),
       // App sources aren't secret: the same 0600 key/value file the anisette identity uses, a file of their own.
       sourceStore: createFileSecretStore(join(dataDir, 'sources.json')),
       logger

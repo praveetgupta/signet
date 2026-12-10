@@ -508,6 +508,113 @@ describe('file download store', () => {
     }
   })
 
+  it('evicts the least recently used completed entries while keeping partial and recent files', async () => {
+    const { evictDownloadCache } = await import(
+      '@desktop/main/adapters/file-download-store.ts'
+    )
+    const dir = await mkdtemp(join(tmpdir(), 'signet-dl-evict-'))
+    const now = 1_800_000_000_000
+    try {
+      await mkdir(join(dir, 'nested'), { recursive: true })
+      const oldFile = join(dir, 'nested', 'old.ipa')
+      const middleFile = join(dir, 'nested', 'middle.ipa')
+      const recentFile = join(dir, 'nested', 'recent.ipa')
+      const partial = join(dir, 'nested', 'large.ipa.partial')
+      await writeFile(oldFile, '123456')
+      await writeFile(middleFile, '12345')
+      await writeFile(recentFile, '1234')
+      await writeFile(partial, 'x'.repeat(100))
+      await utimes(
+        oldFile,
+        new Date(now - 3 * 60 * 60 * 1000),
+        new Date(now - 3 * 60 * 60 * 1000)
+      )
+      await utimes(
+        middleFile,
+        new Date(now - 2 * 60 * 60 * 1000),
+        new Date(now - 2 * 60 * 60 * 1000)
+      )
+      await utimes(recentFile, new Date(now), new Date(now))
+      await utimes(
+        partial,
+        new Date(now - 4 * 60 * 60 * 1000),
+        new Date(now - 4 * 60 * 60 * 1000)
+      )
+
+      await expect(
+        evictDownloadCache(dir, 10, { now, minimumAgeMs: 60 * 60 * 1000 })
+      ).resolves.toEqual({
+        scannedBytes: 15,
+        removedFiles: 1,
+        removedBytes: 6,
+        failedFiles: 0
+      })
+      await expect(readFile(oldFile)).rejects.toThrow()
+      await expect(readFile(middleFile, 'utf8')).resolves.toBe('12345')
+      await expect(readFile(recentFile, 'utf8')).resolves.toBe('1234')
+      await expect(readFile(partial, 'utf8')).resolves.toBe('x'.repeat(100))
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('uses cache hits as recent use and protects entries an install is reading', async () => {
+    const { createFileDownloadStore } = await import(
+      '@desktop/main/adapters/file-download-store.ts'
+    )
+    const dir = await mkdtemp(join(tmpdir(), 'signet-dl-active-'))
+    try {
+      const setup = createFileDownloadStore(dir)
+      await setup.put('active', stream('x'.repeat(5_000_000)), async () => {})
+      await setup.put('inactive', stream('12345'), async () => {})
+      const store = createFileDownloadStore(dir, {
+        maxBytes: 9,
+        minimumEvictAgeMs: 0
+      })
+      const activePath = join(dir, 'active')
+      const inactivePath = join(dir, 'inactive')
+      const active = await store.get('active')
+      expect(active).toBeDefined()
+      const { stat } = await import('node:fs/promises')
+      const touched = await stat(activePath)
+      expect(Date.now() - touched.mtimeMs).toBeLessThan(5_000)
+
+      const old = new Date(Date.now() - 60_000)
+      const older = new Date(Date.now() - 120_000)
+      await utimes(activePath, old, old)
+      await utimes(inactivePath, older, older)
+      const reading = active?.stream()
+      expect(reading).toBeDefined()
+
+      await store.put('new', stream('12345'), async () => {})
+      await expect(readFile(activePath, 'utf8')).resolves.toBe(
+        'x'.repeat(5_000_000)
+      )
+      await expect(readFile(inactivePath)).rejects.toThrow()
+      await reading?.cancel()
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('keeps a newly written entry even when it alone exceeds the soft cap', async () => {
+    const { createFileDownloadStore } = await import(
+      '@desktop/main/adapters/file-download-store.ts'
+    )
+    const dir = await mkdtemp(join(tmpdir(), 'signet-dl-softcap-'))
+    try {
+      const store = createFileDownloadStore(dir, {
+        maxBytes: 1,
+        minimumEvictAgeMs: 0
+      })
+
+      await store.put('large', stream('12345'), async () => {})
+      await expect(readFile(join(dir, 'large'), 'utf8')).resolves.toBe('12345')
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
   it('cleans stale interrupted downloads without touching fresh or completed files', async () => {
     const { cleanupInterruptedDownloads } = await import(
       '@desktop/main/adapters/file-download-store.ts'

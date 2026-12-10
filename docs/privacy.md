@@ -20,7 +20,7 @@ That folder can contain:
 - `anisette.json` — the pseudonymous machine identity used for Apple sign-in. It is not an Apple credential.
 - `sources.json` — app sources you enabled or added.
 - `installed.json` and `kept/` — installation metadata and original app files kept so installed apps can be refreshed.
-- `downloads/` — verified catalog and URL downloads, plus hidden interrupted-download data that lets a failed download resume. **Settings → General → Download cache** shows its size and can clear it.
+- `downloads/` — verified catalog and URL downloads, plus hidden interrupted-download data that lets a failed download resume. Completed downloads are kept within a 4 GiB least-recently-used soft cap; active or recently used entries can take it above that size. **Settings → General → Download cache** shows its size and can clear it.
 - `scratch/` — temporary signing and installation work.
 - `sigstore/` — public verification material used when checking Signet updates.
 
