@@ -7,8 +7,18 @@ import { idSchema, textSchema } from '@rpc/domain/protocol/common.ts'
 
 const channelSchema = z.enum(['stable', 'nightly'])
 
+// Conservative wire-size limits: far beyond real Apple ids and batch sizes, but never an unbounded message.
+const udid = textSchema.max(128)
+const accountId = textSchema.max(128)
+const teamIdValue = textSchema.max(64)
+const teamId = teamIdValue.optional()
+const bundleId = textSchema.max(256)
+const catalogAppId = textSchema.max(128)
+const bundleIdBatchSchema = z.array(bundleId).max(200)
+const MAX_URL_LENGTH = 4096
+
 /** Refresh or Update: the original bundle id of the installed app the IPA must be (anything else is refused). */
-const replaces = textSchema.optional()
+const replaces = bundleId.optional()
 
 /** Refresh or Update: the exact version this IPA must be, when changing versions would violate the run. */
 const version = textSchema.max(128).optional()
@@ -43,14 +53,17 @@ const fileIpaSchema = z.object({
 })
 
 /** An HTTPS URL without embedded credentials; credentials must never be kept in source/download state. */
-export const publicHttpsUrlSchema = z.url({ protocol: /^https$/ }).refine(
-  (value) => {
-    const url = new URL(value)
+export const publicHttpsUrlSchema = z
+  .url({ protocol: /^https$/ })
+  .max(MAX_URL_LENGTH)
+  .refine(
+    (value) => {
+      const url = new URL(value)
 
-    return !url.username && !url.password
-  },
-  { message: 'user names and passwords are not allowed in links' }
-)
+      return !url.username && !url.password
+    },
+    { message: 'user names and passwords are not allowed in links' }
+  )
 
 // Downloads go over HTTPS only, like the catalog's.
 const urlIpaSchema = z.object({
@@ -68,7 +81,7 @@ const urlIpaSchema = z.object({
 
 const catalogIpaSchema = z.object({
   kind: z.literal('catalog'),
-  appId: textSchema,
+  appId: catalogAppId,
   channel: channelSchema.optional(),
   version,
   /** Refresh: the release/tag to fetch when it is not the bundle's own version numbering. */
@@ -84,7 +97,7 @@ export const externalIpaSchema = z.discriminatedUnion('kind', [
 /** An app Signet installed before, signed again from its kept IPA (Refresh). */
 const installedIpaSchema = z.object({
   kind: z.literal('installed'),
-  bundleId: textSchema
+  bundleId
 })
 
 export const ipaSourceSchema = z.discriminatedUnion('kind', [
@@ -95,12 +108,12 @@ export const ipaSourceSchema = z.discriminatedUnion('kind', [
 ])
 
 export const installedAppsQuerySchema = z.object({
-  udid: textSchema,
-  teamIds: z.array(textSchema)
+  udid,
+  teamIds: z.array(teamIdValue).max(100)
 })
 
 export const pairingTargetQuerySchema = installedAppsQuerySchema.extend({
-  bundleId: textSchema.max(256)
+  bundleId
 })
 
 /** The Engine checks the path again (Documents or Library, a pairing file's name). */
@@ -109,18 +122,16 @@ export const placeAppPairingInputSchema = pairingTargetQuerySchema.extend({
 })
 
 export const removeAppInputSchema = z.object({
-  udid: textSchema,
-  bundleId: textSchema
+  udid,
+  bundleId
 })
-
-const teamId = textSchema.optional()
 
 /** Try anyway: create App IDs though Apple's (negative) count says none are left. */
 const tryAnyway = z.boolean().optional()
 
-const accountSchema = { udid: textSchema, accountId: textSchema }
+const accountSchema = { udid, accountId }
 
-export const teamQuerySchema = z.object({ accountId: textSchema, teamId })
+export const teamQuerySchema = z.object({ accountId, teamId })
 
 export const planInstallInputSchema = z.object({
   ...accountSchema,
@@ -139,7 +150,7 @@ export const installSideStoreInputSchema = z.object({
 export const installAppsInputSchema = z.object({
   ...accountSchema,
   teamId,
-  apps: z.array(ipaSourceSchema),
+  apps: z.array(ipaSourceSchema).max(100),
   tryAnyway,
   /** Save signed .ipa instead: the apps (by position) to save in a folder the host's dialog gave an id to. */
   save: z
@@ -153,7 +164,7 @@ export const installAppsInputSchema = z.object({
 export const refreshPlanQuerySchema = z.object({
   ...accountSchema,
   teamId,
-  bundleIds: z.array(textSchema)
+  bundleIds: bundleIdBatchSchema
 })
 
 export const checkSideStoreQuerySchema = z.object({ ...accountSchema, teamId })
@@ -163,7 +174,7 @@ export const repairSideStoreInputSchema = z.object({
   ...accountSchema,
   teamId,
   channel: channelSchema.optional(),
-  bundleId: textSchema,
+  bundleId,
   customize: customizeSchema.optional(),
   reinstall: z.boolean(),
   profile: z.boolean(),
@@ -175,21 +186,21 @@ export const repairSideStoreInputSchema = z.object({
 export const refreshAppsInputSchema = z.object({
   ...accountSchema,
   teamId,
-  profiles: z.array(textSchema),
-  apps: z.array(ipaSourceSchema),
+  profiles: bundleIdBatchSchema,
+  apps: z.array(ipaSourceSchema).max(100),
   tryAnyway
 })
 
 export const placePairingInputSchema = z.object({
   ...accountSchema,
-  bundleIds: z.array(textSchema).optional(),
+  bundleIds: bundleIdBatchSchema.optional(),
   overwrite: z.enum(['replace', 'keep-existing']).optional()
 })
 
 const MAX_SERVER_NAME_LENGTH = 80
 
 /** An anisette server's address: http allowed, for a server the user runs themselves. */
-export const anisetteAddressSchema = z.url({ protocol: /^https?$/ })
+export const anisetteAddressSchema = z.url({ protocol: /^https?$/ }).max(2048)
 
 const anisetteServerSchema = z.object({
   name: textSchema.max(MAX_SERVER_NAME_LENGTH),
@@ -224,7 +235,7 @@ export const pairByCodeInputSchema = z.object({ target: pairableDeviceSchema })
 
 /** The password and any second factor come later, as prompt answers, so they never sit in the run's input. */
 export const signInInputSchema = z.object({
-  appleId: textSchema,
+  appleId: textSchema.max(320),
   rememberPassword: z.boolean().optional(),
-  accountId: textSchema.optional()
+  accountId: accountId.optional()
 })

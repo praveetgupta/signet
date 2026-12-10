@@ -264,6 +264,34 @@ describe('queries', () => {
     ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
   })
 
+  it('bounds oversized links, identifiers and batches before they reach the Engine', async () => {
+    const { client } = setup()
+    const longUrl = `https://example.com/${'a'.repeat(4096)}.ipa`
+
+    await expect(
+      client.planInstall({
+        ...ACCOUNT,
+        source: { kind: 'url', url: longUrl }
+      })
+    ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
+    await expect(
+      client.appIdQuota({ accountId: 'a'.repeat(129) })
+    ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
+    await expect(
+      client.installApps({
+        ...ACCOUNT,
+        apps: Array.from({ length: 101 }, () => FILE_APP)
+      }).result
+    ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
+    await expect(
+      client.refreshApps({
+        ...ACCOUNT,
+        profiles: Array.from({ length: 201 }, () => 'dev.example.app'),
+        apps: []
+      }).result
+    ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
+  })
+
   it('refuses credentials embedded in download and source links', async () => {
     const { client } = setup()
     await expect(

@@ -2,7 +2,7 @@
 
 # Engine RPC
 
-The Engine runs in Electron's main process; the UI runs in the renderer. `@signet/rpc` connects them over one message channel. The server side wraps the Engine, and the UI gets an `EngineClient` with the same queries and run handles as the Engine. Both sides validate every message with zod, so a malformed message gets an error back and never crashes either side.
+The Engine runs in Electron's main process; the UI runs in the renderer. `@signet/rpc` connects them over one message channel. The server side wraps the Engine, and the UI gets an `EngineClient` with the same queries and run handles as the Engine. Both sides validate every message with zod, so a malformed message gets an error back and never crashes either side. Inputs are also conservatively bounded: HTTPS URLs at 4,096 characters, device/account/team/catalog identifiers at realistic lengths, and install/refresh batches at 100 apps or 200 bundle ids.
 
 ```ts
 // Engine side (apps/desktop, main process)
