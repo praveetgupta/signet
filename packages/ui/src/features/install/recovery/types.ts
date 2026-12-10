@@ -1,6 +1,7 @@
 import type { RecoveryAction } from '@signet/rpc'
 import type { OutcomeProps } from '@ui/features/install/run/types.ts'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
+import type { HostSystem } from '@ui/services/system/types.ts'
 import type { RunFailure } from '@ui/state/active-run/types.ts'
 
 /**
@@ -28,10 +29,14 @@ export type Fix = {
   readonly kind: FixKind
   /** What to do, in a sentence. */
   readonly howKey?: TranslationKey
+  /** What to do on each system, when the fix itself is system-specific. */
+  readonly howKeys?: Readonly<Record<HostSystem, TranslationKey>>
   /** What to do, step by step (instead of, or after, `howKey`). */
   readonly stepKeys?: readonly TranslationKey[]
-  /** An Apple page to open, shown with a Copy button. */
+  /** A recovery page to open, shown with Open and Copy buttons. */
   readonly link?: string
+  /** The systems the page applies to; every system when omitted. */
+  readonly linkSystems?: readonly HostSystem[]
   /** The first fix's button; the action's own label otherwise. */
   readonly buttonKey?: TranslationKey
 }

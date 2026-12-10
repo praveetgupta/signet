@@ -1,8 +1,9 @@
 import type { TFunction } from 'i18next'
 
 import { deviceServiceFixKeys } from '@ui/features/guide/constants.ts'
-import type { CheckState, HostSystem } from '@ui/features/guide/types.ts'
+import type { CheckState } from '@ui/features/guide/types.ts'
 import type { SystemCheck } from '@ui/services/engine/types.ts'
+import type { HostSystem } from '@ui/services/system/types.ts'
 
 type ComputerCheck = {
   readonly id: 'service' | 'apple' | 'clock' | 'anisette'

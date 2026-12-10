@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Setează un cod de acces pe dispozitiv în Configurări › Face ID și cod de acces, apoi încearcă din nou."
       },
-      "installDeviceSupport": {
-        "how": "Pe Windows, instalează Apple Devices (sau iTunes) din Microsoft Store, apoi repornește Signet."
-      },
       "reinstallApp": {
         "how": "Șterge aplicația de pe dispozitiv, apoi încearcă din nou."
       },

@@ -6,7 +6,7 @@ import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 
 type FixLinkProps = { url: string }
 
-/** An Apple page: Open (in the browser) and Copy. */
+/** A recovery page: Open (in the browser) and Copy. */
 export const FixLink = ({ url }: FixLinkProps) => {
   const { t } = useTranslation()
   const { clipboard, links } = useUiServices()

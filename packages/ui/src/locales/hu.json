@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Állíts be jelkódot az eszközön itt: Beállítások › Face ID és jelkód, majd próbáld újra."
       },
-      "installDeviceSupport": {
-        "how": "Windowson telepítsd az Apple Devices alkalmazást (vagy az iTunes-t) a Microsoft Store-ból, majd indítsd újra az Signet-ot."
-      },
       "reinstallApp": {
         "how": "Töröld az alkalmazást az eszközről, majd próbáld újra."
       },

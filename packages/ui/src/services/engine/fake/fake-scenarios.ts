@@ -36,6 +36,7 @@ export const fakeScenarioIds = [
   'free-app-limit',
   'retry',
   'device-locked',
+  'device-support',
   'app-id-quota',
   'team-limit',
   'profile-banned',
@@ -59,6 +60,7 @@ export const fakeScenarioIds = [
 /** The step each failing scenario stops at, once. */
 export const fakeFailures: Partial<Record<FakeScenarioId, FakeFailure>> = {
   'device-locked': { stepId: 'install-0', code: ErrorCode.DeviceLocked },
+  'device-support': { stepId: 'device', code: ErrorCode.UsbmuxdUnavailable },
   'app-id-quota': { stepId: 'app-ids', code: ErrorCode.AppIdQuotaExceeded },
   'team-limit': { stepId: 'app-ids', code: ErrorCode.DeviceLimit },
   'profile-banned': { stepId: 'install-0', code: ErrorCode.ProfileBanned },

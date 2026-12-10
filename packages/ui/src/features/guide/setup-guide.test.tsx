@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
@@ -14,8 +14,6 @@ const button = (key: TranslationKey) =>
   screen.getByRole('button', { name: t(key) })
 
 describe('setup guide', () => {
-  afterEach(() => vi.restoreAllMocks())
-
   it('goes through every step, installing SideStore, then shows the pages with the tour', async () => {
     const user = userEvent.setup()
     const { services } = await renderApp('/install', { preferences: open })
@@ -80,13 +78,11 @@ describe('setup guide', () => {
   })
 
   it("holds Continue while the computer isn't ready, and says how to fix it on this system", async () => {
-    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
-      'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
-    )
     const user = userEvent.setup()
     const { links } = await renderApp('/install', {
       preferences: open,
-      scenario: 'computer-not-ready'
+      scenario: 'computer-not-ready',
+      system: 'windows'
     })
     await user.click(
       await screen.findByRole('button', { name: t('guide.welcome.start') })

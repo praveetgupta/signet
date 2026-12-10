@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Aseta laitteelle pääsykoodi kohdassa Asetukset › Face ID ja pääsykoodi ja yritä uudelleen."
       },
-      "installDeviceSupport": {
-        "how": "Asenna Windowsissa Apple Devices (tai iTunes) Microsoft Storesta ja käynnistä Signet uudelleen."
-      },
       "reinstallApp": {
         "how": "Poista sovellus laitteelta ja yritä uudelleen."
       },

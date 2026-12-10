@@ -7,7 +7,10 @@ import type { ClipboardWriter } from '@ui/services/system/clipboard.ts'
 import type { FileSaver } from '@ui/services/system/file-saver.ts'
 import type { LinkOpener } from '@ui/services/system/link-opener.ts'
 import type { LocaleSource } from '@ui/services/system/locale-source.ts'
-import type { ColorSchemeSource } from '@ui/services/system/types.ts'
+import type {
+  ColorSchemeSource,
+  HostSystem
+} from '@ui/services/system/types.ts'
 
 /** Everything the UI gets from its host, swapped per environment (browser, Electron renderer, tests). */
 export type UiServices = {
@@ -28,6 +31,8 @@ export type UiServices = {
   readonly droppedFilePath: (file: File) => string | undefined
   /** Opens a web page in the user's browser. */
   readonly links: LinkOpener
+  /** The system the host runs on, for fixes that differ between macOS, Windows and Linux. */
+  readonly system: HostSystem
   /** Shown in copied diagnostics, in the sidebar and in What's new. */
   readonly appVersion: string
   /** Updating Signet on launch: the main process's updater in the desktop app, idle (or scripted) elsewhere. */

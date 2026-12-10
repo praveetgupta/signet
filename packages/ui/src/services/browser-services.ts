@@ -10,6 +10,7 @@ import { createLocalStoragePreferences } from '@ui/services/preferences/local-st
 import { createNavigatorClipboard } from '@ui/services/system/clipboard.ts'
 import { createMediaColorSchemeSource } from '@ui/services/system/color-scheme-source.ts'
 import { createDownloadFileSaver } from '@ui/services/system/file-saver.ts'
+import { hostSystem } from '@ui/services/system/host-system.ts'
 import { createWindowLinkOpener } from '@ui/services/system/link-opener.ts'
 import { createNavigatorLocaleSource } from '@ui/services/system/locale-source.ts'
 import type { UiServices } from '@ui/services/ui-services.ts'
@@ -63,6 +64,7 @@ export const createBrowserServices = (
     files: createDownloadFileSaver({ document: host.document, URL }),
     droppedFilePath,
     links: createWindowLinkOpener(host),
+    system: hostSystem(host.navigator.userAgent),
     appVersion,
     updates
   }

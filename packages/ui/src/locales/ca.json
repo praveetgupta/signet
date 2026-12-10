@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Defineix un codi d’accés al dispositiu a Configuració › Face ID i codi i torna-ho a provar."
       },
-      "installDeviceSupport": {
-        "how": "A Windows, instal·la Dispositius Apple (o iTunes) des de Microsoft Store i reinicia Signet."
-      },
       "reinstallApp": {
         "how": "Elimina l’app del dispositiu i torna-ho a provar."
       },

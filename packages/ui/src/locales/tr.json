@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Cihazda Ayarlar › Face ID ve Parola’dan bir parola belirleyin, sonra yeniden deneyin."
       },
-      "installDeviceSupport": {
-        "how": "Windows’ta Microsoft Store’dan Apple Cihazlar’ı (veya iTunes’u) kurun, sonra Signet’u yeniden başlatın."
-      },
       "reinstallApp": {
         "how": "Uygulamayı cihazdan silin, sonra yeniden deneyin."
       },

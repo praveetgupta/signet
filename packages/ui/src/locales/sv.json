@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Ställ in en lösenkod på enheten i Inställningar › Face ID och lösenkod och försök sedan igen."
       },
-      "installDeviceSupport": {
-        "how": "På Windows, installera Apple Devices (eller iTunes) från Microsoft Store och starta sedan om Signet."
-      },
       "reinstallApp": {
         "how": "Ta bort appen från enheten och försök sedan igen."
       },

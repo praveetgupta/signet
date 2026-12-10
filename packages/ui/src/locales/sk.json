@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Nastav v zariadení prístupový kód v Nastavenia › Face ID a kód a potom to skús znova."
       },
-      "installDeviceSupport": {
-        "how": "V systéme Windows nainštaluj Apple Devices (alebo iTunes) z Microsoft Store a potom reštartuj Signet."
-      },
       "reinstallApp": {
         "how": "Odstráň aplikáciu zo zariadenia a potom to skús znova."
       },

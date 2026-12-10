@@ -9,6 +9,7 @@ import {
   renderApp,
   type TestServicesOptions
 } from '@ui/__tests__/test-services.tsx'
+import { APPLE_DEVICES_STORE_URL } from '@ui/constants.ts'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 import { STUDIO_TEAM } from '@ui/services/engine/fake/fake-data.ts'
 import { createFakeDeviceFeed } from '@ui/services/engine/fake/fake-devices.ts'
@@ -192,6 +193,49 @@ describe('installing SideStore', () => {
     expect(tryAgain).toHaveLength(1)
     await user.click(tryAgain[0] as HTMLElement)
     expect(await completedTitle()).toBeDefined()
+  })
+
+  it('opens and copies the Apple Devices store link when device support is missing', async () => {
+    const { user, links, clipboard } = await startInstall('device-support', {
+      system: 'windows'
+    })
+
+    const box = await screen.findByRole('alert')
+    expect(
+      within(box).getByText(t('recovery.install-device-support'))
+    ).toBeDefined()
+    expect(box.textContent).toContain(t('guide.computer.service.fixWindows'))
+    expect(box.textContent).toContain(APPLE_DEVICES_STORE_URL)
+    await user.click(
+      within(box).getByRole('button', { name: t('recovery.fix.open') })
+    )
+    expect(links.opened).toEqual([APPLE_DEVICES_STORE_URL])
+    await user.click(
+      within(box).getByRole('button', { name: t('recovery.fix.copy') })
+    )
+    await waitFor(() => expect(clipboard.written).toHaveLength(1))
+    expect(clipboard.written[0]).toBe(APPLE_DEVICES_STORE_URL)
+    await user.click(
+      within(box).getByRole('button', { name: t('recovery.fix.done') })
+    )
+    expect(await completedTitle()).toBeDefined()
+  })
+
+  it('does not offer the Microsoft Store link on Linux', async () => {
+    await startInstall('device-support')
+
+    const box = await screen.findByRole('alert')
+    expect(box.textContent).toContain(t('guide.computer.service.fixLinux'))
+    expect(box.textContent).not.toContain(APPLE_DEVICES_STORE_URL)
+    expect(
+      within(box).queryByRole('button', { name: t('recovery.fix.open') })
+    ).toBeNull()
+    expect(
+      within(box).queryByRole('button', { name: t('recovery.fix.copy') })
+    ).toBeNull()
+    expect(
+      within(box).getByRole('button', { name: t('recovery.fix.done') })
+    ).toBeDefined()
   })
 
   it('goes back to the Install page after a failure, to choose another app', async () => {

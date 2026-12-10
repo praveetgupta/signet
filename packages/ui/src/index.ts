@@ -19,7 +19,8 @@ export {
 } from '@ui/services/system/locale-source.ts'
 export type {
   ColorScheme,
-  ColorSchemeSource
+  ColorSchemeSource,
+  HostSystem
 } from '@ui/services/system/types.ts'
 export type { UiServices } from '@ui/services/ui-services.ts'
 export { palettes } from '@ui/theme/palettes/palettes.ts'

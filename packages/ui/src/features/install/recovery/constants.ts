@@ -1,4 +1,5 @@
 import { RecoveryAction as R } from '@signet/rpc'
+import { APPLE_DEVICES_STORE_URL } from '@ui/constants.ts'
 import type { Fix } from '@ui/features/install/recovery/types.ts'
 
 /** Where problems are reported: Report the problem opens a new issue here, filled in. */
@@ -138,8 +139,15 @@ export const fixes = {
     buttonKey: 'recovery.retry'
   },
   [R.InstallDeviceSupport]: {
-    kind: 'info',
-    howKey: 'recovery.fix.installDeviceSupport.how'
+    kind: 'resume',
+    howKeys: {
+      mac: 'guide.computer.service.fixMac',
+      windows: 'guide.computer.service.fixWindows',
+      linux: 'guide.computer.service.fixLinux'
+    },
+    link: APPLE_DEVICES_STORE_URL,
+    linkSystems: ['windows'],
+    buttonKey: 'recovery.fix.done'
   },
   [R.AllowLocalNetwork]: {
     kind: 'resume',

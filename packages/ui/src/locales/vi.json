@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Hãy đặt mật mã trên thiết bị trong Cài đặt › Face ID & Mật mã, rồi thử lại."
       },
-      "installDeviceSupport": {
-        "how": "Trên Windows, hãy cài Apple Devices (hoặc iTunes) từ Microsoft Store, rồi khởi động lại Signet."
-      },
       "reinstallApp": {
         "how": "Hãy xóa ứng dụng khỏi thiết bị, rồi thử lại."
       },

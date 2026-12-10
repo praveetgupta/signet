@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Set a passcode on the device in Settings › Face ID & Passcode, then try again."
       },
-      "installDeviceSupport": {
-        "how": "On Windows, install Apple Devices (or iTunes) from Microsoft Store, then restart Signet."
-      },
       "reinstallApp": {
         "how": "Delete the app from the device, then try again."
       },

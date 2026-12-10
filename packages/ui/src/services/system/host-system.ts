@@ -1,4 +1,4 @@
-import type { HostSystem } from '@ui/features/guide/types.ts'
+import type { HostSystem } from '@ui/services/system/types.ts'
 
 /** The system Signet runs on, from the browser's user agent (the desktop app's renderer says it too). */
 export const hostSystem = (userAgent: string): HostSystem => {

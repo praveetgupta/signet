@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Setel kode sandi di perangkat lewat Pengaturan › Face ID & Kode Sandi, lalu coba lagi."
       },
-      "installDeviceSupport": {
-        "how": "Di Windows, pasang Apple Devices (atau iTunes) dari Microsoft Store, lalu mulai ulang Signet."
-      },
       "reinstallApp": {
         "how": "Hapus aplikasi dari perangkat, lalu coba lagi."
       },

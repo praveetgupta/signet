@@ -952,9 +952,6 @@
       "setPasscode": {
         "how": "Postavi šifru na uređaju u Postavke › Face ID i šifra, zatim pokušaj ponovno."
       },
-      "installDeviceSupport": {
-        "how": "Na Windowsima instaliraj Apple Devices (ili iTunes) iz Microsoft Storea, zatim ponovno pokreni Signet."
-      },
       "reinstallApp": {
         "how": "Izbriši aplikaciju s uređaja, zatim pokušaj ponovno."
       },

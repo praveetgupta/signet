@@ -1,13 +1,11 @@
 import { Button } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
+import { APPLE_DEVICES_STORE_URL } from '@ui/constants.ts'
 import { CopyButton } from '@ui/features/guide/components/copy-button.tsx'
-import {
-  APPLE_DEVICES_STORE_URL,
-  LINUX_SERVICE_COMMAND
-} from '@ui/features/guide/constants.ts'
-import type { HostSystem } from '@ui/features/guide/types.ts'
+import { LINUX_SERVICE_COMMAND } from '@ui/features/guide/constants.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
+import type { HostSystem } from '@ui/services/system/types.ts'
 
 type ServiceFixProps = {
   system: HostSystem

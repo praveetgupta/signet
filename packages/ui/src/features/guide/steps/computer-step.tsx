@@ -7,8 +7,8 @@ import { ServiceFix } from '@ui/features/guide/components/service-fix.tsx'
 import { StepHeader } from '@ui/features/guide/components/step-header.tsx'
 import { useGuideStep } from '@ui/features/guide/hooks/use-guide-step.ts'
 import { computerChecks } from '@ui/features/guide/utils/computer-checks.ts'
-import { hostSystem } from '@ui/features/guide/utils/host-system.ts'
 import { useSystemCheck } from '@ui/hooks/queries/use-system-check.ts'
+import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 
 /**
  * This computer: Apple's servers, the clock and the anisette server sign-in would use, and the system service that
@@ -19,7 +19,7 @@ export const ComputerStep = () => {
   const nav = useGuideStep()
   const check = useSystemCheck()
   const data = check.isFetching ? undefined : check.data
-  const system = hostSystem(globalThis.navigator?.userAgent ?? '')
+  const { system } = useUiServices()
   const checks = computerChecks(t, data, system)
   const isReady = checks.every((row) => row.state === 'ok')
   // The iPhone connection service is only worth a row when it's missing (Windows without Apple Devices, Linux

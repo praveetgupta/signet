@@ -18,7 +18,8 @@ import { createMemoryLinkOpener } from '@ui/services/system/link-opener.ts'
 import { createFixedLocaleSource } from '@ui/services/system/locale-source.ts'
 import type {
   ColorScheme,
-  ColorSchemeSource
+  ColorSchemeSource,
+  HostSystem
 } from '@ui/services/system/types.ts'
 import type { UiServices } from '@ui/services/ui-services.ts'
 import { createFixedUpdateSource } from '@ui/services/updates/fixed-update-source.ts'
@@ -64,6 +65,8 @@ export type TestServicesOptions = {
   readonly updates?: UpdateSource
   /** The version the app runs; a test one by default. */
   readonly appVersion?: string
+  /** The host system; Linux by default so tests match the development machine. */
+  readonly system?: HostSystem
 }
 
 const ENGLISH = ['en-US']
@@ -77,7 +80,8 @@ export const createTestServices = ({
   devices,
   appleAnswer,
   updates = createFixedUpdateSource(),
-  appVersion = '0.0.0-test'
+  appVersion = '0.0.0-test',
+  system = 'linux'
 }: TestServicesOptions = {}) => {
   const records: LogRecord[] = []
   const scheme = createControllableScheme('light')
@@ -105,6 +109,7 @@ export const createTestServices = ({
     files,
     droppedFilePath: (file) => file.name,
     links,
+    system,
     appVersion,
     updates
   }

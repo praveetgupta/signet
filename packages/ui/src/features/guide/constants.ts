@@ -42,10 +42,6 @@ export const deviceServiceFixKeys = {
 
 export const LINUX_SERVICE_COMMAND = 'sudo apt install usbmuxd'
 
-/** Apple Devices in the Microsoft Store: it brings the driver that talks to iPhones. */
-export const APPLE_DEVICES_STORE_URL =
-  'https://apps.microsoft.com/detail/9np83lwlpz9k'
-
 /** How each check's state looks: its mark and colours. */
 export const checkLooks = {
   ok: { mark: '✓', classes: 'bg-success-soft text-success-soft-foreground' },

@@ -153,6 +153,8 @@ Declining a prompt ends the run with `installer.prompt_cancelled`.
 
 **Updating Signet.** When a failure can mean this copy is too old—for example Apple no longer accepts an App ID name Signet writes, or a catalog source has changed—the recovery offers **Update Signet**. Pressing it explicitly asks the host updater to check again through the same update channel used on launch. The check is started only from a settled state (idle, failed, or a manual-download note), never while another check, download or installation is already running; when an update exists, the ordinary update screen or manual-download dialog takes over.
 
+**Missing device support.** When the install cannot reach usbmuxd or Apple Mobile Device Service, the recovery explains the missing system support. On Windows it also links directly to Apple Devices in the Microsoft Store with **Open** and **Copy**; the Store link is hidden on macOS and Linux, where it cannot apply. **Done, try again** resumes the run once the service is installed or restarted.
+
 **No App IDs left, but Apple's count was negative.** Apple sometimes reports a negative number of App IDs left. Signet counts that as none (the quota is `isUnreliable`), and `apple.app_id_quota` says `unreliable: true`. Its recovery then offers **Try anyway** first: the run starts again with `tryAnyway`, and both checks (the run's budget and the provisioning) let the App IDs through to Apple, which creates them or refuses with the real limit.
 
 A failed or cancelled run returns a checkpoint. Passing it back as `resume` skips the finished steps. The device and the Apple session are opened again as needed.
