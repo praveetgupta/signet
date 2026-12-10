@@ -86,7 +86,8 @@
         "description": "기기에서 스스로 앱을 갱신하고 설치해요. App ID를 2개 사용해요."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "이미 설치된 하나의 컨테이너 안에서 여러 앱을 실행해요. App ID를 5개 사용해요."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app}이(가) {device}에 설치되었어요.",
       "trust": "기기에서 설정 › 일반 › VPN 및 기기 관리 › {appleId}을(를) 신뢰하세요.",
       "open": "SideStore를 여세요. 페어링 파일과 인증서가 이미 들어 있어요.",
-      "done": "완료"
+      "done": "완료",
+      "validation": "기기 검증 공유"
     },
     "cancelled": {
       "title": "“{step}”에서 멈췄어요.",
@@ -344,10 +346,29 @@
     "tabs": {
       "label": "설정",
       "general": "일반",
-      "anisette": "Anisette 서버"
+      "anisette": "Anisette 서버",
+      "about": "정보"
     },
     "modeHint": "라이트, 다크 또는 시스템 설정에 맞춰요.",
-    "paletteHint": "라이트와 다크에서 앱 전체에 적용되는 색상이에요."
+    "paletteHint": "라이트와 다크에서 앱 전체에 적용되는 색상이에요.",
+    "about": {
+      "title": "Signet 정보",
+      "version": "버전 {version}",
+      "description": "Signet는 Xcode나 유료 Apple Developer 계정 없이 iPhone과 iPad에 오픈 소스 앱을 설치해요.",
+      "legal": "오픈 소스 및 출처 표시",
+      "legalBody": "Signet는 AGPL-3.0-or-later예요. IPAForge에서 파생되었으며 원래 프로젝트의 출처 표시를 유지해요. 소스 코드, 라이선스, 고지 사항이 모든 설치 프로그램에 포함돼요.",
+      "trust": "릴리스 신뢰",
+      "trustBody": "설치 프로그램은 공개 릴리스 워크플로로 빌드되며 Sigstore로 검증할 수 있어요. macOS 공증과 Windows 게시자 서명은 아직 알파 단계의 제한 사항이에요.",
+      "links": {
+        "source": "소스 코드",
+        "license": "라이선스",
+        "notice": "출처 표시",
+        "privacy": "개인정보 보호",
+        "security": "보안 검토",
+        "validation": "검증",
+        "signing": "코드 서명"
+      }
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1194,8 @@
     "run": {
       "checking": "Apple에 확인하는 중…",
       "waiting": "차례를 기다리는 중",
-      "done": "완료"
+      "done": "완료",
+      "validation": "기기 검증 공유"
     },
     "failed": {
       "title": "갱신을 끝내지 못했어요: {reason}",
@@ -1270,7 +1292,8 @@
       "newRemoteConfirm": "새로 만들기",
       "newRemoteWaiting": "기기에서 물으면 신뢰를 탭하고 암호를 입력하세요.",
       "tag": "페어링 파일 없음",
-      "tagOne": "{name}에 페어링 파일이 없어요. 페어링 파일을 여세요"
+      "tagOne": "{name}에 페어링 파일이 없어요. 페어링 파일을 여세요",
+      "validation": "기기 검증 공유"
     },
     "cancelRefresh": "갱신 취소"
   },
@@ -1397,8 +1420,16 @@
       "livecontainerSidestore": "SideStore가 들어 있는 LiveContainer예요.",
       "stikdebug": "JIT가 필요한 앱을 위해 기기에서 JIT를 켜 줘요.",
       "feather": "내 인증서로 기기에서 앱에 서명하고 설치해요.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "작은 Alpine Linux 셸을 기기만으로 실행하세요.",
+      "utm": "가상 머신을 실행하고 다른 컴퓨터 아키텍처를 에뮬레이션하세요.",
+      "livecontainer": "이미 설치된 하나의 컨테이너 안에서 여러 앱을 실행해요.",
+      "delta": "저장 상태와 컨트롤러 지원으로 클래식 콘솔 게임을 즐기세요.",
+      "ppsspp": "고해상도 렌더링과 컨트롤러 지원으로 PSP 게임을 즐기세요.",
+      "manicemu": "저장 상태, 컨트롤러, 세련된 라이브러리로 여러 시스템의 레트로 게임을 즐기세요.",
+      "aidoku": "사용자 설정 가능한 라이브러리와 오프라인 다운로드로 만화를 읽으세요.",
+      "code": "iPhone과 iPad용으로 만들어진 데스크톱 스타일 IDE에서 코드를 편집하세요.",
+      "reynard": "Gecko, Firefox 확장, 추적 방지, DNS over HTTPS로 웹을 탐색하세요.",
+      "fladder": "내 Jellyfin 서버에서 영화, 프로그램, 음악을 재생하세요."
     },
     "browse": {
       "title": "앱 둘러보기",
@@ -1435,7 +1466,9 @@
       "inList": "목록에 있음",
       "close": "닫기",
       "loadingReleases": "릴리스를 조회하는 중…",
-      "noReleases": "지금은 릴리스를 읽을 수 없어요. 연결을 확인하고 다시 열어 보세요."
+      "noReleases": "지금은 릴리스를 읽을 수 없어요. 연결을 확인하고 다시 열어 보세요.",
+      "downloadSource": "다운로드 소스",
+      "license": "라이선스"
     },
     "sources": {
       "description": "앱 둘러보기가 앱을 찾는 곳이에요. 기본 소스는 Signet가 관리하고, 다른 소스는 링크로 추가하세요(AltStore 형식).",
@@ -1459,7 +1492,8 @@
       "off": "꺼짐",
       "note": "Signet는 직접 추가한 소스의 앱을 검토하지 않아요. 신뢰하는 소스만 추가하세요.",
       "refreshOne": "새로 고침",
-      "removeOne": "제거"
+      "removeOne": "제거",
+      "suggest": "카탈로그 앱 제안"
     },
     "addSource": {
       "title": "소스 추가",
@@ -1476,7 +1510,8 @@
       "warningTitle": "신뢰하는 소스만 추가하세요",
       "warningBody": "Signet는 직접 추가한 소스의 앱을 검토하지 않아요. 그래도 각 앱은 설치하기 전에 검사해요.",
       "back": "뒤로",
-      "confirm": "소스 추가"
+      "confirm": "소스 추가",
+      "noCredentials": "링크에서 사용자 이름이나 비밀번호를 제거하세요. Signet는 소스 링크에 자격 증명을 저장하지 않아요."
     },
     "removeSource": {
       "title": "{name}을(를) 제거할까요?",
@@ -1502,7 +1537,8 @@
       "fromSource": "{name}에서",
       "saveInstead": "대신 서명된 .ipa 저장",
       "saveInsteadOne": "{name}을(를) 설치하는 대신 서명된 .ipa로 저장",
-      "savedOnComputer": "이 컴퓨터에 저장됨, 설치하지 않음"
+      "savedOnComputer": "이 컴퓨터에 저장됨, 설치하지 않음",
+      "checksumVerified": "SHA-256 확인됨"
     },
     "problem": {
       "notIpa": ".ipa 파일만 설치할 수 있어요.",
@@ -1532,7 +1568,14 @@
       "add": "추가",
       "httpsOnly": "https 링크만 다운로드할 수 있어요.",
       "invalid": "링크가 아니에요.",
-      "notIpa": "링크가 .ipa 파일을 가리켜야 해요."
+      "notIpa": "링크가 .ipa 파일을 가리켜야 해요.",
+      "noCredentials": "링크에서 사용자 이름이나 비밀번호를 제거하세요. Signet는 다운로드 링크에 자격 증명을 저장하지 않아요.",
+      "required": "링크를 입력하세요.",
+      "checksumLabel": "SHA-256 체크섬(선택 사항)",
+      "checksumPlaceholder": "16진수 64자",
+      "checksumInvalid": "SHA-256 체크섬은 16진수 64자예요.",
+      "checksumHint": "앱 배포자가 체크섬을 제공하면 여기에 붙여 넣으세요. 일치하지 않는 다운로드는 Signet가 거부해요.",
+      "queryHint": "링크의 쿼리 문자열은 이 다운로드에만 사용돼요. 쿼리 문자열과 프래그먼트는 앱과 함께 저장되지 않으므로 서명된 링크 토큰은 저장되지 않아요."
     },
     "elsewhere": {
       "apps": "앱을 설치하는 중이에요",
@@ -1559,7 +1602,8 @@
         "failed": "실패",
         "done": "완료",
         "active": "진행 중",
-        "pending": "대기 중"
+        "pending": "대기 중",
+        "validation": "기기 검증 공유"
       }
     },
     "done": {
@@ -1728,7 +1772,8 @@
     "step": "소스 {count}개 중 {at}번째",
     "back": "뒤로",
     "done": "완료",
-    "offer": "{count, plural, other {여기서 추가한 소스 #개를 SideStore에도 추가해서 iPhone에서 앱이 표시되게 하세요.}}"
+    "offer": "{count, plural, other {여기서 추가한 소스 #개를 SideStore에도 추가해서 iPhone에서 앱이 표시되게 하세요.}}",
+    "validation": "기기 검증 공유"
   },
   "checklist": {
     "title": "{device} · iOS {ios}",
@@ -2153,7 +2198,8 @@
     "showAround": {
       "title": "둘러보기",
       "text": "여기서 언제든 이 둘러보기를 다시 볼 수 있어요. 설정 가이드는 설정에 있어요."
-    }
+    },
+    "validation": "기기 검증 공유"
   },
   "pairByCode": {
     "steps": {

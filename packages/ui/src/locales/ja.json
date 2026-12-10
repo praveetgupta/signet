@@ -86,7 +86,8 @@
         "description": "デバイス上でアプリのリフレッシュとインストールを自動で行います。App IDを2つ使います。"
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "インストール済みの1つのコンテナ内で複数のアプリを実行します。App IDを5つ使います。"
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app}を{device}にインストールしました。",
       "trust": "デバイスで「設定」›「一般」›「VPNとデバイス管理」と進み、{appleId}を信頼してください。",
       "open": "SideStoreを開いてください。ペアリングファイルと証明書はすでに入っています。",
-      "done": "完了"
+      "done": "完了",
+      "validation": "デバイス検証を共有"
     },
     "cancelled": {
       "title": "「{step}」で停止しました。",
@@ -344,10 +346,29 @@
     "tabs": {
       "label": "設定",
       "general": "一般",
-      "anisette": "anisette サーバ"
+      "anisette": "anisette サーバ",
+      "about": "情報"
     },
     "modeHint": "ライト、ダーク、またはシステムに合わせる。",
-    "paletteHint": "アプリ全体の色(ライトとダーク)。"
+    "paletteHint": "アプリ全体の色(ライトとダーク)。",
+    "about": {
+      "title": "Signetについて",
+      "version": "バージョン {version}",
+      "description": "Signetは、Xcodeや有料のApple Developerアカウントなしで、オープンソースアプリをiPhoneとiPadにインストールします。",
+      "legal": "オープンソースと帰属表示",
+      "legalBody": "SignetはAGPL-3.0-or-laterです。IPAForgeから派生し、上流の帰属表示を保持しています。ソースコード、ライセンス、通知はすべてのインストーラーに同梱されます。",
+      "trust": "リリースの信頼",
+      "trustBody": "インストーラーは公開リリースワークフローでビルドされ、Sigstoreで検証できます。macOSの公証とWindowsの発行元署名は、現在もアルファ版の制限です。",
+      "links": {
+        "source": "ソースコード",
+        "license": "ライセンス",
+        "notice": "帰属表示",
+        "privacy": "プライバシー",
+        "security": "セキュリティレビュー",
+        "validation": "検証",
+        "signing": "コード署名"
+      }
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1194,8 @@
     "run": {
       "checking": "Appleに確認中…",
       "waiting": "順番待ち",
-      "done": "完了"
+      "done": "完了",
+      "validation": "デバイス検証を共有"
     },
     "failed": {
       "title": "リフレッシュが完了しませんでした: {reason}",
@@ -1270,7 +1292,8 @@
       "newRemoteConfirm": "新しく作成",
       "newRemoteWaiting": "デバイスに表示されたら「信頼」をタップしてパスコードを入力してください。",
       "tag": "ペアリングファイルなし",
-      "tagOne": "{name}にペアリングファイルがありません：ペアリングファイルを開く"
+      "tagOne": "{name}にペアリングファイルがありません：ペアリングファイルを開く",
+      "validation": "デバイス検証を共有"
     },
     "cancelRefresh": "更新をキャンセル"
   },
@@ -1397,8 +1420,16 @@
       "livecontainerSidestore": "SideStoreを内蔵したLiveContainer。",
       "stikdebug": "必要なアプリのJITをデバイス上で有効にします。",
       "feather": "自分の証明書を使って、デバイス上でアプリに署名・インストールします。",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "小さなAlpine Linuxシェルをデバイスだけで実行できます。",
+      "utm": "仮想マシンを実行し、ほかのコンピューターアーキテクチャをエミュレートできます。",
+      "livecontainer": "インストール済みの1つのコンテナ内で複数のアプリを実行します。",
+      "delta": "セーブステートとコントローラーに対応したクラシックコンソールゲームを遊べます。",
+      "ppsspp": "高解像度レンダリングとコントローラーに対応したPSPゲームを遊べます。",
+      "manicemu": "セーブステート、コントローラー、洗練されたライブラリで、さまざまな機種のレトロゲームを遊べます。",
+      "aidoku": "カスタマイズできるライブラリとオフラインダウンロードでマンガを読めます。",
+      "code": "iPhoneとiPad向けに作られたデスクトップ風IDEでコードを編集できます。",
+      "reynard": "Gecko、Firefox拡張機能、トラッキング防止、DNS over HTTPSでウェブを閲覧できます。",
+      "fladder": "自分のJellyfinサーバーから映画、番組、音楽を再生できます。"
     },
     "browse": {
       "title": "アプリを探す",
@@ -1435,7 +1466,9 @@
       "inList": "リストにあります",
       "close": "閉じる",
       "loadingReleases": "リリースを検索中…",
-      "noReleases": "現在リリースを読み込めません。接続を確認して、もう一度開いてください。"
+      "noReleases": "現在リリースを読み込めません。接続を確認して、もう一度開いてください。",
+      "downloadSource": "ダウンロード元",
+      "license": "ライセンス"
     },
     "sources": {
       "description": "「アプリを探す」がアプリを見つける場所です。内蔵ソースはSignetが管理します。ほかのソースはリンクで追加できます（AltStore形式）。",
@@ -1459,7 +1492,8 @@
       "off": "オフ",
       "note": "Signetは追加したソースのアプリを審査しません。信頼できるソースだけを追加してください。",
       "refreshOne": "再読み込み",
-      "removeOne": "削除"
+      "removeOne": "削除",
+      "suggest": "カタログアプリを提案"
     },
     "addSource": {
       "title": "ソースを追加",
@@ -1476,7 +1510,8 @@
       "warningTitle": "信頼できるソースだけを追加してください",
       "warningBody": "Signetは追加したソースのアプリを審査しません。ただし、各アプリはインストール前に確認されます。",
       "back": "戻る",
-      "confirm": "ソースを追加"
+      "confirm": "ソースを追加",
+      "noCredentials": "リンクからユーザー名またはパスワードを削除してください。Signetはソースリンクに認証情報を保存しません。"
     },
     "removeSource": {
       "title": "{name}を削除しますか？",
@@ -1502,7 +1537,8 @@
       "fromSource": "{name}から",
       "saveInstead": "インストールせず署名済み.ipaを保存",
       "saveInsteadOne": "{name}をインストールせず署名済み.ipaとして保存",
-      "savedOnComputer": "このコンピュータに保存（インストールしない）"
+      "savedOnComputer": "このコンピュータに保存（インストールしない）",
+      "checksumVerified": "SHA-256確認済み"
     },
     "problem": {
       "notIpa": "インストールできるのは.ipaファイルのみです。",
@@ -1532,7 +1568,14 @@
       "add": "追加",
       "httpsOnly": "ダウンロードできるのはhttpsリンクのみです。",
       "invalid": "リンクではありません。",
-      "notIpa": "リンクは.ipaファイルを指している必要があります。"
+      "notIpa": "リンクは.ipaファイルを指している必要があります。",
+      "noCredentials": "リンクからユーザー名またはパスワードを削除してください。Signetはダウンロードリンクに認証情報を保存しません。",
+      "required": "リンクを入力してください。",
+      "checksumLabel": "SHA-256チェックサム（任意）",
+      "checksumPlaceholder": "64文字の16進数",
+      "checksumInvalid": "SHA-256チェックサムは64文字の16進数です。",
+      "checksumHint": "アプリの発行者がチェックサムを提供している場合はここに貼り付けてください。一致しないダウンロードをSignetが拒否します。",
+      "queryHint": "リンクのクエリ文字列はこのダウンロードだけに使われます。クエリ文字列とフラグメントはアプリと一緒に保存されないため、署名付きリンクのトークンは保存されません。"
     },
     "elsewhere": {
       "apps": "アプリをインストール中です",
@@ -1559,7 +1602,8 @@
         "failed": "失敗",
         "done": "完了",
         "active": "進行中",
-        "pending": "待機中"
+        "pending": "待機中",
+        "validation": "デバイス検証を共有"
       }
     },
     "done": {
@@ -1728,7 +1772,8 @@
     "step": "ソース {at}/{count}",
     "back": "戻る",
     "done": "完了",
-    "offer": "{count, plural, other {ここで追加した#件のソースもSideStoreに追加すると、iPhoneでそのアプリが表示されます。}}"
+    "offer": "{count, plural, other {ここで追加した#件のソースもSideStoreに追加すると、iPhoneでそのアプリが表示されます。}}",
+    "validation": "デバイス検証を共有"
   },
   "checklist": {
     "title": "{device} · iOS {ios}",
@@ -2153,7 +2198,8 @@
     "showAround": {
       "title": "ツアーを見る",
       "text": "いつでもここからこのツアーをもう一度見られます。セットアップガイドは設定にあります。"
-    }
+    },
+    "validation": "デバイス検証を共有"
   },
   "pairByCode": {
     "steps": {

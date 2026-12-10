@@ -86,7 +86,8 @@
         "description": "Renova e instala apps no próprio dispositivo. Usa 2 App IDs."
       },
       "livecontainer": {
-        "title": "LiveContainer + SideStore"
+        "title": "LiveContainer + SideStore",
+        "description": "Executa vários apps dentro de um contêiner já instalado. Usa 5 App IDs."
       }
     },
     "channel": {
@@ -235,7 +236,8 @@
       "title": "{app} está em {device}.",
       "trust": "No dispositivo: Ajustes › Geral › VPN e Gerenciamento de Dispositivo › confie em {appleId}.",
       "open": "Abra o SideStore: o arquivo de pareamento e seu certificado já estão lá dentro.",
-      "done": "Concluir"
+      "done": "Concluir",
+      "validation": "Compartilhar validação do dispositivo"
     },
     "cancelled": {
       "title": "Parou em “{step}”.",
@@ -344,10 +346,29 @@
     "tabs": {
       "label": "Ajustes",
       "general": "Geral",
-      "anisette": "Servidores anisette"
+      "anisette": "Servidores anisette",
+      "about": "Sobre"
     },
     "modeHint": "Claro, escuro ou como o seu sistema estiver.",
-    "paletteHint": "As cores do app inteiro, no claro e no escuro."
+    "paletteHint": "As cores do app inteiro, no claro e no escuro.",
+    "about": {
+      "title": "Sobre o Signet",
+      "version": "Versão {version}",
+      "description": "O Signet instala apps de código aberto no iPhone e iPad sem Xcode nem uma conta paga de Apple Developer.",
+      "legal": "Código aberto e atribuição",
+      "legalBody": "O Signet é AGPL-3.0-or-later. Deriva do IPAForge e preserva a atribuição original; código-fonte, licença e avisos acompanham todos os instaladores.",
+      "trust": "Confiança das versões",
+      "trustBody": "Os instaladores são compilados pelo fluxo público de lançamento e podem ser verificados com Sigstore. A notarização do macOS e a assinatura de editor no Windows ainda são limitações do alfa.",
+      "links": {
+        "source": "Código-fonte",
+        "license": "Licença",
+        "notice": "Atribuição",
+        "privacy": "Privacidade",
+        "security": "Revisão de segurança",
+        "validation": "Validação",
+        "signing": "Assinatura de código"
+      }
+    }
   },
   "theme": {
     "mode": {
@@ -1173,7 +1194,8 @@
     "run": {
       "checking": "Consultando a Apple…",
       "waiting": "Aguardando a vez",
-      "done": "Concluído"
+      "done": "Concluído",
+      "validation": "Compartilhar validação do dispositivo"
     },
     "failed": {
       "title": "A renovação não terminou: {reason}",
@@ -1270,7 +1292,8 @@
       "newRemoteConfirm": "Criar um novo",
       "newRemoteWaiting": "Se o seu dispositivo perguntar, toque em Confiar e digite o código.",
       "tag": "Sem arquivo de pareamento",
-      "tagOne": "{name} não tem arquivo de pareamento: abra Arquivos de pareamento"
+      "tagOne": "{name} não tem arquivo de pareamento: abra Arquivos de pareamento",
+      "validation": "Compartilhar validação do dispositivo"
     },
     "cancelRefresh": "Cancelar renovação"
   },
@@ -1397,8 +1420,16 @@
       "livecontainerSidestore": "LiveContainer com o SideStore dentro.",
       "stikdebug": "Ativa o JIT, no dispositivo, para apps que precisam dele.",
       "feather": "Assina e instala apps no dispositivo com o seu certificado.",
-      "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "ish": "Execute um pequeno shell Alpine Linux totalmente no seu dispositivo.",
+      "utm": "Execute máquinas virtuais e emule outras arquiteturas de computador.",
+      "livecontainer": "Executa vários apps dentro de um contêiner já instalado.",
+      "delta": "Jogue games clássicos de console com estados salvos e suporte a controles.",
+      "ppsspp": "Jogue games de PSP com renderização em alta resolução e suporte a controles.",
+      "manicemu": "Jogue games retrô de muitos sistemas com estados salvos, controles e uma biblioteca refinada.",
+      "aidoku": "Leia mangá com uma biblioteca personalizável e downloads offline.",
+      "code": "Edite código em um IDE parecido com um desktop, feito para iPhone e iPad.",
+      "reynard": "Navegue na web com Gecko, extensões do Firefox, proteção contra rastreamento e DNS over HTTPS.",
+      "fladder": "Reproduza filmes, séries e música do seu próprio servidor Jellyfin."
     },
     "browse": {
       "title": "Explorar apps",
@@ -1435,7 +1466,9 @@
       "inList": "Na lista",
       "close": "Fechar",
       "loadingReleases": "Consultando as versões dele…",
-      "noReleases": "As versões dele não podem ser lidas agora. Verifique a conexão e abra de novo."
+      "noReleases": "As versões dele não podem ser lidas agora. Verifique a conexão e abra de novo.",
+      "downloadSource": "Fonte de download",
+      "license": "Licença"
     },
     "sources": {
       "description": "Onde Explorar apps encontra apps. As fontes integradas são mantidas pelo Signet; adicione outras pelo link (formato AltStore).",
@@ -1459,7 +1492,8 @@
       "off": "Desativada",
       "note": "O Signet não analisa os apps das fontes que você adiciona. Adicione só fontes em que você confia.",
       "refreshOne": "Atualizar",
-      "removeOne": "Remover"
+      "removeOne": "Remover",
+      "suggest": "Sugerir um app do catálogo"
     },
     "addSource": {
       "title": "Adicionar uma fonte",
@@ -1476,7 +1510,8 @@
       "warningTitle": "Adicione só fontes em que você confia",
       "warningBody": "O Signet não analisa os apps das fontes que você adiciona. Cada app ainda é verificado antes de ser instalado.",
       "back": "Voltar",
-      "confirm": "Adicionar fonte"
+      "confirm": "Adicionar fonte",
+      "noCredentials": "Remova o nome de usuário ou a senha do link. O Signet não guarda credenciais em links de fontes."
     },
     "removeSource": {
       "title": "Remover {name}?",
@@ -1502,7 +1537,8 @@
       "fromSource": "De {name}",
       "saveInstead": "Salvar o .ipa assinado em vez disso",
       "saveInsteadOne": "Salvar {name} como .ipa assinado em vez de instalá-lo",
-      "savedOnComputer": "Salvo neste computador, não instalado"
+      "savedOnComputer": "Salvo neste computador, não instalado",
+      "checksumVerified": "SHA-256 verificado"
     },
     "problem": {
       "notIpa": "Só arquivos .ipa podem ser instalados.",
@@ -1532,7 +1568,14 @@
       "add": "Adicionar",
       "httpsOnly": "Só links https podem ser baixados.",
       "invalid": "Isso não é um link.",
-      "notIpa": "O link deve apontar para um arquivo .ipa."
+      "notIpa": "O link deve apontar para um arquivo .ipa.",
+      "noCredentials": "Remova o nome de usuário ou a senha do link. O Signet não guarda credenciais em links de download.",
+      "required": "Digite um link.",
+      "checksumLabel": "Checksum SHA-256 (opcional)",
+      "checksumPlaceholder": "64 caracteres hexadecimais",
+      "checksumInvalid": "Um checksum SHA-256 tem 64 caracteres hexadecimais.",
+      "checksumHint": "Quando o publicador do app fornecer um checksum, cole-o aqui e o Signet recusará um download que não corresponda.",
+      "queryHint": "A query string de um link é usada apenas neste download; query strings e fragmentos não são guardados com o app, então tokens de links assinados não são armazenados."
     },
     "elsewhere": {
       "apps": "Apps estão sendo instalados",
@@ -1559,7 +1602,8 @@
         "failed": "Falhou",
         "done": "Concluído",
         "active": "Em andamento",
-        "pending": "Aguardando"
+        "pending": "Aguardando",
+        "validation": "Compartilhar validação do dispositivo"
       }
     },
     "done": {
@@ -1728,7 +1772,8 @@
     "step": "Fonte {at} de {count}",
     "back": "Voltar",
     "done": "Concluir",
-    "offer": "{count, plural, one {Adicione ao SideStore também a fonte que você adicionou aqui, para ele mostrar os apps dela no iPhone.} other {Adicione ao SideStore também as # fontes que você adicionou aqui, para ele mostrar os apps delas no iPhone.}}"
+    "offer": "{count, plural, one {Adicione ao SideStore também a fonte que você adicionou aqui, para ele mostrar os apps dela no iPhone.} other {Adicione ao SideStore também as # fontes que você adicionou aqui, para ele mostrar os apps delas no iPhone.}}",
+    "validation": "Compartilhar validação do dispositivo"
   },
   "checklist": {
     "title": "Em {device} · iOS {ios}",
@@ -2153,7 +2198,8 @@
     "showAround": {
       "title": "Mostre-me o app",
       "text": "Faça este tour de novo daqui, quando quiser. O guia de configuração está em Ajustes."
-    }
+    },
+    "validation": "Compartilhar validação do dispositivo"
   },
   "pairByCode": {
     "steps": {
