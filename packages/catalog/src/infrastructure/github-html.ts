@@ -85,11 +85,25 @@ const htmlText = async (
 }
 
 const latestTag = (html: string): string => {
-  const match = /releases\/expanded_assets\/([^"'\s<]+)/.exec(html)
-  if (!match?.[1])
-    throw unavailable('GitHub release page did not name its assets', {})
+  const marker = 'releases/expanded_assets/'
+  let position = 0
+  for (;;) {
+    const fragmentStart = html.indexOf('<include-fragment', position)
+    if (fragmentStart === -1) break
+    const fragmentEnd = html.indexOf('>', fragmentStart)
+    if (fragmentEnd === -1) break
+    const fragment = html.slice(fragmentStart, fragmentEnd)
+    const src = /\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/.exec(fragment)
+    const value = src?.[1] ?? src?.[2]
+    const markerAt = value?.indexOf(marker) ?? -1
+    if (value && markerAt !== -1)
+      return decodePathPart(
+        decodeEntities(value.slice(markerAt + marker.length))
+      )
+    position = fragmentEnd + 1
+  }
 
-  return decodePathPart(decodeEntities(match[1]))
+  throw unavailable('GitHub release page did not name its assets', {})
 }
 
 const stripTags = (value: string): string => {

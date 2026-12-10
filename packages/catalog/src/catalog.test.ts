@@ -406,7 +406,7 @@ describe('release resolution', () => {
       'github.com/SideStore/SideStore/releases/latest': () =>
         respond(
           200,
-          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0-alpha">'
+          '<p>release notes mention releases/expanded_assets/not-the-tag first</p><include-fragment src="/SideStore/SideStore/refs?tag_name=unrelated"><include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0-alpha">'
         ),
       'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0-alpha':
         () =>
