@@ -18,6 +18,7 @@ import {
   importPkcs12,
   keyMatchesCertificate
 } from '@signer/infrastructure/pkcs12/index.ts'
+import { asksForTooManyIterations } from '@signer/infrastructure/pkcs12/iteration-guard.ts'
 import type { Asn1 } from '@signer/infrastructure/pkcs12/types.ts'
 import { ErrorCode } from '@signet/kernel'
 
@@ -171,6 +172,46 @@ describe('importPkcs12', () => {
         identity.certificate
       )
     ).toBe(true)
+  })
+
+  it('refuses a file that asks for billions of key-derivation iterations, without computing them', () => {
+    const pfx = parse(p12)
+    const macData = child(pfx, 2)
+    ;(child(macData, 2) as { value: string }).value = forge.asn1
+      .integerToDer(0x7fffffff)
+      .getBytes()
+    const forged = forge.asn1.toDer(pfx).getBytes()
+    const started = Date.now()
+
+    expect(() =>
+      importPkcs12(forge.util.binary.raw.decode(forged), PASSWORD)
+    ).toThrow(expect.objectContaining({ code: ErrorCode.InvalidCertificate }))
+    expect(Date.now() - started).toBeLessThan(1000)
+  })
+
+  it('finds a huge iteration count in the parameters of an encrypted bag, inside the authSafe', () => {
+    const params = (iterations: number) =>
+      forge.asn1.create(0, 16, true, [
+        forge.asn1.create(0, 4, false, 'saltsalt'),
+        forge.asn1.create(
+          0,
+          2,
+          false,
+          forge.asn1.integerToDer(iterations).getBytes()
+        )
+      ])
+    const authSafe = (iterations: number) =>
+      forge.asn1.create(0, 16, true, [
+        forge.asn1.create(
+          0,
+          4,
+          false,
+          forge.asn1.toDer(params(iterations)).getBytes()
+        )
+      ])
+
+    expect(asksForTooManyIterations(authSafe(0x7fffffff))).toBe(true)
+    expect(asksForTooManyIterations(authSafe(2048))).toBe(false)
   })
 
   it('says when the password is wrong, and when the file is no .p12', () => {

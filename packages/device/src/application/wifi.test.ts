@@ -221,6 +221,26 @@ describe('Wi-Fi without usbmuxd', () => {
     expect(await rig.manager.discoverNetwork()).toEqual([])
   })
 
+  it('stops matching a device by its MAC once it has signed an advert: an unsigned one is an imitation', async () => {
+    const rig = await createRig()
+    await openAndClose(rig)
+    const record = parsePairRecord(
+      await rig.manager.exportPairRecord(rig.device.udid),
+      DEFAULT_PLIST_LIMITS
+    )
+    const identifier = '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
+    moveToWifi(rig)
+    rig.fake.wifiTxt.set(rig.device.udid, [
+      `identifier=${identifier}`,
+      `authTag=${await authTagFor(record.hostId, identifier)}`
+    ])
+    expect(await rig.manager.discoverNetwork()).toHaveLength(1)
+
+    // Someone replays the device's public MAC without any tag.
+    rig.fake.wifiTxt.delete(rig.device.udid)
+    expect(await rig.manager.discoverNetwork()).toEqual([])
+  })
+
   it('opens no tunnel to a device that is not on Wi-Fi, or has no remote pairing yet', async () => {
     const rig = await createRig()
     await openAndClose(rig)

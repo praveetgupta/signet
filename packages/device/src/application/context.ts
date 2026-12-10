@@ -13,6 +13,8 @@ export type DeviceContext = {
   readonly network: Map<string, UsbmuxDevice>
   /** Each network device's negative device id, kept so it stays the same while the manager lives. */
   readonly networkIds: Map<string, number>
+  /** Devices whose advert was seen signed (iOS 26.4+): from then on an advert without tags is not theirs. */
+  readonly signedDevices: Set<string>
 }
 
 export const createDeviceContext = (deps: DeviceDeps): DeviceContext => {
@@ -26,6 +28,7 @@ export const createDeviceContext = (deps: DeviceDeps): DeviceContext => {
     limits,
     network: new Map(),
     networkIds: new Map(),
+    signedDevices: new Set(),
     usbmux: createUsbmuxClient({
       transport: deps.transport,
       logger: deps.logger,

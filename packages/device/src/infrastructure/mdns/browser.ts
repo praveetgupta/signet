@@ -24,6 +24,9 @@ import { ErrorCode, SignetError, toSignetError } from '@signet/kernel'
 
 const ROUNDS_BEFORE_LOST = 3
 
+/** More instances or host names than a real network has: anyone on the LAN can invent them, so none are kept past this. */
+const MAX_TRACKED = 64
+
 const txtValues = (entries: readonly string[], key: string): string[] =>
   entries
     .filter((entry) => entry.startsWith(`${key}=`))
@@ -65,6 +68,8 @@ export const browseService = async (
   // IPv6 addresses are kept apart: a device that gives an IPv4 one is reached there.
   const hosts6 = new Map<string, string>()
   const adverts = new Map<string, { advert: WifiAdvert; seenAt: number }>()
+  // When each instance was last asked for its records: an answer must not set off a query for every unsettled one.
+  const askedAt = new Map<string, number>()
   let queryId = globalThis.crypto.getRandomValues(new Uint16Array(1))[0] ?? 0
 
   const send = async (questions: Parameters<typeof encodeQuery>[0]) => {
@@ -84,6 +89,7 @@ export const browseService = async (
 
   const lose = (instance: string) => {
     partials.delete(instance)
+    askedAt.delete(instance)
     if (adverts.delete(instance)) onEvent({ kind: 'lost', instance })
   }
 
@@ -112,13 +118,17 @@ export const browseService = async (
   const take = (record: ResourceRecord) => {
     if (record.type === RecordType.PTR && record.name === service) {
       if (record.ttl === 0) lose(record.target)
-      else if (!partials.has(record.target))
+      else if (!partials.has(record.target) && partials.size < MAX_TRACKED)
         partials.set(record.target, { authTags: [] })
       return
     }
     if (record.type === RecordType.A || record.type === RecordType.AAAA) {
       const byHost = record.type === RecordType.A ? hosts : hosts6
-      if (record.ttl > 0) byHost.set(record.name, record.address)
+      if (
+        record.ttl > 0 &&
+        (byHost.has(record.name) || byHost.size < MAX_TRACKED)
+      )
+        byHost.set(record.name, record.address)
       return
     }
     const partial = partials.get(record.name)
@@ -148,6 +158,9 @@ export const browseService = async (
     for (const record of records) take(record)
     for (const [instance, partial] of partials) {
       if (settle(instance, partial)) continue
+      const last = askedAt.get(instance)
+      if (last !== undefined && now() - last < intervalMs) continue
+      askedAt.set(instance, now())
       // The answer named the device but not where it is: ask for that next.
       void send([
         { name: instance, type: RecordType.SRV },

@@ -64,13 +64,20 @@ const matchAdvert = async (
       const hostId = await hostIdFor(ctx, udid)
       if (!hostId) continue
       for (const tag of advert.authTags.slice(0, MAX_AUTH_TAGS))
-        if (await authTagMatches(hostId, advert.identifier, tag)) return udid
+        if (await authTagMatches(hostId, advert.identifier, tag)) {
+          ctx.signedDevices.add(udid)
+          return udid
+        }
     }
     // A device that signs its advert signs it for every computer it's paired with: no tag of ours, not ours.
     return undefined
   }
+  // The MAC address is public on the LAN: once a device has signed its adverts, one without tags is an imitation.
   return known.find(
-    (device) => device.mac !== undefined && device.mac === advert.mac
+    (device) =>
+      device.mac !== undefined &&
+      device.mac === advert.mac &&
+      !ctx.signedDevices.has(device.udid)
   )?.udid
 }
 

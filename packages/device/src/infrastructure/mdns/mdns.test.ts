@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { lockdownAdvert, ptrData } from '@device/__tests__/mdns-answer.ts'
+import {
+  lockdownAdvert,
+  mdnsMessage,
+  ptrData
+} from '@device/__tests__/mdns-answer.ts'
 import type { Datagram, MulticastSocket } from '@device/domain/ports/types.ts'
 import { authTagMatches } from '@device/infrastructure/mdns/auth-tag.ts'
 import {
@@ -187,6 +191,28 @@ describe('searching the network', () => {
       }
     ])
     expect(sent()).toBe(2)
+  })
+
+  it('keeps a bounded number of unanswered instances, and asks about each at most once a round', async () => {
+    let round = 0
+    const flood = fakeSocket(() =>
+      Array.from({ length: 200 }, (_, index) =>
+        mdnsMessage([
+          {
+            name: WIFI_LOCKDOWN_SERVICE,
+            type: RecordType.PTR,
+            data: ptrData(`flood-${round}-${index}.${WIFI_LOCKDOWN_SERVICE}`)
+          }
+        ])
+      )
+    )
+    const events = await browse(flood.socket, 3, () => {
+      round++
+    })
+
+    expect(events).toEqual([])
+    // 3 rounds x 200 answers: unbounded, every answer asked about every instance (tens of thousands of queries).
+    expect(flood.sent()).toBeLessThan(500)
   })
 
   it('loses a device on its goodbye, or after three silent rounds', async () => {

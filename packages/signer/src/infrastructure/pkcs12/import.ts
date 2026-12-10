@@ -9,6 +9,7 @@ import {
   OID_SHROUDED_KEY_BAG
 } from '@signer/infrastructure/pkcs12/constants.ts'
 import { forge } from '@signer/infrastructure/pkcs12/forge.ts'
+import { asksForTooManyIterations } from '@signer/infrastructure/pkcs12/iteration-guard.ts'
 import type {
   Asn1,
   Pkcs12Contents,
@@ -37,6 +38,8 @@ const parseDer = (bytes: Uint8Array): Asn1 => {
 
 const readPfx = (bytes: Uint8Array, password: string) => {
   const asn1 = parseDer(bytes)
+  if (asksForTooManyIterations(asn1))
+    throw invalid('the .p12 asks for too many key-derivation iterations')
   try {
     return forge.pkcs12.pkcs12FromAsn1(asn1, false, password)
   } catch (error) {
