@@ -32,6 +32,17 @@ const RENDERER_HTML_PATH = join(import.meta.dirname, '../renderer/index.html')
 /** Set by `electron-vite dev` to the renderer's dev server; ignored in a packaged app. */
 const DEV_SERVER_URL_ENV = 'ELECTRON_RENDERER_URL'
 
+/** Closing hides only for a user opt-in outside a quit/update install; quitting and replacing the app must close. */
+export const shouldHideWindowOnClose = ({
+  isQuitting,
+  isInstallingUpdate,
+  backgroundMode
+}: {
+  isQuitting: boolean
+  isInstallingUpdate: boolean
+  backgroundMode: boolean
+}): boolean => !isQuitting && !isInstallingUpdate && backgroundMode
+
 const loadRenderer = (window: BrowserWindow, logger: Logger): Promise<void> => {
   const devServerUrl = app.isPackaged
     ? undefined
@@ -48,7 +59,8 @@ const loadRenderer = (window: BrowserWindow, logger: Logger): Promise<void> => {
  */
 export const createMainWindow = async (
   logger: Logger,
-  connect: (contents: WebContents) => void
+  connect: (contents: WebContents) => void,
+  options: { shouldHideOnClose?: () => boolean } = {}
 ): Promise<BrowserWindow> => {
   const initialSize = initialWindowSize()
   const window = new BrowserWindow({
@@ -65,6 +77,11 @@ export const createMainWindow = async (
       sandbox: true,
       webSecurity: true
     }
+  })
+  window.on('close', (event) => {
+    if (!options.shouldHideOnClose?.()) return
+    event.preventDefault()
+    window.hide()
   })
   window.once('ready-to-show', () => window.show())
   window.webContents.on('render-process-gone', (_event, details) => {

@@ -1289,7 +1289,10 @@
       "body": "Selama Signet terbuka dan perangkat terhubung, aplikasi di-refresh sendiri sebelum kedaluwarsa.",
       "toggle": "Refresh otomatis",
       "when": "Refresh saat aplikasi tersisa",
-      "days": "{count, plural, other {# hari}}"
+      "days": "{count, plural, other {# hari}}",
+      "background": "Jalankan di latar belakang",
+      "backgroundBody": "Saat Anda menutup jendela, Signet tetap berada di bar menu atau baki sistem agar refresh otomatis dapat berlanjut. Klik ikonnya untuk membukanya lagi, atau gunakan menunya untuk keluar sepenuhnya.",
+      "backgroundToggle": "Terus berjalan"
     },
     "removeDialog": {
       "title": "Hapus {name}?",

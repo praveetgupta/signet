@@ -1289,7 +1289,10 @@
       "body": "Zolang Signet open is en het apparaat verbonden is, worden apps vanzelf vernieuwd voordat ze verlopen.",
       "toggle": "Automatisch vernieuwen",
       "when": "Vernieuwen als een app nog",
-      "days": "{count, plural, one {# dag over heeft} other {# dagen over heeft}}"
+      "days": "{count, plural, one {# dag over heeft} other {# dagen over heeft}}",
+      "background": "Op de achtergrond uitvoeren",
+      "backgroundBody": "Wanneer je het venster sluit, blijft Signet in de menubalk of het systeemvak zodat automatisch vernieuwen kan doorgaan. Klik op het pictogram om het opnieuw te openen of gebruik het menu om het volledig af te sluiten.",
+      "backgroundToggle": "Actief houden"
     },
     "removeDialog": {
       "title": "{name} verwijderen?",

@@ -1289,7 +1289,10 @@
       "body": "Mens Signet er åpen og enheten er tilkoblet, fornyes apper av seg selv før de utløper.",
       "toggle": "Forny automatisk",
       "when": "Forny når en app har",
-      "days": "{count, plural, one {# dag igjen} other {# dager igjen}}"
+      "days": "{count, plural, one {# dag igjen} other {# dager igjen}}",
+      "background": "Kjør i bakgrunnen",
+      "backgroundBody": "Når du lukker vinduet, blir Signet værende i menylinjen eller systemstatusfeltet, slik at automatisk fornyelse kan fortsette. Klikk på ikonet for å åpne det igjen, eller bruk menyen til å avslutte det helt.",
+      "backgroundToggle": "Fortsett å kjøre"
     },
     "removeDialog": {
       "title": "Fjerne {name}?",

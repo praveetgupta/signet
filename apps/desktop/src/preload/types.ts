@@ -25,3 +25,13 @@ export type FileReferenceBridge = {
   }
   readonly webUtils: { getPathForFile(file: never): string }
 }
+
+/** The parts of Electron's `contextBridge` and `ipcRenderer` the background-mode bridge uses. */
+export type BackgroundModeBridgeDeps = {
+  readonly contextBridge: {
+    exposeInMainWorld(key: string, api: unknown): void
+  }
+  readonly ipcRenderer: {
+    invoke(channel: string, enabled?: boolean): Promise<unknown>
+  }
+}

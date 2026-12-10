@@ -1289,7 +1289,10 @@
       "body": "Dokud je Signet otevřený a zařízení připojené, aplikace se před vypršením obnovují samy.",
       "toggle": "Obnovovat automaticky",
       "when": "Obnovit, když aplikaci zbývá",
-      "days": "{count, plural, one {# den} few {# dny} other {# dní}}"
+      "days": "{count, plural, one {# den} few {# dny} other {# dní}}",
+      "background": "Spustit na pozadí",
+      "backgroundBody": "Když zavřete okno, Signet zůstane v řádku nabídek nebo v systémové liště, aby automatická aktualizace mohla pokračovat. Kliknutím na ikonu jej znovu otevřete nebo jej pomocí nabídky zcela ukončete.",
+      "backgroundToggle": "Ponechat spuštěné"
     },
     "removeDialog": {
       "title": "Odebrat {name}?",

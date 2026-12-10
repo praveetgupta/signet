@@ -13,6 +13,7 @@ import { createDownloadFileSaver } from '@ui/services/system/file-saver.ts'
 import { hostSystem } from '@ui/services/system/host-system.ts'
 import { createWindowLinkOpener } from '@ui/services/system/link-opener.ts'
 import { createNavigatorLocaleSource } from '@ui/services/system/locale-source.ts'
+import type { BackgroundModeHost } from '@ui/services/system/types.ts'
 import type { UiServices } from '@ui/services/ui-services.ts'
 import { createFixedUpdateSource } from '@ui/services/updates/fixed-update-source.ts'
 
@@ -25,6 +26,8 @@ export type BrowserServicesOptions = {
   readonly droppedFileId?: (file: File) => Promise<string | undefined>
   /** The Electron renderer's: the main process's updater. Default: idle, nothing to update. */
   readonly updates?: UpdateSource
+  /** The desktop host's close-to-background preference, when its preload exposed one. */
+  readonly backgroundMode?: BackgroundModeHost
 }
 
 /**
@@ -38,7 +41,8 @@ export const createBrowserServices = (
     engine,
     appVersion,
     droppedFileId = async (file) => file.name,
-    updates = createFixedUpdateSource()
+    updates = createFixedUpdateSource(),
+    backgroundMode
   }: BrowserServicesOptions
 ): UiServices => {
   // Every record goes to the Engine's log buffer (it keeps those at its own level), so the log viewer shows the
@@ -65,6 +69,7 @@ export const createBrowserServices = (
     droppedFileId,
     links: createWindowLinkOpener(host),
     system: hostSystem(host.navigator.userAgent),
+    ...(backgroundMode ? { backgroundMode } : {}),
     appVersion,
     updates
   }

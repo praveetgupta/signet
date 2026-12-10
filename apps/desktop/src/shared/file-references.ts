@@ -1,5 +1,5 @@
-// The one tiny extra surface the preload exposes besides forwarding ports: turn a real dropped File into the opaque
-// file id main issued for it. The page never receives an ipcRenderer or a file-system path.
+// The dropped-file surface of the preload: turn a real dropped File into the opaque file id main issued for it.
+// The page never receives an ipcRenderer or a file-system path.
 export const FILE_REFERENCES_GLOBAL = 'signetFiles'
 
 /** The preload↔main channel that registers a dropped file's path in main and returns its opaque id. */

@@ -17,6 +17,7 @@ import { createMemoryFileSaver } from '@ui/services/system/file-saver.ts'
 import { createMemoryLinkOpener } from '@ui/services/system/link-opener.ts'
 import { createFixedLocaleSource } from '@ui/services/system/locale-source.ts'
 import type {
+  BackgroundModeHost,
   ColorScheme,
   ColorSchemeSource,
   HostSystem
@@ -67,6 +68,8 @@ export type TestServicesOptions = {
   readonly appVersion?: string
   /** The host system; Linux by default so tests match the development machine. */
   readonly system?: HostSystem
+  /** The desktop host's close-to-background preference; absent by default. */
+  readonly backgroundMode?: BackgroundModeHost
 }
 
 const ENGLISH = ['en-US']
@@ -81,7 +84,8 @@ export const createTestServices = ({
   appleAnswer,
   updates = createFixedUpdateSource(),
   appVersion = '0.0.0-test',
-  system = 'linux'
+  system = 'linux',
+  backgroundMode
 }: TestServicesOptions = {}) => {
   const records: LogRecord[] = []
   const scheme = createControllableScheme('light')
@@ -110,6 +114,7 @@ export const createTestServices = ({
     droppedFileId: async (file) => file.name,
     links,
     system,
+    ...(backgroundMode ? { backgroundMode } : {}),
     appVersion,
     updates
   }

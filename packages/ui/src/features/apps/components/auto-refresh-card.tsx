@@ -1,16 +1,53 @@
 import { Label, ListBox, Select, Switch } from '@heroui/react'
-import type { Key } from 'react'
+import { type Key, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useAutoRefreshSettings } from '@ui/hooks/use-auto-refresh-settings.ts'
+import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import { AUTO_REFRESH_DAYS } from '@ui/state/auto-refresh/constants.ts'
 
-/** Refresh apps automatically (on by default) and how many days before they expire. */
+/** Refresh apps automatically (on by default), how many days before they expire, and desktop background mode. */
 export const AutoRefreshCard = () => {
   const { t } = useTranslation()
   const { settings, set } = useAutoRefreshSettings()
+  const { backgroundMode, system, logger } = useUiServices()
+  const canRunInBackground = backgroundMode !== undefined && system !== 'linux'
+  const [isBackgroundOn, setIsBackgroundOn] = useState<boolean>()
+  const [isSavingBackground, setIsSavingBackground] = useState(false)
   const onToggle = (isOn: boolean) => set({ isOn })
   const onDays = (key: Key | null) => set({ daysBefore: Number(key) })
+
+  useEffect(() => {
+    if (!canRunInBackground || !backgroundMode) return
+    let active = true
+    backgroundMode
+      .isEnabled()
+      .then((enabled) => {
+        if (active) setIsBackgroundOn(enabled)
+      })
+      .catch((error: unknown) => {
+        if (active) setIsBackgroundOn(false)
+        logger.warn('could not read the background-mode preference', { error })
+      })
+
+    return () => {
+      active = false
+    }
+  }, [backgroundMode, canRunInBackground, logger])
+
+  const onBackgroundToggle = (isOn: boolean) => {
+    if (!backgroundMode) return
+    const previous = isBackgroundOn === true
+    setIsBackgroundOn(isOn)
+    setIsSavingBackground(true)
+    backgroundMode
+      .setEnabled(isOn)
+      .catch((error: unknown) => {
+        setIsBackgroundOn(previous)
+        logger.warn('could not save the background-mode preference', { error })
+      })
+      .finally(() => setIsSavingBackground(false))
+  }
 
   return (
     <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
@@ -57,6 +94,31 @@ export const AutoRefreshCard = () => {
           </Select.Popover>
         </Select>
       </div>
+      {canRunInBackground ? (
+        <div className="flex flex-wrap items-start justify-between gap-3 border-t border-border pt-3">
+          <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
+            <h3 className="text-sm font-medium">{t('apps.auto.background')}</h3>
+            <p className="text-muted text-sm">
+              {t('apps.auto.backgroundBody')}
+            </p>
+          </div>
+          <Switch
+            size="sm"
+            isSelected={isBackgroundOn === true}
+            isDisabled={isBackgroundOn === undefined || isSavingBackground}
+            onChange={onBackgroundToggle}
+          >
+            <Switch.Content>
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+              <Label className="text-sm">
+                {t('apps.auto.backgroundToggle')}
+              </Label>
+            </Switch.Content>
+          </Switch>
+        </div>
+      ) : null}
     </section>
   )
 }

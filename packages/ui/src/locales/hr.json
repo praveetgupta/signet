@@ -1289,7 +1289,10 @@
       "body": "Dok je Signet otvoren i uređaj spojen, aplikacije se same osvježavaju prije isteka.",
       "toggle": "Osvježavaj automatski",
       "when": "Osvježi kad aplikaciji preostane",
-      "days": "{count, plural, one {# dan} few {# dana} other {# dana}}"
+      "days": "{count, plural, one {# dan} few {# dana} other {# dana}}",
+      "background": "Pokreni u pozadini",
+      "backgroundBody": "Kada zatvorite prozor, Signet ostaje u traci izbornika ili sistemskoj traci kako bi automatsko osvježavanje moglo nastaviti. Kliknite ikonu da ga ponovno otvorite ili upotrijebite izbornik za potpuno zatvaranje.",
+      "backgroundToggle": "Nastavi rad"
     },
     "removeDialog": {
       "title": "Ukloniti {name}?",

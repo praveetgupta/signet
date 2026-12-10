@@ -1289,7 +1289,10 @@
       "body": "Signetが開いていてデバイスが接続されている間、アプリは期限が切れる前に自動でリフレッシュされます。",
       "toggle": "自動でリフレッシュ",
       "when": "リフレッシュするタイミング",
-      "days": "{count, plural, other {残り#日}}"
+      "days": "{count, plural, other {残り#日}}",
+      "background": "バックグラウンドで実行",
+      "backgroundBody": "ウインドウを閉じても、Signet はメニューバーまたはシステムトレイに残り、自動更新を続けられます。アイコンをクリックすると再び開き、メニューから完全に終了できます。",
+      "backgroundToggle": "実行を継続"
     },
     "removeDialog": {
       "title": "{name}を削除しますか？",

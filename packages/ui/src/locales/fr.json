@@ -1289,7 +1289,10 @@
       "body": "Tant qu’Signet est ouvert et que l’appareil est connecté, les apps sont actualisées toutes seules avant leur expiration.",
       "toggle": "Actualiser automatiquement",
       "when": "Actualiser quand une app a",
-      "days": "{count, plural, one {# jour restant} other {# jours restants}}"
+      "days": "{count, plural, one {# jour restant} other {# jours restants}}",
+      "background": "Exécuter en arrière-plan",
+      "backgroundBody": "Quand vous fermez la fenêtre, Signet reste dans la barre des menus ou dans la zone de notification pour que l’actualisation automatique continue. Cliquez sur son icône pour le rouvrir ou utilisez son menu pour le quitter complètement.",
+      "backgroundToggle": "Continuer l’exécution"
     },
     "removeDialog": {
       "title": "Supprimer {name} ?",

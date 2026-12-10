@@ -1289,7 +1289,10 @@
       "body": "Kun Signet on auki ja laite yhdistetty, sovellukset uudistetaan itsestään ennen vanhenemista.",
       "toggle": "Uudista automaattisesti",
       "when": "Uudista, kun sovelluksella on jäljellä",
-      "days": "{count, plural, one {# päivä} other {# päivää}}"
+      "days": "{count, plural, one {# päivä} other {# päivää}}",
+      "background": "Suorita taustalla",
+      "backgroundBody": "Kun suljet ikkunan, Signet pysyy valikkorivillä tai ilmaisinalueella, jotta automaattinen uusiminen voi jatkua. Avaa se uudelleen klikkaamalla kuvaketta tai lopeta se kokonaan valikosta.",
+      "backgroundToggle": "Pidä käynnissä"
     },
     "removeDialog": {
       "title": "Poistetaanko {name}?",

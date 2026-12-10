@@ -1,8 +1,9 @@
 // Preload: the only bridge between the sandboxed renderer and the main process. It forwards the rpc and update
-// MessagePorts to the page and exposes one function, the opaque id of a .ipa file the user dropped (for the Preload
-// page). The page gets neither ipcRenderer nor Node.
+// MessagePorts to the page and exposes two small surfaces: the opaque id of a dropped .ipa file and the
+// background-mode preference. The page gets neither ipcRenderer nor Node.
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
 
+import { exposeBackgroundMode } from '@desktop/preload/expose-background-mode.ts'
 import { exposeFileReferences } from '@desktop/preload/expose-file-references.ts'
 import { forwardPorts } from '@desktop/preload/forward-port.ts'
 import type { FileReferenceBridge, PortTarget } from '@desktop/preload/types.ts'
@@ -19,3 +20,4 @@ exposeFileReferences({
   ipcRenderer,
   webUtils: webUtils as FileReferenceBridge['webUtils']
 })
+exposeBackgroundMode({ contextBridge, ipcRenderer })

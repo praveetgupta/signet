@@ -1289,7 +1289,10 @@
       "body": "Signet açıkken ve cihaz bağlıyken uygulamalar süreleri dolmadan kendiliğinden yenilenir.",
       "toggle": "Otomatik yenile",
       "when": "Bir uygulamanın kalan süresi",
-      "days": "{count, plural, one {# gün kaldığında} other {# gün kaldığında}}"
+      "days": "{count, plural, one {# gün kaldığında} other {# gün kaldığında}}",
+      "background": "Arka planda çalıştır",
+      "backgroundBody": "Pencereyi kapattığınızda Signet menü çubuğunda veya sistem tepsisinde kalır, böylece otomatik yenileme devam edebilir. Yeniden açmak için simgesine tıklayın veya tamamen çıkmak için menüsünü kullanın.",
+      "backgroundToggle": "Çalışmaya devam et"
     },
     "removeDialog": {
       "title": "{name} kaldırılsın mı?",

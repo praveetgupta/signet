@@ -1289,7 +1289,10 @@
       "body": "Gdy Signet jest otwarty, a urządzenie podłączone, aplikacje odświeżają się same, zanim wygasną.",
       "toggle": "Odświeżaj automatycznie",
       "when": "Odśwież, gdy aplikacji zostało",
-      "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}"
+      "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+      "background": "Uruchom w tle",
+      "backgroundBody": "Po zamknięciu okna Signet pozostaje w pasku menu lub w zasobniku systemowym, dzięki czemu automatyczne odświeżanie może trwać. Kliknij ikonę, aby otworzyć je ponownie, albo użyj menu, aby zamknąć je całkowicie.",
+      "backgroundToggle": "Utrzymuj uruchomione"
     },
     "removeDialog": {
       "title": "Usunąć {name}?",

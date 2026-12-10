@@ -14,11 +14,14 @@ import {
   BrowserWindow,
   dialog,
   ipcMain,
+  Menu,
   MessageChannelMain,
+  nativeImage,
   net,
   safeStorage,
   session,
   shell,
+  Tray,
   type WebContents
 } from 'electron'
 import electronUpdater from 'electron-updater'
@@ -31,6 +34,9 @@ import {
 } from '@desktop/main/adapters/file-download-store.ts'
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import type { DownloadCacheEviction } from '@desktop/main/adapters/types.ts'
+import { createBackgroundController } from '@desktop/main/background/controller.ts'
+import { serveBackgroundMode } from '@desktop/main/background/serve.ts'
+import { createBackgroundPreferenceStore } from '@desktop/main/background/store.ts'
 import { createDesktopEngine } from '@desktop/main/engine.ts'
 import { createMainLogging, type MainLogging } from '@desktop/main/logger.ts'
 import { createIpaChooser } from '@desktop/main/rpc/choose-ipas.ts'
@@ -51,7 +57,10 @@ import { installKind } from '@desktop/main/updates/install-kind.ts'
 import { serveUpdateState } from '@desktop/main/updates/serve-updates.ts'
 import { createSigstoreVerifier } from '@desktop/main/updates/sigstore-verifier.ts'
 import { createUpdateService } from '@desktop/main/updates/update-service.ts'
-import { createMainWindow } from '@desktop/main/window.ts'
+import {
+  createMainWindow,
+  shouldHideWindowOnClose
+} from '@desktop/main/window.ts'
 import type { Logger } from '@signet/kernel'
 
 /** Enough room for several large apps, while keeping old unused downloads from growing without bound. */
@@ -183,12 +192,15 @@ const createUpdates = (logger: Logger) =>
     logger
   })
 
+let reopenWindow: (() => void) | undefined
+
 const openWindow = (
   logger: Logger,
-  connect: (contents: WebContents) => void
+  connect: (contents: WebContents) => void,
+  shouldHideOnClose: () => boolean = () => false
 ): void => {
-  createMainWindow(logger, connect).catch((error: unknown) =>
-    logger.error('could not open the window', { error })
+  createMainWindow(logger, connect, { shouldHideOnClose }).catch(
+    (error: unknown) => logger.error('could not open the window', { error })
   )
 }
 
@@ -223,12 +235,50 @@ const start = (logging: MainLogging): void => {
       let isQuitting = false
       app.on('before-quit', () => {
         isQuitting = true
+        background?.destroy()
       })
+      let background: ReturnType<typeof createBackgroundController> | undefined
+      // electron-updater can close windows before `before-quit` while installing, so the update phase is part of
+      // the decision too; an install must always be allowed to replace the running copy.
+      const shouldHideOnClose = () =>
+        shouldHideWindowOnClose({
+          isQuitting,
+          isInstallingUpdate: updates.current().phase === 'installing',
+          backgroundMode: background?.shouldHideOnClose() ?? false
+        })
+      const open = () => openWindow(logger, connect, shouldHideOnClose)
+      const packagedResource = (name: string) =>
+        app.isPackaged
+          ? join(process.resourcesPath, name)
+          : join(import.meta.dirname, '../../build', name)
+      background = createBackgroundController({
+        preference: createBackgroundPreferenceStore(
+          join(app.getPath('userData'), 'background-mode.json')
+        ),
+        platform: process.platform,
+        openWindow: open,
+        allWindows: () => BrowserWindow.getAllWindows(),
+        trayIconPath: packagedResource('tray.ico'),
+        templateIconPath: packagedResource('trayTemplate.png'),
+        Tray,
+        Menu,
+        nativeImage,
+        logger
+      })
+      serveBackgroundMode(ipcMain, background)
+      reopenWindow = open
       app.on('activate', () => {
-        if (!isQuitting && BrowserWindow.getAllWindows().length === 0)
-          openWindow(logger, connect)
+        if (isQuitting) return
+        const window = BrowserWindow.getAllWindows()[0]
+        if (!window) {
+          open()
+          return
+        }
+        if (window.isMinimized()) window.restore()
+        window.show()
+        window.focus()
       })
-      openWindow(logger, connect)
+      open()
     })
     .catch((error: unknown) => logger.error('could not start', { error }))
 }
@@ -237,8 +287,12 @@ const start = (logging: MainLogging): void => {
 if (app.requestSingleInstanceLock()) {
   app.on('second-instance', () => {
     const window = BrowserWindow.getAllWindows()[0]
-    if (!window) return
+    if (!window) {
+      reopenWindow?.()
+      return
+    }
     if (window.isMinimized()) window.restore()
+    window.show()
     window.focus()
   })
   start(createMainLogging())

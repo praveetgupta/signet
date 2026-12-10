@@ -1289,7 +1289,10 @@
       "body": "Mentre Signet estigui obert i el dispositiu connectat, les apps es renoven soles abans que caduquin.",
       "toggle": "Renova automàticament",
       "when": "Renova quan una app tingui",
-      "days": "{count, plural, one {# dia restant} other {# dies restants}}"
+      "days": "{count, plural, one {# dia restant} other {# dies restants}}",
+      "background": "Executa en segon pla",
+      "backgroundBody": "Quan tanques la finestra, Signet roman a la barra de menús o a la safata del sistema perquè l’actualització automàtica continuï. Fes clic a la icona per tornar-lo a obrir o utilitza el menú per sortir-ne del tot.",
+      "backgroundToggle": "Mantén-lo en execució"
     },
     "removeDialog": {
       "title": "Vols eliminar {name}?",

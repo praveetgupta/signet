@@ -1289,7 +1289,10 @@
       "body": "Signet 開啟且裝置已連接時，應用程式會在到期前自動刷新。",
       "toggle": "自動刷新",
       "when": "在應用程式剩餘以下時間時刷新",
-      "days": "{count, plural, other {剩餘 # 天}}"
+      "days": "{count, plural, other {剩餘 # 天}}",
+      "background": "在背景執行",
+      "backgroundBody": "關閉視窗後，Signet 會留在菜單欄或系統托盤中，讓自動刷新繼續進行。點擊圖示可再次開啟，或從菜單完全退出。",
+      "backgroundToggle": "繼續執行"
     },
     "removeDialog": {
       "title": "移除 {name}？",

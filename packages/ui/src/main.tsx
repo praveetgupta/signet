@@ -1,7 +1,8 @@
 // Browser entry (`pnpm --filter @signet/ui dev` and `build`): browser services with the fake Engine over the
 // rpc memory transport, then the language, then <App/>. In development `?scenario=<id>` picks what the fake
-// Engine plays (fake-scenarios.ts) and `?update=<phase>` shows the update screen (fake-updates.ts); a production
-// build always plays the happy path, with nothing to update.
+// Engine plays (fake-scenarios.ts), `?update=<phase>` shows the update screen (fake-updates.ts), and
+// `?background=1` demonstrates the desktop background-mode card; a production build always plays the happy path,
+// with nothing to update and no host background mode.
 import '@ui/styles.css'
 
 import { StrictMode } from 'react'
@@ -13,6 +14,7 @@ import { prepareLanguage } from '@ui/i18n/setup/prepare-language.ts'
 import { createBrowserServices } from '@ui/services/browser-services.ts'
 import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 import { scenarioFromSearch } from '@ui/services/engine/fake/fake-scenarios.ts'
+import { fakeBackgroundModeFromSearch } from '@ui/services/system/fake-background-mode.ts'
 import { updatesFromSearch } from '@ui/services/updates/fake-updates.ts'
 
 const ROOT_ELEMENT_ID = 'root'
@@ -27,13 +29,17 @@ const scenario = import.meta.env.DEV
   ? scenarioFromSearch(window.location.search)
   : 'happy'
 
+const devBackgroundMode = import.meta.env.DEV
+  ? fakeBackgroundModeFromSearch(window.location.search)
+  : undefined
 const services = createBrowserServices(window, {
   logLevel: LOG_LEVEL,
   engine: (logger) => createFakeEngineClient({ scenario, logger }),
   appVersion: APP_VERSION,
   ...(import.meta.env.DEV
     ? { updates: updatesFromSearch(window.location.search) }
-    : {})
+    : {}),
+  ...(devBackgroundMode ? { backgroundMode: devBackgroundMode } : {})
 })
 
 // The language's messages load before the first render, so English never flashes.

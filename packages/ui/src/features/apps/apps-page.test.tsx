@@ -3,7 +3,7 @@
 // app refreshed by hand or by itself, a failed refresh, and the automatic-refresh settings.
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { t } from '@ui/__tests__/test-i18n.ts'
 import {
@@ -249,6 +249,57 @@ describe('the Apps page', () => {
     await user.click(toggle)
     expect((toggle as HTMLInputElement).checked).toBe(true)
     expect(screen.getByText(t('apps.facts.autoOn', { days: 2 }))).toBeDefined()
+  })
+
+  it('turns close-to-background mode on through the desktop host on Windows and macOS', async () => {
+    const backgroundMode = {
+      isEnabled: vi.fn(async () => false),
+      setEnabled: vi.fn(async () => undefined)
+    }
+    const user = await open({
+      system: 'windows',
+      backgroundMode
+    })
+    const toggle = await screen.findByRole('switch', {
+      name: t('apps.auto.backgroundToggle')
+    })
+
+    expect((toggle as HTMLInputElement).checked).toBe(false)
+    await user.click(toggle)
+
+    expect(backgroundMode.setEnabled).toHaveBeenCalledWith(true)
+    await waitFor(() => expect((toggle as HTMLInputElement).checked).toBe(true))
+  })
+
+  it('turns the background-mode switch back when the desktop host refuses to save it', async () => {
+    const backgroundMode = {
+      isEnabled: vi.fn(async () => false),
+      setEnabled: vi.fn(async () => {
+        throw new Error('no tray')
+      })
+    }
+    const user = await open({
+      system: 'mac',
+      backgroundMode
+    })
+    const toggle = await screen.findByRole('switch', {
+      name: t('apps.auto.backgroundToggle')
+    })
+
+    await user.click(toggle)
+
+    expect(backgroundMode.setEnabled).toHaveBeenCalledWith(true)
+    await waitFor(() =>
+      expect((toggle as HTMLInputElement).checked).toBe(false)
+    )
+  })
+
+  it('does not offer close-to-background mode on Linux or in a plain browser', async () => {
+    await open()
+
+    expect(
+      screen.queryByRole('switch', { name: t('apps.auto.backgroundToggle') })
+    ).toBeNull()
   })
 
   it('refreshes apps Signet installed on another computer with a new profile, even one from an .ipa', async () => {

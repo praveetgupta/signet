@@ -1289,7 +1289,10 @@
       "body": "Mientras Signet esté abierto y el dispositivo conectado, las apps se renuevan solas antes de caducar.",
       "toggle": "Renovar automáticamente",
       "when": "Renovar cuando a una app le queden",
-      "days": "{count, plural, one {# día} other {# días}}"
+      "days": "{count, plural, one {# día} other {# días}}",
+      "background": "Ejecutar en segundo plano",
+      "backgroundBody": "Al cerrar la ventana, Signet permanece en la barra de menús o en la bandeja del sistema para que la actualización automática continúe. Haz clic en su icono para abrirlo de nuevo o usa su menú para salir por completo.",
+      "backgroundToggle": "Mantener en ejecución"
     },
     "removeDialog": {
       "title": "¿Quitar {name}?",

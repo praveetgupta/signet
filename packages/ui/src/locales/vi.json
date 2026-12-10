@@ -1289,7 +1289,10 @@
       "body": "Khi Signet đang mở và thiết bị được kết nối, các ứng dụng sẽ tự được làm mới trước khi hết hạn.",
       "toggle": "Tự động làm mới",
       "when": "Làm mới khi ứng dụng còn",
-      "days": "{count, plural, other {còn # ngày}}"
+      "days": "{count, plural, other {còn # ngày}}",
+      "background": "Chạy trong nền",
+      "backgroundBody": "Khi bạn đóng cửa sổ, Signet vẫn nằm trong thanh menu hoặc khay hệ thống để tính năng tự động làm mới có thể tiếp tục. Nhấp vào biểu tượng để mở lại hoặc dùng menu của nó để thoát hoàn toàn.",
+      "backgroundToggle": "Tiếp tục chạy"
     },
     "removeDialog": {
       "title": "Gỡ {name}?",

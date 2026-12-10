@@ -1289,7 +1289,10 @@
       "body": "Solange Signet geöffnet und das Gerät verbunden ist, werden Apps vor dem Ablauf von selbst erneuert.",
       "toggle": "Automatisch erneuern",
       "when": "Erneuern bei",
-      "days": "{count, plural, one {# verbleibendem Tag} other {# verbleibenden Tagen}}"
+      "days": "{count, plural, one {# verbleibendem Tag} other {# verbleibenden Tagen}}",
+      "background": "Im Hintergrund ausführen",
+      "backgroundBody": "Wenn du das Fenster schließt, bleibt Signet in der Menüleiste oder im Systeminfobereich, damit die automatische Erneuerung weiterlaufen kann. Klicke auf das Symbol, um es wieder zu öffnen, oder beende es über das Menü vollständig.",
+      "backgroundToggle": "Weiter ausführen"
     },
     "removeDialog": {
       "title": "{name} entfernen?",

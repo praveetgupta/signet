@@ -21,6 +21,13 @@ extraResources:
     to: NOTICE
   - from: ../../THIRD_PARTY_NOTICES.md
     to: THIRD_PARTY_NOTICES.md
+  # Tray/menu-bar icons for opt-in background mode (the app icon embedded in the executable is not a file at runtime).
+  - from: build/tray.ico
+    to: tray.ico
+  - from: build/trayTemplate.png
+    to: trayTemplate.png
+  - from: build/trayTemplate@2x.png
+    to: trayTemplate@2x.png
 asar: true
 npmRebuild: false
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}

@@ -1289,7 +1289,10 @@
       "body": "While Signet is open and the device is connected, apps are refreshed by themselves before they expire.",
       "toggle": "Refresh automatically",
       "when": "Refresh when an app has",
-      "days": "{count, plural, one {# day left} other {# days left}}"
+      "days": "{count, plural, one {# day left} other {# days left}}",
+      "background": "Run in the background",
+      "backgroundBody": "When you close the window, Signet stays in the menu bar or system tray so automatic refresh can continue. Click its icon to open it again, or use its menu to quit completely.",
+      "backgroundToggle": "Keep running"
     },
     "removeDialog": {
       "title": "Remove {name}?",

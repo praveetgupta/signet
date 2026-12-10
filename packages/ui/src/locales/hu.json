@@ -1289,7 +1289,10 @@
       "body": "Amíg az Signet nyitva van és az eszköz csatlakoztatva, az alkalmazások maguktól megújulnak lejárat előtt.",
       "toggle": "Automatikus megújítás",
       "when": "Megújítás, ha egy alkalmazásból",
-      "days": "{count, plural, one {# nap marad} other {# nap marad}}"
+      "days": "{count, plural, one {# nap marad} other {# nap marad}}",
+      "background": "Futtatás a háttérben",
+      "backgroundBody": "Amikor bezárja az ablakot, a Signet a menüsorban vagy a tálcán marad, így az automatikus megújítás folytatódhat. Kattintson az ikonra az újbóli megnyitáshoz, vagy a menüből teljesen bezárhatja.",
+      "backgroundToggle": "Maradjon futtatva"
     },
     "removeDialog": {
       "title": "Eltávolítod: {name}?",

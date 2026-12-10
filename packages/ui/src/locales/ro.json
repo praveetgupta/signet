@@ -1289,7 +1289,10 @@
       "body": "Cât timp Signet e deschis și dispozitivul e conectat, aplicațiile se reîmprospătează singure înainte să expire.",
       "toggle": "Reîmprospătează automat",
       "when": "Reîmprospătează când o aplicație mai are",
-      "days": "{count, plural, one {# zi} few {# zile} other {# de zile}}"
+      "days": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
+      "background": "Rulează în fundal",
+      "backgroundBody": "Când închizi fereastra, Signet rămâne în bara de meniu sau în zona de notificare, astfel încât reînnoirea automată să poată continua. Apasă pictograma pentru a-l deschide din nou sau folosește meniul pentru a-l închide complet.",
+      "backgroundToggle": "Menține rularea"
     },
     "removeDialog": {
       "title": "Elimini {name}?",

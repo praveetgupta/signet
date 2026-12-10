@@ -1289,7 +1289,10 @@
       "body": "在 Signet 打开且设备已连接时，App 会在过期前自动更新。",
       "toggle": "自动更新",
       "when": "在 App 剩余以下时间时更新",
-      "days": "{count, plural, other {剩 # 天}}"
+      "days": "{count, plural, other {剩 # 天}}",
+      "background": "在后台运行",
+      "backgroundBody": "关闭窗口后，Signet 会留在菜单栏或系统托盘中，以便自动更新继续进行。点击图标可再次打开，或从菜单中完全退出。",
+      "backgroundToggle": "保持运行"
     },
     "removeDialog": {
       "title": "要移除 {name} 吗？",

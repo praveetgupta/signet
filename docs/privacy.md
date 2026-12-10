@@ -23,6 +23,7 @@ That folder can contain:
 - `downloads/` — verified catalog and URL downloads, plus hidden interrupted-download data that lets a failed download resume. Completed downloads are kept within a 4 GiB least-recently-used soft cap; active or recently used entries can take it above that size. **Settings → General → Download cache** shows its size and can clear it.
 - `scratch/` — temporary signing and installation work.
 - `sigstore/` — public verification material used when checking Signet updates.
+- `background-mode.json` — whether you opted into keeping Signet running behind the macOS menu-bar or Windows system-tray icon. It contains no account or device data.
 
 Application logs are kept in memory for the log viewer and are redacted before display: passwords, tokens, private keys, Apple IDs, device identifiers, home-directory account names, cookies, and similar fields are masked. Diagnostics are not uploaded automatically. A GitHub issue is opened only when you choose it, and nothing is posted until you submit it there.
 

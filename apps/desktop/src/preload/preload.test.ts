@@ -1,12 +1,25 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { forwardPorts } from '@desktop/preload/forward-port.ts'
+import {
+  BACKGROUND_MODE_GET_CHANNEL,
+  BACKGROUND_MODE_GLOBAL,
+  BACKGROUND_MODE_SET_CHANNEL
+} from '@desktop/shared/background-mode.ts'
 import { FILE_REFERENCES_GLOBAL } from '@desktop/shared/file-references.ts'
 import { RPC_PORT_CHANNEL } from '@desktop/shared/rpc-channel.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
 
 const electron = vi.hoisted(() => ({
-  ipcRenderer: { on: vi.fn(), invoke: vi.fn(async () => 'file-game') },
+  ipcRenderer: {
+    on: vi.fn(),
+    invoke: vi.fn(async (channel: string) => {
+      if (channel === 'signet:background-mode:get') return true
+      if (channel === 'signet:background-mode:set') return undefined
+
+      return 'file-game'
+    })
+  },
   contextBridge: { exposeInMainWorld: vi.fn() },
   webUtils: { getPathForFile: vi.fn(() => '/Users/me/Game.ipa') }
 }))
@@ -44,27 +57,47 @@ describe('forwardPorts', () => {
 })
 
 describe('the preload', () => {
-  it('listens only for the rpc and update ports, and gives the page one function: the id of a dropped file', async () => {
+  it('listens only for the rpc and update ports, and exposes only dropped-file ids and background mode', async () => {
     vi.stubGlobal('postMessage', vi.fn())
     await import('@desktop/preload/index.ts')
 
     expect(
       electron.ipcRenderer.on.mock.calls.map(([channel]) => channel)
     ).toEqual([RPC_PORT_CHANNEL, UPDATES_PORT_CHANNEL])
-    expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledTimes(1)
-    const [key, api] = electron.contextBridge.exposeInMainWorld.mock
+    expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledTimes(2)
+    const [fileKey, fileApi] = electron.contextBridge.exposeInMainWorld.mock
       .calls[0] as unknown as [
       string,
       Record<string, (file: unknown) => Promise<string>>
     ]
-    expect(key).toBe(FILE_REFERENCES_GLOBAL)
-    expect(Object.keys(api)).toEqual(['fileIdOf'])
+    expect(fileKey).toBe(FILE_REFERENCES_GLOBAL)
+    expect(Object.keys(fileApi)).toEqual(['fileIdOf'])
     const dropped = {}
-    await expect(api.fileIdOf?.(dropped)).resolves.toBe('file-game')
+    await expect(fileApi.fileIdOf?.(dropped)).resolves.toBe('file-game')
     expect(electron.webUtils.getPathForFile).toHaveBeenCalledWith(dropped)
     expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
       'signet:register-ipa-file',
       '/Users/me/Game.ipa'
+    )
+
+    const [backgroundKey, backgroundApi] = electron.contextBridge
+      .exposeInMainWorld.mock.calls[1] as unknown as [
+      string,
+      {
+        isEnabled(): Promise<boolean>
+        setEnabled(enabled: boolean): Promise<void>
+      }
+    ]
+    expect(backgroundKey).toBe(BACKGROUND_MODE_GLOBAL)
+    expect(Object.keys(backgroundApi)).toEqual(['isEnabled', 'setEnabled'])
+    await expect(backgroundApi.isEnabled()).resolves.toBe(true)
+    expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
+      BACKGROUND_MODE_GET_CHANNEL
+    )
+    await backgroundApi.setEnabled(false)
+    expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
+      BACKGROUND_MODE_SET_CHANNEL,
+      false
     )
   })
   it('does not register a dropped file that is not an .ipa', async () => {

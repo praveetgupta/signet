@@ -1289,7 +1289,10 @@
       "body": "Semasa Signet dibuka dan peranti disambungkan, apl disegar semula dengan sendirinya sebelum tamat tempoh.",
       "toggle": "Segar semula secara automatik",
       "when": "Segar semula apabila apl tinggal",
-      "days": "{count, plural, other {# hari lagi}}"
+      "days": "{count, plural, other {# hari lagi}}",
+      "background": "Jalankan di latar belakang",
+      "backgroundBody": "Apabila anda menutup tetingkap, Signet kekal dalam bar menu atau dulang sistem supaya penyegaran automatik dapat berterusan. Klik ikonnya untuk membukanya semula atau gunakan menunya untuk keluar sepenuhnya.",
+      "backgroundToggle": "Teruskan berjalan"
     },
     "removeDialog": {
       "title": "Buang {name}?",

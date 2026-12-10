@@ -1,5 +1,5 @@
-// The only API the preload gives the page: the opaque id of a .ipa file the user dropped on the window. webUtils can
-// name the file here, but the path never crosses into the page; main registers it and only the id goes back.
+// The dropped-file bridge: the opaque id of a .ipa file the user dropped on the window. webUtils can name the file
+// here, but the path never crosses into the page; main registers it and only the id goes back.
 import type { FileReferenceBridge } from '@desktop/preload/types.ts'
 import {
   FILE_REFERENCES_GLOBAL,
