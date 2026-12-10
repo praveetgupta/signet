@@ -57,6 +57,15 @@ describe('copySuggestion', () => {
     )
   })
 
+  it('numbers the next copy when duplicating a copy', () => {
+    const original = row('dev.example.Game.TEAMID1234')
+    const copy = row('dev.example.Game.TEAMID1234.copy', [], 'app-2')
+
+    expect(copySuggestion(copy, [original, copy], copyName)?.bundleId).toBe(
+      'dev.example.Game.TEAMID1234.copy2'
+    )
+  })
+
   it('does not suggest a main identifier whose extension collides with another row', () => {
     const base = 'dev.example.Game.TEAMID1234'
     const original = row(base, [`${base}.share`])

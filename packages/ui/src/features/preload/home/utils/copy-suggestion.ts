@@ -60,7 +60,8 @@ export const copySuggestion = (
   if (!identity || !inspection || !team) return {}
 
   const originalDefault = `${inspection.app.identifier}.${team.id}`
-  const bases = [...new Set([identity.newMainBundleId, originalDefault])]
+  const currentBase = identity.newMainBundleId.replace(/(?:\.copy\d*)+$/, '')
+  const bases = [...new Set([currentBase, originalDefault])]
   const taken = new Set(rows.flatMap((entry) => finalBundleIdsOf(entry)))
   const bundleId = copyIdentifier(bases, nestedSuffixesOf(row), taken)
   const originalName =
