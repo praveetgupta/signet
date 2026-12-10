@@ -10,6 +10,7 @@ import type { ComponentType } from 'react'
 import { compact } from '@signet/kernel'
 import { DeviceFeed } from '@ui/components/device-feed.tsx'
 import { AppShell } from '@ui/components/shell/app-shell.tsx'
+import { MAIN_CONTENT_ID } from '@ui/components/shell/constants.ts'
 import { AccountsPage } from '@ui/features/accounts/accounts-page.tsx'
 import { AppsPage } from '@ui/features/apps/apps-page.tsx'
 import { DeveloperPage } from '@ui/features/developer/developer-page.tsx'
@@ -88,7 +89,15 @@ const routeTree = rootRoute.addChildren([
 
 /** Code-based routes: `/` redirects home, one route per sidebar section, all inside the shell. */
 export const createAppRouter = ({ logger, history }: AppRouterOptions) => {
-  const router = createRouter(compact({ routeTree, history }))
+  const router = createRouter(
+    compact({
+      routeTree,
+      history,
+      // The page scrolls inside `main`, not the window; restore it per page but start each new page at its top.
+      scrollRestoration: true,
+      scrollToTopSelectors: [`#${MAIN_CONTENT_ID}`]
+    })
+  )
   const log = logger.child({ scope: 'router' })
   router.subscribe('onResolved', ({ fromLocation, toLocation }) =>
     log.debug(

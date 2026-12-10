@@ -80,6 +80,26 @@ describe('AppShell', () => {
     ).toHaveLength(1)
   })
 
+  it('starts a different section at the top of its page', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await findSidebar()
+    const main = screen.getByRole('main')
+    main.scrollTop = 180
+    main.dispatchEvent(new Event('scroll', { bubbles: true }))
+
+    await user.click(
+      within(await findSidebar()).getByRole('link', { name: t('nav.apps') })
+    )
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+        t('nav.apps')
+      )
+    )
+
+    expect(main.scrollTop).toBe(0)
+  })
+
   it('moves the highlight when another section is chosen', async () => {
     const user = userEvent.setup()
     await renderApp('/devices')

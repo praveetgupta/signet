@@ -20,7 +20,7 @@ export const PAIR_BY_CODE = 'pair-by-code'
 
 // The router marks the current route with `aria-current="page"`; the styling keys off that attribute.
 export const LINK_CLASSES = [
-  'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted outline-none',
+  'flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted outline-none',
   'hover:bg-default hover:text-foreground',
   'focus-visible:ring-2 focus-visible:ring-focus',
   'aria-[current=page]:bg-accent-soft aria-[current=page]:font-medium aria-[current=page]:text-accent-soft-foreground'

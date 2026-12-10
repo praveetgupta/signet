@@ -30,12 +30,12 @@ export const BrowseToolbar = ({
   const onSelect = (key: Key | null) => onFilter(String(key ?? ALL_SOURCES))
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto]">
       <Select
         aria-label={t('preload.browse.source')}
         value={filter}
         onChange={onSelect}
-        className="w-48"
+        className="w-44"
       >
         <Select.Trigger>
           <Select.Value />
@@ -67,7 +67,7 @@ export const BrowseToolbar = ({
         aria-label={t('preload.browse.search')}
         value={query}
         onChange={onQuery}
-        className="min-w-48 flex-1"
+        className="min-w-0 flex-1"
       >
         <SearchField.Group>
           <SearchField.SearchIcon />
@@ -75,7 +75,12 @@ export const BrowseToolbar = ({
           <SearchField.ClearButton />
         </SearchField.Group>
       </SearchField>
-      <Button size="sm" variant="tertiary" onPress={onManage}>
+      <Button
+        size="sm"
+        variant="tertiary"
+        className="whitespace-nowrap"
+        onPress={onManage}
+      >
         {t('preload.browse.manage')}
       </Button>
     </div>

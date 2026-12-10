@@ -39,6 +39,18 @@
     --success-soft-foreground: color-mix(in oklab, var(--success) 65%, var(--foreground) 70%);
   }
 
+  /* Keep the whole navigation within reach at the supported minimum height; the full attribution remains in
+     Settings → About and returns here when the window has room. */
+  @media (max-height: 700px) {
+    .sidebar-credit {
+      padding-top: 0.5rem;
+    }
+
+    .sidebar-credit-optional {
+      display: none;
+    }
+  }
+
   .signet-shell {
     background-color: var(--background);
     background-image:

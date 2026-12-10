@@ -20,16 +20,23 @@ export const DropZone = ({
 
   return (
     <div
-      className={`flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed px-4 py-6 text-center transition-colors ${isOver ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
+      className={`flex flex-col items-center gap-3 rounded-xl border border-dashed px-4 py-3 text-center transition-colors sm:flex-row sm:justify-between sm:text-left ${isOver ? 'border-accent bg-accent-soft' : 'border-border bg-surface'}`}
     >
-      <Upload aria-hidden="true" className="size-7 text-muted" />
-      <p className="font-semibold">{t('preload.add.drop')}</p>
-      <p className="text-muted text-sm">{t('preload.add.or')}</p>
-      <div className="flex flex-wrap justify-center gap-2">
-        <Button variant="secondary" isPending={isChoosing} onPress={onChoose}>
+      <div className="flex min-w-0 items-center justify-center gap-2 sm:justify-start">
+        <Upload aria-hidden="true" className="size-5 shrink-0 text-muted" />
+        <p className="min-w-0 font-semibold">{t('preload.add.drop')}</p>
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center justify-center gap-2">
+        <span className="text-muted text-sm">{t('preload.add.or')}</span>
+        <Button
+          size="sm"
+          variant="secondary"
+          isPending={isChoosing}
+          onPress={onChoose}
+        >
           {t('preload.add.choose')}
         </Button>
-        <Button variant="secondary" onPress={onLink}>
+        <Button size="sm" variant="secondary" onPress={onLink}>
           <Link2 aria-hidden="true" className="size-4" />
           {t('preload.add.link')}
         </Button>

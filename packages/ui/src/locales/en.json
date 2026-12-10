@@ -235,7 +235,7 @@
       "trust": "On the device: Settings › General › VPN & Device Management › trust {appleId}.",
       "open": "Open SideStore: the pairing file and your certificate are already inside.",
       "done": "Done",
-    "validation": "Share device validation"
+      "validation": "Share device validation"
     },
     "cancelled": {
       "title": "Stopped at “{step}”.",
@@ -1193,7 +1193,7 @@
       "checking": "Checking with Apple…",
       "waiting": "Waiting for its turn",
       "done": "Done",
-    "validation": "Share device validation"
+      "validation": "Share device validation"
     },
     "failed": {
       "title": "Refresh didn't finish: {reason}",
@@ -1217,7 +1217,7 @@
       "count": "Kept refreshed",
       "apps": "{count, plural, one {# app} other {# apps}}",
       "auto": "Automatic refresh",
-      "autoOn": "{days, plural, one {On · # day before} other {On · # days before}}",
+      "autoOn": "{days, plural, one {On · # day before expiry} other {On · # days before expiry}}",
       "autoOff": "Off"
     },
     "list": {
@@ -1278,7 +1278,7 @@
       "removeOne": "Remove the pairing file from {name}",
       "newRemote": "New remote pairing",
       "done": "Done",
-    "validation": "Share device validation",
+      "validation": "Share device validation",
       "addTitle": "Add a pairing file to {name}",
       "addBody": "Signet writes this computer’s pairing file into the app’s folder on your device. Whoever holds it can use the device: add it only to apps you trust.",
       "pathLabel": "Path inside the app",
@@ -1599,7 +1599,7 @@
       "group": {
         "failed": "Failed",
         "done": "Done",
-    "validation": "Share device validation",
+        "validation": "Share device validation",
         "active": "In progress",
         "pending": "Waiting"
       }
