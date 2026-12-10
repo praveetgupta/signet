@@ -104,10 +104,13 @@ export const createEngineClient = (
           resume: options.resume?.id
         })
       )
-      .catch((error) => {
-        runs.delete(runId)
-        run.fail(error)
-      })
+      .then(
+        () => run.acknowledgeStart(),
+        (error) => {
+          runs.delete(runId)
+          run.fail(error)
+        }
+      )
     cancelOnAbort(options.signal, run.handle.cancel)
     return run.handle
   }

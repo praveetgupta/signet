@@ -68,7 +68,19 @@ export const createClientRun = <S>({
     pending = undefined
   }
 
+  // The server creates its handle while answering `start`; cancellation sent before that answer can
+  // interrupt input preparation or arrive before the run exists. Hold it until the answer.
+  let startAcknowledged = false
+  let cancelRequested = false
+  const cancel = (): void => {
+    if (!ended) tell({ type: 'cancel', runId })
+  }
+
   return {
+    acknowledgeStart: () => {
+      startAcknowledged = true
+      if (cancelRequested) cancel()
+    },
     handle: {
       subscribe: events.subscribe,
       pending: () => pending,
@@ -81,7 +93,8 @@ export const createClientRun = <S>({
         tell({ type: 'decline', runId })
       },
       cancel: () => {
-        if (!ended) tell({ type: 'cancel', runId })
+        if (startAcknowledged) cancel()
+        else if (!ended) cancelRequested = true
       },
       result
     },

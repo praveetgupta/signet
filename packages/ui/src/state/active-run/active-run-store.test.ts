@@ -140,7 +140,6 @@ describe('createActiveRunStore', () => {
         queue: true
       })
     ).toBe(true)
-    await until(store, 'running')
     store.cancel()
     await until(store, 'cancelled')
     await new Promise((resolve) => setTimeout(resolve, 0))

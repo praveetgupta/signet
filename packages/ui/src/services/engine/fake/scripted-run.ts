@@ -94,9 +94,14 @@ export const startScriptedRun = <S>({
   delayMs
 }: ScriptedRun<S>): RunHandle<S> => {
   const controller = new AbortController()
-  options.signal?.addEventListener('abort', () => controller.abort(), {
-    once: true
-  })
+  // A caller may already have cancelled while the command was still preparing its inputs.
+  if (options.signal?.aborted) controller.abort(options.signal.reason)
+  else
+    options.signal?.addEventListener(
+      'abort',
+      () => controller.abort(options.signal?.reason),
+      { once: true }
+    )
   const { signal } = controller
   const events = createEvents()
   const prompts = createPrompts(events.emit)

@@ -14,8 +14,11 @@ import type { RemoteRunHandle, Wire } from '@rpc/domain/types.ts'
 import { createMemoryTransportPair } from '@rpc/infrastructure/memory-transport.ts'
 import type {
   DeviceWatchEvent,
+  InstallState,
   PairableWatchEvent,
-  RunEvent
+  PipelineResult,
+  RunEvent,
+  RunHandle
 } from '@signet/installer'
 import { bytesFileSource, ErrorCode, SignetError } from '@signet/kernel'
 
@@ -29,7 +32,7 @@ const setup = (
 ) => {
   const [serverEnd, clientEnd] = createMemoryTransportPair()
   const { engine, control } = createFakeEngine()
-  const resolveIpa = vi.fn(async (ipa: ExternalIpa) =>
+  const resolveIpa = vi.fn(async (ipa: ExternalIpa, _signal: AbortSignal) =>
     bytesFileSource(
       ipa.kind === 'file' ? 'My App.ipa' : 'download.ipa',
       IPA_BYTES
@@ -680,6 +683,56 @@ describe('runs', () => {
     expect(result.status === 'failed' && result.error).toMatchObject({
       code: ErrorCode.PromptCancelled
     })
+  })
+
+  it('passes cancellation to a run handle still being created', async () => {
+    const { client, engine, resolveIpa } = setup()
+    let inputsReady: () => void = () => {}
+    const inputs = new Promise<void>((resolve) => {
+      inputsReady = resolve
+    })
+    let started: () => void = () => {}
+    const starting = new Promise<void>((resolve) => {
+      started = resolve
+    })
+    resolveIpa.mockImplementation(async (_ipa, signal) => {
+      started()
+      await inputs
+      signal.throwIfAborted()
+      return bytesFileSource('My App.ipa', IPA_BYTES)
+    })
+
+    let finish: (result: PipelineResult<InstallState>) => void = () => {}
+    const result = new Promise<PipelineResult<InstallState>>((resolve) => {
+      finish = resolve
+    })
+    const cancel = vi.fn(() =>
+      finish({
+        status: 'cancelled',
+        checkpoint: {
+          pipelineId: 'fake.install',
+          completed: [],
+          state: { udid: 'UDID1', accountId: 'acct', apps: [] }
+        }
+      })
+    )
+    const slowHandle: RunHandle<InstallState> = {
+      subscribe: () => () => {},
+      pending: () => undefined,
+      answer: () => {},
+      decline: () => {},
+      cancel,
+      result
+    }
+    engine.installApps = () => slowHandle
+
+    const handle = installApps(client)
+    await starting
+    handle.cancel()
+    inputsReady()
+
+    await vi.waitFor(() => expect(cancel).toHaveBeenCalled())
+    await expect(handle.result).resolves.toMatchObject({ status: 'cancelled' })
   })
 
   it('cancels through the handle and through an AbortSignal', async () => {

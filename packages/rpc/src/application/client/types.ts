@@ -22,6 +22,8 @@ export type RequestTable = {
 
 export type ClientRun<S> = {
   readonly handle: RemoteRunHandle<S>
+  /** The server has created its run handle, so cancellation can be forwarded safely. */
+  acknowledgeStart(): void
   event(event: WireRunEvent): void
   finish(result: WireRunResult): void
   fail(error: SignetError): void

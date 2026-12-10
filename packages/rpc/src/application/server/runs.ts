@@ -26,6 +26,12 @@ export const createRunRegistry = ({
     return run
   }
 
+  const cancelRun = (run: ActiveRun): void => {
+    run.controller.abort()
+    // The signal covers cancellation while the command is being created; once a handle exists, honour its own contract too.
+    run.handle?.cancel()
+  }
+
   const startedHandle = (runId: string): RunHandle<unknown> => {
     const { handle } = activeRun(runId)
     if (!handle) throw unknownReference('run', runId)
@@ -73,6 +79,9 @@ export const createRunRegistry = ({
       compact({ signal, resume: checkpoint }),
       signal
     )
+    // Cancellation can arrive while the command's inputs are still being prepared, before the handle exists.
+    // AbortController listeners do not replay an abort that already happened, so pass it on explicitly.
+    if (signal.aborted) run.handle.cancel()
     if (resume !== undefined) checkpoints.forget(resume)
     follow(runId, call.command, run.handle)
   }
@@ -91,9 +100,9 @@ export const createRunRegistry = ({
     },
     answer: (runId, answer) => startedHandle(runId).answer(answer),
     decline: (runId) => startedHandle(runId).decline(),
-    cancel: (runId) => activeRun(runId).controller.abort(),
+    cancel: (runId) => cancelRun(activeRun(runId)),
     cancelAll: () => {
-      for (const run of runs.values()) run.controller.abort()
+      for (const run of runs.values()) cancelRun(run)
     }
   }
 }
