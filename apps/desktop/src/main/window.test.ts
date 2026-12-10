@@ -3,7 +3,22 @@ import { describe, expect, it, vi } from 'vitest'
 const electronMock = vi.hoisted(() => {
   class FakeBrowserWindow {
     static readonly instances: FakeBrowserWindow[] = []
-    readonly webContents = { on: vi.fn() }
+    readonly contentsHandlers = new Map<
+      string,
+      (event: unknown, details: unknown) => void
+    >()
+    readonly webContents = {
+      on: vi.fn(
+        (
+          event: string,
+          listener: (event: unknown, details: unknown) => void
+        ) => {
+          this.contentsHandlers.set(event, listener)
+        }
+      ),
+      isDestroyed: vi.fn(() => false)
+    }
+    readonly isDestroyed = vi.fn(() => false)
     readonly show = vi.fn()
     readonly hide = vi.fn()
     readonly loadFile = vi.fn(async () => undefined)
@@ -94,5 +109,32 @@ describe('the hidden first frame', () => {
 
     expect(latestWindow()?.loadFile).toHaveBeenCalled()
     expect(latestWindow()?.show).not.toHaveBeenCalled()
+  })
+})
+
+describe('renderer recovery wiring', () => {
+  it('reports a live gone renderer to the recovery handler', async () => {
+    const onRendererGone = vi.fn()
+    await createMainWindow(logger, connect, { onRendererGone })
+    const window = latestWindow()
+    const gone = { reason: 'crashed', exitCode: 1 }
+
+    window?.contentsHandlers.get('render-process-gone')?.({}, gone)
+
+    expect(onRendererGone).toHaveBeenCalledWith(window, gone)
+  })
+
+  it('does not recover a renderer whose contents was already destroyed', async () => {
+    const onRendererGone = vi.fn()
+    await createMainWindow(logger, connect, { onRendererGone })
+    const window = latestWindow()
+    window?.webContents.isDestroyed.mockReturnValue(true)
+
+    window?.contentsHandlers.get('render-process-gone')?.(
+      {},
+      { reason: 'killed', exitCode: 0 }
+    )
+
+    expect(onRendererGone).not.toHaveBeenCalled()
   })
 })

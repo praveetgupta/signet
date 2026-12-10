@@ -1,6 +1,12 @@
 import { join } from 'node:path'
 
-import { app, BrowserWindow, screen, type WebContents } from 'electron'
+import {
+  app,
+  BrowserWindow,
+  type RenderProcessGoneDetails,
+  screen,
+  type WebContents
+} from 'electron'
 
 import type { Logger } from '@signet/kernel'
 
@@ -32,6 +38,11 @@ const RENDERER_HTML_PATH = join(import.meta.dirname, '../renderer/index.html')
 /** Set by `electron-vite dev` to the renderer's dev server; ignored in a packaged app. */
 const DEV_SERVER_URL_ENV = 'ELECTRON_RENDERER_URL'
 
+export type RendererGoneHandler = (
+  window: BrowserWindow,
+  details: RenderProcessGoneDetails
+) => void
+
 /** Closing hides only for a user opt-in outside a quit/update install; quitting and replacing the app must close. */
 export const shouldHideWindowOnClose = ({
   isQuitting,
@@ -60,7 +71,11 @@ const loadRenderer = (window: BrowserWindow, logger: Logger): Promise<void> => {
 export const createMainWindow = async (
   logger: Logger,
   connect: (contents: WebContents) => void,
-  options: { shouldHideOnClose?: () => boolean; startHidden?: boolean } = {}
+  options: {
+    shouldHideOnClose?: () => boolean
+    startHidden?: boolean
+    onRendererGone?: RendererGoneHandler
+  } = {}
 ): Promise<BrowserWindow> => {
   const initialSize = initialWindowSize()
   const window = new BrowserWindow({
@@ -91,6 +106,8 @@ export const createMainWindow = async (
       reason: details.reason,
       exitCode: details.exitCode
     })
+    if (!window.isDestroyed() && !window.webContents.isDestroyed())
+      options.onRendererGone?.(window, details)
   })
   connect(window.webContents)
   await loadRenderer(window, logger)

@@ -8,6 +8,15 @@ import type {
 const supportsBackgroundMode = (platform: NodeJS.Platform) =>
   platform === 'darwin' || platform === 'win32'
 
+/** Without a usable tray the last window closing ends the app off macOS; behind a tray the app is still open. */
+export const shouldQuitWhenAllWindowsClose = ({
+  platform,
+  backgroundReady
+}: {
+  platform: NodeJS.Platform
+  backgroundReady: boolean
+}): boolean => platform !== 'darwin' && !backgroundReady
+
 /**
  * The main-process owner of close-to-background mode. Closing the window is only intercepted when the user opted in
  * and a tray/menu-bar icon really exists, so a tray failure can never leave the app impossible to open again.

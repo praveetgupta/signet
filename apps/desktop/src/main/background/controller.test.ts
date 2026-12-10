@@ -1,7 +1,10 @@
 import type { BrowserWindow, Menu, nativeImage, Tray } from 'electron'
 import { describe, expect, it, vi } from 'vitest'
 
-import { createBackgroundController } from '@desktop/main/background/controller.ts'
+import {
+  createBackgroundController,
+  shouldQuitWhenAllWindowsClose
+} from '@desktop/main/background/controller.ts'
 import type { BackgroundControllerDeps } from '@desktop/main/background/types.ts'
 import type { Logger } from '@signet/kernel'
 
@@ -198,6 +201,27 @@ describe('the background-mode controller', () => {
     expect(controller.shouldHideOnClose()).toBe(false)
     expect(preference.setEnabled).toHaveBeenCalledWith(false)
     expect(trays).toHaveLength(0)
+  })
+
+  it('quits with the last window only when no usable tray is the app presence', () => {
+    expect(
+      shouldQuitWhenAllWindowsClose({
+        platform: 'win32',
+        backgroundReady: false
+      })
+    ).toBe(true)
+    expect(
+      shouldQuitWhenAllWindowsClose({
+        platform: 'win32',
+        backgroundReady: true
+      })
+    ).toBe(false)
+    expect(
+      shouldQuitWhenAllWindowsClose({
+        platform: 'darwin',
+        backgroundReady: false
+      })
+    ).toBe(false)
   })
 
   it('opens the existing hidden window from the tray, or recreates one after a crash', () => {

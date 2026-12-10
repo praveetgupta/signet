@@ -34,7 +34,10 @@ import {
 } from '@desktop/main/adapters/file-download-store.ts'
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import type { DownloadCacheEviction } from '@desktop/main/adapters/types.ts'
-import { createBackgroundController } from '@desktop/main/background/controller.ts'
+import {
+  createBackgroundController,
+  shouldQuitWhenAllWindowsClose
+} from '@desktop/main/background/controller.ts'
 import { serveBackgroundMode } from '@desktop/main/background/serve.ts'
 import { createBackgroundPreferenceStore } from '@desktop/main/background/store.ts'
 import { createDesktopEngine } from '@desktop/main/engine.ts'
@@ -63,8 +66,10 @@ import { createSigstoreVerifier } from '@desktop/main/updates/sigstore-verifier.
 import { createUpdateService } from '@desktop/main/updates/update-service.ts'
 import {
   createMainWindow,
+  type RendererGoneHandler,
   shouldHideWindowOnClose
 } from '@desktop/main/window.ts'
+import { createRendererRecoveryHandler } from '@desktop/main/window-recovery/controller.ts'
 import type { Logger } from '@signet/kernel'
 
 /** Enough room for several large apps, while keeping old unused downloads from growing without bound. */
@@ -197,15 +202,21 @@ const createUpdates = (logger: Logger) =>
   })
 
 let reopenWindow: (() => void) | undefined
+let backgroundReadyForClose = () => false
 
 const openWindow = (
   logger: Logger,
   connect: (contents: WebContents) => void,
   shouldHideOnClose: () => boolean = () => false,
-  startHidden = false
+  startHidden = false,
+  onRendererGone?: RendererGoneHandler
 ): void => {
-  createMainWindow(logger, connect, { shouldHideOnClose, startHidden }).catch(
-    (error: unknown) => logger.error('could not open the window', { error })
+  createMainWindow(logger, connect, {
+    shouldHideOnClose,
+    startHidden,
+    ...(onRendererGone ? { onRendererGone } : {})
+  }).catch((error: unknown) =>
+    logger.error('could not open the window', { error })
   )
 }
 
@@ -215,9 +226,16 @@ const start = (logging: MainLogging): void => {
   app.on('web-contents-created', (_event, contents) =>
     lockDownWebContents(contents, logger, (url) => shell.openExternal(url))
   )
-  // macOS keeps the app running without windows; every other OS quits with the last one.
+  // macOS keeps the app running without windows; every other OS quits with the last one unless a usable tray is
+  // still the app's visible presence (a crashed window can be recreated from there).
   app.on('window-all-closed', () => {
-    if (process.platform !== 'darwin') app.quit()
+    if (
+      shouldQuitWhenAllWindowsClose({
+        platform: process.platform,
+        backgroundReady: backgroundReadyForClose()
+      })
+    )
+      app.quit()
   })
   app
     .whenReady()
@@ -251,8 +269,19 @@ const start = (logging: MainLogging): void => {
           isInstallingUpdate: updates.current().phase === 'installing',
           backgroundMode: background?.shouldHideOnClose() ?? false
         })
+      // The crash budget belongs to one window: automatic reloads cannot loop, while a window the user deliberately
+      // opens again after that gets a fresh chance rather than being closed for an old crash.
       const open = (startHidden = false) =>
-        openWindow(logger, connect, shouldHideOnClose, startHidden)
+        openWindow(
+          logger,
+          connect,
+          shouldHideOnClose,
+          startHidden,
+          createRendererRecoveryHandler({
+            logger,
+            isQuitting: () => isQuitting
+          })
+        )
       // A hidden login launch cannot leave a failed update behind an invisible blocking screen: downloading and
       // installing need no user, but recovery does.
       updates.subscribe((state) => {
@@ -290,6 +319,7 @@ const start = (logging: MainLogging): void => {
         executablePath: process.execPath,
         logger
       })
+      backgroundReadyForClose = () => background.shouldHideOnClose()
       serveBackgroundMode(ipcMain, background, loginItems)
       reopenWindow = () => open()
       app.on('activate', () => {
