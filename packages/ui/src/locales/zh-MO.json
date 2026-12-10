@@ -903,6 +903,10 @@
         "how": "請從此 Apple ID 選擇另一個團隊。安裝會以該團隊重新開始。",
         "button": "選擇團隊…"
       },
+      "chooseAnotherIpa": {
+        "how": "在這部電腦選擇一個替換用的 .ipa。安裝會以它重新開始。",
+        "button": "選擇 .ipa…"
+      },
       "verifyEmail": {
         "how": "請在 Apple 網站驗證此 Apple ID 的電郵地址："
       },

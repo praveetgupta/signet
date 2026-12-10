@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { RecoveryAction as R } from '@signet/rpc'
 import { ChooseTeamDialog } from '@ui/features/install/recovery/components/choose-team-dialog.tsx'
 import { FirstFix } from '@ui/features/install/recovery/components/first-fix.tsx'
 import { FixButton } from '@ui/features/install/recovery/components/fix-button.tsx'
@@ -10,7 +11,9 @@ import { useDiagnostics } from '@ui/features/install/recovery/hooks/use-diagnost
 import { useFixHandlers } from '@ui/features/install/recovery/hooks/use-fix-handlers.ts'
 import { useRecoveryContext } from '@ui/features/install/recovery/hooks/use-recovery-context.ts'
 import type { RecoveryBoxProps } from '@ui/features/install/recovery/types.ts'
+import { failedAppIndex } from '@ui/features/install/recovery/utils/failed-app-index.ts'
 import { recoveryFixes } from '@ui/features/install/recovery/utils/recovery-fixes.ts'
+import { replacementSource } from '@ui/features/install/recovery/utils/replacement-source.ts'
 import { BackToInstall } from '@ui/features/install/run/components/back-to-install.tsx'
 import { CopyDiagnostics } from '@ui/features/install/run/components/copy-diagnostics.tsx'
 import { ShowLogs } from '@ui/features/install/run/components/show-logs.tsx'
@@ -18,6 +21,7 @@ import { stepLabel } from '@ui/features/install/run/utils/step-label.ts'
 import { useEngine } from '@ui/hooks/use-engine.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import { useSelection } from '@ui/hooks/use-selection.ts'
+import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import { errorBodyKey, errorTitleKey } from '@ui/i18n/required-keys.ts'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
@@ -31,6 +35,7 @@ export const RecoveryBox = ({ run, failure, target }: RecoveryBoxProps) => {
   const engine = useEngine()
   const { restart } = useRun()
   const { select } = useSelection()
+  const { logger } = useUiServices()
   const [isChoosingAccount, setChoosingAccount] = useState(false)
   const [isChoosingTeam, setChoosingTeam] = useState(false)
   const onChooseAccount = () => setChoosingAccount(true)
@@ -46,11 +51,52 @@ export const RecoveryBox = ({ run, failure, target }: RecoveryBoxProps) => {
     setChoosingTeam(false)
     restart({ teamId })
   }
-  const handlers = useFixHandlers(run, onChooseAccount, onChooseTeam)
+  const ipaIndex =
+    run.kind === 'apps' ? failedAppIndex(failure.stepId) : undefined
+  const failedApp =
+    run.kind === 'apps' && ipaIndex !== undefined
+      ? run.apps[ipaIndex]
+      : undefined
+  const canReplaceIpa = failedApp !== undefined
+  const onChooseIpa = () => {
+    if (run.kind !== 'apps' || ipaIndex === undefined) return
+    engine
+      .chooseIpas({
+        multiple: false,
+        title: t('recovery.choose-another-ipa')
+      })
+      .then(([picked]) => {
+        const current = run.apps[ipaIndex]
+        if (!picked || !current) return
+        const source = replacementSource(picked.path, current.source, {
+          replaces: current.replaces,
+          customize: current.customize
+        })
+        restart({
+          replaceApp: {
+            index: ipaIndex,
+            source,
+            name:
+              source.customize?.displayName ??
+              picked.name.replace(/\.ipa$/i, '')
+          }
+        })
+      })
+      .catch(() => logger.warn('could not open the file dialog'))
+  }
+  const handlers = useFixHandlers(
+    run,
+    onChooseAccount,
+    onChooseTeam,
+    onChooseIpa
+  )
   const { labelValues, nextAppIdSlot } = useRecoveryContext(run)
   const { code } = failure.error
+  const actions = engine
+    .classify(failure.error)
+    .recovery.filter((action) => action !== R.ChooseAnotherIpa || canReplaceIpa)
   const { first, others } = recoveryFixes(
-    engine.classify(failure.error).recovery,
+    actions,
     run.kind,
     failure.error.data?.unreliable === true
   )

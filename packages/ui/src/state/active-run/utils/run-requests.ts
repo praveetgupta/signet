@@ -54,12 +54,48 @@ export const launchRun = (
     options
   )
 
-/** The same request started again with another Apple ID or team, or (SideStore only) the other channel. */
+const patchedAppsRequest = (
+  request: Extract<RunRequest, { kind: 'apps' }>,
+  { accountId, teamId, replaceApp, tryAnyway }: RestartPatch
+): RunRequest => {
+  const input = {
+    ...request.input,
+    ...compact({ accountId, teamId, tryAnyway })
+  }
+  const patched = { ...request, input }
+  if (!replaceApp) return patched
+
+  const { index, name, source } = replaceApp
+  if (
+    !Number.isInteger(index) ||
+    index < 0 ||
+    index >= input.apps.length ||
+    index >= request.apps.length
+  )
+    return patched
+
+  return {
+    ...patched,
+    input: {
+      ...input,
+      apps: input.apps.map((app, position) =>
+        position === index ? source : app
+      )
+    },
+    apps: request.apps.map((app, position) =>
+      position === index ? { ...app, name, version: undefined, source } : app
+    )
+  }
+}
+
+/** The same request started again with another Apple ID, team or IPA, or (SideStore only) the other channel. */
 export const patchedRequest = (
   request: RunRequest,
-  { accountId, teamId, channel, tryAnyway }: RestartPatch
-): RunRequest =>
-  request.kind === 'sidestore'
+  patch: RestartPatch
+): RunRequest => {
+  const { accountId, teamId, channel, tryAnyway } = patch
+
+  return request.kind === 'sidestore'
     ? {
         ...request,
         input: {
@@ -67,13 +103,8 @@ export const patchedRequest = (
           ...compact({ accountId, teamId, channel, tryAnyway })
         }
       }
-    : {
-        ...request,
-        input: {
-          ...request.input,
-          ...compact({ accountId, teamId, tryAnyway })
-        }
-      }
+    : patchedAppsRequest(request, patch)
+}
 
 /** What the log says about a run that starts: what it installs, never who or where. */
 export const runLogFields = (request: RunRequest) =>

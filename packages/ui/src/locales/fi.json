@@ -903,6 +903,10 @@
         "how": "Valitse jokin muu tämän Apple ID:n tiimeistä. Asennus alkaa uudelleen sillä.",
         "button": "Valitse tiimi…"
       },
+      "chooseAnotherIpa": {
+        "how": "Valitse korvaava .ipa-tiedosto tältä tietokoneelta. Asennus alkaa uudelleen sillä.",
+        "button": "Valitse .ipa-tiedosto…"
+      },
       "verifyEmail": {
         "how": "Vahvista tämän Apple ID:n sähköpostiosoite Applen verkkosivustolla:"
       },

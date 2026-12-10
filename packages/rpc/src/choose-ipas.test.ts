@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { createFakeEngine } from '@rpc/__tests__/fake-engine.ts'
 import { createEngineClient } from '@rpc/application/client.ts'
@@ -20,11 +20,14 @@ const setup = (chooseIpas?: ChooseIpas) => {
 }
 
 describe('engine.chooseIpas', () => {
-  it("answers with the files the host's dialog picked", async () => {
+  it("answers with the files the host's dialog picked, with the dialog's options", async () => {
     const picked = [{ path: '/Users/me/Game.ipa', name: 'Game.ipa', size: 42 }]
-    const client = setup(async () => picked)
+    const chooseIpas = vi.fn(async () => picked)
+    const client = setup(chooseIpas)
+    const options = { multiple: false, title: 'Choose another IPA' }
 
-    expect(await client.chooseIpas()).toEqual(picked)
+    expect(await client.chooseIpas(options)).toEqual(picked)
+    expect(chooseIpas).toHaveBeenCalledWith(options)
   })
 
   it('answers with none when the host has no dialog', async () => {

@@ -44,7 +44,10 @@ export const createFakeEngineClient = ({
     ),
     transport: serverEnd,
     resolveIpa: createFakeResolveIpa(options.delayMs ?? DEFAULT_DELAY_MS),
-    chooseIpas: async () => FAKE_CHOSEN_IPAS,
+    chooseIpas: async (options) =>
+      options?.multiple === false
+        ? FAKE_CHOSEN_IPAS.slice(0, 1)
+        : FAKE_CHOSEN_IPAS,
     chooseSaveFolder: async () => FAKE_SAVE_FOLDER,
     downloadCache: {
       stats: async () => downloadCache,

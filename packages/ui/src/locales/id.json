@@ -903,6 +903,10 @@
         "how": "Pilih tim lain dari Apple ID ini. Pemasangan dimulai lagi dengannya.",
         "button": "Pilih tim…"
       },
+      "chooseAnotherIpa": {
+        "how": "Pilih file .ipa pengganti di komputer ini. Pemasangan dimulai lagi dengannya.",
+        "button": "Pilih file .ipa…"
+      },
       "verifyEmail": {
         "how": "Verifikasi alamat email Apple ID ini di situs web Apple:"
       },

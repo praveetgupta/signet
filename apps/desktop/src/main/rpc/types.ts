@@ -67,6 +67,7 @@ export type ChooseIpasDeps = {
       readonly name: string
       readonly extensions: readonly string[]
     }[]
+    readonly title?: string | undefined
   }): Promise<{
     readonly canceled: boolean
     readonly filePaths: readonly string[]

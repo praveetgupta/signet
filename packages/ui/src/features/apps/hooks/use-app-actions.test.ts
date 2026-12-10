@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { withCustomization } from '@ui/features/apps/hooks/use-app-actions.ts'
+import {
+  replacementFacts,
+  withCustomization
+} from '@ui/features/apps/hooks/use-app-actions.ts'
 import type { AppView } from '@ui/features/apps/types.ts'
 
 const viewWith = (customize: {
@@ -42,5 +45,21 @@ describe('withCustomization', () => {
         view
       )
     ).toEqual({ kind: 'installed', bundleId: 'dev.signet.custom' })
+  })
+
+  it('carries the original identity forward for replacing a kept copy', () => {
+    const customize = { bundleId: 'dev.signet.custom' }
+    const view = {
+      app: {
+        bundleId: 'dev.signet.custom',
+        record: { originalBundleId: 'com.example.original', customize },
+        marker: { originalBundleId: 'com.example.wrong' }
+      }
+    } as unknown as AppView
+
+    expect(replacementFacts(view)).toEqual({
+      replaces: 'com.example.original',
+      customize
+    })
   })
 })

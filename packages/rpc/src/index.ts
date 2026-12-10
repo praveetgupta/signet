@@ -38,6 +38,7 @@ export type {
 } from '@rpc/domain/protocol/types.ts'
 export { updateStateSchema } from '@rpc/domain/protocol/updates.ts'
 export type {
+  ChooseIpasOptions,
   ChosenFolder,
   ChosenIpa,
   DownloadCacheStats,

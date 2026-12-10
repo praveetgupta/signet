@@ -903,6 +903,10 @@
         "how": "Válaszd ki ennek az Apple ID-nek egy másik csapatát. A telepítés vele indul újra.",
         "button": "Csapat kiválasztása…"
       },
+      "chooseAnotherIpa": {
+        "how": "Válassz egy csere-.ipa-fájlt ezen a számítógépen. A telepítés vele indul újra.",
+        "button": ".ipa-fájl kiválasztása…"
+      },
       "verifyEmail": {
         "how": "Erősítsd meg ennek az Apple ID-nek az e-mail-címét az Apple weboldalán:"
       },

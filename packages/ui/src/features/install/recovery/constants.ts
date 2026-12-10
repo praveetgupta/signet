@@ -151,7 +151,11 @@ export const fixes = {
     howKey: 'recovery.fix.reinstallApp.how',
     buttonKey: 'recovery.retry'
   },
-  [R.ChooseAnotherIpa]: { kind: 'later' },
+  [R.ChooseAnotherIpa]: {
+    kind: 'ipa',
+    howKey: 'recovery.fix.chooseAnotherIpa.how',
+    buttonKey: 'recovery.fix.chooseAnotherIpa.button'
+  },
   [R.EditApps]: {
     kind: 'info',
     howKey: 'recovery.fix.editApps.how'

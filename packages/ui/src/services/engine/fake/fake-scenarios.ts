@@ -41,6 +41,7 @@ export const fakeScenarioIds = [
   'profile-banned',
   'offline',
   'checksum',
+  'bad-ipa',
   'unsupported-ios',
   'anisette',
   'logs',
@@ -60,6 +61,7 @@ export const fakeFailures: Partial<Record<FakeScenarioId, FakeFailure>> = {
   'profile-banned': { stepId: 'install-0', code: ErrorCode.ProfileBanned },
   offline: { stepId: 'resolve-0', code: ErrorCode.Offline },
   checksum: { stepId: 'download-0', code: ErrorCode.ChecksumMismatch },
+  'bad-ipa': { stepId: 'inspect-0', code: ErrorCode.InvalidBundle },
   'unsupported-ios': { stepId: 'inspect-0', code: ErrorCode.UnsupportedIos },
   anisette: { stepId: 'sign-in', code: ErrorCode.AnisetteUnavailable }
 }

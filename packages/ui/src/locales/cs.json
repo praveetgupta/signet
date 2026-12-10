@@ -903,6 +903,10 @@
         "how": "Vyber jiný tým tohoto Apple ID. Instalace s ním začne znovu.",
         "button": "Vybrat tým…"
       },
+      "chooseAnotherIpa": {
+        "how": "Vyber náhradní soubor .ipa v tomto počítači. Instalace s ním začne znovu.",
+        "button": "Vybrat soubor .ipa…"
+      },
       "verifyEmail": {
         "how": "Ověř e-mailovou adresu tohoto Apple ID na webu Applu:"
       },

@@ -32,6 +32,15 @@ const refreshSource = (view: AppView): AppSource =>
     view
   )
 
+/** What a replacement file must preserve if a kept-copy refresh's IPA has to be changed. */
+export const replacementFacts = (view: AppView) => ({
+  replaces:
+    view.app.record?.originalBundleId ??
+    view.app.marker?.originalBundleId ??
+    view.app.bundleId,
+  customize: customizationOf(view)
+})
+
 /**
  * Refresh and Update start the same install run as Preload. Refresh asks the Engine first which apps only need a
  * new profile (their certificate still holds) and installs the others again from their kept IPA or source; Update
@@ -80,12 +89,14 @@ export const useAppActions = () => {
           name: view.app.name,
           version: view.app.version,
           source: refreshSource(view),
+          ...replacementFacts(view),
           refresh: kind
         })),
         ...profiles.map((view) => ({
           name: view.app.name,
           version: view.app.version,
           source: { kind: 'installed', bundleId: view.app.bundleId } as const,
+          ...replacementFacts(view),
           refresh: 'profile' as const
         }))
       ],
@@ -126,7 +137,8 @@ export const useAppActions = () => {
       updates.map((view) => ({
         name: view.app.name,
         version: view.update?.version ?? view.app.version,
-        source: sourceOf(view)
+        source: sourceOf(view),
+        ...replacementFacts(view)
       })),
       { fromApps: true }
     )

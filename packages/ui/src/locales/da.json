@@ -903,6 +903,10 @@
         "how": "Vælg et andet af dette Apple-ids teams. Installationen starter forfra med det.",
         "button": "Vælg et team…"
       },
+      "chooseAnotherIpa": {
+        "how": "Vælg en erstatnings-.ipa på denne computer. Installationen starter forfra med den.",
+        "button": "Vælg en .ipa…"
+      },
       "verifyEmail": {
         "how": "Bekræft e-mailadressen for dette Apple ID på Apples websted:"
       },

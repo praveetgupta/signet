@@ -68,7 +68,7 @@ UI to Engine, each with an `id` that its response echoes:
 | `logs` | `query: { minLevel?, scopes?, text?, from?, to?, after?, before?, limit? }` | A page of the host's log buffer, filtered and searched there (at most 1,000 entries) |
 | `log-level` | `level?` | The level the host records at; with `level`, changes it first |
 | `log` | `record` | A record the UI logged, kept with the Engine's if the level would have recorded it |
-| `choose-ipas` | | The host's file dialog for IPAs: the files picked, or none |
+| `choose-ipas` | `options?: { multiple?, title? }` | The host's file dialog for IPAs: the files picked, or none |
 | `choose-save-folder` | | The host's folder dialog for Save signed .ipa instead: `{ id, name }` of the folder picked, or null |
 | `download-cache` | | The host's download-cache size: `{ bytes, files }`, or null when the host cannot manage it |
 | `clear-download-cache` | | Empties the host's download cache and answers with what was removed, or null when unsupported |
@@ -119,7 +119,7 @@ A `FileSource` cannot cross the channel, so the UI names an IPA instead:
 
 A file, URL or catalog source may carry `customize: { displayName?, bundleId?, stripExtensions? }`. `bundleId` is the complete replacement main bundle identifier, not a suffix; empty fields mean Signet's default `<original>.<TEAMID>` identity. `stripExtensions` removes optional `.appex` plug-ins before signing so they need no App IDs; Watch apps and their required extensions are kept. The rpc schema validates its shape, and the installer validates it again before planning App IDs.
 
-The UI never sees the file system. To pick IPAs it sends `choose-ipas` and gets back `[{ path, name, size }]` from the host's own file dialog (`createRpcServer({ chooseIpas })`; the desktop app opens it in the main process, bound to the window); without a dialog, or when the user cancels, the answer is empty. A file dropped on the window gets its path from the preload's one function (see [User Interface](ui.md)).
+The UI never sees the file system. To pick IPAs it sends `choose-ipas` and gets back `[{ path, name, size }]` from the host's own file dialog (`createRpcServer({ chooseIpas })`; the desktop app opens it in the main process, bound to the window). `options.multiple: false` opens it for one replacement file, and `options.title` gives it the dialog's title; Preload omits both and keeps the default multi-file picker. Without a dialog, or when the user cancels, the answer is empty. A file dropped on the window gets its path from the preload's one function (see [User Interface](ui.md)).
 
 Save signed .ipa instead works the same way the other direction: `choose-save-folder` opens the host's folder dialog (`createRpcServer({ chooseSaveFolder })`), and the server keeps the path and answers with an id and the folder's name. `installApps` names the folder by that id (`save: { folderId, apps }`); the server turns it into the path, and an id it didn't give (or from another connection) is refused with `rpc.invalid_message`. A page can't make a run write anywhere the user didn't pick.
 

@@ -39,6 +39,12 @@ import { subscriptionTopicSchema } from '@rpc/domain/protocol/subscriptions.ts'
 const call = <M extends string, A extends z.ZodTuple>(method: M, args: A) =>
   z.object({ method: z.literal(method), args })
 
+/** What the host's IPA dialog may be asked for. */
+const chooseIpasOptionsSchema = z.object({
+  multiple: z.boolean().optional(),
+  title: textSchema.max(160).optional()
+})
+
 /** A .p12's password: anything typed, up to a length no one types. */
 const p12PasswordSchema = z.string().min(1).max(256)
 
@@ -185,7 +191,7 @@ export const requestSchema = z.discriminatedUnion('type', [
   /** A record the UI logged, kept with the Engine's so the viewer shows both. */
   request('log', { record: logRecordSchema }),
   /** The host's file dialog for IPAs; the answer names the files the user picked. */
-  request('choose-ipas', {}),
+  request('choose-ipas', { options: chooseIpasOptionsSchema.optional() }),
   /** The host's folder dialog for Save signed .ipa instead; the answer is the folder's id and name, or null. */
   request('choose-save-folder', {}),
   /** Bytes and files in the host's IPA download cache; null when the host cannot manage it. */

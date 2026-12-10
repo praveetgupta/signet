@@ -903,6 +903,10 @@
         "how": "Bu Apple ID’nin başka bir ekibini seçin. Yükleme onunla yeniden başlar.",
         "button": "Bir ekip seç…"
       },
+      "chooseAnotherIpa": {
+        "how": "Bu bilgisayarda yedek bir .ipa seçin. Yükleme onunla yeniden başlar.",
+        "button": "Bir .ipa seç…"
+      },
       "verifyEmail": {
         "how": "Bu Apple ID’nin e-posta adresini Apple’ın web sitesinde doğrulayın:"
       },

@@ -2,10 +2,11 @@
 // it is added and installing the list in one run.
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
+import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 
 type User = ReturnType<typeof userEvent.setup>
 
@@ -649,6 +650,53 @@ describe('the Preload page', () => {
     expect(await screen.findByText(t('preload.list.empty'))).toBeDefined()
     // A whole run through the app: slow CI runners (Windows timers) need more than the default 5 s.
   }, 15_000)
+
+  it('replaces the IPA of the app that failed inspection and starts the run again', async () => {
+    const user = userEvent.setup()
+    const engine = createFakeEngineClient({
+      scenario: 'bad-ipa',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const installs = vi.spyOn(engine, 'installApps')
+    const chooser = vi.spyOn(engine, 'chooseIpas')
+    await renderApp('/preload', { engine })
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+
+    await user.click(installButton())
+    const box = await screen.findByRole('alert')
+    await user.click(
+      within(box).getByRole('button', {
+        name: t('recovery.fix.chooseAnotherIpa.button')
+      })
+    )
+
+    expect(
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: t('preload.run.title.completed', { count: 1, app: 'MyGame' })
+        },
+        { timeout: 10_000 }
+      )
+    ).toBeDefined()
+    expect(chooser).toHaveBeenCalledWith({
+      multiple: false,
+      title: t('recovery.choose-another-ipa')
+    })
+    expect(installs).toHaveBeenCalledTimes(2)
+    expect(installs.mock.calls[1]?.[0].apps).toEqual([
+      {
+        kind: 'file',
+        path: '/Users/you/Downloads/MyGame.ipa'
+      }
+    ])
+  }, 20_000)
 
   it('tells the Install page that apps are being installed', async () => {
     const user = userEvent.setup()

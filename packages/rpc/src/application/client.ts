@@ -351,8 +351,10 @@ export const createEngineClient = (
       requests.send({
         type: 'clear-download-cache'
       }) as Promise<DownloadCacheStats | null>,
-    chooseIpas: () =>
-      requests.send({ type: 'choose-ipas' }) as Promise<readonly ChosenIpa[]>,
+    chooseIpas: (options) =>
+      requests.send(
+        compact({ type: 'choose-ipas' as const, options })
+      ) as Promise<readonly ChosenIpa[]>,
     chooseSaveFolder: async () =>
       ((await requests.send({
         type: 'choose-save-folder'

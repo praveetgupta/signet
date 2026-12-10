@@ -107,6 +107,10 @@ export type RunApp = {
   readonly name: string
   readonly version?: string | undefined
   readonly source: AppSource
+  /** The original bundle id a replacement file must still be, when the source itself does not carry one. */
+  readonly replaces?: string | undefined
+  /** Identity choices a replacement source must keep, when the source itself does not carry them. */
+  readonly customize?: InstallCustomization | undefined
   /** Save signed .ipa instead: signed and saved on the computer, not installed. */
   readonly save?: boolean | undefined
   /** Refresh: a new profile only, or why the app is installed again. */
@@ -169,11 +173,20 @@ export type ActiveRun = RunRequest & {
 /** A SideStore run, as the Install page shows it. */
 export type SideStoreRun = Extract<ActiveRun, { kind: 'sidestore' }>
 
-/** What starting again may change: the Apple ID or team, and for SideStore the channel. */
+/** A replacement IPA for one app in an apps run, picked after that app's own IPA failed inspection/signing. */
+export type ReplacementIpa = {
+  readonly index: number
+  readonly source: Extract<AppSource, { readonly kind: 'file' }>
+  readonly name: string
+}
+
+/** What starting again may change: the Apple ID, team or one app's IPA, and for SideStore the channel. */
 export type RestartPatch = {
   readonly accountId?: string
   readonly teamId?: string
   readonly channel?: Channel
+  /** Replace one app's IPA in an apps run. */
+  readonly replaceApp?: ReplacementIpa
   /** Create App IDs though Apple's (negative) count says none are left. */
   readonly tryAnyway?: boolean
 }

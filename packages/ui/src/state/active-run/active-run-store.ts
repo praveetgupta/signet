@@ -1,7 +1,7 @@
 // The install run, kept outside any component so it goes on while the user visits other sections: SideStore from
 // the Install page or a list of apps from the Preload page, one at a time since it holds the device. It follows the
 // run handle's events into a RunView, forwards answers, and starts the next run: resumed from the last checkpoint,
-// or anew with a changed input (another Apple ID or channel).
+// or anew with a changed input (another Apple ID, team or IPA, or SideStore's other channel).
 import { compact, toSignetError } from '@signet/kernel'
 import type { RemoteResult } from '@signet/rpc'
 import type { InstallRun } from '@ui/services/engine/types.ts'

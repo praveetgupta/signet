@@ -903,6 +903,10 @@
         "how": "Pick one of this Apple ID’s other teams. The install starts again with it.",
         "button": "Choose a team…"
       },
+      "chooseAnotherIpa": {
+        "how": "Pick a replacement .ipa on this computer. The install starts again with it.",
+        "button": "Choose an .ipa…"
+      },
       "verifyEmail": {
         "how": "Verify the email address of this Apple ID at Apple’s website:"
       },

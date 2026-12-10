@@ -903,6 +903,10 @@
         "how": "Alege una dintre celelalte echipe ale acestui Apple ID. Instalarea începe din nou cu ea.",
         "button": "Alege o echipă…"
       },
+      "chooseAnotherIpa": {
+        "how": "Alege un fișier .ipa de înlocuire de pe acest computer. Instalarea începe din nou cu el.",
+        "button": "Alege un fișier .ipa…"
+      },
       "verifyEmail": {
         "how": "Verifică adresa de e-mail a acestui Apple ID pe site-ul Apple:"
       },

@@ -145,6 +145,8 @@ Declining a prompt ends the run with `installer.prompt_cancelled`.
 
 **Another team.** When the failure belongs to the team in use—its agreement is not accepted or it has reached Apple's device limit—the recovery offers **Choose a team**. The picker lists the Apple ID's teams, disables the team the failed run used where that is known, and the chosen team starts the run again and is remembered for the account after it succeeds.
 
+**Another IPA.** When an app's own download, inspection or signing step fails because the IPA cannot be used, the recovery offers **Choose an .ipa…**. The host file dialog opens for one file; only that numbered app's source changes to the picked file, while its replacement target, custom identity, save choice and refresh kind stay with the app. Its old version label is dropped until the replacement is inspected. The action is hidden for SideStore and when the failed step cannot be tied back to one app.
+
 **No App IDs left, but Apple's count was negative.** Apple sometimes reports a negative number of App IDs left. Signet counts that as none (the quota is `isUnreliable`), and `apple.app_id_quota` says `unreliable: true`. Its recovery then offers **Try anyway** first: the run starts again with `tryAnyway`, and both checks (the run's budget and the provisioning) let the App IDs through to Apple, which creates them or refuses with the real limit.
 
 A failed or cancelled run returns a checkpoint. Passing it back as `resume` skips the finished steps. The device and the Apple session are opened again as needed.

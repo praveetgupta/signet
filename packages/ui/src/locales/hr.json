@@ -903,6 +903,10 @@
         "how": "Odaberi neki drugi tim ovog Apple ID-ja. Instalacija počinje ponovno s njim.",
         "button": "Odaberi tim…"
       },
+      "chooseAnotherIpa": {
+        "how": "Odaberi zamjensku .ipa datoteku na ovom računalu. Instalacija počinje ponovno s njom.",
+        "button": "Odaberi .ipa datoteku…"
+      },
       "verifyEmail": {
         "how": "Potvrdi e-adresu ovog Apple ID-ja na Appleovoj web stranici:"
       },

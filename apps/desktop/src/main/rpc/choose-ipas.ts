@@ -11,10 +11,14 @@ const IPA_FILTER = { name: 'IPA', extensions: ['ipa'] }
 
 export const createIpaChooser =
   ({ showOpenDialog }: ChooseIpasDeps): ChooseIpas =>
-  async () => {
+  async (options) => {
     const { canceled, filePaths } = await showOpenDialog({
-      properties: ['openFile', 'multiSelections'],
-      filters: [IPA_FILTER]
+      properties:
+        options?.multiple === false
+          ? ['openFile']
+          : ['openFile', 'multiSelections'],
+      filters: [IPA_FILTER],
+      ...(options?.title ? { title: options.title } : {})
     })
     if (canceled) return []
     return Promise.all(

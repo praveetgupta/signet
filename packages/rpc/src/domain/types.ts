@@ -35,6 +35,12 @@ import type {
 // The Engine as the UI sees it across the channel: the same queries and run handles, with IPAs named instead of
 // opened, run states without their file handles, and checkpoints held by the server and resumed by reference.
 
+/** How the host's IPA dialog opens: several files for Preload, or one replacement with a title for recovery. */
+export type ChooseIpasOptions = {
+  readonly multiple?: boolean | undefined
+  readonly title?: string | undefined
+}
+
 export type RemoteResult<S> =
   | { readonly status: 'completed'; readonly state: S }
   | {
@@ -157,7 +163,7 @@ export type EngineClient = Omit<EngineQueries, 'planInstall'> & {
   /** Empties the host's IPA download cache and reports what was removed, or null when unsupported. */
   clearDownloadCache(): Promise<DownloadCacheStats | null>
   /** Opens the host's file dialog for IPAs (none when cancelled, or when the host has no dialog). */
-  chooseIpas(): Promise<readonly ChosenIpa[]>
+  chooseIpas(options?: ChooseIpasOptions): Promise<readonly ChosenIpa[]>
   /** Opens the host's folder dialog for Save signed .ipa instead (nothing when cancelled, or without a dialog). */
   chooseSaveFolder(): Promise<ChosenFolder | undefined>
 }

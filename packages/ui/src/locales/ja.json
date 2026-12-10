@@ -903,6 +903,10 @@
         "how": "このApple IDの別のチームを選んでください。そのチームでインストールをやり直します。",
         "button": "チームを選択…"
       },
+      "chooseAnotherIpa": {
+        "how": "このコンピューターにある差し替え用の.ipaを選んでください。その.ipaでインストールをやり直します。",
+        "button": ".ipaを選択…"
+      },
       "verifyEmail": {
         "how": "AppleのWebサイトでこのApple IDのメールアドレスを確認してください："
       },

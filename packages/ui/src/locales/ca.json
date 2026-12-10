@@ -903,6 +903,10 @@
         "how": "Tria un altre equip d’aquest Apple ID. La instal·lació torna a començar amb ell.",
         "button": "Tria un equip…"
       },
+      "chooseAnotherIpa": {
+        "how": "Tria un fitxer .ipa de reemplaçament en aquest ordinador. La instal·lació torna a començar amb ell.",
+        "button": "Tria un fitxer .ipa…"
+      },
       "verifyEmail": {
         "how": "Verifica l’adreça de correu d’aquest Apple ID al web d’Apple:"
       },

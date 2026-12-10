@@ -272,6 +272,11 @@ describe('installing SideStore', () => {
   it('starts again on the other channel when the app needs a newer iOS', async () => {
     const { user } = await startInstall('unsupported-ios')
     const box = await screen.findByRole('alert')
+    expect(
+      within(box).queryByRole('button', {
+        name: t('recovery.fix.chooseAnotherIpa.button')
+      })
+    ).toBeNull()
     await user.click(
       within(box).getByRole('button', {
         name: t('recovery.fix.chooseAnotherChannel.button', {
