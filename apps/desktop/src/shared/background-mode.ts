@@ -3,8 +3,5 @@
 export const BACKGROUND_MODE_GLOBAL = 'signetBackgroundMode'
 export const BACKGROUND_MODE_GET_CHANNEL = 'signet:background-mode:get'
 export const BACKGROUND_MODE_SET_CHANNEL = 'signet:background-mode:set'
-
-export type BackgroundModeBridge = {
-  isEnabled(): Promise<boolean>
-  setEnabled(enabled: boolean): Promise<void>
-}
+export const LOGIN_AT_LOGIN_GET_CHANNEL = 'signet:login-at-login:get'
+export const LOGIN_AT_LOGIN_SET_CHANNEL = 'signet:login-at-login:set'

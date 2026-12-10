@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# dan} few {# dana} other {# dana}}",
       "background": "Pokreni u pozadini",
       "backgroundBody": "Kada zatvorite prozor, Signet ostaje u traci izbornika ili sistemskoj traci kako bi automatsko osvježavanje moglo nastaviti. Kliknite ikonu da ga ponovno otvorite ili upotrijebite izbornik za potpuno zatvaranje.",
-      "backgroundToggle": "Nastavi rad"
+      "backgroundToggle": "Nastavi rad",
+      "login": "Otvori pri prijavi",
+      "loginBody": "Signet se otvara kada se prijavite na ovaj računar. Ako je pozadinska opcija uključena, pokreće se skriven; inače se otvara normalno.",
+      "loginToggle": "Pokreni pri prijavi",
+      "loginApproval": "macOS treba odobrenje da bi se Signet mogao otvoriti pri prijavi. Dopustite Signet u Postavkama sustava pod Stavke prijave.",
+      "loginUnavailable": "Ova kopija Signeta ne može se otvoriti pri prijavi. Ponovno instalirajte Signet i pokušajte ponovno.",
+      "loginUnavailableMac": "macOS ne može otvoriti ovu kopiju aplikacije Signet pri prijavi. Možda je potrebna potpisana i ovjerena kopija spremljena u Aplikacije."
     },
     "removeDialog": {
       "title": "Ukloniti {name}?",

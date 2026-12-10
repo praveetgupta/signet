@@ -10,8 +10,12 @@ export type ColorSchemeSource = {
   subscribe: (listener: (scheme: ColorScheme) => void) => () => void
 }
 
-/** The desktop host's background-mode preference (closing the window hides it behind the tray/menu-bar icon). */
+export type LoginAtLoginState = 'on' | 'off' | 'approval-needed' | 'unavailable'
+
+/** The desktop host's background behavior (closing hides it behind the tray/menu-bar icon; it may open at login). */
 export type BackgroundModeHost = {
   isEnabled(): Promise<boolean>
   setEnabled(enabled: boolean): Promise<void>
+  loginState?(): Promise<LoginAtLoginState>
+  setLoginEnabled?(enabled: boolean): Promise<LoginAtLoginState>
 }

@@ -294,6 +294,63 @@ describe('the Apps page', () => {
     )
   })
 
+  it('turns open-at-login on through the desktop host and reflects the state it returns', async () => {
+    const backgroundMode = {
+      isEnabled: vi.fn(async () => false),
+      setEnabled: vi.fn(async () => undefined),
+      loginState: vi.fn(async () => 'off' as const),
+      setLoginEnabled: vi.fn(async () => 'on' as const)
+    }
+    const user = await open({
+      system: 'windows',
+      backgroundMode
+    })
+    const toggle = await screen.findByRole('switch', {
+      name: t('apps.auto.loginToggle')
+    })
+
+    expect((toggle as HTMLInputElement).checked).toBe(false)
+    await user.click(toggle)
+
+    expect(backgroundMode.setLoginEnabled).toHaveBeenCalledWith(true)
+    await waitFor(() => expect((toggle as HTMLInputElement).checked).toBe(true))
+  })
+
+  it('explains when macOS still has to approve opening at login', async () => {
+    const backgroundMode = {
+      isEnabled: vi.fn(async () => true),
+      setEnabled: vi.fn(async () => undefined),
+      loginState: vi.fn(async () => 'approval-needed' as const),
+      setLoginEnabled: vi.fn(async () => 'approval-needed' as const)
+    }
+
+    await open({
+      system: 'mac',
+      backgroundMode
+    })
+
+    expect(await screen.findByText(t('apps.auto.loginApproval'))).toBeDefined()
+  })
+
+  it('uses macOS signing guidance when opening at login is unavailable there', async () => {
+    const backgroundMode = {
+      isEnabled: vi.fn(async () => true),
+      setEnabled: vi.fn(async () => undefined),
+      loginState: vi.fn(async () => 'unavailable' as const),
+      setLoginEnabled: vi.fn(async () => 'unavailable' as const)
+    }
+
+    await open({
+      system: 'mac',
+      backgroundMode
+    })
+
+    expect(
+      await screen.findByText(t('apps.auto.loginUnavailableMac'))
+    ).toBeDefined()
+    expect(screen.queryByText(t('apps.auto.loginUnavailable'))).toBeNull()
+  })
+
   it('does not offer close-to-background mode on Linux or in a plain browser', async () => {
     await open()
 

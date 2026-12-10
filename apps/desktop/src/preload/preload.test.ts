@@ -4,10 +4,13 @@ import { forwardPorts } from '@desktop/preload/forward-port.ts'
 import {
   BACKGROUND_MODE_GET_CHANNEL,
   BACKGROUND_MODE_GLOBAL,
-  BACKGROUND_MODE_SET_CHANNEL
+  BACKGROUND_MODE_SET_CHANNEL,
+  LOGIN_AT_LOGIN_GET_CHANNEL,
+  LOGIN_AT_LOGIN_SET_CHANNEL
 } from '@desktop/shared/background-mode.ts'
 import { FILE_REFERENCES_GLOBAL } from '@desktop/shared/file-references.ts'
 import { RPC_PORT_CHANNEL } from '@desktop/shared/rpc-channel.ts'
+import type { LoginAtLoginState } from '@desktop/shared/types.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
 
 const electron = vi.hoisted(() => ({
@@ -16,6 +19,8 @@ const electron = vi.hoisted(() => ({
     invoke: vi.fn(async (channel: string) => {
       if (channel === 'signet:background-mode:get') return true
       if (channel === 'signet:background-mode:set') return undefined
+      if (channel === 'signet:login-at-login:get') return 'approval-needed'
+      if (channel === 'signet:login-at-login:set') return 'on'
 
       return 'file-game'
     })
@@ -86,10 +91,17 @@ describe('the preload', () => {
       {
         isEnabled(): Promise<boolean>
         setEnabled(enabled: boolean): Promise<void>
+        loginState(): Promise<LoginAtLoginState>
+        setLoginEnabled(enabled: boolean): Promise<LoginAtLoginState>
       }
     ]
     expect(backgroundKey).toBe(BACKGROUND_MODE_GLOBAL)
-    expect(Object.keys(backgroundApi)).toEqual(['isEnabled', 'setEnabled'])
+    expect(Object.keys(backgroundApi)).toEqual([
+      'isEnabled',
+      'setEnabled',
+      'loginState',
+      'setLoginEnabled'
+    ])
     await expect(backgroundApi.isEnabled()).resolves.toBe(true)
     expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
       BACKGROUND_MODE_GET_CHANNEL
@@ -98,6 +110,15 @@ describe('the preload', () => {
     expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
       BACKGROUND_MODE_SET_CHANNEL,
       false
+    )
+    await expect(backgroundApi.loginState()).resolves.toBe('approval-needed')
+    expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
+      LOGIN_AT_LOGIN_GET_CHANNEL
+    )
+    await expect(backgroundApi.setLoginEnabled(true)).resolves.toBe('on')
+    expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
+      LOGIN_AT_LOGIN_SET_CHANNEL,
+      true
     )
   })
   it('does not register a dropped file that is not an .ipa', async () => {

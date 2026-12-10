@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# gün kaldığında} other {# gün kaldığında}}",
       "background": "Arka planda çalıştır",
       "backgroundBody": "Pencereyi kapattığınızda Signet menü çubuğunda veya sistem tepsisinde kalır, böylece otomatik yenileme devam edebilir. Yeniden açmak için simgesine tıklayın veya tamamen çıkmak için menüsünü kullanın.",
-      "backgroundToggle": "Çalışmaya devam et"
+      "backgroundToggle": "Çalışmaya devam et",
+      "login": "Girişte aç",
+      "loginBody": "Bu bilgisayarda oturum açtığınızda Signet açılır. Arka plan seçeneği açıksa gizli başlar; aksi hâlde normal şekilde açılır.",
+      "loginToggle": "Girişte başlat",
+      "loginApproval": "Signet’in girişte açılabilmesi için macOS onayı gerekir. Sistem Ayarları’nda Oturum Açma Öğeleri altında Signet’e izin verin.",
+      "loginUnavailable": "Signet’in bu kopyası girişte açılamıyor. Signet’i yeniden yükleyip tekrar deneyin.",
+      "loginUnavailableMac": "macOS, Signet’in bu kopyasını girişte açamıyor. Uygulamalar klasöründe tutulan imzalı ve noter onaylı bir kopya gerekebilir."
     },
     "removeDialog": {
       "title": "{name} kaldırılsın mı?",

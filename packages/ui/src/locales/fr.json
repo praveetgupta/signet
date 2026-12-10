@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# jour restant} other {# jours restants}}",
       "background": "Exécuter en arrière-plan",
       "backgroundBody": "Quand vous fermez la fenêtre, Signet reste dans la barre des menus ou dans la zone de notification pour que l’actualisation automatique continue. Cliquez sur son icône pour le rouvrir ou utilisez son menu pour le quitter complètement.",
-      "backgroundToggle": "Continuer l’exécution"
+      "backgroundToggle": "Continuer l’exécution",
+      "login": "Ouvrir à la connexion",
+      "loginBody": "Signet s’ouvre lorsque vous vous connectez à cet ordinateur. Si l’option d’arrière-plan est activée, il démarre masqué ; sinon, il s’ouvre normalement.",
+      "loginToggle": "Démarrer à la connexion",
+      "loginApproval": "macOS a besoin d’une autorisation pour que Signet puisse s’ouvrir à la connexion. Autorisez Signet dans Réglages Système, sous Éléments de connexion.",
+      "loginUnavailable": "Cette copie de Signet ne peut pas s’ouvrir à la connexion. Réinstallez Signet, puis réessayez.",
+      "loginUnavailableMac": "macOS ne peut pas ouvrir cette copie de Signet à la connexion. Une copie signée et notariée, conservée dans Applications, peut être nécessaire."
     },
     "removeDialog": {
       "title": "Supprimer {name} ?",

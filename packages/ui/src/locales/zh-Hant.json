@@ -1292,7 +1292,13 @@
       "days": "{count, plural, other {剩 # 天}}",
       "background": "在背景執行",
       "backgroundBody": "關閉視窗後，Signet 會留在選單列或系統匣中，讓自動更新繼續進行。按一下圖示即可再次開啟，或從選單完全結束。",
-      "backgroundToggle": "繼續執行"
+      "backgroundToggle": "繼續執行",
+      "login": "登入時打開",
+      "loginBody": "當你登入這部電腦時，Signet 會打開。如果背景選項已開啟，它會隱藏啟動；否則會正常打開。",
+      "loginToggle": "登入時啟動",
+      "loginApproval": "macOS 需要批准後，Signet 才能在登入時打開。請在系統設定的「登入項目」中允許 Signet。",
+      "loginUnavailable": "此 Signet 副本無法在登入時打開。請重新安裝 Signet，然後再試一次。",
+      "loginUnavailableMac": "macOS 無法在登入時打開此 Signet 副本。可能需要使用保存在「應用程式」中的已簽署且已公證副本。"
     },
     "removeDialog": {
       "title": "要移除 {name} 嗎？",

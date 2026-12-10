@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# den} few {# dny} other {# dní}}",
       "background": "Spustit na pozadí",
       "backgroundBody": "Když zavřete okno, Signet zůstane v řádku nabídek nebo v systémové liště, aby automatická aktualizace mohla pokračovat. Kliknutím na ikonu jej znovu otevřete nebo jej pomocí nabídky zcela ukončete.",
-      "backgroundToggle": "Ponechat spuštěné"
+      "backgroundToggle": "Ponechat spuštěné",
+      "login": "Otevřít při přihlášení",
+      "loginBody": "Signet se otevře při vašem přihlášení k tomuto počítači. Je-li zapnutá možnost na pozadí, spustí se skrytě; jinak se otevře normálně.",
+      "loginToggle": "Spustit při přihlášení",
+      "loginApproval": "macOS potřebuje schválení, aby se Signet mohl otevírat při přihlášení. Povolte Signet v Nastavení systému v části Položky přihlášení.",
+      "loginUnavailable": "Tuto kopii Signetu nelze otevřít při přihlášení. Přeinstalujte Signet a zkuste to znovu.",
+      "loginUnavailableMac": "macOS nemůže tuto kopii Signetu otevřít při přihlášení. Může být nutné použít podepsanou a notarizovanou kopii uloženou v Aplikacích."
     },
     "removeDialog": {
       "title": "Odebrat {name}?",

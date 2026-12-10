@@ -39,6 +39,10 @@ import { serveBackgroundMode } from '@desktop/main/background/serve.ts'
 import { createBackgroundPreferenceStore } from '@desktop/main/background/store.ts'
 import { createDesktopEngine } from '@desktop/main/engine.ts'
 import { createMainLogging, type MainLogging } from '@desktop/main/logger.ts'
+import {
+  createLoginItemsController,
+  shouldLaunchHidden
+} from '@desktop/main/login-items/controller.ts'
 import { createIpaChooser } from '@desktop/main/rpc/choose-ipas.ts'
 import { createSaveFolderChooser } from '@desktop/main/rpc/choose-save-folder.ts'
 import { createIpaFileRegistry } from '@desktop/main/rpc/ipa-file-registry.ts'
@@ -197,9 +201,10 @@ let reopenWindow: (() => void) | undefined
 const openWindow = (
   logger: Logger,
   connect: (contents: WebContents) => void,
-  shouldHideOnClose: () => boolean = () => false
+  shouldHideOnClose: () => boolean = () => false,
+  startHidden = false
 ): void => {
-  createMainWindow(logger, connect, { shouldHideOnClose }).catch(
+  createMainWindow(logger, connect, { shouldHideOnClose, startHidden }).catch(
     (error: unknown) => logger.error('could not open the window', { error })
   )
 }
@@ -246,7 +251,21 @@ const start = (logging: MainLogging): void => {
           isInstallingUpdate: updates.current().phase === 'installing',
           backgroundMode: background?.shouldHideOnClose() ?? false
         })
-      const open = () => openWindow(logger, connect, shouldHideOnClose)
+      const open = (startHidden = false) =>
+        openWindow(logger, connect, shouldHideOnClose, startHidden)
+      // A hidden login launch cannot leave a failed update behind an invisible blocking screen: downloading and
+      // installing need no user, but recovery does.
+      updates.subscribe((state) => {
+        if (state.phase !== 'failed') return
+        const window = BrowserWindow.getAllWindows()[0]
+        if (!window) {
+          open()
+          return
+        }
+        if (window.isMinimized()) window.restore()
+        window.show()
+        window.focus()
+      })
       const packagedResource = (name: string) =>
         app.isPackaged
           ? join(process.resourcesPath, name)
@@ -265,8 +284,14 @@ const start = (logging: MainLogging): void => {
         nativeImage,
         logger
       })
-      serveBackgroundMode(ipcMain, background)
-      reopenWindow = open
+      const loginItems = createLoginItemsController({
+        platform: process.platform,
+        app,
+        executablePath: process.execPath,
+        logger
+      })
+      serveBackgroundMode(ipcMain, background, loginItems)
+      reopenWindow = () => open()
       app.on('activate', () => {
         if (isQuitting) return
         const window = BrowserWindow.getAllWindows()[0]
@@ -278,7 +303,24 @@ const start = (logging: MainLogging): void => {
         window.show()
         window.focus()
       })
-      open()
+      let wasOpenedAtLogin = false
+      if (process.platform === 'darwin') {
+        try {
+          wasOpenedAtLogin = app.getLoginItemSettings().wasOpenedAtLogin
+        } catch (error) {
+          logger.warn('could not read whether Signet opened at login', {
+            error
+          })
+        }
+      }
+      open(
+        shouldLaunchHidden({
+          platform: process.platform,
+          argv: process.argv,
+          wasOpenedAtLogin,
+          backgroundReady: background.shouldHideOnClose()
+        })
+      )
     })
     .catch((error: unknown) => logger.error('could not start', { error }))
 }

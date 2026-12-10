@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
       "background": "Uruchom w tle",
       "backgroundBody": "Po zamknięciu okna Signet pozostaje w pasku menu lub w zasobniku systemowym, dzięki czemu automatyczne odświeżanie może trwać. Kliknij ikonę, aby otworzyć je ponownie, albo użyj menu, aby zamknąć je całkowicie.",
-      "backgroundToggle": "Utrzymuj uruchomione"
+      "backgroundToggle": "Utrzymuj uruchomione",
+      "login": "Otwieraj przy logowaniu",
+      "loginBody": "Signet otwiera się po zalogowaniu na tym komputerze. Jeśli opcja działania w tle jest włączona, uruchamia się ukryty; w przeciwnym razie otwiera się normalnie.",
+      "loginToggle": "Uruchamiaj przy logowaniu",
+      "loginApproval": "macOS wymaga zatwierdzenia, zanim Signet będzie mógł otwierać się przy logowaniu. Zezwól na Signet w Ustawieniach systemowych w sekcji Elementy logowania.",
+      "loginUnavailable": "Ta kopia Signet nie może otwierać się przy logowaniu. Zainstaluj Signet ponownie i spróbuj jeszcze raz.",
+      "loginUnavailableMac": "macOS nie może otworzyć tej kopii Signet przy logowaniu. Może być wymagana podpisana i notarialnie poświadczona kopia przechowywana w Aplikacjach."
     },
     "removeDialog": {
       "title": "Usunąć {name}?",

@@ -1292,7 +1292,13 @@
       "days": "{count, plural, other {còn # ngày}}",
       "background": "Chạy trong nền",
       "backgroundBody": "Khi bạn đóng cửa sổ, Signet vẫn nằm trong thanh menu hoặc khay hệ thống để tính năng tự động làm mới có thể tiếp tục. Nhấp vào biểu tượng để mở lại hoặc dùng menu của nó để thoát hoàn toàn.",
-      "backgroundToggle": "Tiếp tục chạy"
+      "backgroundToggle": "Tiếp tục chạy",
+      "login": "Mở khi đăng nhập",
+      "loginBody": "Signet mở khi bạn đăng nhập vào máy tính này. Nếu tùy chọn nền đang bật, ứng dụng khởi động ẩn; nếu không, ứng dụng mở bình thường.",
+      "loginToggle": "Khởi động khi đăng nhập",
+      "loginApproval": "macOS cần được phê duyệt trước khi Signet có thể mở khi đăng nhập. Hãy cho phép Signet trong Cài đặt Hệ thống ở mục Mục đăng nhập.",
+      "loginUnavailable": "Bản Signet này không thể mở khi đăng nhập. Hãy cài đặt lại Signet rồi thử lại.",
+      "loginUnavailableMac": "macOS không thể mở bản sao Signet này khi đăng nhập. Có thể cần một bản sao đã ký và được chứng thực, được giữ trong Applications."
     },
     "removeDialog": {
       "title": "Gỡ {name}?",

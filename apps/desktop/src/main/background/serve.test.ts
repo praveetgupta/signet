@@ -3,13 +3,19 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { serveBackgroundMode } from '@desktop/main/background/serve.ts'
 import type { BackgroundController } from '@desktop/main/background/types.ts'
+import type {
+  LoginAtLoginState,
+  LoginItemsController
+} from '@desktop/main/login-items/types.ts'
 import {
   BACKGROUND_MODE_GET_CHANNEL,
-  BACKGROUND_MODE_SET_CHANNEL
+  BACKGROUND_MODE_SET_CHANNEL,
+  LOGIN_AT_LOGIN_GET_CHANNEL,
+  LOGIN_AT_LOGIN_SET_CHANNEL
 } from '@desktop/shared/background-mode.ts'
 
 describe('the background-mode IPC service', () => {
-  it('answers only the boolean state and coerces every non-boolean enable request to off', () => {
+  it('answers only booleans and the login-item state union', () => {
     const handlers = new Map<
       string,
       (event: unknown, value?: unknown) => unknown
@@ -28,17 +34,30 @@ describe('the background-mode IPC service', () => {
       shouldHideOnClose: vi.fn(() => false),
       destroy: vi.fn()
     }
+    const loginItems: LoginItemsController = {
+      state: vi.fn((): LoginAtLoginState => 'approval-needed'),
+      setEnabled: vi.fn((): LoginAtLoginState => 'on')
+    }
 
-    serveBackgroundMode(ipc, background)
+    serveBackgroundMode(ipc, background, loginItems)
 
     expect([...handlers.keys()]).toEqual([
       BACKGROUND_MODE_GET_CHANNEL,
-      BACKGROUND_MODE_SET_CHANNEL
+      BACKGROUND_MODE_SET_CHANNEL,
+      LOGIN_AT_LOGIN_GET_CHANNEL,
+      LOGIN_AT_LOGIN_SET_CHANNEL
     ])
     expect(handlers.get(BACKGROUND_MODE_GET_CHANNEL)?.({})).toBe(true)
     handlers.get(BACKGROUND_MODE_SET_CHANNEL)?.({}, true)
     expect(background.setEnabled).toHaveBeenLastCalledWith(true)
     handlers.get(BACKGROUND_MODE_SET_CHANNEL)?.({}, 'true')
     expect(background.setEnabled).toHaveBeenLastCalledWith(false)
+    expect(handlers.get(LOGIN_AT_LOGIN_GET_CHANNEL)?.({})).toBe(
+      'approval-needed'
+    )
+    expect(handlers.get(LOGIN_AT_LOGIN_SET_CHANNEL)?.({}, true)).toBe('on')
+    expect(loginItems.setEnabled).toHaveBeenLastCalledWith(true)
+    handlers.get(LOGIN_AT_LOGIN_SET_CHANNEL)?.({}, 'true')
+    expect(loginItems.setEnabled).toHaveBeenLastCalledWith(false)
   })
 })

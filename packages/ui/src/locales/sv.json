@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# dag kvar} other {# dagar kvar}}",
       "background": "Kör i bakgrunden",
       "backgroundBody": "När du stänger fönstret finns Signet kvar i menyraden eller systemfältet så att automatisk förnyelse kan fortsätta. Klicka på ikonen för att öppna det igen eller använd menyn för att avsluta det helt.",
-      "backgroundToggle": "Fortsätt köra"
+      "backgroundToggle": "Fortsätt köra",
+      "login": "Öppna vid inloggning",
+      "loginBody": "Signet öppnas när du loggar in på den här datorn. Om bakgrundsalternativet är på startar det dolt; annars öppnas det som vanligt.",
+      "loginToggle": "Starta vid inloggning",
+      "loginApproval": "macOS behöver godkännande innan Signet kan öppnas vid inloggning. Tillåt Signet i Systeminställningar under Inloggningsobjekt.",
+      "loginUnavailable": "Den här kopian av Signet kan inte öppnas vid inloggning. Installera om Signet och försök igen.",
+      "loginUnavailableMac": "macOS kan inte öppna den här kopian av Signet vid inloggning. En signerad och notariserad kopia som ligger i Program kan behövas."
     },
     "removeDialog": {
       "title": "Ta bort {name}?",

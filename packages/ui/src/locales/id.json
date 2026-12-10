@@ -1292,7 +1292,13 @@
       "days": "{count, plural, other {# hari}}",
       "background": "Jalankan di latar belakang",
       "backgroundBody": "Saat Anda menutup jendela, Signet tetap berada di bar menu atau baki sistem agar refresh otomatis dapat berlanjut. Klik ikonnya untuk membukanya lagi, atau gunakan menunya untuk keluar sepenuhnya.",
-      "backgroundToggle": "Terus berjalan"
+      "backgroundToggle": "Terus berjalan",
+      "login": "Buka saat masuk",
+      "loginBody": "Signet terbuka saat Anda masuk ke komputer ini. Jika opsi latar belakang aktif, aplikasi mulai tersembunyi; jika tidak, aplikasi terbuka seperti biasa.",
+      "loginToggle": "Mulai saat masuk",
+      "loginApproval": "macOS memerlukan persetujuan agar Signet dapat terbuka saat masuk. Izinkan Signet di Pengaturan Sistem pada bagian Item Masuk.",
+      "loginUnavailable": "Salinan Signet ini tidak dapat terbuka saat masuk. Pasang ulang Signet, lalu coba lagi.",
+      "loginUnavailableMac": "macOS tidak dapat membuka salinan Signet ini saat masuk. Salinan yang ditandatangani, dinotarisasi, dan disimpan di Applications mungkin diperlukan."
     },
     "removeDialog": {
       "title": "Hapus {name}?",

@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# verbleibendem Tag} other {# verbleibenden Tagen}}",
       "background": "Im Hintergrund ausführen",
       "backgroundBody": "Wenn du das Fenster schließt, bleibt Signet in der Menüleiste oder im Systeminfobereich, damit die automatische Erneuerung weiterlaufen kann. Klicke auf das Symbol, um es wieder zu öffnen, oder beende es über das Menü vollständig.",
-      "backgroundToggle": "Weiter ausführen"
+      "backgroundToggle": "Weiter ausführen",
+      "login": "Beim Anmelden öffnen",
+      "loginBody": "Signet wird geöffnet, wenn du dich an diesem Computer anmeldest. Wenn die Hintergrundoption aktiv ist, startet es ausgeblendet; sonst öffnet es normal.",
+      "loginToggle": "Beim Anmelden starten",
+      "loginApproval": "macOS benötigt eine Genehmigung, damit Signet beim Anmelden geöffnet werden kann. Erlaube Signet in den Systemeinstellungen unter „Anmeldeobjekte“.",
+      "loginUnavailable": "Diese Kopie von Signet kann nicht beim Anmelden geöffnet werden. Installiere Signet neu und versuche es erneut.",
+      "loginUnavailableMac": "macOS kann diese Kopie von Signet nicht beim Anmelden öffnen. Möglicherweise ist eine signierte, notarisierte Kopie erforderlich, die im Programme-Ordner liegt."
     },
     "removeDialog": {
       "title": "{name} entfernen?",

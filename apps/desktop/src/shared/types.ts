@@ -1,0 +1,10 @@
+/** The operating-system login item as the page may know it; approval is a macOS state. */
+export type LoginAtLoginState = 'on' | 'off' | 'approval-needed' | 'unavailable'
+
+/** The narrow background-mode bridge available to the page. */
+export type BackgroundModeBridge = {
+  isEnabled(): Promise<boolean>
+  setEnabled(enabled: boolean): Promise<void>
+  loginState(): Promise<LoginAtLoginState>
+  setLoginEnabled(enabled: boolean): Promise<LoginAtLoginState>
+}

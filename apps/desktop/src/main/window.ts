@@ -60,7 +60,7 @@ const loadRenderer = (window: BrowserWindow, logger: Logger): Promise<void> => {
 export const createMainWindow = async (
   logger: Logger,
   connect: (contents: WebContents) => void,
-  options: { shouldHideOnClose?: () => boolean } = {}
+  options: { shouldHideOnClose?: () => boolean; startHidden?: boolean } = {}
 ): Promise<BrowserWindow> => {
   const initialSize = initialWindowSize()
   const window = new BrowserWindow({
@@ -83,7 +83,9 @@ export const createMainWindow = async (
     event.preventDefault()
     window.hide()
   })
-  window.once('ready-to-show', () => window.show())
+  window.once('ready-to-show', () => {
+    if (!options.startHidden) window.show()
+  })
   window.webContents.on('render-process-gone', (_event, details) => {
     logger.error('the renderer process is gone', {
       reason: details.reason,

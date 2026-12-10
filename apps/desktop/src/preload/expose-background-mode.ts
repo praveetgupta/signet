@@ -1,12 +1,25 @@
-// Exposes only the background-mode preference, as two boolean methods. The page receives neither ipcRenderer nor the
-// preference file's location.
+// Exposes only background behavior preferences, as boolean methods plus the login item's small state union. The page
+// receives neither ipcRenderer nor the settings' locations.
 import type { BackgroundModeBridgeDeps } from '@desktop/preload/types.ts'
 import {
   BACKGROUND_MODE_GET_CHANNEL,
   BACKGROUND_MODE_GLOBAL,
   BACKGROUND_MODE_SET_CHANNEL,
-  type BackgroundModeBridge
+  LOGIN_AT_LOGIN_GET_CHANNEL,
+  LOGIN_AT_LOGIN_SET_CHANNEL
 } from '@desktop/shared/background-mode.ts'
+import type {
+  BackgroundModeBridge,
+  LoginAtLoginState
+} from '@desktop/shared/types.ts'
+
+const asLoginState = (value: unknown): LoginAtLoginState =>
+  value === 'on' ||
+  value === 'off' ||
+  value === 'approval-needed' ||
+  value === 'unavailable'
+    ? value
+    : 'unavailable'
 
 export const exposeBackgroundMode = ({
   contextBridge,
@@ -18,7 +31,13 @@ export const exposeBackgroundMode = ({
     setEnabled: (enabled) =>
       ipcRenderer
         .invoke(BACKGROUND_MODE_SET_CHANNEL, enabled === true)
-        .then(() => undefined)
+        .then(() => undefined),
+    loginState: async () =>
+      asLoginState(await ipcRenderer.invoke(LOGIN_AT_LOGIN_GET_CHANNEL)),
+    setLoginEnabled: async (enabled) =>
+      asLoginState(
+        await ipcRenderer.invoke(LOGIN_AT_LOGIN_SET_CHANNEL, enabled === true)
+      )
   }
 
   contextBridge.exposeInMainWorld(BACKGROUND_MODE_GLOBAL, backgroundMode)

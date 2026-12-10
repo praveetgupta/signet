@@ -12,14 +12,12 @@ import {
   receiveEnginePort,
   receivePort
 } from '@desktop/renderer/engine-port.ts'
-import {
-  BACKGROUND_MODE_GLOBAL,
-  type BackgroundModeBridge
-} from '@desktop/shared/background-mode.ts'
+import { BACKGROUND_MODE_GLOBAL } from '@desktop/shared/background-mode.ts'
 import {
   FILE_REFERENCES_GLOBAL,
   type FileReferences
 } from '@desktop/shared/file-references.ts'
+import type { BackgroundModeBridge } from '@desktop/shared/types.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
 import type { LogLevel } from '@signet/kernel'
 import { createEngineClient, createUpdateClient } from '@signet/rpc'

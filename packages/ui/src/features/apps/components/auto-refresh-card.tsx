@@ -4,16 +4,23 @@ import { useTranslation } from 'react-i18next'
 
 import { useAutoRefreshSettings } from '@ui/hooks/use-auto-refresh-settings.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
+import type { LoginAtLoginState } from '@ui/services/system/types.ts'
 import { AUTO_REFRESH_DAYS } from '@ui/state/auto-refresh/constants.ts'
 
-/** Refresh apps automatically (on by default), how many days before they expire, and desktop background mode. */
+/** Refresh apps automatically (on by default), how many days before they expire, and desktop background behavior. */
 export const AutoRefreshCard = () => {
   const { t } = useTranslation()
   const { settings, set } = useAutoRefreshSettings()
   const { backgroundMode, system, logger } = useUiServices()
   const canRunInBackground = backgroundMode !== undefined && system !== 'linux'
+  const canOpenAtLogin =
+    canRunInBackground &&
+    backgroundMode?.loginState !== undefined &&
+    backgroundMode.setLoginEnabled !== undefined
   const [isBackgroundOn, setIsBackgroundOn] = useState<boolean>()
   const [isSavingBackground, setIsSavingBackground] = useState(false)
+  const [loginState, setLoginState] = useState<LoginAtLoginState>()
+  const [isSavingLogin, setIsSavingLogin] = useState(false)
   const onToggle = (isOn: boolean) => set({ isOn })
   const onDays = (key: Key | null) => set({ daysBefore: Number(key) })
 
@@ -35,6 +42,24 @@ export const AutoRefreshCard = () => {
     }
   }, [backgroundMode, canRunInBackground, logger])
 
+  useEffect(() => {
+    if (!canOpenAtLogin || !backgroundMode?.loginState) return
+    let active = true
+    backgroundMode
+      .loginState()
+      .then((state) => {
+        if (active) setLoginState(state)
+      })
+      .catch((error: unknown) => {
+        if (active) setLoginState('unavailable')
+        logger.warn('could not read the login-item state', { error })
+      })
+
+    return () => {
+      active = false
+    }
+  }, [backgroundMode, canOpenAtLogin, logger])
+
   const onBackgroundToggle = (isOn: boolean) => {
     if (!backgroundMode) return
     const previous = isBackgroundOn === true
@@ -47,6 +72,21 @@ export const AutoRefreshCard = () => {
         logger.warn('could not save the background-mode preference', { error })
       })
       .finally(() => setIsSavingBackground(false))
+  }
+
+  const onLoginToggle = (isOn: boolean) => {
+    if (!backgroundMode?.setLoginEnabled) return
+    const previous = loginState ?? 'off'
+    setLoginState(isOn ? 'on' : 'off')
+    setIsSavingLogin(true)
+    backgroundMode
+      .setLoginEnabled(isOn)
+      .then(setLoginState)
+      .catch((error: unknown) => {
+        setLoginState(previous)
+        logger.warn('could not save the login-item preference', { error })
+      })
+      .finally(() => setIsSavingLogin(false))
   }
 
   return (
@@ -115,6 +155,43 @@ export const AutoRefreshCard = () => {
               <Label className="text-sm">
                 {t('apps.auto.backgroundToggle')}
               </Label>
+            </Switch.Content>
+          </Switch>
+        </div>
+      ) : null}
+      {canOpenAtLogin ? (
+        <div className="flex flex-wrap items-start justify-between gap-3 border-t border-border pt-3">
+          <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
+            <h3 className="text-sm font-medium">{t('apps.auto.login')}</h3>
+            <p className="text-muted text-sm">{t('apps.auto.loginBody')}</p>
+            {loginState === 'approval-needed' ? (
+              <p className="text-warning-soft-foreground text-xs" role="status">
+                {t('apps.auto.loginApproval')}
+              </p>
+            ) : null}
+            {loginState === 'unavailable' ? (
+              <p className="text-warning-soft-foreground text-xs" role="status">
+                {system === 'mac'
+                  ? t('apps.auto.loginUnavailableMac')
+                  : t('apps.auto.loginUnavailable')}
+              </p>
+            ) : null}
+          </div>
+          <Switch
+            size="sm"
+            isSelected={loginState === 'on'}
+            isDisabled={
+              loginState === undefined ||
+              loginState === 'unavailable' ||
+              isSavingLogin
+            }
+            onChange={onLoginToggle}
+          >
+            <Switch.Content>
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+              <Label className="text-sm">{t('apps.auto.loginToggle')}</Label>
             </Switch.Content>
           </Switch>
         </div>

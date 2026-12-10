@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# dia restant} other {# dies restants}}",
       "background": "Executa en segon pla",
       "backgroundBody": "Quan tanques la finestra, Signet roman a la barra de menús o a la safata del sistema perquè l’actualització automàtica continuï. Fes clic a la icona per tornar-lo a obrir o utilitza el menú per sortir-ne del tot.",
-      "backgroundToggle": "Mantén-lo en execució"
+      "backgroundToggle": "Mantén-lo en execució",
+      "login": "Obre en iniciar la sessió",
+      "loginBody": "El Signet s’obre quan inicieu la sessió en aquest ordinador. Si l’opció de segon pla està activada, s’inicia amagat; si no, s’obre normalment.",
+      "loginToggle": "Inicia en iniciar la sessió",
+      "loginApproval": "macOS necessita aprovació abans que el Signet es pugui obrir en iniciar la sessió. Permeteu el Signet a Configuració del Sistema, dins d’Ítems d’inici de sessió.",
+      "loginUnavailable": "Aquesta còpia del Signet no es pot obrir en iniciar la sessió. Reinstal·leu el Signet i torneu-ho a provar.",
+      "loginUnavailableMac": "macOS no pot obrir aquesta còpia del Signet en iniciar la sessió. Pot ser necessari usar una còpia signada i notaritzada, desada a Aplicacions."
     },
     "removeDialog": {
       "title": "Vols eliminar {name}?",

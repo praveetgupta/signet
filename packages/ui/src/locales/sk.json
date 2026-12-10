@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# deň} few {# dni} other {# dní}}",
       "background": "Spustiť na pozadí",
       "backgroundBody": "Keď zavriete okno, Signet zostane v riadku ponúk alebo v systémovej lište, aby automatické obnovovanie mohlo pokračovať. Kliknutím na ikonu ho znova otvoríte alebo ho v ponuke úplne ukončíte.",
-      "backgroundToggle": "Ponechať spustené"
+      "backgroundToggle": "Ponechať spustené",
+      "login": "Otvoriť pri prihlásení",
+      "loginBody": "Signet sa otvorí, keď sa prihlásite do tohto počítača. Ak je zapnutá možnost na pozadí, spustí sa skrytý; inak sa otvorí normálne.",
+      "loginToggle": "Spustiť pri prihlásení",
+      "loginApproval": "macOS potrebuje schválenie, aby sa Signet mohol otvárať pri prihlásení. Povoľte Signet v Nastaveniach systému v časti Položky prihlásenia.",
+      "loginUnavailable": "Táto kópia Signetu sa nemôže otvoriť pri prihlásení. Preinštalujte Signet a skúste to znova.",
+      "loginUnavailableMac": "macOS nemôže otvoriť túto kópiu Signetu pri prihlásení. Môže byť potrebná podpísaná a notarizovaná kópia uložená v Aplikáciách."
     },
     "removeDialog": {
       "title": "Odstrániť {name}?",

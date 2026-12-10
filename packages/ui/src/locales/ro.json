@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
       "background": "Rulează în fundal",
       "backgroundBody": "Când închizi fereastra, Signet rămâne în bara de meniu sau în zona de notificare, astfel încât reînnoirea automată să poată continua. Apasă pictograma pentru a-l deschide din nou sau folosește meniul pentru a-l închide complet.",
-      "backgroundToggle": "Menține rularea"
+      "backgroundToggle": "Menține rularea",
+      "login": "Deschide la autentificare",
+      "loginBody": "Signet se deschide când te autentifici pe acest computer. Dacă opțiunea de fundal este activată, pornește ascuns; altfel se deschide normal.",
+      "loginToggle": "Pornește la autentificare",
+      "loginApproval": "macOS are nevoie de aprobare pentru ca Signet să se poată deschide la autentificare. Permite Signet în Configurări de sistem sub Elemente de autentificare.",
+      "loginUnavailable": "Această copie Signet nu se poate deschide la autentificare. Reinstalează Signet și încearcă din nou.",
+      "loginUnavailableMac": "macOS nu poate deschide această copie Signet la autentificare. Poate fi necesară o copie semnată și notarizată, păstrată în Aplicații."
     },
     "removeDialog": {
       "title": "Elimini {name}?",

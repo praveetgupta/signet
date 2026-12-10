@@ -1292,7 +1292,13 @@
       "days": "{count, plural, one {# päivä} other {# päivää}}",
       "background": "Suorita taustalla",
       "backgroundBody": "Kun suljet ikkunan, Signet pysyy valikkorivillä tai ilmaisinalueella, jotta automaattinen uusiminen voi jatkua. Avaa se uudelleen klikkaamalla kuvaketta tai lopeta se kokonaan valikosta.",
-      "backgroundToggle": "Pidä käynnissä"
+      "backgroundToggle": "Pidä käynnissä",
+      "login": "Avaa kirjautumisen yhteydessä",
+      "loginBody": "Signet avautuu, kun kirjaudut tälle tietokoneelle. Jos tausta-asetus on päällä, se käynnistyy piilossa; muuten se avautuu normaalisti.",
+      "loginToggle": "Käynnistä kirjautumisen yhteydessä",
+      "loginApproval": "macOS tarvitsee hyväksynnän, ennen kuin Signet voi avautua kirjautumisen yhteydessä. Salli Signet Järjestelmäasetuksissa kohdassa Kirjautumiskohteet.",
+      "loginUnavailable": "Tätä Signet-kopiota ei voi avata kirjautumisen yhteydessä. Asenna Signet uudelleen ja yritä uudelleen.",
+      "loginUnavailableMac": "macOS ei voi avata tätä Signet-kopiota kirjautumisen yhteydessä. Saatetaan vaatia allekirjoitettu ja notaroitu kopio, joka säilytetään Ohjelmat-kansiossa."
     },
     "removeDialog": {
       "title": "Poistetaanko {name}?",

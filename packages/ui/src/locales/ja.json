@@ -1292,7 +1292,13 @@
       "days": "{count, plural, other {残り#日}}",
       "background": "バックグラウンドで実行",
       "backgroundBody": "ウインドウを閉じても、Signet はメニューバーまたはシステムトレイに残り、自動更新を続けられます。アイコンをクリックすると再び開き、メニューから完全に終了できます。",
-      "backgroundToggle": "実行を継続"
+      "backgroundToggle": "実行を継続",
+      "login": "ログイン時に開く",
+      "loginBody": "このコンピュータにログインするとSignetが開きます。バックグラウンドオプションがオンの場合は非表示で起動し、オフの場合は通常どおり開きます。",
+      "loginToggle": "ログイン時に起動",
+      "loginApproval": "Signetをログイン時に開くには、macOSの承認が必要です。システム設定のログイン項目でSignetを許可してください。",
+      "loginUnavailable": "このSignetはログイン時に開けません。Signetを再インストールしてからもう一度お試しください。",
+      "loginUnavailableMac": "macOSはログイン時にこのSignetのコピーを開けません。アプリケーションフォルダに置かれた署名・公証済みのコピーが必要な場合があります。"
     },
     "removeDialog": {
       "title": "{name}を削除しますか？",
