@@ -237,7 +237,8 @@ export const createFakeEngine = ({
   const deviceStates = createFakeDeviceStates(scenario)
   const { refreshed, updated, reinstalled, ...installed } = createFakeInstalled(
     scenario,
-    world.appleAnswer
+    world.appleAnswer,
+    (accountId) => world.signedIn.delete(accountId)
   )
   const sideStore = createFakeSideStore(world, () =>
     installed.installedApps({ udid: '', teamIds: ['any'] })

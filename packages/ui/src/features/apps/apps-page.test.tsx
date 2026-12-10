@@ -281,6 +281,85 @@ describe('the Apps page', () => {
     await waitFor(() => expect(reveal).toHaveBeenCalled(), { timeout: 3000 })
   })
 
+  it('lets automatic refresh ask visibly when the Apple session expired', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-session-expired',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    const reveal = vi.fn(async () => undefined)
+
+    await renderApp('/apps', {
+      engine,
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal
+      }
+    })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+
+    expect(
+      await screen.findByRole(
+        'dialog',
+        { name: t('prompts.password.title') },
+        { timeout: 3000 }
+      )
+    ).toBeDefined()
+    expect(refreshRuns).toHaveBeenCalled()
+    await waitFor(() => expect(reveal).toHaveBeenCalled())
+    const revealOrder = reveal.mock.invocationCallOrder[0]
+    const refreshOrder = refreshRuns.mock.invocationCallOrder[0]
+    if (revealOrder === undefined || refreshOrder === undefined)
+      throw new Error('reveal and refresh call order missing')
+    expect(revealOrder).toBeLessThan(refreshOrder)
+  })
+
+  it('postpones an expired-session refresh when the window cannot be shown', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-session-expired',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const originalPlan = backing.refreshPlan.bind(backing)
+    let planSettled = false
+    vi.spyOn(backing, 'refreshPlan').mockImplementation(async (query) => {
+      try {
+        return await originalPlan(query)
+      } finally {
+        planSettled = true
+      }
+    })
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+
+    await renderApp('/apps', {
+      engine,
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal: vi.fn(async () => {
+          throw new Error('no window')
+        })
+      }
+    })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+    await waitFor(() => expect(planSettled).toBe(true))
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(refreshRuns).not.toHaveBeenCalled()
+  })
+
   it('postpones automatic refresh when the certificate check does not answer', async () => {
     const backing = createFakeEngine({
       scenario: 'apps-expired-plan-offline',

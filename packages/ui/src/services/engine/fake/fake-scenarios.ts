@@ -22,6 +22,7 @@ export const fakeScenarioIds = [
   'apps-expired',
   'apps-expired-device-locked',
   'apps-expired-plan-offline',
+  'apps-expired-session-expired',
   'apps-expired-certificate-limit',
   'apps-profile-gone',
   'no-apps',

@@ -177,7 +177,9 @@ const seed = (scenario: string): FakeInstalledApp[] => {
 export const createFakeInstalled = (
   scenario: string,
   /** Apple's answer to the refresh plan (it asks for the team's certificates). */
-  appleAnswer: () => Promise<void> = async () => undefined
+  appleAnswer: () => Promise<void> = async () => undefined,
+  /** The session-expired scenario also makes the run's account step sign in again, as the Engine would. */
+  expireSession: (accountId: string) => void = () => undefined
 ): Pick<
   Engine,
   'installedApps' | 'removeApp' | 'installedSource' | 'refreshPlan'
@@ -226,10 +228,16 @@ export const createFakeInstalled = (
     },
     // The fake team's certificate is always valid: a mark naming it is enough for a new profile, except for
     // SideStore, installed again so its own screen shows the new date (as the Engine does).
-    refreshPlan: async ({ bundleIds }) => {
+    refreshPlan: async ({ accountId, bundleIds }) => {
       await appleAnswer()
       if (scenario === 'apps-expired-plan-offline')
         throw new SignetError(ErrorCode.Offline)
+      if (scenario === 'apps-expired-session-expired') {
+        expireSession(accountId)
+        throw new SignetError(ErrorCode.SessionExpired, {
+          data: { needs: 'needs_password' }
+        })
+      }
 
       return bundleIds.map((bundleId) => {
         const marker = apps.find((app) => app.bundleId === bundleId)?.marker

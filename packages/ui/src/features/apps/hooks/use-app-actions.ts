@@ -1,5 +1,6 @@
 import { useIsMutating, useMutation } from '@tanstack/react-query'
 
+import { ErrorCode, SignetError } from '@signet/kernel'
 import { REFRESH_PLAN_KEY } from '@ui/features/apps/constants.ts'
 import type { AppView } from '@ui/features/apps/types.ts'
 import { refreshBatch } from '@ui/features/apps/utils/refresh-batch.ts'
@@ -7,6 +8,11 @@ import { useRun } from '@ui/hooks/use-run.ts'
 import { useActiveAccount, useDeviceInUse } from '@ui/hooks/use-selection.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import type { AppSource } from '@ui/services/engine/types.ts'
+
+const needsInteractiveSignIn = (error: unknown): boolean =>
+  error instanceof SignetError &&
+  error.code === ErrorCode.SessionExpired &&
+  (error.data?.needs === 'needs_password' || error.data?.needs === 'needs_code')
 
 const customizationOf = (view: AppView) =>
   view.app.record?.customize ?? view.app.marker?.customize
@@ -48,7 +54,7 @@ export const replacementFacts = (view: AppView) => ({
  */
 export const useAppActions = () => {
   const { startApps } = useRun()
-  const { engine, logger } = useUiServices()
+  const { engine, logger, backgroundMode } = useUiServices()
   const device = useDeviceInUse()
   const account = useActiveAccount()
   // Asking Apple takes a few seconds: the rows say so, and Refresh can't be pressed again meanwhile.
@@ -58,6 +64,20 @@ export const useAppActions = () => {
       engine.refreshPlan(query)
   })
   const isPlanning = useIsMutating({ mutationKey: REFRESH_PLAN_KEY }) > 0
+
+  const revealForAutomaticSignIn = async (): Promise<boolean> => {
+    if (backgroundMode?.reveal === undefined) return true
+    try {
+      await backgroundMode.reveal()
+      return true
+    } catch (error) {
+      logger.warn(
+        'automatic refresh needs sign-in, but the window could not be shown; trying later',
+        { error }
+      )
+      return false
+    }
+  }
 
   /** Refreshes the apps that can be refreshed here (an .ipa from another computer can't until it's added). */
   const refresh = async (
@@ -81,15 +101,20 @@ export const useAppActions = () => {
       accountId: account.id,
       teamId: first.app.teamId
     }
-    // Manual refresh may go on without Apple's answer (the run then shows what's wrong). Automatic refresh may
-    // not: that answer came from the non-interactive session, so its failure means the run could hide a password
-    // or second-factor prompt behind the tray instead of refreshing.
+    // Manual refresh may go on without Apple's answer (the run then shows what's wrong). So may an automatic
+    // refresh when the check says a password or second-factor code is needed, once the window is shown. Any other
+    // failed non-interactive check is postponed, since the run could otherwise stall behind the tray first.
+    let signInNeeded = false
     const decisions = await plan
       .mutateAsync({
         ...target,
         bundleIds: candidates.map((view) => view.app.bundleId)
       })
       .catch((error: unknown) => {
+        if (needsInteractiveSignIn(error)) {
+          signInNeeded = true
+          return undefined
+        }
         if (options.automatic)
           logger.warn(
             "automatic refresh could not check Apple's certificate state; trying later",
@@ -97,7 +122,14 @@ export const useAppActions = () => {
           )
         return undefined
       })
-    if (decisions === undefined && options.automatic) return false
+    if (decisions === undefined && options.automatic) {
+      if (!signInNeeded) return false
+      // Sign-in comes after any downloads in the run, so do not wait for its question before making the run visible.
+      logger.info('automatic refresh needs sign-in; showing Signet', {
+        account: account.id
+      })
+      if (!(await revealForAutomaticSignIn())) return false
+    }
     const { reinstall, profiles } = refreshBatch(candidates, decisions)
 
     if (reinstall.length + profiles.length === 0) return false
