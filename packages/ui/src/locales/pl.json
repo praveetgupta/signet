@@ -259,6 +259,9 @@
     "bytesUnknown": "Pobieranie {received}…",
     "label": "Pobieranie {name}"
   },
+  "compatibility": {
+    "needsIos": "Wymaga iOS {needs}; to urządzenie ma iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Wyszukanie aplikacji wymagających parowania",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Można instalować tylko pliki .ipa.",
       "unreadable": "Signet nie może odczytać tego pliku. Dodaj go zamiast tego przez Wybierz pliki….",
-      "needsIos": "Wymaga iOS {needs}; to urządzenie ma iOS {has}.",
       "duplicateIdentity": "Inna aplikacja na tej liście używa tego samego identyfikatora pakietu."
     },
     "summary": {

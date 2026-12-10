@@ -259,6 +259,9 @@
     "bytesUnknown": "Laster ned {received}…",
     "label": "Laster ned {name}"
   },
+  "compatibility": {
+    "needsIos": "Krever iOS {needs}; denne enheten har iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Finn apper som trenger paring",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Bare .ipa-filer kan installeres.",
       "unreadable": "Signet kan ikke lese denne filen. Legg den til med Velg filer… i stedet.",
-      "needsIos": "Krever iOS {needs}; denne enheten har iOS {has}.",
       "duplicateIdentity": "En annen app i denne listen bruker den samme pakkeidentifikatoren."
     },
     "summary": {

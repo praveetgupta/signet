@@ -259,6 +259,9 @@
     "bytesUnknown": "Preuzimanje {received}…",
     "label": "Preuzimanje {name}"
   },
+  "compatibility": {
+    "needsIos": "Zahtijeva iOS {needs}; ovaj uređaj ima iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Traženje aplikacija koje trebaju uparivanje",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Mogu se instalirati samo .ipa datoteke.",
       "unreadable": "Signet ne može pročitati ovu datoteku. Umjesto toga dodaj je pomoću Odaberi datoteke…",
-      "needsIos": "Zahtijeva iOS {needs}; ovaj uređaj ima iOS {has}.",
       "duplicateIdentity": "Druga aplikacija na ovom popisu koristi isti identifikator paketa."
     },
     "summary": {

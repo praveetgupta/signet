@@ -259,6 +259,9 @@
     "bytesUnknown": "正在下載 {received}…",
     "label": "正在下載 {name}"
   },
+  "compatibility": {
+    "needsIos": "需要 iOS {needs}；此裝置為 iOS {has}。"
+  },
   "pairing": {
     "steps": {
       "targets": "尋找需要配對的應用程式",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "只能安裝 .ipa 檔案。",
       "unreadable": "Signet 無法讀取此檔案。請改用「選擇檔案…」新增。",
-      "needsIos": "需要 iOS {needs}；此裝置為 iOS {has}。",
       "duplicateIdentity": "此清單中的另一個應用程式使用相同的套件標識符。"
     },
     "summary": {

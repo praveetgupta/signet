@@ -44,7 +44,7 @@ describe('BrowseCard compatibility', () => {
 
     expect(
       screen.getByText(
-        t('preload.problem.needsIos', { needs: '17.4', has: '17.3' })
+        t('compatibility.needsIos', { needs: '17.4', has: '17.3' })
       )
     ).toBeDefined()
   })
@@ -53,7 +53,7 @@ describe('BrowseCard compatibility', () => {
     const compatible = await renderInApp(card('17.4'))
     expect(
       compatible.queryByText(
-        t('preload.problem.needsIos', { needs: '17.4', has: '17.4' })
+        t('compatibility.needsIos', { needs: '17.4', has: '17.4' })
       )
     ).toBeNull()
     compatible.unmount()

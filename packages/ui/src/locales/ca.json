@@ -259,6 +259,9 @@
     "bytesUnknown": "S'està descarregant {received}…",
     "label": "S'està descarregant {name}"
   },
+  "compatibility": {
+    "needsIos": "Necessita iOS {needs}; aquest dispositiu té iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Cerca les apps que necessiten aparellament",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Només es poden instal·lar fitxers .ipa.",
       "unreadable": "Signet no pot llegir aquest fitxer. Afegeix-lo amb Tria fitxers… en lloc d’això.",
-      "needsIos": "Necessita iOS {needs}; aquest dispositiu té iOS {has}.",
       "duplicateIdentity": "Una altra aplicació d'aquesta llista utilitza el mateix identificador de paquet."
     },
     "summary": {

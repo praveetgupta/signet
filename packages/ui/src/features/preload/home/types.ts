@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import type { TranslationKey } from '@ui/i18n/setup/types.ts'
+import type { CompatibilityIssue } from '@ui/features/install/utils/compatibility.ts'
 import type {
   CatalogApp,
   InstallPlan,
@@ -19,13 +19,7 @@ export type RowStatus =
   | 'problem'
 
 /** Why an app can't be installed: the device's iOS is too old, or a message (with what to do) by key. */
-export type RowProblem =
-  | { readonly kind: 'needs-ios'; readonly needs: string; readonly has: string }
-  | {
-      readonly kind: 'message'
-      readonly key: TranslationKey
-      readonly detailKey?: TranslationKey | undefined
-    }
+export type RowProblem = CompatibilityIssue
 
 /** An app of the list with what the Engine said about it. */
 export type PreloadRow = {

@@ -259,6 +259,9 @@
     "bytesUnknown": "Ladataan {received}…",
     "label": "Ladataan kohdetta {name}"
   },
+  "compatibility": {
+    "needsIos": "Vaatii iOS {needs}; tällä laitteella on iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Etsi sovellukset, jotka tarvitsevat pariliitoksen",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Vain .ipa-tiedostoja voi asentaa.",
       "unreadable": "Signet ei voi lukea tätä tiedostoa. Lisää se sen sijaan toiminnolla Valitse tiedostoja….",
-      "needsIos": "Vaatii iOS {needs}; tällä laitteella on iOS {has}.",
       "duplicateIdentity": "Toinen tämän luettelon sovellus käyttää samaa paketin tunnistetta."
     },
     "summary": {

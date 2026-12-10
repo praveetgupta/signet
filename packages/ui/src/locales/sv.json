@@ -259,6 +259,9 @@
     "bytesUnknown": "Laddar ned {received}…",
     "label": "Laddar ned {name}"
   },
+  "compatibility": {
+    "needsIos": "Kräver iOS {needs}; den här enheten har iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Hitta appar som behöver ihopparning",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Bara .ipa-filer kan installeras.",
       "unreadable": "Signet kan inte läsa den här filen. Lägg till den med Välj filer… i stället.",
-      "needsIos": "Kräver iOS {needs}; den här enheten har iOS {has}.",
       "duplicateIdentity": "En annan app i den här listan använder samma paketidentifierare."
     },
     "summary": {

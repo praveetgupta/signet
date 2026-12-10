@@ -10,7 +10,7 @@ export const RowProblem = ({ problem }: RowProblemProps) => {
   const { t } = useTranslation()
   const reason =
     problem.kind === 'needs-ios'
-      ? t('preload.problem.needsIos', {
+      ? t('compatibility.needsIos', {
           needs: problem.needs,
           has: problem.has
         })

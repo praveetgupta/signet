@@ -259,6 +259,9 @@
     "bytesUnknown": "正在下载 {received}…",
     "label": "正在下载 {name}"
   },
+  "compatibility": {
+    "needsIos": "需要 iOS {needs}；此设备为 iOS {has}。"
+  },
   "pairing": {
     "steps": {
       "targets": "寻找需要配对的 App",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "只能安装 .ipa 文件。",
       "unreadable": "Signet 无法读取此文件。请改用「选择文件…」添加。",
-      "needsIos": "需要 iOS {needs}；此设备为 iOS {has}。",
       "duplicateIdentity": "此列表中的另一个应用程序使用相同的包标识符。"
     },
     "summary": {

@@ -259,6 +259,9 @@
     "bytesUnknown": "Đang tải xuống {received}…",
     "label": "Đang tải xuống {name}"
   },
+  "compatibility": {
+    "needsIos": "Cần iOS {needs}; thiết bị này có iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Tìm các ứng dụng cần ghép nối",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Chỉ có thể cài đặt tệp .ipa.",
       "unreadable": "Signet không đọc được tệp này. Hãy thêm nó bằng Chọn tệp… thay thế.",
-      "needsIos": "Cần iOS {needs}; thiết bị này có iOS {has}.",
       "duplicateIdentity": "Một ứng dụng khác trong danh sách này sử dụng cùng một mã định danh gói."
     },
     "summary": {

@@ -259,6 +259,9 @@
     "bytesUnknown": "מוריד {received}…",
     "label": "מוריד את {name}"
   },
+  "compatibility": {
+    "needsIos": "דורש iOS {needs}; במכשיר הזה יש iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "איתור אפליקציות שזקוקות לצימוד",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "אפשר להתקין רק קובצי ‎.ipa.",
       "unreadable": "Signet לא יכול לקרוא את הקובץ הזה. הוסף אותו דרך 'בחירת קבצים…' במקום.",
-      "needsIos": "דורש iOS {needs}; במכשיר הזה יש iOS {has}.",
       "duplicateIdentity": "אפליקציה אחרת ברשימה זו משתמשת באותו מזהה חבילה."
     },
     "summary": {

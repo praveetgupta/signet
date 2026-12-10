@@ -259,6 +259,9 @@
     "bytesUnknown": "{received} indiriliyor…",
     "label": "{name} indiriliyor"
   },
+  "compatibility": {
+    "needsIos": "iOS {needs} gerekiyor; bu cihazda iOS {has} var."
+  },
   "pairing": {
     "steps": {
       "targets": "Eşleştirme gereken uygulamaları bul",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Yalnızca .ipa dosyaları yüklenebilir.",
       "unreadable": "Signet bu dosyayı okuyamıyor. Bunun yerine Dosya seç… ile ekleyin.",
-      "needsIos": "iOS {needs} gerekiyor; bu cihazda iOS {has} var.",
       "duplicateIdentity": "Bu listedeki başka bir uygulama aynı paket tanımlayıcısını kullanıyor."
     },
     "summary": {

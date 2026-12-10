@@ -259,6 +259,9 @@
     "bytesUnknown": "Загружено {received}…",
     "label": "Загрузка {name}"
   },
+  "compatibility": {
+    "needsIos": "Нужна iOS {needs}; на этом устройстве iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Поиск приложений, которым нужно сопряжение",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Можно установить только файлы .ipa.",
       "unreadable": "Signet не может прочитать этот файл. Добавьте его через «Выбрать файлы…».",
-      "needsIos": "Нужна iOS {needs}; на этом устройстве iOS {has}.",
       "duplicateIdentity": "Другое приложение в этом списке использует тот же идентификатор пакета."
     },
     "summary": {

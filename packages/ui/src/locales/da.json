@@ -259,6 +259,9 @@
     "bytesUnknown": "Downloader {received}…",
     "label": "Downloader {name}"
   },
+  "compatibility": {
+    "needsIos": "Kræver iOS {needs}; denne enhed har iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Find apps, der skal parres",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Kun .ipa-filer kan installeres.",
       "unreadable": "Signet kan ikke læse denne fil. Tilføj den i stedet med Vælg filer….",
-      "needsIos": "Kræver iOS {needs}; denne enhed har iOS {has}.",
       "duplicateIdentity": "En anden app på denne liste bruger den samme bundle-id."
     },
     "summary": {

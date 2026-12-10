@@ -55,11 +55,11 @@ export const useSideStoreChoice = () => {
       ? planInput({ udid: inUse.udid, accountId: account.id, variant, channel })
       : undefined
   )
-  const readiness = installReadiness(
-    deviceState,
-    accountState,
-    plan.data?.appIds.enough ?? true
-  )
+  const readiness = installReadiness(deviceState, accountState, {
+    isPending: canPlan && plan.isPending,
+    compatibility: plan.data?.compatibility,
+    hasEnoughAppIds: plan.data?.appIds.enough ?? true
+  })
   const onInstall = (teamId?: string) => {
     if (!inUse || !account) return
     start({

@@ -259,6 +259,9 @@
     "bytesUnknown": "{received} letöltése…",
     "label": "{name} letöltése"
   },
+  "compatibility": {
+    "needsIos": "iOS {needs} kell hozzá; ezen az eszközön iOS {has} van."
+  },
   "pairing": {
     "steps": {
       "targets": "Párosítást igénylő alkalmazások keresése",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Csak .ipa fájlok telepíthetők.",
       "unreadable": "Az Signet nem tudja beolvasni ezt a fájlt. Add hozzá inkább a Fájlok kiválasztása… paranccsal.",
-      "needsIos": "iOS {needs} kell hozzá; ezen az eszközön iOS {has} van.",
       "duplicateIdentity": "A listában egy másik alkalmazás ugyanazt a kötegazonosítót használja."
     },
     "summary": {

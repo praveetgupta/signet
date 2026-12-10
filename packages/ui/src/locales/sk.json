@@ -259,6 +259,9 @@
     "bytesUnknown": "Sťahujem {received}…",
     "label": "Sťahujem {name}"
   },
+  "compatibility": {
+    "needsIos": "Vyžaduje iOS {needs}; toto zariadenie má iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Hľadanie aplikácií, ktoré potrebujú párovanie",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Nainštalovať sa dajú len súbory .ipa.",
       "unreadable": "Signet tento súbor nevie prečítať. Pridaj ho radšej cez Vybrať súbory….",
-      "needsIos": "Vyžaduje iOS {needs}; toto zariadenie má iOS {has}.",
       "duplicateIdentity": "Iná aplikácia v tomto zozname používa rovnaký identifikátor balíka."
     },
     "summary": {

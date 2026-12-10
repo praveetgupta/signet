@@ -101,7 +101,7 @@ export const BrowseCard = ({
       {unmetMinimum && deviceIosVersion ? (
         <p className="flex items-center gap-1.5 text-warning-soft-foreground text-xs">
           <TriangleAlert aria-hidden="true" className="size-3.5 shrink-0" />
-          {t('preload.problem.needsIos', {
+          {t('compatibility.needsIos', {
             needs: unmetMinimum,
             has: deviceIosVersion
           })}

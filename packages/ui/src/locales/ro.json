@@ -259,6 +259,9 @@
     "bytesUnknown": "Se descarcă {received}…",
     "label": "Se descarcă {name}"
   },
+  "compatibility": {
+    "needsIos": "Necesită iOS {needs}; acest dispozitiv are iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Găsește aplicațiile care au nevoie de asociere",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Doar fișierele .ipa pot fi instalate.",
       "unreadable": "Signet nu poate citi acest fișier. Adaugă-l cu „Alege fișiere…”.",
-      "needsIos": "Necesită iOS {needs}; acest dispozitiv are iOS {has}.",
       "duplicateIdentity": "O altă aplicație din această listă folosește același identificator de pachet."
     },
     "summary": {

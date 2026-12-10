@@ -259,6 +259,9 @@
     "bytesUnknown": "جارٍ تنزيل {received}…",
     "label": "جارٍ تنزيل {name}"
   },
+  "compatibility": {
+    "needsIos": "يحتاج iOS {needs}؛ وهذا الجهاز يعمل بـ iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "العثور على التطبيقات التي تحتاج إلى إقران",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "لا يمكن تثبيت سوى ملفات ‎.ipa.",
       "unreadable": "لا يستطيع Signet قراءة هذا الملف. أضفه عبر «اختيار ملفات…» بدلًا من ذلك.",
-      "needsIos": "يحتاج iOS {needs}؛ وهذا الجهاز يعمل بـ iOS {has}.",
       "duplicateIdentity": "يستخدم تطبيق آخر في هذه القائمة نفس معرف الحزمة."
     },
     "summary": {

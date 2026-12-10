@@ -27,7 +27,7 @@ export const preloadReadiness = (
   totals: PreloadTotals
 ): Readiness => {
   if (isOtherRunActive) return notReady('preload.readiness.busy')
-  const basics = installReadiness(device, account, true)
+  const basics = installReadiness(device, account)
   if (!basics.isReady) return basics
   if (rows.length === 0) return notReady('preload.readiness.empty')
   if (rows.some((row) => row.status !== 'ready' && row.status !== 'problem'))

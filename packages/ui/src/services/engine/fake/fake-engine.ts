@@ -353,9 +353,17 @@ export const createFakeEngine = ({
       const source = input.source as FakeAppSource
       if (scenario === 'plan-download')
         await playPlanDownload(source.kind, world.delayMs, options)
+      const app = fakeAppFor(source)
+      const planned =
+        scenario === 'sidestore-unsupported' &&
+        source.kind === 'catalog' &&
+        (source.appId === 'sidestore' ||
+          source.appId === 'livecontainer-sidestore')
+          ? { ...app, needsIos: '27.0' }
+          : app
 
       return fakePlanFor(
-        fakeAppFor(source),
+        planned,
         team,
         fakeIphoneCheck.info.productVersion,
         source.kind === 'installed' ? undefined : source.customize

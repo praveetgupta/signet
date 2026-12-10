@@ -259,6 +259,9 @@
     "bytesUnknown": "Memuat turun {received}…",
     "label": "Memuat turun {name}"
   },
+  "compatibility": {
+    "needsIos": "Memerlukan iOS {needs}; peranti ini mempunyai iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Cari apl yang perlu dipasangkan",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Hanya fail .ipa boleh dipasang.",
       "unreadable": "Signet tidak dapat membaca fail ini. Tambahkannya dengan Pilih fail… sebaliknya.",
-      "needsIos": "Memerlukan iOS {needs}; peranti ini mempunyai iOS {has}.",
       "duplicateIdentity": "Apl lain dalam senarai ini menggunakan pengecam berkas yang sama."
     },
     "summary": {

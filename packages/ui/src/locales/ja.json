@@ -259,6 +259,9 @@
     "bytesUnknown": "{received} をダウンロード中…",
     "label": "{name} をダウンロード中"
   },
+  "compatibility": {
+    "needsIos": "iOS {needs}が必要です。このデバイスはiOS {has}です。"
+  },
   "pairing": {
     "steps": {
       "targets": "ペアリングが必要なアプリを検索",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "インストールできるのは.ipaファイルのみです。",
       "unreadable": "Signetはこのファイルを読み込めません。「ファイルを選択…」から追加してください。",
-      "needsIos": "iOS {needs}が必要です。このデバイスはiOS {has}です。",
       "duplicateIdentity": "このリスト内の別のアプリは同じバンドル識別子を使用します。"
     },
     "summary": {

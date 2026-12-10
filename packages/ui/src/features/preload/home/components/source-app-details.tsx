@@ -147,7 +147,7 @@ export const SourceAppDetails = ({
         {unmetMinimum && deviceIosVersion ? (
           <p className="flex items-center gap-2 rounded-xl bg-warning-soft px-3 py-2 text-warning-soft-foreground text-sm">
             <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />
-            {t('preload.problem.needsIos', {
+            {t('compatibility.needsIos', {
               needs: unmetMinimum,
               has: deviceIosVersion
             })}

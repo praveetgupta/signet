@@ -259,6 +259,9 @@
     "bytesUnknown": "A transferir {received}…",
     "label": "A transferir {name}"
   },
+  "compatibility": {
+    "needsIos": "Requer iOS {needs}; este dispositivo tem iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Encontrar apps que precisam de emparelhamento",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Só podem ser instalados ficheiros .ipa.",
       "unreadable": "O Signet não consegue ler este ficheiro. Adiciona-o antes com Escolher ficheiros….",
-      "needsIos": "Requer iOS {needs}; este dispositivo tem iOS {has}.",
       "duplicateIdentity": "Outra aplicação nesta lista usa o mesmo identificador de pacote."
     },
     "summary": {

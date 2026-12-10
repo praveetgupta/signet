@@ -259,6 +259,9 @@
     "bytesUnknown": "{received} 다운로드 중…",
     "label": "{name} 다운로드 중"
   },
+  "compatibility": {
+    "needsIos": "iOS {needs}이(가) 필요한데, 이 기기는 iOS {has}예요."
+  },
   "pairing": {
     "steps": {
       "targets": "페어링이 필요한 앱 찾기",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": ".ipa 파일만 설치할 수 있어요.",
       "unreadable": "Signet가 이 파일을 읽을 수 없어요. 대신 파일 선택…으로 추가하세요.",
-      "needsIos": "iOS {needs}이(가) 필요한데, 이 기기는 iOS {has}예요.",
       "duplicateIdentity": "이 목록의 다른 앱은 동일한 번들 식별자를 사용합니다."
     },
     "summary": {

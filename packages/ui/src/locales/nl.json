@@ -259,6 +259,9 @@
     "bytesUnknown": "{received} downloaden…",
     "label": "{name} downloaden"
   },
+  "compatibility": {
+    "needsIos": "Vereist iOS {needs}; dit apparaat heeft iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Apps zoeken die een koppeling nodig hebben",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Alleen .ipa-bestanden kunnen worden geïnstalleerd.",
       "unreadable": "Signet kan dit bestand niet lezen. Voeg het in plaats daarvan toe met Bestanden kiezen….",
-      "needsIos": "Vereist iOS {needs}; dit apparaat heeft iOS {has}.",
       "duplicateIdentity": "Een andere app in deze lijst gebruikt dezelfde bundel-ID."
     },
     "summary": {

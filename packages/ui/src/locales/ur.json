@@ -259,6 +259,9 @@
     "bytesUnknown": "{received} ڈاؤن لوڈ ہو رہا ہے…",
     "label": "{name} ڈاؤن لوڈ ہو رہا ہے"
   },
+  "compatibility": {
+    "needsIos": "iOS {needs} درکار ہے؛ اس ڈیوائس میں iOS {has} ہے۔"
+  },
   "pairing": {
     "steps": {
       "targets": "پیئرنگ کی ضرورت والی ایپس تلاش کرنا",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "صرف .ipa فائلیں انسٹال ہو سکتی ہیں۔",
       "unreadable": "Signet یہ فائل پڑھ نہیں سکتا۔ اس کے بجائے اسے فائلیں چنیں… سے شامل کریں۔",
-      "needsIos": "iOS {needs} درکار ہے؛ اس ڈیوائس میں iOS {has} ہے۔",
       "duplicateIdentity": "اس فہرست میں ایک اور ایپ وہی بنڈل شناخت کنندہ استعمال کرتی ہے۔"
     },
     "summary": {

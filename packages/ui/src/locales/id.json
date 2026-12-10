@@ -259,6 +259,9 @@
     "bytesUnknown": "Mengunduh {received}…",
     "label": "Mengunduh {name}"
   },
+  "compatibility": {
+    "needsIos": "Butuh iOS {needs}; perangkat ini memakai iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Cari aplikasi yang perlu pairing",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Hanya file .ipa yang bisa dipasang.",
       "unreadable": "Signet tidak bisa membaca file ini. Tambahkan dengan Pilih file… sebagai gantinya.",
-      "needsIos": "Butuh iOS {needs}; perangkat ini memakai iOS {has}.",
       "duplicateIdentity": "Aplikasi lain dalam daftar ini menggunakan pengenal paket yang sama."
     },
     "summary": {

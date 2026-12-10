@@ -259,6 +259,9 @@
     "bytesUnknown": "Download di {received}…",
     "label": "Download di {name}"
   },
+  "compatibility": {
+    "needsIos": "Richiede iOS {needs}; questo dispositivo ha iOS {has}."
+  },
   "pairing": {
     "steps": {
       "targets": "Trova le app che richiedono l'associazione",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "Si possono installare solo file .ipa.",
       "unreadable": "Signet non riesce a leggere questo file. Aggiungilo invece con Scegli i file…",
-      "needsIos": "Richiede iOS {needs}; questo dispositivo ha iOS {has}.",
       "duplicateIdentity": "Un'altra app in questo elenco utilizza lo stesso identificatore di bundle."
     },
     "summary": {

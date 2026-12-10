@@ -75,6 +75,35 @@ describe('the install home', () => {
       await screen.findByText(t('install.readiness.checking'))
     ).toBeDefined()
   })
+
+  it('does not call the install ready while its plan is still being read', async () => {
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      overrides: { planInstall: async () => new Promise(() => {}) }
+    })
+    await renderApp('/install', { engine })
+
+    const button = await installButton()
+    expect(
+      await screen.findByText(t('downloadProgress.checking'))
+    ).toBeDefined()
+    expect(button.hasAttribute('disabled')).toBe(true)
+  })
+
+  it('explains and blocks an incompatible app before the install starts', async () => {
+    await renderApp('/install', { scenario: 'sidestore-unsupported' })
+
+    expect(
+      await screen.findByText(
+        t('compatibility.needsIos', { needs: '27.0', has: '26.1' })
+      )
+    ).toBeDefined()
+    expect(
+      screen.getAllByText(t('errors.signer.unsupported_ios.title')).length
+    ).toBeGreaterThan(0)
+    const button = await installButton()
+    expect(button.hasAttribute('disabled')).toBe(true)
+  })
 })
 
 describe('installing SideStore', () => {

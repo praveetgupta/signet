@@ -259,6 +259,9 @@
     "bytesUnknown": "กำลังดาวน์โหลด {received}…",
     "label": "กำลังดาวน์โหลด {name}"
   },
+  "compatibility": {
+    "needsIos": "ต้องใช้ iOS {needs} แต่อุปกรณ์นี้ใช้ iOS {has}"
+  },
   "pairing": {
     "steps": {
       "targets": "ค้นหาแอปที่ต้องจับคู่",
@@ -1569,7 +1572,6 @@
     "problem": {
       "notIpa": "ติดตั้งได้เฉพาะไฟล์ .ipa",
       "unreadable": "Signet อ่านไฟล์นี้ไม่ได้ ให้เพิ่มด้วย “เลือกไฟล์…” แทน",
-      "needsIos": "ต้องใช้ iOS {needs} แต่อุปกรณ์นี้ใช้ iOS {has}",
       "duplicateIdentity": "แอปอื่นในรายการนี้ใช้ตัวระบุบันเดิลเดียวกัน"
     },
     "summary": {
