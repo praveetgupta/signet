@@ -64,8 +64,8 @@ export const useAppActions = () => {
     views: readonly AppView[],
     options: {
       readonly onAttempt?: () => void
-      /** Automatic refresh only: Apple's non-interactive check must answer, or the run could hide a password/code prompt. */
-      readonly requirePlan?: boolean
+      /** Automatic refresh: Apple's non-interactive check must answer, and any later question reveals the window. */
+      readonly automatic?: boolean
     } = {}
   ): Promise<boolean> => {
     const candidates = views.filter((view) => view.refresh)
@@ -90,14 +90,14 @@ export const useAppActions = () => {
         bundleIds: candidates.map((view) => view.app.bundleId)
       })
       .catch((error: unknown) => {
-        if (options.requirePlan)
+        if (options.automatic)
           logger.warn(
             "automatic refresh could not check Apple's certificate state; trying later",
             { error }
           )
         return undefined
       })
-    if (decisions === undefined && options.requirePlan) return false
+    if (decisions === undefined && options.automatic) return false
     const { reinstall, profiles } = refreshBatch(candidates, decisions)
 
     if (reinstall.length + profiles.length === 0) return false
@@ -120,7 +120,11 @@ export const useAppActions = () => {
           refresh: 'profile' as const
         }))
       ],
-      { profiles: profiles.map((view) => view.app.bundleId), fromApps: true }
+      {
+        profiles: profiles.map((view) => view.app.bundleId),
+        fromApps: true,
+        ...(options.automatic ? { automatic: true } : {})
+      }
     )
     return true
   }

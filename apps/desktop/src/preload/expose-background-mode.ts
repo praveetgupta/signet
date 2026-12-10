@@ -1,9 +1,10 @@
-// Exposes only background behavior preferences, as boolean methods plus the login item's small state union. The page
-// receives neither ipcRenderer nor the settings' locations.
+// Exposes only background behavior preferences, the login item's small state union and one no-input reveal action.
+// The page receives neither ipcRenderer nor the settings' locations.
 import type { BackgroundModeBridgeDeps } from '@desktop/preload/types.ts'
 import {
   BACKGROUND_MODE_GET_CHANNEL,
   BACKGROUND_MODE_GLOBAL,
+  BACKGROUND_MODE_REVEAL_CHANNEL,
   BACKGROUND_MODE_SET_CHANNEL,
   LOGIN_AT_LOGIN_GET_CHANNEL,
   LOGIN_AT_LOGIN_SET_CHANNEL
@@ -32,6 +33,8 @@ export const exposeBackgroundMode = ({
       ipcRenderer
         .invoke(BACKGROUND_MODE_SET_CHANNEL, enabled === true)
         .then(() => undefined),
+    reveal: () =>
+      ipcRenderer.invoke(BACKGROUND_MODE_REVEAL_CHANNEL).then(() => undefined),
     loginState: async () =>
       asLoginState(await ipcRenderer.invoke(LOGIN_AT_LOGIN_GET_CHANNEL)),
     setLoginEnabled: async (enabled) =>

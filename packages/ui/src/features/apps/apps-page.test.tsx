@@ -266,6 +266,21 @@ describe('the Apps page', () => {
     )
   })
 
+  it('reveals the desktop window when automatic refresh waits for an answer', async () => {
+    const reveal = vi.fn(async () => undefined)
+
+    await renderApp('/apps', {
+      scenario: 'apps-expired-certificate-limit',
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal
+      }
+    })
+
+    await waitFor(() => expect(reveal).toHaveBeenCalled(), { timeout: 3000 })
+  })
+
   it('postpones automatic refresh when the certificate check does not answer', async () => {
     const backing = createFakeEngine({
       scenario: 'apps-expired-plan-offline',

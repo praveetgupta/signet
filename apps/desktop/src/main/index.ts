@@ -70,6 +70,7 @@ import {
   shouldHideWindowOnClose
 } from '@desktop/main/window.ts'
 import { createRendererRecoveryHandler } from '@desktop/main/window-recovery/controller.ts'
+import { revealWindow } from '@desktop/main/window-reveal.ts'
 import type { Logger } from '@signet/kernel'
 
 /** Enough room for several large apps, while keeping old unused downloads from growing without bound. */
@@ -282,18 +283,15 @@ const start = (logging: MainLogging): void => {
             isQuitting: () => isQuitting
           })
         )
+      const reveal = () =>
+        revealWindow({
+          openWindow: open,
+          allWindows: () => BrowserWindow.getAllWindows()
+        })
       // A hidden login launch cannot leave a failed update behind an invisible blocking screen: downloading and
       // installing need no user, but recovery does.
       updates.subscribe((state) => {
-        if (state.phase !== 'failed') return
-        const window = BrowserWindow.getAllWindows()[0]
-        if (!window) {
-          open()
-          return
-        }
-        if (window.isMinimized()) window.restore()
-        window.show()
-        window.focus()
+        if (state.phase === 'failed') reveal()
       })
       const packagedResource = (name: string) =>
         app.isPackaged
@@ -320,18 +318,10 @@ const start = (logging: MainLogging): void => {
         logger
       })
       backgroundReadyForClose = () => background.shouldHideOnClose()
-      serveBackgroundMode(ipcMain, background, loginItems)
+      serveBackgroundMode(ipcMain, background, loginItems, reveal)
       reopenWindow = () => open()
       app.on('activate', () => {
-        if (isQuitting) return
-        const window = BrowserWindow.getAllWindows()[0]
-        if (!window) {
-          open()
-          return
-        }
-        if (window.isMinimized()) window.restore()
-        window.show()
-        window.focus()
+        if (!isQuitting) reveal()
       })
       let wasOpenedAtLogin = false
       if (process.platform === 'darwin') {

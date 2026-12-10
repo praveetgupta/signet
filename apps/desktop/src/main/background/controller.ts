@@ -4,6 +4,7 @@ import type {
   BackgroundController,
   BackgroundControllerDeps
 } from '@desktop/main/background/types.ts'
+import { revealWindow } from '@desktop/main/window-reveal.ts'
 
 const supportsBackgroundMode = (platform: NodeJS.Platform) =>
   platform === 'darwin' || platform === 'win32'
@@ -36,16 +37,7 @@ export const createBackgroundController = ({
   const supported = supportsBackgroundMode(platform)
   let tray: Tray | undefined
 
-  const showWindow = () => {
-    const window = allWindows()[0]
-    if (!window) {
-      openWindow()
-      return
-    }
-    if (window.isMinimized()) window.restore()
-    window.show()
-    window.focus()
-  }
+  const showWindow = () => revealWindow({ openWindow, allWindows })
 
   const destroyTray = () => {
     tray?.destroy()

@@ -16,6 +16,8 @@ export type LoginAtLoginState = 'on' | 'off' | 'approval-needed' | 'unavailable'
 export type BackgroundModeHost = {
   isEnabled(): Promise<boolean>
   setEnabled(enabled: boolean): Promise<void>
+  /** Shows and focuses the desktop window because a hidden run needs the user's answer. */
+  reveal?(): Promise<void>
   loginState?(): Promise<LoginAtLoginState>
   setLoginEnabled?(enabled: boolean): Promise<LoginAtLoginState>
 }

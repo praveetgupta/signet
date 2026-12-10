@@ -137,7 +137,9 @@ export const chooseTeam =
 export const certificate =
   (world: FakeWorld): StepBody =>
   async (_state, context) => {
-    const isFull = world.scenario === 'certificate-limit'
+    const isFull =
+      world.scenario === 'certificate-limit' ||
+      world.scenario === 'apps-expired-certificate-limit'
     if (isFull)
       await context.prompt<string>({
         kind: PromptKind.RevokeCertificate,

@@ -144,6 +144,8 @@ export type AppsRunOptions = {
   readonly profiles?: readonly string[] | undefined
   /** Started from the Apps page (or by automatic refresh), so a failure is shown there too. */
   readonly fromApps?: boolean | undefined
+  /** Started by automatic refresh: its questions must not stay unseen behind the tray. */
+  readonly automatic?: boolean | undefined
 }
 
 /** What a run was asked to do: SideStore (the Install page) or a list of apps (the Preload page). */
