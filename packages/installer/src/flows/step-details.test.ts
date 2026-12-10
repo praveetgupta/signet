@@ -112,6 +112,10 @@ describe('step details', () => {
         stepId: 'install-0',
         detail: { kind: 'install-phase', phase: 'installing' }
       },
+      {
+        stepId: 'install-0',
+        detail: { kind: 'install-phase', phase: 'done' }
+      },
       { stepId: 'pairing', detail: { kind: 'pairing', apps: ['App'] } }
     ])
   })

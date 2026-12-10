@@ -7,6 +7,7 @@ import {
   renderApp,
   type TestServicesOptions
 } from '@ui/__tests__/test-services.tsx'
+import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 import { selectionKeys } from '@ui/state/selection/constants.ts'
 
 const WORK = 'work@example.com'
@@ -40,6 +41,25 @@ const itemFor = (menu: HTMLElement, appleId: string) =>
     .find((item) => item.textContent?.includes(appleId))
 
 describe('TopBar', () => {
+  it('says checking while the device and Apple ID lists have not answered yet', async () => {
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      overrides: {
+        listDevices: async () => new Promise(() => {}),
+        listAccounts: async () => new Promise(() => {}),
+        watchDevices: () => () => undefined
+      }
+    })
+    await renderApp('/install', { engine })
+
+    expect(
+      await findPicker('topBar.device', t('topBar.checking'))
+    ).toBeDefined()
+    expect(
+      await findPicker('topBar.account', t('topBar.checking'))
+    ).toBeDefined()
+  })
+
   it('shows the app name, and the device in use: the first one on USB', async () => {
     await renderApp('/install')
     expect(within(await findBanner()).getByText(t('app.name'))).toBeDefined()

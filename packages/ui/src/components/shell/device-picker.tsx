@@ -20,7 +20,8 @@ import { useDeviceInUse, useSelection } from '@ui/hooks/use-selection.ts'
  */
 export const DevicePicker = () => {
   const { t } = useTranslation()
-  const devices = useDevices().data ?? []
+  const devicesQuery = useDevices()
+  const devices = devicesQuery.data ?? []
   const inUse = useDeviceInUse()
   const view = useDeviceView(inUse?.udid, inUse?.device)
   const { select } = useSelection()
@@ -43,12 +44,15 @@ export const DevicePicker = () => {
     if (key === PAIR_BY_CODE) setPairing(true)
   }
   const onPairingClose = () => setPairing(false)
+  let value = t('topBar.noDevice')
+  if (inUse) value = view.name
+  if (devicesQuery.isPending) value = t('topBar.checking')
 
   return (
     <>
       <TopBarPicker
         label={t('topBar.device')}
-        value={inUse ? view.name : t('topBar.noDevice')}
+        value={value}
         tone={view.tone}
         status={view.stateText}
         menuLabel={t('topBar.deviceMenu')}

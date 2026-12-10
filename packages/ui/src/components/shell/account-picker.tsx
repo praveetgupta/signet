@@ -21,7 +21,8 @@ import type { Account } from '@ui/services/engine/types.ts'
 export const AccountPicker = () => {
   const { t } = useTranslation()
   const [isSigningIn, setSigningIn] = useState(false)
-  const accounts = useAccounts().data ?? []
+  const accountsQuery = useAccounts()
+  const accounts = accountsQuery.data ?? []
   const active = useActiveAccount()
   const udids = useDevicesInUse()
   const view = useAccountView(active, udids)
@@ -46,7 +47,11 @@ export const AccountPicker = () => {
     <>
       <TopBarPicker
         label={t('topBar.account')}
-        value={active?.appleId ?? t('topBar.notSignedIn')}
+        value={
+          accountsQuery.isPending
+            ? t('topBar.checking')
+            : (active?.appleId ?? t('topBar.notSignedIn'))
+        }
         tone={view.tone}
         status={
           view.state === 'signInNeeded' || view.state === 'blocked'

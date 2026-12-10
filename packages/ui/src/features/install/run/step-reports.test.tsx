@@ -71,6 +71,9 @@ describe('step reports', () => {
     expect(stepText('install.steps.free_apps')).toContain(
       t('install.plan.freeAppsValue', { used: 1, limit: 3 })
     )
+    expect(stepText('install.steps.install')).toContain(
+      t('install.run.report.phase.done')
+    )
     expect(stepText('install.steps.pairing')).toContain(
       t('install.run.report.pairing', { apps: 'SideStore' })
     )

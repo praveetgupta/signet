@@ -65,7 +65,7 @@ export type StepDetail =
     }
   | {
       readonly kind: 'install-phase'
-      readonly phase: 'uploading' | 'installing'
+      readonly phase: 'uploading' | 'installing' | 'done'
     }
   | {
       readonly kind: 'pairing'

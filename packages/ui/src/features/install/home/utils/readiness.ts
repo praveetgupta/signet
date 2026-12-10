@@ -24,6 +24,7 @@ export const installReadiness = (
   if (device === 'checking') return notReady('install.readiness.checking')
   if (device !== 'ready') return notReady('install.readiness.device')
   if (!account) return notReady('install.readiness.noAccount')
+  if (account === 'checking') return notReady('install.readiness.checking')
   if (account === 'blocked') return notReady('install.readiness.blocked')
   if (!hasEnoughAppIds) return notReady('install.readiness.appIds')
   return { isReady: true, reasonKey: 'install.readiness.ready' }

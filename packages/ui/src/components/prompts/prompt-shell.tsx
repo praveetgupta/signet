@@ -57,7 +57,10 @@ export const PromptShell = ({
       <Modal.Backdrop isOpen isDismissable={false} onOpenChange={onOpenChange}>
         <Modal.Container placement="center">
           <Modal.Dialog aria-busy={isPending}>
-            <form onSubmit={onFormSubmit} className="flex flex-col gap-4">
+            <form
+              onSubmit={onFormSubmit}
+              className="flex min-h-0 flex-col gap-4"
+            >
               <Modal.Header>
                 <Modal.Heading>{title}</Modal.Heading>
               </Modal.Header>

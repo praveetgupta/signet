@@ -8,6 +8,7 @@ import { t } from '@ui/__tests__/test-i18n.ts'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 import { createFakeDeviceFeed } from '@ui/services/engine/fake/fake-devices.ts'
+import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 import type { FakeScenarioId } from '@ui/services/engine/fake/types.ts'
 
 const APP = 'SideStore'
@@ -56,7 +57,23 @@ describe('the install home', () => {
     await renderApp('/install', { devices: createFakeDeviceFeed(false, []) })
     const button = await installButton()
     expect(button.hasAttribute('disabled')).toBe(true)
-    expect(screen.getByText(t('install.readiness.noDevice'))).toBeDefined()
+    expect(
+      await screen.findByText(t('install.readiness.noDevice'))
+    ).toBeDefined()
+  })
+
+  it('does not call a pending Apple ID ready', async () => {
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      overrides: { listAccounts: async () => new Promise(() => {}) }
+    })
+    await renderApp('/install', { engine })
+
+    const button = await installButton()
+    await waitFor(() => expect(button.hasAttribute('disabled')).toBe(true))
+    expect(
+      await screen.findByText(t('install.readiness.checking'))
+    ).toBeDefined()
   })
 })
 

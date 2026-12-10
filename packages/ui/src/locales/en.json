@@ -23,7 +23,8 @@
     "noDevicesHint": "Connect an iPhone or iPad with a cable and unlock it.",
     "openDevices": "Open Devices",
     "tour": "Show me around",
-    "pairByCode": "Pair Apple TV or Vision Pro…"
+    "pairByCode": "Pair Apple TV or Vision Pro…",
+    "checking": "Checking…"
   },
   "nav": {
     "group": {
@@ -118,7 +119,7 @@
     "readiness": {
       "noDevice": "Connect a device first.",
       "noSideStore": "SideStore runs on iPhone and iPad. Use Preload to install apps on an Apple TV or Vision Pro.",
-      "checking": "Checking the device…",
+      "checking": "Checking the device and Apple ID…",
       "device": "Available once the device is ready.",
       "noAccount": "Add an Apple ID first.",
       "blocked": "Use another Apple ID first.",
@@ -208,7 +209,8 @@
         "signedCompressed": "{count, plural, one {# bundle signed} other {# bundles signed}} · compressed for Wi-Fi",
         "phase": {
           "uploading": "Uploading to the device",
-          "installing": "Installing"
+          "installing": "Installing",
+          "done": "Installed"
         },
         "pairing": "Placed in {apps}",
         "shared": "Certificate shared",

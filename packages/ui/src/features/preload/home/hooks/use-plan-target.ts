@@ -1,6 +1,8 @@
 import { useAccountView } from '@ui/features/accounts/hooks/use-account-view.ts'
 import { useDeviceView } from '@ui/features/devices/hooks/use-device-view.ts'
 import type { PlanTarget } from '@ui/features/preload/home/hooks/use-preload-rows.ts'
+import { useAccounts } from '@ui/hooks/queries/use-accounts.ts'
+import { useDevices } from '@ui/hooks/queries/use-devices.ts'
 import {
   useActiveAccount,
   useDeviceInUse,
@@ -13,11 +15,14 @@ import {
  * Apple TV or Vision Pro.
  */
 export const usePlanTarget = () => {
+  const devices = useDevices()
+  const accounts = useAccounts()
   const inUse = useDeviceInUse()
   const account = useActiveAccount()
   const deviceView = useDeviceView(inUse?.udid, inUse?.device)
-  const deviceState = deviceView.state
+  const deviceState = devices.isPending ? 'checking' : deviceView.state
   const accountView = useAccountView(account, useDevicesInUse())
+  const accountState = accounts.isPending ? 'checking' : accountView.state
   const canPlan =
     inUse !== undefined &&
     account !== undefined &&
@@ -35,7 +40,7 @@ export const usePlanTarget = () => {
   return {
     target,
     deviceState,
-    accountState: accountView.state,
+    accountState,
     iosVersion: iosDevice ? info?.productVersion : undefined
   }
 }

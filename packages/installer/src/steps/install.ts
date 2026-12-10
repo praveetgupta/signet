@@ -64,7 +64,7 @@ const install = (
 
   return handle.installIpa(file, {
     onProgress: ({ stage, percent, stagePercent, status, sent, total }) => {
-      if (stage !== phase && stage !== 'done') {
+      if (stage !== phase) {
         context.detail({ kind: 'install-phase', phase: stage })
         phaseStarted = now()
       }

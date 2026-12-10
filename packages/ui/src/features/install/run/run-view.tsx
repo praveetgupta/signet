@@ -1,3 +1,6 @@
+import { useLayoutEffect } from 'react'
+
+import { MAIN_CONTENT_ID } from '@ui/components/shell/constants.ts'
 import { AppStepGroups } from '@ui/features/install/run/components/app-step-groups.tsx'
 import { RunHeader } from '@ui/features/install/run/components/run-header.tsx'
 import { RunOutcome } from '@ui/features/install/run/components/run-outcome.tsx'
@@ -17,6 +20,12 @@ type RunViewProps = { run: ActiveRun }
 export const RunView = ({ run }: RunViewProps) => {
   const target = useRunTarget(run)
   const plan = useRunPlan(run)
+
+  // Starting a run swaps the page without changing the route, so route scroll restoration cannot help here.
+  useLayoutEffect(() => {
+    const main = document.getElementById(MAIN_CONTENT_ID)
+    if (main) main.scrollTop = 0
+  }, [])
 
   return (
     <div className="flex w-full flex-col gap-5">

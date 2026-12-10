@@ -246,6 +246,7 @@ export const installing =
           INSTALLD_STATUSES[Math.min(INSTALLD_STATUSES.length - 1, tick - 1)],
         elapsedMs: tick * TICK_MS
       })
+    context.detail({ kind: 'install-phase', phase: 'done' })
     return undefined
   }
 

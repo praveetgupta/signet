@@ -159,6 +159,8 @@ describe('the Preload page', () => {
     await waitFor(() =>
       expect(installButton().hasAttribute('disabled')).toBe(false)
     )
+    const main = screen.getByRole('main')
+    main.scrollTop = 180
 
     await user.click(installButton())
     // The whole run plays out first: on a busy machine that takes a few seconds.
@@ -175,6 +177,7 @@ describe('the Preload page', () => {
         { timeout: 10_000 }
       )
     ).toBeDefined()
+    expect(main.scrollTop).toBe(0)
     for (const group of [t('preload.run.shared'), 'Feather', 'MyGame'])
       expect(screen.getByRole('list', { name: group })).toBeDefined()
 

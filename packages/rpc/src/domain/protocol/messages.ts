@@ -51,7 +51,9 @@ export const stepDetailSchema = z.discriminatedUnion('kind', [
   }),
   detail('profiles', { count }),
   detail('signed', { bundles: count, compressed: z.boolean() }),
-  detail('install-phase', { phase: z.enum(['uploading', 'installing']) }),
+  detail('install-phase', {
+    phase: z.enum(['uploading', 'installing', 'done'])
+  }),
   detail('pairing', { apps: z.array(z.string()) }),
   detail('certificate-shared', { isShared: z.boolean() })
 ])
