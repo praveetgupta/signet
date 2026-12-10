@@ -2,7 +2,8 @@
 //
 // The Engine is built once, with the Node adapters (`createDesktopEngine`). Each page load of the window gets a
 // fresh MessageChannelMain: the rpc server on one end, the other end posted to the page (`serveEngine`).
-// The renderer never gets file paths of its own: importing IPAs (Phase 9) opens a file dialog here, in main.
+// The renderer never opens files itself: importing IPAs opens a file dialog here, and the resolver accepts only
+// absolute .ipa paths.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
