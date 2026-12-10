@@ -11,7 +11,7 @@ import type { ActiveRun } from '@ui/state/active-run/types.ts'
 /**
  * What each kind of fix does for a failed run: continue from the checkpoint (or start again without one), ask the
  * device to trust this computer and then continue, open the Apple ID, team or replacement-IPA picker, import an
- * IPA the install needs, start again on the other channel, check for a Signet update, or open the anisette servers in Settings.
+ * IPA the install needs, start again on the other channel, check for a Signet update, return to the editable app list, or open the anisette servers in Settings.
  */
 export const useFixHandlers = (
   run: ActiveRun,
@@ -20,7 +20,7 @@ export const useFixHandlers = (
   onChooseIpa: () => void,
   onImportIpa: () => void
 ): FixHandlers & { readonly isPairing: boolean } => {
-  const { resume, restart } = useRun()
+  const { resume, restart, dismiss } = useRun()
   const { updates } = useUiServices()
   const pair = usePairDevice(run.input.udid)
   const navigate = useNavigate()
@@ -34,6 +34,7 @@ export const useFixHandlers = (
     ipa: onChooseIpa,
     import: onImportIpa,
     update: () => updates.retry(),
+    edit: dismiss,
     tryAnyway: () => restart({ tryAnyway: true }),
     channel: () => {
       if (run.kind === 'sidestore')

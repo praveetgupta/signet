@@ -771,6 +771,34 @@ describe('the Preload page', () => {
     expect(updates.retries()).toBe(1)
   }, 20_000)
 
+  it('returns to the editable app list when duplicate identities cannot be installed', async () => {
+    const user = userEvent.setup()
+    const engine = createFakeEngineClient({
+      scenario: 'duplicate-ids',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    await renderApp('/preload', { engine })
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+
+    await user.click(installButton())
+    const box = await screen.findByRole('alert')
+    await user.click(
+      within(box).getByRole('button', { name: t('recovery.edit-apps') })
+    )
+
+    expect(await row('Feather')).toBeDefined()
+    expect(await screen.findByText(t('preload.add.drop'))).toBeDefined()
+    expect(screen.queryByRole('alert')).toBeNull()
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+  }, 20_000)
+
   it('tells the Install page that apps are being installed', async () => {
     const user = userEvent.setup()
     const { history } = await renderApp('/preload')

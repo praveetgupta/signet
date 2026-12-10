@@ -44,6 +44,7 @@ export const fakeScenarioIds = [
   'source-gone',
   'bad-ipa',
   'wrong-app',
+  'duplicate-ids',
   'unsupported-ios',
   'anisette',
   'logs',
@@ -66,6 +67,7 @@ export const fakeFailures: Partial<Record<FakeScenarioId, FakeFailure>> = {
   'source-gone': { stepId: 'resolve-0', code: ErrorCode.ReleaseSourceGone },
   'bad-ipa': { stepId: 'inspect-0', code: ErrorCode.InvalidBundle },
   'wrong-app': { stepId: 'inspect-0', code: ErrorCode.WrongApp },
+  'duplicate-ids': { stepId: 'app-ids', code: ErrorCode.DuplicateBundleIds },
   'unsupported-ios': { stepId: 'inspect-0', code: ErrorCode.UnsupportedIos },
   anisette: { stepId: 'sign-in', code: ErrorCode.AnisetteUnavailable }
 }

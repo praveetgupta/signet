@@ -6,7 +6,7 @@ import type { RunFailure } from '@ui/state/active-run/types.ts'
 /**
  * What pressing a fix does: continue from the checkpoint, ask the device to trust this computer first, start
  * again with another Apple ID, team or IPA or the other channel, import the IPA an install could not fetch itself,
- * open a Settings card, check for a Signet update, or nothing (it only explains).
+ * open a Settings card, check for a Signet update, return to the editable app list, or nothing (it only explains).
  */
 export type FixKind =
   | 'resume'
@@ -18,6 +18,7 @@ export type FixKind =
   | 'import'
   | 'update'
   | 'channel'
+  | 'edit'
   | 'tryAnyway'
   | 'info'
   | 'later'

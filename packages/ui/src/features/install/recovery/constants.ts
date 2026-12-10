@@ -157,7 +157,7 @@ export const fixes = {
     buttonKey: 'recovery.fix.chooseAnotherIpa.button'
   },
   [R.EditApps]: {
-    kind: 'info',
+    kind: 'edit',
     howKey: 'recovery.fix.editApps.how'
   },
   [R.ChooseAnotherChannel]: {

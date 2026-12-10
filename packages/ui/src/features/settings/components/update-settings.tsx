@@ -38,32 +38,34 @@ export const UpdateSettings = () => {
     <Card>
       <Card.Content className="flex flex-col gap-2">
         <h2 className="font-semibold text-lg">{t('updates.screen.label')}</h2>
-        <SettingRow
-          titleId={titleId}
-          title={t('settings.updates.title')}
-          hint={t('settings.updates.hint')}
-        >
-          <div className="flex min-w-0 flex-col items-end gap-1.5">
-            <UpdateStatus state={state} />
-            <div className="flex flex-wrap justify-end gap-2">
-              {actionUrl && actionLabel ? (
-                <Button size="sm" variant="ghost" onPress={openAction}>
-                  {actionLabel}
+        <div className="flex flex-col">
+          <SettingRow
+            titleId={titleId}
+            title={t('settings.updates.title')}
+            hint={t('settings.updates.hint')}
+          >
+            <div className="flex min-w-0 flex-col items-end gap-1.5">
+              <UpdateStatus state={state} />
+              <div className="flex flex-wrap justify-end gap-2">
+                {actionUrl && actionLabel ? (
+                  <Button size="sm" variant="ghost" onPress={openAction}>
+                    {actionLabel}
+                  </Button>
+                ) : null}
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  aria-describedby={titleId}
+                  isDisabled={!canCheck}
+                  isPending={state.phase === 'checking'}
+                  onPress={check}
+                >
+                  {t('settings.updates.check')}
                 </Button>
-              ) : null}
-              <Button
-                size="sm"
-                variant="secondary"
-                aria-describedby={titleId}
-                isDisabled={!canCheck}
-                isPending={state.phase === 'checking'}
-                onPress={check}
-              >
-                {t('settings.updates.check')}
-              </Button>
+              </div>
             </div>
-          </div>
-        </SettingRow>
+          </SettingRow>
+        </div>
       </Card.Content>
     </Card>
   )
