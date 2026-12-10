@@ -32,6 +32,11 @@ export type BodyAnswer = {
   readonly offset: number
 }
 
+export type CachedRelease = {
+  readonly fetchedAt: Date
+  readonly release: ResolvedRelease
+}
+
 export type DownloadResult = {
   readonly file: FileSource
   /** SHA-256 of the file, equal to the release's expected checksum. */

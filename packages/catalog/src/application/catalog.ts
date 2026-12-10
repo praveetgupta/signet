@@ -1,6 +1,10 @@
 // The catalog facade: which apps exist, which release to install, and downloading it safely.
 import { downloadRelease } from '@catalog/application/download.ts'
 import { createManifestSource } from '@catalog/application/manifest-source.ts'
+import {
+  readCachedRelease,
+  writeCachedRelease
+} from '@catalog/application/release-cache.ts'
 import { resolveRelease } from '@catalog/application/resolve.ts'
 import { createSources } from '@catalog/application/sources.ts'
 import type {
@@ -14,6 +18,12 @@ import type { ResolvedRelease } from '@catalog/domain/release.ts'
 import type { CatalogApp, Channel, Manifest } from '@catalog/domain/types.ts'
 import type { CatalogDepsInput } from '@catalog/types.ts'
 import { ErrorCode, SignetError } from '@signet/kernel'
+
+const canFallBack = (error: unknown): boolean =>
+  error instanceof SignetError &&
+  (error.code === ErrorCode.Offline ||
+    error.code === ErrorCode.GithubRateLimited ||
+    error.code === ErrorCode.CatalogUnavailable)
 
 export type {
   DownloadOptions,
@@ -31,7 +41,8 @@ export type Catalog = {
   recommendedChannel(appId: string, iosVersion?: string): Promise<Channel>
   /**
    * The release to download; tries mirrors when the primary source is unusable. Always carries a checksum. A
-   * successful answer is reused briefly (`releaseTtlMs`) so planning and installing do not ask GitHub twice. With
+   * successful answer is reused briefly (`releaseTtlMs`) so planning and installing do not ask GitHub twice; when the
+   * network or GitHub cannot answer, the last good answer is a bounded fallback whose checksum is still enforced. With
    * `version`, that version's release where the channel tags releases by version (Refresh keeps the version).
    */
   resolve(
@@ -55,26 +66,68 @@ export const createCatalog = (input: CatalogDepsInput): Catalog => {
     string,
     { readonly expiresAt: number; readonly release: ResolvedRelease }
   >()
-  const cachedResolve = (
+  const cachedResolve = async (
     app: CatalogApp,
     channel: Channel,
     signal?: AbortSignal,
     version?: string
   ): Promise<ResolvedRelease> => {
     const key = JSON.stringify([app.id, channel, version ?? ''])
+    const now = deps.clock.now().getTime()
     const hit = releases.get(key)
-    if (hit && hit.expiresAt > deps.clock.now().getTime())
-      return Promise.resolve(hit.release)
+    if (hit && hit.expiresAt > now) return hit.release
     releases.delete(key)
-    return resolveRelease(deps, app, channel, signal, version).then(
-      (release) => {
-        releases.set(key, {
-          expiresAt: deps.clock.now().getTime() + deps.config.releaseTtlMs,
-          release
+
+    const saved = await readCachedRelease(deps, app.id, channel, version).catch(
+      (error: unknown) => {
+        deps.logger.warn('saved release answer could not be read', {
+          appId: app.id,
+          channel,
+          cause: error
         })
-        return release
+        return undefined
       }
     )
+    if (saved && now - saved.fetchedAt.getTime() < deps.config.releaseTtlMs) {
+      releases.set(key, {
+        expiresAt: saved.fetchedAt.getTime() + deps.config.releaseTtlMs,
+        release: saved.release
+      })
+      return saved.release
+    }
+
+    try {
+      const release = await resolveRelease(deps, app, channel, signal, version)
+      const fetchedAt = deps.clock.now()
+      releases.set(key, {
+        expiresAt: fetchedAt.getTime() + deps.config.releaseTtlMs,
+        release
+      })
+      try {
+        await writeCachedRelease(deps, { fetchedAt, release }, channel, version)
+      } catch (error) {
+        deps.logger.warn('release answer could not be saved', {
+          appId: app.id,
+          channel,
+          cause: error
+        })
+      }
+      return release
+    } catch (error) {
+      if (
+        saved &&
+        canFallBack(error) &&
+        now - saved.fetchedAt.getTime() < deps.config.releaseFallbackTtlMs
+      ) {
+        deps.logger.warn('using the last good release answer', {
+          appId: app.id,
+          channel,
+          cause: error
+        })
+        return saved.release
+      }
+      throw error
+    }
   }
 
   const app = async (appId: string): Promise<CatalogApp> => {

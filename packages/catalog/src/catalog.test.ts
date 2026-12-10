@@ -13,6 +13,7 @@ import {
 } from '@catalog/domain/manifest.ts'
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
+import { createMemorySourceStore } from '@catalog/infrastructure/memory-source-store.ts'
 import {
   bytesFileSource,
   type Clock,
@@ -307,6 +308,95 @@ describe('release resolution', () => {
         url.includes('SideStore/SideStore/releases/latest')
       )
     ).toHaveLength(2)
+  })
+
+  it('reuses a fresh saved release answer in a new catalog instance', async () => {
+    const now = 1_000
+    const clock: Clock = { now: () => new Date(now) }
+    const sourceStore = createMemorySourceStore()
+    const firstHttp = fakeHttp({
+      'SideStore/SideStore/releases/latest': () =>
+        respond(200, githubRelease('SideStore.ipa', ipaSha))
+    })
+    const first = createCatalog({
+      http: firstHttp.client,
+      store: memoryStore(),
+      sourceStore,
+      clock,
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    await first.resolve('sidestore', 'stable')
+
+    const secondHttp = fakeHttp({})
+    const second = createCatalog({
+      http: secondHttp.client,
+      store: memoryStore(),
+      sourceStore,
+      clock,
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    await expect(second.resolve('sidestore', 'stable')).resolves.toMatchObject({
+      sha256: ipaSha
+    })
+    expect(
+      secondHttp.requested.filter((url) => url.includes('/releases/'))
+    ).toHaveLength(0)
+  })
+
+  it('uses a bounded stale release answer when GitHub is rate-limiting, never when the source is gone', async () => {
+    let now = 1_000
+    const clock: Clock = { now: () => new Date(now) }
+    const sourceStore = createMemorySourceStore()
+    const first = createCatalog({
+      http: fakeHttp({
+        'SideStore/SideStore/releases/latest': () =>
+          respond(200, githubRelease('SideStore.ipa', ipaSha))
+      }).client,
+      store: memoryStore(),
+      sourceStore,
+      clock,
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    await first.resolve('sidestore', 'stable')
+    now += 10 * 60 * 1000
+
+    const limitedHttp = fakeHttp({
+      'releases/latest': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' })
+    })
+    const limited = createCatalog({
+      http: limitedHttp.client,
+      store: memoryStore(),
+      sourceStore,
+      clock,
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    await expect(limited.resolve('sidestore', 'stable')).resolves.toMatchObject(
+      { sha256: ipaSha, version: '0.7.0' }
+    )
+
+    const gone = createCatalog({
+      http: fakeHttp({}).client,
+      store: memoryStore(),
+      sourceStore,
+      clock,
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    await expect(gone.resolve('sidestore', 'stable')).rejects.toMatchObject({
+      code: ErrorCode.ReleaseSourceGone
+    })
+
+    now += 24 * 60 * 60 * 1000
+    const tooOld = createCatalog({
+      http: limitedHttp.client,
+      store: memoryStore(),
+      sourceStore,
+      clock,
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+    await expect(tooOld.resolve('sidestore', 'stable')).rejects.toMatchObject({
+      code: ErrorCode.GithubRateLimited
+    })
   })
 
   it('tries a mirror when GitHub rate-limits the primary source', async () => {
