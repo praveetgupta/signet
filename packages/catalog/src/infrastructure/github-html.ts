@@ -13,6 +13,7 @@ import type {
 import type { CatalogDeps } from '@catalog/types.ts'
 import {
   compact,
+  decodeUrlComponent,
   ErrorCode,
   type HttpResponse,
   readBody,
@@ -50,13 +51,8 @@ const decodeEntities = (value: string): string =>
     }
   )
 
-const decodePathPart = (value: string): string => {
-  try {
-    return decodeURIComponent(value)
-  } catch {
-    return value
-  }
-}
+const decodeUrlComponentOrSelf = (value: string): string =>
+  decodeUrlComponent(value) ?? value
 
 const unavailable = (message: string, data: Record<string, unknown>) =>
   new SignetError(ErrorCode.CatalogUnavailable, { message, data })
@@ -130,8 +126,8 @@ const releaseFragmentLocation = (
       throw unavailable('GitHub release page named its assets incorrectly', {})
 
     return [
-      `${decodePathPart(owner)}/${decodePathPart(repo)}`,
-      decodePathPart(tag)
+      `${decodeUrlComponentOrSelf(owner)}/${decodeUrlComponentOrSelf(repo)}`,
+      decodeUrlComponentOrSelf(tag)
     ]
   }
 
@@ -205,15 +201,15 @@ const releaseDownload = (
     parts[3] !== 'releases' ||
     parts[4] !== 'download' ||
     !tag ||
-    decodePathPart(tag) !== version ||
+    decodeUrlComponentOrSelf(tag) !== version ||
     !name
   )
     return undefined
 
   return [
-    `${decodePathPart(owner)}/${decodePathPart(repo)}`,
+    `${decodeUrlComponentOrSelf(owner)}/${decodeUrlComponentOrSelf(repo)}`,
     url.toString(),
-    decodePathPart(name)
+    decodeUrlComponentOrSelf(name)
   ]
 }
 

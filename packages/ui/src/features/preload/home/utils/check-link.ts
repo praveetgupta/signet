@@ -1,3 +1,4 @@
+import { decodeUrlComponent } from '@signet/kernel'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
 const HTTPS = 'https:'
@@ -18,7 +19,9 @@ export const linkProblem = (value: string): TranslationKey | undefined => {
   if (!url) return 'preload.link.invalid'
   if (url.protocol !== HTTPS) return 'preload.link.httpsOnly'
   if (url.username || url.password) return 'preload.link.noCredentials'
-  if (!IPA.test(decodeURIComponent(url.pathname))) return 'preload.link.notIpa'
+  const path = decodeUrlComponent(url.pathname)
+  if (path === undefined) return 'preload.link.invalid'
+  if (!IPA.test(path)) return 'preload.link.notIpa'
   return undefined
 }
 
@@ -27,7 +30,7 @@ export const linkLabel = (value: string): string => {
   const url = new URL(value.trim())
   const last = url.pathname.split('/').filter(Boolean).pop()
 
-  return last ? decodeURIComponent(last) : url.host
+  return last ? (decodeUrlComponent(last) ?? last) : url.host
 }
 
 const SHA256 = /^[0-9a-f]{64}$/

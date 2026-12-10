@@ -536,10 +536,17 @@ describe('the Preload page', () => {
       await screen.findByRole('button', { name: t('preload.add.link') })
     )
     const dialog = await screen.findByRole('dialog')
-    await user.type(
-      within(dialog).getByLabelText(t('preload.link.label')),
-      'https://example.com/Checked.ipa'
+    const url = within(dialog).getByLabelText(t('preload.link.label'))
+    await user.type(url, 'https://example.com/%zz.ipa')
+    await user.click(
+      within(dialog).getByRole('button', { name: t('preload.link.add') })
     )
+    expect(
+      await within(dialog).findByText(t('preload.link.invalid'))
+    ).toBeDefined()
+
+    await user.clear(url)
+    await user.type(url, 'https://example.com/Checked.ipa')
     const checksum = within(dialog).getByLabelText(
       t('preload.link.checksumLabel')
     )

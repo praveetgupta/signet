@@ -1,17 +1,22 @@
 // The fake host's side of named IPAs: there is no file system, so a picked file is an empty file with its name.
 // Direct links no longer arrive here; the fake run shows their download step like the real Engine.
-import { bytesFileSource, type FileSource } from '@signet/kernel'
+import {
+  bytesFileSource,
+  decodeUrlComponent,
+  type FileSource
+} from '@signet/kernel'
 import type { ExternalIpa } from '@signet/rpc'
 
 const DOWNLOAD_MS = 600
 
 const lastSegment = (path: string) => path.split(/[\\/]/).pop() || path
 
-const nameOf = (ipa: ExternalIpa) =>
-  ipa.kind === 'file'
-    ? lastSegment(ipa.path)
-    : decodeURIComponent(lastSegment(new URL(ipa.url).pathname)) ||
-      'download.ipa'
+const nameOf = (ipa: ExternalIpa) => {
+  if (ipa.kind === 'file') return lastSegment(ipa.path)
+  const linkName = lastSegment(new URL(ipa.url).pathname)
+
+  return decodeUrlComponent(linkName) || linkName || 'download.ipa'
+}
 
 export const createFakeResolveIpa =
   (delayMs: number) =>

@@ -1,7 +1,7 @@
 // What the fake Engine knows about the apps the Preload page adds: a catalog app by its id, a picked file or a link
 // by its name. A name with "Encrypted" in it plays an App Store app, "Future" one that needs a newer iOS, and
 // "NotAnApp" a file that isn't one; StikDebug is already on the device in an older version.
-import { ErrorCode, SignetError } from '@signet/kernel'
+import { decodeUrlComponent, ErrorCode, SignetError } from '@signet/kernel'
 import type { FakeApp, FakeAppSource } from '@ui/services/engine/fake/types.ts'
 
 const CATALOG: Readonly<Record<string, FakeApp>> = {
@@ -74,11 +74,13 @@ export const fakeAppFor = (source: FakeAppSource): FakeApp => {
       ? { ...app, version: 'nightly-20261018' }
       : app
   }
+  const linkName =
+    source.kind === 'url'
+      ? new URL(source.url).pathname.split('/').pop()
+      : undefined
   const name =
     source.kind === 'url'
-      ? decodeURIComponent(
-          new URL(source.url).pathname.split('/').pop() ?? 'download.ipa'
-        )
+      ? decodeUrlComponent(linkName ?? '') || linkName || 'download.ipa'
       : source.file.name
   if (name.includes('NotAnApp'))
     throw new SignetError(ErrorCode.InvalidBundle, { data: { name } })
