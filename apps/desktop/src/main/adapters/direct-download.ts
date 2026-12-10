@@ -1,12 +1,14 @@
 // Direct .ipa URL downloads for the desktop host: resumed only when the server gave a trustworthy length and
-// Range answer, completed cache entries reused only for a caller-supplied SHA-256 they still match, and unverified
-// bytes always hidden. The installer turns these into ordinary download steps; the RPC resolver uses the same code
-// for compatibility with older callers.
+// Range answer, and unverified bytes always hidden. Unverified and Range state is keyed by the exact resource URL
+// (its query can choose a different file); completed reuse is keyed or found by SHA-256 and always rehashed, so
+// signed-link query/file-name variations can share bytes without two different resources sharing state.
+// The installer turns these into ordinary download steps; the RPC resolver uses the same code for older callers.
 import { createHash } from 'node:crypto'
 
 import type {
   DirectBodyAnswer,
   DirectDownloadMetadata,
+  DirectResumeSelection,
   DirectResumeState
 } from '@desktop/main/adapters/types.ts'
 import { DEFAULT_CATALOG_CONFIG, type DownloadStore } from '@signet/catalog'
@@ -23,8 +25,7 @@ import {
   type HttpClient,
   isTransientHttpStatus,
   retry,
-  SignetError,
-  urlWithoutSecrets
+  SignetError
 } from '@signet/kernel'
 
 export type DirectDownloaderDeps = {
@@ -39,12 +40,40 @@ export type DirectDownloaderDeps = {
 /** Name for a URL whose path does not end in one. */
 const FALLBACK_NAME = 'download.ipa'
 
-/** One store entry per URL; the last path segment keeps the file's name for the UI. */
-const urlKey = (url: string): string => {
-  const publicUrl = urlWithoutSecrets(url)
-  const name = new URL(publicUrl).pathname.split('/').pop() || FALLBACK_NAME
+const digestOf = (value: string): string =>
+  createHash('sha256').update(value).digest('hex')
 
-  return `urls/${createHash('sha256').update(publicUrl).digest('hex')}/${name}`
+const fileNameOf = (url: URL): string =>
+  url.pathname.split('/').pop() || FALLBACK_NAME
+
+/**
+ * The exact resource a URL names, for unverified bytes and Range resume. The query is significant here: many
+ * download endpoints choose the file in it. Only the fragment is left out because it is never sent to the server.
+ */
+const exactUrlKey = (value: string): string => {
+  const url = new URL(value)
+  url.hash = ''
+
+  return `urls/${digestOf(url.href)}/${fileNameOf(url)}`
+}
+
+/** A verified file's preferred entry. The file name keeps IPA savings recognizable; aliases find other names. */
+const checksumKey = (sha256: string, url: string): string =>
+  `sha256/${sha256}/${fileNameOf(new URL(url))}`
+
+/** Where a content digest remembers the cache entry that already holds those exact bytes. */
+const aliasKey = (sha256: string): string => `aliases/${sha256}`
+
+/** The entry this request writes or resumes, and the exact-URL entry an earlier unverified download may have used. */
+const keysFor = (
+  ipa: DirectDownloadRequest
+): { readonly exact: string; readonly primary: string } => {
+  const exact = exactUrlKey(ipa.url)
+
+  return {
+    exact,
+    primary: ipa.sha256 ? checksumKey(ipa.sha256, ipa.url) : exact
+  }
 }
 
 const metadataKey = (key: string): string => `${key}.resume.json`
@@ -181,6 +210,38 @@ const hashFile = async (file: FileSource) => {
   return { hash, size }
 }
 
+/** Remembers which entry holds a digest, without copying the IPA. Aliases are hints: bytes are rehashed before use. */
+const writeAlias = async (
+  store: DownloadStore,
+  sha256: string,
+  key: string
+): Promise<void> => {
+  try {
+    await store.put(aliasKey(sha256), byteStream(key), async () => {})
+  } catch {
+    // Reuse still works for the exact URL when the small alias cannot be written.
+  }
+}
+
+const readAlias = async (
+  store: DownloadStore,
+  sha256: string
+): Promise<string | undefined> => {
+  const key = aliasKey(sha256)
+  const alias = await store.get(key)
+  if (!alias || alias.size === 0 || alias.size > 4096) return undefined
+  const target = new TextDecoder().decode(await alias.slice(0, alias.size))
+
+  return /^[\x20-\x7e]+$/u.test(target) ? target : undefined
+}
+
+const dropAlias = async (
+  store: DownloadStore,
+  sha256: string
+): Promise<void> => {
+  await store.delete(aliasKey(sha256)).catch(() => {})
+}
+
 /** Reuses a completed direct download only when its cached bytes still prove the caller's checksum. */
 const verifiedCache = async (
   store: DownloadStore,
@@ -200,6 +261,76 @@ const verifiedCache = async (
   await store.delete(key)
 
   return undefined
+}
+
+/** Finds verified bytes by this URL's preferred checksum entry, the exact URL an inspection used, or a digest alias. */
+const cachedDownload = async (
+  store: DownloadStore,
+  keys: { readonly exact: string; readonly primary: string },
+  sha256: string | undefined,
+  maxBytes: number
+): Promise<{ file: FileSource; sha256: string } | undefined> => {
+  if (!sha256) return undefined
+  const primary = await verifiedCache(store, keys.primary, sha256, maxBytes)
+  if (primary) return primary
+
+  if (keys.exact !== keys.primary) {
+    const exact = await verifiedCache(store, keys.exact, sha256, maxBytes)
+    if (exact) {
+      await writeAlias(store, sha256, keys.exact)
+      return exact
+    }
+  }
+
+  const aliased = await readAlias(store, sha256)
+  if (!aliased) return undefined
+  if (aliased === keys.primary) {
+    await dropAlias(store, sha256)
+    return undefined
+  }
+  const hit = await verifiedCache(store, aliased, sha256, maxBytes)
+  if (hit) return hit
+  await dropAlias(store, sha256)
+
+  return undefined
+}
+
+const hasResume = (state: DirectResumeState): boolean =>
+  state.metadata !== undefined || state.received > 0
+
+/** A pinned install can continue the exact URL's interrupted inspection download before starting a shared one. */
+const selectResume = async (
+  store: DownloadStore,
+  keys: { readonly exact: string; readonly primary: string },
+  sha256: string | undefined,
+  maxBytes: number
+): Promise<DirectResumeSelection> => {
+  const resume = await readResume(store, keys.primary, sha256, maxBytes)
+  if (resume.file && resume.sha256) {
+    await writeAlias(store, resume.sha256, keys.primary)
+
+    return {
+      key: keys.primary,
+      resume,
+      cached: { file: resume.file, sha256: resume.sha256 }
+    }
+  }
+  if (!sha256 || keys.exact === keys.primary || hasResume(resume))
+    return { key: keys.primary, resume }
+
+  const exactResume = await readResume(store, keys.exact, sha256, maxBytes)
+  if (exactResume.file && exactResume.sha256) {
+    await writeAlias(store, sha256, keys.exact)
+
+    return {
+      key: keys.exact,
+      resume: exactResume,
+      cached: { file: exactResume.file, sha256: exactResume.sha256 }
+    }
+  }
+  if (hasResume(exactResume)) return { key: keys.exact, resume: exactResume }
+
+  return { key: keys.primary, resume }
 }
 
 /** Reads the hidden partial and its metadata, and either reuses it safely or drops inconsistent state. */
@@ -413,6 +544,7 @@ const downloadUnresumable = async (
     digest = verifyChecksum(hash, ipa.sha256)
   })
   if (!digest) throw new SignetError(ErrorCode.Unexpected, {})
+  await writeAlias(deps.store, digest, key)
 
   return { file, sha256: digest, cached: false }
 }
@@ -423,14 +555,12 @@ const downloadOnce = async (
   options: DirectDownloadOptions
 ): Promise<DirectDownloadResult> => {
   const { store, maxBytes = DEFAULT_CATALOG_CONFIG.maxDownloadBytes } = deps
-  const key = urlKey(ipa.url)
-  const cached = await verifiedCache(store, key, ipa.sha256, maxBytes)
+  const keys = keysFor(ipa)
+  const cached = await cachedDownload(store, keys, ipa.sha256, maxBytes)
   if (cached) return { ...cached, cached: true }
-  const resume = await readResume(store, key, ipa.sha256, maxBytes)
-  if (resume.file) {
-    if (!resume.sha256) throw new SignetError(ErrorCode.Unexpected, {})
-    return { file: resume.file, sha256: resume.sha256, cached: true }
-  }
+  const selected = await selectResume(store, keys, ipa.sha256, maxBytes)
+  if (selected.cached) return { ...selected.cached, cached: true }
+  const { key, resume } = selected
 
   const answer = await requestDirect(
     deps,
@@ -482,6 +612,7 @@ const downloadOnce = async (
   const file = await store.completePartial(key)
   await store.deletePartial(metadataKey(key))
   if (!digest) throw new SignetError(ErrorCode.Unexpected, {})
+  await writeAlias(store, digest, key)
 
   return { file, sha256: digest, cached: false }
 }
@@ -521,7 +652,7 @@ const download = async (
   ipa: DirectDownloadRequest,
   options: DirectDownloadOptions
 ): Promise<DirectDownloadResult> =>
-  withDownloadLock(urlKey(ipa.url), () =>
+  withDownloadLock(keysFor(ipa).primary, () =>
     retry(() => downloadOnce(deps, ipa, options), {
       retryOn: retryableDownloadFailure,
       ...compact({ signal: options.signal, sleep: deps.sleep })

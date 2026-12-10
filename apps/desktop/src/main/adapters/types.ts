@@ -47,6 +47,12 @@ export type DirectResumeState = {
   readonly sha256?: string
 }
 
+export type DirectResumeSelection = {
+  readonly key: string
+  readonly resume: DirectResumeState
+  readonly cached?: { readonly file: FileSource; readonly sha256: string }
+}
+
 export type DirectBodyAnswer = {
   readonly body: ReadableStream<Uint8Array>
   readonly offset: number

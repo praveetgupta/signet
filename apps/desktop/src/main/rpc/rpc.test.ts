@@ -363,7 +363,7 @@ describe('createIpaResolver', () => {
     )
     expect(requests).toBe(1)
 
-    const key = `urls/${createHash('sha256').update(url).digest('hex')}/Thing.ipa`
+    const key = `sha256/${sha256}/Thing.ipa`
     await writeFile(join(dir, key), 'corrupted!')
     await resolve(ipa, signal)
     expect(requests).toBe(2)
