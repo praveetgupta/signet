@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Dwie aplikacje korzystałyby z tej samej tożsamości",
-        "body": "Każda aplikacja w jednym uruchomieniu potrzebuje własnego identyfikatora pakietu. Zmień lub wyczyść jeden niestandardowy identyfikator, a następnie spróbuj ponownie."
+        "body": "Identyfikatory pakietu muszą być unikalne w każdej aplikacji i rozszerzeniu w jednym przebiegu. Zmień jeden niestandardowy identyfikator lub usuń jedną aplikację i spróbuj ponownie."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Otwórz Ustawienia systemowe › Prywatność i ochrona › Sieć lokalna, włącz Signet i spróbuj ponownie. Możesz też podłączyć urządzenie kablem."
       },
       "editApps": {
-        "how": "Wróć do wstępnego ładowania, zmień lub wyczyść jeden niestandardowy identyfikator pakietu, a następnie zacznij od nowa."
+        "how": "Wróć do wstępnego ładowania, zmień jeden niestandardowy identyfikator pakietu lub usuń jedną aplikację, a następnie zacznij od nowa."
       }
     },
     "reportHint": "Otwiera nowe zgłoszenie na GitHubie z wypełnioną diagnostyką. Nic nie jest wysyłane, dopóki go nie wyślesz.",

@@ -32,6 +32,26 @@ const install = (apps: AppSource[]) => ({
   apps
 })
 
+/** Give every inspected fake app one optional share extension. */
+const withExtension = async (h: ReturnType<typeof createHarness>) => {
+  const inspect = h.signer.signer.inspect.bind(h.signer.signer)
+  h.signer.signer.inspect = async (ipa, signal) => {
+    const inspection = await inspect(ipa, signal)
+
+    return {
+      ...inspection,
+      nested: [
+        {
+          path: 'PlugIns/Share.appex',
+          kind: 'appex' as const,
+          identifier: `${inspection.app.identifier}.share`,
+          name: 'Share'
+        }
+      ]
+    }
+  }
+}
+
 describe('installApps', () => {
   it('installs catalog apps and files in sequence with one sign-in and one certificate', async () => {
     const h = createHarness({
@@ -119,24 +139,6 @@ describe('installApps', () => {
   })
 
   it('does not provision optional extensions when they are stripped', async () => {
-    const withExtension = async (h: ReturnType<typeof createHarness>) => {
-      const inspect = h.signer.signer.inspect.bind(h.signer.signer)
-      h.signer.signer.inspect = async (ipa, signal) => {
-        const inspection = await inspect(ipa, signal)
-
-        return {
-          ...inspection,
-          nested: [
-            {
-              path: 'PlugIns/Share.appex',
-              kind: 'appex' as const,
-              identifier: `${inspection.app.identifier}.share`,
-              name: 'Share'
-            }
-          ]
-        }
-      }
-    }
     const plain = createHarness()
     await withExtension(plain)
     const kept = await plain.engine.installApps(install([file('one.ipa')]), {
@@ -187,6 +189,34 @@ describe('installApps', () => {
     expect(result.error).toMatchObject({
       code: ErrorCode.DuplicateBundleIds,
       data: { bundleIds: ['dev.signet.same'] }
+    })
+    expect(h.apple.calls.provisioned).toEqual([])
+    expect(h.devices.calls.installs).toEqual([])
+  })
+
+  it('refuses a custom main identity another app extension already uses', async () => {
+    const h = createHarness({
+      signerIds: {
+        'one.ipa': 'com.example.one',
+        'two.ipa': 'com.example.two'
+      }
+    })
+    await withExtension(h)
+    const collision = `com.example.one.${FREE_TEAM.id}.share`
+    const result = await h.engine.installApps(
+      install([
+        file('one.ipa'),
+        { ...file('two.ipa'), customize: { bundleId: collision } }
+      ]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('failed')
+    if (result.status !== 'failed') return
+    expect(result.failedStep).toBe('app-ids')
+    expect(result.error).toMatchObject({
+      code: ErrorCode.DuplicateBundleIds,
+      data: { bundleIds: [collision] }
     })
     expect(h.apple.calls.provisioned).toEqual([])
     expect(h.devices.calls.installs).toEqual([])

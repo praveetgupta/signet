@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Kaksi sovellusta käyttäisivät samaa identiteettiä",
-        "body": "Jokainen yhden ajon sovellus tarvitsee oman pakettitunnisteen. Muuta tai tyhjennä yksi mukautettu tunniste ja yritä sitten uudelleen."
+        "body": "Paketin tunnisteiden on oltava yksilöllisiä jokaisessa sovelluksessa ja laajennuksessa yhdellä kertaa. Vaihda yksi mukautettu tunniste tai poista yksi sovellus ja yritä sitten uudelleen."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Avaa Järjestelmäasetukset › Tietosuoja ja turvallisuus › Paikallisverkko, kytke Signet päälle ja yritä uudelleen. Tai yhdistä laite kaapelilla."
       },
       "editApps": {
-        "how": "Palaa esilataukseen, muuta tai tyhjennä yksi mukautettu paketin tunniste ja aloita sitten uudelleen."
+        "how": "Palaa esilataukseen, vaihda yksi mukautettu paketin tunniste tai poista yksi sovellus ja aloita sitten uudelleen."
       }
     },
     "reportHint": "Avaa uuden GitHub-issuen, johon diagnostiikka on valmiiksi täytetty. Mitään ei lähetetä, ennen kuin lähetät sen.",

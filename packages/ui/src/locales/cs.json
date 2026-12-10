@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Dvě aplikace by používaly stejnou identitu",
-        "body": "Každá aplikace v jednom spuštění potřebuje svůj vlastní identifikátor balíčku. Změňte nebo vymažte jeden vlastní identifikátor a zkuste to znovu."
+        "body": "Identifikátory balíčku musí být jedinečné pro každou aplikaci a rozšíření v jednom spuštění. Změňte jeden vlastní identifikátor nebo odeberte jednu aplikaci a zkuste to znovu."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Otevři Nastavení systému › Soukromí a zabezpečení › Místní síť, zapni Signet a zkus to znovu. Nebo zařízení připoj kabelem."
       },
       "editApps": {
-        "how": "Vraťte se na Předběžné načtení, změňte nebo vymažte jeden vlastní identifikátor balíčku a začněte znovu."
+        "how": "Zpět na Předběžné načtení změňte jeden vlastní identifikátor balíčku nebo odeberte jednu aplikaci a začněte znovu."
       }
     },
     "reportHint": "Otevře nový problém na GitHubu s vyplněnou diagnostikou. Nic se neodešle, dokud ho sám neodešleš.",

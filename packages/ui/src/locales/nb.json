@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "To apper vil bruke samme identitet",
-        "body": "Hver app i en kjøring trenger sin egen buntidentifikator. Endre eller slett én egendefinert identifikator, og prøv på nytt."
+        "body": "Bundleidentifikatorer må være unike på tvers av hver app og utvidelse i én kjøring. Endre én egendefinert identifikator eller fjern én app, og prøv på nytt."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Åpne Systeminnstillinger › Personvern og sikkerhet › Lokalt nettverk, slå på Signet og prøv igjen. Eller koble til enheten med kabel."
       },
       "editApps": {
-        "how": "Tilbake på forhåndsinnlast, endre eller fjern én egendefinert pakkeidentifikator, og start på nytt."
+        "how": "Tilbake på forhåndsinnlast, endre én egendefinert pakkeidentifikator eller fjern én app, og start på nytt."
       }
     },
     "reportHint": "Åpner et nytt GitHub-issue med diagnostikken utfylt. Ingenting sendes før du sender det inn.",

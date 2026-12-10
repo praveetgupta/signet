@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Two apps would use the same identity",
-        "body": "Each app in one run needs its own bundle identifier. Change or clear one custom identifier, then try again."
+        "body": "Bundle identifiers must be unique across every app and extension in one run. Change one custom identifier or remove one app, then try again."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Open System Settings › Privacy & Security › Local Network, turn on Signet, then try again. Or connect the device with a cable."
       },
       "editApps": {
-        "how": "Back on Preload, change or clear one custom bundle identifier, then start again."
+        "how": "Back on Preload, change one custom bundle identifier or remove one app, then start again."
       }
     },
     "reportHint": "Opens a new GitHub issue with the diagnostics filled in. Nothing is sent until you submit it.",

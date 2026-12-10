@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Twee apps zouden dezelfde identiteit gebruiken",
-        "body": "Elke app in één run heeft een eigen bundel-ID nodig. Wijzig of wis één aangepaste ID en probeer het opnieuw."
+        "body": "Bundel-ID's moeten in één keer uniek zijn voor elke app en extensie. Wijzig één aangepaste ID of verwijder één app en probeer het vervolgens opnieuw."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Open Systeeminstellingen › Privacy en beveiliging › Lokaal netwerk, zet Signet aan en probeer het daarna opnieuw. Of verbind het apparaat met een kabel."
       },
       "editApps": {
-        "how": "Terug bij Preload wijzigt of wist u één aangepaste bundel-ID en begint u opnieuw."
+        "how": "Terug bij Preload wijzigt u één aangepaste bundel-ID of verwijdert u één app en begint u opnieuw."
       }
     },
     "reportHint": "Opent een nieuw GitHub-issue met de diagnostiek al ingevuld. Er wordt niets verstuurd voordat je het indient.",

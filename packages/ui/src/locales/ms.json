@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Dua aplikasi akan menggunakan identiti yang sama",
-        "body": "Setiap apl dalam satu larian memerlukan pengecam bundle sendiri. Tukar atau kosongkan satu pengecam tersuai, kemudian cuba lagi."
+        "body": "Pengecam himpunan mestilah unik merentas setiap apl dan sambungan dalam satu larian. Tukar satu pengecam tersuai atau alih keluar satu apl, kemudian cuba lagi."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Buka Tetapan Sistem › Privasi & Keselamatan › Rangkaian Setempat, hidupkan Signet, kemudian cuba lagi. Atau sambungkan peranti dengan kabel."
       },
       "editApps": {
-        "how": "Kembali pada Pramuat, tukar atau kosongkan satu pengecam berkas tersuai, kemudian mulakan semula."
+        "how": "Kembali pada Pramuat, tukar satu pengecam berkas tersuai atau alih keluar satu apl, kemudian mulakan semula."
       }
     },
     "reportHint": "Membuka isu GitHub baharu dengan diagnostik yang sudah diisi. Tiada apa-apa dihantar sehingga anda menyerahkannya.",

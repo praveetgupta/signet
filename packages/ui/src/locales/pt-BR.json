@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Dois aplicativos usariam a mesma identidade",
-        "body": "Cada aplicativo em uma execução precisa de seu próprio identificador de pacote. Altere ou limpe um identificador personalizado e tente novamente."
+        "body": "Os identificadores de pacote precisam ser exclusivos em cada aplicativo e extensão de uma só vez. Altere um identificador personalizado ou remova um aplicativo e tente novamente."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Abra Ajustes do Sistema › Privacidade e Segurança › Rede Local, ative o Signet e tente de novo. Ou conecte o dispositivo com um cabo."
       },
       "editApps": {
-        "how": "De volta ao pré-carregamento, altere ou limpe um identificador de pacote personalizado e comece novamente."
+        "how": "De volta ao pré-carregamento, altere um identificador de pacote personalizado ou remova um aplicativo e comece novamente."
       }
     },
     "reportHint": "Abre uma nova issue no GitHub com o diagnóstico preenchido. Nada é enviado até você confirmar.",

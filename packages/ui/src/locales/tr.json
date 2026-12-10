@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "İki uygulama aynı kimliği kullanır",
-        "body": "Tek çalıştırmadaki her uygulamanın kendi paket tanımlayıcısına ihtiyacı vardır. Özel tanımlayıcılardan birini değiştirin veya temizleyin, ardından tekrar deneyin."
+        "body": "Paket tanımlayıcıları tek çalıştırmada her uygulama ve uzantıda benzersiz olmalıdır. Özel tanımlayıcılardan birini değiştirin veya bir uygulamayı kaldırın, ardından tekrar deneyin."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Sistem Ayarları › Gizlilik ve Güvenlik › Yerel Ağ’ı açın, Signet’u etkinleştirin, sonra yeniden deneyin. Ya da cihazı kabloyla bağlayın."
       },
       "editApps": {
-        "how": "Ön Yükleme'ye döndüğünüzde özel paket tanımlayıcılarından birini değiştirin veya temizleyin, ardından yeniden başlayın."
+        "how": "Ön Yükleme'ye geri döndüğünüzde, bir özel paket tanımlayıcısını değiştirin veya bir uygulamayı kaldırın ve ardından yeniden başlayın."
       }
     },
     "reportHint": "Tanılama bilgileri doldurulmuş yeni bir GitHub sorunu açar. Siz göndermeden hiçbir şey gönderilmez.",

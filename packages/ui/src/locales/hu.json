@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Két alkalmazás ugyanazt az identitást használja",
-        "body": "Egy futtatásban minden alkalmazásnak saját kötegazonosítóra van szüksége. Módosítson vagy töröljön egy egyéni azonosítót, majd próbálkozzon újra."
+        "body": "A csomagazonosítóknak minden alkalmazásban és bővítményben egyedinek kell lenniük egy futtatás során. Módosítson egy egyéni azonosítót, vagy távolítson el egy alkalmazást, majd próbálkozzon újra."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Nyisd meg a Rendszerbeállítások › Adatvédelem és biztonság › Helyi hálózat részt, kapcsold be az Signet-ot, majd próbáld újra. Vagy csatlakoztasd az eszközt kábellel."
       },
       "editApps": {
-        "how": "Visszatérve az előtöltésre, módosítsa vagy törölje az egyéni csomagazonosítót, majd kezdje újra."
+        "how": "Visszatérve az előtöltésre, módosítson egy egyéni csomagazonosítót, vagy távolítson el egy alkalmazást, majd kezdje újra."
       }
     },
     "reportHint": "Új GitHub-hibajegyet nyit a kitöltött diagnosztikával. Semmi nem kerül elküldésre, amíg be nem küldöd.",

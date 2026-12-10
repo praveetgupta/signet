@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Två appar skulle använda samma identitet",
-        "body": "Varje app i en körning behöver sin egen paketidentifierare. Ändra eller rensa en anpassad identifierare och försök sedan igen."
+        "body": "Paketidentifierare måste vara unika för varje app och tillägg i en körning. Ändra en anpassad identifierare eller ta bort en app och försök sedan igen."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Öppna Systeminställningar › Integritet och säkerhet › Lokalt nätverk, slå på Signet och försök igen. Eller anslut enheten med en kabel."
       },
       "editApps": {
-        "how": "Tillbaka på Preload, ändra eller rensa en anpassad paketidentifierare och börja sedan om."
+        "how": "Tillbaka på Preload, ändra en anpassad paketidentifierare eller ta bort en app och börja sedan om."
       }
     },
     "reportHint": "Öppnar ett nytt GitHub-ärende med diagnostiken ifylld. Inget skickas förrän du skickar in det.",

@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Dues aplicacions utilitzarien la mateixa identitat",
-        "body": "Cada aplicació en una execució necessita el seu propi identificador de paquet. Canvia o esborra un identificador personalitzat i torna-ho a provar."
+        "body": "Els identificadors de paquets han de ser únics en cada aplicació i extensió en una sola execució. Canvia un identificador personalitzat o elimina una aplicació i torna-ho a provar."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Obre Configuració del sistema › Privacitat i seguretat › Xarxa local, activa Signet i torna-ho a provar. O connecta el dispositiu amb un cable."
       },
       "editApps": {
-        "how": "Torna a carregar prèviament, canvia o esborra un identificador de paquet personalitzat i torna a començar."
+        "how": "Torneu a la càrrega prèvia, canvieu un identificador de paquet personalitzat o suprimiu una aplicació i torneu a començar."
       }
     },
     "reportHint": "S’obre una incidència nova a GitHub amb els diagnòstics ja emplenats. No s’envia res fins que no la trametis.",

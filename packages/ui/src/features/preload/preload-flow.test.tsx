@@ -319,6 +319,107 @@ describe('the Preload page', () => {
     ).toBeDefined()
   }, 20_000)
 
+  it('refuses a bundle identifier another row’s extension already uses', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Reynard')
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+
+    await user.click(
+      within(await row('Feather')).getByRole('button', {
+        name: t('preload.customize.title', { name: 'Feather' })
+      })
+    )
+    const dialog = await screen.findByRole('dialog')
+    await user.type(
+      within(dialog).getByLabelText(t('preload.customize.bundleLabel')),
+      'com.example.reynard.A1B2C3D4E5.ext0'
+    )
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+
+    expect(
+      await within(dialog).findByText(t('preload.customize.duplicateBundle'))
+    ).toBeDefined()
+  }, 20_000)
+
+  it('refuses a main identity whose extension would collide with another row', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+
+    const customize = async (name: string, bundleId: string) => {
+      await user.click(
+        within(await row(name)).getByRole('button', {
+          name: t('preload.customize.title', { name })
+        })
+      )
+      const dialog = await screen.findByRole('dialog')
+      await user.type(
+        within(dialog).getByLabelText(t('preload.customize.bundleLabel')),
+        bundleId
+      )
+      await user.click(
+        within(dialog).getByRole('button', {
+          name: t('preload.customize.save')
+        })
+      )
+      return dialog
+    }
+
+    const first = await customize('Feather', 'dev.collision.ext0')
+    await waitFor(() => expect(first.isConnected).toBe(false))
+    await addFromCatalog(user, 'Reynard')
+    await row('Reynard')
+
+    const second = await customize('Reynard', 'dev.collision')
+    expect(
+      await within(second).findByText(t('preload.customize.duplicateBundle'))
+    ).toBeDefined()
+  }, 20_000)
+
+  it('blocks Install when a later row’s extension collides with a custom identity', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+
+    await user.click(
+      within(await row('Feather')).getByRole('button', {
+        name: t('preload.customize.title', { name: 'Feather' })
+      })
+    )
+    const dialog = await screen.findByRole('dialog')
+    await user.type(
+      within(dialog).getByLabelText(t('preload.customize.bundleLabel')),
+      'com.example.reynard.A1B2C3D4E5.ext0'
+    )
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+
+    await addFromCatalog(user, 'Reynard')
+    const reynard = await row('Reynard')
+    await waitFor(() => {
+      expect(reynard.textContent).toContain(
+        t('preload.problem.duplicateIdentity')
+      )
+    })
+    const feather = await row('Feather')
+    expect(feather.textContent).toContain(
+      t('preload.problem.duplicateIdentity')
+    )
+    expect(installButton().hasAttribute('disabled')).toBe(true)
+  }, 20_000)
+
   it('blocks Install when a later row creates duplicate final bundle identities', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "To apps ville bruge den samme identitet",
-        "body": "Hver app i én kørsel har brug for sin egen bundle-id. Skift eller ryd et brugerdefineret id, og prøv derefter igen."
+        "body": "Bundle-id'er skal være unikke på tværs af hver app og udvidelse i én kørsel. Skift et brugerdefineret id, eller fjern en app, og prøv derefter igen."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Åbn Systemindstillinger › Anonymitet og sikkerhed › Lokalt netværk, slå Signet til, og prøv igen. Eller tilslut enheden med et kabel."
       },
       "editApps": {
-        "how": "Tilbage på Preload, skift eller ryd én brugerdefineret bundle-id, og start derefter igen."
+        "how": "Tilbage på Preload, skift én brugerdefineret bundle-id eller fjern én app, og start derefter igen."
       }
     },
     "reportHint": "Åbner et nyt GitHub-issue med diagnostikken udfyldt. Intet sendes, før du indsender det.",

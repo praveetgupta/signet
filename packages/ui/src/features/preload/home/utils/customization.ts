@@ -59,6 +59,38 @@ export const customizationProblems = (
   }
 }
 
+/** Every final bundle identifier a row currently plans to use, when its plan is known. */
+export const finalBundleIdsOf = (row: PreloadRow): readonly string[] => {
+  const planned = row.plan?.identity.bundles.map((bundle) => bundle.identifier)
+  if (planned?.length) return planned
+  const custom = customizationOf(row.item.source)?.bundleId
+
+  return custom ? [custom] : []
+}
+
+/** The main ID being tried plus the nested IDs its current extensions would take under it. */
+const prospectiveBundleIdsOf = (
+  row: PreloadRow | undefined,
+  bundleId: string
+): readonly string[] => {
+  const identity = row?.plan?.identity
+  if (!identity) return [bundleId]
+
+  return [
+    bundleId,
+    ...identity.bundles
+      .slice(1)
+      .flatMap((bundle) =>
+        bundle.identifier.startsWith(identity.newMainBundleId)
+          ? [
+              bundleId +
+                bundle.identifier.slice(identity.newMainBundleId.length)
+            ]
+          : []
+      )
+  ]
+}
+
 /** Whether another row already plans to use this final bundle identifier. */
 export const duplicateBundleId = (
   rows: readonly PreloadRow[],
@@ -68,12 +100,15 @@ export const duplicateBundleId = (
   const identifier = bundleId.trim()
   if (!identifier) return false
 
+  const wanted = new Set(
+    prospectiveBundleIdsOf(
+      rows.find((row) => row.item.id === itemId),
+      identifier
+    )
+  )
+
   return rows.some((row) => {
     if (row.item.id === itemId) return false
-    const existing =
-      customizationOf(row.item.source)?.bundleId ??
-      row.plan?.identity.newMainBundleId
-
-    return existing === identifier
+    return finalBundleIdsOf(row).some((bundleId) => wanted.has(bundleId))
   })
 }

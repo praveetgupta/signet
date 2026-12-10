@@ -1,7 +1,7 @@
 import { skipToken, useQueries } from '@tanstack/react-query'
 
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
-import { customizationOf } from '@ui/features/preload/home/utils/customization.ts'
+import { finalBundleIdsOf } from '@ui/features/preload/home/utils/customization.ts'
 import { rowOf } from '@ui/features/preload/home/utils/row-of.ts'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useEngine } from '@ui/hooks/use-engine.ts'
@@ -46,21 +46,22 @@ export const usePreloadRows = (
     )
   })
   const finalIds = rows.map((row) =>
-    row.status === 'ready'
-      ? (customizationOf(row.item.source)?.bundleId ??
-        row.plan?.identity.newMainBundleId)
-      : undefined
+    row.status === 'ready' ? finalBundleIdsOf(row) : []
   )
-  const duplicated = new Set(
-    finalIds.filter(
-      (bundleId, index) =>
-        bundleId !== undefined && finalIds.indexOf(bundleId) !== index
-    )
-  )
+  const owners = new Map<string, Set<number>>()
+  finalIds.forEach((bundleIds, index) => {
+    for (const bundleId of bundleIds) {
+      const rowsUsing = owners.get(bundleId) ?? new Set<number>()
+      rowsUsing.add(index)
+      owners.set(bundleId, rowsUsing)
+    }
+  })
 
   return rows.map((row, index) => {
-    const bundleId = finalIds[index]
-    if (!bundleId || !duplicated.has(bundleId)) return row
+    const collides = (finalIds[index] ?? []).some(
+      (bundleId) => (owners.get(bundleId)?.size ?? 0) > 1
+    )
+    if (!collides) return row
 
     return {
       ...row,

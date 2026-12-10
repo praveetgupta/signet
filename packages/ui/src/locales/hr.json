@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Dvije bi aplikacije koristile isti identitet",
-        "body": "Svaka aplikacija u jednom izvođenju treba vlastiti identifikator paketa. Promijenite ili obrišite jedan prilagođeni identifikator, a zatim pokušajte ponovno."
+        "body": "Identifikatori paketa moraju biti jedinstveni za svaku aplikaciju i proširenje u jednom izvođenju. Promijenite jedan prilagođeni identifikator ili uklonite jednu aplikaciju, a zatim pokušajte ponovno."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Otvori Postavke sustava › Privatnost i sigurnost › Lokalna mreža, uključi Signet, zatim pokušaj ponovno. Ili spoji uređaj kabelom."
       },
       "editApps": {
-        "how": "Natrag na Preload, promijenite ili obrišite jedan prilagođeni identifikator paketa, a zatim počnite ispočetka."
+        "how": "Vratite se na Preload, promijenite jedan identifikator prilagođenog paketa ili uklonite jednu aplikaciju, a zatim počnite ispočetka."
       }
     },
     "reportHint": "Otvara novi GitHub issue s popunjenom dijagnostikom. Ništa se ne šalje dok ga ne pošalješ.",

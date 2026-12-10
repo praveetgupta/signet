@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Dua aplikasi akan menggunakan identitas yang sama",
-        "body": "Setiap aplikasi dalam satu proses memerlukan pengidentifikasi bundelnya sendiri. Ubah atau hapus satu pengidentifikasi khusus, lalu coba lagi."
+        "body": "Pengidentifikasi paket harus unik di setiap aplikasi dan ekstensi dalam satu proses. Ubah satu pengenal khusus atau hapus satu aplikasi, lalu coba lagi."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Buka Pengaturan Sistem › Privasi & Keamanan › Jaringan Lokal, aktifkan Signet, lalu coba lagi. Atau hubungkan perangkat dengan kabel."
       },
       "editApps": {
-        "how": "Kembali ke Pramuat, ubah atau hapus satu pengidentifikasi paket khusus, lalu mulai lagi."
+        "how": "Kembali ke Pramuat, ubah satu pengidentifikasi paket khusus atau hapus satu aplikasi, lalu mulai lagi."
       }
     },
     "reportHint": "Membuka isu GitHub baru dengan diagnostik yang sudah terisi. Tidak ada yang dikirim sampai kamu mengirimkannya.",

@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Zwei Apps würden dieselbe Identität verwenden",
-        "body": "Jede App in einem Lauf benötigt eine eigene Bundle-ID. Ändern oder löschen Sie eine benutzerdefinierte Kennung und versuchen Sie es dann erneut."
+        "body": "Bundle-IDs müssen in einem Lauf für jede App und Erweiterung eindeutig sein. Ändern Sie eine benutzerdefinierte Kennung oder entfernen Sie eine App und versuchen Sie es dann erneut."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Öffne Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk, aktiviere Signet und versuche es erneut. Oder schließe das Gerät per Kabel an."
       },
       "editApps": {
-        "how": "Zurück zum Vorladen, ändern oder löschen Sie eine benutzerdefinierte Bundle-ID und beginnen Sie dann erneut."
+        "how": "Ändern Sie beim Zurückladen eine benutzerdefinierte Bundle-ID oder entfernen Sie eine App und beginnen Sie dann erneut."
       }
     },
     "reportHint": "Öffnet ein neues GitHub-Issue mit der Diagnose. Nichts wird gesendet, bevor du es abschickst.",

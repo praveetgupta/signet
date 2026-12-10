@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Două aplicații ar folosi aceeași identitate",
-        "body": "Fiecare aplicație dintr-o singură rulare are nevoie de propriul său identificator de pachet. Schimbați sau ștergeți un identificator personalizat, apoi încercați din nou."
+        "body": "Identificatorii de pachet trebuie să fie unici pentru fiecare aplicație și extensie dintr-o singură rulare. Schimbați un identificator personalizat sau eliminați o aplicație, apoi încercați din nou."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Deschide Configurări sistem › Confidențialitate și securitate › Rețea locală, activează Signet, apoi încearcă din nou. Sau conectează dispozitivul prin cablu."
       },
       "editApps": {
-        "how": "Înapoi la Preîncărcare, modificați sau ștergeți un identificator personalizat de pachet, apoi începeți din nou."
+        "how": "Înapoi la Preîncărcare, modificați un identificator personalizat de pachet sau eliminați o aplicație, apoi începeți din nou."
       }
     },
     "reportHint": "Deschide un tichet nou pe GitHub, cu diagnosticul completat. Nu se trimite nimic până nu îl publici tu.",

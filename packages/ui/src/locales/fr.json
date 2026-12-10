@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Deux applications utiliseraient la même identité",
-        "body": "Chaque application en une seule exécution a besoin de son propre identifiant de bundle. Modifiez ou effacez un identifiant personnalisé, puis réessayez."
+        "body": "Les identifiants de bundle doivent être uniques pour chaque application et extension en une seule exécution. Modifiez un identifiant personnalisé ou supprimez une application, puis réessayez."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Ouvre Réglages Système › Confidentialité et sécurité › Réseau local, active Signet, puis réessaie. Ou branche l’appareil avec un câble."
       },
       "editApps": {
-        "how": "De retour sur Preload, modifiez ou effacez un identifiant de bundle personnalisé, puis recommencez."
+        "how": "De retour sur Preload, modifiez un identifiant de bundle personnalisé ou supprimez une application, puis recommencez."
       }
     },
     "reportHint": "Ouvre une nouvelle issue GitHub avec les diagnostics remplis. Rien n’est envoyé tant que tu ne la soumets pas.",

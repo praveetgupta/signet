@@ -791,7 +791,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Due app utilizzerebbero la stessa identità",
-        "body": "Ogni app in un'esecuzione necessita del proprio identificatore di bundle. Modifica o cancella un identificatore personalizzato, quindi riprova."
+        "body": "Gli identificatori del bundle devono essere univoci per ogni app ed estensione in un'unica esecuzione. Modifica un identificatore personalizzato o rimuovi un'app, quindi riprova."
       }
     },
     "rpc": {
@@ -943,7 +943,7 @@
         "how": "Apri Impostazioni di Sistema › Privacy e sicurezza › Rete locale, attiva Signet, poi riprova. Oppure collega il dispositivo con un cavo."
       },
       "editApps": {
-        "how": "Torna su Precarica, modifica o cancella un identificatore di pacchetto personalizzato, quindi ricomincia."
+        "how": "Torna su Precarica, modifica un identificatore di pacchetto personalizzato o rimuovi un'app, quindi ricomincia."
       }
     },
     "reportHint": "Apre una nuova issue su GitHub con la diagnostica già compilata. Non viene inviato nulla finché non la confermi.",

@@ -31,12 +31,17 @@ export const appIdsStep = (runtime: FlowRuntime): Step<InstallState> => ({
         customizationOf(job.source)
       )
     }))
-    const mainIds = apps.map((job) => job.identity.newMainBundleId)
-    const duplicates = [
-      ...new Set(
-        mainIds.filter((bundleId, index) => mainIds.indexOf(bundleId) !== index)
-      )
-    ]
+    const owners = new Map<string, Set<number>>()
+    apps.forEach((job, index) => {
+      for (const bundle of job.identity.bundles) {
+        const appsUsing = owners.get(bundle.identifier) ?? new Set<number>()
+        appsUsing.add(index)
+        owners.set(bundle.identifier, appsUsing)
+      }
+    })
+    const duplicates = [...owners]
+      .filter(([, appsUsing]) => appsUsing.size > 1)
+      .map(([bundleId]) => bundleId)
     if (duplicates.length > 0)
       throw new SignetError(ErrorCode.DuplicateBundleIds, {
         data: { bundleIds: duplicates }
