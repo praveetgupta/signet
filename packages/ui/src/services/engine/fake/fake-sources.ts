@@ -116,6 +116,23 @@ export const createFakeSources = (
 > => {
   const fetchedAt = new Date(Date.now() - 2 * 60 * 60 * 1000)
   const sidestoreDown = scenario === 'source-offline'
+  const sidestoreApps =
+    scenario === 'apps-updates-two-teams'
+      ? [
+          ...SIDESTORE_APPS,
+          app(
+            'CometPlayer',
+            'app.signet.demo.cometplayer',
+            'Example Studio',
+            'Plays comet videos.',
+            [
+              ['2.5.0', 20_000_000],
+              ['2.4.1', 19_000_000]
+            ],
+            '#405de6'
+          )
+        ]
+      : SIDESTORE_APPS
   let entries: Entry[] = [
     {
       id: 'signet',
@@ -132,7 +149,7 @@ export const createFakeSources = (
       builtin: true,
       enabled: true,
       name: 'SideStore Official',
-      apps: SIDESTORE_APPS,
+      apps: sidestoreApps,
       skipped: 0
     },
     ...(scenario === 'sources-added'

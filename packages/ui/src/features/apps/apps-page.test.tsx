@@ -250,6 +250,94 @@ describe('the Apps page', () => {
     )
   })
 
+  it('updates apps signed by different teams in separate queued runs', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-updates-two-teams',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const installRuns = vi.spyOn(backing, 'installApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    const user = userEvent.setup()
+
+    await renderApp('/apps', { engine, preferences: AUTO_OFF })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+    await waitFor(
+      () =>
+        expect(
+          screen.getByRole('button', {
+            name: t('apps.updateAll', { count: 3 })
+          })
+        ).toBeDefined(),
+      { timeout: 3000 }
+    )
+    await user.click(
+      screen.getByRole('button', {
+        name: t('apps.updateAll', { count: 3 })
+      })
+    )
+
+    await waitFor(() => expect(installRuns).toHaveBeenCalledTimes(2), {
+      timeout: 3000
+    })
+    const runTeams = installRuns.mock.calls.map(([input]) => input.teamId)
+    expect([...new Set(runTeams)].sort()).toEqual(['FAKETEAM01', 'FAKETEAM02'])
+    expect(
+      Object.fromEntries(
+        installRuns.mock.calls.map(([input]) => [
+          input.teamId,
+          input.apps.length
+        ])
+      )
+    ).toEqual({ FAKETEAM01: 2, FAKETEAM02: 1 })
+    await waitFor(async () => {
+      expect((await rowOf('CometPlayer')).textContent).toContain('2.5.0')
+      expect((await rowOf(LIVECONTAINER)).textContent).toContain('2.1.2')
+      expect((await rowOf('StikDebug')).textContent).toContain('3.2.2')
+    })
+  })
+
+  it('refreshes apps signed by different teams in separate sequential runs', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-two-teams',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const plans = vi.spyOn(backing, 'refreshPlan')
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+
+    await renderApp('/apps', { engine })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalledTimes(2), {
+      timeout: 3000
+    })
+    const plannedTeams = plans.mock.calls.map(([query]) => query.teamId)
+    const runTeams = refreshRuns.mock.calls.map(([input]) => input.teamId)
+    expect([...new Set(plannedTeams)].sort()).toEqual([
+      'FAKETEAM01',
+      'FAKETEAM02'
+    ])
+    expect(runTeams).toEqual(plannedTeams)
+    await waitFor(async () => {
+      expect((await rowOf('CometPlayer')).textContent).toMatch(
+        /Expires in 7 days/
+      )
+      expect((await rowOf(LIVECONTAINER)).textContent).toMatch(
+        /Expires in 7 days/
+      )
+    })
+  })
+
   it('tries automatic refresh again after a passing failure instead of giving up for that expiry', async () => {
     await renderApp('/apps', { scenario: 'apps-expired-device-locked' })
 

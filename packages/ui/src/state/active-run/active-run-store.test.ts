@@ -14,10 +14,10 @@ const INPUT = {
   variant: 'sidestore' as const
 }
 
-const setup = (scenario: FakeScenarioId = 'happy') => {
+const setup = (scenario: FakeScenarioId = 'happy', delayMs = 0) => {
   const onSettled = vi.fn()
   const store = createActiveRunStore({
-    engine: createFakeEngineClient({ scenario, delayMs: 0 }),
+    engine: createFakeEngineClient({ scenario, delayMs }),
     logger: silentLogger,
     onSettled
   })
@@ -68,6 +68,87 @@ describe('createActiveRunStore', () => {
     store.restart({ accountId: 'studio@example.com' })
     expect(store.getState()?.input.accountId).toBe('studio@example.com')
     expect(store.getState()?.kind).toBe('apps')
+  })
+
+  it('starts a queued apps run after the active one completes', async () => {
+    const { store } = setup()
+    const source = { kind: 'catalog' as const, appId: 'stikdebug' }
+    const apps = [{ name: 'StikDebug', version: '3.1.15', source }]
+    const firstInput = {
+      udid: INPUT.udid,
+      accountId: INPUT.accountId,
+      teamId: 'FIRSTTEAM',
+      apps: [source]
+    }
+    const secondInput = { ...firstInput, teamId: 'SECONDTEAM' }
+
+    expect(store.startApps(firstInput, apps)).toBe(true)
+    expect(store.startApps(secondInput, apps, { queue: true })).toBe(true)
+
+    await vi.waitFor(() =>
+      expect(
+        store.getState()?.kind === 'apps' && store.getState()?.input.teamId
+      ).toBe('SECONDTEAM')
+    )
+    await until(store, 'completed')
+    expect(store.getState()?.kind).toBe('apps')
+    expect(
+      store.getState()?.kind === 'apps' && store.getState()?.input.teamId
+    ).toBe('SECONDTEAM')
+  })
+
+  it('drops queued apps runs when the active run fails', async () => {
+    const { store } = setup('device-locked')
+    const source = { kind: 'catalog' as const, appId: 'stikdebug' }
+    const apps = [{ name: 'StikDebug', version: '3.1.15', source }]
+    const input = {
+      udid: INPUT.udid,
+      accountId: INPUT.accountId,
+      teamId: 'FIRSTTEAM',
+      apps: [source]
+    }
+
+    expect(store.startApps(input, apps)).toBe(true)
+    expect(
+      store.startApps({ ...input, teamId: 'SECONDTEAM' }, apps, {
+        queue: true
+      })
+    ).toBe(true)
+    await until(store, 'failed')
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(store.getState()?.view.status).toBe('failed')
+    expect(
+      store.getState()?.kind === 'apps' && store.getState()?.input.teamId
+    ).toBe('FIRSTTEAM')
+  })
+
+  it('drops queued apps runs when the active run is cancelled', async () => {
+    const { store } = setup('happy', 20)
+    const source = { kind: 'catalog' as const, appId: 'stikdebug' }
+    const apps = [{ name: 'StikDebug', version: '3.1.15', source }]
+    const input = {
+      udid: INPUT.udid,
+      accountId: INPUT.accountId,
+      teamId: 'FIRSTTEAM',
+      apps: [source]
+    }
+
+    expect(store.startApps(input, apps)).toBe(true)
+    expect(
+      store.startApps({ ...input, teamId: 'SECONDTEAM' }, apps, {
+        queue: true
+      })
+    ).toBe(true)
+    await until(store, 'running')
+    store.cancel()
+    await until(store, 'cancelled')
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(store.getState()?.view.status).toBe('cancelled')
+    expect(
+      store.getState()?.kind === 'apps' && store.getState()?.input.teamId
+    ).toBe('FIRSTTEAM')
   })
 
   it('answers the waiting prompt through the run handle', async () => {

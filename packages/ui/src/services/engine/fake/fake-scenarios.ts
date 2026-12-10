@@ -24,6 +24,8 @@ export const fakeScenarioIds = [
   'apps-expired-plan-offline',
   'apps-expired-session-expired',
   'apps-expired-certificate-limit',
+  'apps-expired-two-teams',
+  'apps-updates-two-teams',
   'apps-profile-gone',
   'no-apps',
   'source-offline',

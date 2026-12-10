@@ -47,6 +47,26 @@ export const replacementFacts = (view: AppView) => ({
   customize: customizationOf(view)
 })
 
+/** Apps in their signing-team groups, in the order those teams first appear. */
+const groupsByTeam = (views: readonly AppView[]): AppView[][] => {
+  const groups = new Map<string, AppView[]>()
+  for (const view of views) {
+    const group = groups.get(view.app.teamId) ?? []
+    group.push(view)
+    groups.set(view.app.teamId, group)
+  }
+
+  return [...groups.values()]
+}
+
+type RefreshOptions = {
+  readonly onAttempt?: (views: readonly AppView[]) => void
+  /** Automatic refresh: Apple's non-interactive check must answer, and any later question reveals the window. */
+  readonly automatic?: boolean
+  /** Whether this expiry's try about to start is its last bounded one. */
+  readonly isFinalAttempt?: (view: AppView) => boolean
+}
+
 /**
  * Refresh and Update start the same install run as Preload. Refresh asks the Engine first which apps only need a
  * new profile (their certificate still holds) and installs the others again from their kept IPA or source; Update
@@ -81,24 +101,39 @@ export const useAppActions = () => {
     }
   }
 
-  /** Refreshes the apps that can be refreshed here (an .ipa from another computer can't until it's added). */
-  const refresh = async (
-    views: readonly AppView[],
-    options: {
-      readonly onAttempt?: () => void
-      /** Automatic refresh: Apple's non-interactive check must answer, and any later question reveals the window. */
-      readonly automatic?: boolean
-      /** This is the last bounded try: a failure must be shown rather than left unseen. */
-      readonly finalAttempt?: boolean
-    } = {}
+  /** Whether a missing non-interactive plan answer may become a visible run. */
+  const mayContinueWithoutPlan = async (
+    signInNeeded: boolean,
+    finalAttempt: boolean,
+    automatic: boolean
   ): Promise<boolean> => {
-    const candidates = views.filter((view) => view.refresh)
-    const first = candidates[0]
+    if (!automatic) return true
+    if (!signInNeeded && !finalAttempt) return false
+    // Sign-in comes after any downloads in the run, so do not wait for its question before making the run visible.
+    logger.info(
+      signInNeeded
+        ? 'automatic refresh needs sign-in; showing Signet'
+        : 'automatic refresh reached its final retry without an answer; showing Signet',
+      { account: account?.id }
+    )
 
-    if (!(device && account && first) || isPlanning) return false
+    return revealForAutomaticRefresh(signInNeeded ? 'sign-in' : 'failure')
+  }
+
+  /** Plans and starts one team's refresh; returns whether its run was given to the run store. */
+  const refreshGroup = async (
+    group: readonly AppView[],
+    options: RefreshOptions,
+    queueBehind: boolean
+  ): Promise<boolean> => {
+    const first = group[0]
+    if (!(device && account && first)) return false
+    const finalAttempt = group.some(
+      (view) => options.isFinalAttempt?.(view) === true
+    )
     // Synchronous, before the first await: automatic refresh can reserve its bounded attempt without a second
     // render slipping in and asking Apple twice.
-    options.onAttempt?.()
+    options.onAttempt?.(group)
 
     const target = {
       udid: device.udid,
@@ -112,7 +147,7 @@ export const useAppActions = () => {
     const decisions = await plan
       .mutateAsync({
         ...target,
-        bundleIds: candidates.map((view) => view.app.bundleId)
+        bundleIds: group.map((view) => view.app.bundleId)
       })
       .catch((error: unknown) => {
         if (needsInteractiveSignIn(error)) {
@@ -121,32 +156,27 @@ export const useAppActions = () => {
         }
         if (options.automatic)
           logger.warn(
-            options.finalAttempt === true
+            finalAttempt
               ? "automatic refresh could not check Apple's certificate state on its final try"
               : "automatic refresh could not check Apple's certificate state; trying later",
             { error }
           )
         return undefined
       })
-    if (decisions === undefined && options.automatic) {
-      if (!signInNeeded && options.finalAttempt !== true) return false
-      // Sign-in comes after any downloads in the run, so do not wait for its question before making the run visible.
-      logger.info(
-        signInNeeded
-          ? 'automatic refresh needs sign-in; showing Signet'
-          : 'automatic refresh reached its final retry without an answer; showing Signet',
-        { account: account.id }
-      )
-      if (
-        !(await revealForAutomaticRefresh(signInNeeded ? 'sign-in' : 'failure'))
-      )
-        return false
-    }
-    const { reinstall, profiles } = refreshBatch(candidates, decisions)
+    if (
+      decisions === undefined &&
+      !(await mayContinueWithoutPlan(
+        signInNeeded,
+        finalAttempt,
+        options.automatic === true
+      ))
+    )
+      return false
 
+    const { reinstall, profiles } = refreshBatch(group, decisions)
     if (reinstall.length + profiles.length === 0) return false
     // The Engine numbers the apps installed again first, then the ones getting new profiles.
-    startApps(
+    return startApps(
       { ...target, apps: reinstall.map(({ view }) => refreshSource(view)) },
       [
         ...reinstall.map(({ view, refresh: kind }) => ({
@@ -167,15 +197,32 @@ export const useAppActions = () => {
       {
         profiles: profiles.map((view) => view.app.bundleId),
         fromApps: true,
-        ...(options.automatic ? { automatic: true } : {})
+        ...(options.automatic ? { automatic: true } : {}),
+        ...(queueBehind ? { queue: true as const } : {})
       }
     )
-    return true
+  }
+
+  /** Refreshes the apps that can be refreshed here (an .ipa from another computer can't until it's added). */
+  const refresh = async (
+    views: readonly AppView[],
+    options: RefreshOptions = {}
+  ): Promise<boolean> => {
+    const candidates = views.filter((view) => view.refresh)
+
+    if (!(device && account && candidates[0]) || isPlanning) return false
+
+    // One run signs with one team. Apps signed by different teams must keep those teams (and with them their
+    // data), so each team gets its own planned run; the active-run store starts the later ones after completion.
+    let started = false
+    for (const group of groupsByTeam(candidates))
+      started = (await refreshGroup(group, options, started)) || started
+
+    return started
   }
 
   const update = (views: readonly AppView[]) => {
     const updates = views.filter((view) => view.update)
-    const first = updates[0]
     const sourceOf = (view: AppView): AppSource => {
       const update = view.update
       const source: AppSource = update?.catalog
@@ -195,22 +242,29 @@ export const useAppActions = () => {
       return withCustomization(source, view)
     }
 
-    if (!(device && account && first)) return
-    startApps(
-      {
-        udid: device.udid,
-        accountId: account.id,
-        teamId: first.app.teamId,
-        apps: updates.map(sourceOf)
-      },
-      updates.map((view) => ({
-        name: view.app.name,
-        version: view.update?.version ?? view.app.version,
-        source: sourceOf(view),
-        ...replacementFacts(view)
-      })),
-      { fromApps: true }
-    )
+    if (!(device && account && updates[0])) return
+    let started = false
+    // Updates rewrite the app too: different signing teams get separate queued runs for the same reason as refresh.
+    for (const group of groupsByTeam(updates)) {
+      const first = group[0]
+      if (!first) continue
+      started =
+        startApps(
+          {
+            udid: device.udid,
+            accountId: account.id,
+            teamId: first.app.teamId,
+            apps: group.map(sourceOf)
+          },
+          group.map((view) => ({
+            name: view.app.name,
+            version: view.update?.version ?? view.app.version,
+            source: sourceOf(view),
+            ...replacementFacts(view)
+          })),
+          { fromApps: true, ...(started ? { queue: true as const } : {}) }
+        ) || started
+    }
   }
 
   return { refresh, update, isPlanning }

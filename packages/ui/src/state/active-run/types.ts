@@ -146,6 +146,8 @@ export type AppsRunOptions = {
   readonly fromApps?: boolean | undefined
   /** Started by automatic refresh: its questions must not stay unseen behind the tray. */
   readonly automatic?: boolean | undefined
+  /** May wait behind the active run; it starts only when that run completes. */
+  readonly queue?: boolean | undefined
 }
 
 /** What a run was asked to do: SideStore (the Install page) or a list of apps (the Preload page). */
@@ -199,12 +201,12 @@ export type ActiveRunStore = {
   start: (input: InstallSideStoreInput) => void
   /** Repairs SideStore: the fixes in one run, shown like a SideStore install. */
   startRepair: (input: InstallSideStoreInput, repair: RepairOptions) => void
-  /** Installs the apps of the preload list in one run. */
+  /** Starts or queues one apps run; false when an active run did not accept it. */
   startApps: (
     input: InstallAppsInput,
     apps: readonly RunApp[],
     options?: AppsRunOptions
-  ) => void
+  ) => boolean
   /** Continues a failed or cancelled run from its checkpoint. */
   resume: () => void
   /** Starts again with part of the input changed; finished steps that do not depend on it run quickly again. */

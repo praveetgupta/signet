@@ -16,6 +16,7 @@ const DAY_MS = 24 * 60 * 60 * 1000
 /** The catalog apps that are SideStore, alone or inside LiveContainer. */
 const SIDESTORE_CATALOG_IDS = ['sidestore', 'livecontainer-sidestore']
 const TEAM = 'FAKETEAM01'
+const OTHER_TEAM = 'FAKETEAM02'
 const LIFETIME_DAYS = 7
 const CERTIFICATE = 'FAKECERT01'
 
@@ -26,12 +27,13 @@ const record = (
   originalBundleId: string,
   name: string,
   version: string,
-  origin: NonNullable<FakeInstalledApp['record']>['origin']
+  origin: NonNullable<FakeInstalledApp['record']>['origin'],
+  teamId = TEAM
 ) => ({
   udid: '',
   bundleId,
   originalBundleId,
-  teamId: TEAM,
+  teamId,
   name,
   version,
   origin,
@@ -60,6 +62,9 @@ const seed = (scenario: string): FakeInstalledApp[] => {
   if (scenario === 'no-apps') return []
 
   const customSideStore = scenario === 'sidestore-custom'
+  const expiredMixedTeams = scenario === 'apps-expired-two-teams'
+  const mixedTeams = expiredMixedTeams || scenario === 'apps-updates-two-teams'
+  const liveContainerTeam = mixedTeams ? OTHER_TEAM : TEAM
   const sideStoreBundleId = customSideStore
     ? 'dev.signet.my-store'
     : `com.SideStore.SideStore.${TEAM}`
@@ -115,20 +120,21 @@ const seed = (scenario: string): FakeInstalledApp[] => {
       )
     },
     {
-      bundleId: `com.kdt.livecontainer.beta.${TEAM}`,
+      bundleId: `com.kdt.livecontainer.beta.${liveContainerTeam}`,
       name: 'LiveContainer - BETA NOT MEANT FOR USE YET',
       version: '2.1.0',
-      teamId: TEAM,
-      expiresAt: inDays(4),
+      teamId: liveContainerTeam,
+      expiresAt: expiredMixedTeams ? inDays(-1) : inDays(4),
       record: record(
-        `com.kdt.livecontainer.beta.${TEAM}`,
+        `com.kdt.livecontainer.beta.${liveContainerTeam}`,
         'com.kdt.livecontainer.beta',
         'LiveContainer - BETA NOT MEANT FOR USE YET',
         '2.1.0',
         {
           kind: 'url',
           url: 'https://example.com/com.kdt.livecontainer.beta/2.1.0/LiveContainer.ipa'
-        }
+        },
+        liveContainerTeam
       ),
       marker: {
         originalBundleId: 'com.kdt.livecontainer.beta',

@@ -6,7 +6,7 @@ import { groupSteps } from '@ui/features/install/run/utils/group-steps.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 import { isRunActive } from '@ui/state/active-run/run-view.ts'
-import type { StepView } from '@ui/state/active-run/types.ts'
+import type { ActiveRun, StepView } from '@ui/state/active-run/types.ts'
 
 /** An app's place in the run: done, waiting for its turn, or which of its steps runs and how far it is. */
 const stateOf = (steps: readonly StepView[]): AppRunState => {
@@ -33,6 +33,26 @@ export const runKeyOfUrl = (url: string) => `url:${url}`
 /** The key a catalog app's run state is under (an app installed again from the catalog). */
 export const runKeyOfCatalog = (appId: string) => `catalog:${appId}`
 
+/** Progress keyed by app for the active apps run, empty for any other state. */
+const activeRunStates = (
+  run: ActiveRun | undefined
+): Map<string, AppRunState> => {
+  const states = new Map<string, AppRunState>()
+  if (run?.kind !== 'apps' || !isRunActive(run.view)) return states
+
+  for (const group of groupSteps(run.view.steps, run.apps)) {
+    const source = group.app?.source
+    const state = stateOf(group.steps)
+
+    if (source?.kind === 'installed') states.set(source.bundleId, state)
+    if (source?.kind === 'url') states.set(runKeyOfUrl(source.url), state)
+    if (source?.kind === 'catalog')
+      states.set(runKeyOfCatalog(source.appId), state)
+  }
+
+  return states
+}
+
 /**
  * For each app the run (started from the Apps page or by automatic refresh) refreshes, by bundle id, or updates,
  * by its download link; before a refresh starts, the apps Apple is being asked about.
@@ -45,27 +65,10 @@ export const useAppRunStates = (): ReadonlyMap<string, AppRunState> => {
       (mutation.state.variables as { bundleIds?: readonly string[] })
         ?.bundleIds ?? []
   }).flat()
+  const states = activeRunStates(run)
+  // Mixed-team batches plan their next team while the previous team's run is active: show both truths at once.
+  for (const bundleId of checking)
+    if (!states.has(bundleId)) states.set(bundleId, { kind: 'checking' })
 
-  if (checking.length > 0)
-    return new Map(
-      checking.map((bundleId) => [bundleId, { kind: 'checking' } as const])
-    )
-  if (run?.kind !== 'apps' || !isRunActive(run.view)) return new Map()
-
-  const groups = groupSteps(run.view.steps, run.apps)
-
-  return new Map(
-    groups.flatMap((group) => {
-      const source = group.app?.source
-
-      if (source?.kind === 'installed')
-        return [[source.bundleId, stateOf(group.steps)] as const]
-      if (source?.kind === 'url')
-        return [[runKeyOfUrl(source.url), stateOf(group.steps)] as const]
-      if (source?.kind === 'catalog')
-        return [[runKeyOfCatalog(source.appId), stateOf(group.steps)] as const]
-
-      return []
-    })
-  )
+  return states
 }
