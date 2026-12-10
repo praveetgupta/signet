@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest'
+
+import {
+  autoRefreshAttemptKey,
+  canAutoRefreshAttempt,
+  nextAutoRefreshRetryAt,
+  recordAutoRefreshAttempt
+} from '@ui/state/auto-refresh/attempts.ts'
+
+const HOUR = 60 * 60 * 1000
+const NOW = 1_800_000_000_000
+
+describe('automatic-refresh attempts', () => {
+  it('keys an app by its current expiry, so a successful refresh starts cleanly', () => {
+    const expiresAt = new Date(NOW + 1000)
+
+    expect(autoRefreshAttemptKey('app.one', expiresAt)).toBe(
+      `app.one:${expiresAt.getTime()}`
+    )
+    expect(autoRefreshAttemptKey('app.one', new Date(NOW + 2000))).not.toBe(
+      autoRefreshAttemptKey('app.one', expiresAt)
+    )
+  })
+
+  it('backs a failure off for six hours, then twelve, and stops after the third try', () => {
+    const first = recordAutoRefreshAttempt(undefined, NOW)
+
+    expect(first).toEqual({ count: 1, nextAt: NOW + 6 * HOUR })
+    expect(canAutoRefreshAttempt(first, NOW)).toBe(false)
+    expect(canAutoRefreshAttempt(first, NOW + 6 * HOUR - 1)).toBe(false)
+    expect(canAutoRefreshAttempt(first, NOW + 6 * HOUR)).toBe(true)
+
+    const secondAt = NOW + 6 * HOUR
+    const second = recordAutoRefreshAttempt(first, secondAt)
+
+    expect(second).toEqual({ count: 2, nextAt: secondAt + 12 * HOUR })
+    expect(canAutoRefreshAttempt(second, secondAt + 12 * HOUR - 1)).toBe(false)
+    expect(canAutoRefreshAttempt(second, secondAt + 12 * HOUR)).toBe(true)
+
+    const thirdAt = secondAt + 12 * HOUR
+    const third = recordAutoRefreshAttempt(second, thirdAt)
+
+    expect(third.count).toBe(3)
+    expect(canAutoRefreshAttempt(third, thirdAt + 365 * 24 * HOUR)).toBe(false)
+  })
+
+  it('only names a future retry time before the attempt budget is spent', () => {
+    expect(nextAutoRefreshRetryAt(undefined, NOW)).toBeUndefined()
+
+    const first = recordAutoRefreshAttempt(undefined, NOW)
+    expect(nextAutoRefreshRetryAt(first, NOW)).toBe(NOW + 6 * HOUR)
+    expect(nextAutoRefreshRetryAt(first, NOW + 6 * HOUR)).toBeUndefined()
+
+    const third = recordAutoRefreshAttempt(
+      recordAutoRefreshAttempt(first, NOW + 6 * HOUR),
+      NOW + 18 * HOUR
+    )
+    expect(nextAutoRefreshRetryAt(third, NOW)).toBeUndefined()
+  })
+})

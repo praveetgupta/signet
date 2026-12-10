@@ -12,6 +12,16 @@ import {
 } from '@ui/__tests__/test-services.tsx'
 import { AutoRefreshKey } from '@ui/state/auto-refresh/constants.ts'
 
+vi.mock('@ui/state/auto-refresh/constants.ts', async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import('@ui/state/auto-refresh/constants.ts')>()
+
+  return {
+    ...actual,
+    AUTO_REFRESH_RETRY_DELAYS_MS: [25, 50]
+  }
+})
+
 const LIVECONTAINER = 'LiveContainer - BETA NOT MEANT FOR USE YET'
 const AUTO_OFF = { [AutoRefreshKey.isOn]: 'false' }
 
@@ -232,6 +242,25 @@ describe('the Apps page', () => {
       expect((await rowOf('CometPlayer')).textContent).toMatch(
         /Expires in 7 days/
       )
+    )
+  })
+
+  it('tries automatic refresh again after a passing failure instead of giving up for that expiry', async () => {
+    await renderApp('/apps', { scenario: 'apps-expired-device-locked' })
+
+    expect(
+      await screen.findByText(
+        t('apps.failed.title', { reason: t('errors.device.locked.title') }),
+        undefined,
+        { timeout: 3000 }
+      )
+    ).toBeDefined()
+    await waitFor(
+      async () =>
+        expect((await rowOf('CometPlayer')).textContent).toMatch(
+          /Expires in 7 days/
+        ),
+      { timeout: 3000 }
     )
   })
 

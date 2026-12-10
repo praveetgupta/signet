@@ -60,11 +60,17 @@ export const useAppActions = () => {
   const isPlanning = useIsMutating({ mutationKey: REFRESH_PLAN_KEY }) > 0
 
   /** Refreshes the apps that can be refreshed here (an .ipa from another computer can't until it's added). */
-  const refresh = async (views: readonly AppView[]) => {
+  const refresh = async (
+    views: readonly AppView[],
+    onAttempt?: () => void
+  ): Promise<boolean> => {
     const candidates = views.filter((view) => view.refresh)
     const first = candidates[0]
 
-    if (!(device && account && first) || isPlanning) return
+    if (!(device && account && first) || isPlanning) return false
+    // Synchronous, before the first await: automatic refresh can reserve its bounded attempt without a second
+    // render slipping in and asking Apple twice.
+    onAttempt?.()
 
     const target = {
       udid: device.udid,
@@ -80,7 +86,7 @@ export const useAppActions = () => {
       .catch(() => undefined)
     const { reinstall, profiles } = refreshBatch(candidates, decisions)
 
-    if (reinstall.length + profiles.length === 0) return
+    if (reinstall.length + profiles.length === 0) return false
     // The Engine numbers the apps installed again first, then the ones getting new profiles.
     startApps(
       { ...target, apps: reinstall.map(({ view }) => refreshSource(view)) },
@@ -102,6 +108,7 @@ export const useAppActions = () => {
       ],
       { profiles: profiles.map((view) => view.app.bundleId), fromApps: true }
     )
+    return true
   }
 
   const update = (views: readonly AppView[]) => {

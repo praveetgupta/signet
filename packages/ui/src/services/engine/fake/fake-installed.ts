@@ -50,7 +50,7 @@ const withNewProfile = ({
 
 /** CometPlayer's days left: fine by default (nothing refreshes by itself), inside the window, or expired. */
 const cometPlayerDays = (scenario: string): number => {
-  if (scenario === 'apps-expired') return -1
+  if (scenario.startsWith('apps-expired')) return -1
   if (scenario === 'apps-due') return 1
 
   return 6

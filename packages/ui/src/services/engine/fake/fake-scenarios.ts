@@ -20,6 +20,7 @@ export const fakeScenarioIds = [
   'wifi',
   'apps-due',
   'apps-expired',
+  'apps-expired-device-locked',
   'apps-profile-gone',
   'no-apps',
   'source-offline',
@@ -60,6 +61,10 @@ export const fakeScenarioIds = [
 /** The step each failing scenario stops at, once. */
 export const fakeFailures: Partial<Record<FakeScenarioId, FakeFailure>> = {
   'device-locked': { stepId: 'install-0', code: ErrorCode.DeviceLocked },
+  'apps-expired-device-locked': {
+    stepId: 'install-0',
+    code: ErrorCode.DeviceLocked
+  },
   'device-support': { stepId: 'device', code: ErrorCode.UsbmuxdUnavailable },
   'app-id-quota': { stepId: 'app-ids', code: ErrorCode.AppIdQuotaExceeded },
   'team-limit': { stepId: 'app-ids', code: ErrorCode.DeviceLimit },
