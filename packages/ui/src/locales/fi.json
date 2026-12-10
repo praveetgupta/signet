@@ -1559,7 +1559,10 @@
       "saveInstead": "Tallenna allekirjoitettu .ipa sen sijaan",
       "saveInsteadOne": "Tallenna {name} allekirjoitettuna .ipa-tiedostona asentamisen sijaan",
       "savedOnComputer": "Tallennettu tälle tietokoneelle, ei asennettu",
-      "checksumVerified": "SHA-256 vahvistettu"
+      "checksumVerified": "SHA-256 vahvistettu",
+      "downloadBytes": "Ladataan {received} / {total}…",
+      "downloadBytesUnknown": "Ladataan {received}…",
+      "downloadingApp": "Ladataan kohdetta {name}"
     },
     "problem": {
       "notIpa": "Vain .ipa-tiedostoja voi asentaa.",

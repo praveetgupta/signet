@@ -1559,7 +1559,10 @@
       "saveInstead": "Αποθήκευση υπογεγραμμένου .ipa αντί γι' αυτό",
       "saveInsteadOne": "Αποθήκευση του {name} ως υπογεγραμμένο .ipa αντί για εγκατάσταση",
       "savedOnComputer": "Αποθηκεύτηκε σε αυτόν τον υπολογιστή, δεν εγκαταστάθηκε",
-      "checksumVerified": "SHA-256 επαληθεύτηκε"
+      "checksumVerified": "SHA-256 επαληθεύτηκε",
+      "downloadBytes": "Λήψη {received} από {total}…",
+      "downloadBytesUnknown": "Λήψη {received}…",
+      "downloadingApp": "Λήψη {name}"
     },
     "problem": {
       "notIpa": "Μόνο αρχεία .ipa μπορούν να εγκατασταθούν.",

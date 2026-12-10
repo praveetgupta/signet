@@ -1559,7 +1559,10 @@
       "saveInstead": "Lagre signert .ipa i stedet",
       "saveInsteadOne": "Lagre {name} som en signert .ipa i stedet for å installere den",
       "savedOnComputer": "Lagret på denne datamaskinen, ikke installert",
-      "checksumVerified": "SHA-256 verifisert"
+      "checksumVerified": "SHA-256 verifisert",
+      "downloadBytes": "Laster ned {received} av {total}…",
+      "downloadBytesUnknown": "Laster ned {received}…",
+      "downloadingApp": "Laster ned {name}"
     },
     "problem": {
       "notIpa": "Bare .ipa-filer kan installeres.",

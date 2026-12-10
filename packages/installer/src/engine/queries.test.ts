@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import {
   ACCOUNT,
@@ -72,13 +72,14 @@ describe('engine queries', () => {
     const h = createHarness()
     const url = 'https://example.com/apps/Thing.ipa?token=secret'
     const controller = new AbortController()
+    const onProgress = vi.fn()
     const plan = await h.engine.planInstall(
       {
         udid: UDID,
         accountId: ACCOUNT,
         source: { kind: 'url', url, sha256: 'a'.repeat(64) }
       },
-      { signal: controller.signal }
+      { signal: controller.signal, onProgress }
     )
 
     expect(plan.identity.newMainBundleId).toBe(
@@ -90,7 +91,7 @@ describe('engine queries', () => {
     expect(h.directCalls).toEqual([
       {
         request: { url, sha256: 'a'.repeat(64) },
-        options: { signal: controller.signal }
+        options: { signal: controller.signal, onProgress }
       }
     ])
   })
@@ -98,6 +99,7 @@ describe('engine queries', () => {
   it('passes its cancellation signal to a catalog inspection download', async () => {
     const h = createHarness()
     const controller = new AbortController()
+    const onProgress = vi.fn()
 
     await h.engine.planInstall(
       {
@@ -105,12 +107,12 @@ describe('engine queries', () => {
         accountId: ACCOUNT,
         source: { kind: 'catalog', appId: 'sidestore' }
       },
-      { signal: controller.signal }
+      { signal: controller.signal, onProgress }
     )
 
     expect(h.catalog.calls.resolveSignals).toEqual([controller.signal])
     expect(h.catalog.calls.downloadOptions).toEqual([
-      { signal: controller.signal }
+      { signal: controller.signal, onProgress }
     ])
   })
 

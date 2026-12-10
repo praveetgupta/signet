@@ -58,9 +58,16 @@ export type PlanInstallInput = {
   readonly source: AppSource
 }
 
+export type PlanInstallProgress = {
+  readonly received: number
+  readonly total?: number | undefined
+}
+
 export type PlanInstallOptions = {
   /** Cancels the preview's download/inspection work when the caller no longer needs it. */
   readonly signal?: AbortSignal
+  /** Bytes of the catalog/direct IPA download the preview needs, when it is not already cached. */
+  readonly onProgress?: (progress: PlanInstallProgress) => void
 }
 
 export type CertificateStatus = {

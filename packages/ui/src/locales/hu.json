@@ -1559,7 +1559,10 @@
       "saveInstead": "Inkább aláírt .ipa mentése",
       "saveInsteadOne": "{name} mentése aláírt .ipa-ként telepítés helyett",
       "savedOnComputer": "Ezen a számítógépen mentve, nem telepítve",
-      "checksumVerified": "SHA-256 ellenőrizve"
+      "checksumVerified": "SHA-256 ellenőrizve",
+      "downloadBytes": "{received} / {total} letöltése…",
+      "downloadBytesUnknown": "{received} letöltése…",
+      "downloadingApp": "{name} letöltése"
     },
     "problem": {
       "notIpa": "Csak .ipa fájlok telepíthetők.",

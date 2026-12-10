@@ -1559,7 +1559,10 @@
       "saveInstead": "שמירת ‎.ipa חתום במקום",
       "saveInsteadOne": "שמירת {name} כ-‎.ipa חתום במקום להתקין אותה",
       "savedOnComputer": "נשמר במחשב הזה, לא הותקן",
-      "checksumVerified": "SHA-256 אומת"
+      "checksumVerified": "SHA-256 אומת",
+      "downloadBytes": "מוריד {received} מתוך {total}…",
+      "downloadBytesUnknown": "מוריד {received}…",
+      "downloadingApp": "מוריד את {name}"
     },
     "problem": {
       "notIpa": "אפשר להתקין רק קובצי ‎.ipa.",

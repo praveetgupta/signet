@@ -1559,7 +1559,10 @@
       "saveInstead": "インストールせず署名済み.ipaを保存",
       "saveInsteadOne": "{name}をインストールせず署名済み.ipaとして保存",
       "savedOnComputer": "このコンピュータに保存（インストールしない）",
-      "checksumVerified": "SHA-256確認済み"
+      "checksumVerified": "SHA-256確認済み",
+      "downloadBytes": "{total} 中 {received} をダウンロード中…",
+      "downloadBytesUnknown": "{received} をダウンロード中…",
+      "downloadingApp": "{name} をダウンロード中"
     },
     "problem": {
       "notIpa": "インストールできるのは.ipaファイルのみです。",

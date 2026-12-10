@@ -18,6 +18,7 @@ import type {
   PairableWatchEvent,
   PairByCodeState,
   PairingState,
+  PlanInstallProgress,
   PromptRequest,
   RunEvent,
   SignInState
@@ -95,6 +96,8 @@ export type ChosenIpa = {
 export type RemoteQueryOptions = {
   /** Aborting stops waiting locally and asks the Engine's side to cancel the query's work. */
   readonly signal?: AbortSignal
+  /** Bytes of the catalog/direct IPA download inside `planInstall`, throttled by the Engine side. */
+  readonly onProgress?: (progress: PlanInstallProgress) => void
 }
 
 export type EngineClient = Omit<EngineQueries, 'planInstall'> & {

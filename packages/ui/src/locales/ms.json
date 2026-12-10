@@ -1559,7 +1559,10 @@
       "saveInstead": "Simpan .ipa yang ditandatangani sebaliknya",
       "saveInsteadOne": "Simpan {name} sebagai .ipa yang ditandatangani dan bukannya memasangnya",
       "savedOnComputer": "Disimpan pada komputer ini, tidak dipasang",
-      "checksumVerified": "SHA-256 disahkan"
+      "checksumVerified": "SHA-256 disahkan",
+      "downloadBytes": "Memuat turun {received} daripada {total}…",
+      "downloadBytesUnknown": "Memuat turun {received}…",
+      "downloadingApp": "Memuat turun {name}"
     },
     "problem": {
       "notIpa": "Hanya fail .ipa boleh dipasang.",

@@ -1559,7 +1559,10 @@
       "saveInstead": "Spara signerad .ipa i stället",
       "saveInsteadOne": "Spara {name} som en signerad .ipa i stället för att installera den",
       "savedOnComputer": "Sparad på den här datorn, inte installerad",
-      "checksumVerified": "SHA-256 verifierad"
+      "checksumVerified": "SHA-256 verifierad",
+      "downloadBytes": "Laddar ned {received} av {total}…",
+      "downloadBytesUnknown": "Laddar ned {received}…",
+      "downloadingApp": "Laddar ned {name}"
     },
     "problem": {
       "notIpa": "Bara .ipa-filer kan installeras.",

@@ -1559,7 +1559,10 @@
       "saveInstead": "In plaats daarvan ondertekende .ipa opslaan",
       "saveInsteadOne": "{name} als ondertekende .ipa opslaan in plaats van installeren",
       "savedOnComputer": "Op deze computer opgeslagen, niet geïnstalleerd",
-      "checksumVerified": "SHA-256 geverifieerd"
+      "checksumVerified": "SHA-256 geverifieerd",
+      "downloadBytes": "{received} van {total} downloaden…",
+      "downloadBytesUnknown": "{received} downloaden…",
+      "downloadingApp": "{name} downloaden"
     },
     "problem": {
       "notIpa": "Alleen .ipa-bestanden kunnen worden geïnstalleerd.",

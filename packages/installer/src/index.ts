@@ -75,6 +75,8 @@ export type {
   InstallPlan,
   PairableWatchEvent,
   PlanInstallInput,
+  PlanInstallOptions,
+  PlanInstallProgress,
   RemoveAppInput,
   RunEvent,
   RunHandle,

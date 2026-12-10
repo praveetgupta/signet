@@ -1559,7 +1559,10 @@
       "saveInstead": "Umjesto toga spremi potpisani .ipa",
       "saveInsteadOne": "Spremi {name} kao potpisani .ipa umjesto instalacije",
       "savedOnComputer": "Spremljeno na ovo računalo, nije instalirano",
-      "checksumVerified": "SHA-256 provjeren"
+      "checksumVerified": "SHA-256 provjeren",
+      "downloadBytes": "Preuzimanje {received} od {total}…",
+      "downloadBytesUnknown": "Preuzimanje {received}…",
+      "downloadingApp": "Preuzimanje {name}"
     },
     "problem": {
       "notIpa": "Mogu se instalirati samo .ipa datoteke.",

@@ -1559,7 +1559,10 @@
       "saveInstead": "บันทึก .ipa ที่เซ็นแล้วแทน",
       "saveInsteadOne": "บันทึก {name} เป็น .ipa ที่เซ็นแล้วแทนการติดตั้ง",
       "savedOnComputer": "บันทึกบนคอมพิวเตอร์เครื่องนี้แล้ว ไม่ได้ติดตั้ง",
-      "checksumVerified": "ยืนยัน SHA-256 แล้ว"
+      "checksumVerified": "ยืนยัน SHA-256 แล้ว",
+      "downloadBytes": "กำลังดาวน์โหลด {received} จาก {total}…",
+      "downloadBytesUnknown": "กำลังดาวน์โหลด {received}…",
+      "downloadingApp": "กำลังดาวน์โหลด {name}"
     },
     "problem": {
       "notIpa": "ติดตั้งได้เฉพาะไฟล์ .ipa",

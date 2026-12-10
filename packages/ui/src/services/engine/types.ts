@@ -3,6 +3,7 @@
 import type {
   EngineClient,
   IpaSource,
+  PlanInstallProgress,
   Prompts,
   RemoteInstallAppsInput,
   RemoteInstallSideStoreInput
@@ -52,6 +53,7 @@ export type Channel = Resolved<'recommendedChannel'>
 export type AppIdUsage = Resolved<'appIdQuota'>
 export type TeamCertificates = Resolved<'listCertificates'>
 export type InstallPlan = Resolved<'planInstall'>
+export type PlanDownloadProgress = PlanInstallProgress
 export type SideStoreVariant = RemoteInstallSideStoreInput['variant']
 export type InstallSideStoreInput = RemoteInstallSideStoreInput
 export type InstallAppsInput = RemoteInstallAppsInput

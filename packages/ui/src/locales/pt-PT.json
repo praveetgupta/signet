@@ -1559,7 +1559,10 @@
       "saveInstead": "Guardar antes o .ipa assinado",
       "saveInsteadOne": "Guardar {name} como .ipa assinado em vez de o instalar",
       "savedOnComputer": "Guardado neste computador, não instalado",
-      "checksumVerified": "SHA-256 verificado"
+      "checksumVerified": "SHA-256 verificado",
+      "downloadBytes": "A transferir {received} de {total}…",
+      "downloadBytesUnknown": "A transferir {received}…",
+      "downloadingApp": "A transferir {name}"
     },
     "problem": {
       "notIpa": "Só podem ser instalados ficheiros .ipa.",

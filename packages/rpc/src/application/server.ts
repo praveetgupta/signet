@@ -18,7 +18,11 @@ import type {
 import { invalidMessage } from '@rpc/domain/errors.ts'
 import { PROTOCOL_VERSION, referencedId } from '@rpc/domain/protocol/common.ts'
 import { requestSchema } from '@rpc/domain/protocol/requests.ts'
-import type { MessageBody, Request } from '@rpc/domain/protocol/types.ts'
+import type {
+  MessageBody,
+  QueryDownloadProgress,
+  Request
+} from '@rpc/domain/protocol/types.ts'
 import { toWire } from '@rpc/domain/wire.ts'
 import {
   ErrorCode,
@@ -27,6 +31,56 @@ import {
   silentLogger,
   toSignetError
 } from '@signet/kernel'
+
+const PROGRESS_INTERVAL_MS = 100
+
+/**
+ * Query progress is useful at a glance, not one message per chunk: the first byte count goes at once, then at most
+ * ten a second, with the download's last count always immediate. Timers stop with the query.
+ */
+const createProgressForwarder = (
+  progressId: string | undefined,
+  send: (body: MessageBody) => void
+): {
+  readonly onProgress?: (progress: QueryDownloadProgress) => void
+  readonly stop: () => void
+} => {
+  if (!progressId) return { stop: () => {} }
+  let lastSentAt = 0
+  let latest: QueryDownloadProgress | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const post = (progress: QueryDownloadProgress): void => {
+    lastSentAt = Date.now()
+    send({ type: 'query-progress', progressId, progress })
+  }
+  const flush = (): void => {
+    timer = undefined
+    const progress = latest
+    latest = undefined
+    if (progress) post(progress)
+  }
+  const clear = (): void => {
+    if (timer) clearTimeout(timer)
+    timer = undefined
+    latest = undefined
+  }
+
+  return {
+    onProgress: (progress) => {
+      const complete =
+        progress.total !== undefined && progress.received >= progress.total
+      const elapsed = Date.now() - lastSentAt
+      if (complete || elapsed >= PROGRESS_INTERVAL_MS) {
+        clear()
+        post(progress)
+        return
+      }
+      latest = progress
+      if (!timer) timer = setTimeout(flush, PROGRESS_INTERVAL_MS - elapsed)
+    },
+    stop: clear
+  }
+}
 
 export const createRpcServer = ({
   engine,
@@ -75,14 +129,22 @@ export const createRpcServer = ({
 
   const answerQuery = (request: Extract<Request, { type: 'query' }>) => {
     const controller = new AbortController()
+    const progress = createProgressForwarder(request.progressId, send)
     const stop = () => controller.abort()
     activeQueries.set(request.id, controller)
     if (lifetime.signal.aborted) controller.abort()
     else lifetime.signal.addEventListener('abort', stop, { once: true })
 
     return Promise.resolve()
-      .then(() => runQuery(request.call, controller.signal))
+      .then(() =>
+        runQuery(
+          request.call,
+          controller.signal,
+          progress.onProgress ? { onProgress: progress.onProgress } : undefined
+        )
+      )
       .finally(() => {
+        progress.stop()
         lifetime.signal.removeEventListener('abort', stop)
         activeQueries.delete(request.id)
       })

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { ErrorCode, SignetError } from '@signet/kernel'
 import { renderAppHook } from '@ui/__tests__/hook-wrapper.tsx'
 import { usePreloadRows } from '@ui/features/preload/home/hooks/use-preload-rows.ts'
+import { planDownload } from '@ui/features/preload/home/utils/plan-downloads.ts'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useAccounts } from '@ui/hooks/queries/use-accounts.ts'
 import { useAppIdQuota } from '@ui/hooks/queries/use-app-id-quota.ts'
@@ -19,6 +20,7 @@ import {
   FAKE_IPHONE,
   PERSONAL_TEAM
 } from '@ui/services/engine/fake/fake-data.ts'
+import { createFakeEngine } from '@ui/services/engine/fake/fake-engine.ts'
 import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 
 const WORK = 'work@example.com'
@@ -185,6 +187,72 @@ describe('query hooks over the fake Engine', () => {
     rendered.unmount()
 
     await vi.waitFor(() => expect(serverAborted).toBe(true))
+  })
+
+  it('carries inspection download bytes into the Preload row', async () => {
+    const engine = createFakeEngineClient({
+      overrides: {
+        planInstall: (_input, options) => {
+          options?.onProgress?.({ received: 12_000_000, total: 24_000_000 })
+          return new Promise(() => {})
+        }
+      }
+    })
+    const rendered = renderAppHook(
+      () =>
+        usePreloadRows(
+          [
+            {
+              id: 'one',
+              label: 'My App.ipa',
+              source: { kind: 'url', url: 'https://example.com/My%20App.ipa' }
+            }
+          ],
+          { udid: FAKE_IPHONE, accountId: WORK }
+        ),
+      { engine }
+    )
+
+    await waitFor(() => {
+      const row = rendered.result.current[0]
+      expect(row?.status).toBe('downloading')
+      expect(
+        row?.downloadKey ? planDownload(row.downloadKey) : undefined
+      ).toEqual({ received: 12_000_000, total: 24_000_000 })
+    })
+  })
+
+  it('clears inspection bytes once planning finishes, so a later inspection cannot reuse them', async () => {
+    const base = createFakeEngine({})
+    const engine = createFakeEngineClient({
+      overrides: {
+        planInstall: (input, options) => {
+          options?.onProgress?.({ received: 12_000_000, total: 24_000_000 })
+          return base.planInstall(input, options)
+        }
+      }
+    })
+    const rendered = renderAppHook(
+      () =>
+        usePreloadRows(
+          [
+            {
+              id: 'one',
+              label: 'My App.ipa',
+              source: { kind: 'url', url: 'https://example.com/My%20App.ipa' }
+            }
+          ],
+          { udid: FAKE_IPHONE, accountId: WORK }
+        ),
+      { engine }
+    )
+
+    await waitFor(() =>
+      expect(rendered.result.current[0]?.status).toBe('ready')
+    )
+    const key = rendered.result.current[0]?.downloadKey
+    expect(key).toBeTruthy()
+    expect(key ? planDownload(key) : undefined).toBeUndefined()
   })
 
   it('answers "sign-in needed" for an expired session, as data rather than a failure', async () => {

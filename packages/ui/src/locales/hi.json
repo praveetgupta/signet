@@ -1559,7 +1559,10 @@
       "saveInstead": "इसके बजाय साइन की गई .ipa सहेजें",
       "saveInsteadOne": "{name} को इंस्टॉल करने के बजाय साइन की गई .ipa के रूप में सहेजें",
       "savedOnComputer": "इस कंप्यूटर पर सहेजा गया, इंस्टॉल नहीं किया गया",
-      "checksumVerified": "SHA-256 सत्यापित"
+      "checksumVerified": "SHA-256 सत्यापित",
+      "downloadBytes": "{total} में से {received} डाउनलोड हो रहा है…",
+      "downloadBytesUnknown": "{received} डाउनलोड हो रहा है…",
+      "downloadingApp": "{name} डाउनलोड हो रहा है"
     },
     "problem": {
       "notIpa": "सिर्फ़ .ipa फ़ाइलें इंस्टॉल हो सकती हैं।",

@@ -1559,7 +1559,10 @@
       "saveInstead": "Radšej uložiť podpísaný .ipa",
       "saveInsteadOne": "Uložiť {name} ako podpísaný .ipa namiesto inštalácie",
       "savedOnComputer": "Uložené v tomto počítači, nenainštalované",
-      "checksumVerified": "SHA-256 overené"
+      "checksumVerified": "SHA-256 overené",
+      "downloadBytes": "Sťahujem {received} z {total}…",
+      "downloadBytesUnknown": "Sťahujem {received}…",
+      "downloadingApp": "Sťahujem {name}"
     },
     "problem": {
       "notIpa": "Nainštalovať sa dajú len súbory .ipa.",

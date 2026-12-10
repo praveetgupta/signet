@@ -1559,7 +1559,10 @@
       "saveInstead": "Сохранить подписанный .ipa вместо установки",
       "saveInsteadOne": "Сохранить {name} как подписанный .ipa вместо установки",
       "savedOnComputer": "Сохраняется на компьютере, не устанавливается",
-      "checksumVerified": "SHA-256 проверен"
+      "checksumVerified": "SHA-256 проверен",
+      "downloadBytes": "Загружено {received} из {total}…",
+      "downloadBytesUnknown": "Загружено {received}…",
+      "downloadingApp": "Загрузка {name}"
     },
     "problem": {
       "notIpa": "Можно установить только файлы .ipa.",

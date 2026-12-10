@@ -1559,7 +1559,10 @@
       "saveInstead": "به‌جای آن .ipa امضاشده را ذخیره کن",
       "saveInsteadOne": "ذخیره‌ی {name} به‌صورت .ipa امضاشده به‌جای نصب آن",
       "savedOnComputer": "روی این رایانه ذخیره شد، نصب نشد",
-      "checksumVerified": "SHA-256 تأیید شد"
+      "checksumVerified": "SHA-256 تأیید شد",
+      "downloadBytes": "در حال دانلود {received} از {total}…",
+      "downloadBytesUnknown": "در حال دانلود {received}…",
+      "downloadingApp": "در حال دانلود {name}"
     },
     "problem": {
       "notIpa": "فقط فایل‌های .ipa را می‌توان نصب کرد.",

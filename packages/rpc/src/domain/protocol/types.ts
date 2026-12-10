@@ -20,6 +20,7 @@ import type {
 import type {
   messageSchema,
   pipelineEventSchema,
+  queryDownloadProgressSchema,
   remoteCheckpointSchema,
   runResultSchema
 } from '@rpc/domain/protocol/messages.ts'
@@ -63,6 +64,8 @@ export type RemoteSignInInput = z.input<typeof signInInputSchema>
 export type RemotePairByCodeInput = z.input<typeof pairByCodeInputSchema>
 
 export type WireRunEvent = z.infer<typeof pipelineEventSchema>
+
+export type QueryDownloadProgress = z.infer<typeof queryDownloadProgressSchema>
 
 export type WireRunResult = z.infer<typeof runResultSchema>
 

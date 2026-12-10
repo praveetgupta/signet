@@ -1559,7 +1559,10 @@
       "saveInstead": "대신 서명된 .ipa 저장",
       "saveInsteadOne": "{name}을(를) 설치하는 대신 서명된 .ipa로 저장",
       "savedOnComputer": "이 컴퓨터에 저장됨, 설치하지 않음",
-      "checksumVerified": "SHA-256 확인됨"
+      "checksumVerified": "SHA-256 확인됨",
+      "downloadBytes": "{total} 중 {received} 다운로드 중…",
+      "downloadBytesUnknown": "{received} 다운로드 중…",
+      "downloadingApp": "{name} 다운로드 중"
     },
     "problem": {
       "notIpa": ".ipa 파일만 설치할 수 있어요.",

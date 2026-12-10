@@ -1559,7 +1559,10 @@
       "saveInstead": "Desa en lloc d’això un .ipa signat",
       "saveInsteadOne": "Desa {name} com a .ipa signat en lloc d’instal·lar-la",
       "savedOnComputer": "Desat en aquest ordinador, no instal·lat",
-      "checksumVerified": "SHA-256 verificat"
+      "checksumVerified": "SHA-256 verificat",
+      "downloadBytes": "S'està descarregant {received} de {total}…",
+      "downloadBytesUnknown": "S'està descarregant {received}…",
+      "downloadingApp": "S'està descarregant {name}"
     },
     "problem": {
       "notIpa": "Només es poden instal·lar fitxers .ipa.",

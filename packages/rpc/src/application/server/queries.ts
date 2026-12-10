@@ -1,7 +1,11 @@
 // Answers a query by calling the Engine method it names.
 
 import { toPlanInstallInput } from '@rpc/application/server/inputs.ts'
-import type { QueryHandlers, RunQuery } from '@rpc/application/server/types.ts'
+import type {
+  QueryContext,
+  QueryHandlers,
+  RunQuery
+} from '@rpc/application/server/types.ts'
 import type { ResolveIpa } from '@rpc/domain/ports/resolve-ipa.ts'
 import type { QueryCall } from '@rpc/domain/protocol/types.ts'
 import type { Engine } from '@signet/installer'
@@ -56,10 +60,10 @@ const queryHandlers = (
     engine.recommendedChannel(appId, iosVersion),
   appIdQuota: ([query]) => engine.appIdQuota(compact(query)),
   listCertificates: ([query]) => engine.listCertificates(compact(query)),
-  planInstall: async ([input], signal) =>
+  planInstall: async ([input], signal, context) =>
     engine.planInstall(
       await toPlanInstallInput(input, { resolveIpa, engine }, signal),
-      { signal }
+      compact({ signal, onProgress: context?.onProgress })
     ),
   listSources: () => engine.listSources(),
   sourceApps: () => engine.sourceApps(),
@@ -81,11 +85,12 @@ export const createQueryRunner = (
   const handlers = queryHandlers(engine, resolveIpa)
 
   // The union of handlers cannot be called with the union of calls; `method` pairs them up.
-  return (call, signal) =>
+  return (call, signal, context) =>
     (
       handlers[call.method] as (
         args: QueryCall['args'],
-        signal: AbortSignal
+        signal: AbortSignal,
+        context?: QueryContext
       ) => Promise<unknown>
-    )(call.args, signal)
+    )(call.args, signal, context)
 }

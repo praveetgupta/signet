@@ -1559,7 +1559,10 @@
       "saveInstead": "Zamiast tego zapisz podpisany .ipa",
       "saveInsteadOne": "Zapisz {name} jako podpisany .ipa zamiast instalować",
       "savedOnComputer": "Zapisano na tym komputerze, nie zainstalowano",
-      "checksumVerified": "SHA-256 zweryfikowano"
+      "checksumVerified": "SHA-256 zweryfikowano",
+      "downloadBytes": "Pobieranie {received} z {total}…",
+      "downloadBytesUnknown": "Pobieranie {received}…",
+      "downloadingApp": "Pobieranie {name}"
     },
     "problem": {
       "notIpa": "Można instalować tylko pliki .ipa.",

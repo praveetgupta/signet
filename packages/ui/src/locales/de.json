@@ -1559,7 +1559,10 @@
       "saveInstead": "Stattdessen signierte .ipa sichern",
       "saveInsteadOne": "{name} als signierte .ipa sichern statt installieren",
       "savedOnComputer": "Auf diesem Computer gesichert, nicht installiert",
-      "checksumVerified": "SHA-256 überprüft"
+      "checksumVerified": "SHA-256 überprüft",
+      "downloadBytes": "{received} von {total} werden heruntergeladen…",
+      "downloadBytesUnknown": "{received} werden heruntergeladen…",
+      "downloadingApp": "{name} wird heruntergeladen"
     },
     "problem": {
       "notIpa": "Nur .ipa-Dateien können installiert werden.",

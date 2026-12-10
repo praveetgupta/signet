@@ -1559,7 +1559,10 @@
       "saveInstead": "Bunun yerine imzalı .ipa kaydet",
       "saveInsteadOne": "{name} uygulamasını yüklemek yerine imzalı .ipa olarak kaydet",
       "savedOnComputer": "Bu bilgisayara kaydedildi, yüklenmedi",
-      "checksumVerified": "SHA-256 doğrulandı"
+      "checksumVerified": "SHA-256 doğrulandı",
+      "downloadBytes": "{received} / {total} indiriliyor…",
+      "downloadBytesUnknown": "{received} indiriliyor…",
+      "downloadingApp": "{name} indiriliyor"
     },
     "problem": {
       "notIpa": "Yalnızca .ipa dosyaları yüklenebilir.",

@@ -40,8 +40,13 @@ type PlannedFile = {
 const sourceFile = async (
   deps: InstallerDeps,
   source: AppSource,
-  signal: AbortSignal | undefined
+  options: PlanInstallOptions | undefined
 ): Promise<PlannedFile> => {
+  const signal = options?.signal
+  const downloadOptions =
+    signal || options?.onProgress
+      ? compact({ signal, onProgress: options?.onProgress })
+      : undefined
   if (source.kind === 'file' || source.kind === 'installed')
     return { file: source.file }
   if (source.kind === 'url') {
@@ -53,7 +58,7 @@ const sourceFile = async (
 
     const download = await deps.directDownloads.download(
       compact({ url: source.url, sha256: source.sha256 }),
-      signal ? { signal } : undefined
+      downloadOptions
     )
 
     return { file: download.file, downloadSha256: download.sha256 }
@@ -65,7 +70,7 @@ const sourceFile = async (
     file: (
       await deps.catalog.download(
         await deps.catalog.resolve(source.appId, channel, signal),
-        signal ? { signal } : undefined
+        downloadOptions
       )
     ).file
   }
@@ -139,7 +144,7 @@ const buildPlan = async (
   options: PlanInstallOptions | undefined
 ): Promise<InstallPlan> => {
   const { deps } = runtime
-  const planned = await sourceFile(deps, input.source, options?.signal)
+  const planned = await sourceFile(deps, input.source, options)
   const file = planned.file
   const inspection = await deps.signer.inspect(file)
   const compatibility = checkCompatibility(

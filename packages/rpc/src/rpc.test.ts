@@ -144,6 +144,41 @@ describe('queries', () => {
     await vi.waitFor(() => expect(serverAborted).toBe(true))
   })
 
+  it('reports download progress inside a plan query to its caller only', async () => {
+    const { client } = setup()
+    const progress: { received: number; total?: number | undefined }[] = []
+
+    await client.planInstall(
+      { ...ACCOUNT, source: FILE_APP },
+      { onProgress: (update) => progress.push({ ...update }) }
+    )
+
+    expect(progress).toEqual([
+      { received: 1, total: 2 },
+      { received: 2, total: 2 }
+    ])
+  })
+
+  it('throttles intermediate byte counts but sends completion at once', async () => {
+    const { client, engine } = setup()
+    const planned = await client.planInstall({ ...ACCOUNT, source: FILE_APP })
+    vi.spyOn(engine, 'planInstall').mockImplementation(
+      async (_input, options) => {
+        for (const received of [1, 2, 3, 4])
+          options?.onProgress?.({ received, total: 4 })
+        return planned
+      }
+    )
+    const progress: number[] = []
+
+    await client.planInstall(
+      { ...ACCOUNT, source: FILE_APP },
+      { onProgress: (update) => progress.push(update.received) }
+    )
+
+    expect(progress).toEqual([1, 4])
+  })
+
   it('brings errors back as SignetErrors with code, data and cause', async () => {
     const { client } = setup()
     const error = await client

@@ -34,7 +34,9 @@ import type {
 import {
   classify,
   type DeviceWatchEvent,
-  type PairableWatchEvent
+  type InstallPlan,
+  type PairableWatchEvent,
+  type PlanInstallProgress
 } from '@signet/installer'
 import {
   compact,
@@ -70,10 +72,21 @@ export const createEngineClient = (
     string,
     (event: WireSubscriptionEvent) => void
   >()
+  const queryProgress = new Map<
+    string,
+    (progress: PlanInstallProgress) => void
+  >()
 
   /** Query results are trusted to have the Engine's types: the envelope is validated, the payload is the Engine's. */
-  const query = <T>(call: QueryCallInput, signal?: AbortSignal): Promise<T> =>
-    requests.send({ type: 'query', call }, signal) as Promise<T>
+  const query = <T>(
+    call: QueryCallInput,
+    signal?: AbortSignal,
+    progressId?: string
+  ): Promise<T> =>
+    requests.send(
+      compact({ type: 'query' as const, call, progressId }),
+      signal
+    ) as Promise<T>
 
   const start = <S>(
     call: CommandCallInput,
@@ -163,6 +176,8 @@ export const createEngineClient = (
 
   const handlers: MessageHandlers = {
     response: (message) => requests.resolve(message.id, message.value),
+    'query-progress': (message) =>
+      queryProgress.get(message.progressId)?.(message.progress),
     error: (message) =>
       requests.reject(message.id, SignetError.fromJSON(message.error)),
     'run-event': (message) => runs.get(message.runId)?.event(message.event),
@@ -192,6 +207,7 @@ export const createEngineClient = (
   const onClose = (): void => {
     requests.close()
     subscriptions.clear()
+    queryProgress.clear()
     for (const runId of [...runs.keys()]) endRun(runId)?.fail(disconnected())
   }
 
@@ -295,8 +311,21 @@ export const createEngineClient = (
       query({ method: 'appIdQuota', args: [teamQuery] }),
     listCertificates: (teamQuery) =>
       query({ method: 'listCertificates', args: [teamQuery] }),
-    planInstall: (input, options) =>
-      query({ method: 'planInstall', args: [input] }, options?.signal),
+    planInstall: (input, options) => {
+      if (!options?.onProgress)
+        return query<InstallPlan>(
+          { method: 'planInstall', args: [input] },
+          options?.signal
+        )
+      const progressId = crypto.randomUUID()
+      queryProgress.set(progressId, options.onProgress)
+
+      return query<InstallPlan>(
+        { method: 'planInstall', args: [input] },
+        options.signal,
+        progressId
+      ).finally(() => queryProgress.delete(progressId))
+    },
     installSideStore: (input, options) =>
       start({ command: 'installSideStore', input }, options),
     installApps: (input, options) =>

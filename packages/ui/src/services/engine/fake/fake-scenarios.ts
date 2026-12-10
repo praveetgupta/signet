@@ -46,7 +46,8 @@ export const fakeScenarioIds = [
   'paired-tv',
   'tv-updated',
   'pairing-backoff',
-  'pairing-screen-closed'
+  'pairing-screen-closed',
+  'plan-download'
 ] as const
 
 /** The step each failing scenario stops at, once. */

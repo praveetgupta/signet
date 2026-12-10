@@ -1559,7 +1559,10 @@
       "saveInstead": "Simpan .ipa bertanda tangan saja",
       "saveInsteadOne": "Simpan {name} sebagai .ipa bertanda tangan, tanpa memasangnya",
       "savedOnComputer": "Disimpan di komputer ini, tidak dipasang",
-      "checksumVerified": "SHA-256 terverifikasi"
+      "checksumVerified": "SHA-256 terverifikasi",
+      "downloadBytes": "Mengunduh {received} dari {total}…",
+      "downloadBytesUnknown": "Mengunduh {received}…",
+      "downloadingApp": "Mengunduh {name}"
     },
     "problem": {
       "notIpa": "Hanya file .ipa yang bisa dipasang.",

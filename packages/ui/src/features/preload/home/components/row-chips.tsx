@@ -1,6 +1,6 @@
-import { Spinner } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
+import { InspectionChips } from '@ui/features/preload/home/components/inspection-chips.tsx'
 import { InstallChips } from '@ui/features/preload/home/components/install-chips.tsx'
 import { RowChip } from '@ui/features/preload/home/components/row-chip.tsx'
 import { pairingCatalogApps } from '@ui/features/preload/home/constants.ts'
@@ -27,19 +27,7 @@ export const RowChips = ({ row }: RowChipsProps) => {
       </>
     )
   if (status === 'checking' || status === 'downloading')
-    return (
-      <>
-        {customized}
-        <RowChip>
-          <Spinner size="sm" />
-          {t(
-            status === 'downloading'
-              ? 'preload.row.downloading'
-              : 'preload.row.checking'
-          )}
-        </RowChip>
-      </>
-    )
+    return <InspectionChips row={row} customized={customized} />
   if (status !== 'ready' || !plan) return customized
   const appIds = plan.appIds.create.length + plan.appIds.reuse.length
   const extensions = Math.max(0, plan.identity.bundles.length - 1)

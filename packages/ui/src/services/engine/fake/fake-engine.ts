@@ -56,6 +56,37 @@ import type { Account } from '@ui/services/engine/types.ts'
 export const DEFAULT_DELAY_MS = 120
 const DEFAULT_APPLE_DELAY_MS = 600
 
+const sleep = (ms: number, signal: AbortSignal | undefined): Promise<void> =>
+  new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(signal.reason)
+      return
+    }
+    const timer = setTimeout(resolve, ms)
+    signal?.addEventListener(
+      'abort',
+      () => {
+        clearTimeout(timer)
+        reject(signal.reason)
+      },
+      { once: true }
+    )
+  })
+
+/** Plays a large inspection download in the browser host, so Preload's byte progress can be seen and tested. */
+const playPlanDownload = async (
+  kind: FakeAppSource['kind'],
+  delayMs: number,
+  options: Parameters<Engine['planInstall']>[1]
+): Promise<void> => {
+  if (kind !== 'url' && kind !== 'catalog') return
+  const total = 24_000_000
+  for (const received of [6_000_000, 12_000_000, 18_000_000, total]) {
+    options?.onProgress?.({ received, total })
+    if (received < total) await sleep(delayMs * 4, options?.signal)
+  }
+}
+
 const teamOf = (world: FakeWorld, { accountId, teamId }: TeamQuery) => {
   requireSession(world, accountId)
   const teams = teamsFor(world, accountId)
@@ -313,10 +344,12 @@ export const createFakeEngine = ({
         }))
     },
     recommendedChannel: async () => 'stable',
-    planInstall: async (input) => {
+    planInstall: async (input, options) => {
       const team = teamOf(world, input)
 
       const source = input.source as FakeAppSource
+      if (scenario === 'plan-download')
+        await playPlanDownload(source.kind, world.delayMs, options)
 
       return fakePlanFor(
         fakeAppFor(source),

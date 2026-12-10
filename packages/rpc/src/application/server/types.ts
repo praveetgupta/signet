@@ -3,6 +3,7 @@ import type {
   CommandCall,
   MessageBody,
   QueryCall,
+  QueryDownloadProgress,
   RemoteCheckpoint,
   Request
 } from '@rpc/domain/protocol/types.ts'
@@ -53,16 +54,23 @@ export type RefreshAppsCall = Extract<
   { command: 'refreshApps' }
 >['input']
 
+export type QueryContext = {
+  /** Byte progress of the query's download, when its request asked for progress. */
+  readonly onProgress?: (progress: QueryDownloadProgress) => void
+}
+
 export type QueryHandlers = {
   readonly [C in QueryCall as C['method']]: (
     args: C['args'],
-    signal: AbortSignal
+    signal: AbortSignal,
+    context?: QueryContext
   ) => Promise<unknown>
 }
 
 export type RunQuery = (
   call: QueryCall,
-  signal: AbortSignal
+  signal: AbortSignal,
+  context?: QueryContext
 ) => Promise<unknown>
 
 export type StartRequest = Extract<Request, { type: 'start' }>

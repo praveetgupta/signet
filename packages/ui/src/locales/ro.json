@@ -1559,7 +1559,10 @@
       "saveInstead": "Salvează .ipa semnat în loc",
       "saveInsteadOne": "Salvează {name} ca .ipa semnat în loc să-l instalezi",
       "savedOnComputer": "Salvat pe acest computer, neinstalat",
-      "checksumVerified": "SHA-256 verificat"
+      "checksumVerified": "SHA-256 verificat",
+      "downloadBytes": "Se descarcă {received} din {total}…",
+      "downloadBytesUnknown": "Se descarcă {received}…",
+      "downloadingApp": "Se descarcă {name}"
     },
     "problem": {
       "notIpa": "Doar fișierele .ipa pot fi instalate.",

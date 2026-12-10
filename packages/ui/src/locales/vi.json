@@ -1559,7 +1559,10 @@
       "saveInstead": "Lưu tệp .ipa đã ký thay vì cài",
       "saveInsteadOne": "Lưu {name} thành tệp .ipa đã ký thay vì cài đặt",
       "savedOnComputer": "Đã lưu trên máy tính này, chưa cài đặt",
-      "checksumVerified": "SHA-256 đã xác minh"
+      "checksumVerified": "SHA-256 đã xác minh",
+      "downloadBytes": "Đang tải xuống {received} trong tổng số {total}…",
+      "downloadBytesUnknown": "Đang tải xuống {received}…",
+      "downloadingApp": "Đang tải xuống {name}"
     },
     "problem": {
       "notIpa": "Chỉ có thể cài đặt tệp .ipa.",

@@ -65,6 +65,7 @@ export {
   logRunResult,
   type PairingAppChoice,
   type PipelineResult,
+  type PlanInstallProgress,
   type PlannedStep,
   type PromptAnswer,
   type PromptData,

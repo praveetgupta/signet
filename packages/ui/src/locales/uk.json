@@ -1559,7 +1559,10 @@
       "saveInstead": "Зберегти підписаний .ipa замість цього",
       "saveInsteadOne": "Зберегти {name} як підписаний .ipa замість встановлення",
       "savedOnComputer": "Збережено на цьому комп’ютері, не встановлено",
-      "checksumVerified": "SHA-256 перевірено"
+      "checksumVerified": "SHA-256 перевірено",
+      "downloadBytes": "Завантажуємо {received} з {total}…",
+      "downloadBytesUnknown": "Завантажуємо {received}…",
+      "downloadingApp": "Завантажуємо {name}"
     },
     "problem": {
       "notIpa": "Встановлювати можна лише файли .ipa.",

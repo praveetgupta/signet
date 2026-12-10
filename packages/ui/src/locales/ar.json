@@ -1559,7 +1559,10 @@
       "saveInstead": "حفظ ‎.ipa موقّع بدلًا من التثبيت",
       "saveInsteadOne": "حفظ {name} كملف ‎.ipa موقّع بدلًا من تثبيته",
       "savedOnComputer": "يُحفظ على هذا الحاسوب ولا يُثبَّت",
-      "checksumVerified": "تم التحقق من SHA-256"
+      "checksumVerified": "تم التحقق من SHA-256",
+      "downloadBytes": "جارٍ تنزيل {received} من {total}…",
+      "downloadBytesUnknown": "جارٍ تنزيل {received}…",
+      "downloadingApp": "جارٍ تنزيل {name}"
     },
     "problem": {
       "notIpa": "لا يمكن تثبيت سوى ملفات ‎.ipa.",

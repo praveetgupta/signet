@@ -1559,7 +1559,10 @@
       "saveInstead": "Gem signeret .ipa i stedet",
       "saveInsteadOne": "Gem {name} som en signeret .ipa i stedet for at installere den",
       "savedOnComputer": "Gemt på denne computer, ikke installeret",
-      "checksumVerified": "SHA-256 verificeret"
+      "checksumVerified": "SHA-256 verificeret",
+      "downloadBytes": "Downloader {received} af {total}…",
+      "downloadBytesUnknown": "Downloader {received}…",
+      "downloadingApp": "Downloader {name}"
     },
     "problem": {
       "notIpa": "Kun .ipa-filer kan installeres.",

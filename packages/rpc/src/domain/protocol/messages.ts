@@ -135,8 +135,18 @@ const message = <T extends string, S extends z.ZodRawShape>(
   shape: S
 ) => z.object({ v: versionSchema, type: z.literal(type), ...shape })
 
+export const queryDownloadProgressSchema = z.object({
+  received: count,
+  total: count.optional()
+})
+
 export const messageSchema = z.discriminatedUnion('type', [
   message('response', { id: idSchema, value: z.unknown() }),
+  /** Byte progress of the download inside a query that asked for it (`progressId` on the query request). */
+  message('query-progress', {
+    progressId: idSchema,
+    progress: queryDownloadProgressSchema
+  }),
   message('error', { id: idSchema, error: serializedErrorSchema }),
   message('run-event', { runId: idSchema, event: pipelineEventSchema }),
   message('run-result', { runId: idSchema, result: runResultSchema }),

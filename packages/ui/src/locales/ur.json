@@ -1559,7 +1559,10 @@
       "saveInstead": "اس کے بجائے سائن شدہ .ipa محفوظ کریں",
       "saveInsteadOne": "{name} کو انسٹال کرنے کے بجائے سائن شدہ .ipa کے طور پر محفوظ کریں",
       "savedOnComputer": "اس کمپیوٹر پر محفوظ، انسٹال نہیں کی گئی",
-      "checksumVerified": "SHA-256 تصدیق شدہ"
+      "checksumVerified": "SHA-256 تصدیق شدہ",
+      "downloadBytes": "{total} میں سے {received} ڈاؤن لوڈ ہو رہا ہے…",
+      "downloadBytesUnknown": "{received} ڈاؤن لوڈ ہو رہا ہے…",
+      "downloadingApp": "{name} ڈاؤن لوڈ ہو رہا ہے"
     },
     "problem": {
       "notIpa": "صرف .ipa فائلیں انسٹال ہو سکتی ہیں۔",

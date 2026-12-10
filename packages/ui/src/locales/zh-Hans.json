@@ -1559,7 +1559,10 @@
       "saveInstead": "改为保存已签名的 .ipa",
       "saveInsteadOne": "将 {name} 保存为已签名的 .ipa，而不安装",
       "savedOnComputer": "已保存在此电脑上，未安装",
-      "checksumVerified": "SHA-256 已验证"
+      "checksumVerified": "SHA-256 已验证",
+      "downloadBytes": "正在下载 {received}/{total}…",
+      "downloadBytesUnknown": "正在下载 {received}…",
+      "downloadingApp": "正在下载 {name}"
     },
     "problem": {
       "notIpa": "只能安装 .ipa 文件。",

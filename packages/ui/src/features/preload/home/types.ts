@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 import type {
   CatalogApp,
@@ -30,7 +32,14 @@ export type PreloadRow = {
   readonly item: PreloadItem
   readonly status: RowStatus
   readonly plan?: InstallPlan | undefined
+  /** Key of the inspection download's live byte count, while the plan is pending. */
+  readonly downloadKey?: string | undefined
   readonly problem?: RowProblem | undefined
+}
+
+export type InspectionChipsProps = {
+  readonly row: PreloadRow
+  readonly customized: ReactNode
 }
 
 /** The apps that can be installed, added up against the account's limits. */

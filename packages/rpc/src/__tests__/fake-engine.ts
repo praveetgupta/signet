@@ -267,8 +267,15 @@ export const createFakeEngine = () => {
       team: TEAMS[0],
       certificates: [{ serialNumber: 'S1', expiresAt: new Date(0) }]
     }),
-    planInstall: async (input: { source: AppSource }) => {
+    planInstall: async (
+      input: { source: AppSource },
+      options?: {
+        onProgress?: (progress: { received: number; total?: number }) => void
+      }
+    ) => {
       control.planned.push(input)
+      options?.onProgress?.({ received: 1, total: 2 })
+      options?.onProgress?.({ received: 2, total: 2 })
       return { kind: input.source.kind }
     },
     installApps: (
