@@ -29,7 +29,7 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
 ```
 
 - **Locations:**
-  - `github` resolves through the GitHub API: the latest release, or `tag`, and the asset with exactly that name, or, with one `*` in it, the first asset that fits (`StikDebug-*.ipa` for releases whose file name carries the version). No regular expressions: the manifest is fetched over the network.
+  - `github` resolves through the GitHub API: the latest release, or `tag`, and the asset with exactly that name, or, with one `*` in it, the first asset that fits (`StikDebug-*.ipa` for releases whose file name carries the version). No regular expressions: the manifest is fetched over the network. When the API is rate-limited or unavailable, Signet may use the same project's public GitHub release page as a narrow fallback, reading only the matching asset link, its displayed SHA-256 and its exact size; unusable markup keeps the original API error.
   - `{ "url": "https://…", "sha256": "…", "size": … }` is a direct HTTPS download.
 - **Mirrors** are tried in order when the primary repository, release or asset is gone.
 - **Checksums are mandatory (fail closed).**
@@ -84,4 +84,4 @@ pnpm --filter @signet/desktop catalog-probe download sidestore stable
 pnpm --filter @signet/desktop catalog-audit                      # download and inspect every stable IPA
 ```
 
-The probe uses the checkout's built-in manifest, not the older copy already published on `main`. Set `GITHUB_TOKEN` if the unauthenticated GitHub API rate limit is exhausted.
+The probe uses the checkout's built-in manifest, not the older copy already published on `main`. It can use the public release-page fallback when the unauthenticated GitHub API rate limit is exhausted; `GITHUB_TOKEN` remains useful for repeated maintainer probes.

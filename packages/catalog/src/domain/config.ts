@@ -4,6 +4,8 @@ export type CatalogConfig = {
   /** Remote manifest; repaired without an app release inside the built-in apps' repository/URL trust boundary. */
   readonly manifestUrl: string
   readonly githubApi: string
+  /** Public GitHub web origin, used only when the REST API cannot answer a release lookup. */
+  readonly githubWeb: string
   /** Largest download accepted (IPAs). */
   readonly maxDownloadBytes: number
   readonly requestTimeoutMs: number
@@ -23,6 +25,7 @@ export const DEFAULT_CATALOG_CONFIG: CatalogConfig = {
   manifestUrl:
     'https://raw.githubusercontent.com/praveetgupta/signet/main/catalog/sources.json',
   githubApi: 'https://api.github.com',
+  githubWeb: 'https://github.com',
   maxDownloadBytes: 2 * 1024 * 1024 * 1024,
   requestTimeoutMs: 30_000,
   manifestTtlMs: 60 * 60 * 1000,

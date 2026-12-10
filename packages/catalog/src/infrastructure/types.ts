@@ -8,7 +8,7 @@ export type GithubAsset = {
   readonly version: string
   readonly url: string
   readonly name: string
-  readonly size: number
+  readonly size?: number
   readonly sha256?: string
   readonly publishedAt?: Date
 }
@@ -23,4 +23,15 @@ export type GithubQuery = {
   /** Release tag; the latest release when omitted. */
   readonly tag?: string | undefined
   readonly asset: string
+}
+
+export type GithubHtmlAsset = {
+  readonly name: string
+  readonly url: string
+  readonly sha256?: string | undefined
+}
+
+export type GithubHtmlAnchor = {
+  readonly href: string
+  readonly inner: string
 }

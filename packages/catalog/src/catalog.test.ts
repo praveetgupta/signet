@@ -399,6 +399,124 @@ describe('release resolution', () => {
     })
   })
 
+  it('uses GitHub’s public release page when the API is rate-limited on a first run', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
+      'github.com/SideStore/SideStore/releases/latest': () =>
+        respond(
+          200,
+          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0-alpha">'
+        ),
+      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0-alpha':
+        () =>
+          respond(
+            200,
+            `<li><a href="/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa" rel="nofollow">
+            <span class="text-bold">SideStore.ipa</span>
+          </a><span class="Truncate-text">sha256:${ipaSha}</span><relative-time datetime="2026-09-15T11:10:25Z">x</relative-time></li>`
+          ),
+      '/releases/download/0.7.0-alpha/SideStore.ipa': () =>
+        respond(200, '', { 'content-length': String(ipa.byteLength) })
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('sidestore', 'stable')).resolves.toMatchObject(
+      {
+        version: '0.7.0-alpha',
+        fileName: 'SideStore.ipa',
+        size: ipa.byteLength,
+        sha256: ipaSha
+      }
+    )
+  })
+
+  it('uses the release page for a pinned fixed-tag release whose asset predates GitHub digests', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/rileytestut/Delta/releases/tags/v1.6': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
+      'github.com/rileytestut/Delta/releases/expanded_assets/v1.6': () =>
+        respond(
+          200,
+          `<li><a href="/rileytestut/Delta/releases/download/v1.6/Delta_1_6.ipa" rel="nofollow">
+            <span class="text-bold">Delta_1_6.ipa</span>
+          </a></li>`
+        ),
+      '/releases/download/v1.6/Delta_1_6.ipa': () =>
+        respond(200, '', { 'content-length': String(ipa.byteLength) })
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('delta', 'stable')).resolves.toMatchObject({
+      version: 'v1.6',
+      fileName: 'Delta_1_6.ipa',
+      sha256: '2e41f24f617b2e73618b786efadfd9d27a9c9de119e6576caa4b51dd36c2d07e'
+    })
+    expect(
+      http.requested.some(
+        (url) => url === 'https://github.com/rileytestut/Delta/releases/latest'
+      )
+    ).toBe(false)
+  })
+
+  it('matches a wildcard asset through the release page when the API is unavailable', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () =>
+        respond(503, 'unavailable'),
+      'github.com/hrydgard/ppsspp/releases/latest': () =>
+        respond(
+          200,
+          '<include-fragment src="https://github.com/hrydgard/ppsspp/releases/expanded_assets/v2.0">'
+        ),
+      'github.com/hrydgard/ppsspp/releases/expanded_assets/v2.0': () =>
+        respond(
+          200,
+          `<li><a href="/hrydgard/ppsspp/releases/download/v2.0/PPSSPP-iOS-v2.0.ipa" rel="nofollow">
+            <span class="text-bold">PPSSPP-iOS-v2.0.ipa</span>
+          </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
+        ),
+      '/releases/download/v2.0/PPSSPP-iOS-v2.0.ipa': () =>
+        respond(200, '', { 'content-length': String(ipa.byteLength) })
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('ppsspp', 'stable')).resolves.toMatchObject({
+      version: 'v2.0',
+      fileName: 'PPSSPP-iOS-v2.0.ipa',
+      sha256: ipaSha
+    })
+  })
+
+  it('keeps the original rate-limit failure when release-page markup is unusable', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
+      'github.com/SideStore/SideStore/releases/latest': () =>
+        respond(200, '<html>no assets here</html>')
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('sidestore', 'stable')).rejects.toMatchObject({
+      code: ErrorCode.GithubRateLimited
+    })
+  })
+
   it('tries a mirror when GitHub rate-limits the primary source', async () => {
     const http = fakeHttp({
       'LiveContainer/LiveContainer/releases/latest': () =>

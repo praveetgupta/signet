@@ -4,6 +4,7 @@
 import { z } from 'zod'
 
 import { matchesAssetName } from '@catalog/infrastructure/asset-name.ts'
+import { findGithubAssetHtml } from '@catalog/infrastructure/github-html.ts'
 import type {
   GithubLookup,
   GithubQuery,
@@ -88,12 +89,42 @@ const sha256Of = (digest: string | null | undefined): string | undefined =>
     ? digest.slice(SHA256_PREFIX.length).toLowerCase()
     : undefined
 
+const canUseReleasePage = (error: unknown): boolean =>
+  error instanceof SignetError &&
+  (error.code === ErrorCode.GithubRateLimited ||
+    error.code === ErrorCode.CatalogUnavailable)
+
 export const findGithubAsset = async (
   deps: CatalogDeps,
   query: GithubQuery,
   signal?: AbortSignal
 ): Promise<GithubLookup> => {
-  const release = await fetchRelease(deps, query, signal)
+  let release: GithubRelease | undefined
+  try {
+    release = await fetchRelease(deps, query, signal)
+  } catch (error) {
+    if (canUseReleasePage(error)) {
+      try {
+        const fallback = await findGithubAssetHtml(deps, query, signal)
+        if (fallback.kind === 'found') {
+          deps.logger.warn(
+            'used the GitHub release page after the API could not answer',
+            {
+              repo: query.repo,
+              asset: query.asset
+            }
+          )
+          return fallback
+        }
+      } catch (fallbackError) {
+        deps.logger.warn('GitHub release page fallback could not answer', {
+          repo: query.repo,
+          cause: fallbackError
+        })
+      }
+    }
+    throw error
+  }
   if (!release) return { kind: 'gone' }
   const asset = release.assets.find((candidate) =>
     matchesAssetName(candidate.name, query.asset)

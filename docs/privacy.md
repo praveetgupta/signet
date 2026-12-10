@@ -39,7 +39,7 @@ Signet contacts network services only for the feature being used:
 | An anisette server | Apple requires machine-identity data during sign-in | Machine/anisette provisioning data. Apple passwords and verification codes are not sent to the anisette server |
 | `servers.sidestore.io` | Discovers public anisette servers | A normal HTTPS request; no Apple credentials |
 | `raw.githubusercontent.com/praveetgupta/signet` | Reads Signet's catalog manifest | A normal HTTPS request; no account data |
-| `api.github.com` and GitHub release hosts | Resolves and downloads catalog apps, checks installed catalog apps for updates, and resolves Signet updates | Release/file requests; no Apple account data |
+| `api.github.com`, `github.com` and GitHub release hosts | Resolves and downloads catalog apps, checks installed catalog apps for updates, and resolves Signet updates | Release/file requests; no Apple account data |
 | Sigstore public infrastructure | Verifies that a Signet update came from this repository's release workflow | Public transparency-log verification requests and update-file proof material |
 | `apps.sidestore.io` | Reads the built-in SideStore app source | A normal HTTPS request; no account data |
 | User-added app sources and direct `.ipa` links | Reads and downloads apps you explicitly choose | Whatever HTTPS request is needed for that source or file; the source operator can see its normal request metadata |
