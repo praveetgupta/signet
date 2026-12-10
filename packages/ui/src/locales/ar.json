@@ -253,6 +253,12 @@
       "showLogs": "عرض السجلات"
     }
   },
+  "downloadProgress": {
+    "checking": "جارٍ التحقق…",
+    "bytes": "جارٍ تنزيل {received} من {total}…",
+    "bytesUnknown": "جارٍ تنزيل {received}…",
+    "label": "جارٍ تنزيل {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "العثور على التطبيقات التي تحتاج إلى إقران",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "بانتظار الجهاز ومعرّف Apple",
-      "checking": "جارٍ التحقق…",
       "downloading": "جارٍ التنزيل والتحقق…",
       "appIds": "{count, plural, zero {لا معرّفات تطبيقات} one {معرّف تطبيق واحد} two {معرّفا تطبيق} few {# معرّفات تطبيقات} many {# معرّف تطبيق} other {# معرّف تطبيق}}{extensions, plural, =0 {} zero {} one { (التطبيق + ملحق واحد)} two { (التطبيق + ملحقان)} few { (التطبيق + # ملحقات)} many { (التطبيق + # ملحقًا)} other { (التطبيق + # ملحق)}}",
       "updates": "يحدّث {from} ← {to} · ويحتفظ ببياناته",
@@ -1559,10 +1564,7 @@
       "saveInstead": "حفظ ‎.ipa موقّع بدلًا من التثبيت",
       "saveInsteadOne": "حفظ {name} كملف ‎.ipa موقّع بدلًا من تثبيته",
       "savedOnComputer": "يُحفظ على هذا الحاسوب ولا يُثبَّت",
-      "checksumVerified": "تم التحقق من SHA-256",
-      "downloadBytes": "جارٍ تنزيل {received} من {total}…",
-      "downloadBytesUnknown": "جارٍ تنزيل {received}…",
-      "downloadingApp": "جارٍ تنزيل {name}"
+      "checksumVerified": "تم التحقق من SHA-256"
     },
     "problem": {
       "notIpa": "لا يمكن تثبيت سوى ملفات ‎.ipa.",

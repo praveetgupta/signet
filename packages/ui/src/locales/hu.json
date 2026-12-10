@@ -253,6 +253,12 @@
       "showLogs": "Naplók megjelenítése"
     }
   },
+  "downloadProgress": {
+    "checking": "Ellenőrzés…",
+    "bytes": "{received} / {total} letöltése…",
+    "bytesUnknown": "{received} letöltése…",
+    "label": "{name} letöltése"
+  },
   "pairing": {
     "steps": {
       "targets": "Párosítást igénylő alkalmazások keresése",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Várakozás az eszközre és az Apple ID-re",
-      "checking": "Ellenőrzés…",
       "downloading": "Letöltés és ellenőrzés…",
       "appIds": "{count, plural, one {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (alkalmazás + # bővítmény)} other { (alkalmazás + # bővítmény)}}",
       "updates": "Frissíti: {from} → {to} · megtartja az adatait",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Inkább aláírt .ipa mentése",
       "saveInsteadOne": "{name} mentése aláírt .ipa-ként telepítés helyett",
       "savedOnComputer": "Ezen a számítógépen mentve, nem telepítve",
-      "checksumVerified": "SHA-256 ellenőrizve",
-      "downloadBytes": "{received} / {total} letöltése…",
-      "downloadBytesUnknown": "{received} letöltése…",
-      "downloadingApp": "{name} letöltése"
+      "checksumVerified": "SHA-256 ellenőrizve"
     },
     "problem": {
       "notIpa": "Csak .ipa fájlok telepíthetők.",

@@ -3,11 +3,11 @@ import { useCallback, useSyncExternalStore } from 'react'
 import {
   planDownload,
   watchPlanDownload
-} from '@ui/features/preload/home/utils/plan-downloads.ts'
+} from '@ui/hooks/queries/plan-downloads.ts'
 
 const nothing = () => () => {}
 
-/** One row's inspection-download bytes; only subscribers redraw when the Engine reports another count. */
+/** One plan's inspection-download bytes; only subscribers redraw when the Engine reports another count. */
 export const usePlanDownload = (key: string | undefined) => {
   const subscribe = useCallback(
     (listener: () => void) =>

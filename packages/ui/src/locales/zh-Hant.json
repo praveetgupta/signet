@@ -253,6 +253,12 @@
       "showLogs": "顯示記錄"
     }
   },
+  "downloadProgress": {
+    "checking": "正在檢查…",
+    "bytes": "正在下載 {received}/{total}…",
+    "bytesUnknown": "正在下載 {received}…",
+    "label": "正在下載 {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "尋找需要配對的 App",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "正在等待裝置與 Apple ID",
-      "checking": "正在檢查…",
       "downloading": "正在下載與檢查…",
       "appIds": "{count, plural, other {# 個 App ID}}{extensions, plural, =0 {} other {（App + # 個擴充功能）}}",
       "updates": "升級 {from} → {to} · 保留其資料",
@@ -1559,10 +1564,7 @@
       "saveInstead": "改為儲存已簽署的 .ipa",
       "saveInsteadOne": "將 {name} 儲存為已簽署的 .ipa，而不安裝",
       "savedOnComputer": "已儲存在此電腦上，未安裝",
-      "checksumVerified": "SHA-256 已驗證",
-      "downloadBytes": "正在下載 {received}/{total}…",
-      "downloadBytesUnknown": "正在下載 {received}…",
-      "downloadingApp": "正在下載 {name}"
+      "checksumVerified": "SHA-256 已驗證"
     },
     "problem": {
       "notIpa": "只能安裝 .ipa 檔案。",

@@ -253,6 +253,12 @@
       "showLogs": "Näytä lokit"
     }
   },
+  "downloadProgress": {
+    "checking": "Tarkistetaan…",
+    "bytes": "Ladataan {received} / {total}…",
+    "bytesUnknown": "Ladataan {received}…",
+    "label": "Ladataan kohdetta {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Etsi sovellukset, jotka tarvitsevat pariliitoksen",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Odotetaan laitetta ja Apple ID:tä",
-      "checking": "Tarkistetaan…",
       "downloading": "Ladataan ja tarkistetaan…",
       "appIds": "{count, plural, one {# App ID} other {# App ID:tä}}{extensions, plural, =0 {} one { (sovellus + # laajennus)} other { (sovellus + # laajennusta)}}",
       "updates": "Päivittää {from} → {to} · säilyttää tietonsa",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Tallenna allekirjoitettu .ipa sen sijaan",
       "saveInsteadOne": "Tallenna {name} allekirjoitettuna .ipa-tiedostona asentamisen sijaan",
       "savedOnComputer": "Tallennettu tälle tietokoneelle, ei asennettu",
-      "checksumVerified": "SHA-256 vahvistettu",
-      "downloadBytes": "Ladataan {received} / {total}…",
-      "downloadBytesUnknown": "Ladataan {received}…",
-      "downloadingApp": "Ladataan kohdetta {name}"
+      "checksumVerified": "SHA-256 vahvistettu"
     },
     "problem": {
       "notIpa": "Vain .ipa-tiedostoja voi asentaa.",

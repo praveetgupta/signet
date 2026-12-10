@@ -253,6 +253,12 @@
       "showLogs": "Показати журнал"
     }
   },
+  "downloadProgress": {
+    "checking": "Перевіряємо…",
+    "bytes": "Завантажуємо {received} з {total}…",
+    "bytesUnknown": "Завантажуємо {received}…",
+    "label": "Завантажуємо {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Знайти застосунки, яким потрібна пара",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Чекаємо на пристрій і Apple ID",
-      "checking": "Перевіряємо…",
       "downloading": "Завантажуємо й перевіряємо…",
       "appIds": "{count, plural, one {# App ID} few {# App ID} many {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (застосунок + # розширення)} few { (застосунок + # розширення)} many { (застосунок + # розширень)} other { (застосунок + # розширення)}}",
       "updates": "Оновлює {from} → {to} · зберігає дані",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Зберегти підписаний .ipa замість цього",
       "saveInsteadOne": "Зберегти {name} як підписаний .ipa замість встановлення",
       "savedOnComputer": "Збережено на цьому комп’ютері, не встановлено",
-      "checksumVerified": "SHA-256 перевірено",
-      "downloadBytes": "Завантажуємо {received} з {total}…",
-      "downloadBytesUnknown": "Завантажуємо {received}…",
-      "downloadingApp": "Завантажуємо {name}"
+      "checksumVerified": "SHA-256 перевірено"
     },
     "problem": {
       "notIpa": "Встановлювати можна лише файли .ipa.",

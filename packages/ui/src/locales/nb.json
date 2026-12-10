@@ -253,6 +253,12 @@
       "showLogs": "Vis logger"
     }
   },
+  "downloadProgress": {
+    "checking": "Sjekker…",
+    "bytes": "Laster ned {received} av {total}…",
+    "bytesUnknown": "Laster ned {received}…",
+    "label": "Laster ned {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Finn apper som trenger paring",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Venter på enheten og Apple-ID-en",
-      "checking": "Sjekker…",
       "downloading": "Laster ned og sjekker…",
       "appIds": "{count, plural, one {# App-ID} other {# App-ID-er}}{extensions, plural, =0 {} one { (app + # utvidelse)} other { (app + # utvidelser)}}",
       "updates": "Oppdaterer {from} → {to} · beholder dataene",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Lagre signert .ipa i stedet",
       "saveInsteadOne": "Lagre {name} som en signert .ipa i stedet for å installere den",
       "savedOnComputer": "Lagret på denne datamaskinen, ikke installert",
-      "checksumVerified": "SHA-256 verifisert",
-      "downloadBytes": "Laster ned {received} av {total}…",
-      "downloadBytesUnknown": "Laster ned {received}…",
-      "downloadingApp": "Laster ned {name}"
+      "checksumVerified": "SHA-256 verifisert"
     },
     "problem": {
       "notIpa": "Bare .ipa-filer kan installeres.",

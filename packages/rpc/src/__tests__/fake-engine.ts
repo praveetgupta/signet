@@ -270,12 +270,16 @@ export const createFakeEngine = () => {
     planInstall: async (
       input: { source: AppSource },
       options?: {
-        onProgress?: (progress: { received: number; total?: number }) => void
+        onProgress?: (progress: {
+          received: number
+          total?: number
+          complete?: boolean
+        }) => void
       }
     ) => {
       control.planned.push(input)
       options?.onProgress?.({ received: 1, total: 2 })
-      options?.onProgress?.({ received: 2, total: 2 })
+      options?.onProgress?.({ received: 2, total: 2, complete: true })
       return { kind: input.source.kind }
     },
     installApps: (

@@ -5,7 +5,7 @@ import { renderInApp } from '@ui/__tests__/hook-wrapper.tsx'
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { RowChips } from '@ui/features/preload/home/components/row-chips.tsx'
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
-import { reportPlanDownload } from '@ui/features/preload/home/utils/plan-downloads.ts'
+import { reportPlanDownload } from '@ui/hooks/queries/plan-downloads.ts'
 
 const row = (): PreloadRow => ({
   item: {
@@ -27,15 +27,38 @@ describe('RowChips inspection download progress', () => {
 
     expect(
       screen.getByText(
-        t('preload.row.downloadBytes', {
+        t('downloadProgress.bytes', {
           received: '12 MB',
           total: '24 MB'
         })
       )
     ).toBeDefined()
     const bar = screen.getByRole('progressbar', {
-      name: t('preload.row.downloadingApp', { name: 'Test app' })
+      name: t('downloadProgress.label', { name: 'Test app' })
     })
     expect(bar.getAttribute('aria-valuenow')).toBe('50')
+  })
+
+  it('shows received bytes without a total and no bar', async () => {
+    reportPlanDownload('test-download', { received: 12_000_000 })
+    await renderInApp(<RowChips row={row()} />)
+
+    expect(
+      screen.getByText(
+        t('downloadProgress.bytesUnknown', { received: '12 MB' })
+      )
+    ).toBeDefined()
+    expect(screen.queryByRole('progressbar')).toBeNull()
+  })
+
+  it('returns to checking once the download is complete', async () => {
+    reportPlanDownload('test-download', {
+      received: 24_000_000,
+      complete: true
+    })
+    await renderInApp(<RowChips row={row()} />)
+
+    expect(screen.getByText(t('downloadProgress.checking'))).toBeDefined()
+    expect(screen.queryByRole('progressbar')).toBeNull()
   })
 })

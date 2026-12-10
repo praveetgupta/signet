@@ -67,8 +67,7 @@ const createProgressForwarder = (
 
   return {
     onProgress: (progress) => {
-      const complete =
-        progress.total !== undefined && progress.received >= progress.total
+      const complete = progress.complete === true
       const elapsed = Date.now() - lastSentAt
       if (complete || elapsed >= PROGRESS_INTERVAL_MS) {
         clear()

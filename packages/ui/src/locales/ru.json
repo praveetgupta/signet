@@ -253,6 +253,12 @@
       "showLogs": "Показать журнал"
     }
   },
+  "downloadProgress": {
+    "checking": "Проверка…",
+    "bytes": "Загружено {received} из {total}…",
+    "bytesUnknown": "Загружено {received}…",
+    "label": "Загрузка {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Поиск приложений, которым нужно сопряжение",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Ожидание устройства и Apple ID",
-      "checking": "Проверка…",
       "downloading": "Загрузка и проверка…",
       "appIds": "{count, plural, one {# App ID} few {# App ID} many {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (приложение + # расширение)} few { (приложение + # расширения)} many { (приложение + # расширений)} other { (приложение + # расширения)}}",
       "updates": "Обновит {from} → {to} · данные сохранятся",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Сохранить подписанный .ipa вместо установки",
       "saveInsteadOne": "Сохранить {name} как подписанный .ipa вместо установки",
       "savedOnComputer": "Сохраняется на компьютере, не устанавливается",
-      "checksumVerified": "SHA-256 проверен",
-      "downloadBytes": "Загружено {received} из {total}…",
-      "downloadBytesUnknown": "Загружено {received}…",
-      "downloadingApp": "Загрузка {name}"
+      "checksumVerified": "SHA-256 проверен"
     },
     "problem": {
       "notIpa": "Можно установить только файлы .ipa.",

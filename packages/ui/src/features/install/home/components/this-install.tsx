@@ -1,6 +1,7 @@
 import { Card } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
+import { CheckingPlan } from '@ui/features/install/home/components/checking-plan.tsx'
 import { PlanFacts } from '@ui/features/install/home/components/plan-facts.tsx'
 import { Waiting } from '@ui/features/install/home/components/waiting.tsx'
 import type { PlanQuery } from '@ui/features/install/home/types.ts'
@@ -24,7 +25,7 @@ export const ThisInstall = ({ plan, isWaiting, app }: ThisInstallProps) => {
     if (isWaiting) return <Waiting>{t('install.plan.waiting')}</Waiting>
     if (plan.data) return <PlanFacts plan={plan.data} />
     if (plan.error) return <Waiting>{t('install.plan.unavailable')}</Waiting>
-    return <Waiting>{t('install.plan.checking', { app })}</Waiting>
+    return <CheckingPlan app={app} downloadKey={plan.downloadKey} />
   }
 
   return (

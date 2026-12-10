@@ -253,6 +253,12 @@
       "showLogs": "Prikaži zapisnik"
     }
   },
+  "downloadProgress": {
+    "checking": "Provjera…",
+    "bytes": "Preuzimanje {received} od {total}…",
+    "bytesUnknown": "Preuzimanje {received}…",
+    "label": "Preuzimanje {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Traženje aplikacija koje trebaju uparivanje",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Čeka se uređaj i Apple ID",
-      "checking": "Provjera…",
       "downloading": "Preuzimanje i provjera…",
       "appIds": "{count, plural, one {# App ID} few {# App ID-ja} other {# App ID-jeva}}{extensions, plural, =0 {} one { (aplikacija + # proširenje)} few { (aplikacija + # proširenja)} other { (aplikacija + # proširenja)}}",
       "updates": "Ažurira {from} → {to} · zadržava podatke",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Umjesto toga spremi potpisani .ipa",
       "saveInsteadOne": "Spremi {name} kao potpisani .ipa umjesto instalacije",
       "savedOnComputer": "Spremljeno na ovo računalo, nije instalirano",
-      "checksumVerified": "SHA-256 provjeren",
-      "downloadBytes": "Preuzimanje {received} od {total}…",
-      "downloadBytesUnknown": "Preuzimanje {received}…",
-      "downloadingApp": "Preuzimanje {name}"
+      "checksumVerified": "SHA-256 provjeren"
     },
     "problem": {
       "notIpa": "Mogu se instalirati samo .ipa datoteke.",

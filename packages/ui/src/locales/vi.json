@@ -253,6 +253,12 @@
       "showLogs": "Xem nhật ký"
     }
   },
+  "downloadProgress": {
+    "checking": "Đang kiểm tra…",
+    "bytes": "Đang tải xuống {received} trong tổng số {total}…",
+    "bytesUnknown": "Đang tải xuống {received}…",
+    "label": "Đang tải xuống {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Tìm các ứng dụng cần ghép nối",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Đang chờ thiết bị và Apple ID",
-      "checking": "Đang kiểm tra…",
       "downloading": "Đang tải xuống và kiểm tra…",
       "appIds": "{count, plural, other {# App ID}}{extensions, plural, =0 {} other { (ứng dụng + # tiện ích mở rộng)}}",
       "updates": "Cập nhật {from} → {to} · giữ nguyên dữ liệu",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Lưu tệp .ipa đã ký thay vì cài",
       "saveInsteadOne": "Lưu {name} thành tệp .ipa đã ký thay vì cài đặt",
       "savedOnComputer": "Đã lưu trên máy tính này, chưa cài đặt",
-      "checksumVerified": "SHA-256 đã xác minh",
-      "downloadBytes": "Đang tải xuống {received} trong tổng số {total}…",
-      "downloadBytesUnknown": "Đang tải xuống {received}…",
-      "downloadingApp": "Đang tải xuống {name}"
+      "checksumVerified": "SHA-256 đã xác minh"
     },
     "problem": {
       "notIpa": "Chỉ có thể cài đặt tệp .ipa.",

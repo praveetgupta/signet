@@ -253,6 +253,12 @@
       "showLogs": "Tunjukkan log"
     }
   },
+  "downloadProgress": {
+    "checking": "Menyemak…",
+    "bytes": "Memuat turun {received} daripada {total}…",
+    "bytesUnknown": "Memuat turun {received}…",
+    "label": "Memuat turun {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Cari apl yang perlu dipasangkan",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Menunggu peranti dan Apple ID",
-      "checking": "Menyemak…",
       "downloading": "Memuat turun dan menyemak…",
       "appIds": "{count, plural, other {# App ID}}{extensions, plural, =0 {} other { (apl + # sambungan)}}",
       "updates": "Mengemas kini {from} → {to} · mengekalkan datanya",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Simpan .ipa yang ditandatangani sebaliknya",
       "saveInsteadOne": "Simpan {name} sebagai .ipa yang ditandatangani dan bukannya memasangnya",
       "savedOnComputer": "Disimpan pada komputer ini, tidak dipasang",
-      "checksumVerified": "SHA-256 disahkan",
-      "downloadBytes": "Memuat turun {received} daripada {total}…",
-      "downloadBytesUnknown": "Memuat turun {received}…",
-      "downloadingApp": "Memuat turun {name}"
+      "checksumVerified": "SHA-256 disahkan"
     },
     "problem": {
       "notIpa": "Hanya fail .ipa boleh dipasang.",

@@ -146,7 +146,11 @@ describe('queries', () => {
 
   it('reports download progress inside a plan query to its caller only', async () => {
     const { client } = setup()
-    const progress: { received: number; total?: number | undefined }[] = []
+    const progress: {
+      received: number
+      total?: number | undefined
+      complete?: boolean | undefined
+    }[] = []
 
     await client.planInstall(
       { ...ACCOUNT, source: FILE_APP },
@@ -155,8 +159,28 @@ describe('queries', () => {
 
     expect(progress).toEqual([
       { received: 1, total: 2 },
-      { received: 2, total: 2 }
+      { received: 2, total: 2, complete: true }
     ])
+  })
+
+  it('sends completion when the download never had a total', async () => {
+    const { client, engine } = setup()
+    const planned = await client.planInstall({ ...ACCOUNT, source: FILE_APP })
+    vi.spyOn(engine, 'planInstall').mockImplementation(
+      async (_input, options) => {
+        options?.onProgress?.({ received: 2 })
+        options?.onProgress?.({ received: 2, complete: true })
+        return planned
+      }
+    )
+    const progress: { received: number; complete?: boolean | undefined }[] = []
+
+    await client.planInstall(
+      { ...ACCOUNT, source: FILE_APP },
+      { onProgress: (update) => progress.push({ ...update }) }
+    )
+
+    expect(progress).toEqual([{ received: 2 }, { received: 2, complete: true }])
   })
 
   it('throttles intermediate byte counts but sends completion at once', async () => {
@@ -165,7 +189,11 @@ describe('queries', () => {
     vi.spyOn(engine, 'planInstall').mockImplementation(
       async (_input, options) => {
         for (const received of [1, 2, 3, 4])
-          options?.onProgress?.({ received, total: 4 })
+          options?.onProgress?.(
+            received === 4
+              ? { received, total: 4, complete: true }
+              : { received, total: 4 }
+          )
         return planned
       }
     )

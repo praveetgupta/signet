@@ -253,6 +253,12 @@
       "showLogs": "로그 보기"
     }
   },
+  "downloadProgress": {
+    "checking": "확인 중…",
+    "bytes": "{total} 중 {received} 다운로드 중…",
+    "bytesUnknown": "{received} 다운로드 중…",
+    "label": "{name} 다운로드 중"
+  },
   "pairing": {
     "steps": {
       "targets": "페어링이 필요한 앱 찾기",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "기기와 Apple ID를 기다리는 중",
-      "checking": "확인 중…",
       "downloading": "다운로드 및 확인 중…",
       "appIds": "{count, plural, other {App ID #개}}{extensions, plural, =0 {} other { (앱 + 확장 #개)}}",
       "updates": "{from} → {to} 업데이트 · 데이터 유지",
@@ -1559,10 +1564,7 @@
       "saveInstead": "대신 서명된 .ipa 저장",
       "saveInsteadOne": "{name}을(를) 설치하는 대신 서명된 .ipa로 저장",
       "savedOnComputer": "이 컴퓨터에 저장됨, 설치하지 않음",
-      "checksumVerified": "SHA-256 확인됨",
-      "downloadBytes": "{total} 중 {received} 다운로드 중…",
-      "downloadBytesUnknown": "{received} 다운로드 중…",
-      "downloadingApp": "{name} 다운로드 중"
+      "checksumVerified": "SHA-256 확인됨"
     },
     "problem": {
       "notIpa": ".ipa 파일만 설치할 수 있어요.",

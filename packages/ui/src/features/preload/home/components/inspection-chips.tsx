@@ -2,9 +2,9 @@ import { ProgressBar, Spinner } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
 import { RowChip } from '@ui/features/preload/home/components/row-chip.tsx'
-import { usePlanDownload } from '@ui/features/preload/home/hooks/use-plan-download.ts'
 import type { InspectionChipsProps } from '@ui/features/preload/home/types.ts'
 import { customizationOf } from '@ui/features/preload/home/utils/customization.ts'
+import { usePlanDownload } from '@ui/hooks/queries/use-plan-download.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
 
 /** The checking/downloading state, with exact bytes and a bar once the inspection download reports them. */
@@ -14,22 +14,23 @@ export const InspectionChips = ({ row, customized }: InspectionChipsProps) => {
   const { status, item } = row
   const download = usePlanDownload(row.downloadKey)
   const name = customizationOf(item.source)?.displayName ?? item.label
+  const complete = download?.complete === true
   let text = t(
-    status === 'downloading'
-      ? 'preload.row.downloading'
-      : 'preload.row.checking'
+    complete || status !== 'downloading'
+      ? 'downloadProgress.checking'
+      : 'preload.row.downloading'
   )
-  if (download?.total)
-    text = t('preload.row.downloadBytes', {
-      received: fileSize(download.received),
-      total: fileSize(download.total)
-    })
-  else if (download)
-    text = t('preload.row.downloadBytesUnknown', {
-      received: fileSize(download.received)
-    })
+  if (download && !complete)
+    text = download.total
+      ? t('downloadProgress.bytes', {
+          received: fileSize(download.received),
+          total: fileSize(download.total)
+        })
+      : t('downloadProgress.bytesUnknown', {
+          received: fileSize(download.received)
+        })
   let percent: number | undefined
-  if (download?.total)
+  if (!complete && download?.total)
     percent = Math.min(100, (download.received / download.total) * 100)
 
   return (
@@ -42,7 +43,7 @@ export const InspectionChips = ({ row, customized }: InspectionChipsProps) => {
       {percent === undefined ? null : (
         <div className="basis-full pt-1">
           <ProgressBar
-            aria-label={t('preload.row.downloadingApp', { name })}
+            aria-label={t('downloadProgress.label', { name })}
             value={percent}
             size="sm"
           >

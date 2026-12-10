@@ -137,7 +137,8 @@ const message = <T extends string, S extends z.ZodRawShape>(
 
 export const queryDownloadProgressSchema = z.object({
   received: count,
-  total: count.optional()
+  total: count.optional(),
+  complete: z.boolean().optional()
 })
 
 export const messageSchema = z.discriminatedUnion('type', [

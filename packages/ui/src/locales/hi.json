@@ -253,6 +253,12 @@
       "showLogs": "लॉग दिखाएँ"
     }
   },
+  "downloadProgress": {
+    "checking": "जाँच हो रही है…",
+    "bytes": "{total} में से {received} डाउनलोड हो रहा है…",
+    "bytesUnknown": "{received} डाउनलोड हो रहा है…",
+    "label": "{name} डाउनलोड हो रहा है"
+  },
   "pairing": {
     "steps": {
       "targets": "पेयरिंग चाहने वाले ऐप खोजें",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "डिवाइस और Apple ID की प्रतीक्षा है",
-      "checking": "जाँच हो रही है…",
       "downloading": "डाउनलोड और जाँच हो रही है…",
       "appIds": "{count, plural, one {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (ऐप + # एक्सटेंशन)} other { (ऐप + # एक्सटेंशन)}}",
       "updates": "{from} → {to} अपडेट करता है · डेटा बना रहता है",
@@ -1559,10 +1564,7 @@
       "saveInstead": "इसके बजाय साइन की गई .ipa सहेजें",
       "saveInsteadOne": "{name} को इंस्टॉल करने के बजाय साइन की गई .ipa के रूप में सहेजें",
       "savedOnComputer": "इस कंप्यूटर पर सहेजा गया, इंस्टॉल नहीं किया गया",
-      "checksumVerified": "SHA-256 सत्यापित",
-      "downloadBytes": "{total} में से {received} डाउनलोड हो रहा है…",
-      "downloadBytesUnknown": "{received} डाउनलोड हो रहा है…",
-      "downloadingApp": "{name} डाउनलोड हो रहा है"
+      "checksumVerified": "SHA-256 सत्यापित"
     },
     "problem": {
       "notIpa": "सिर्फ़ .ipa फ़ाइलें इंस्टॉल हो सकती हैं।",

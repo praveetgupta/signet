@@ -253,6 +253,12 @@
       "showLogs": "Tampilkan log"
     }
   },
+  "downloadProgress": {
+    "checking": "Memeriksa…",
+    "bytes": "Mengunduh {received} dari {total}…",
+    "bytesUnknown": "Mengunduh {received}…",
+    "label": "Mengunduh {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Cari aplikasi yang perlu pairing",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Menunggu perangkat dan Apple ID",
-      "checking": "Memeriksa…",
       "downloading": "Mengunduh dan memeriksa…",
       "appIds": "{count, plural, other {# App ID}}{extensions, plural, =0 {} other { (aplikasi + # ekstensi)}}",
       "updates": "Memperbarui {from} → {to} · datanya tetap ada",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Simpan .ipa bertanda tangan saja",
       "saveInsteadOne": "Simpan {name} sebagai .ipa bertanda tangan, tanpa memasangnya",
       "savedOnComputer": "Disimpan di komputer ini, tidak dipasang",
-      "checksumVerified": "SHA-256 terverifikasi",
-      "downloadBytes": "Mengunduh {received} dari {total}…",
-      "downloadBytesUnknown": "Mengunduh {received}…",
-      "downloadingApp": "Mengunduh {name}"
+      "checksumVerified": "SHA-256 terverifikasi"
     },
     "problem": {
       "notIpa": "Hanya file .ipa yang bisa dipasang.",

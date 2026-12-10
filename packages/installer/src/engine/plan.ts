@@ -19,7 +19,8 @@ import type {
   CertificateStatus,
   InstallPlan,
   PlanInstallInput,
-  PlanInstallOptions
+  PlanInstallOptions,
+  PlanInstallProgress
 } from '@installer/engine/types.ts'
 import { findSideStoreTarget } from '@installer/sidestore/target.ts'
 import type { InstallerDeps } from '@installer/types.ts'
@@ -37,15 +38,35 @@ type PlannedFile = {
   readonly downloadSha256?: string
 }
 
+/** Tells the caller when the download is really finished, including when the server never sent a total. */
+const forwardDownloadProgress = (
+  onProgress: (progress: PlanInstallProgress) => void
+) => {
+  let latest: PlanInstallProgress | undefined
+
+  return {
+    onProgress: (progress: PlanInstallProgress): void => {
+      latest = progress
+      onProgress(progress)
+    },
+    complete: (): void => {
+      if (latest && !latest.complete) onProgress({ ...latest, complete: true })
+    }
+  }
+}
+
 const sourceFile = async (
   deps: InstallerDeps,
   source: AppSource,
   options: PlanInstallOptions | undefined
 ): Promise<PlannedFile> => {
   const signal = options?.signal
+  const forward = options?.onProgress
+    ? forwardDownloadProgress(options.onProgress)
+    : undefined
   const downloadOptions =
-    signal || options?.onProgress
-      ? compact({ signal, onProgress: options?.onProgress })
+    signal || forward
+      ? compact({ signal, onProgress: forward?.onProgress })
       : undefined
   if (source.kind === 'file' || source.kind === 'installed')
     return { file: source.file }
@@ -60,20 +81,18 @@ const sourceFile = async (
       compact({ url: source.url, sha256: source.sha256 }),
       downloadOptions
     )
+    forward?.complete()
 
     return { file: download.file, downloadSha256: download.sha256 }
   }
   const channel =
     source.channel ?? (await deps.catalog.recommendedChannel(source.appId))
 
-  return {
-    file: (
-      await deps.catalog.download(
-        await deps.catalog.resolve(source.appId, channel, signal),
-        downloadOptions
-      )
-    ).file
-  }
+  const release = await deps.catalog.resolve(source.appId, channel, signal)
+  const download = await deps.catalog.download(release, downloadOptions)
+  forward?.complete()
+
+  return { file: download.file }
 }
 
 const targetDevice = async (

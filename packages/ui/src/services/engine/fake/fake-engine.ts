@@ -82,8 +82,11 @@ const playPlanDownload = async (
   if (kind !== 'url' && kind !== 'catalog') return
   const total = 24_000_000
   for (const received of [6_000_000, 12_000_000, 18_000_000, total]) {
-    options?.onProgress?.({ received, total })
-    if (received < total) await sleep(delayMs * 4, options?.signal)
+    const complete = received === total
+    options?.onProgress?.(
+      complete ? { received, total, complete } : { received, total }
+    )
+    if (!complete) await sleep(delayMs * 4, options?.signal)
   }
 }
 

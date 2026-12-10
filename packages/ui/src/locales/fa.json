@@ -253,6 +253,12 @@
       "showLogs": "نمایش گزارش‌ها"
     }
   },
+  "downloadProgress": {
+    "checking": "در حال بررسی…",
+    "bytes": "در حال دانلود {received} از {total}…",
+    "bytesUnknown": "در حال دانلود {received}…",
+    "label": "در حال دانلود {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "پیدا کردن برنامه‌هایی که به جفت‌سازی نیاز دارند",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "در انتظار دستگاه و Apple ID",
-      "checking": "در حال بررسی…",
       "downloading": "در حال دانلود و بررسی…",
       "appIds": "{count, plural, one {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (برنامه + # افزونه)} other { (برنامه + # افزونه)}}",
       "updates": "به‌روزرسانی {from} → {to} · داده‌هایش را نگه می‌دارد",
@@ -1559,10 +1564,7 @@
       "saveInstead": "به‌جای آن .ipa امضاشده را ذخیره کن",
       "saveInsteadOne": "ذخیره‌ی {name} به‌صورت .ipa امضاشده به‌جای نصب آن",
       "savedOnComputer": "روی این رایانه ذخیره شد، نصب نشد",
-      "checksumVerified": "SHA-256 تأیید شد",
-      "downloadBytes": "در حال دانلود {received} از {total}…",
-      "downloadBytesUnknown": "در حال دانلود {received}…",
-      "downloadingApp": "در حال دانلود {name}"
+      "checksumVerified": "SHA-256 تأیید شد"
     },
     "problem": {
       "notIpa": "فقط فایل‌های .ipa را می‌توان نصب کرد.",

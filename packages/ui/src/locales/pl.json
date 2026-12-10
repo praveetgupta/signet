@@ -253,6 +253,12 @@
       "showLogs": "Pokaż logi"
     }
   },
+  "downloadProgress": {
+    "checking": "Sprawdzanie…",
+    "bytes": "Pobieranie {received} z {total}…",
+    "bytesUnknown": "Pobieranie {received}…",
+    "label": "Pobieranie {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Wyszukanie aplikacji wymagających parowania",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Czekam na urządzenie i Apple ID",
-      "checking": "Sprawdzanie…",
       "downloading": "Pobieranie i sprawdzanie…",
       "appIds": "{count, plural, one {# App ID} few {# App ID} many {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (aplikacja + # rozszerzenie)} few { (aplikacja + # rozszerzenia)} many { (aplikacja + # rozszerzeń)} other { (aplikacja + # rozszerzenia)}}",
       "updates": "Aktualizuje {from} → {to} · zachowuje dane",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Zamiast tego zapisz podpisany .ipa",
       "saveInsteadOne": "Zapisz {name} jako podpisany .ipa zamiast instalować",
       "savedOnComputer": "Zapisano na tym komputerze, nie zainstalowano",
-      "checksumVerified": "SHA-256 zweryfikowano",
-      "downloadBytes": "Pobieranie {received} z {total}…",
-      "downloadBytesUnknown": "Pobieranie {received}…",
-      "downloadingApp": "Pobieranie {name}"
+      "checksumVerified": "SHA-256 zweryfikowano"
     },
     "problem": {
       "notIpa": "Można instalować tylko pliki .ipa.",

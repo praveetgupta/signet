@@ -1,22 +1,19 @@
 import { skipToken, useQueries } from '@tanstack/react-query'
 
-import type { RemotePlanInstallInput } from '@signet/rpc'
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
 import { finalBundleIdsOf } from '@ui/features/preload/home/utils/customization.ts'
+import { rowOf } from '@ui/features/preload/home/utils/row-of.ts'
 import {
   clearPlanDownload,
+  planDownloadKey,
   reportPlanDownload
-} from '@ui/features/preload/home/utils/plan-downloads.ts'
-import { rowOf } from '@ui/features/preload/home/utils/row-of.ts'
+} from '@ui/hooks/queries/plan-downloads.ts'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useEngine } from '@ui/hooks/use-engine.ts'
 import type { PreloadItem } from '@ui/state/preload/types.ts'
 
 /** The device and Apple ID the apps are planned for, once both can be asked. */
 export type PlanTarget = { readonly udid: string; readonly accountId: string }
-
-const progressKey = (input: RemotePlanInstallInput): string =>
-  JSON.stringify(queryKeys.planInstall(input))
 
 /**
  * Each app of the list with the Engine's plan for it (`planInstall`, one per app, asked once and cached): what it
@@ -36,7 +33,7 @@ export const usePreloadRows = (
         queryKey: queryKeys.planInstall(input),
         queryFn: input
           ? ({ signal }) => {
-              const key = progressKey(input)
+              const key = planDownloadKey(input)
               clearPlanDownload(key, true)
 
               return engine
@@ -67,7 +64,7 @@ export const usePreloadRows = (
       target !== undefined
     )
 
-    return input ? { ...row, downloadKey: progressKey(input) } : row
+    return input ? { ...row, downloadKey: planDownloadKey(input) } : row
   })
   const finalIds = rows.map((row) =>
     row.status === 'ready' ? finalBundleIdsOf(row) : []

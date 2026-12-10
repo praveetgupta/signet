@@ -253,6 +253,12 @@
       "showLogs": "ログを表示"
     }
   },
+  "downloadProgress": {
+    "checking": "確認中…",
+    "bytes": "{total} 中 {received} をダウンロード中…",
+    "bytesUnknown": "{received} をダウンロード中…",
+    "label": "{name} をダウンロード中"
+  },
   "pairing": {
     "steps": {
       "targets": "ペアリングが必要なアプリを検索",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "デバイスとApple IDを待っています",
-      "checking": "確認中…",
       "downloading": "ダウンロードして確認中…",
       "appIds": "{count, plural, other {App ID #個}}{extensions, plural, =0 {} other {（アプリ+拡張機能#個）}}",
       "updates": "{from} → {to}にアップデート · データは保持",
@@ -1559,10 +1564,7 @@
       "saveInstead": "インストールせず署名済み.ipaを保存",
       "saveInsteadOne": "{name}をインストールせず署名済み.ipaとして保存",
       "savedOnComputer": "このコンピュータに保存（インストールしない）",
-      "checksumVerified": "SHA-256確認済み",
-      "downloadBytes": "{total} 中 {received} をダウンロード中…",
-      "downloadBytesUnknown": "{received} をダウンロード中…",
-      "downloadingApp": "{name} をダウンロード中"
+      "checksumVerified": "SHA-256確認済み"
     },
     "problem": {
       "notIpa": "インストールできるのは.ipaファイルのみです。",

@@ -91,9 +91,40 @@ describe('engine queries', () => {
     expect(h.directCalls).toEqual([
       {
         request: { url, sha256: 'a'.repeat(64) },
-        options: { signal: controller.signal, onProgress }
+        options: { signal: controller.signal, onProgress: expect.any(Function) }
       }
     ])
+  })
+
+  it('marks an inspection download complete only after the download finishes', async () => {
+    const h = createHarness({
+      directDownloads: {
+        download: async (_request, options) => {
+          options?.onProgress?.({ received: 2 })
+          return {
+            file: ipaFile('direct.ipa'),
+            sha256: 'b'.repeat(64),
+            cached: false
+          }
+        }
+      }
+    })
+    const progress: {
+      received: number
+      total?: number | undefined
+      complete?: boolean | undefined
+    }[] = []
+
+    await h.engine.planInstall(
+      {
+        udid: UDID,
+        accountId: ACCOUNT,
+        source: { kind: 'url', url: 'https://example.com/direct.ipa' }
+      },
+      { onProgress: (update) => progress.push({ ...update }) }
+    )
+
+    expect(progress).toEqual([{ received: 2 }, { received: 2, complete: true }])
   })
 
   it('passes its cancellation signal to a catalog inspection download', async () => {
@@ -112,7 +143,7 @@ describe('engine queries', () => {
 
     expect(h.catalog.calls.resolveSignals).toEqual([controller.signal])
     expect(h.catalog.calls.downloadOptions).toEqual([
-      { signal: controller.signal, onProgress }
+      { signal: controller.signal, onProgress: expect.any(Function) }
     ])
   })
 

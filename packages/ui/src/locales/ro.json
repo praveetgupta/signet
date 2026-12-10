@@ -253,6 +253,12 @@
       "showLogs": "Arată jurnalul"
     }
   },
+  "downloadProgress": {
+    "checking": "Se verifică…",
+    "bytes": "Se descarcă {received} din {total}…",
+    "bytesUnknown": "Se descarcă {received}…",
+    "label": "Se descarcă {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Găsește aplicațiile care au nevoie de asociere",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Așteaptă dispozitivul și Apple ID-ul",
-      "checking": "Se verifică…",
       "downloading": "Se descarcă și se verifică…",
       "appIds": "{count, plural, one {# App ID} few {# App ID-uri} other {# de App ID-uri}}{extensions, plural, =0 {} one { (aplicație + # extensie)} few { (aplicație + # extensii)} other { (aplicație + # de extensii)}}",
       "updates": "Actualizare {from} → {to} · datele se păstrează",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Salvează .ipa semnat în loc",
       "saveInsteadOne": "Salvează {name} ca .ipa semnat în loc să-l instalezi",
       "savedOnComputer": "Salvat pe acest computer, neinstalat",
-      "checksumVerified": "SHA-256 verificat",
-      "downloadBytes": "Se descarcă {received} din {total}…",
-      "downloadBytesUnknown": "Se descarcă {received}…",
-      "downloadingApp": "Se descarcă {name}"
+      "checksumVerified": "SHA-256 verificat"
     },
     "problem": {
       "notIpa": "Doar fișierele .ipa pot fi instalate.",

@@ -253,6 +253,12 @@
       "showLogs": "Zobraziť záznamy"
     }
   },
+  "downloadProgress": {
+    "checking": "Kontrolujem…",
+    "bytes": "Sťahujem {received} z {total}…",
+    "bytesUnknown": "Sťahujem {received}…",
+    "label": "Sťahujem {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Hľadanie aplikácií, ktoré potrebujú párovanie",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Čaká na zariadenie a Apple ID",
-      "checking": "Kontrolujem…",
       "downloading": "Sťahujem a kontrolujem…",
       "appIds": "{count, plural, one {# App ID} few {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (aplikácia + # rozšírenie)} few { (aplikácia + # rozšírenia)} other { (aplikácia + # rozšírení)}}",
       "updates": "Aktualizuje {from} → {to} · zachová jej údaje",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Radšej uložiť podpísaný .ipa",
       "saveInsteadOne": "Uložiť {name} ako podpísaný .ipa namiesto inštalácie",
       "savedOnComputer": "Uložené v tomto počítači, nenainštalované",
-      "checksumVerified": "SHA-256 overené",
-      "downloadBytes": "Sťahujem {received} z {total}…",
-      "downloadBytesUnknown": "Sťahujem {received}…",
-      "downloadingApp": "Sťahujem {name}"
+      "checksumVerified": "SHA-256 overené"
     },
     "problem": {
       "notIpa": "Nainštalovať sa dajú len súbory .ipa.",

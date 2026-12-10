@@ -253,6 +253,12 @@
       "showLogs": "Show logs"
     }
   },
+  "downloadProgress": {
+    "checking": "Checking…",
+    "bytes": "Downloading {received} of {total}…",
+    "bytesUnknown": "Downloading {received}…",
+    "label": "Downloading {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Find apps that need pairing",
@@ -1546,11 +1552,7 @@
     },
     "row": {
       "waiting": "Waiting for the device and Apple ID",
-      "checking": "Checking…",
       "downloading": "Downloading and checking…",
-      "downloadBytes": "Downloading {received} of {total}…",
-      "downloadBytesUnknown": "Downloading {received}…",
-      "downloadingApp": "Downloading {name}",
       "appIds": "{count, plural, one {# App ID} other {# App IDs}}{extensions, plural, =0 {} one { (app + # extension)} other { (app + # extensions)}}",
       "updates": "Updates {from} → {to} · keeps its data",
       "new": "New on the device",

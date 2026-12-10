@@ -253,6 +253,12 @@
       "showLogs": "Logboeken tonen"
     }
   },
+  "downloadProgress": {
+    "checking": "Controleren…",
+    "bytes": "{received} van {total} downloaden…",
+    "bytesUnknown": "{received} downloaden…",
+    "label": "{name} downloaden"
+  },
   "pairing": {
     "steps": {
       "targets": "Apps zoeken die een koppeling nodig hebben",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Wacht op het apparaat en de Apple ID",
-      "checking": "Controleren…",
       "downloading": "Downloaden en controleren…",
       "appIds": "{count, plural, one {# App-ID} other {# App-ID's}}{extensions, plural, =0 {} one { (app + # extensie)} other { (app + # extensies)}}",
       "updates": "Werkt {from} → {to} bij · behoudt zijn gegevens",
@@ -1559,10 +1564,7 @@
       "saveInstead": "In plaats daarvan ondertekende .ipa opslaan",
       "saveInsteadOne": "{name} als ondertekende .ipa opslaan in plaats van installeren",
       "savedOnComputer": "Op deze computer opgeslagen, niet geïnstalleerd",
-      "checksumVerified": "SHA-256 geverifieerd",
-      "downloadBytes": "{received} van {total} downloaden…",
-      "downloadBytesUnknown": "{received} downloaden…",
-      "downloadingApp": "{name} downloaden"
+      "checksumVerified": "SHA-256 geverifieerd"
     },
     "problem": {
       "notIpa": "Alleen .ipa-bestanden kunnen worden geïnstalleerd.",

@@ -253,6 +253,12 @@
       "showLogs": "Mostra el registre"
     }
   },
+  "downloadProgress": {
+    "checking": "Comprovant…",
+    "bytes": "S'està descarregant {received} de {total}…",
+    "bytesUnknown": "S'està descarregant {received}…",
+    "label": "S'està descarregant {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Cerca les apps que necessiten aparellament",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Esperant el dispositiu i l’Apple ID",
-      "checking": "Comprovant…",
       "downloading": "Descarregant i comprovant…",
       "appIds": "{count, plural, one {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (app + # extensió)} other { (app + # extensions)}}",
       "updates": "Actualitza {from} → {to} · conserva les dades",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Desa en lloc d’això un .ipa signat",
       "saveInsteadOne": "Desa {name} com a .ipa signat en lloc d’instal·lar-la",
       "savedOnComputer": "Desat en aquest ordinador, no instal·lat",
-      "checksumVerified": "SHA-256 verificat",
-      "downloadBytes": "S'està descarregant {received} de {total}…",
-      "downloadBytesUnknown": "S'està descarregant {received}…",
-      "downloadingApp": "S'està descarregant {name}"
+      "checksumVerified": "SHA-256 verificat"
     },
     "problem": {
       "notIpa": "Només es poden instal·lar fitxers .ipa.",

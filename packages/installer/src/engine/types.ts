@@ -61,6 +61,8 @@ export type PlanInstallInput = {
 export type PlanInstallProgress = {
   readonly received: number
   readonly total?: number | undefined
+  /** The download finished and passed its integrity checks; inspection or Apple's answer may still be running. */
+  readonly complete?: boolean | undefined
 }
 
 export type PlanInstallOptions = {

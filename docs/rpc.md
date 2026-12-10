@@ -78,7 +78,7 @@ Engine to UI:
 | `type` | Fields | Meaning |
 |---|---|---|
 | `response` | `id`, `value` | The request succeeded (`value` is the query result) |
-| `query-progress` | `progressId`, `progress` (`received`, optional `total` bytes) | Throttled byte progress for a query that asked for it; currently the catalog/direct IPA download inside `planInstall` |
+| `query-progress` | `progressId`, `progress` (`received`, optional `total` bytes, optional `complete` flag) | Throttled byte progress for a query that asked for it; currently the catalog/direct IPA download inside `planInstall` |
 | `error` | `id`, `error` | The request failed |
 | `run-event` | `runId`, `event` | A pipeline event or a `prompt` |
 | `run-result` | `runId`, `result` | The run ended: `completed`, `failed` or `cancelled` |
@@ -94,7 +94,7 @@ Engine to UI:
 
 ## Live feeds
 
-A query that accepts a signal (currently `planInstall`) is cancelled in both directions: aborting settles the client request immediately and sends `cancel-query` for the server's download/inspection work. TanStack Query aborts that signal when the last observer of a pending plan goes away, so editing or leaving Preload does not leave a large invisible download running; resumable partial bytes remain safe in the cache. When the caller passes `onProgress`, the client adds a fresh `progressId` rather than sending the function; the server answers with throttled `query-progress` messages (the first count at once, then at most ten a second, with the completed count immediate), and the client invokes the callback until the query settles.
+A query that accepts a signal (currently `planInstall`) is cancelled in both directions: aborting settles the client request immediately and sends `cancel-query` for the server's download/inspection work. TanStack Query aborts that signal when the last observer of a pending plan goes away, so editing or leaving Preload does not leave a large invisible download running; resumable partial bytes remain safe in the cache. When the caller passes `onProgress`, the client adds a fresh `progressId` rather than sending the function; the server answers with throttled `query-progress` messages (the first count at once, then at most ten a second, with `complete` immediate), and the client invokes the callback until the query settles. `complete` means the download finished and passed its integrity checks, including when the server never sent a total; the inspection and Apple's answer may still be running.
 
 `client.watchDevices(listener)` subscribes to connected devices under an id the client picks and returns the function that unsubscribes. The listener gets `{ type: 'devices', devices }` first, then `attached` / `detached` events, each followed by the new list. Devices found on Wi-Fi by Signet itself come the same way (negative device ids). `{ type: 'network', denied }` says when the OS refuses local network access (macOS Local Network), and is sent again to a listener that subscribes later. Events are validated with zod on both sides, like every other message; an event for a subscription the client no longer has is dropped. Subscribing twice under one id is `rpc.invalid_message`; unsubscribing twice is harmless.
 

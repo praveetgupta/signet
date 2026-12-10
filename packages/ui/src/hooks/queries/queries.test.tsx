@@ -4,7 +4,10 @@ import { describe, expect, it, vi } from 'vitest'
 import { ErrorCode, SignetError } from '@signet/kernel'
 import { renderAppHook } from '@ui/__tests__/hook-wrapper.tsx'
 import { usePreloadRows } from '@ui/features/preload/home/hooks/use-preload-rows.ts'
-import { planDownload } from '@ui/features/preload/home/utils/plan-downloads.ts'
+import {
+  planDownload,
+  planDownloadKey
+} from '@ui/hooks/queries/plan-downloads.ts'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useAccounts } from '@ui/hooks/queries/use-accounts.ts'
 import { useAppIdQuota } from '@ui/hooks/queries/use-app-id-quota.ts'
@@ -189,6 +192,22 @@ describe('query hooks over the fake Engine', () => {
     await vi.waitFor(() => expect(serverAborted).toBe(true))
   })
 
+  it('keys one inspection download like TanStack Query regardless of property order', () => {
+    expect(
+      planDownloadKey({
+        udid: FAKE_IPHONE,
+        accountId: WORK,
+        source: { kind: 'catalog', appId: 'sidestore', channel: 'stable' }
+      })
+    ).toBe(
+      planDownloadKey({
+        source: { channel: 'stable', appId: 'sidestore', kind: 'catalog' },
+        accountId: WORK,
+        udid: FAKE_IPHONE
+      })
+    )
+  })
+
   it('carries inspection download bytes into the Preload row', async () => {
     const engine = createFakeEngineClient({
       overrides: {
@@ -219,6 +238,34 @@ describe('query hooks over the fake Engine', () => {
       expect(
         row?.downloadKey ? planDownload(row.downloadKey) : undefined
       ).toEqual({ received: 12_000_000, total: 24_000_000 })
+    })
+  })
+
+  it('carries inspection download bytes into a standalone plan query', async () => {
+    const engine = createFakeEngineClient({
+      overrides: {
+        planInstall: (_input, options) => {
+          options?.onProgress?.({ received: 6_000_000, total: 24_000_000 })
+          return new Promise(() => {})
+        }
+      }
+    })
+    const rendered = renderAppHook(
+      () =>
+        usePlanInstall({
+          udid: FAKE_IPHONE,
+          accountId: WORK,
+          source: { kind: 'url', url: 'https://example.com/My%20App.ipa' }
+        }),
+      { engine }
+    )
+
+    await waitFor(() => {
+      const key = rendered.result.current.downloadKey
+      expect(key ? planDownload(key) : undefined).toEqual({
+        received: 6_000_000,
+        total: 24_000_000
+      })
     })
   })
 

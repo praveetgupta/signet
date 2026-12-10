@@ -253,6 +253,12 @@
       "showLogs": "แสดงบันทึก"
     }
   },
+  "downloadProgress": {
+    "checking": "กำลังตรวจสอบ…",
+    "bytes": "กำลังดาวน์โหลด {received} จาก {total}…",
+    "bytesUnknown": "กำลังดาวน์โหลด {received}…",
+    "label": "กำลังดาวน์โหลด {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "ค้นหาแอปที่ต้องจับคู่",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "กำลังรออุปกรณ์และ Apple ID",
-      "checking": "กำลังตรวจสอบ…",
       "downloading": "กำลังดาวน์โหลดและตรวจสอบ…",
       "appIds": "{count, plural, other {# App ID}}{extensions, plural, =0 {} other { (แอป + ส่วนขยาย # รายการ)}}",
       "updates": "อัปเดต {from} → {to} · คงข้อมูลไว้",
@@ -1559,10 +1564,7 @@
       "saveInstead": "บันทึก .ipa ที่เซ็นแล้วแทน",
       "saveInsteadOne": "บันทึก {name} เป็น .ipa ที่เซ็นแล้วแทนการติดตั้ง",
       "savedOnComputer": "บันทึกบนคอมพิวเตอร์เครื่องนี้แล้ว ไม่ได้ติดตั้ง",
-      "checksumVerified": "ยืนยัน SHA-256 แล้ว",
-      "downloadBytes": "กำลังดาวน์โหลด {received} จาก {total}…",
-      "downloadBytesUnknown": "กำลังดาวน์โหลด {received}…",
-      "downloadingApp": "กำลังดาวน์โหลด {name}"
+      "checksumVerified": "ยืนยัน SHA-256 แล้ว"
     },
     "problem": {
       "notIpa": "ติดตั้งได้เฉพาะไฟล์ .ipa",

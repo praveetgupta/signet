@@ -253,6 +253,12 @@
       "showLogs": "הצגת יומנים"
     }
   },
+  "downloadProgress": {
+    "checking": "בודק…",
+    "bytes": "מוריד {received} מתוך {total}…",
+    "bytesUnknown": "מוריד {received}…",
+    "label": "מוריד את {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "איתור אפליקציות שזקוקות לצימוד",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "ממתין למכשיר ול-Apple ID",
-      "checking": "בודק…",
       "downloading": "מוריד ובודק…",
       "appIds": "{count, plural, one {App ID אחד} two {שני App ID-ים} other {# App ID-ים}}{extensions, plural, =0 {} one { (אפליקציה + הרחבה אחת)} two { (אפליקציה + שתי הרחבות)} other { (אפליקציה + # הרחבות)}}",
       "updates": "מעדכן {from} ← {to} · שומר את הנתונים שלה",
@@ -1559,10 +1564,7 @@
       "saveInstead": "שמירת ‎.ipa חתום במקום",
       "saveInsteadOne": "שמירת {name} כ-‎.ipa חתום במקום להתקין אותה",
       "savedOnComputer": "נשמר במחשב הזה, לא הותקן",
-      "checksumVerified": "SHA-256 אומת",
-      "downloadBytes": "מוריד {received} מתוך {total}…",
-      "downloadBytesUnknown": "מוריד {received}…",
-      "downloadingApp": "מוריד את {name}"
+      "checksumVerified": "SHA-256 אומת"
     },
     "problem": {
       "notIpa": "אפשר להתקין רק קובצי ‎.ipa.",

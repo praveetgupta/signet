@@ -1,9 +1,20 @@
+import { hashKey } from '@tanstack/react-query'
+
+import type { RemotePlanInstallInput } from '@signet/rpc'
+import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import type { PlanDownloadProgress } from '@ui/services/engine/types.ts'
 
 const downloads = new Map<string, PlanDownloadProgress>()
 const listeners = new Map<string, Set<() => void>>()
 
-/** The latest inspection-download byte count under a plan query's key. Kept outside React so one byte update redraws only its row. */
+/** The stable key a plan query and its live download share. */
+export const planDownloadKey = (input: RemotePlanInstallInput): string =>
+  hashKey(queryKeys.planInstall(input))
+
+/**
+ * The latest inspection-download byte count under a plan query's key. Kept outside React so one byte update
+ * redraws only the part showing it.
+ */
 export const reportPlanDownload = (
   key: string,
   progress: PlanDownloadProgress

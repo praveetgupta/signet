@@ -253,6 +253,12 @@
       "showLogs": "لاگز دکھائیں"
     }
   },
+  "downloadProgress": {
+    "checking": "جانچ جاری ہے…",
+    "bytes": "{total} میں سے {received} ڈاؤن لوڈ ہو رہا ہے…",
+    "bytesUnknown": "{received} ڈاؤن لوڈ ہو رہا ہے…",
+    "label": "{name} ڈاؤن لوڈ ہو رہا ہے"
+  },
   "pairing": {
     "steps": {
       "targets": "پیئرنگ کی ضرورت والی ایپس تلاش کرنا",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "ڈیوائس اور Apple ID کا انتظار",
-      "checking": "جانچ جاری ہے…",
       "downloading": "ڈاؤن لوڈ اور جانچ جاری ہے…",
       "appIds": "{count, plural, one {# App ID} other {# App IDs}}{extensions, plural, =0 {} one { (ایپ + # ایکسٹینشن)} other { (ایپ + # ایکسٹینشنز)}}",
       "updates": "اپ ڈیٹ {from} → {to} · ڈیٹا برقرار رہتا ہے",
@@ -1559,10 +1564,7 @@
       "saveInstead": "اس کے بجائے سائن شدہ .ipa محفوظ کریں",
       "saveInsteadOne": "{name} کو انسٹال کرنے کے بجائے سائن شدہ .ipa کے طور پر محفوظ کریں",
       "savedOnComputer": "اس کمپیوٹر پر محفوظ، انسٹال نہیں کی گئی",
-      "checksumVerified": "SHA-256 تصدیق شدہ",
-      "downloadBytes": "{total} میں سے {received} ڈاؤن لوڈ ہو رہا ہے…",
-      "downloadBytesUnknown": "{received} ڈاؤن لوڈ ہو رہا ہے…",
-      "downloadingApp": "{name} ڈاؤن لوڈ ہو رہا ہے"
+      "checksumVerified": "SHA-256 تصدیق شدہ"
     },
     "problem": {
       "notIpa": "صرف .ipa فائلیں انسٹال ہو سکتی ہیں۔",

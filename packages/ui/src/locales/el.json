@@ -253,6 +253,12 @@
       "showLogs": "Εμφάνιση αρχείων καταγραφής"
     }
   },
+  "downloadProgress": {
+    "checking": "Έλεγχος…",
+    "bytes": "Λήψη {received} από {total}…",
+    "bytesUnknown": "Λήψη {received}…",
+    "label": "Λήψη {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Εύρεση εφαρμογών που χρειάζονται σύζευξη",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Αναμονή για τη συσκευή και το Apple ID",
-      "checking": "Έλεγχος…",
       "downloading": "Λήψη και έλεγχος…",
       "appIds": "{count, plural, one {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (εφαρμογή + # επέκταση)} other { (εφαρμογή + # επεκτάσεις)}}",
       "updates": "Ενημερώνει {from} → {to} · κρατά τα δεδομένα της",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Αποθήκευση υπογεγραμμένου .ipa αντί γι' αυτό",
       "saveInsteadOne": "Αποθήκευση του {name} ως υπογεγραμμένο .ipa αντί για εγκατάσταση",
       "savedOnComputer": "Αποθηκεύτηκε σε αυτόν τον υπολογιστή, δεν εγκαταστάθηκε",
-      "checksumVerified": "SHA-256 επαληθεύτηκε",
-      "downloadBytes": "Λήψη {received} από {total}…",
-      "downloadBytesUnknown": "Λήψη {received}…",
-      "downloadingApp": "Λήψη {name}"
+      "checksumVerified": "SHA-256 επαληθεύτηκε"
     },
     "problem": {
       "notIpa": "Μόνο αρχεία .ipa μπορούν να εγκατασταθούν.",

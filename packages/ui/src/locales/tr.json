@@ -253,6 +253,12 @@
       "showLogs": "Günlüğü göster"
     }
   },
+  "downloadProgress": {
+    "checking": "Denetleniyor…",
+    "bytes": "{received} / {total} indiriliyor…",
+    "bytesUnknown": "{received} indiriliyor…",
+    "label": "{name} indiriliyor"
+  },
   "pairing": {
     "steps": {
       "targets": "Eşleştirme gereken uygulamaları bul",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Cihaz ve Apple ID bekleniyor",
-      "checking": "Denetleniyor…",
       "downloading": "İndiriliyor ve denetleniyor…",
       "appIds": "{count, plural, one {# App ID} other {# App ID}}{extensions, plural, =0 {} one { (uygulama + # uzantı)} other { (uygulama + # uzantı)}}",
       "updates": "Güncellenir {from} → {to} · verilerini korur",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Bunun yerine imzalı .ipa kaydet",
       "saveInsteadOne": "{name} uygulamasını yüklemek yerine imzalı .ipa olarak kaydet",
       "savedOnComputer": "Bu bilgisayara kaydedildi, yüklenmedi",
-      "checksumVerified": "SHA-256 doğrulandı",
-      "downloadBytes": "{received} / {total} indiriliyor…",
-      "downloadBytesUnknown": "{received} indiriliyor…",
-      "downloadingApp": "{name} indiriliyor"
+      "checksumVerified": "SHA-256 doğrulandı"
     },
     "problem": {
       "notIpa": "Yalnızca .ipa dosyaları yüklenebilir.",

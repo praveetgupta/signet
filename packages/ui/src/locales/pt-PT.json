@@ -253,6 +253,12 @@
       "showLogs": "Mostrar registos"
     }
   },
+  "downloadProgress": {
+    "checking": "A verificar…",
+    "bytes": "A transferir {received} de {total}…",
+    "bytesUnknown": "A transferir {received}…",
+    "label": "A transferir {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Encontrar apps que precisam de emparelhamento",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "À espera do dispositivo e do Apple ID",
-      "checking": "A verificar…",
       "downloading": "A transferir e a verificar…",
       "appIds": "{count, plural, one {# App ID} other {# App IDs}}{extensions, plural, =0 {} one { (app + # extensão)} other { (app + # extensões)}}",
       "updates": "Atualiza {from} → {to} · mantém os seus dados",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Guardar antes o .ipa assinado",
       "saveInsteadOne": "Guardar {name} como .ipa assinado em vez de o instalar",
       "savedOnComputer": "Guardado neste computador, não instalado",
-      "checksumVerified": "SHA-256 verificado",
-      "downloadBytes": "A transferir {received} de {total}…",
-      "downloadBytesUnknown": "A transferir {received}…",
-      "downloadingApp": "A transferir {name}"
+      "checksumVerified": "SHA-256 verificado"
     },
     "problem": {
       "notIpa": "Só podem ser instalados ficheiros .ipa.",

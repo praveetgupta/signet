@@ -253,6 +253,12 @@
       "showLogs": "Visa loggar"
     }
   },
+  "downloadProgress": {
+    "checking": "Kontrollerar…",
+    "bytes": "Laddar ned {received} av {total}…",
+    "bytesUnknown": "Laddar ned {received}…",
+    "label": "Laddar ned {name}"
+  },
   "pairing": {
     "steps": {
       "targets": "Hitta appar som behöver ihopparning",
@@ -1546,7 +1552,6 @@
     },
     "row": {
       "waiting": "Väntar på enheten och Apple-ID:t",
-      "checking": "Kontrollerar…",
       "downloading": "Laddar ned och kontrollerar…",
       "appIds": "{count, plural, one {# App-ID} other {# App-ID:n}}{extensions, plural, =0 {} one { (app + # tillägg)} other { (app + # tillägg)}}",
       "updates": "Uppdaterar {from} → {to} · behåller sina data",
@@ -1559,10 +1564,7 @@
       "saveInstead": "Spara signerad .ipa i stället",
       "saveInsteadOne": "Spara {name} som en signerad .ipa i stället för att installera den",
       "savedOnComputer": "Sparad på den här datorn, inte installerad",
-      "checksumVerified": "SHA-256 verifierad",
-      "downloadBytes": "Laddar ned {received} av {total}…",
-      "downloadBytesUnknown": "Laddar ned {received}…",
-      "downloadingApp": "Laddar ned {name}"
+      "checksumVerified": "SHA-256 verifierad"
     },
     "problem": {
       "notIpa": "Bara .ipa-filer kan installeras.",
