@@ -58,7 +58,8 @@ const queryHandlers = (
   listCertificates: ([query]) => engine.listCertificates(compact(query)),
   planInstall: async ([input], signal) =>
     engine.planInstall(
-      await toPlanInstallInput(input, { resolveIpa, engine }, signal)
+      await toPlanInstallInput(input, { resolveIpa, engine }, signal),
+      { signal }
     ),
   listSources: () => engine.listSources(),
   sourceApps: () => engine.sourceApps(),

@@ -161,6 +161,8 @@ const request = <T extends string, S extends z.ZodRawShape>(
 
 export const requestSchema = z.discriminatedUnion('type', [
   request('query', { call: queryCallSchema }),
+  /** Best-effort cancellation of a slow query (`queryId` is that query request's id); unknown/completed ids are ignored. */
+  request('cancel-query', { queryId: idSchema }),
   /** `resume` is the id of a checkpoint the server kept from an earlier run of the same command. */
   request('start', {
     runId: idSchema,

@@ -43,7 +43,7 @@ const setup = (
   })
   const client = createEngineClient(clientEnd)
 
-  return { client, server, control, resolveIpa, serverEnd, clientEnd }
+  return { client, server, engine, control, resolveIpa, serverEnd, clientEnd }
 }
 
 /** Resolves when the run asks its next question. */
@@ -112,6 +112,36 @@ describe('queries', () => {
       version: '20000.0.0',
       releaseVersion: 'v2.0'
     })
+  })
+
+  it('cancels a slow plan query on the Engine side when the caller aborts', async () => {
+    const { client, engine } = setup()
+    let serverStarted: () => void = () => {}
+    const started = new Promise<void>((resolve) => {
+      serverStarted = resolve
+    })
+    let serverAborted = false
+    engine.planInstall = (_input, options) =>
+      new Promise(() => {
+        serverStarted()
+        options?.signal?.addEventListener(
+          'abort',
+          () => {
+            serverAborted = true
+          },
+          { once: true }
+        )
+      })
+    const controller = new AbortController()
+    const pending = client.planInstall(
+      { ...ACCOUNT, source: FILE_APP },
+      { signal: controller.signal }
+    )
+    await started
+    controller.abort()
+
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
+    await vi.waitFor(() => expect(serverAborted).toBe(true))
   })
 
   it('brings errors back as SignetErrors with code, data and cause', async () => {

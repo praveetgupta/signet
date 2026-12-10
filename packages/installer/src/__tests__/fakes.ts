@@ -569,15 +569,22 @@ export const ipaFile = (name: string): FileSource =>
   bytesFileSource(name, new Uint8Array([0x50, 0x4b]))
 
 export const fakeCatalog = () => {
-  const calls = { downloads: 0, resolved: [] as string[] }
+  const calls = {
+    downloads: 0,
+    resolved: [] as string[],
+    resolveSignals: [] as (AbortSignal | undefined)[],
+    downloadOptions: [] as unknown[]
+  }
   const catalog = {
     manifest: async () => ({ version: 1, apps: [] }),
     recommendedChannel: async () => 'stable' as const,
     resolve: async (
       appId: string,
-      channel: 'stable' | 'nightly'
+      channel: 'stable' | 'nightly',
+      signal?: AbortSignal
     ): Promise<ResolvedRelease> => {
       calls.resolved.push(`${appId}:${channel}`)
+      calls.resolveSignals.push(signal)
       return {
         appId,
         channel,
@@ -588,8 +595,9 @@ export const fakeCatalog = () => {
         from: 'primary'
       }
     },
-    download: async (release: ResolvedRelease) => {
+    download: async (release: ResolvedRelease, options?: unknown) => {
       calls.downloads++
+      calls.downloadOptions.push(options)
       return {
         file: ipaFile(release.fileName),
         sha256: release.sha256,

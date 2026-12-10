@@ -1,5 +1,5 @@
 import { waitFor } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { ErrorCode, SignetError } from '@signet/kernel'
 import { renderAppHook } from '@ui/__tests__/hook-wrapper.tsx'
@@ -18,6 +18,7 @@ import {
   FAKE_IPHONE,
   PERSONAL_TEAM
 } from '@ui/services/engine/fake/fake-data.ts'
+import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 
 const WORK = 'work@example.com'
 
@@ -104,6 +105,43 @@ describe('query hooks over the fake Engine', () => {
         )
       ).data?.team
     ).toEqual(PERSONAL_TEAM)
+  })
+
+  it('cancels the Engine-side inspection when a plan query loses its observer', async () => {
+    let started: () => void = () => {}
+    const serverStarted = new Promise<void>((resolve) => {
+      started = resolve
+    })
+    let serverAborted = false
+    const engine = createFakeEngineClient({
+      overrides: {
+        planInstall: (_input, options) =>
+          new Promise(() => {
+            started()
+            options?.signal?.addEventListener(
+              'abort',
+              () => {
+                serverAborted = true
+              },
+              { once: true }
+            )
+          })
+      }
+    })
+    const rendered = renderAppHook(
+      () =>
+        usePlanInstall({
+          udid: FAKE_IPHONE,
+          accountId: WORK,
+          source: { kind: 'file', path: '/picked/My App.ipa' }
+        }),
+      { engine }
+    )
+    await serverStarted
+
+    rendered.unmount()
+
+    await vi.waitFor(() => expect(serverAborted).toBe(true))
   })
 
   it('answers "sign-in needed" for an expired session, as data rather than a failure', async () => {

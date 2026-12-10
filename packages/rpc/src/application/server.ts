@@ -71,9 +71,29 @@ export const createRpcServer = ({
       send({ type: 'subscription-event', subscriptionId, event }, options)
   )
   const logRequests = createLogRequests(logs)
+  const activeQueries = new Map<string, AbortController>()
+
+  const answerQuery = (request: Extract<Request, { type: 'query' }>) => {
+    const controller = new AbortController()
+    const stop = () => controller.abort()
+    activeQueries.set(request.id, controller)
+    if (lifetime.signal.aborted) controller.abort()
+    else lifetime.signal.addEventListener('abort', stop, { once: true })
+
+    return Promise.resolve()
+      .then(() => runQuery(request.call, controller.signal))
+      .finally(() => {
+        lifetime.signal.removeEventListener('abort', stop)
+        activeQueries.delete(request.id)
+      })
+  }
 
   const handlers: RequestHandlers = {
-    query: (request) => runQuery(request.call, lifetime.signal),
+    query: answerQuery,
+    'cancel-query': (request) => {
+      activeQueries.get(request.queryId)?.abort()
+      return null
+    },
     start: (request) => runs.start(request),
     answer: (request) => runs.answer(request.runId, request.answer),
     decline: (request) => runs.decline(request.runId),
@@ -134,6 +154,8 @@ export const createRpcServer = ({
   const shutdown = (): void => {
     if (lifetime.signal.aborted) return
     lifetime.abort()
+    for (const controller of activeQueries.values()) controller.abort()
+    activeQueries.clear()
     unsubscribe()
     stopWatchingClose()
     runs.cancelAll()

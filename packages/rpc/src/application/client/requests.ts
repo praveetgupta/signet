@@ -33,20 +33,41 @@ export const createRequestTable = (
     }
   }
 
+  const abortReason = (signal: AbortSignal): unknown =>
+    signal.reason ??
+    new DOMException('The operation was aborted.', 'AbortError')
+
+  const sendWithSignal = (
+    body: RequestBody,
+    signal?: AbortSignal
+  ): Promise<unknown> => {
+    if (closed) return Promise.reject(disconnected())
+    if (signal?.aborted) return Promise.reject(abortReason(signal))
+    const id = crypto.randomUUID()
+    const response = new Promise<unknown>((resolve, reject) => {
+      const timer = setTimeout(
+        () => settle(id)?.reject(timedOut(timeoutMs)),
+        timeoutMs
+      )
+      waiting.set(id, { resolve, reject, timer })
+    })
+
+    const cancel = () => {
+      const entry = settle(id)
+      if (!entry || !signal) return
+      entry.reject(abortReason(signal))
+      // The server ignores an unknown or already-answered query id; this request is only to stop its work.
+      void sendWithSignal({ type: 'cancel-query', queryId: id }).catch(() => {})
+    }
+    signal?.addEventListener('abort', cancel, { once: true })
+    post(id, body)
+    if (!signal) return response
+
+    return response.finally(() => signal.removeEventListener('abort', cancel))
+  }
+
   return {
-    send: (body) => {
-      if (closed) return Promise.reject(disconnected())
-      const id = crypto.randomUUID()
-      const response = new Promise<unknown>((resolve, reject) => {
-        const timer = setTimeout(
-          () => settle(id)?.reject(timedOut(timeoutMs)),
-          timeoutMs
-        )
-        waiting.set(id, { resolve, reject, timer })
-      })
-      post(id, body)
-      return response
-    },
+    send: sendWithSignal,
     resolve: (id, value) => settle(id)?.resolve(value),
     reject,
     close: () => {

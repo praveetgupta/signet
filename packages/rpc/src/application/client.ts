@@ -72,8 +72,8 @@ export const createEngineClient = (
   >()
 
   /** Query results are trusted to have the Engine's types: the envelope is validated, the payload is the Engine's. */
-  const query = <T>(call: QueryCallInput): Promise<T> =>
-    requests.send({ type: 'query', call }) as Promise<T>
+  const query = <T>(call: QueryCallInput, signal?: AbortSignal): Promise<T> =>
+    requests.send({ type: 'query', call }, signal) as Promise<T>
 
   const start = <S>(
     call: CommandCallInput,
@@ -295,7 +295,8 @@ export const createEngineClient = (
       query({ method: 'appIdQuota', args: [teamQuery] }),
     listCertificates: (teamQuery) =>
       query({ method: 'listCertificates', args: [teamQuery] }),
-    planInstall: (input) => query({ method: 'planInstall', args: [input] }),
+    planInstall: (input, options) =>
+      query({ method: 'planInstall', args: [input] }, options?.signal),
     installSideStore: (input, options) =>
       start({ command: 'installSideStore', input }, options),
     installApps: (input, options) =>

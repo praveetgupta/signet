@@ -109,7 +109,7 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
         storedSerial: await storedSerial(deps, query.accountId, team.id)
       })
     ),
-  planInstall: (input) => planInstall(deps, input),
+  planInstall: (input, options) => planInstall(deps, input, options),
   listSources: () => deps.catalog.sources.list(),
   sourceApps: () => deps.catalog.sources.apps(),
   checkSource: (url) => deps.catalog.sources.check(url),

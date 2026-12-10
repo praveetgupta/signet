@@ -10,6 +10,8 @@ export const usePlanInstall = (input: RemotePlanInstallInput | undefined) => {
 
   return useQuery({
     queryKey: queryKeys.planInstall(input),
-    queryFn: input ? () => engine.planInstall(input) : skipToken
+    queryFn: input
+      ? ({ signal }) => engine.planInstall(input, { signal })
+      : skipToken
   })
 }

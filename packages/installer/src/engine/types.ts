@@ -58,6 +58,11 @@ export type PlanInstallInput = {
   readonly source: AppSource
 }
 
+export type PlanInstallOptions = {
+  /** Cancels the preview's download/inspection work when the caller no longer needs it. */
+  readonly signal?: AbortSignal
+}
+
 export type CertificateStatus = {
   /** A certificate and key from an earlier run are stored for this team. */
   readonly stored: boolean
@@ -190,7 +195,10 @@ export type EngineQueries = {
   appIdQuota(query: TeamQuery): Promise<AppIdUsage>
   listCertificates(query: TeamQuery): Promise<TeamCertificates>
   /** Read-only preview of installing one app (identity, App ID budget, free-app slots, certificate). */
-  planInstall(input: PlanInstallInput): Promise<InstallPlan>
+  planInstall(
+    input: PlanInstallInput,
+    options?: PlanInstallOptions
+  ): Promise<InstallPlan>
   /** App sources (the built-in ones and those added) with what was last read from each. */
   listSources(): Promise<readonly SourceInfo[]>
   /** The apps of every AltStore-format source that's on, read again when their copy is old. */

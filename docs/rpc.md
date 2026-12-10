@@ -58,6 +58,7 @@ UI to Engine, each with an `id` that its response echoes:
 | `type` | Fields | Engine call |
 |---|---|---|
 | `query` | `call: { method, args }` | `listDevices`, `deviceStatus`, `deviceApps` (what the on-device checklist needs: LocalDevVPN installed), `revealDeveloperMode` (a one-shot call), `systemCheck` (the setup guide's computer check: the device service, Apple, the clock, the anisette servers), `pairDevice` (waits for the Trust tap, within the request timeout), `listAccounts`, `listTeams`, `catalogApps`, `catalogReleases` (each channel's latest release of a catalog app, from GitHub), `recommendedChannel`, `appIdQuota`, `listCertificates`, `planInstall`, the app sources (`listSources`, `sourceApps`, `checkSource` and `addSource`, both https only, `removeSource`, `setSourceEnabled`, `refreshSources`), the installed apps (`installedApps`, `removeApp`, `refreshPlan`, which asks Apple for the team's certificates), `checkSideStore` (Repair SideStore's check), `codePairedDevices` and `forgetCodePaired` (Apple TVs and Vision Pros paired by code), and `signOut` (a one-shot call answered the same way) |
+| `cancel-query` | `queryId` | Best-effort cancellation of a slow query's server-side work (`planInstall` uses it for catalog/direct IPA inspection downloads); unknown or completed ids are ignored. The client also settles its side at once |
 | `start` | `runId`, `call: { command, input }`, `resume?` | `installSideStore`, `installApps`, `refreshApps` (its `apps` named like installApps', its `profiles` bundle ids), `repairSideStore`, `placePairing`, `signIn`, `pairByCode` (an Apple TV or Vision Pro; its `device.pairing_code` question asks for the code it shows) |
 | `answer` | `runId`, `answer` | `handle.answer()` |
 | `decline` | `runId` | `handle.decline()` |
@@ -91,6 +92,8 @@ Engine to UI:
 4. A failed or cancelled run's checkpoint stays on the Engine side, because its state holds open files and the UI must not be able to hand the Engine a state of its own. The UI gets `{ id, pipelineId, completed }` and resumes by passing it back as `resume`. A checkpoint resumes only the command that made it, and only once.
 
 ## Live feeds
+
+A query that accepts a signal (currently `planInstall`) is cancelled in both directions: aborting settles the client request immediately and sends `cancel-query` for the server's download/inspection work. TanStack Query aborts that signal when the last observer of a pending plan goes away, so editing or leaving Preload does not leave a large invisible download running; resumable partial bytes remain safe in the cache.
 
 `client.watchDevices(listener)` subscribes to connected devices under an id the client picks and returns the function that unsubscribes. The listener gets `{ type: 'devices', devices }` first, then `attached` / `detached` events, each followed by the new list. Devices found on Wi-Fi by Signet itself come the same way (negative device ids). `{ type: 'network', denied }` says when the OS refuses local network access (macOS Local Network), and is sent again to a listener that subscribes later. Events are validated with zod on both sides, like every other message; an event for a subscription the client no longer has is dropped. Subscribing twice under one id is `rpc.invalid_message`; unsubscribing twice is harmless.
 

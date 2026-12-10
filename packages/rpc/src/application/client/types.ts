@@ -8,12 +8,12 @@ import type { Logger, SignetError } from '@signet/kernel'
 
 export type Waiting = {
   readonly resolve: (value: unknown) => void
-  readonly reject: (error: SignetError) => void
+  readonly reject: (error: unknown) => void
   readonly timer: ReturnType<typeof setTimeout>
 }
 
 export type RequestTable = {
-  send(body: RequestBody): Promise<unknown>
+  send(body: RequestBody, signal?: AbortSignal): Promise<unknown>
   resolve(id: string, value: unknown): void
   reject(id: string, error: SignetError): void
   /** Rejects everything waiting, and every later request, with `rpc.disconnected`. */

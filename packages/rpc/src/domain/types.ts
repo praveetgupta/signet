@@ -92,8 +92,16 @@ export type ChosenIpa = {
   readonly size: number
 }
 
+export type RemoteQueryOptions = {
+  /** Aborting stops waiting locally and asks the Engine's side to cancel the query's work. */
+  readonly signal?: AbortSignal
+}
+
 export type EngineClient = Omit<EngineQueries, 'planInstall'> & {
-  planInstall(input: RemotePlanInstallInput): Promise<InstallPlan>
+  planInstall(
+    input: RemotePlanInstallInput,
+    options?: RemoteQueryOptions
+  ): Promise<InstallPlan>
   installSideStore(
     input: RemoteInstallSideStoreInput,
     options?: RemoteCommandOptions

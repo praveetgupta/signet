@@ -18,7 +18,8 @@ import type { AppSource } from '@installer/domain/types.ts'
 import type {
   CertificateStatus,
   InstallPlan,
-  PlanInstallInput
+  PlanInstallInput,
+  PlanInstallOptions
 } from '@installer/engine/types.ts'
 import { findSideStoreTarget } from '@installer/sidestore/target.ts'
 import type { InstallerDeps } from '@installer/types.ts'
@@ -38,7 +39,8 @@ type PlannedFile = {
 
 const sourceFile = async (
   deps: InstallerDeps,
-  source: AppSource
+  source: AppSource,
+  signal: AbortSignal | undefined
 ): Promise<PlannedFile> => {
   if (source.kind === 'file' || source.kind === 'installed')
     return { file: source.file }
@@ -50,7 +52,8 @@ const sourceFile = async (
       })
 
     const download = await deps.directDownloads.download(
-      compact({ url: source.url, sha256: source.sha256 })
+      compact({ url: source.url, sha256: source.sha256 }),
+      signal ? { signal } : undefined
     )
 
     return { file: download.file, downloadSha256: download.sha256 }
@@ -61,7 +64,8 @@ const sourceFile = async (
   return {
     file: (
       await deps.catalog.download(
-        await deps.catalog.resolve(source.appId, channel)
+        await deps.catalog.resolve(source.appId, channel, signal),
+        signal ? { signal } : undefined
       )
     ).file
   }
@@ -131,10 +135,11 @@ const installedVersion = async (
 
 const buildPlan = async (
   runtime: FlowRuntime,
-  input: PlanInstallInput
+  input: PlanInstallInput,
+  options: PlanInstallOptions | undefined
 ): Promise<InstallPlan> => {
   const { deps } = runtime
-  const planned = await sourceFile(deps, input.source)
+  const planned = await sourceFile(deps, input.source, options?.signal)
   const file = planned.file
   const inspection = await deps.signer.inspect(file)
   const compatibility = checkCompatibility(
@@ -174,11 +179,12 @@ const buildPlan = async (
 
 export const planInstall = async (
   deps: InstallerDeps,
-  input: PlanInstallInput
+  input: PlanInstallInput,
+  options?: PlanInstallOptions
 ): Promise<InstallPlan> => {
   const runtime = createFlowRuntime(deps)
   try {
-    return await buildPlan(runtime, input)
+    return await buildPlan(runtime, input, options)
   } finally {
     await runtime.close()
   }

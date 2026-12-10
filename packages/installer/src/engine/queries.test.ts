@@ -71,11 +71,15 @@ describe('engine queries', () => {
   it('uses the direct-download host when previewing a link', async () => {
     const h = createHarness()
     const url = 'https://example.com/apps/Thing.ipa?token=secret'
-    const plan = await h.engine.planInstall({
-      udid: UDID,
-      accountId: ACCOUNT,
-      source: { kind: 'url', url, sha256: 'a'.repeat(64) }
-    })
+    const controller = new AbortController()
+    const plan = await h.engine.planInstall(
+      {
+        udid: UDID,
+        accountId: ACCOUNT,
+        source: { kind: 'url', url, sha256: 'a'.repeat(64) }
+      },
+      { signal: controller.signal }
+    )
 
     expect(plan.identity.newMainBundleId).toBe(
       `com.example.app.${FREE_TEAM.id}`
@@ -86,8 +90,27 @@ describe('engine queries', () => {
     expect(h.directCalls).toEqual([
       {
         request: { url, sha256: 'a'.repeat(64) },
-        options: undefined
+        options: { signal: controller.signal }
       }
+    ])
+  })
+
+  it('passes its cancellation signal to a catalog inspection download', async () => {
+    const h = createHarness()
+    const controller = new AbortController()
+
+    await h.engine.planInstall(
+      {
+        udid: UDID,
+        accountId: ACCOUNT,
+        source: { kind: 'catalog', appId: 'sidestore' }
+      },
+      { signal: controller.signal }
+    )
+
+    expect(h.catalog.calls.resolveSignals).toEqual([controller.signal])
+    expect(h.catalog.calls.downloadOptions).toEqual([
+      { signal: controller.signal }
     ])
   })
 
