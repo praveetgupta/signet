@@ -13,6 +13,7 @@ import type {
   AppSource,
   Engine,
   InstallAppsInput,
+  InstallCustomization,
   PlanInstallInput,
   RefreshAppsInput
 } from '@signet/installer'
@@ -23,6 +24,25 @@ export type SourceContext = {
   readonly resolveIpa: ResolveIpa
   readonly engine: Engine
   readonly udid: string
+}
+
+const exactCustomization = (
+  customize:
+    | {
+        readonly displayName?: string | undefined
+        readonly bundleId?: string | undefined
+      }
+    | undefined
+): InstallCustomization | undefined => {
+  if (!customize) return undefined
+  const cleaned: {
+    displayName?: string
+    bundleId?: string
+  } = {}
+  if (customize.displayName) cleaned.displayName = customize.displayName
+  if (customize.bundleId) cleaned.bundleId = customize.bundleId
+
+  return cleaned.displayName || cleaned.bundleId ? cleaned : undefined
 }
 
 export const toAppSource = async (
@@ -36,7 +56,8 @@ export const toAppSource = async (
       appId: source.appId,
       channel: source.channel,
       version: source.version,
-      releaseVersion: source.releaseVersion
+      releaseVersion: source.releaseVersion,
+      customize: exactCustomization(source.customize)
     })
   if (source.kind === 'installed')
     return context.engine.installedSource(context.udid, source.bundleId)
@@ -51,7 +72,8 @@ export const toAppSource = async (
         ? { kind: 'url' as const, url: urlWithoutSecrets(source.url) }
         : { kind: 'file' as const, name: file.name },
     replaces: source.replaces,
-    version: source.kind === 'url' ? source.version : undefined
+    version: source.kind === 'url' ? source.version : undefined,
+    customize: exactCustomization(source.customize)
   })
 }
 

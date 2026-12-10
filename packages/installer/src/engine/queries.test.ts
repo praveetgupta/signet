@@ -49,6 +49,25 @@ describe('engine queries', () => {
     expect(h.devices.calls.closed).toBe(1)
   })
 
+  it('previews a replacement identity before installation', async () => {
+    const plan = await createHarness().engine.planInstall({
+      udid: UDID,
+      accountId: ACCOUNT,
+      source: {
+        kind: 'file',
+        file: ipaFile('mine.ipa'),
+        customize: {
+          displayName: 'Custom App',
+          bundleId: 'dev.signet.custom'
+        }
+      }
+    })
+
+    expect(plan.identity.newMainBundleId).toBe('dev.signet.custom')
+    expect(plan.identity.bundles[0]?.name).toBe('Custom App')
+    expect(plan.appIds.create).toEqual(['dev.signet.custom'])
+  })
+
   it('says which version is on the device when the app is already installed', async () => {
     const bundleId = `com.example.game.${FREE_TEAM.id}`
     const h = createHarness({

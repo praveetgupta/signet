@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import {
   ACCOUNT,
+  bundlesFor,
   FREE_TEAM,
   inspectionFor,
   ipaFile,
@@ -9,6 +10,7 @@ import {
   UDID
 } from '@installer/__tests__/fakes.ts'
 import { createHarness, scripted } from '@installer/__tests__/harness.ts'
+import { readMarker } from '@installer/application/installed/marker.ts'
 import { PromptKind } from '@installer/domain/prompts.ts'
 import type { AppSource } from '@installer/domain/types.ts'
 import { ErrorCode } from '@signet/kernel'
@@ -56,6 +58,56 @@ describe('installApps', () => {
       false
     ])
     expect(h.signer.calls.bundles).toBe(0)
+  })
+
+  it('signs the replacement identity and remembers its display name for refresh', async () => {
+    const h = createHarness()
+    const customize = {
+      displayName: 'Custom App',
+      bundleId: 'dev.signet.custom'
+    }
+    const result = await h.engine.installApps(
+      install([{ ...file('custom.ipa'), customize }]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(h.signer.calls.signed[0]?.newMainBundleId).toBe(customize.bundleId)
+    expect(h.apple.calls.provisioned[0]?.bundles[0]).toEqual({
+      identifier: customize.bundleId,
+      name: customize.displayName
+    })
+
+    const main = h.signer.calls.signed[0]
+      ?.additions?.(bundlesFor('com.example.app'))
+      .find((addition) => addition.bundlePath === '')
+    expect(main?.infoPlist?.CFBundleDisplayName).toBe(customize.displayName)
+    expect(main?.infoPlist?.CFBundleName).toBe(customize.displayName)
+
+    const source = await h.engine.installedSource(UDID, customize.bundleId)
+    expect(source.kind).toBe('installed')
+    if (source.kind !== 'installed') return
+    expect(source.record).toMatchObject({
+      bundleId: customize.bundleId,
+      name: customize.displayName,
+      customize
+    })
+    expect(
+      readMarker(main?.infoPlist ?? {}, {
+        bundleId: customize.bundleId,
+        teamId: FREE_TEAM.id
+      })?.customize
+    ).toEqual(customize)
+
+    const refresh = await h.engine.refreshApps(
+      { udid: UDID, accountId: ACCOUNT, profiles: [], apps: [source] },
+      { onPrompt: scripted() }
+    ).result
+
+    expect(refresh.status).toBe('completed')
+    expect(h.signer.calls.signed.at(-1)?.newMainBundleId).toBe(
+      customize.bundleId
+    )
   })
 
   it('refuses a Refresh or Update download that is another app, before any Apple call', async () => {

@@ -13,10 +13,31 @@ const replaces = textSchema.optional()
 /** Refresh: the installed version, which a refresh never changes. */
 const version = textSchema.max(128).optional()
 
+/** Advanced install identity: a Home Screen name and the complete replacement main bundle identifier. */
+const customizeSchema = z.object({
+  displayName: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100)
+    .regex(/^[^\p{Cc}]+$/u)
+    .optional(),
+  bundleId: z
+    .string()
+    .trim()
+    .min(1)
+    .max(155)
+    .regex(
+      /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/
+    )
+    .optional()
+})
+
 const fileIpaSchema = z.object({
   kind: z.literal('file'),
   path: textSchema,
-  replaces
+  replaces,
+  customize: customizeSchema.optional()
 })
 
 /** An HTTPS URL without embedded credentials; credentials must never be kept in source/download state. */
@@ -39,7 +60,8 @@ const urlIpaSchema = z.object({
     .regex(/^[0-9a-f]{64}$/)
     .optional(),
   replaces,
-  version
+  version,
+  customize: customizeSchema.optional()
 })
 
 const catalogIpaSchema = z.object({
@@ -48,7 +70,8 @@ const catalogIpaSchema = z.object({
   channel: channelSchema.optional(),
   version,
   /** Refresh: the release/tag to fetch when it is not the bundle's own version numbering. */
-  releaseVersion: version
+  releaseVersion: version,
+  customize: customizeSchema.optional()
 })
 
 export const externalIpaSchema = z.discriminatedUnion('kind', [

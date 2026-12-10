@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+
+import { withCustomization } from '@ui/features/apps/hooks/use-app-actions.ts'
+import type { AppView } from '@ui/features/apps/types.ts'
+
+const viewWith = (customize: {
+  readonly displayName?: string
+  readonly bundleId?: string
+}) =>
+  ({
+    app: {
+      bundleId: customize.bundleId ?? 'com.example.app.TEAMID',
+      record: { customize },
+      marker: undefined
+    }
+  }) as unknown as AppView
+
+describe('withCustomization', () => {
+  it('keeps the installed identity on catalog and link reinstalls', () => {
+    const customize = {
+      displayName: 'Custom App',
+      bundleId: 'dev.signet.custom'
+    }
+    const view = viewWith(customize)
+
+    expect(
+      withCustomization({ kind: 'catalog', appId: 'example' }, view)
+    ).toEqual({ kind: 'catalog', appId: 'example', customize })
+    expect(
+      withCustomization({ kind: 'url', url: 'https://example.com/a.ipa' }, view)
+    ).toEqual({ kind: 'url', url: 'https://example.com/a.ipa', customize })
+  })
+
+  it('leaves a kept-copy source for the Engine record to describe', () => {
+    const view = viewWith({ bundleId: 'dev.signet.custom' })
+
+    expect(
+      withCustomization(
+        { kind: 'installed', bundleId: 'dev.signet.custom' },
+        view
+      )
+    ).toEqual({ kind: 'installed', bundleId: 'dev.signet.custom' })
+  })
+})

@@ -1,5 +1,9 @@
 // Plans each app's new identity under the team and checks the App ID budget for all of them at once, so a run
 // that cannot fit fails before it creates a single App ID.
+import {
+  customizationOf,
+  identityFor
+} from '@installer/application/customization.ts'
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import {
   assertAppIdBudget,
@@ -10,7 +14,6 @@ import { StepWeight } from '@installer/domain/step-weights.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
 import { required } from '@installer/steps/app-job.ts'
-import { planSideloadIdentity } from '@signet/signer'
 
 export const appIdsStep = (runtime: FlowRuntime): Step<InstallState> => ({
   id: 'app-ids',
@@ -21,9 +24,10 @@ export const appIdsStep = (runtime: FlowRuntime): Step<InstallState> => ({
     const team = required(state.team, 'team')
     const apps = state.apps.map((job) => ({
       ...job,
-      identity: planSideloadIdentity(
+      identity: identityFor(
         required(job.inspection, 'inspection'),
-        team.id
+        team.id,
+        customizationOf(job.source)
       )
     }))
     const developer = await runtime.developer(state.accountId)

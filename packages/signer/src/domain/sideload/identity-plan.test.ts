@@ -54,6 +54,24 @@ describe('planSideloadIdentity', () => {
     ])
   })
 
+  it('uses a replacement main bundle ID for the app, nested bundles and app group', () => {
+    const custom = 'dev.signet.custom'
+    const plan = planSideloadIdentity(
+      inspection({ appGroups: ['group.com.example.app'] }),
+      TEAM,
+      custom
+    )
+
+    expect(plan.newMainBundleId).toBe(custom)
+    expect(plan.bundles.map((bundle) => bundle.identifier)).toEqual([
+      custom,
+      `${custom}.kit`,
+      `${custom}.widget`,
+      `${custom}.watchkitapp`
+    ])
+    expect(plan.appGroup).toBe(`group.${custom}`)
+  })
+
   it('plans no app group when the app declares none', () => {
     const plan = planSideloadIdentity(inspection(), TEAM)
     expect(plan.appGroup).toBeUndefined()

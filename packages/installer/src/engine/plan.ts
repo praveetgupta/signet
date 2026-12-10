@@ -3,6 +3,10 @@
 // reused. Nothing is written to Apple or the device (a catalog app is downloaded into the download cache to be
 // inspected).
 import { createCertificateStore } from '@installer/application/certificate-store.ts'
+import {
+  customizationOf,
+  identityFor
+} from '@installer/application/customization.ts'
 import { freeSlotsOnDevice } from '@installer/application/free-apps.ts'
 import {
   createFlowRuntime,
@@ -20,11 +24,7 @@ import { findSideStoreTarget } from '@installer/sidestore/target.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { DeveloperServices, Team } from '@signet/apple'
 import { compact, type FileSource } from '@signet/kernel'
-import {
-  checkCompatibility,
-  planSideloadIdentity,
-  type TargetDevice
-} from '@signet/signer'
+import { checkCompatibility, type TargetDevice } from '@signet/signer'
 
 const sourceFile = async (
   deps: InstallerDeps,
@@ -119,7 +119,11 @@ const buildPlan = async (
     accountId: input.accountId,
     requested: input.teamId
   })
-  const identity = planSideloadIdentity(inspection, team.id)
+  const identity = identityFor(
+    inspection,
+    team.id,
+    customizationOf(input.source)
+  )
   const slots = await freeSlots(runtime, input, team, identity.newMainBundleId)
 
   return compact({

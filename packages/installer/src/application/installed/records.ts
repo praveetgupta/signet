@@ -29,6 +29,11 @@ const trustSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('user-approved') })
 ])
 
+const customizationSchema = z.object({
+  displayName: z.string().optional(),
+  bundleId: z.string().optional()
+})
+
 const recordSchema = z.object({
   udid: z.string(),
   bundleId: z.string(),
@@ -38,7 +43,8 @@ const recordSchema = z.object({
   origin: originSchema,
   trust: trustSchema.optional(),
   installedAt: z.string(),
-  keptKey: z.string()
+  keptKey: z.string(),
+  customize: customizationSchema.optional()
 })
 
 const listKey = (udid: string) => `installed/${udid}`

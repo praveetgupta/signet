@@ -45,7 +45,7 @@ export type BundleIdentity = {
 }
 
 export type SideloadIdentityPlan = {
-  /** `<original main ID>.<TEAMID>`. */
+  /** `<original main ID>.<TEAMID>` by default, or the replacement main ID chosen for this install. */
   readonly newMainBundleId: string
   /** Main app first, then every provisioned nested bundle. */
   readonly bundles: readonly BundleIdentity[]

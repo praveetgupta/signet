@@ -36,6 +36,10 @@ export type {
 export { defaultSignerDeps, resolveDeps } from '@signer/deps.ts'
 export type { DesignatedRequirement } from '@signer/domain/blobs/index.ts'
 export { discoverBundles } from '@signer/domain/bundle/discover.ts'
+export {
+  CF_BUNDLE_DISPLAY_NAME,
+  CF_BUNDLE_NAME
+} from '@signer/domain/bundle/info-keys.ts'
 export type {
   BundleTree,
   CodeBundle,

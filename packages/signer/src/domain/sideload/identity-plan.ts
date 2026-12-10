@@ -17,9 +17,11 @@ const declaredAppGroups = (inspection: IpaInspection): string[] => [
 /** New bundle IDs, App ID names and the app group for installing `inspection` under `teamId`. */
 export const planSideloadIdentity = (
   inspection: IpaInspection,
-  teamId: string
+  teamId: string,
+  replacementMainBundleId?: string
 ): SideloadIdentityPlan => {
-  const newMainBundleId = `${inspection.app.identifier}.${teamId}`
+  const newMainBundleId =
+    replacementMainBundleId ?? `${inspection.app.identifier}.${teamId}`
   const rewrite: IdentityRewrite = {
     oldMainId: inspection.app.identifier,
     newMainId: newMainBundleId,

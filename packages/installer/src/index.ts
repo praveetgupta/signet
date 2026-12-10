@@ -41,6 +41,7 @@ export type {
   DeviceSummary,
   FreeProfileApp,
   FreeProfileRules,
+  InstallCustomization,
   InstalledApp,
   InstalledRecord,
   InstallState,

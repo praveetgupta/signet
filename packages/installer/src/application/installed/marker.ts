@@ -1,7 +1,12 @@
-// Signet's mark on an app it installs: an `Signet` dictionary in the app's Info.plist with its original bundle id
-// and where it came from. It travels with the app, so Signet on any computer can tell its apps apart and refresh
-// them from where they came from (the catalog, a source link), even without the IPA it kept on the first computer.
-import type { AppJob, AppMarker, AppOrigin } from '@installer/domain/types.ts'
+// Signet's mark on an app it installs: an `Signet` dictionary in the app's Info.plist with its original bundle id,
+// its final sideloaded identity and where it came from. It travels with the app, so Signet on any computer can tell
+// its apps apart and refresh them from where they came from, even without the IPA it kept on the first computer.
+import type {
+  AppJob,
+  AppMarker,
+  AppOrigin,
+  InstallCustomization
+} from '@installer/domain/types.ts'
 import type { Channel } from '@signet/catalog'
 import {
   compact,
@@ -63,14 +68,24 @@ const originDict = (origin: AppOrigin): PlistDict => {
 export const markerFor = (
   originalBundleId: string,
   origin: AppOrigin,
-  certificateSerial: string | undefined
+  certificateSerial: string | undefined,
+  options: {
+    readonly customize?: InstallCustomization | undefined
+    readonly bundleId?: string | undefined
+    readonly teamId?: string | undefined
+  } = {}
 ): PlistDict =>
   createDict([
     ['Version', MARKER_VERSION],
     ['OriginalBundleID', originalBundleId],
     ['Origin', originDict(origin)],
+    ...(options.bundleId ? [['BundleID', options.bundleId] as const] : []),
+    ...(options.teamId ? [['TeamID', options.teamId] as const] : []),
     ...(certificateSerial
       ? [['CertificateSerial', certificateSerial] as const]
+      : []),
+    ...(options.customize?.displayName
+      ? [['DisplayName', options.customize.displayName] as const]
       : [])
   ])
 
@@ -118,8 +133,8 @@ const readOrigin = (dict: PlistDict): AppOrigin | undefined => {
 
 /**
  * Signet's mark on an installed app (its Info.plist as the device returned it), if it has one. The mark comes from
- * the app itself, so it counts only when it names the app it's in: installed as its original bundle id plus the team
- * (as Signet names sideloaded apps). A mark claiming another app is ignored.
+ * the app itself, so it counts only when its recorded team and final bundle ID name the app it's in. A mark
+ * claiming another app is ignored.
  */
 export const readMarker = (
   raw: PlistDict,
@@ -135,14 +150,29 @@ export const readMarker = (
     : undefined
 
   if (!(originalBundleId && origin)) return undefined
-  if (installed.bundleId !== `${originalBundleId}.${installed.teamId}`)
-    return undefined
+  const defaultBundleId = `${originalBundleId}.${installed.teamId}`
+  const markedBundleId = text(marker, 'BundleID') ?? defaultBundleId
+  const markedTeamId = text(marker, 'TeamID')
+  if (markedTeamId && markedTeamId !== installed.teamId) return undefined
+  if (installed.bundleId !== markedBundleId) return undefined
 
   const certificateSerial = text(marker, 'CertificateSerial')
+  const customize: {
+    bundleId?: string
+    displayName?: string
+  } = {}
+  if (markedBundleId !== defaultBundleId) customize.bundleId = markedBundleId
+  const displayName = text(marker, 'DisplayName')
+  if (displayName) customize.displayName = displayName
+  const withCustomization =
+    customize.bundleId || customize.displayName ? { customize } : {}
 
-  return certificateSerial
-    ? { originalBundleId, origin, certificateSerial }
-    : { originalBundleId, origin }
+  return {
+    originalBundleId,
+    origin,
+    ...(certificateSerial ? { certificateSerial } : {}),
+    ...withCustomization
+  }
 }
 
 /** Adds the mark to the main app's Info.plist, next to anything else being added (SideStore's certificate). */

@@ -126,6 +126,48 @@ describe('installed apps', () => {
     })
   })
 
+  it('lists a custom-id app after its profile is gone, using the team in its mark', async () => {
+    const custom = 'dev.signet.custom'
+    const marked = {
+      ...installedApp(custom, 'Custom App'),
+      raw: createDict([
+        [
+          MARKER_KEY,
+          markerFor(
+            'com.example.app',
+            { kind: 'file', name: 'custom.ipa' },
+            'SERIAL1',
+            {
+              bundleId: custom,
+              teamId: FREE_TEAM.id,
+              customize: {
+                bundleId: custom,
+                displayName: 'Custom App'
+              }
+            }
+          )
+        ]
+      ])
+    }
+    const harness = createHarness({
+      device: { installed: new Map([[custom, marked]]), profiles: [] }
+    })
+
+    const [app] = await harness.engine.installedApps({
+      udid: UDID,
+      teamIds: [FREE_TEAM.id]
+    })
+
+    expect(app).toMatchObject({
+      bundleId: custom,
+      teamId: FREE_TEAM.id,
+      profileGone: true,
+      marker: {
+        customize: { bundleId: custom, displayName: 'Custom App' }
+      }
+    })
+  })
+
   it('lists apps signed with the team by another tool, without a record', async () => {
     const harness = createHarness({ device: deviceWith('com.other.tool') })
 

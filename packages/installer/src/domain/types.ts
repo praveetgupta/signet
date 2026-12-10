@@ -111,6 +111,14 @@ export type PromptAnswer<K extends PromptKind> = Prompts[K]['answer']
 // The state install flows share. It holds data only: open devices and Apple sessions live in the run's
 // FlowRuntime, and private keys stay in the SecretStore, so a checkpoint never carries a secret.
 
+/** Advanced per-app identity changes chosen before signing. Empty means Signet's safe default. */
+export type InstallCustomization = {
+  /** The name shown on the device's Home Screen. */
+  readonly displayName?: string
+  /** The complete replacement main bundle identifier (not a suffix). */
+  readonly bundleId?: string
+}
+
 /** Where an app comes from: a catalog app (checksum-verified download), a file, or an app installed before. */
 export type AppSource =
   | {
@@ -121,6 +129,7 @@ export type AppSource =
       readonly version?: string
       /** Refresh: the catalog release/tag the bundle version came from, when they differ (PPSSPP's v2.0 is 20000.0.0). */
       readonly releaseVersion?: string
+      readonly customize?: InstallCustomization
     }
   | {
       readonly kind: 'file'
@@ -134,12 +143,14 @@ export type AppSource =
       readonly replaces?: string
       /** Refresh: the installed version, which a refresh never changes; any other version is refused. */
       readonly version?: string
+      readonly customize?: InstallCustomization
     }
   | {
       /** An app installed before, signed again from its kept IPA (Refresh). */
       readonly kind: 'installed'
       readonly file: FileSource
       readonly record: InstalledRecord
+      readonly customize?: InstallCustomization
     }
 
 /** Where an installed app first came from, as it's remembered (for Refresh, and to say so). */
@@ -172,6 +183,8 @@ export type InstalledRecord = {
   readonly installedAt: string
   /** Its original IPA in the kept-IPA store. */
   readonly keptKey: string
+  /** Advanced identity choices from its first install, kept so Refresh signs the same app again. */
+  readonly customize?: InstallCustomization
 }
 
 /** Signet's mark on an app it installed, read from the app on the device (so any computer knows it). */
@@ -180,6 +193,8 @@ export type AppMarker = {
   readonly origin: AppOrigin
   /** The development certificate that signed it: while that's valid, a new profile is all a refresh needs. */
   readonly certificateSerial?: string
+  /** Advanced identity choices read back from the app, for refreshing it the same way. */
+  readonly customize?: InstallCustomization
 }
 
 /** How an app is refreshed: a new profile only (its certificate is still valid), or signed and installed again. */

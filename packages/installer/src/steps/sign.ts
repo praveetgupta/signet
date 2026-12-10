@@ -3,6 +3,10 @@
 // until the install step deletes it.
 import { loadTeamCertificate } from '@installer/application/certificate.ts'
 import {
+  customizationOf,
+  normalizeInstallCustomization
+} from '@installer/application/customization.ts'
+import {
   markerFor,
   originOf,
   withMarker
@@ -25,8 +29,9 @@ import {
 } from '@installer/steps/app-job.ts'
 import { SIGNED_PREFIX } from '@installer/steps/constants.ts'
 import type { CertificateIdentity } from '@signet/apple'
-import { compact } from '@signet/kernel'
-import type { BundleAdditions } from '@signet/signer'
+import { compact, createDict } from '@signet/kernel'
+import type { BundleAddition, BundleAdditions } from '@signet/signer'
+import { CF_BUNDLE_DISPLAY_NAME, CF_BUNDLE_NAME } from '@signet/signer'
 
 const certificateAdditions = (
   job: AppJob,
@@ -43,6 +48,69 @@ const certificateAdditions = (
     },
     job.trust
   )
+
+const mergeAddition = (
+  current: BundleAddition,
+  addition: BundleAddition
+): BundleAddition => {
+  const merged: {
+    bundlePath: string
+    files?: Map<string, Uint8Array>
+    infoPlist?: ReturnType<typeof createDict>
+  } = { bundlePath: current.bundlePath }
+  if (current.files || addition.files)
+    merged.files = new Map([
+      ...(current.files ? [...current.files] : []),
+      ...(addition.files ? [...addition.files] : [])
+    ])
+  const info = {
+    ...(current.infoPlist ?? {}),
+    ...(addition.infoPlist ?? {})
+  }
+  if (Object.keys(info).length > 0)
+    merged.infoPlist = createDict(Object.entries(info))
+
+  return merged
+}
+
+/** Applies independent additions in order, merging files and Info.plist keys when they touch the same bundle. */
+const composeAdditions = (
+  ...additions: readonly (BundleAdditions | undefined)[]
+): BundleAdditions | undefined => {
+  const present = additions.filter((addition) => addition !== undefined)
+  if (present.length === 0) return undefined
+
+  return (bundles) => {
+    const merged = new Map<string, BundleAddition>()
+    for (const addition of present.flatMap((apply) => apply(bundles))) {
+      const current = merged.get(addition.bundlePath)
+      merged.set(
+        addition.bundlePath,
+        current ? mergeAddition(current, addition) : addition
+      )
+    }
+
+    return [...merged.values()]
+  }
+}
+
+/** Rewrites the app's Home Screen name before its signature seals the Info.plist. */
+const displayNameAdditions = (
+  customize: Parameters<typeof normalizeInstallCustomization>[0]
+): BundleAdditions | undefined => {
+  const displayName = normalizeInstallCustomization(customize)?.displayName
+  if (!displayName) return undefined
+
+  return () => [
+    {
+      bundlePath: '',
+      infoPlist: createDict([
+        [CF_BUNDLE_DISPLAY_NAME, displayName],
+        [CF_BUNDLE_NAME, displayName]
+      ])
+    }
+  ]
+}
 
 /** Whether the device is reached over Wi-Fi (then the signed IPA is compressed: less to send). */
 const onWifi = async (runtime: FlowRuntime, udid: string): Promise<boolean> =>
@@ -82,13 +150,21 @@ export const signToScratch = async (
       profiles: required(job.profiles, 'profiles'),
       appGroups: identity.appGroups,
       deviceUdid: state.udid,
-      // SideStore's certificate (when it may have it), and Signet's mark with where the app came from.
+      // The app's custom name, SideStore's certificate (when it may have it), and Signet's mark.
       additions: withMarker(
-        forSaving ? undefined : certificateAdditions(job, certificate, der),
+        composeAdditions(
+          forSaving ? undefined : certificateAdditions(job, certificate, der),
+          displayNameAdditions(customizationOf(job.source))
+        ),
         markerFor(
           required(job.inspection, 'inspection').app.identifier,
           originOf(job),
-          state.certificateSerial
+          state.certificateSerial,
+          {
+            customize: customizationOf(job.source),
+            bundleId: identity.newMainBundleId,
+            teamId: required(state.team, 'team').id
+          }
         )
       ),
       compressionLevel: isCompressed

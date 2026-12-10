@@ -41,6 +41,18 @@ const renamedFor = (
   return teams.has(teamId) ? teamId : undefined
 }
 
+/** A marked app's team, including a custom bundle ID whose profile has already expired or been removed. */
+const markedTeamFor = (
+  raw: Parameters<typeof readMarker>[0],
+  bundleId: string,
+  teams: ReadonlySet<string>
+): string | undefined => {
+  for (const teamId of teams)
+    if (readMarker(raw, { bundleId, teamId })) return teamId
+
+  return undefined
+}
+
 /** The latest-expiring profile of each app (a refresh installs a new one before the old is removed). */
 const latestProfiles = (
   profiles: readonly DeviceProfile[],
@@ -85,7 +97,8 @@ export const listInstalledApps = async (
         .filter(
           (app) =>
             wanted.has(app.bundleId) ||
-            renamedFor(app.bundleId, teams) !== undefined
+            renamedFor(app.bundleId, teams) !== undefined ||
+            markedTeamFor(app.raw, app.bundleId, teams) !== undefined
         )
         .map((app) => [app.bundleId, app])
     )
@@ -104,7 +117,10 @@ export const listInstalledApps = async (
       .flatMap((app) => {
         const profile = profiles.get(app.bundleId)
         const record = recordOf.get(app.bundleId)
-        const teamId = profile?.teamId ?? renamedFor(app.bundleId, teams)
+        const teamId =
+          profile?.teamId ??
+          renamedFor(app.bundleId, teams) ??
+          markedTeamFor(app.raw, app.bundleId, teams)
 
         if (!teamId) return []
 

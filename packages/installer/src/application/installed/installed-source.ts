@@ -6,7 +6,7 @@ import {
 } from '@installer/application/installed/records.ts'
 import type { AppSource } from '@installer/domain/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import { ErrorCode, SignetError } from '@signet/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 export const installedSource = async (
   deps: InstallerDeps,
@@ -26,5 +26,10 @@ export const installedSource = async (
       data: { bundleId }
     })
 
-  return { kind: 'installed', file, record }
+  return compact({
+    kind: 'installed' as const,
+    file,
+    record,
+    customize: record.customize
+  })
 }

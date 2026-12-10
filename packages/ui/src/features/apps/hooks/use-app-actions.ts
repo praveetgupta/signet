@@ -8,11 +8,29 @@ import { useRun } from '@ui/hooks/use-run.ts'
 import { useActiveAccount, useDeviceInUse } from '@ui/hooks/use-selection.ts'
 import type { AppSource } from '@ui/services/engine/types.ts'
 
+const customizationOf = (view: AppView) =>
+  view.app.record?.customize ?? view.app.marker?.customize
+
+/** Refresh keeps the identity the app was first installed with, even from another computer. */
+export const withCustomization = (
+  source: AppSource,
+  view: AppView
+): AppSource => {
+  const customize = customizationOf(view)
+
+  return customize && source.kind !== 'installed'
+    ? { ...source, customize }
+    : source
+}
+
 /** What Refresh installs for an app: its kept copy, or its catalog app or source link. */
 const refreshSource = (view: AppView): AppSource =>
-  view.refresh?.kind === 'source'
-    ? view.refresh.source
-    : { kind: 'installed', bundleId: view.app.bundleId }
+  withCustomization(
+    view.refresh?.kind === 'source'
+      ? view.refresh.source
+      : { kind: 'installed', bundleId: view.app.bundleId },
+    view
+  )
 
 /**
  * Refresh and Update start the same install run as Preload. Refresh asks the Engine first which apps only need a
@@ -80,18 +98,21 @@ export const useAppActions = () => {
     const first = updates[0]
     const sourceOf = (view: AppView): AppSource => {
       const update = view.update
-      if (update?.catalog)
-        return {
-          kind: 'catalog',
-          appId: update.catalog.appId,
-          ...(update.catalog.channel ? { channel: update.catalog.channel } : {})
-        }
+      const source: AppSource = update?.catalog
+        ? {
+            kind: 'catalog',
+            appId: update.catalog.appId,
+            ...(update.catalog.channel
+              ? { channel: update.catalog.channel }
+              : {})
+          }
+        : {
+            kind: 'url',
+            url: update?.downloadUrl ?? '',
+            replaces: update?.replaces ?? view.app.bundleId
+          }
 
-      return {
-        kind: 'url',
-        url: update?.downloadUrl ?? '',
-        replaces: update?.replaces ?? view.app.bundleId
-      }
+      return withCustomization(source, view)
     }
 
     if (!(device && account && first)) return

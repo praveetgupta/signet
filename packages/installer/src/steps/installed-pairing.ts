@@ -1,5 +1,9 @@
 // Gives the app just installed this computer's pairing file, at the paths its pairing-app entry lists (for
 // LiveContainer, inside the SideStore it hosts).
+import {
+  customizationOf,
+  normalizeInstallCustomization
+} from '@installer/application/customization.ts'
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import { StepLabel } from '@installer/domain/labels.ts'
 import { StepWeight } from '@installer/domain/step-weights.ts'
@@ -42,7 +46,11 @@ export const installedPairingStep = (
     )
     const handle = await runtime.device(state.udid)
     const { classic, remote } = await handle.placePairingFile(targets)
-    const apps = [job.inspection?.app.name ?? bundleId]
+    const apps = [
+      normalizeInstallCustomization(customizationOf(job.source))?.displayName ??
+        job.inspection?.app.name ??
+        bundleId
+    ]
     context.detail(
       remote.length > 0
         ? { kind: 'pairing', apps, remote: true }
