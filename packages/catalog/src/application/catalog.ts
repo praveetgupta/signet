@@ -30,7 +30,8 @@ export type Catalog = {
   /** The channel to suggest for this iOS version. */
   recommendedChannel(appId: string, iosVersion?: string): Promise<Channel>
   /**
-   * The release to download; tries mirrors when the primary source is unusable. Always carries a checksum. With
+   * The release to download; tries mirrors when the primary source is unusable. Always carries a checksum. A
+   * successful answer is reused briefly (`releaseTtlMs`) so planning and installing do not ask GitHub twice. With
    * `version`, that version's release where the channel tags releases by version (Refresh keeps the version).
    */
   resolve(
@@ -50,6 +51,31 @@ export type Catalog = {
 export const createCatalog = (input: CatalogDepsInput): Catalog => {
   const deps = resolveCatalogDeps(input)
   const manifest = createManifestSource(deps)
+  const releases = new Map<
+    string,
+    { readonly expiresAt: number; readonly release: ResolvedRelease }
+  >()
+  const cachedResolve = (
+    app: CatalogApp,
+    channel: Channel,
+    signal?: AbortSignal,
+    version?: string
+  ): Promise<ResolvedRelease> => {
+    const key = JSON.stringify([app.id, channel, version ?? ''])
+    const hit = releases.get(key)
+    if (hit && hit.expiresAt > deps.clock.now().getTime())
+      return Promise.resolve(hit.release)
+    releases.delete(key)
+    return resolveRelease(deps, app, channel, signal, version).then(
+      (release) => {
+        releases.set(key, {
+          expiresAt: deps.clock.now().getTime() + deps.config.releaseTtlMs,
+          release
+        })
+        return release
+      }
+    )
+  }
 
   const app = async (appId: string): Promise<CatalogApp> => {
     const found = (await manifest()).apps.find(
@@ -69,7 +95,7 @@ export const createCatalog = (input: CatalogDepsInput): Catalog => {
     recommendedChannel: async (appId, iosVersion) =>
       recommendedChannel(await app(appId), iosVersion),
     resolve: async (appId, channel, signal, version) =>
-      resolveRelease(deps, await app(appId), channel, signal, version),
+      cachedResolve(await app(appId), channel, signal, version),
     download: (release, options) => downloadRelease(deps, release, options),
     sources: createSources(deps, manifest)
   }
