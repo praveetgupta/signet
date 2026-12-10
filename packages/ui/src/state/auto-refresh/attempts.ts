@@ -18,6 +18,11 @@ export const canAutoRefreshAttempt = (
   attempt === undefined ||
   (attempt.count < AUTO_REFRESH_MAX_ATTEMPTS && now >= attempt.nextAt)
 
+/** Whether the try about to start is this expiry's last bounded try. */
+export const isFinalAutoRefreshAttempt = (
+  attempt: AutoRefreshAttempt | undefined
+): boolean => (attempt?.count ?? 0) + 1 >= AUTO_REFRESH_MAX_ATTEMPTS
+
 /** Count one try and put the next one behind the backoff for that try. */
 export const recordAutoRefreshAttempt = (
   attempt: AutoRefreshAttempt | undefined,

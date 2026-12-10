@@ -65,16 +65,18 @@ export const useAppActions = () => {
   })
   const isPlanning = useIsMutating({ mutationKey: REFRESH_PLAN_KEY }) > 0
 
-  const revealForAutomaticSignIn = async (): Promise<boolean> => {
+  const revealForAutomaticRefresh = async (
+    reason: 'sign-in' | 'failure'
+  ): Promise<boolean> => {
     if (backgroundMode?.reveal === undefined) return true
     try {
       await backgroundMode.reveal()
       return true
     } catch (error) {
-      logger.warn(
-        'automatic refresh needs sign-in, but the window could not be shown; trying later',
-        { error }
-      )
+      logger.warn('automatic refresh could not show the window; trying later', {
+        error,
+        reason
+      })
       return false
     }
   }
@@ -86,6 +88,8 @@ export const useAppActions = () => {
       readonly onAttempt?: () => void
       /** Automatic refresh: Apple's non-interactive check must answer, and any later question reveals the window. */
       readonly automatic?: boolean
+      /** This is the last bounded try: a failure must be shown rather than left unseen. */
+      readonly finalAttempt?: boolean
     } = {}
   ): Promise<boolean> => {
     const candidates = views.filter((view) => view.refresh)
@@ -102,7 +106,7 @@ export const useAppActions = () => {
       teamId: first.app.teamId
     }
     // Manual refresh may go on without Apple's answer (the run then shows what's wrong). So may an automatic
-    // refresh when the check says a password or second-factor code is needed, once the window is shown. Any other
+    // refresh when sign-in is needed, once the window is shown, or when this is its final bounded try. Any other
     // failed non-interactive check is postponed, since the run could otherwise stall behind the tray first.
     let signInNeeded = false
     const decisions = await plan
@@ -117,18 +121,26 @@ export const useAppActions = () => {
         }
         if (options.automatic)
           logger.warn(
-            "automatic refresh could not check Apple's certificate state; trying later",
+            options.finalAttempt === true
+              ? "automatic refresh could not check Apple's certificate state on its final try"
+              : "automatic refresh could not check Apple's certificate state; trying later",
             { error }
           )
         return undefined
       })
     if (decisions === undefined && options.automatic) {
-      if (!signInNeeded) return false
+      if (!signInNeeded && options.finalAttempt !== true) return false
       // Sign-in comes after any downloads in the run, so do not wait for its question before making the run visible.
-      logger.info('automatic refresh needs sign-in; showing Signet', {
-        account: account.id
-      })
-      if (!(await revealForAutomaticSignIn())) return false
+      logger.info(
+        signInNeeded
+          ? 'automatic refresh needs sign-in; showing Signet'
+          : 'automatic refresh reached its final retry without an answer; showing Signet',
+        { account: account.id }
+      )
+      if (
+        !(await revealForAutomaticRefresh(signInNeeded ? 'sign-in' : 'failure'))
+      )
+        return false
     }
     const { reinstall, profiles } = refreshBatch(candidates, decisions)
 

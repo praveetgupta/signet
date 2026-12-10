@@ -5,6 +5,8 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { ErrorCode, SignetError } from '@signet/kernel'
+import { StepLabel } from '@signet/rpc'
 import { t } from '@ui/__tests__/test-i18n.ts'
 import {
   renderApp,
@@ -12,6 +14,7 @@ import {
 } from '@ui/__tests__/test-services.tsx'
 import { createFakeEngine } from '@ui/services/engine/fake/fake-engine.ts'
 import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
+import { startScriptedRun } from '@ui/services/engine/fake/scripted-run.ts'
 import { AutoRefreshKey } from '@ui/state/auto-refresh/constants.ts'
 
 vi.mock('@ui/state/auto-refresh/constants.ts', async (importOriginal) => {
@@ -389,6 +392,91 @@ describe('the Apps page', () => {
     await new Promise((resolve) => setTimeout(resolve, 0))
 
     expect(refreshRuns).not.toHaveBeenCalled()
+  })
+
+  it('makes the final failed certificate check visible instead of expiring silently', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-plan-offline',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    const reveal = vi.fn(async () => undefined)
+
+    await renderApp('/apps', {
+      engine,
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal
+      }
+    })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalled(), {
+      timeout: 3000
+    })
+    await waitFor(() => expect(reveal).toHaveBeenCalled())
+    const revealOrder = reveal.mock.invocationCallOrder[0]
+    const refreshOrder = refreshRuns.mock.invocationCallOrder[0]
+    if (revealOrder === undefined || refreshOrder === undefined)
+      throw new Error('reveal and refresh call order missing')
+    expect(revealOrder).toBeLessThan(refreshOrder)
+  })
+
+  it('reveals an automatic refresh that still fails on its final retry', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const failingRun = () =>
+      startScriptedRun({
+        pipelineId: 'refreshApps',
+        steps: [
+          {
+            stepId: 'install-0',
+            labelKey: StepLabel.install,
+            run: async () => {
+              throw new SignetError(ErrorCode.DeviceLocked)
+            }
+          }
+        ],
+        initial: {},
+        delayMs: 0
+      }) as unknown as ReturnType<typeof backing.refreshApps>
+    const refreshRuns = vi
+      .spyOn(backing, 'refreshApps')
+      .mockImplementation(failingRun)
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    const reveal = vi.fn(async () => undefined)
+
+    await renderApp('/apps', {
+      engine,
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal
+      }
+    })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+
+    await waitFor(() => expect(reveal).toHaveBeenCalled(), { timeout: 3000 })
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalledTimes(3))
+    expect(
+      screen.getByText(
+        t('apps.failed.title', { reason: t('errors.device.locked.title') })
+      )
+    ).toBeDefined()
   })
 
   it('still lets a manual refresh go on when the plan check does not answer', async () => {

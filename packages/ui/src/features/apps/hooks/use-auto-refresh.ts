@@ -10,6 +10,7 @@ import { isRunActive } from '@ui/state/active-run/run-view.ts'
 import {
   autoRefreshAttemptKey,
   canAutoRefreshAttempt,
+  isFinalAutoRefreshAttempt,
   nextAutoRefreshRetryAt,
   recordAutoRefreshAttempt
 } from '@ui/state/auto-refresh/attempts.ts'
@@ -26,7 +27,8 @@ const keyOf = (view: AppView, scope: string) =>
  * there and no install runs, the apps inside the refresh window are refreshed in one run. No polling: one timer
  * wakes it when the next app enters the window or a bounded retry becomes due, and new data (a device plugged
  * in, a run ended) wakes it too. An app is tried at most three times for one expiry (immediately, after six
- * hours, then after twelve), so a passing failure is not final but a persistent one does not loop.
+ * hours, then after twelve), so a passing failure is not final but a persistent one does not loop. The final
+ * failure is shown instead of staying behind the tray.
  */
 export const useAutoRefresh = () => {
   const { device, account, settings, managed, due } = useApps()
@@ -34,6 +36,7 @@ export const useAutoRefresh = () => {
   const { refresh } = useAppActions()
   const { backgroundMode, logger } = useUiServices()
   const tried = useRef(new Map<string, AutoRefreshAttempt>())
+  const automaticFinalAttempt = useRef(false)
   // Waking re-renders: the next due time is worked out again, and with it the next timer.
   const [, setWake] = useState(0)
   const isBusy = isRunActive(run?.view)
@@ -47,17 +50,22 @@ export const useAutoRefresh = () => {
 
   useEffect(() => {
     if (!canRun || fresh.length === 0) return
+    const finalAttempt = fresh.some((view) =>
+      isFinalAutoRefreshAttempt(tried.current.get(keyOf(view, scope)))
+    )
     void refresh(fresh, {
       automatic: true,
+      finalAttempt,
       onAttempt: () => {
         const startedAt = Date.now()
+        let final = false
         for (const view of fresh) {
           const key = keyOf(view, scope)
-          tried.current.set(
-            key,
-            recordAutoRefreshAttempt(tried.current.get(key), startedAt)
-          )
+          const attempt = tried.current.get(key)
+          final = final || isFinalAutoRefreshAttempt(attempt)
+          tried.current.set(key, recordAutoRefreshAttempt(attempt, startedAt))
         }
+        automaticFinalAttempt.current = final
       }
     })
   }, [canRun, fresh, refresh, scope])
@@ -75,6 +83,23 @@ export const useAutoRefresh = () => {
       })
     )
   }, [waitingForAnswer, backgroundMode, logger])
+
+  // The first failures can be passing network/device trouble and are retried quietly. When the bounded tries are
+  // spent, the existing failure and its recovery must not stay behind the tray while the app expires.
+  const automaticFailed =
+    run?.kind === 'apps' &&
+    run.automatic === true &&
+    run.view.status === 'failed'
+  useEffect(() => {
+    if (!automaticFailed || !automaticFinalAttempt.current) return
+    automaticFinalAttempt.current = false
+    logger.warn('automatic refresh failed on its final retry; showing Signet')
+    backgroundMode?.reveal?.().catch((error: unknown) =>
+      logger.warn('could not reveal Signet after automatic refresh failed', {
+        error
+      })
+    )
+  }, [automaticFailed, backgroundMode, logger])
 
   // Wake up when the next app enters the refresh window, or when a failed try may be made again.
   const next = managed

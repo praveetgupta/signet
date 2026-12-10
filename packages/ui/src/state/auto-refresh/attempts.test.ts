@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import {
   autoRefreshAttemptKey,
   canAutoRefreshAttempt,
+  isFinalAutoRefreshAttempt,
   nextAutoRefreshRetryAt,
   recordAutoRefreshAttempt
 } from '@ui/state/auto-refresh/attempts.ts'
@@ -42,6 +43,16 @@ describe('automatic-refresh attempts', () => {
 
     expect(third.count).toBe(3)
     expect(canAutoRefreshAttempt(third, thirdAt + 365 * 24 * HOUR)).toBe(false)
+  })
+
+  it('names the third try the final one', () => {
+    expect(isFinalAutoRefreshAttempt(undefined)).toBe(false)
+
+    const first = recordAutoRefreshAttempt(undefined, NOW)
+    expect(isFinalAutoRefreshAttempt(first)).toBe(false)
+
+    const second = recordAutoRefreshAttempt(first, NOW + 6 * HOUR)
+    expect(isFinalAutoRefreshAttempt(second)).toBe(true)
   })
 
   it('only names a future retry time before the attempt budget is spent', () => {
