@@ -13,6 +13,8 @@ export type SignRequest = {
   readonly profiles: ReadonlyMap<string, Uint8Array>
   readonly appGroups: ReadonlyMap<string, string>
   readonly deviceUdid: string
+  /** Remove optional app extensions before signing. */
+  readonly stripExtensions?: boolean
   readonly additions?: BundleAdditions
   /** Deflate level of the signed IPA, 0–9 (default 0: stored, fastest to write). */
   readonly compressionLevel?: number

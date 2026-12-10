@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Pas aan",
       "title": "Pas {name} aan",
-      "body": "Laat een veld leeg om de veilige standaard van Signet te gebruiken. Uw keuzes worden in de app geschreven wanneer deze wordt ondertekend.",
+      "body": "Gebruik de veilige standaardinstellingen van Signet, tenzij u deze geavanceerde opties nodig heeft. Uw keuzes worden in de app geschreven wanneer deze wordt ondertekend.",
       "nameLabel": "App-naam",
       "nameHint": "Weergegeven op het startscherm.",
       "bundleLabel": "Bundel-ID",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Een andere app in deze lijst gebruikt deze ID al.",
       "reset": "Opnieuw instellen",
       "save": "Opties opslaan",
-      "customized": "Aangepast"
+      "customized": "Aangepast",
+      "stripLabel": "Verwijder app-extensies",
+      "stripHint": "Gebruikt minder app-ID's. Optionele extensies zoals widgets, deelacties en notificatiehandlers zijn niet geïnstalleerd. Bekijk apps worden bewaard.",
+      "stripped": "Extensies verwijderd"
     }
   },
   "repair": {

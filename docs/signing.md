@@ -88,7 +88,7 @@ const { ipa, summary } = await signIpa(
       certificate,
       profiles, // Map<new bundle ID, raw provisioning profile>
       deviceUdid,
-      pruneUnprovisioned: true // drop extensions the account could not provision
+      stripExtensions: true // optional: remove optional .appex plug-ins first
     },
     onProgress: (event) => console.log(event.stage),
     signal // AbortSignal

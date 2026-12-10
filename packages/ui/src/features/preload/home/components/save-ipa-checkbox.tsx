@@ -20,12 +20,12 @@ export const SaveIpaCheckbox = ({
       isSelected={isSelected}
       onChange={onChange}
       aria-label={t('preload.row.saveInsteadOne', { name })}
-      className="flex flex-row items-center gap-2"
+      className="w-fit"
     >
-      <Checkbox.Control className="shrink-0">
-        <Checkbox.Indicator />
-      </Checkbox.Control>
       <Checkbox.Content>
+        <Checkbox.Control>
+          <Checkbox.Indicator />
+        </Checkbox.Control>
         <Label className="text-muted text-xs">
           {t('preload.row.saveInstead')}
         </Label>

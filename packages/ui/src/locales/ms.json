@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Sesuaikan",
       "title": "Sesuaikan {name}",
-      "body": "Biarkan medan kosong untuk menggunakan lalai selamat Signet. Pilihan anda ditulis ke dalam apl apabila ia ditandatangani.",
+      "body": "Gunakan lalai selamat Signet melainkan anda memerlukan pilihan lanjutan ini. Pilihan anda ditulis ke dalam apl apabila ia ditandatangani.",
       "nameLabel": "Nama apl",
       "nameHint": "Ditunjukkan pada Skrin Utama.",
       "bundleLabel": "Pengecam himpunan",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Apl lain dalam senarai ini sudah menggunakan pengecam ini.",
       "reset": "Tetapkan semula",
       "save": "Simpan pilihan",
-      "customized": "Disesuaikan"
+      "customized": "Disesuaikan",
+      "stripLabel": "Alih keluar sambungan apl",
+      "stripHint": "Menggunakan lebih sedikit ID Apl. Sambungan pilihan seperti widget, tindakan kongsi dan pengendali pemberitahuan tidak dipasang. Apl jam tangan disimpan.",
+      "stripped": "Sambungan dialih keluar"
     }
   },
   "repair": {

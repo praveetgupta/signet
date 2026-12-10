@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Personalizați",
       "title": "Personalizați {name}",
-      "body": "Lăsați un câmp gol pentru a utiliza valoarea implicită sigură a Signet. Opțiunile tale sunt scrise în aplicație atunci când este semnată.",
+      "body": "Utilizați valorile implicite sigure ale Signet, cu excepția cazului în care aveți nevoie de aceste opțiuni avansate. Opțiunile tale sunt scrise în aplicație atunci când este semnată.",
       "nameLabel": "Numele aplicației",
       "nameHint": "Afișat pe ecranul de pornire.",
       "bundleLabel": "Identificatorul pachetului",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "O altă aplicație din această listă folosește deja acest identificator.",
       "reset": "Resetați",
       "save": "Opțiuni de salvare",
-      "customized": "Personalizat"
+      "customized": "Personalizat",
+      "stripLabel": "Eliminați extensiile de aplicație",
+      "stripHint": "Utilizează mai puține ID-uri de aplicație. Extensiile opționale, cum ar fi widget-urile, acțiunile de partajare și gestionarea notificărilor nu sunt instalate. Aplicațiile pentru ceasuri sunt păstrate.",
+      "stripped": "Extensiile au fost eliminate"
     }
   },
   "repair": {

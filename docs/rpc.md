@@ -113,7 +113,7 @@ A `FileSource` cannot cross the channel, so the UI names an IPA instead:
 | `{ kind: "catalog", appId, channel? }` | Nobody: the flows download and verify catalog apps themselves |
 | `{ kind: "installed", bundleId }` | The Engine (`installedSource`): the app's kept IPA and record, for Refresh |
 
-A file, URL or catalog source may carry `customize: { displayName?, bundleId? }`. `bundleId` is the complete replacement main bundle identifier, not a suffix; empty fields mean Signet's default `<original>.<TEAMID>` identity. The rpc schema validates its shape, and the installer validates it again before planning App IDs.
+A file, URL or catalog source may carry `customize: { displayName?, bundleId?, stripExtensions? }`. `bundleId` is the complete replacement main bundle identifier, not a suffix; empty fields mean Signet's default `<original>.<TEAMID>` identity. `stripExtensions` removes optional `.appex` plug-ins before signing so they need no App IDs; Watch apps and their required extensions are kept. The rpc schema validates its shape, and the installer validates it again before planning App IDs.
 
 The UI never sees the file system. To pick IPAs it sends `choose-ipas` and gets back `[{ path, name, size }]` from the host's own file dialog (`createRpcServer({ chooseIpas })`; the desktop app opens it in the main process, bound to the window); without a dialog, or when the user cancels, the answer is empty. A file dropped on the window gets its path from the preload's one function (see [User Interface](ui.md)).
 

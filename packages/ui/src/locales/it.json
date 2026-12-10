@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Personalizza",
       "title": "Personalizza {name}",
-      "body": "Lascia un campo vuoto per utilizzare l'impostazione sicura predefinita di Signet. Le tue scelte vengono scritte nell'app quando viene firmata.",
+      "body": "Utilizza le impostazioni predefinite sicure di Signet a meno che tu non abbia bisogno di queste opzioni avanzate. Le tue scelte vengono scritte nell'app quando viene firmata.",
       "nameLabel": "Nome dell'app",
       "nameHint": "Visualizzato nella schermata principale.",
       "bundleLabel": "Identificatore del pacchetto",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Un'altra app in questo elenco utilizza già questo identificatore.",
       "reset": "Reset",
       "save": "Salva opzioni",
-      "customized": "Personalizzato"
+      "customized": "Personalizzato",
+      "stripLabel": "Rimuovi le estensioni dell'app",
+      "stripHint": "Utilizza meno ID app. Le estensioni opzionali come widget, azioni di condivisione e gestori di notifiche non sono installate. Le app dell'orologio vengono mantenute.",
+      "stripped": "Estensioni rimosse"
     }
   },
   "repair": {

@@ -9,8 +9,15 @@ describe('customization', () => {
   it('trims choices and treats empty fields as the default', () => {
     expect(normalizeCustomization(' ', '')).toBeUndefined()
     expect(
-      normalizeCustomization('  Custom App  ', ' dev.signet.custom ')
-    ).toEqual({ displayName: 'Custom App', bundleId: 'dev.signet.custom' })
+      normalizeCustomization('  Custom App  ', ' dev.signet.custom ', true)
+    ).toEqual({
+      displayName: 'Custom App',
+      bundleId: 'dev.signet.custom',
+      stripExtensions: true
+    })
+    expect(normalizeCustomization('', '', true)).toEqual({
+      stripExtensions: true
+    })
   })
 
   it('validates names and complete bundle identifiers like the rpc boundary', () => {

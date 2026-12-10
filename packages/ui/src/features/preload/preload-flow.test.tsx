@@ -208,6 +208,75 @@ describe('the Preload page', () => {
     ).toBeDefined()
   }, 20_000)
 
+  it('removes optional extensions from the plan and keeps that choice while editing', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Reynard')
+    const original = await row('Reynard')
+    expect(original.textContent).toContain(
+      t('preload.row.appIds', { count: 3, extensions: 2 })
+    )
+
+    await user.click(
+      within(original).getByRole('button', {
+        name: t('preload.customize.title', { name: 'Reynard' })
+      })
+    )
+    let dialog = await screen.findByRole('dialog')
+    await user.click(
+      within(dialog).getByRole('checkbox', {
+        name: t('preload.customize.stripLabel')
+      })
+    )
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+
+    const stripped = await row('Reynard')
+    await waitFor(() => {
+      expect(stripped.textContent).toContain(t('preload.customize.stripped'))
+      expect(stripped.textContent).toContain(
+        t('preload.row.appIds', { count: 1, extensions: 0 })
+      )
+    })
+
+    await user.click(
+      within(stripped).getByRole('button', {
+        name: t('preload.customize.title', { name: 'Reynard' })
+      })
+    )
+    dialog = await screen.findByRole('dialog')
+    expect(
+      (
+        within(dialog).getByRole('checkbox', {
+          name: t('preload.customize.stripLabel')
+        }) as HTMLInputElement
+      ).checked
+    ).toBe(true)
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.reset')
+      })
+    )
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+
+    const restored = await row('Reynard')
+    await waitFor(() => {
+      expect(restored.textContent).not.toContain(
+        t('preload.customize.stripped')
+      )
+      expect(restored.textContent).toContain(
+        t('preload.row.appIds', { count: 3, extensions: 2 })
+      )
+    })
+  }, 20_000)
+
   it('refuses a bundle identifier another app in the list already uses', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

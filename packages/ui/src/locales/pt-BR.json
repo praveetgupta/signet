@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Personalizar",
       "title": "Personalizar {name}",
-      "body": "Deixe um campo vazio para usar o padrão seguro do Signet. Suas escolhas são gravadas no aplicativo quando ele é assinado.",
+      "body": "Use os padrões de segurança do Signet, a menos que precise dessas opções avançadas. Suas escolhas são gravadas no aplicativo quando ele é assinado.",
       "nameLabel": "Nome do aplicativo",
       "nameHint": "Exibido na tela inicial.",
       "bundleLabel": "Identificador do pacote",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Outro aplicativo desta lista já usa esse identificador.",
       "reset": "Reiniciar",
       "save": "Salvar opções",
-      "customized": "Personalizado"
+      "customized": "Personalizado",
+      "stripLabel": "Remover extensões de aplicativo",
+      "stripHint": "Usa menos IDs de aplicativos. Extensões opcionais como widgets, ações de compartilhamento e manipuladores de notificação não são instaladas. Os aplicativos de relógio são mantidos.",
+      "stripped": "Extensões removidas"
     }
   },
   "repair": {

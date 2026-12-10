@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Anpassen",
       "title": "Passen Sie {name} an",
-      "body": "Lassen Sie ein Feld leer, um die sichere Standardeinstellung von Signet zu verwenden. Ihre Auswahl wird beim Signieren in die App geschrieben.",
+      "body": "Verwenden Sie die sicheren Standardeinstellungen von Signet, es sei denn, Sie benötigen diese erweiterten Optionen. Ihre Auswahl wird beim Signieren in die App geschrieben.",
       "nameLabel": "App-Name",
       "nameHint": "Wird auf dem Startbildschirm angezeigt.",
       "bundleLabel": "Bundle-ID",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Eine andere App in dieser Liste verwendet diese Kennung bereits.",
       "reset": "Zurücksetzen",
       "save": "Optionen speichern",
-      "customized": "Maßgeschneidert"
+      "customized": "Maßgeschneidert",
+      "stripLabel": "App-Erweiterungen entfernen",
+      "stripHint": "Verwendet weniger App-IDs. Optionale Erweiterungen wie Widgets, Freigabeaktionen und Benachrichtigungshandler werden nicht installiert. Watch-Apps bleiben erhalten.",
+      "stripped": "Erweiterungen entfernt"
     }
   },
   "repair": {

@@ -13,7 +13,7 @@ const replaces = textSchema.optional()
 /** Refresh: the installed version, which a refresh never changes. */
 const version = textSchema.max(128).optional()
 
-/** Advanced install identity: a Home Screen name and the complete replacement main bundle identifier. */
+/** Advanced install choices: identity, and whether optional extensions are removed before signing. */
 const customizeSchema = z.object({
   displayName: z
     .string()
@@ -30,7 +30,8 @@ const customizeSchema = z.object({
     .regex(
       /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/
     )
-    .optional()
+    .optional(),
+  stripExtensions: z.boolean().optional()
 })
 
 const fileIpaSchema = z.object({

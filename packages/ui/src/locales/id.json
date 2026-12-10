@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Sesuaikan",
       "title": "Sesuaikan {name}",
-      "body": "Biarkan kolom kosong untuk menggunakan default aman Signet. Pilihan Anda ditulis ke dalam aplikasi saat ditandatangani.",
+      "body": "Gunakan default aman Signet kecuali Anda memerlukan opsi lanjutan ini. Pilihan Anda ditulis ke dalam aplikasi saat ditandatangani.",
       "nameLabel": "Nama aplikasi",
       "nameHint": "Ditampilkan di Layar Beranda.",
       "bundleLabel": "Pengidentifikasi bundel",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Aplikasi lain dalam daftar ini sudah menggunakan pengenal ini.",
       "reset": "Mengatur ulang",
       "save": "Simpan opsi",
-      "customized": "Disesuaikan"
+      "customized": "Disesuaikan",
+      "stripLabel": "Hapus ekstensi aplikasi",
+      "stripHint": "Menggunakan lebih sedikit ID Aplikasi. Ekstensi opsional seperti widget, tindakan berbagi, dan pengendali notifikasi tidak dipasang. Aplikasi jam tangan disimpan.",
+      "stripped": "Ekstensi dihapus"
     }
   },
   "repair": {

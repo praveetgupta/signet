@@ -152,6 +152,44 @@ describe('reconcileForSideload with Extensions/ and Watch/', () => {
     })
   })
 
+  it('strips only optional phone-app extensions, keeping the watch app and its required extension', async () => {
+    const tree = nestedTree()
+    setFile(tree, 'PlugIns/Broken.appex/Readme.txt', new Uint8Array())
+    setFile(
+      tree,
+      'PlugIns/Broken.appex/Info.plist',
+      new TextEncoder().encode('not a plist')
+    )
+    const withoutPhoneExtensions = await options(
+      [],
+      [NEW, `${NEW}.watchkitapp`, `${NEW}.watchkitapp.ext`]
+    )
+    const result = reconcileForSideload(
+      tree,
+      { ...withoutPhoneExtensions, stripExtensions: true },
+      silentLogger
+    )
+
+    expect(result.stripped).toEqual([
+      'Extensions/Kit.appex',
+      'PlugIns/Broken.appex',
+      'PlugIns/Ext.appex'
+    ])
+    expect(result.pruned).toEqual([])
+    expect([...result.provisioning.keys()].sort()).toEqual(
+      ['', WATCH, WATCH_EXT].sort()
+    )
+    expect([...tree.keys()].some((path) => path.startsWith('PlugIns/'))).toBe(
+      false
+    )
+    expect(
+      [...tree.keys()].some((path) => path.startsWith('Extensions/'))
+    ).toBe(false)
+    expect(infoAt(tree, WATCH_EXT).CFBundleIdentifier).toBe(
+      `${NEW}.watchkitapp.ext`
+    )
+  })
+
   it('prunes a whole watch app, including its extension, when it has no profile', async () => {
     const tree = nestedTree()
     const onlyPhone = await options([], [NEW, `${NEW}.ext`, `${NEW}.kit`])

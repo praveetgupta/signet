@@ -1,4 +1,4 @@
-// Advanced per-app identity choices: a Home Screen name and a complete replacement main bundle identifier.
+// Advanced per-app choices: a Home Screen name, a complete replacement main bundle identifier, and whether optional extensions are removed.
 // They are validated here as well as at the rpc boundary because Engine callers are not always the UI.
 import type {
   AppSource,
@@ -7,6 +7,7 @@ import type {
 import { compact, ErrorCode, SignetError } from '@signet/kernel'
 import {
   type IpaInspection,
+  isOptionalExtension,
   planSideloadIdentity,
   type SideloadIdentityPlan
 } from '@signet/signer'
@@ -44,9 +45,12 @@ export const normalizeInstallCustomization = (
   )
     throw invalid('bundle identifier')
 
-  const cleaned = compact({ displayName, bundleId })
+  const stripExtensions = input.stripExtensions === true ? true : undefined
+  const cleaned = compact({ displayName, bundleId, stripExtensions })
 
-  return cleaned.displayName || cleaned.bundleId ? cleaned : undefined
+  return cleaned.displayName || cleaned.bundleId || cleaned.stripExtensions
+    ? cleaned
+    : undefined
 }
 
 /** The choices attached to this source; a kept app carries them in its installed record. */
@@ -63,7 +67,15 @@ export const identityFor = (
   customize: InstallCustomization | undefined
 ): SideloadIdentityPlan => {
   const cleaned = normalizeInstallCustomization(customize)
-  const identity = planSideloadIdentity(inspection, teamId, cleaned?.bundleId)
+  const effective = cleaned?.stripExtensions
+    ? {
+        ...inspection,
+        nested: inspection.nested.filter(
+          (bundle) => !isOptionalExtension(bundle)
+        )
+      }
+    : inspection
+  const identity = planSideloadIdentity(effective, teamId, cleaned?.bundleId)
   if (!cleaned?.displayName) return identity
   const [main, ...nested] = identity.bundles
   if (!main) return identity

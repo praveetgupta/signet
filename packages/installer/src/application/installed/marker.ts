@@ -86,6 +86,9 @@ export const markerFor = (
       : []),
     ...(options.customize?.displayName
       ? [['DisplayName', options.customize.displayName] as const]
+      : []),
+    ...(options.customize?.stripExtensions
+      ? [['StripExtensions', true] as const]
       : [])
   ])
 
@@ -160,12 +163,16 @@ export const readMarker = (
   const customize: {
     bundleId?: string
     displayName?: string
+    stripExtensions?: boolean
   } = {}
   if (markedBundleId !== defaultBundleId) customize.bundleId = markedBundleId
   const displayName = text(marker, 'DisplayName')
   if (displayName) customize.displayName = displayName
+  if (marker.StripExtensions === true) customize.stripExtensions = true
   const withCustomization =
-    customize.bundleId || customize.displayName ? { customize } : {}
+    customize.bundleId || customize.displayName || customize.stripExtensions
+      ? { customize }
+      : {}
 
   return {
     originalBundleId,

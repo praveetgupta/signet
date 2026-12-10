@@ -39,6 +39,12 @@
     --success-soft-foreground: color-mix(in oklab, var(--success) 65%, var(--foreground) 70%);
   }
 
+  /* A checkbox is a control, not just text: its unchecked box must remain visible on white sheets. */
+  .checkbox {
+    --border-width-field: 1px;
+    --field-border: var(--muted);
+  }
+
   /* Keep the whole navigation within reach at the supported minimum height; the full attribution remains in
      Settings → About and returns here when the window has room. */
   @media (max-height: 700px) {

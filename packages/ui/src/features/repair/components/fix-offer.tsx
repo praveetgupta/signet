@@ -26,12 +26,12 @@ export const FixOffer = ({
       isSelected={isPicked}
       onChange={onPickedChange}
       isDisabled={isDisabled}
-      className="flex w-full flex-row items-start justify-start gap-3 text-start"
+      className="w-full"
     >
-      <Checkbox.Control className="mt-0.5 shrink-0">
-        <Checkbox.Indicator />
-      </Checkbox.Control>
-      <Checkbox.Content className="flex min-w-0 flex-1 flex-col items-start gap-0.5 text-start">
+      <Checkbox.Content>
+        <Checkbox.Control>
+          <Checkbox.Indicator />
+        </Checkbox.Control>
         <Label className="text-sm">{t(fixKeys[fix].offer)}</Label>
       </Checkbox.Content>
     </Checkbox>

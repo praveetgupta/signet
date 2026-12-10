@@ -31,6 +31,7 @@ import type {
   IdentityRewrite
 } from '@signer/domain/bundle/types.ts'
 import { resolveLimits } from '@signer/domain/config.ts'
+import { isOptionalExtensionPath } from '@signer/domain/sideload/extensions.ts'
 import {
   describeProfile,
   type ProvisioningProfile,
@@ -45,6 +46,24 @@ import {
   SignetError,
   serializeXmlPlist
 } from '@signet/kernel'
+
+/** Every outermost optional `.appex` directory in the tree, whether or not its bundle is well formed. */
+const optionalExtensionDirectories = (tree: BundleTree): string[] => {
+  const directories = new Set<string>()
+  for (const path of tree.keys()) {
+    const parts = path.split('/')
+    for (let end = 1; end < parts.length; end++) {
+      const directory = parts.slice(0, end).join('/')
+      if (isOptionalExtensionPath(directory)) directories.add(directory)
+    }
+  }
+
+  const all = [...directories].sort()
+
+  return all.filter(
+    (path) => !all.some((parent) => parent !== path && isWithin(path, parent))
+  )
+}
 
 const fail = (
   code: ErrorCode,
@@ -184,6 +203,14 @@ export const reconcileForSideload = (
 ): ReconcileResult => {
   const limits = resolveLimits(options.limits)
   const context: ReconcileContext = { options, limits, logger }
+  const stripped: string[] = []
+  if (options.stripExtensions) {
+    for (const path of optionalExtensionDirectories(tree)) {
+      removePath(tree, path)
+      stripped.push(path)
+      logger.info('removed optional app extension before signing', { path })
+    }
+  }
   const bundles = discoverBundles(tree, limits)
   const main = bundles.at(-1) as CodeBundle
   const rewrite: IdentityRewrite = {
@@ -228,5 +255,5 @@ export const reconcileForSideload = (
     })
   }
 
-  return { provisioning, bundleIds, pruned }
+  return { provisioning, bundleIds, pruned, stripped }
 }

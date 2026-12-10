@@ -31,6 +31,7 @@ const exactCustomization = (
     | {
         readonly displayName?: string | undefined
         readonly bundleId?: string | undefined
+        readonly stripExtensions?: boolean | undefined
       }
     | undefined
 ): InstallCustomization | undefined => {
@@ -38,11 +39,15 @@ const exactCustomization = (
   const cleaned: {
     displayName?: string
     bundleId?: string
+    stripExtensions?: boolean
   } = {}
   if (customize.displayName) cleaned.displayName = customize.displayName
   if (customize.bundleId) cleaned.bundleId = customize.bundleId
+  if (customize.stripExtensions) cleaned.stripExtensions = true
 
-  return cleaned.displayName || cleaned.bundleId ? cleaned : undefined
+  return cleaned.displayName || cleaned.bundleId || cleaned.stripExtensions
+    ? cleaned
+    : undefined
 }
 
 export const toAppSource = async (

@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Mukauta",
       "title": "Mukauta {name}",
-      "body": "Jätä kenttä tyhjäksi käyttääksesi Signetin turvallista oletusarvoa. Valintasi kirjoitetaan sovellukseen, kun se on allekirjoitettu.",
+      "body": "Käytä Signetin turvallisia oletusasetuksia, ellet tarvitse näitä lisäasetuksia. Valintasi kirjoitetaan sovellukseen, kun se on allekirjoitettu.",
       "nameLabel": "Sovelluksen nimi",
       "nameHint": "Näkyy aloitusnäytössä.",
       "bundleLabel": "Paketin tunniste",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Toinen tämän luettelon sovellus käyttää jo tätä tunnistetta.",
       "reset": "Nollaa",
       "save": "Tallenna valinnat",
-      "customized": "Mukautettu"
+      "customized": "Mukautettu",
+      "stripLabel": "Poista sovelluslaajennukset",
+      "stripHint": "Käyttää vähemmän sovellustunnuksia. Valinnaisia ​​laajennuksia, kuten widgetejä, jakotoimintoja ja ilmoituskäsittelijöitä, ei ole asennettu. Kellosovellukset säilytetään.",
+      "stripped": "Laajennukset poistettu"
     }
   },
   "repair": {

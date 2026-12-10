@@ -69,7 +69,8 @@ describe('installApps', () => {
     const h = createHarness()
     const customize = {
       displayName: 'Custom App',
-      bundleId: 'dev.signet.custom'
+      bundleId: 'dev.signet.custom',
+      stripExtensions: true
     }
     const result = await h.engine.installApps(
       install([{ ...file('custom.ipa'), customize }]),
@@ -78,6 +79,7 @@ describe('installApps', () => {
 
     expect(result.status).toBe('completed')
     expect(h.signer.calls.signed[0]?.newMainBundleId).toBe(customize.bundleId)
+    expect(h.signer.calls.signed[0]?.stripExtensions).toBe(true)
     expect(h.apple.calls.provisioned[0]?.bundles[0]).toEqual({
       identifier: customize.bundleId,
       name: customize.displayName
@@ -113,6 +115,59 @@ describe('installApps', () => {
     expect(h.signer.calls.signed.at(-1)?.newMainBundleId).toBe(
       customize.bundleId
     )
+    expect(h.signer.calls.signed.at(-1)?.stripExtensions).toBe(true)
+  })
+
+  it('does not provision optional extensions when they are stripped', async () => {
+    const withExtension = async (h: ReturnType<typeof createHarness>) => {
+      const inspect = h.signer.signer.inspect.bind(h.signer.signer)
+      h.signer.signer.inspect = async (ipa, signal) => {
+        const inspection = await inspect(ipa, signal)
+
+        return {
+          ...inspection,
+          nested: [
+            {
+              path: 'PlugIns/Share.appex',
+              kind: 'appex' as const,
+              identifier: `${inspection.app.identifier}.share`,
+              name: 'Share'
+            }
+          ]
+        }
+      }
+    }
+    const plain = createHarness()
+    await withExtension(plain)
+    const kept = await plain.engine.installApps(install([file('one.ipa')]), {
+      onPrompt: scripted()
+    }).result
+    expect(kept.status).toBe('completed')
+    expect(plain.apple.calls.provisioned[0]?.bundles).toHaveLength(2)
+    expect(plain.signer.calls.signed[0]?.stripExtensions).toBeUndefined()
+
+    const stripped = createHarness({
+      signerIds: { 'one.ipa': 'com.example.one' }
+    })
+    await withExtension(stripped)
+    const result = await stripped.engine.installApps(
+      install([
+        {
+          ...file('one.ipa'),
+          customize: { stripExtensions: true }
+        }
+      ]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(stripped.apple.calls.provisioned[0]?.bundles).toEqual([
+      {
+        identifier: `com.example.one.${FREE_TEAM.id}`,
+        name: 'App'
+      }
+    ])
+    expect(stripped.signer.calls.signed[0]?.stripExtensions).toBe(true)
   })
 
   it('refuses duplicate final bundle identities before any App ID is provisioned', async () => {

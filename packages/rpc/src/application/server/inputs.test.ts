@@ -33,7 +33,8 @@ describe('toAppSource', () => {
         url: 'https://example.com/apps/App.ipa',
         customize: {
           displayName: 'Custom App',
-          bundleId: 'dev.signet.custom'
+          bundleId: 'dev.signet.custom',
+          stripExtensions: true
         }
       },
       {
@@ -48,7 +49,8 @@ describe('toAppSource', () => {
       kind: 'file',
       customize: {
         displayName: 'Custom App',
-        bundleId: 'dev.signet.custom'
+        bundleId: 'dev.signet.custom',
+        stripExtensions: true
       }
     })
   })

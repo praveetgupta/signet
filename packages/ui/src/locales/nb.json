@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Tilpass",
       "title": "Tilpass {name}",
-      "body": "La et felt stå tomt for å bruke Signets sikre standard. Valgene dine skrives inn i appen når den er signert.",
+      "body": "Bruk Signets sikre standarder med mindre du trenger disse avanserte alternativene. Valgene dine skrives inn i appen når den er signert.",
       "nameLabel": "Appnavn",
       "nameHint": "Vises på startskjermen.",
       "bundleLabel": "Buntidentifikator",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "En annen app på denne listen bruker allerede denne identifikatoren.",
       "reset": "Tilbakestill",
       "save": "Lagre alternativer",
-      "customized": "Tilpasset"
+      "customized": "Tilpasset",
+      "stripLabel": "Fjern apputvidelser",
+      "stripHint": "Bruker færre app-ID-er. Valgfrie utvidelser som widgets, delingshandlinger og varslingsbehandlere er ikke installert. Klokkeapper beholdes.",
+      "stripped": "Forlengelser fjernet"
     }
   },
   "repair": {

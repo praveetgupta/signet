@@ -111,12 +111,14 @@ export type PromptAnswer<K extends PromptKind> = Prompts[K]['answer']
 // The state install flows share. It holds data only: open devices and Apple sessions live in the run's
 // FlowRuntime, and private keys stay in the SecretStore, so a checkpoint never carries a secret.
 
-/** Advanced per-app identity changes chosen before signing. Empty means Signet's safe default. */
+/** Advanced per-app changes chosen before signing. Empty means Signet's safe default. */
 export type InstallCustomization = {
   /** The name shown on the device's Home Screen. */
   readonly displayName?: string
   /** The complete replacement main bundle identifier (not a suffix). */
   readonly bundleId?: string
+  /** Remove optional app extensions before signing, conserving App IDs; Watch apps are kept. */
+  readonly stripExtensions?: boolean
 }
 
 /** Where an app comes from: a catalog app (checksum-verified download), a file, or an app installed before. */

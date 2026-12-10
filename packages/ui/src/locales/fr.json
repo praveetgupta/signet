@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Personnaliser",
       "title": "Personnaliser {name}",
-      "body": "Laissez un champ vide pour utiliser la valeur par défaut sécurisée de Signet. Vos choix sont écrits dans l'application lors de sa signature.",
+      "body": "Utilisez les valeurs par défaut sécurisées de Signet, sauf si vous avez besoin de ces options avancées. Vos choix sont écrits dans l'application lors de sa signature.",
       "nameLabel": "Nom de l'application",
       "nameHint": "Affiché sur l’écran d’accueil.",
       "bundleLabel": "Identifiant du lot",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Une autre application de cette liste utilise déjà cet identifiant.",
       "reset": "Réinitialiser",
       "save": "Enregistrer les options",
-      "customized": "Personnalisé"
+      "customized": "Personnalisé",
+      "stripLabel": "Supprimer les extensions d'application",
+      "stripHint": "Utilise moins d’identifiants d’application. Les extensions facultatives telles que les widgets, les actions de partage et les gestionnaires de notifications ne sont pas installées. Les applications de montre sont conservées.",
+      "stripped": "Extensions supprimées"
     }
   },
   "repair": {

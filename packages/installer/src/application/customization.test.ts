@@ -16,9 +16,17 @@ describe('install customization', () => {
     expect(
       normalizeInstallCustomization({
         displayName: '  Custom App  ',
-        bundleId: ' dev.signet.custom '
+        bundleId: ' dev.signet.custom ',
+        stripExtensions: true
       })
-    ).toEqual({ displayName: 'Custom App', bundleId: 'dev.signet.custom' })
+    ).toEqual({
+      displayName: 'Custom App',
+      bundleId: 'dev.signet.custom',
+      stripExtensions: true
+    })
+    expect(normalizeInstallCustomization({ stripExtensions: true })).toEqual({
+      stripExtensions: true
+    })
   })
 
   it('refuses unsafe or malformed custom identities', () => {
@@ -33,6 +41,42 @@ describe('install customization', () => {
       expect(() => normalizeInstallCustomization(customize)).toThrow(
         expect.objectContaining({ code: ErrorCode.InvalidBundle })
       )
+  })
+
+  it('plans no App IDs for optional extensions when they are stripped, but keeps Watch app pieces', () => {
+    const base = inspectionFor('com.example.app', 'Original')
+    const inspection = {
+      ...base,
+      nested: [
+        {
+          path: 'PlugIns/Share.appex',
+          kind: 'appex' as const,
+          identifier: 'com.example.app.share',
+          name: 'Share'
+        },
+        {
+          path: 'Watch/WatchApp.app',
+          kind: 'watch-app' as const,
+          identifier: 'com.example.app.watch',
+          name: 'Watch'
+        },
+        {
+          path: 'Watch/WatchApp.app/PlugIns/WatchExtension.appex',
+          kind: 'appex' as const,
+          identifier: 'com.example.app.watch.extension',
+          name: 'Watch Extension'
+        }
+      ]
+    }
+    const identity = identityFor(inspection, 'TEAMID', {
+      stripExtensions: true
+    })
+
+    expect(identity.bundles.map((bundle) => bundle.identifier)).toEqual([
+      'com.example.app.TEAMID',
+      'com.example.app.TEAMID.watch',
+      'com.example.app.TEAMID.watch.extension'
+    ])
   })
 
   it('uses the replacement ID for nested bundles and the display name for the main App ID', () => {

@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Přizpůsobit",
       "title": "Přizpůsobit {name}",
-      "body": "Chcete-li použít bezpečné výchozí nastavení Signet, ponechte pole prázdné. Vaše volby jsou zapsány do aplikace, když je podepsána.",
+      "body": "Pokud tyto pokročilé možnosti nepotřebujete, používejte bezpečné výchozí nastavení Signetu. Vaše volby jsou zapsány do aplikace, když je podepsána.",
       "nameLabel": "Název aplikace",
       "nameHint": "Zobrazeno na domovské obrazovce.",
       "bundleLabel": "Identifikátor svazku",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Tento identifikátor již používá jiná aplikace v tomto seznamu.",
       "reset": "Resetovat",
       "save": "Uložit možnosti",
-      "customized": "Přizpůsobené"
+      "customized": "Přizpůsobené",
+      "stripLabel": "Odstraňte rozšíření o aplikaci",
+      "stripHint": "Používá méně ID aplikací. Volitelná rozšíření, jako jsou widgety, akce sdílení a obslužné rutiny oznámení, nejsou nainstalována. Aplikace hodinek jsou zachovány.",
+      "stripped": "Rozšíření byla odstraněna"
     }
   },
   "repair": {

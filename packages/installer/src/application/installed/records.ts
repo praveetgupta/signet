@@ -31,7 +31,8 @@ const trustSchema = z.discriminatedUnion('kind', [
 
 const customizationSchema = z.object({
   displayName: z.string().optional(),
-  bundleId: z.string().optional()
+  bundleId: z.string().optional(),
+  stripExtensions: z.boolean().optional()
 })
 
 const recordSchema = z.object({

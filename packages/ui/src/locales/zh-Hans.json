@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "定制",
       "title": "自定义{name}",
-      "body": "将字段留空以使用 Signet 的安全默认值。您的选择会在签名后写入应用程序中。",
+      "body": "除非您需要这些高级选项，否则请使用 Signet 的安全默认设置。您的选择会在签名后写入应用程序中。",
       "nameLabel": "应用名称",
       "nameHint": "显示在主屏幕上。",
       "bundleLabel": "捆绑包标识符",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "此列表中的另一个应用程序已使用此标识符。",
       "reset": "重置",
       "save": "保存选项",
-      "customized": "定制"
+      "customized": "定制",
+      "stripLabel": "删除应用程序扩展",
+      "stripHint": "使用更少的应用程序 ID。未安装可选扩展，例如小部件、共享操作和通知处理程序。手表应用程序被保留。",
+      "stripped": "扩展已删除"
     }
   },
   "repair": {

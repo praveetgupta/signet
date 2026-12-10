@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Testreszabás",
       "title": "{name} testreszabása",
-      "body": "Hagyjon üresen egy mezőt a Signet biztonságos alapértelmezésének használatához. A választások az alkalmazásba íródnak az aláíráskor.",
+      "body": "Használja a Signet biztonságos alapértelmezett beállításait, hacsak nincs szüksége ezekre a speciális beállításokra. A választások az alkalmazásba íródnak az aláíráskor.",
       "nameLabel": "Alkalmazás neve",
       "nameHint": "Megjelenik a kezdőképernyőn.",
       "bundleLabel": "Csomagazonosító",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "A listában egy másik alkalmazás már használja ezt az azonosítót.",
       "reset": "Reset",
       "save": "Mentse el az opciókat",
-      "customized": "Testreszabott"
+      "customized": "Testreszabott",
+      "stripLabel": "Távolítsa el az alkalmazásbővítményeket",
+      "stripHint": "Kevesebb alkalmazásazonosítót használ. Az opcionális bővítmények, például a widgetek, a megosztási műveletek és az értesítéskezelők nincsenek telepítve. Az óraalkalmazások megmaradnak.",
+      "stripped": "A bővítmények eltávolítva"
     }
   },
   "repair": {

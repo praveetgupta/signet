@@ -150,6 +150,9 @@ export const signToScratch = async (
       profiles: required(job.profiles, 'profiles'),
       appGroups: identity.appGroups,
       deviceUdid: state.udid,
+      stripExtensions: normalizeInstallCustomization(
+        customizationOf(job.source)
+      )?.stripExtensions,
       // The app's custom name, SideStore's certificate (when it may have it), and Signet's mark.
       additions: withMarker(
         composeAdditions(

@@ -142,7 +142,8 @@ describe('installed apps', () => {
               teamId: FREE_TEAM.id,
               customize: {
                 bundleId: custom,
-                displayName: 'Custom App'
+                displayName: 'Custom App',
+                stripExtensions: true
               }
             }
           )
@@ -163,7 +164,11 @@ describe('installed apps', () => {
       teamId: FREE_TEAM.id,
       profileGone: true,
       marker: {
-        customize: { bundleId: custom, displayName: 'Custom App' }
+        customize: {
+          bundleId: custom,
+          displayName: 'Custom App',
+          stripExtensions: true
+        }
       }
     })
   })

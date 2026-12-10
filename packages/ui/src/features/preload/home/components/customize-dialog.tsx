@@ -1,5 +1,7 @@
 import {
   Button,
+  Checkbox,
+  Description,
   FieldError,
   Input,
   Label,
@@ -37,6 +39,9 @@ export const CustomizeDialog = ({
   const current = customizationOf(row.item.source)
   const [displayName, setDisplayName] = useState(current?.displayName ?? '')
   const [bundleId, setBundleId] = useState(current?.bundleId ?? '')
+  const [stripExtensions, setStripExtensions] = useState(
+    current?.stripExtensions === true
+  )
   const [nameProblem, setNameProblem] = useState(false)
   const [bundleProblem, setBundleProblem] = useState<
     'invalid' | 'duplicate' | undefined
@@ -59,6 +64,7 @@ export const CustomizeDialog = ({
   const onReset = () => {
     setDisplayName('')
     setBundleId('')
+    setStripExtensions(false)
     setNameProblem(false)
     setBundleProblem(undefined)
   }
@@ -76,7 +82,10 @@ export const CustomizeDialog = ({
       return
     }
 
-    onCustomize(row.item.id, normalizeCustomization(displayName, bundleId))
+    onCustomize(
+      row.item.id,
+      normalizeCustomization(displayName, bundleId, stripExtensions)
+    )
     onClose()
   }
 
@@ -143,6 +152,21 @@ export const CustomizeDialog = ({
                 <p className="-mt-2 break-all text-muted text-xs">
                   {t('preload.customize.bundleHint')}
                 </p>
+                <Checkbox
+                  isSelected={stripExtensions}
+                  onChange={setStripExtensions}
+                  className="w-full"
+                >
+                  <Checkbox.Content>
+                    <Checkbox.Control>
+                      <Checkbox.Indicator />
+                    </Checkbox.Control>
+                    <Label className="text-sm">
+                      {t('preload.customize.stripLabel')}
+                    </Label>
+                  </Checkbox.Content>
+                  <Description>{t('preload.customize.stripHint')}</Description>
+                </Checkbox>
                 <p className="flex gap-2 rounded-xl bg-warning-soft px-3 py-2 text-warning-soft-foreground text-xs">
                   <TriangleAlert
                     aria-hidden="true"

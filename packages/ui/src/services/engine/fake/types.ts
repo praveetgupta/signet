@@ -149,6 +149,7 @@ export type FakeAppSource =
       readonly customize?: {
         readonly displayName?: string | undefined
         readonly bundleId?: string | undefined
+        readonly stripExtensions?: boolean | undefined
       }
     }
   | {
@@ -157,6 +158,7 @@ export type FakeAppSource =
       readonly customize?: {
         readonly displayName?: string | undefined
         readonly bundleId?: string | undefined
+        readonly stripExtensions?: boolean | undefined
       }
     }
   | { readonly kind: 'installed'; readonly file: { readonly name: string } }

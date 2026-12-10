@@ -42,19 +42,24 @@ export const RowChips = ({ row }: RowChipsProps) => {
     )
   if (status !== 'ready' || !plan) return customized
   const appIds = plan.appIds.create.length + plan.appIds.reuse.length
+  const extensions = Math.max(0, plan.identity.bundles.length - 1)
+  const stripExtensions = customizationOf(item.source)?.stripExtensions === true
   const isPairingApp =
     item.source?.kind === 'catalog' && pairingCatalogApps.has(item.source.appId)
 
   return (
     <>
       {customized}
+      {stripExtensions ? (
+        <RowChip tone="accent">{t('preload.customize.stripped')}</RowChip>
+      ) : null}
       {item.source?.kind === 'url' && item.source.sha256 ? (
         <RowChip tone="accent">{t('preload.row.checksumVerified')}</RowChip>
       ) : null}
       <RowChip>
         {t('preload.row.appIds', {
           count: appIds,
-          extensions: plan.inspection.nested.length
+          extensions
         })}
       </RowChip>
       {item.save ? (

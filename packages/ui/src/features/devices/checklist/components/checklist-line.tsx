@@ -63,12 +63,12 @@ export const ChecklistLine = ({
         <Checkbox
           isSelected={isDone}
           onChange={onTickChange}
-          className="col-start-2 mt-1 flex w-fit flex-row items-center gap-2"
+          className="col-start-2 mt-1 w-fit"
         >
-          <Checkbox.Control className="shrink-0">
-            <Checkbox.Indicator />
-          </Checkbox.Control>
           <Checkbox.Content>
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
             <Label className="text-sm">{t('checklist.tick')}</Label>
           </Checkbox.Content>
         </Checkbox>

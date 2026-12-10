@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "客製化",
       "title": "自訂{name}",
-      "body": "將欄位留空以使用 Signet 的安全性預設值。您的選擇會在簽名後寫入應用程式中。",
+      "body": "除非您需要這些進階選項，否則請使用 Signet 的安全性預設設定。您的選擇會在簽名後寫入應用程式中。",
       "nameLabel": "應用程式名稱",
       "nameHint": "顯示在主螢幕上。",
       "bundleLabel": "捆綁包標識符",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "此清單中的另一個應用程式已使用此標識符。",
       "reset": "重置",
       "save": "儲存選項",
-      "customized": "客製化"
+      "customized": "客製化",
+      "stripLabel": "刪除應用程式擴充",
+      "stripHint": "使用更少的應用程式 ID。未安裝可選擴展，例如小部件、共用操作和通知處理程序。手錶應用程式被保留。",
+      "stripped": "擴充功能已刪除"
     }
   },
   "repair": {

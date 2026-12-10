@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Anpassa",
       "title": "Anpassa {name}",
-      "body": "Lämna ett fält tomt för att använda Signets säkra standard. Dina val skrivs in i appen när den är signerad.",
+      "body": "Använd Signets säkra standardinställningar om du inte behöver dessa avancerade alternativ. Dina val skrivs in i appen när den är signerad.",
       "nameLabel": "Appens namn",
       "nameHint": "Visas på startskärmen.",
       "bundleLabel": "Paketidentifierare",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "En annan app i den här listan använder redan denna identifierare.",
       "reset": "Återställa",
       "save": "Spara alternativ",
-      "customized": "Anpassad"
+      "customized": "Anpassad",
+      "stripLabel": "Ta bort apptillägg",
+      "stripHint": "Använder färre app-ID:n. Valfria tillägg som widgets, delningsåtgärder och meddelandehanterare är inte installerade. Klockappar behålls.",
+      "stripped": "Förlängningar borttagna"
     }
   },
   "repair": {

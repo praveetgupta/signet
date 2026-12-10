@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Özelleştirmek",
       "title": "{name}'ı özelleştir",
-      "body": "Signet'in güvenli varsayılanını kullanmak için bir alanı boş bırakın. Seçimleriniz imzalandığında uygulamaya yazılır.",
+      "body": "Bu gelişmiş seçeneklere ihtiyacınız olmadığı sürece Signet'in güvenli varsayılanlarını kullanın. Seçimleriniz imzalandığında uygulamaya yazılır.",
       "nameLabel": "Uygulama adı",
       "nameHint": "Ana Ekranda gösterilir.",
       "bundleLabel": "Paket tanımlayıcı",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Bu listedeki başka bir uygulama zaten bu tanımlayıcıyı kullanıyor.",
       "reset": "Sıfırla",
       "save": "Seçenekleri kaydet",
-      "customized": "Özelleştirilmiş"
+      "customized": "Özelleştirilmiş",
+      "stripLabel": "Uygulama uzantılarını kaldır",
+      "stripHint": "Daha az Uygulama Kimliği kullanır. Widget'lar, paylaşım eylemleri ve bildirim işleyicileri gibi isteğe bağlı uzantılar yüklü değildir. Saat uygulamaları tutulur.",
+      "stripped": "Uzantılar kaldırıldı"
     }
   },
   "repair": {

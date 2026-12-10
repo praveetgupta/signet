@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Dostosuj",
       "title": "Dostosuj {name}",
-      "body": "Aby skorzystać z bezpiecznych ustawień domyślnych Signet, pozostaw pole puste. Twoje wybory zostaną zapisane w aplikacji po jej podpisaniu.",
+      "body": "Użyj bezpiecznych ustawień domyślnych Signet, chyba że potrzebujesz tych zaawansowanych opcji. Twoje wybory zostaną zapisane w aplikacji po jej podpisaniu.",
       "nameLabel": "Nazwa aplikacji",
       "nameHint": "Wyświetlane na ekranie głównym.",
       "bundleLabel": "Identyfikator pakietu",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Inna aplikacja na tej liście używa już tego identyfikatora.",
       "reset": "Nastawić",
       "save": "Zapisz opcje",
-      "customized": "Dostosowane"
+      "customized": "Dostosowane",
+      "stripLabel": "Usuń rozszerzenia aplikacji",
+      "stripHint": "Używa mniejszej liczby identyfikatorów aplikacji. Opcjonalne rozszerzenia, takie jak widżety, akcje udostępniania i procedury obsługi powiadomień, nie są instalowane. Aplikacje zegarka zostaną zachowane.",
+      "stripped": "Usunięto rozszerzenia"
     }
   },
   "repair": {

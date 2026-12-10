@@ -83,17 +83,15 @@ export const SignInForm = ({
           isSelected={rememberPassword}
           onChange={setRememberPassword}
           isReadOnly={isBusy}
-          className="flex w-full flex-row items-start justify-start gap-3 text-start"
+          className="w-full"
         >
-          <Checkbox.Control className="mt-0.5 shrink-0">
-            <Checkbox.Indicator />
-          </Checkbox.Control>
-          <Checkbox.Content className="flex min-w-0 flex-1 flex-col items-start gap-0.5 text-start">
+          <Checkbox.Content>
+            <Checkbox.Control>
+              <Checkbox.Indicator />
+            </Checkbox.Control>
             <Label className="text-sm">{t('signIn.rememberPassword')}</Label>
-            <Description className="text-muted text-xs">
-              {t('signIn.rememberPasswordHint')}
-            </Description>
           </Checkbox.Content>
+          <Description>{t('signIn.rememberPasswordHint')}</Description>
         </Checkbox>
         {error && !isBusy ? <SignInError error={error} /> : null}
         <p aria-live="polite" className="min-h-5 text-muted text-sm">

@@ -62,7 +62,8 @@ const signOptions = (
       certificate: request.certificate,
       profiles: request.profiles,
       appGroups: request.appGroups,
-      deviceUdid: request.deviceUdid
+      deviceUdid: request.deviceUdid,
+      stripExtensions: request.stripExtensions
     }),
     additions: request.additions,
     archive:

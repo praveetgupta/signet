@@ -96,13 +96,23 @@ export const fakePlanFor = (
   customize?: {
     readonly displayName?: string | undefined
     readonly bundleId?: string | undefined
+    readonly stripExtensions?: boolean | undefined
   }
 ) => {
   const bundleId = `com.example.${app.name.toLowerCase().replace(/[^a-z0-9]+/g, '')}`
   const teamId = (team as { readonly id: string }).id
-  const ids = [
+  const originalIds = [
     bundleId,
     ...Array.from({ length: app.extensions }, (_, n) => `${bundleId}.ext${n}`)
+  ]
+  const newMainBundleId = customize?.bundleId ?? `${bundleId}.${teamId}`
+  const extensionCount = customize?.stripExtensions ? 0 : app.extensions
+  const finalIds = [
+    newMainBundleId,
+    ...Array.from(
+      { length: extensionCount },
+      (_, n) => `${newMainBundleId}.ext${n}`
+    )
   ]
 
   return {
@@ -116,7 +126,7 @@ export const fakePlanFor = (
         deviceFamilies: [1, 2],
         architectures: ['arm64']
       },
-      nested: ids.slice(1).map((identifier, n) => ({
+      nested: originalIds.slice(1).map((identifier, n) => ({
         path: `PlugIns/Ext${n}.appex`,
         kind: 'appex',
         identifier,
@@ -135,12 +145,19 @@ export const fakePlanFor = (
         }
       : {}),
     identity: {
-      newMainBundleId: customize?.bundleId ?? `${bundleId}.${teamId}`
+      newMainBundleId,
+      bundles: [
+        { identifier: newMainBundleId, name: app.name },
+        ...finalIds.slice(1).map((identifier, n) => ({
+          identifier,
+          name: `Ext${n}`
+        }))
+      ]
     },
     ...(app.installedVersion ? { installedVersion: app.installedVersion } : {}),
     appIds: {
-      reuse: app.installedVersion ? ids : [],
-      create: app.installedVersion ? [] : ids,
+      reuse: app.installedVersion ? finalIds : [],
+      create: app.installedVersion ? [] : finalIds,
       available: 8,
       enough: true,
       nextSlotAt: new Date('2026-10-19T00:00:00Z')

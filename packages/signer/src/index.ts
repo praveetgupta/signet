@@ -61,6 +61,10 @@ export {
   DeviceClass,
   DeviceFamily
 } from '@signer/domain/sideload/compatibility-constants.ts'
+export {
+  isOptionalExtension,
+  isOptionalExtensionPath
+} from '@signer/domain/sideload/extensions.ts'
 export { planSideloadIdentity } from '@signer/domain/sideload/identity-plan.ts'
 export type {
   BundleIdentity,

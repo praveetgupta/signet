@@ -6,6 +6,7 @@ import type { AppView } from '@ui/features/apps/types.ts'
 const viewWith = (customize: {
   readonly displayName?: string
   readonly bundleId?: string
+  readonly stripExtensions?: boolean
 }) =>
   ({
     app: {
@@ -19,7 +20,8 @@ describe('withCustomization', () => {
   it('keeps the installed identity on catalog and link reinstalls', () => {
     const customize = {
       displayName: 'Custom App',
-      bundleId: 'dev.signet.custom'
+      bundleId: 'dev.signet.custom',
+      stripExtensions: true
     }
     const view = viewWith(customize)
 

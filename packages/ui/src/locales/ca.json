@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Personalitza",
       "title": "Personalitza {name}",
-      "body": "Deixeu un camp buit per utilitzar el valor predeterminat segur de Signet. Les teves eleccions s'escriuen a l'aplicació quan es signa.",
+      "body": "Utilitzeu els valors predeterminats segurs de Signet tret que necessiteu aquestes opcions avançades. Les teves eleccions s'escriuen a l'aplicació quan es signa.",
       "nameLabel": "Nom de l'aplicació",
       "nameHint": "Es mostra a la pantalla d'inici.",
       "bundleLabel": "Identificador del paquet",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Una altra aplicació d'aquesta llista ja utilitza aquest identificador.",
       "reset": "Restableix",
       "save": "Desa opcions",
-      "customized": "Personalitzat"
+      "customized": "Personalitzat",
+      "stripLabel": "Elimina les extensions d'aplicacions",
+      "stripHint": "Utilitza menys identificadors d'aplicació. Les extensions opcionals com ara ginys, accions per compartir i gestors de notificacions no estan instal·lades. Es conserven les aplicacions de rellotge.",
+      "stripped": "S'han eliminat les extensions"
     }
   },
   "repair": {

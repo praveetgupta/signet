@@ -25,6 +25,21 @@ describe.each(LANGUAGES)('in %s', (language) => {
   })
 })
 
+describe('checkbox visibility', () => {
+  it.each(['light', 'dark'] as const)(
+    'has a drawn unchecked control in %s mode',
+    async (mode) => {
+      await screens['preload-customize']({ mode })
+      const control = document.querySelector('[data-slot="checkbox-control"]')
+
+      expect(control).not.toBeNull()
+      const style = getComputedStyle(control as HTMLElement)
+      expect(Number.parseFloat(style.borderTopWidth)).toBeGreaterThan(0)
+      expect(style.borderTopColor).not.toBe('rgba(0, 0, 0, 0)')
+    }
+  )
+})
+
 describe('accessibility', () => {
   const cases = SCREENS.flatMap((screen) =>
     (['light', 'dark'] as const).map((mode) => [screen, mode] as const)

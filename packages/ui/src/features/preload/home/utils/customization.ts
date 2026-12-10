@@ -18,18 +18,23 @@ export const customizationOf = (
 /** Empty fields mean the default; returned values are trimmed and exact. */
 export const normalizeCustomization = (
   displayName: string,
-  bundleId: string
+  bundleId: string,
+  stripExtensions = false
 ): InstallCustomization | undefined => {
   const cleaned: {
     displayName?: string
     bundleId?: string
+    stripExtensions?: boolean
   } = {}
   const name = displayName.trim()
   const identifier = bundleId.trim()
   if (name) cleaned.displayName = name
   if (identifier) cleaned.bundleId = identifier
+  if (stripExtensions) cleaned.stripExtensions = true
 
-  return cleaned.displayName || cleaned.bundleId ? cleaned : undefined
+  return cleaned.displayName || cleaned.bundleId || cleaned.stripExtensions
+    ? cleaned
+    : undefined
 }
 
 /** The first validation problem in each field, if there is one. */

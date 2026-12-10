@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Tilpas",
       "title": "Tilpas {name}",
-      "body": "Efterlad et felt tomt for at bruge Signets sikre standard. Dine valg skrives ind i appen, når den er underskrevet.",
+      "body": "Brug Signets sikre standardindstillinger, medmindre du har brug for disse avancerede muligheder. Dine valg skrives ind i appen, når den er underskrevet.",
       "nameLabel": "App navn",
       "nameHint": "Vises på startskærmen.",
       "bundleLabel": "Bundle-id",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "En anden app på denne liste bruger allerede denne identifikator.",
       "reset": "Nulstil",
       "save": "Gem muligheder",
-      "customized": "Tilpasset"
+      "customized": "Tilpasset",
+      "stripLabel": "Fjern appudvidelser",
+      "stripHint": "Bruger færre app-id'er. Valgfrie udvidelser såsom widgets, delehandlinger og meddelelsesbehandlere er ikke installeret. Ur-apps bevares.",
+      "stripped": "Udvidelser fjernet"
     }
   },
   "repair": {

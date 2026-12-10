@@ -60,6 +60,8 @@ export type ReconcileOptions = {
   readonly now: Date
   /** Remove extensions/watch apps without a profile instead of failing. */
   readonly pruneUnprovisioned?: boolean
+  /** Remove optional app extensions before provisioning is reconciled; Watch apps and their extensions stay. */
+  readonly stripExtensions?: boolean
   /** Parser limits (defaults: DEFAULT_SIGNER_LIMITS). */
   readonly limits?: Overrides<SignerLimits>
 }
@@ -76,6 +78,8 @@ export type ReconcileResult = {
   /** Old bundle ID → new bundle ID. */
   readonly bundleIds: ReadonlyMap<string, string>
   readonly pruned: readonly string[]
+  /** Optional app extensions deliberately removed before signing. */
+  readonly stripped: readonly string[]
 }
 
 export type ReconcileTarget = {

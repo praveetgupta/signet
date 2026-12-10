@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Tùy chỉnh",
       "title": "Tùy chỉnh {name}",
-      "body": "Để trống một trường để sử dụng mặc định an toàn của Signet. Lựa chọn của bạn được ghi vào ứng dụng khi nó được ký.",
+      "body": "Sử dụng các cài đặt mặc định an toàn của Signet trừ khi bạn cần những tùy chọn nâng cao này. Lựa chọn của bạn được ghi vào ứng dụng khi nó được ký.",
       "nameLabel": "Tên ứng dụng",
       "nameHint": "Hiển thị trên Màn hình chính.",
       "bundleLabel": "Mã định danh gói",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Một ứng dụng khác trong danh sách này đã sử dụng mã định danh này.",
       "reset": "Cài lại",
       "save": "Lưu tùy chọn",
-      "customized": "tùy chỉnh"
+      "customized": "tùy chỉnh",
+      "stripLabel": "Xóa tiện ích mở rộng ứng dụng",
+      "stripHint": "Sử dụng ít ID ứng dụng hơn. Các tiện ích mở rộng tùy chọn như tiện ích, tác vụ chia sẻ và trình xử lý thông báo chưa được cài đặt. Các ứng dụng đồng hồ được lưu giữ.",
+      "stripped": "Đã xóa tiện ích mở rộng"
     }
   },
   "repair": {

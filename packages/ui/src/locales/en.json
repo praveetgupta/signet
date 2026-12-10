@@ -1636,7 +1636,7 @@
     "customize": {
       "button": "Customize",
       "title": "Customize {name}",
-      "body": "Leave a field empty to use Signet’s safe default. Your choices are written into the app when it is signed.",
+      "body": "Use Signet’s safe defaults unless you need these advanced options. Your choices are written into the app when it is signed.",
       "nameLabel": "App name",
       "nameHint": "Shown on the Home Screen.",
       "bundleLabel": "Bundle identifier",
@@ -1648,7 +1648,10 @@
       "duplicateBundle": "Another app in this list already uses this identifier.",
       "reset": "Reset",
       "save": "Save options",
-      "customized": "Customized"
+      "customized": "Customized",
+      "stripLabel": "Remove app extensions",
+      "stripHint": "Uses fewer App IDs. Optional extensions such as widgets, share actions and notification handlers are not installed. Watch apps are kept.",
+      "stripped": "Extensions removed"
     }
   },
   "repair": {
