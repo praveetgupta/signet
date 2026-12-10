@@ -45,14 +45,17 @@ export const useAutoRefresh = () => {
 
   useEffect(() => {
     if (!canRun || fresh.length === 0) return
-    void refresh(fresh, () => {
-      const startedAt = Date.now()
-      for (const view of fresh) {
-        const key = keyOf(view, scope)
-        tried.current.set(
-          key,
-          recordAutoRefreshAttempt(tried.current.get(key), startedAt)
-        )
+    void refresh(fresh, {
+      requirePlan: true,
+      onAttempt: () => {
+        const startedAt = Date.now()
+        for (const view of fresh) {
+          const key = keyOf(view, scope)
+          tried.current.set(
+            key,
+            recordAutoRefreshAttempt(tried.current.get(key), startedAt)
+          )
+        }
       }
     })
   }, [canRun, fresh, refresh, scope])

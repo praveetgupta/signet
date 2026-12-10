@@ -228,6 +228,8 @@ export const createFakeInstalled = (
     // SideStore, installed again so its own screen shows the new date (as the Engine does).
     refreshPlan: async ({ bundleIds }) => {
       await appleAnswer()
+      if (scenario === 'apps-expired-plan-offline')
+        throw new SignetError(ErrorCode.Offline)
 
       return bundleIds.map((bundleId) => {
         const marker = apps.find((app) => app.bundleId === bundleId)?.marker

@@ -10,6 +10,8 @@ import {
   renderApp,
   type TestServicesOptions
 } from '@ui/__tests__/test-services.tsx'
+import { createFakeEngine } from '@ui/services/engine/fake/fake-engine.ts'
+import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 import { AutoRefreshKey } from '@ui/state/auto-refresh/constants.ts'
 
 vi.mock('@ui/state/auto-refresh/constants.ts', async (importOriginal) => {
@@ -262,6 +264,60 @@ describe('the Apps page', () => {
         ),
       { timeout: 3000 }
     )
+  })
+
+  it('postpones automatic refresh when the certificate check does not answer', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-plan-offline',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const originalPlan = backing.refreshPlan.bind(backing)
+    let planSettled = false
+    vi.spyOn(backing, 'refreshPlan').mockImplementation(async (query) => {
+      try {
+        return await originalPlan(query)
+      } finally {
+        planSettled = true
+      }
+    })
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+
+    await renderApp('/apps', { engine })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+    await waitFor(() => expect(planSettled).toBe(true))
+    // Once the plan answer settles, starting its run is microtask-only; one macrotask is enough to catch it.
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(refreshRuns).not.toHaveBeenCalled()
+  })
+
+  it('still lets a manual refresh go on when the plan check does not answer', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-plan-offline',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    const user = await open({ engine })
+
+    await user.click(
+      within(await rowOf('CometPlayer')).getByRole('button', {
+        name: t('apps.refresh')
+      })
+    )
+
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalled())
   })
 
   it('shows nothing to refresh before anything is installed', async () => {

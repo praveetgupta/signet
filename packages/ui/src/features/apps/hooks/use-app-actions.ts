@@ -3,9 +3,9 @@ import { useIsMutating, useMutation } from '@tanstack/react-query'
 import { REFRESH_PLAN_KEY } from '@ui/features/apps/constants.ts'
 import type { AppView } from '@ui/features/apps/types.ts'
 import { refreshBatch } from '@ui/features/apps/utils/refresh-batch.ts'
-import { useEngine } from '@ui/hooks/use-engine.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import { useActiveAccount, useDeviceInUse } from '@ui/hooks/use-selection.ts'
+import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import type { AppSource } from '@ui/services/engine/types.ts'
 
 const customizationOf = (view: AppView) =>
@@ -48,7 +48,7 @@ export const replacementFacts = (view: AppView) => ({
  */
 export const useAppActions = () => {
   const { startApps } = useRun()
-  const engine = useEngine()
+  const { engine, logger } = useUiServices()
   const device = useDeviceInUse()
   const account = useActiveAccount()
   // Asking Apple takes a few seconds: the rows say so, and Refresh can't be pressed again meanwhile.
@@ -62,7 +62,11 @@ export const useAppActions = () => {
   /** Refreshes the apps that can be refreshed here (an .ipa from another computer can't until it's added). */
   const refresh = async (
     views: readonly AppView[],
-    onAttempt?: () => void
+    options: {
+      readonly onAttempt?: () => void
+      /** Automatic refresh only: Apple's non-interactive check must answer, or the run could hide a password/code prompt. */
+      readonly requirePlan?: boolean
+    } = {}
   ): Promise<boolean> => {
     const candidates = views.filter((view) => view.refresh)
     const first = candidates[0]
@@ -70,20 +74,30 @@ export const useAppActions = () => {
     if (!(device && account && first) || isPlanning) return false
     // Synchronous, before the first await: automatic refresh can reserve its bounded attempt without a second
     // render slipping in and asking Apple twice.
-    onAttempt?.()
+    options.onAttempt?.()
 
     const target = {
       udid: device.udid,
       accountId: account.id,
       teamId: first.app.teamId
     }
-    // Without Apple's answer, apps are installed again (the run then shows what's wrong with the account).
+    // Manual refresh may go on without Apple's answer (the run then shows what's wrong). Automatic refresh may
+    // not: that answer came from the non-interactive session, so its failure means the run could hide a password
+    // or second-factor prompt behind the tray instead of refreshing.
     const decisions = await plan
       .mutateAsync({
         ...target,
         bundleIds: candidates.map((view) => view.app.bundleId)
       })
-      .catch(() => undefined)
+      .catch((error: unknown) => {
+        if (options.requirePlan)
+          logger.warn(
+            "automatic refresh could not check Apple's certificate state; trying later",
+            { error }
+          )
+        return undefined
+      })
+    if (decisions === undefined && options.requirePlan) return false
     const { reinstall, profiles } = refreshBatch(candidates, decisions)
 
     if (reinstall.length + profiles.length === 0) return false
