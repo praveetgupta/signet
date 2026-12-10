@@ -30,7 +30,7 @@ signet/
 │   └── ui/           # shared React app (features, theme palettes, i18n)
 ├── apps/
 │   └── desktop/      # Electron composition root + Node adapters
-├── scripts/          # check-boundaries.ts (+ boundaries.config.ts edge table), check-locales.ts
+├── scripts/          # check-boundaries.ts (+ boundaries.config.ts edge table), check-locales.ts, check-website-catalog.ts
 ├── tooling/          # Biome GritQL lint plugins, shared Vite aliases, ESLint plugins (own package: TypeScript 6 for the parser)
 ├── fixtures/         # golden Apple codesign outputs for signer tests
 ├── patches/          # pnpm patches: name SHA-256 where @sigstore/core and @tufjs/models verify without a hash (Electron's BoringSSL)

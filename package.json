@@ -16,10 +16,11 @@
     "check:locales": "node scripts/check-locales.ts",
     "licenses:generate": "tsx scripts/check-licenses.ts",
     "check:licenses": "tsx scripts/check-licenses.ts --check",
+    "check:website": "node scripts/check-website-catalog.ts",
     "test:coverage": "vitest run --coverage",
     "prepare": "git config core.hooksPath .githooks || true",
     "lint:fix": "biome check --write . && eslint --fix packages apps scripts tooling",
-    "verify": "pnpm lint && pnpm typecheck && pnpm check:boundaries && pnpm check:locales && pnpm check:licenses && pnpm test",
+    "verify": "pnpm lint && pnpm typecheck && pnpm check:boundaries && pnpm check:locales && pnpm check:licenses && pnpm check:website && pnpm test",
     "test:browser": "pnpm --filter @signet/ui test:browser",
     "audit:security": "pnpm audit --prod --audit-level=moderate"
   },
