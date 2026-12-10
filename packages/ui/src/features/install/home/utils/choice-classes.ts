@@ -22,7 +22,7 @@ export const cardClass = ({
   isFocusVisible
 }: ChoiceClassOptions): string =>
   [
-    'flex h-full cursor-pointer flex-col gap-1 rounded-xl border bg-surface p-4 text-start transition-colors',
+    'flex h-full cursor-pointer flex-col gap-1 rounded-xl border bg-surface p-4 text-start transition-colors short:p-3',
     isSelected
       ? 'border-accent ring-1 ring-accent'
       : 'border-border hover:bg-surface-secondary',

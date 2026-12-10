@@ -22,7 +22,7 @@ export const PlanFacts = ({ plan }: PlanFactsProps) => {
     : undefined
 
   return (
-    <dl className="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))] gap-4">
+    <dl className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-4 short:gap-3">
       <PlanFact
         label={t('install.plan.appIds')}
         value={t('install.plan.appIdsValue', {

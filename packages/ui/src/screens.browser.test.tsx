@@ -3,6 +3,7 @@
 // box, and no WCAG 2.2 AA violation that axe can find, in light and dark mode. No images are kept: the website's
 // screenshots are made on demand (website-screens.browser.test.tsx, `pnpm --filter @signet/ui screenshots`).
 import { describe, expect, it } from 'vitest'
+import { page } from 'vitest/browser'
 
 import { screens } from '@ui/__tests__/screen-table.ts'
 import {
@@ -22,6 +23,25 @@ describe.each(LANGUAGES)('in %s', (language) => {
 
     expect(clippedTranslations()).toEqual([])
     expect(textOutsideItsBox()).toEqual([])
+  })
+})
+
+describe('the minimum window', () => {
+  it('keeps the install plan clear of the Install action at 900×600', async () => {
+    await page.viewport(900, 600)
+    try {
+      await screens['install-home']({})
+      const card = document.querySelector('main .card')
+      const action = document.querySelector('main .button--primary')
+
+      expect(card).not.toBeNull()
+      expect(action).not.toBeNull()
+      const cardBox = (card as HTMLElement).getBoundingClientRect()
+      const actionBox = (action as HTMLElement).getBoundingClientRect()
+      expect(cardBox.bottom).toBeLessThanOrEqual(actionBox.top)
+    } finally {
+      await page.viewport(1280, 800)
+    }
   })
 })
 

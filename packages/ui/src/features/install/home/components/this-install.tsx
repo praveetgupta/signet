@@ -38,7 +38,7 @@ export const ThisInstall = ({ plan, isWaiting, app }: ThisInstallProps) => {
   }
 
   return (
-    <Card>
+    <Card className="short:gap-2 short:p-3">
       <Card.Header>
         <Card.Title>{t('install.plan.title')}</Card.Title>
       </Card.Header>

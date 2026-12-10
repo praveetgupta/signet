@@ -27,10 +27,10 @@ export const VariantChoice = ({ value, onChange }: VariantChoiceProps) => {
     <RadioGroup
       value={value}
       onChange={onValueChange}
-      className="flex flex-col gap-2"
+      className="flex flex-col gap-2 short:gap-1"
     >
       <Label className="font-medium text-sm">{t('install.home.what')}</Label>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 short:gap-2 sm:grid-cols-2">
         {variants.map((variant) => (
           <RadioField key={variant} value={variant}>
             <RadioButton className={cardClass}>

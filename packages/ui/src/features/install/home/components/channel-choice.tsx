@@ -34,7 +34,7 @@ export const ChannelChoice = ({
       value={value}
       onChange={onValueChange}
       orientation="horizontal"
-      className="flex flex-wrap items-center gap-3"
+      className="flex flex-wrap items-center gap-3 short:gap-2"
     >
       <Label className="font-medium text-sm">{t('install.home.channel')}</Label>
       <div className="flex rounded-full bg-surface-secondary p-1">

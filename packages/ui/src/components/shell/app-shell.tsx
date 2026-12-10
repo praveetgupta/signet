@@ -39,7 +39,7 @@ export const AppShell = ({ children }: AppShellProps) => {
             <main
               id={MAIN_CONTENT_ID}
               tabIndex={-1}
-              className="min-w-0 flex-1 overflow-y-auto p-6 outline-none lg:p-10"
+              className="min-w-0 flex-1 overflow-y-auto p-6 outline-none lg:p-10 short:py-4"
             >
               {children}
             </main>

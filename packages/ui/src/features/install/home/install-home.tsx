@@ -24,7 +24,7 @@ export const InstallHome = () => {
   const onInstall = () => choice.onInstall()
 
   return (
-    <div className="flex w-full flex-col gap-6">
+    <div className="flex w-full flex-col gap-6 short:gap-4">
       <PageHeader
         titleKey="install.title"
         descriptionKey="install.description"
