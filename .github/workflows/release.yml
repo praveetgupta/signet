@@ -196,21 +196,21 @@ jobs:
         run: |
           sign_file() {
             local file="$1" output attempt
-            for attempt in 1 2 3; do
+            for attempt in 1 2 3 4 5; do
               output="$(mktemp)"
+              rm -f "${file}.sigstore.json"
               if cosign sign-blob --yes --bundle "${file}.sigstore.json" "$file" > /dev/null 2>"$output"; then
                 rm "$output"
                 return 0
               fi
-              # Rekor can create the entry but lose the response; the retry then reports a conflict for that entry.
-              # A fresh ephemeral certificate makes the next attempt independent instead of weakening the tlog check.
-              if ! grep -q createLogEntryConflict "$output" || [ "$attempt" = 3 ]; then
-                cat "$output"
+              cat "$output"
+              # Rekor can lose an upload or create the entry but lose the response. A fresh ephemeral certificate
+              # makes the next attempt independent instead of weakening the transparency-log check.
+              if ! grep -Eq 'createLogEntryConflict|error creating tlog entry|unexpected result from transparency log|giving up after|connection reset|TLS handshake|EOF|timeout' "$output" || [ "$attempt" = 5 ]; then
                 rm "$output"
                 return 1
               fi
-              cat "$output"
-              rm "$output" "${file}.sigstore.json"
+              rm -f "$output" "${file}.sigstore.json"
               sleep $((attempt * 5))
             done
           }
