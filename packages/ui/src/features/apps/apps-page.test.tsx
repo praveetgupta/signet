@@ -104,6 +104,28 @@ describe('the Apps page', () => {
     ).toBeDefined()
   })
 
+  it('shows validated catalog/source artwork and keeps the letter fallback for unknown apps', async () => {
+    await open()
+
+    await waitFor(async () =>
+      expect(
+        (await rowOf('SideStore')).querySelector('span[style*="url("]')
+      ).not.toBeNull()
+    )
+    const cometPlayer = await rowOf('CometPlayer')
+    expect(cometPlayer.querySelector('span[style*="url("]')).toBeNull()
+    expect(within(cometPlayer).getByText('C')).toBeDefined()
+
+    const delta = within(
+      screen.getByRole('list', { name: t('apps.others.title') })
+    )
+      .getByText('Delta')
+      .closest('li')
+    await waitFor(() =>
+      expect(delta?.querySelector('span[style*="url("]')).not.toBeNull()
+    )
+  })
+
   it('refreshes an app: a run, then a new expiry', async () => {
     const user = await open()
     const cometPlayer = await rowOf('CometPlayer')

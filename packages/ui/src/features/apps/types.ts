@@ -36,6 +36,10 @@ export type AppView = {
   readonly update: AppUpdate | undefined
   /** How Refresh would install it again; undefined when it can't here (an .ipa from another computer). */
   readonly refresh: RefreshPlan | undefined
+  /** Official/catalog or source artwork matching the app, when it can be matched conservatively. */
+  readonly iconUrl?: string | undefined
+  /** Its artwork background or source tint. */
+  readonly tint?: string | undefined
 }
 
 /**

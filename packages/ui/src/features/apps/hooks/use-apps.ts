@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 
 import { useCatalogUpdateReleases } from '@ui/features/apps/hooks/use-catalog-update-releases.ts'
 import type { AppView } from '@ui/features/apps/types.ts'
+import { appArtwork } from '@ui/features/apps/utils/app-artwork.ts'
 import { appUpdate } from '@ui/features/apps/utils/app-update.ts'
 import { catalogUpdate } from '@ui/features/apps/utils/catalog-update.ts'
 import {
@@ -58,7 +59,8 @@ export const useApps = () => {
       update:
         catalogUpdate(app, catalogReleases.get(app.bundleId)) ??
         appUpdate(app, sources),
-      refresh: refreshPlan(app, from, catalogApps, sources, catalogName)
+      refresh: refreshPlan(app, from, catalogApps, sources, catalogName),
+      ...appArtwork(app, catalogApps, sources)
     }
   })
   // Signet's apps: kept on this computer, or marked by Signet on any computer.

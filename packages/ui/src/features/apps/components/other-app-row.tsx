@@ -11,6 +11,7 @@ import type { AppRunState, AppView } from '@ui/features/apps/types.ts'
 import { foundLine } from '@ui/features/apps/utils/found-line.ts'
 import { CheckSideStoreButton } from '@ui/features/repair/components/check-sidestore-button.tsx'
 import { isSideStore } from '@ui/features/repair/utils/is-sidestore.ts'
+import { useAppIcon } from '@ui/hooks/queries/use-app-icon.ts'
 
 type OtherAppRowProps = {
   view: AppView
@@ -48,11 +49,12 @@ export const OtherAppRow = ({
   const onRefreshPress = () => onRefresh({ ...view, refresh })
   const onPick = (key: Key | null) => setPicked(Number(key ?? 0))
   const foundText = foundLine(t, refresh, choices?.length ?? 0)
+  const icon = useAppIcon(view.iconUrl).data
 
   return (
     <li className="@container rounded-xl border border-border bg-surface px-3 py-2.5">
       <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-x-3 gap-y-2 @xl:grid-cols-[2.25rem_minmax(0,1fr)_auto]">
-        <AppIcon name={app.name} />
+        <AppIcon image={icon} name={app.name} tint={view.tint} />
         <div className="flex min-w-0 flex-col gap-1">
           <p className="flex flex-wrap items-baseline gap-x-2 font-semibold">
             {app.name}
