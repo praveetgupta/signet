@@ -19,10 +19,10 @@ Visit the [Signet website](https://praveetgupta.github.io/signet/) for the produ
 
 - Installs SideStore, LiveContainer, Delta, PPSSPP, Aidoku, Code, Reynard, Fladder, iSH, UTM, other catalog apps, local `.ipa` files, and direct `.ipa` download links with a free or paid Apple ID.
 - Works from Windows, macOS, and Linux; Windows uses Apple's Apple Devices/iTunes device-service components without redistributing them.
+- Refreshes apps automatically before free-account seven-day profiles expire when the device is reachable. On macOS and Windows, Signet can stay behind the menu-bar/system-tray icon and open at login so renewal continues after the window closes.
 - Handles Apple ID sign-in, two-factor authentication, anisette-server failover, developer-team state, certificates, App IDs, profiles, pairing, and installation progress.
 - Shows free-account limits before acting: seven-day profiles, three free-profile apps per device, and Apple's App ID quota.
 - Tracks installed apps, expiration, refresh, update, removal, pairing files, SideStore repair, and developer-portal state.
-- Can run in the background on macOS and Windows when you choose it, keeping automatic refresh alive behind the menu-bar or system-tray icon, with optional launch at login.
 - Supports app sources in the AltStore format plus a built-in catalog resolved from official project releases.
 - Keeps credentials in OS-backed secret storage where available and writes shareable logs without passwords, tokens, or device identifiers.
 - Updates itself only from signed Signet releases published by this repository's release workflow.
