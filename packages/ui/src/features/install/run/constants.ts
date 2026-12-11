@@ -10,6 +10,8 @@ import {
 
 import type {
   InstallPhase,
+  OutcomeTone,
+  RunTarget,
   TargetKind
 } from '@ui/features/install/run/types.ts'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
@@ -24,7 +26,7 @@ export const VALIDATION_REPORT_URL =
   'https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml'
 
 /** The run's title for each kind of run and status. */
-export const runTitleKeys = {
+const runTitleKeys = {
   sidestore: {
     starting: 'install.run.title.running',
     running: 'install.run.title.running',
@@ -55,7 +57,7 @@ export const runTitleKeys = {
 } as const satisfies Record<TargetKind, Record<RunStatus, TranslationKey>>
 
 /** A finished run's words: its title and what to do on the device. */
-export const doneKeys = {
+const doneKeys = {
   sidestore: { title: 'install.done.title', open: 'install.done.open' },
   apps: { title: 'preload.done.title', open: 'preload.done.open' },
   repair: { title: 'repair.done.title', open: 'repair.done.open' }
@@ -64,12 +66,70 @@ export const doneKeys = {
   { readonly title: TranslationKey; readonly open: TranslationKey }
 >
 
+const appsSaveRunTitleKeys = {
+  none: {},
+  some: {
+    starting: 'preload.run.title.runningMixed',
+    running: 'preload.run.title.runningMixed',
+    waiting: 'preload.run.title.runningMixed',
+    answering: 'preload.run.title.runningMixed',
+    completed: 'preload.run.title.completedMixed',
+    failed: 'preload.run.title.failedMixed'
+  },
+  all: {
+    starting: 'preload.run.title.runningSaved',
+    running: 'preload.run.title.runningSaved',
+    waiting: 'preload.run.title.runningSaved',
+    answering: 'preload.run.title.runningSaved',
+    completed: 'preload.run.title.completedSaved',
+    failed: 'preload.run.title.failedSaved'
+  }
+} as const satisfies Record<
+  NonNullable<RunTarget['saveMode']>,
+  Partial<Record<RunStatus, TranslationKey>>
+>
+
+/** The run title's key, exact for apps being installed, signed and saved, or both. */
+export const runTitleKeyOf = (
+  target: RunTarget,
+  status: RunStatus
+): TranslationKey => {
+  if (target.kind !== 'apps') return runTitleKeys[target.kind][status]
+
+  const saveTitles = appsSaveRunTitleKeys[target.saveMode ?? 'none'] as Partial<
+    Record<RunStatus, TranslationKey>
+  >
+
+  return saveTitles[status] ?? runTitleKeys.apps[status]
+}
+
+/** A finished run's title key, exact when apps were saved instead of installed. */
+export const doneTitleKeyOf = (target: RunTarget): TranslationKey => {
+  if (target.kind !== 'apps') return doneKeys[target.kind].title
+  if (target.saveMode === 'all') return 'preload.run.title.completedSaved'
+  if (target.saveMode === 'some') return 'preload.run.title.completedMixed'
+
+  return doneKeys.apps.title
+}
+
+/** What a finished run tells the user to do next, exact when files were saved instead of installed. */
+export const doneOpenKeyOf = (target: RunTarget): TranslationKey => {
+  if (target.kind !== 'apps') return doneKeys[target.kind].open
+  if (target.saveMode === 'all') return 'preload.done.openSaved'
+  if (target.saveMode === 'some') return 'preload.done.openMixed'
+
+  return doneKeys.apps.open
+}
+
 /** The tints of an outcome box: the box itself and its title. */
 export const outcomeToneClasses = {
   success: { box: 'bg-success-soft', title: 'text-success' },
   warning: { box: 'bg-warning-soft', title: 'text-warning-soft-foreground' },
   danger: { box: 'bg-danger-soft', title: 'text-danger-soft-foreground' }
-} as const
+} as const satisfies Record<
+  OutcomeTone,
+  { readonly box: string; readonly title: string }
+>
 
 export const stepIcons = {
   pending: { icon: Circle, className: 'text-muted' },

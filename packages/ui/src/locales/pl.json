@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Instalowanie {app}} few {Instalowanie # aplikacji} many {Instalowanie # aplikacji} other {Instalowanie # aplikacji}}",
         "completed": "{count, plural, one {{app} jest zainstalowana} few {# aplikacje są zainstalowane} many {# aplikacji jest zainstalowanych} other {# aplikacji jest zainstalowanych}}",
-        "failed": "Nie udało się zainstalować wszystkich aplikacji"
+        "failed": "Nie udało się zainstalować wszystkich aplikacji",
+        "runningSaved": "{count, plural, one {Podpisywanie i zapisywanie {app}} few {Podpisywanie i zapisywanie # aplikacji} many {Podpisywanie i zapisywanie # aplikacji} other {Podpisywanie i zapisywanie # aplikacji}}",
+        "runningMixed": "{count, plural, other {Instalowanie i zapisywanie # aplikacji}}",
+        "completedSaved": "{count, plural, one {{app} jest podpisana i zapisana} few {# aplikacje są podpisane i zapisane} many {# aplikacji jest podpisanych i zapisanych} other {# aplikacji jest podpisanych i zapisanych}}",
+        "completedMixed": "{count, plural, other {# aplikacji jest zainstalowanych lub zapisanych}}",
+        "failedSaved": "Nie udało się zapisać wszystkich aplikacji",
+        "failedMixed": "Nie udało się ukończyć wszystkich aplikacji"
       },
       "backToPreload": "Wróć do Preload",
       "shared": "To urządzenie i Twoje Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} jest na urządzeniu {device}.} few {{app} są na urządzeniu {device}.} many {{app} są na urządzeniu {device}.} other {{app} są na urządzeniu {device}.}}",
-      "open": "Otwórz każdą aplikację z ekranu początkowego."
+      "open": "Otwórz każdą aplikację z ekranu początkowego.",
+      "openMixed": "Otwórz zainstalowane aplikacje z ekranu początkowego. Podpisane pliki .ipa są w wybranym folderze.",
+      "openSaved": "{count, plural, one {Podpisany plik .ipa jest w wybranym folderze.} few {Podpisane pliki .ipa są w wybranym folderze.} many {Podpisane pliki .ipa są w wybranym folderze.} other {Podpisane pliki .ipa są w wybranym folderze.}}"
     },
     "signAndSave": "{count, plural, one {Podpisz i zapisz # aplikację} few {Podpisz i zapisz # aplikacje} many {Podpisz i zapisz # aplikacji} other {Podpisz i zapisz # aplikacji}}",
     "installAndSave": "{install} do zainstalowania · {save} do zapisania jako podpisany .ipa",

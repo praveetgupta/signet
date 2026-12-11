@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, =1 {Đang cài đặt {app}} other {Đang cài đặt # ứng dụng}}",
         "completed": "{count, plural, =1 {Đã cài đặt {app}} other {Đã cài đặt # ứng dụng}}",
-        "failed": "Không thể cài đặt hết các ứng dụng"
+        "failed": "Không thể cài đặt hết các ứng dụng",
+        "runningSaved": "{count, plural, =1 {Đang ký và lưu {app}} other {Đang ký và lưu # ứng dụng}}",
+        "runningMixed": "{count, plural, other {Đang cài đặt và lưu # ứng dụng}}",
+        "completedSaved": "{count, plural, =1 {Đã ký và lưu {app}} other {Đã ký và lưu # ứng dụng}}",
+        "completedMixed": "{count, plural, other {Đã cài đặt hoặc lưu # ứng dụng}}",
+        "failedSaved": "Không thể lưu hết các ứng dụng",
+        "failedMixed": "Không thể hoàn tất hết các ứng dụng"
       },
       "backToPreload": "Quay lại Tải trước",
       "shared": "Thiết bị này và Apple ID của bạn",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, =1 {{app} đã có trên {device}.} other {# ứng dụng đã có trên {device}.}}",
-      "open": "Hãy mở từng ứng dụng từ Màn hình chính."
+      "open": "Hãy mở từng ứng dụng từ Màn hình chính.",
+      "openMixed": "Hãy mở các ứng dụng đã cài đặt từ Màn hình chính. Các tệp .ipa đã ký nằm trong thư mục bạn đã chọn.",
+      "openSaved": "{count, plural, other {Tệp .ipa đã ký nằm trong thư mục bạn đã chọn.}}"
     },
     "signAndSave": "{count, plural, other {Ký và lưu # ứng dụng}}",
     "installAndSave": "{install} để cài đặt · {save} để lưu thành .ipa đã ký",

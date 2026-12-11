@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Asennetaan {app}} other {Asennetaan # sovellusta}}",
         "completed": "{count, plural, one {{app} on asennettu} other {# sovellusta on asennettu}}",
-        "failed": "Kaikkia sovelluksia ei voitu asentaa"
+        "failed": "Kaikkia sovelluksia ei voitu asentaa",
+        "runningSaved": "{count, plural, one {Allekirjoitetaan ja tallennetaan {app}} other {Allekirjoitetaan ja tallennetaan # sovellusta}}",
+        "runningMixed": "{count, plural, other {Asennetaan ja tallennetaan # sovellusta}}",
+        "completedSaved": "{count, plural, one {{app} on allekirjoitettu ja tallennettu} other {# sovellusta on allekirjoitettu ja tallennettu}}",
+        "completedMixed": "{count, plural, other {# sovellusta on asennettu tai tallennettu}}",
+        "failedSaved": "Kaikkia sovelluksia ei voitu tallentaa",
+        "failedMixed": "Kaikkia sovelluksia ei voitu viimeistellä"
       },
       "backToPreload": "Takaisin Esilatauksiin",
       "shared": "Tämä laite ja Apple ID:si",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} on laitteella {device}.} other {{app} ovat laitteella {device}.}}",
-      "open": "Avaa kukin sovellus Koti-valikosta."
+      "open": "Avaa kukin sovellus Koti-valikosta.",
+      "openMixed": "Avaa asennetut sovellukset Koti-valikosta. Allekirjoitetut .ipa-tiedostot ovat valitsemassasi kansiossa.",
+      "openSaved": "{count, plural, one {Allekirjoitettu .ipa on valitsemassasi kansiossa.} other {Allekirjoitetut .ipa-tiedostot ovat valitsemassasi kansiossa.}}"
     },
     "signAndSave": "{count, plural, one {Allekirjoita ja tallenna # sovellus} other {Allekirjoita ja tallenna # sovellusta}}",
     "installAndSave": "{install} asennettavaksi · {save} tallennettavaksi allekirjoitettuna .ipa-tiedostona",

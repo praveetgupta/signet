@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Instal·lant {app}} other {Instal·lant # apps}}",
         "completed": "{count, plural, one {{app} està instal·lada} other {# apps estan instal·lades}}",
-        "failed": "No s’han pogut instal·lar totes les apps"
+        "failed": "No s’han pogut instal·lar totes les apps",
+        "runningSaved": "{count, plural, one {Signant i desant {app}} other {Signant i desant # apps}}",
+        "runningMixed": "{count, plural, other {Instal·lant i desant # apps}}",
+        "completedSaved": "{count, plural, one {{app} està signada i desada} other {# apps estan signades i desades}}",
+        "completedMixed": "{count, plural, other {# apps estan instal·lades o desades}}",
+        "failedSaved": "No s’han pogut desar totes les apps",
+        "failedMixed": "No s’han pogut acabar totes les apps"
       },
       "backToPreload": "Torna a Precàrrega",
       "shared": "Aquest dispositiu i el teu Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} és a {device}.} other {{app} són a {device}.}}",
-      "open": "Obre cada app des de la pantalla d’inici."
+      "open": "Obre cada app des de la pantalla d’inici.",
+      "openMixed": "Obre les apps instal·lades des de la pantalla d’inici. Els fitxers .ipa signats són a la carpeta que has triat.",
+      "openSaved": "{count, plural, one {El fitxer .ipa signat és a la carpeta que has triat.} other {Els fitxers .ipa signats són a la carpeta que has triat.}}"
     },
     "signAndSave": "{count, plural, one {Signa i desa # app} other {Signa i desa # apps}}",
     "installAndSave": "{install} per instal·lar · {save} per desar com a .ipa signat",

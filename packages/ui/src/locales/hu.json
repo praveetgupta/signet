@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {{app} telepítése} other {# alkalmazás telepítése}}",
         "completed": "{count, plural, one {A(z) {app} telepítve van} other {# alkalmazás telepítve van}}",
-        "failed": "Nem sikerült minden alkalmazást telepíteni"
+        "failed": "Nem sikerült minden alkalmazást telepíteni",
+        "runningSaved": "{count, plural, one {A(z) {app} aláírása és mentése} other {# alkalmazás aláírása és mentése}}",
+        "runningMixed": "{count, plural, other {# alkalmazás telepítése és mentése}}",
+        "completedSaved": "{count, plural, one {A(z) {app} alá van írva és mentve} other {# alkalmazás alá van írva és mentve}}",
+        "completedMixed": "{count, plural, other {# alkalmazás telepítve vagy mentve van}}",
+        "failedSaved": "Nem sikerült minden alkalmazást menteni",
+        "failedMixed": "Nem sikerült minden alkalmazást befejezni"
       },
       "backToPreload": "Vissza az Előtöltéshez",
       "shared": "Ez az eszköz és az Apple ID-d",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {A(z) {app} fent van ezen: {device}.} other {A(z) {app} fent vannak ezen: {device}.}}",
-      "open": "Nyisd meg az alkalmazásokat a Kezdőképernyőről."
+      "open": "Nyisd meg az alkalmazásokat a Kezdőképernyőről.",
+      "openMixed": "Nyisd meg a telepített alkalmazásokat a Kezdőképernyőről. Az aláírt .ipa-fájlok a választott mappában vannak.",
+      "openSaved": "{count, plural, one {Az aláírt .ipa a választott mappában van.} other {Az aláírt .ipa-fájlok a választott mappában vannak.}}"
     },
     "signAndSave": "{count, plural, one {# alkalmazás aláírása és mentése} other {# alkalmazás aláírása és mentése}}",
     "installAndSave": "{install} telepítésre · {save} mentésre aláírt .ipa-ként",

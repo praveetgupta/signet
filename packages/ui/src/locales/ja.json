@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, =1 {{app}をインストール中} other {#個のアプリをインストール中}}",
         "completed": "{count, plural, =1 {{app}をインストールしました} other {#個のアプリをインストールしました}}",
-        "failed": "すべてのアプリをインストールできませんでした"
+        "failed": "すべてのアプリをインストールできませんでした",
+        "runningSaved": "{count, plural, =1 {{app}に署名して保存中} other {#個のアプリに署名して保存中}}",
+        "runningMixed": "{count, plural, other {#個のアプリをインストールまたは保存中}}",
+        "completedSaved": "{count, plural, =1 {{app}を署名して保存しました} other {#個のアプリを署名して保存しました}}",
+        "completedMixed": "{count, plural, other {#個のアプリをインストールまたは保存しました}}",
+        "failedSaved": "すべてのアプリを保存できませんでした",
+        "failedMixed": "すべてのアプリを完了できませんでした"
       },
       "backToPreload": "プリロードに戻る",
       "shared": "このデバイスとApple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, other {{app}を{device}にインストールしました。}}",
-      "open": "各アプリをホーム画面から開いてください。"
+      "open": "各アプリをホーム画面から開いてください。",
+      "openMixed": "インストールされたアプリをホーム画面から開いてください。署名済みの .ipa ファイルは選択したフォルダーにあります。",
+      "openSaved": "{count, plural, other {署名済みの .ipa ファイルは選択したフォルダーにあります。}}"
     },
     "signAndSave": "{count, plural, other {#個のアプリに署名して保存}}",
     "installAndSave": "インストール{install}件 · 署名済み.ipaとして保存{save}件",

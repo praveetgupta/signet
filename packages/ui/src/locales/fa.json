@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {در حال نصب {app}} other {در حال نصب # برنامه}}",
         "completed": "{count, plural, one {{app} نصب شد} other {# برنامه نصب شدند}}",
-        "failed": "همه‌ی برنامه‌ها نصب نشدند"
+        "failed": "همه‌ی برنامه‌ها نصب نشدند",
+        "runningSaved": "{count, plural, one {در حال امضا و ذخیره‌ی {app}} other {در حال امضا و ذخیره‌ی # برنامه}}",
+        "runningMixed": "{count, plural, other {در حال نصب و ذخیره‌ی # برنامه}}",
+        "completedSaved": "{count, plural, one {{app} امضا و ذخیره شد} other {# برنامه امضا و ذخیره شدند}}",
+        "completedMixed": "{count, plural, other {# برنامه نصب یا ذخیره شدند}}",
+        "failedSaved": "همه‌ی برنامه‌ها ذخیره نشدند",
+        "failedMixed": "همه‌ی برنامه‌ها کامل نشدند"
       },
       "backToPreload": "بازگشت به پیش‌بارگذاری",
       "shared": "این دستگاه و Apple ID شما",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} روی {device} است.} other {{app} روی {device} هستند.}}",
-      "open": "هر برنامه را از صفحه‌ی اصلی باز کنید."
+      "open": "هر برنامه را از صفحه‌ی اصلی باز کنید.",
+      "openMixed": "برنامه‌های نصب‌شده را از صفحه‌ی اصلی باز کنید. پرونده‌های ‎.ipa امضاشده در پوشه‌ای که انتخاب کردید هستند.",
+      "openSaved": "{count, plural, one {پرونده‌ی ‎.ipa امضاشده در پوشه‌ای که انتخاب کردید است.} other {پرونده‌های ‎.ipa امضاشده در پوشه‌ای که انتخاب کردید هستند.}}"
     },
     "signAndSave": "{count, plural, one {امضا و ذخیره‌ی # برنامه} other {امضا و ذخیره‌ی # برنامه}}",
     "installAndSave": "{install} برای نصب · {save} برای ذخیره به‌صورت .ipa امضاشده",

@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {{app} wordt geïnstalleerd} other {# apps worden geïnstalleerd}}",
         "completed": "{count, plural, one {{app} is geïnstalleerd} other {# apps zijn geïnstalleerd}}",
-        "failed": "Niet alle apps konden worden geïnstalleerd"
+        "failed": "Niet alle apps konden worden geïnstalleerd",
+        "runningSaved": "{count, plural, one {{app} wordt ondertekend en opgeslagen} other {# apps worden ondertekend en opgeslagen}}",
+        "runningMixed": "{count, plural, other {# apps worden geïnstalleerd en opgeslagen}}",
+        "completedSaved": "{count, plural, one {{app} is ondertekend en opgeslagen} other {# apps zijn ondertekend en opgeslagen}}",
+        "completedMixed": "{count, plural, other {# apps zijn geïnstalleerd of opgeslagen}}",
+        "failedSaved": "Niet alle apps konden worden opgeslagen",
+        "failedMixed": "Niet alle apps konden worden voltooid"
       },
       "backToPreload": "Terug naar Vooraf laden",
       "shared": "Dit apparaat en je Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} staat op {device}.} other {{app} staan op {device}.}}",
-      "open": "Open elke app vanaf het beginscherm."
+      "open": "Open elke app vanaf het beginscherm.",
+      "openMixed": "Open geïnstalleerde apps vanaf het beginscherm. Ondertekende .ipa-bestanden staan in de gekozen map.",
+      "openSaved": "{count, plural, one {Het ondertekende .ipa-bestand staat in de gekozen map.} other {De ondertekende .ipa-bestanden staan in de gekozen map.}}"
     },
     "signAndSave": "{count, plural, one {# app ondertekenen en opslaan} other {# apps ondertekenen en opslaan}}",
     "installAndSave": "{install} om te installeren · {save} om op te slaan als ondertekende .ipa",

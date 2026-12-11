@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, =1 {{app} 설치 중} other {앱 #개 설치 중}}",
         "completed": "{count, plural, =1 {{app} 설치 완료} other {앱 #개 설치 완료}}",
-        "failed": "모든 앱을 설치하지 못했어요"
+        "failed": "모든 앱을 설치하지 못했어요",
+        "runningSaved": "{count, plural, =1 {{app} 서명 후 저장 중} other {앱 #개 서명 후 저장 중}}",
+        "runningMixed": "{count, plural, other {앱 #개 설치 및 저장 중}}",
+        "completedSaved": "{count, plural, =1 {{app} 서명 후 저장 완료} other {앱 #개 서명 후 저장 완료}}",
+        "completedMixed": "{count, plural, other {앱 #개 설치 또는 저장 완료}}",
+        "failedSaved": "모든 앱을 저장하지 못했어요",
+        "failedMixed": "모든 앱을 완료하지 못했어요"
       },
       "backToPreload": "미리 넣기로 돌아가기",
       "shared": "이 기기와 내 Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, other {{app}이(가) {device}에 설치되었어요.}}",
-      "open": "홈 화면에서 각 앱을 여세요."
+      "open": "홈 화면에서 각 앱을 여세요.",
+      "openMixed": "설치된 앱을 홈 화면에서 여세요. 서명된 .ipa 파일은 선택한 폴더에 있습니다.",
+      "openSaved": "{count, plural, other {서명된 .ipa 파일은 선택한 폴더에 있습니다.}}"
     },
     "signAndSave": "{count, plural, other {앱 #개 서명 후 저장}}",
     "installAndSave": "{install}을(를) 설치 · {save}을(를) 서명된 .ipa로 저장",

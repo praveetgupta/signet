@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, other {Memasang {app}}}",
         "completed": "{count, plural, other {{app} telah dipasang}}",
-        "failed": "Tidak dapat memasang semua apl"
+        "failed": "Tidak dapat memasang semua apl",
+        "runningSaved": "{count, plural, =1 {Menandatangani dan menyimpan {app}} other {Menandatangani dan menyimpan # apl}}",
+        "runningMixed": "{count, plural, other {Memasang dan menyimpan # apl}}",
+        "completedSaved": "{count, plural, =1 {{app} telah ditandatangani dan disimpan} other {# apl telah ditandatangani dan disimpan}}",
+        "completedMixed": "{count, plural, other {# apl telah dipasang atau disimpan}}",
+        "failedSaved": "Tidak dapat menyimpan semua apl",
+        "failedMixed": "Tidak dapat menyelesaikan semua apl"
       },
       "backToPreload": "Kembali ke Pramuat",
       "shared": "Peranti ini dan Apple ID anda",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, other {{app} berada pada {device}.}}",
-      "open": "Buka setiap apl dari Skrin Utama."
+      "open": "Buka setiap apl dari Skrin Utama.",
+      "openMixed": "Buka apl yang dipasang daripada Skrin Utama. Fail .ipa yang ditandatangani berada dalam folder yang anda pilih.",
+      "openSaved": "{count, plural, other {Fail .ipa yang ditandatangani berada dalam folder yang anda pilih.}}"
     },
     "signAndSave": "{count, plural, other {Tandatangani dan simpan # apl}}",
     "installAndSave": "{install} untuk dipasang · {save} untuk disimpan sebagai .ipa yang ditandatangani",

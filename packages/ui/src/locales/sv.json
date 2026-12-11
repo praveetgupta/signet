@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Installerar {app}} other {Installerar # appar}}",
         "completed": "{count, plural, one {{app} är installerad} other {# appar är installerade}}",
-        "failed": "Kunde inte installera alla appar"
+        "failed": "Kunde inte installera alla appar",
+        "runningSaved": "{count, plural, one {Signerar och sparar {app}} other {Signerar och sparar # appar}}",
+        "runningMixed": "{count, plural, other {Installerar och sparar # appar}}",
+        "completedSaved": "{count, plural, one {{app} är signerad och sparad} other {# appar är signerade och sparade}}",
+        "completedMixed": "{count, plural, other {# appar är installerade eller sparade}}",
+        "failedSaved": "Kunde inte spara alla appar",
+        "failedMixed": "Kunde inte slutföra alla appar"
       },
       "backToPreload": "Tillbaka till Förladda",
       "shared": "Den här enheten och ditt Apple-ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} finns på {device}.} other {{app} finns på {device}.}}",
-      "open": "Öppna varje app från hemskärmen."
+      "open": "Öppna varje app från hemskärmen.",
+      "openMixed": "Öppna installerade appar från hemskärmen. Signerade .ipa-filer finns i mappen du valde.",
+      "openSaved": "{count, plural, one {Den signerade .ipa-filen finns i mappen du valde.} other {De signerade .ipa-filerna finns i mappen du valde.}}"
     },
     "signAndSave": "{count, plural, one {Signera och spara # app} other {Signera och spara # appar}}",
     "installAndSave": "{install} att installera · {save} att spara som signerad .ipa",

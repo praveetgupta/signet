@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Installerer {app}} other {Installerer # apps}}",
         "completed": "{count, plural, one {{app} er installeret} other {# apps er installeret}}",
-        "failed": "Kunne ikke installere alle apps"
+        "failed": "Kunne ikke installere alle apps",
+        "runningSaved": "{count, plural, one {Signerer og gemmer {app}} other {Signerer og gemmer # apps}}",
+        "runningMixed": "{count, plural, other {Installerer og gemmer # apps}}",
+        "completedSaved": "{count, plural, one {{app} er signeret og gemt} other {# apps er signeret og gemt}}",
+        "completedMixed": "{count, plural, other {# apps er installeret eller gemt}}",
+        "failedSaved": "Kunne ikke gemme alle apps",
+        "failedMixed": "Kunne ikke færdiggøre alle apps"
       },
       "backToPreload": "Tilbage til Forudindlæs",
       "shared": "Denne enhed og dit Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} er på {device}.} other {{app} er på {device}.}}",
-      "open": "Åbn hver app fra hjemmeskærmen."
+      "open": "Åbn hver app fra hjemmeskærmen.",
+      "openMixed": "Åbn installerede apps fra hjemmeskærmen. Signerede .ipa-filer ligger i den mappe, du valgte.",
+      "openSaved": "{count, plural, one {Den signerede .ipa ligger i den mappe, du valgte.} other {De signerede .ipa-filer ligger i den mappe, du valgte.}}"
     },
     "signAndSave": "{count, plural, one {Signer og gem # app} other {Signer og gem # apps}}",
     "installAndSave": "{install} til installation · {save} til at gemme som signeret .ipa",

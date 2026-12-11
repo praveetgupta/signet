@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Installing {app}} other {Installing # apps}}",
         "completed": "{count, plural, one {{app} is installed} other {# apps are installed}}",
-        "failed": "Couldn't install all the apps"
+        "failed": "Couldn't install all the apps",
+        "runningSaved": "{count, plural, one {Signing and saving {app}} other {Signing and saving # apps}}",
+        "runningMixed": "{count, plural, other {Installing and saving # apps}}",
+        "completedSaved": "{count, plural, one {{app} is signed and saved} other {# apps are signed and saved}}",
+        "completedMixed": "{count, plural, other {# apps are installed or saved}}",
+        "failedSaved": "Couldn't save all the apps",
+        "failedMixed": "Couldn't finish all the apps"
       },
       "backToPreload": "Back to Preload",
       "shared": "This device and your Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} is on {device}.} other {{app} are on {device}.}}",
-      "open": "Open each app from the Home Screen."
+      "open": "Open each app from the Home Screen.",
+      "openMixed": "Open installed apps from the Home Screen. Signed .ipa files are in the folder you chose.",
+      "openSaved": "{count, plural, one {The signed .ipa is in the folder you chose.} other {The signed .ipa files are in the folder you chose.}}"
     },
     "signAndSave": "{count, plural, one {Sign and save # app} other {Sign and save # apps}}",
     "installAndSave": "{install} to install · {save} to save as signed .ipa",

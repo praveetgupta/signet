@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {{app} yükleniyor} other {# uygulama yükleniyor}}",
         "completed": "{count, plural, one {{app} yüklendi} other {# uygulama yüklendi}}",
-        "failed": "Tüm uygulamalar yüklenemedi"
+        "failed": "Tüm uygulamalar yüklenemedi",
+        "runningSaved": "{count, plural, one {{app} imzalanıyor ve kaydediliyor} other {# uygulama imzalanıyor ve kaydediliyor}}",
+        "runningMixed": "{count, plural, other {# uygulama yükleniyor ve kaydediliyor}}",
+        "completedSaved": "{count, plural, one {{app} imzalandı ve kaydedildi} other {# uygulama imzalandı ve kaydedildi}}",
+        "completedMixed": "{count, plural, other {# uygulama yüklendi veya kaydedildi}}",
+        "failedSaved": "Tüm uygulamalar kaydedilemedi",
+        "failedMixed": "Tüm uygulamalar tamamlanamadı"
       },
       "backToPreload": "Ön yükleme’ye dön",
       "shared": "Bu cihaz ve Apple ID’niz",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app}, {device} cihazında.} other {{app}, {device} cihazında.}}",
-      "open": "Her uygulamayı Ana Ekran’dan açın."
+      "open": "Her uygulamayı Ana Ekran’dan açın.",
+      "openMixed": "Yüklü uygulamaları Ana Ekran’dan açın. İmzalanmış .ipa dosyaları seçtiğiniz klasörde.",
+      "openSaved": "{count, plural, one {İmzalanmış .ipa seçtiğiniz klasörde.} other {İmzalanmış .ipa dosyaları seçtiğiniz klasörde.}}"
     },
     "signAndSave": "{count, plural, one {# uygulamayı imzala ve kaydet} other {# uygulamayı imzala ve kaydet}}",
     "installAndSave": "{install} yüklenecek · {save} imzalı .ipa olarak kaydedilecek",

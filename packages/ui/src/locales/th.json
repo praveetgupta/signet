@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, =1 {กำลังติดตั้ง {app}} other {กำลังติดตั้ง # แอป}}",
         "completed": "{count, plural, =1 {ติดตั้ง {app} แล้ว} other {ติดตั้ง # แอปแล้ว}}",
-        "failed": "ติดตั้งแอปไม่ครบทั้งหมด"
+        "failed": "ติดตั้งแอปไม่ครบทั้งหมด",
+        "runningSaved": "{count, plural, =1 {กำลังเซ็นและบันทึก {app}} other {กำลังเซ็นและบันทึก # แอป}}",
+        "runningMixed": "{count, plural, other {กำลังติดตั้งและบันทึก # แอป}}",
+        "completedSaved": "{count, plural, =1 {เซ็นและบันทึก {app} แล้ว} other {เซ็นและบันทึก # แอปแล้ว}}",
+        "completedMixed": "{count, plural, other {ติดตั้งหรือบันทึก # แอปแล้ว}}",
+        "failedSaved": "ไม่สามารถบันทึกแอปทั้งหมดได้",
+        "failedMixed": "ไม่สามารถทำแอปทั้งหมดให้เสร็จได้"
       },
       "backToPreload": "กลับไปหน้าโหลดล่วงหน้า",
       "shared": "อุปกรณ์เครื่องนี้และ Apple ID ของคุณ",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, =1 {{app} อยู่บน {device} แล้ว} other {{app} อยู่บน {device} แล้ว}}",
-      "open": "เปิดแต่ละแอปจากหน้าจอโฮม"
+      "open": "เปิดแต่ละแอปจากหน้าจอโฮม",
+      "openMixed": "เปิดแอปที่ติดตั้งจากหน้าจอโฮม ไฟล์ .ipa ที่เซ็นแล้วอยู่ในโฟลเดอร์ที่คุณเลือก",
+      "openSaved": "{count, plural, other {ไฟล์ .ipa ที่เซ็นแล้วอยู่ในโฟลเดอร์ที่คุณเลือก}}"
     },
     "signAndSave": "{count, plural, other {เซ็นและบันทึก # แอป}}",
     "installAndSave": "{install} เพื่อติดตั้ง · {save} เพื่อบันทึกเป็น .ipa ที่เซ็นแล้ว",

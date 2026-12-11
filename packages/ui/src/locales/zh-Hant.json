@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, =1 {正在安裝 {app}} other {正在安裝 # 個 App}}",
         "completed": "{count, plural, =1 {{app} 已安裝} other {已安裝 # 個 App}}",
-        "failed": "無法安裝所有 App"
+        "failed": "無法安裝所有 App",
+        "runningSaved": "{count, plural, =1 {正在簽署並儲存 {app}} other {正在簽署並儲存 # 個 App}}",
+        "runningMixed": "{count, plural, other {正在安裝並儲存 # 個 App}}",
+        "completedSaved": "{count, plural, =1 {{app} 已簽署並儲存} other {# 個 App 已簽署並儲存}}",
+        "completedMixed": "{count, plural, other {# 個 App 已安裝或儲存}}",
+        "failedSaved": "無法儲存所有 App",
+        "failedMixed": "無法完成所有 App"
       },
       "backToPreload": "返回「預載」",
       "shared": "此裝置與您的 Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, other {{app} 已安裝在 {device} 上。}}",
-      "open": "請從主畫面開啟各個 App。"
+      "open": "請從主畫面開啟各個 App。",
+      "openMixed": "請從主畫面開啟已安裝的 App。已簽署的 .ipa 檔案在你選擇的資料夾中。",
+      "openSaved": "{count, plural, other {已簽署的 .ipa 檔案在你選擇的資料夾中。}}"
     },
     "signAndSave": "{count, plural, other {簽署並儲存 # 個 App}}",
     "installAndSave": "{install} 個要安裝 · {save} 個要儲存為已簽署的 .ipa",

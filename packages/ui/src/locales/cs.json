@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Instaluji {app}} few {Instaluji # aplikace} other {Instaluji # aplikací}}",
         "completed": "{count, plural, one {{app} je nainstalováno} few {# aplikace jsou nainstalovány} other {# aplikací je nainstalováno}}",
-        "failed": "Nepodařilo se nainstalovat všechny aplikace"
+        "failed": "Nepodařilo se nainstalovat všechny aplikace",
+        "runningSaved": "{count, plural, one {Podepisuji a ukládám {app}} few {Podepisuji a ukládám # aplikace} other {Podepisuji a ukládám # aplikací}}",
+        "runningMixed": "{count, plural, other {Instaluji a ukládám # aplikací}}",
+        "completedSaved": "{count, plural, one {{app} je podepsáno a uloženo} few {# aplikace jsou podepsány a uloženy} other {# aplikací je podepsáno a uloženo}}",
+        "completedMixed": "{count, plural, other {# aplikací je nainstalováno nebo uloženo}}",
+        "failedSaved": "Nepodařilo se uložit všechny aplikace",
+        "failedMixed": "Nepodařilo se dokončit všechny aplikace"
       },
       "backToPreload": "Zpět na Předinstalaci",
       "shared": "Toto zařízení a tvé Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} je na zařízení {device}.} few {{app} jsou na zařízení {device}.} other {{app} jsou na zařízení {device}.}}",
-      "open": "Každou aplikaci otevři z plochy."
+      "open": "Každou aplikaci otevři z plochy.",
+      "openMixed": "Nainstalované aplikace otevři z plochy. Podepsané soubory .ipa jsou ve složce, kterou jsi vybral.",
+      "openSaved": "{count, plural, one {Podepsaný soubor .ipa je ve složce, kterou jsi vybral.} few {Podepsané soubory .ipa jsou ve složce, kterou jsi vybral.} other {Podepsané soubory .ipa jsou ve složce, kterou jsi vybral.}}"
     },
     "signAndSave": "{count, plural, one {Podepsat a uložit # aplikaci} few {Podepsat a uložit # aplikace} other {Podepsat a uložit # aplikací}}",
     "installAndSave": "{install} k instalaci · {save} k uložení jako podepsané .ipa",

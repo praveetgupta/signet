@@ -894,7 +894,21 @@ describe('the Preload page', () => {
     expect(screen.getByRole('list', { name: 'Feather' }).textContent).toContain(
       t('install.steps.install')
     )
-  })
+    expect(
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: t('preload.run.title.completedMixed', { count: 2 })
+        },
+        { timeout: 10_000 }
+      )
+    ).toBeDefined()
+    expect(screen.getByText(t('preload.done.openMixed'))).toBeDefined()
+    expect(
+      screen.getByRole('button', { name: t('install.done.manageAutomatic') })
+    ).toBeDefined()
+  }, 15_000)
 
   it('says Sign and save when every app is saved', async () => {
     const user = userEvent.setup()
@@ -919,7 +933,7 @@ describe('the Preload page', () => {
         'heading',
         {
           level: 1,
-          name: t('preload.run.title.completed', {
+          name: t('preload.run.title.completedSaved', {
             count: 1,
             app: 'MyGame'
           })
@@ -927,6 +941,11 @@ describe('the Preload page', () => {
         { timeout: 10_000 }
       )
     ).toBeDefined()
+    const outcome = screen.getByRole('status')
+    expect(outcome.textContent).toContain(
+      t('preload.done.openSaved', { count: 1 })
+    )
+    expect(outcome.textContent).not.toContain(t('preload.done.open'))
     expect(
       screen.queryByRole('button', {
         name: t('install.done.manageAutomatic')

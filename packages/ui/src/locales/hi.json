@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {{app} इंस्टॉल हो रहा है} other {# ऐप इंस्टॉल हो रहे हैं}}",
         "completed": "{count, plural, one {{app} इंस्टॉल हो गया} other {# ऐप इंस्टॉल हो गए}}",
-        "failed": "सभी ऐप इंस्टॉल नहीं हो सके"
+        "failed": "सभी ऐप इंस्टॉल नहीं हो सके",
+        "runningSaved": "{count, plural, one {{app} साइन और सहेजा जा रहा है} other {# ऐप साइन और सहेजे जा रहे हैं}}",
+        "runningMixed": "{count, plural, other {# ऐप इंस्टॉल और सहेजे जा रहे हैं}}",
+        "completedSaved": "{count, plural, one {{app} साइन और सहेजा गया} other {# ऐप साइन और सहेजे गए}}",
+        "completedMixed": "{count, plural, other {# ऐप इंस्टॉल या सहेजे गए}}",
+        "failedSaved": "सभी ऐप सहेजे नहीं जा सके",
+        "failedMixed": "सभी ऐप पूरे नहीं हो सके"
       },
       "backToPreload": "प्रीलोड पर वापस जाएँ",
       "shared": "यह डिवाइस और आपकी Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} {device} पर है।} other {{app} {device} पर हैं।}}",
-      "open": "हर ऐप को होम स्क्रीन से खोलें।"
+      "open": "हर ऐप को होम स्क्रीन से खोलें।",
+      "openMixed": "इंस्टॉल किए गए ऐप होम स्क्रीन से खोलें। साइन की गई .ipa फ़ाइलें आपके चुने फ़ोल्डर में हैं।",
+      "openSaved": "{count, plural, one {साइन की गई .ipa आपके चुने फ़ोल्डर में है।} other {साइन की गई .ipa फ़ाइलें आपके चुने फ़ोल्डर में हैं।}}"
     },
     "signAndSave": "{count, plural, one {# ऐप साइन करें और सहेजें} other {# ऐप साइन करें और सहेजें}}",
     "installAndSave": "{install} इंस्टॉल करने के लिए · {save} साइन की गई .ipa के रूप में सहेजने के लिए",

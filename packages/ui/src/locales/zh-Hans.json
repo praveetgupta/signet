@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, =1 {正在安装 {app}} other {正在安装 # 个 App}}",
         "completed": "{count, plural, =1 {{app} 已安装} other {已安装 # 个 App}}",
-        "failed": "无法安装所有 App"
+        "failed": "无法安装所有 App",
+        "runningSaved": "{count, plural, =1 {正在签名并保存 {app}} other {正在签名并保存 # 个 App}}",
+        "runningMixed": "{count, plural, other {正在安装并保存 # 个 App}}",
+        "completedSaved": "{count, plural, =1 {{app} 已签名并保存} other {# 个 App 已签名并保存}}",
+        "completedMixed": "{count, plural, other {# 个 App 已安装或保存}}",
+        "failedSaved": "无法保存所有 App",
+        "failedMixed": "无法完成所有 App"
       },
       "backToPreload": "返回「预载」",
       "shared": "此设备与您的 Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, other {{app} 已安装在 {device} 上。}}",
-      "open": "请从主画面打开各个 App。"
+      "open": "请从主画面打开各个 App。",
+      "openMixed": "请从主画面打开已安装的 App。已签名的 .ipa 文件在你选择的文件夹中。",
+      "openSaved": "{count, plural, other {已签名的 .ipa 文件在你选择的文件夹中。}}"
     },
     "signAndSave": "{count, plural, other {签名并保存 # 个 App}}",
     "installAndSave": "{install} 个要安装 · {save} 个要保存为已签名的 .ipa",

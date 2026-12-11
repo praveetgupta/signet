@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Installerer {app}} other {Installerer # apper}}",
         "completed": "{count, plural, one {{app} er installert} other {# apper er installert}}",
-        "failed": "Kunne ikke installere alle appene"
+        "failed": "Kunne ikke installere alle appene",
+        "runningSaved": "{count, plural, one {Signerer og lagrer {app}} other {Signerer og lagrer # apper}}",
+        "runningMixed": "{count, plural, other {Installerer og lagrer # apper}}",
+        "completedSaved": "{count, plural, one {{app} er signert og lagret} other {# apper er signert og lagret}}",
+        "completedMixed": "{count, plural, other {# apper er installert eller lagret}}",
+        "failedSaved": "Kunne ikke lagre alle appene",
+        "failedMixed": "Kunne ikke fullføre alle appene"
       },
       "backToPreload": "Tilbake til Forhåndslast",
       "shared": "Denne enheten og Apple-ID-en din",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} er på {device}.} other {{app} er på {device}.}}",
-      "open": "Åpne hver app fra Hjem-skjermen."
+      "open": "Åpne hver app fra Hjem-skjermen.",
+      "openMixed": "Åpne installerte apper fra Hjem-skjermen. Signerte .ipa-filer ligger i mappen du valgte.",
+      "openSaved": "{count, plural, one {Den signerte .ipa-filen ligger i mappen du valgte.} other {De signerte .ipa-filene ligger i mappen du valgte.}}"
     },
     "signAndSave": "{count, plural, one {Signer og lagre # app} other {Signer og lagre # apper}}",
     "installAndSave": "{install} som skal installeres · {save} som skal lagres som signert .ipa",

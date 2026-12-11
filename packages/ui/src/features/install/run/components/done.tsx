@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { AUTOMATIC_REFRESH_SECTION_ID } from '@ui/features/apps/constants.ts'
 import { OutcomeBox } from '@ui/features/install/run/components/outcome-box.tsx'
 import {
-  doneKeys,
+  doneOpenKeyOf,
+  doneTitleKeyOf,
   VALIDATION_REPORT_URL
 } from '@ui/features/install/run/constants.ts'
 import type { RunTarget } from '@ui/features/install/run/types.ts'
@@ -46,7 +47,7 @@ export const Done = ({ target }: DoneProps) => {
   return (
     <OutcomeBox
       tone="success"
-      title={t(doneKeys[target.kind].title, {
+      title={t(doneTitleKeyOf(target), {
         app: target.app,
         count: target.count,
         device: target.deviceName
@@ -66,8 +67,10 @@ export const Done = ({ target }: DoneProps) => {
       }
     >
       <ol className="list-decimal ps-5">
-        <li>{t('install.done.trust', { appleId: target.appleId })}</li>
-        <li>{t(doneKeys[target.kind].open)}</li>
+        {target.saveMode === 'all' ? null : (
+          <li>{t('install.done.trust', { appleId: target.appleId })}</li>
+        )}
+        <li>{t(doneOpenKeyOf(target), { count: target.count })}</li>
       </ol>
       {target.kind === 'sidestore' ? <OfferSourcesToSideStore /> : null}
     </OutcomeBox>

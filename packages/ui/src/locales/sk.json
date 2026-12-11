@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Inštaluje sa {app}} few {Inštalujú sa # aplikácie} other {Inštaluje sa # aplikácií}}",
         "completed": "{count, plural, one {{app} je nainštalovaná} few {# aplikácie sú nainštalované} other {# aplikácií je nainštalovaných}}",
-        "failed": "Nepodarilo sa nainštalovať všetky aplikácie"
+        "failed": "Nepodarilo sa nainštalovať všetky aplikácie",
+        "runningSaved": "{count, plural, one {Podpisuje a ukladá sa {app}} few {Podpisujú a ukladajú sa # aplikácie} other {Podpisuje a ukladá sa # aplikácií}}",
+        "runningMixed": "{count, plural, other {Inštaluje a ukladá sa # aplikácií}}",
+        "completedSaved": "{count, plural, one {{app} je podpísaná a uložená} few {# aplikácie sú podpísané a uložené} other {# aplikácií je podpísaných a uložených}}",
+        "completedMixed": "{count, plural, other {# aplikácií je nainštalovaných alebo uložených}}",
+        "failedSaved": "Nepodarilo sa uložiť všetky aplikácie",
+        "failedMixed": "Nepodarilo sa dokončiť všetky aplikácie"
       },
       "backToPreload": "Späť na Predinštaláciu",
       "shared": "Toto zariadenie a tvoje Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} je v zariadení {device}.} other {{app} sú v zariadení {device}.}}",
-      "open": "Každú aplikáciu otvor z domovskej obrazovky."
+      "open": "Každú aplikáciu otvor z domovskej obrazovky.",
+      "openMixed": "Nainštalované aplikácie otvor z domovskej obrazovky. Podpísané súbory .ipa sú vo vybratej zložke.",
+      "openSaved": "{count, plural, one {Podpísaný súbor .ipa je vo vybratej zložke.} few {Podpísané súbory .ipa sú vo vybratej zložke.} other {Podpísané súbory .ipa sú vo vybratej zložke.}}"
     },
     "signAndSave": "{count, plural, one {Podpísať a uložiť # aplikáciu} few {Podpísať a uložiť # aplikácie} other {Podpísať a uložiť # aplikácií}}",
     "installAndSave": "{install} na inštaláciu · {save} na uloženie ako podpísaný .ipa",

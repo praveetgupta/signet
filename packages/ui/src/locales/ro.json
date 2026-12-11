@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Se instalează {app}} few {Se instalează # aplicații} other {Se instalează # de aplicații}}",
         "completed": "{count, plural, one {{app} este instalată} few {# aplicații sunt instalate} other {# de aplicații sunt instalate}}",
-        "failed": "Nu s-au putut instala toate aplicațiile"
+        "failed": "Nu s-au putut instala toate aplicațiile",
+        "runningSaved": "{count, plural, one {Se semnează și se salvează {app}} few {Se semnează și se salvează # aplicații} other {Se semnează și se salvează # de aplicații}}",
+        "runningMixed": "{count, plural, other {Se instalează și se salvează # de aplicații}}",
+        "completedSaved": "{count, plural, one {{app} este semnată și salvată} few {# aplicații sunt semnate și salvate} other {# de aplicații sunt semnate și salvate}}",
+        "completedMixed": "{count, plural, other {# de aplicații sunt instalate sau salvate}}",
+        "failedSaved": "Nu s-au putut salva toate aplicațiile",
+        "failedMixed": "Nu s-au putut finaliza toate aplicațiile"
       },
       "backToPreload": "Înapoi la Preîncărcare",
       "shared": "Acest dispozitiv și Apple ID-ul tău",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} este pe {device}.} few {{app} sunt pe {device}.} other {{app} sunt pe {device}.}}",
-      "open": "Deschide fiecare aplicație de pe ecranul principal."
+      "open": "Deschide fiecare aplicație de pe ecranul principal.",
+      "openMixed": "Deschide aplicațiile instalate de pe ecranul principal. Fișierele .ipa semnate sunt în folderul ales.",
+      "openSaved": "{count, plural, one {Fișierul .ipa semnat este în folderul ales.} few {Fișierele .ipa semnate sunt în folderul ales.} other {Fișierele .ipa semnate sunt în folderul ales.}}"
     },
     "signAndSave": "{count, plural, one {Semnează și salvează # aplicație} few {Semnează și salvează # aplicații} other {Semnează și salvează # de aplicații}}",
     "installAndSave": "{install} de instalat · {save} de salvat ca .ipa semnat",

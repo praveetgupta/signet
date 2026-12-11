@@ -204,7 +204,7 @@ The list (`state/preload/`, kept while you visit other sections) asks the Engine
 3. no app that can't be installed;
 4. enough App IDs.
 
-Each app can be ticked **Save signed .ipa instead**: it's signed and saved on the computer rather than installed (its row then says so, and it takes no free-app slot in the summary). When any app is ticked, Install first asks where to save (`engine.chooseSaveFolder()`, the host's folder dialog; cancelling starts nothing), and the button counts only the apps to install, with "N to install · M to save as signed .ipa" beside it, or reads **Sign and save** when every app is saved. The run shows each saved app's file under its `save-N` step.
+Each app can be ticked **Save signed .ipa instead**: it's signed and saved on the computer rather than installed (its row then says so, and it takes no free-app slot in the summary). When any app is ticked, Install first asks where to save (`engine.chooseSaveFolder()`, the host's folder dialog; cancelling starts nothing), and the button counts only the apps to install, with "N to install · M to save as signed .ipa" beside it, or reads **Sign and save** when every app is saved. The run shows each saved app's file under its `save-N` step, and its running/finished/failed wording distinguishes apps being installed, signed and saved, or mixed; device-trust and Home Screen instructions appear only when something was installed.
 
 It starts `engine.installApps` with the ready apps. The run is the same run view as Install (one run at a time, in `state/active-run/`, which holds either kind; the other page says an install is running and links to it), with the steps grouped by app: the device and Apple ID steps first, then each app's own. **Done** empties the list.
 

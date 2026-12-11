@@ -1,7 +1,7 @@
 import { Chip, ProgressBar } from '@heroui/react'
 import { useTranslation } from 'react-i18next'
 
-import { runTitleKeys } from '@ui/features/install/run/constants.ts'
+import { runTitleKeyOf } from '@ui/features/install/run/constants.ts'
 import { useRunTimeLeft } from '@ui/features/install/run/hooks/use-run-time-left.ts'
 import { useTimeLeft } from '@ui/features/install/run/hooks/use-time-left.ts'
 import type { RunTarget } from '@ui/features/install/run/types.ts'
@@ -26,7 +26,7 @@ export const RunHeader = ({ view, target }: RunHeaderProps) => {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h1 className="font-semibold text-2xl">
-            {t(runTitleKeys[target.kind][view.status], {
+            {t(runTitleKeyOf(target, view.status), {
               app: target.app,
               count: target.count
             })}

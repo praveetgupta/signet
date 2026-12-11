@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {{app} انسٹال ہو رہی ہے} other {# ایپس انسٹال ہو رہی ہیں}}",
         "completed": "{count, plural, one {{app} انسٹال ہو گئی} other {# ایپس انسٹال ہو گئیں}}",
-        "failed": "تمام ایپس انسٹال نہیں ہو سکیں"
+        "failed": "تمام ایپس انسٹال نہیں ہو سکیں",
+        "runningSaved": "{count, plural, one {{app} سائن اور محفوظ ہو رہی ہے} other {# ایپس سائن اور محفوظ ہو رہی ہیں}}",
+        "runningMixed": "{count, plural, other {# ایپس انسٹال اور محفوظ ہو رہی ہیں}}",
+        "completedSaved": "{count, plural, one {{app} سائن اور محفوظ ہو گئی} other {# ایپس سائن اور محفوظ ہو گئیں}}",
+        "completedMixed": "{count, plural, other {# ایپس انسٹال یا محفوظ ہو گئیں}}",
+        "failedSaved": "تمام ایپس محفوظ نہیں ہو سکیں",
+        "failedMixed": "تمام ایپس مکمل نہیں ہو سکیں"
       },
       "backToPreload": "پری لوڈ پر واپس",
       "shared": "یہ ڈیوائس اور آپ کی Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} اب {device} پر ہے۔} other {{app} اب {device} پر ہیں۔}}",
-      "open": "ہر ایپ ہوم اسکرین سے کھولیں۔"
+      "open": "ہر ایپ ہوم اسکرین سے کھولیں۔",
+      "openMixed": "انسٹال شدہ ایپس ہوم اسکرین سے کھولیں۔ سائن شدہ .ipa فائلیں آپ کے منتخب فولڈر میں ہیں۔",
+      "openSaved": "{count, plural, one {سائن شدہ .ipa آپ کے منتخب فولڈر میں ہے۔} other {سائن شدہ .ipa فائلیں آپ کے منتخب فولڈر میں ہیں۔}}"
     },
     "signAndSave": "{count, plural, one {# ایپ سائن کر کے محفوظ کریں} other {# ایپس سائن کر کے محفوظ کریں}}",
     "installAndSave": "{install} انسٹال کرنے کے لیے · {save} سائن شدہ .ipa کے طور پر محفوظ کرنے کے لیے",

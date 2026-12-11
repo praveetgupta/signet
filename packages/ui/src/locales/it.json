@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Installazione di {app}} other {Installazione di # app}}",
         "completed": "{count, plural, one {{app} è installata} other {# app sono installate}}",
-        "failed": "Impossibile installare tutte le app"
+        "failed": "Impossibile installare tutte le app",
+        "runningSaved": "{count, plural, one {Firma e salvataggio di {app}} other {Firma e salvataggio di # app}}",
+        "runningMixed": "{count, plural, other {Installazione e salvataggio di # app}}",
+        "completedSaved": "{count, plural, one {{app} è firmata e salvata} other {# app sono firmate e salvate}}",
+        "completedMixed": "{count, plural, other {# app sono installate o salvate}}",
+        "failedSaved": "Impossibile salvare tutte le app",
+        "failedMixed": "Impossibile completare tutte le app"
       },
       "backToPreload": "Torna a Precarica",
       "shared": "Questo dispositivo e il tuo Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} è su {device}.} other {{app} sono su {device}.}}",
-      "open": "Apri ogni app dalla schermata Home."
+      "open": "Apri ogni app dalla schermata Home.",
+      "openMixed": "Apri le app installate dalla schermata Home. I file .ipa firmati sono nella cartella che hai scelto.",
+      "openSaved": "{count, plural, one {Il file .ipa firmato è nella cartella che hai scelto.} other {I file .ipa firmati sono nella cartella che hai scelto.}}"
     },
     "signAndSave": "{count, plural, one {Firma e salva # app} other {Firma e salva # app}}",
     "installAndSave": "{install} da installare · {save} da salvare come .ipa firmato",

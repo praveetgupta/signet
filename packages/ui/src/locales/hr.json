@@ -1652,7 +1652,13 @@
       "title": {
         "running": "{count, plural, one {Instalacija aplikacije {app}} other {Instalacija # aplikacija}}",
         "completed": "{count, plural, one {{app} je instaliran} few {# aplikacije su instalirane} other {# aplikacija je instalirano}}",
-        "failed": "Nisu se mogle instalirati sve aplikacije"
+        "failed": "Nisu se mogle instalirati sve aplikacije",
+        "runningSaved": "{count, plural, one {Potpisivanje i spremanje aplikacije {app}} few {Potpisivanje i spremanje # aplikacije} other {Potpisivanje i spremanje # aplikacija}}",
+        "runningMixed": "{count, plural, other {Instaliranje i spremanje # aplikacija}}",
+        "completedSaved": "{count, plural, one {{app} je potpisan i spremljen} few {# aplikacije su potpisane i spremljene} other {# aplikacija je potpisano i spremljeno}}",
+        "completedMixed": "{count, plural, other {# aplikacija je instalirano ili spremljeno}}",
+        "failedSaved": "Nisu se mogle spremiti sve aplikacije",
+        "failedMixed": "Nisu se mogle dovršiti sve aplikacije"
       },
       "backToPreload": "Natrag na Predinstalaciju",
       "shared": "Ovaj uređaj i tvoj Apple ID",
@@ -1673,7 +1679,9 @@
     },
     "done": {
       "title": "{count, plural, one {{app} je na uređaju {device}.} other {{app} su na uređaju {device}.}}",
-      "open": "Otvori svaku aplikaciju s početnog zaslona."
+      "open": "Otvori svaku aplikaciju s početnog zaslona.",
+      "openMixed": "Otvori instalirane aplikacije s početnog zaslona. Potpisane .ipa datoteke u mapi su koju si odabrao.",
+      "openSaved": "{count, plural, one {Potpisana .ipa datoteka u mapi je koju si odabrao.} few {Potpisane .ipa datoteke u mapi su koju si odabrao.} other {Potpisane .ipa datoteke u mapi su koju si odabrao.}}"
     },
     "signAndSave": "{count, plural, one {Potpiši i spremi # aplikaciju} few {Potpiši i spremi # aplikacije} other {Potpiši i spremi # aplikacija}}",
     "installAndSave": "{install} za instalaciju · {save} za spremanje kao potpisani .ipa",
