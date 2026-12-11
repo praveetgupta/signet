@@ -48,49 +48,47 @@ export const SourceAppDialog = ({
   const icon = useAppIcon(entry.iconUrl).data
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center" size="lg">
-          <Modal.Dialog>
-            <Modal.Header className="flex flex-row items-center gap-3">
-              <AppIcon image={icon} name={entry.name} tint={entry.tint} />
-              <div className="flex min-w-0 flex-col">
-                <Modal.Heading>
-                  {isSharing
-                    ? t('sidestore.installTitle', { name: entry.name })
-                    : entry.name}
-                </Modal.Heading>
-                {entry.sourceApp?.developer ? (
-                  <span className="text-muted text-sm">
-                    {entry.sourceApp.developer}
-                  </span>
-                ) : null}
-              </div>
-            </Modal.Header>
-            {isSharing && version ? (
-              <InstallWithSideStore
-                name={entry.name}
-                version={version}
-                onBack={onBack}
-                onClose={onClose}
-              />
-            ) : (
-              <SourceAppDetails
-                entry={entry}
-                deviceIosVersion={deviceIosVersion}
-                versions={versions}
-                version={version}
-                isAdded={isAdded}
-                onVersion={onVersion}
-                canShare={canInstallWithSideStore}
-                onShare={onShare}
-                onAdd={onAddPress}
-                onClose={onClose}
-              />
-            )}
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center" size="lg">
+        <Modal.Dialog>
+          <Modal.Header className="flex flex-row items-center gap-3">
+            <AppIcon image={icon} name={entry.name} tint={entry.tint} />
+            <div className="flex min-w-0 flex-col">
+              <Modal.Heading>
+                {isSharing
+                  ? t('sidestore.installTitle', { name: entry.name })
+                  : entry.name}
+              </Modal.Heading>
+              {entry.sourceApp?.developer ? (
+                <span className="text-muted text-sm">
+                  {entry.sourceApp.developer}
+                </span>
+              ) : null}
+            </div>
+          </Modal.Header>
+          {isSharing && version ? (
+            <InstallWithSideStore
+              name={entry.name}
+              version={version}
+              onBack={onBack}
+              onClose={onClose}
+            />
+          ) : (
+            <SourceAppDetails
+              entry={entry}
+              deviceIosVersion={deviceIosVersion}
+              versions={versions}
+              version={version}
+              isAdded={isAdded}
+              onVersion={onVersion}
+              canShare={canInstallWithSideStore}
+              onShare={onShare}
+              onAdd={onAddPress}
+              onClose={onClose}
+            />
+          )}
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

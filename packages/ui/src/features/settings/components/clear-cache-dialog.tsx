@@ -28,46 +28,44 @@ export const ClearCacheDialog = ({
     })
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog role="alertdialog">
-            <Modal.Header>
-              <Modal.Heading>{t('settings.cache.confirmTitle')}</Modal.Heading>
-            </Modal.Header>
-            <Modal.Body className="flex flex-col gap-3">
-              <p className="text-sm">{t('settings.cache.confirmBody')}</p>
-              {clear.isError ? (
-                <Alert status="danger">
-                  <Alert.Indicator />
-                  <Alert.Content>
-                    <Alert.Description>
-                      {t('settings.cache.error')}
-                    </Alert.Description>
-                  </Alert.Content>
-                </Alert>
-              ) : null}
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end gap-2">
-              <Button
-                variant="tertiary"
-                onPress={onClose}
-                isDisabled={clear.isPending}
-              >
-                {t('prompts.cancel')}
-              </Button>
-              <Button
-                variant="danger"
-                onPress={onConfirm}
-                isPending={clear.isPending}
-                autoFocus
-              >
-                {t('settings.cache.clear')}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog role="alertdialog">
+          <Modal.Header>
+            <Modal.Heading>{t('settings.cache.confirmTitle')}</Modal.Heading>
+          </Modal.Header>
+          <Modal.Body className="flex flex-col gap-3">
+            <p className="text-sm">{t('settings.cache.confirmBody')}</p>
+            {clear.isError ? (
+              <Alert status="danger">
+                <Alert.Indicator />
+                <Alert.Content>
+                  <Alert.Description>
+                    {t('settings.cache.error')}
+                  </Alert.Description>
+                </Alert.Content>
+              </Alert>
+            ) : null}
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end gap-2">
+            <Button
+              variant="tertiary"
+              onPress={onClose}
+              isDisabled={clear.isPending}
+            >
+              {t('prompts.cancel')}
+            </Button>
+            <Button
+              variant="danger"
+              onPress={onConfirm}
+              isPending={clear.isPending}
+              autoFocus
+            >
+              {t('settings.cache.clear')}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

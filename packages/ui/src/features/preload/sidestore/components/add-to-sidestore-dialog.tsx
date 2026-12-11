@@ -36,52 +36,50 @@ export const AddToSideStoreDialog = ({
   if (!source) return null
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center" size="lg">
-          <Modal.Dialog>
-            <Modal.Header>
-              <Modal.Heading>
-                {t('sidestore.sourceTitle', { name: nameOf(source) })}
-              </Modal.Heading>
-            </Modal.Header>
-            <Modal.Body className="flex flex-col gap-4">
-              <SideStoreLinkPanel
-                link={sideStoreSourceLink(source.url)}
-                askKey="sidestore.steps.addSource"
-                body={t('sidestore.sourceBody')}
-                device={device}
-              />
-              {sources.length > 1 ? (
-                <div className="flex items-center justify-between gap-2 text-muted text-sm">
-                  <Button
-                    size="sm"
-                    variant="tertiary"
-                    onPress={onPrevious}
-                    isDisabled={at === 0}
-                  >
-                    {t('sidestore.previous')}
-                  </Button>
-                  <span>
-                    {t('sidestore.step', { at: at + 1, count: sources.length })}
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="tertiary"
-                    onPress={onNext}
-                    isDisabled={at === sources.length - 1}
-                  >
-                    {t('sidestore.next')}
-                  </Button>
-                </div>
-              ) : null}
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end">
-              <Button onPress={onClose}>{t('sidestore.done')}</Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center" size="lg">
+        <Modal.Dialog>
+          <Modal.Header>
+            <Modal.Heading>
+              {t('sidestore.sourceTitle', { name: nameOf(source) })}
+            </Modal.Heading>
+          </Modal.Header>
+          <Modal.Body className="flex flex-col gap-4">
+            <SideStoreLinkPanel
+              link={sideStoreSourceLink(source.url)}
+              askKey="sidestore.steps.addSource"
+              body={t('sidestore.sourceBody')}
+              device={device}
+            />
+            {sources.length > 1 ? (
+              <div className="flex items-center justify-between gap-2 text-muted text-sm">
+                <Button
+                  size="sm"
+                  variant="tertiary"
+                  onPress={onPrevious}
+                  isDisabled={at === 0}
+                >
+                  {t('sidestore.previous')}
+                </Button>
+                <span>
+                  {t('sidestore.step', { at: at + 1, count: sources.length })}
+                </span>
+                <Button
+                  size="sm"
+                  variant="tertiary"
+                  onPress={onNext}
+                  isDisabled={at === sources.length - 1}
+                >
+                  {t('sidestore.next')}
+                </Button>
+              </div>
+            ) : null}
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end">
+            <Button onPress={onClose}>{t('sidestore.done')}</Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

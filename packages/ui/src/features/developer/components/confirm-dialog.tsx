@@ -31,47 +31,41 @@ export const ConfirmDialog = ({
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog role="alertdialog">
-            <Modal.Header>
-              <Modal.Heading>{title}</Modal.Heading>
-            </Modal.Header>
-            <Modal.Body className="flex flex-col gap-3 text-sm">
-              {children}
-              {error ? (
-                <Alert status="danger">
-                  <Alert.Indicator />
-                  <Alert.Content>
-                    <Alert.Title>
-                      {t(errorTitleKey(toSignetError(error).code))}
-                    </Alert.Title>
-                  </Alert.Content>
-                </Alert>
-              ) : null}
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end gap-2">
-              <Button
-                variant="tertiary"
-                onPress={onClose}
-                isDisabled={isPending}
-              >
-                {t('prompts.cancel')}
-              </Button>
-              <Button
-                variant="danger"
-                onPress={onConfirm}
-                isPending={isPending}
-                autoFocus
-              >
-                {isPending ? <Spinner size="sm" color="current" /> : null}
-                {confirmLabel}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog role="alertdialog">
+          <Modal.Header>
+            <Modal.Heading>{title}</Modal.Heading>
+          </Modal.Header>
+          <Modal.Body className="flex flex-col gap-3 text-sm">
+            {children}
+            {error ? (
+              <Alert status="danger">
+                <Alert.Indicator />
+                <Alert.Content>
+                  <Alert.Title>
+                    {t(errorTitleKey(toSignetError(error).code))}
+                  </Alert.Title>
+                </Alert.Content>
+              </Alert>
+            ) : null}
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end gap-2">
+            <Button variant="tertiary" onPress={onClose} isDisabled={isPending}>
+              {t('prompts.cancel')}
+            </Button>
+            <Button
+              variant="danger"
+              onPress={onConfirm}
+              isPending={isPending}
+              autoFocus
+            >
+              {isPending ? <Spinner size="sm" color="current" /> : null}
+              {confirmLabel}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

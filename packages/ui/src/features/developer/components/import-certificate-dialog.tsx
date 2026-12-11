@@ -51,68 +51,66 @@ export const ImportCertificateDialog = ({
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog>
-            <Modal.Header>
-              <Modal.Heading>{t('portal.importDialog.title')}</Modal.Heading>
-            </Modal.Header>
-            <Modal.Body className="flex flex-col gap-3 text-sm">
-              <p>{t('portal.importDialog.body')}</p>
-              <div className="flex items-center gap-3 rounded-xl border border-border px-3 py-2">
-                <span
-                  className={`min-w-0 flex-1 break-all ${file ? 'font-semibold' : 'text-muted'}`}
-                >
-                  {file?.name ?? t('portal.importDialog.noFile')}
-                </span>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onPress={onChoose}
-                  isDisabled={importP12.isPending}
-                >
-                  {t('portal.importDialog.choose')}
-                </Button>
-                <input
-                  ref={input}
-                  type="file"
-                  accept={P12_FILE_TYPES}
-                  className="hidden"
-                  aria-label={t('portal.importDialog.choose')}
-                  onChange={onPickedChange}
-                />
-              </div>
-              <PasswordField
-                label={t('portal.importDialog.password')}
-                value={password}
-                isReadOnly={importP12.isPending}
-                onChange={onPassword}
-              />
-              <ActionError error={importP12.error} />
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end gap-2">
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog>
+          <Modal.Header>
+            <Modal.Heading>{t('portal.importDialog.title')}</Modal.Heading>
+          </Modal.Header>
+          <Modal.Body className="flex flex-col gap-3 text-sm">
+            <p>{t('portal.importDialog.body')}</p>
+            <div className="flex items-center gap-3 rounded-xl border border-border px-3 py-2">
+              <span
+                className={`min-w-0 flex-1 break-all ${file ? 'font-semibold' : 'text-muted'}`}
+              >
+                {file?.name ?? t('portal.importDialog.noFile')}
+              </span>
               <Button
-                variant="tertiary"
-                onPress={onClose}
+                size="sm"
+                variant="secondary"
+                onPress={onChoose}
                 isDisabled={importP12.isPending}
               >
-                {t('prompts.cancel')}
+                {t('portal.importDialog.choose')}
               </Button>
-              <Button
-                onPress={onImport}
-                isDisabled={!(file && password)}
-                isPending={importP12.isPending}
-              >
-                {importP12.isPending ? (
-                  <Spinner size="sm" color="current" />
-                ) : null}
-                {t('portal.importDialog.import')}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+              <input
+                ref={input}
+                type="file"
+                accept={P12_FILE_TYPES}
+                className="hidden"
+                aria-label={t('portal.importDialog.choose')}
+                onChange={onPickedChange}
+              />
+            </div>
+            <PasswordField
+              label={t('portal.importDialog.password')}
+              value={password}
+              isReadOnly={importP12.isPending}
+              onChange={onPassword}
+            />
+            <ActionError error={importP12.error} />
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end gap-2">
+            <Button
+              variant="tertiary"
+              onPress={onClose}
+              isDisabled={importP12.isPending}
+            >
+              {t('prompts.cancel')}
+            </Button>
+            <Button
+              onPress={onImport}
+              isDisabled={!(file && password)}
+              isPending={importP12.isPending}
+            >
+              {importP12.isPending ? (
+                <Spinner size="sm" color="current" />
+              ) : null}
+              {t('portal.importDialog.import')}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

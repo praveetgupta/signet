@@ -28,34 +28,32 @@ export const ManualUpdateDialog = ({
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog role="alertdialog">
-            <Modal.Header>
-              <Modal.Heading>
-                {t('updates.manual.title', { version: state.version })}
-              </Modal.Heading>
-            </Modal.Header>
-            <Modal.Body className="flex flex-col gap-3">
-              <p>{t('updates.manual.body', { package: state.packageType })}</p>
-              {state.fileName ? (
-                <code className="break-all rounded-lg bg-surface-secondary px-3 py-2 text-muted text-xs">
-                  {state.fileName}
-                </code>
-              ) : null}
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end gap-2">
-              <Button variant="tertiary" onPress={onLater}>
-                {t('updates.manual.later')}
-              </Button>
-              <Button onPress={onDownload}>
-                {t('updates.manual.download', { version: state.version })}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog role="alertdialog">
+          <Modal.Header>
+            <Modal.Heading>
+              {t('updates.manual.title', { version: state.version })}
+            </Modal.Heading>
+          </Modal.Header>
+          <Modal.Body className="flex flex-col gap-3">
+            <p>{t('updates.manual.body', { package: state.packageType })}</p>
+            {state.fileName ? (
+              <code className="break-all rounded-lg bg-surface-secondary px-3 py-2 text-muted text-xs">
+                {state.fileName}
+              </code>
+            ) : null}
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end gap-2">
+            <Button variant="tertiary" onPress={onLater}>
+              {t('updates.manual.later')}
+            </Button>
+            <Button onPress={onDownload}>
+              {t('updates.manual.download', { version: state.version })}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

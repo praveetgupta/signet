@@ -365,6 +365,7 @@ pnpm --filter @signet/ui screenshots     # the website's screenshots, in Docker 
 - **Readable colours.** Text in red or amber uses `text-danger-soft-foreground` / `text-warning-soft-foreground` (the fills `bg-danger`, `bg-warning` are for shapes, not text); every palette keeps `muted` at 4.5:1 or more against its surfaces. The accessibility tests check both.
 - **Logical utilities only:** `ms-`/`me-`, `ps-`/`pe-`, `start-`/`end-`, `border-s`/`border-e`, never `ml-`/`left-`. The layout then mirrors in right-to-left languages without changes.
 - **Short windows.** `short:` is the height-only Tailwind variant for the 900×600 minimum window (`@media (max-height: 700px)`). Use it for denser spacing and padding, never to hide content; the page must still expose every control by fitting or scrolling cleanly.
+- **Controlled dialogs.** Start with `Modal.Backdrop` directly. `Modal` is HeroUI's trigger root (`DialogTrigger`): use it only with a real `Modal.Trigger`, never only to control `isOpen`, or React Aria warns that its `PressResponder` has no pressable child.
 - **No string literals in JSX.** Text and user-visible props (`aria-label`, `aria-description`, `aria-placeholder`, `aria-roledescription`, `aria-valuetext`, `title`, `placeholder`, `label`, `alt`) come from `t()`. The Biome plugin `tooling/biome/no-jsx-literal-text.grit` fails lint on JSX text with a letter in it and on string literals in those props, in `src/**/*.tsx`.
 
 ## Related

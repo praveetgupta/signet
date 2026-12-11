@@ -26,29 +26,27 @@ export const WhatsNewDialog = ({ notes, onClose }: WhatsNewDialogProps) => {
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center" size="lg">
-          <Modal.Dialog>
-            <Modal.Header className="flex flex-col gap-0.5">
-              <Modal.Heading>{t('whatsNew.dialog.title')}</Modal.Heading>
-              <VersionLine notes={notes} />
-            </Modal.Header>
-            {/* Focusable, so its scrolling works from the keyboard too. */}
-            <Modal.Body tabIndex={0} className="flex flex-col gap-4">
-              <p>{notes.lead}</p>
-              <ReleaseNotesBody notes={notes} />
-              <EnglishOnlyNote />
-            </Modal.Body>
-            <Modal.Footer className="flex justify-between gap-2">
-              <Button variant="tertiary" onPress={onEveryVersion}>
-                {t('whatsNew.dialog.everyVersion')}
-              </Button>
-              <Button onPress={onClose}>{t('whatsNew.dialog.close')}</Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center" size="lg">
+        <Modal.Dialog>
+          <Modal.Header className="flex flex-col gap-0.5">
+            <Modal.Heading>{t('whatsNew.dialog.title')}</Modal.Heading>
+            <VersionLine notes={notes} />
+          </Modal.Header>
+          {/* Focusable, so its scrolling works from the keyboard too. */}
+          <Modal.Body tabIndex={0} className="flex flex-col gap-4">
+            <p>{notes.lead}</p>
+            <ReleaseNotesBody notes={notes} />
+            <EnglishOnlyNote />
+          </Modal.Body>
+          <Modal.Footer className="flex justify-between gap-2">
+            <Button variant="tertiary" onPress={onEveryVersion}>
+              {t('whatsNew.dialog.everyVersion')}
+            </Button>
+            <Button onPress={onClose}>{t('whatsNew.dialog.close')}</Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

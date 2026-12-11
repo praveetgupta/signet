@@ -29,50 +29,48 @@ export const RemoveAppDialog = ({
     remove.mutate({ udid, bundleId: view.app.bundleId }, { onSuccess: onClose })
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog role="alertdialog">
-            <Modal.Header>
-              <Modal.Heading>
-                {t('apps.removeDialog.title', { name: view.app.name })}
-              </Modal.Heading>
-            </Modal.Header>
-            <Modal.Body className="flex flex-col gap-3">
-              <p className="text-sm">
-                {t('apps.removeDialog.body', { device: deviceName })}
-              </p>
-              {remove.error ? (
-                <Alert status="danger">
-                  <Alert.Indicator />
-                  <Alert.Content>
-                    <Alert.Title>
-                      {t(errorTitleKey(toSignetError(remove.error).code))}
-                    </Alert.Title>
-                  </Alert.Content>
-                </Alert>
-              ) : null}
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end gap-2">
-              <Button
-                variant="tertiary"
-                onPress={onClose}
-                isDisabled={remove.isPending}
-              >
-                {t('prompts.cancel')}
-              </Button>
-              <Button
-                variant="danger"
-                onPress={onConfirm}
-                isPending={remove.isPending}
-                autoFocus
-              >
-                {t('apps.remove')}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog role="alertdialog">
+          <Modal.Header>
+            <Modal.Heading>
+              {t('apps.removeDialog.title', { name: view.app.name })}
+            </Modal.Heading>
+          </Modal.Header>
+          <Modal.Body className="flex flex-col gap-3">
+            <p className="text-sm">
+              {t('apps.removeDialog.body', { device: deviceName })}
+            </p>
+            {remove.error ? (
+              <Alert status="danger">
+                <Alert.Indicator />
+                <Alert.Content>
+                  <Alert.Title>
+                    {t(errorTitleKey(toSignetError(remove.error).code))}
+                  </Alert.Title>
+                </Alert.Content>
+              </Alert>
+            ) : null}
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end gap-2">
+            <Button
+              variant="tertiary"
+              onPress={onClose}
+              isDisabled={remove.isPending}
+            >
+              {t('prompts.cancel')}
+            </Button>
+            <Button
+              variant="danger"
+              onPress={onConfirm}
+              isPending={remove.isPending}
+              autoFocus
+            >
+              {t('apps.remove')}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

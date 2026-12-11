@@ -87,22 +87,20 @@ export const CatalogAppDialog = ({
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog>
-            <Modal.Header>
-              <Modal.Heading>{entry.name}</Modal.Heading>
-            </Modal.Header>
-            <Modal.Body>{releaseState()}</Modal.Body>
-            <Modal.Footer className="flex justify-end">
-              <Button variant="tertiary" onPress={onClose}>
-                {t('preload.detail.close')}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog>
+          <Modal.Header>
+            <Modal.Heading>{entry.name}</Modal.Heading>
+          </Modal.Header>
+          <Modal.Body>{releaseState()}</Modal.Body>
+          <Modal.Footer className="flex justify-end">
+            <Button variant="tertiary" onPress={onClose}>
+              {t('preload.detail.close')}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

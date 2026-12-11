@@ -60,70 +60,68 @@ export const AddSourceDialog = ({ onClose }: AddSourceDialogProps) => {
   const onBack = () => check.reset()
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog>
-            <form onSubmit={onFormSubmit}>
-              <Modal.Header>
-                <Modal.Heading>
-                  {t(
-                    preview
-                      ? 'preload.addSource.previewTitle'
-                      : 'preload.addSource.title'
-                  )}
-                </Modal.Heading>
-              </Modal.Header>
-              <Modal.Body className="flex flex-col gap-3">
-                {preview ? (
-                  <SourcePreview preview={preview} />
-                ) : (
-                  <TextField
-                    type="url"
-                    value={url}
-                    onChange={onChange}
-                    isInvalid={shownKey !== undefined}
-                    isReadOnly={check.isPending}
-                    autoFocus
-                  >
-                    <Label>{t('preload.addSource.label')}</Label>
-                    <Input
-                      inputMode="url"
-                      placeholder={t('preload.addSource.placeholder')}
-                    />
-                    {shownKey ? (
-                      <FieldError>{t(shownKey)}</FieldError>
-                    ) : (
-                      <Description>{t('preload.addSource.hint')}</Description>
-                    )}
-                  </TextField>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog>
+          <form onSubmit={onFormSubmit}>
+            <Modal.Header>
+              <Modal.Heading>
+                {t(
+                  preview
+                    ? 'preload.addSource.previewTitle'
+                    : 'preload.addSource.title'
                 )}
-              </Modal.Body>
-              <Modal.Footer className="flex items-center justify-end gap-2">
-                {check.isPending ? (
-                  <span className="me-auto text-muted text-sm" role="status">
-                    {t('preload.addSource.checking')}
-                  </span>
-                ) : null}
-                <Button
-                  variant="tertiary"
-                  onPress={preview ? onBack : onClose}
-                  isDisabled={isBusy}
+              </Modal.Heading>
+            </Modal.Header>
+            <Modal.Body className="flex flex-col gap-3">
+              {preview ? (
+                <SourcePreview preview={preview} />
+              ) : (
+                <TextField
+                  type="url"
+                  value={url}
+                  onChange={onChange}
+                  isInvalid={shownKey !== undefined}
+                  isReadOnly={check.isPending}
+                  autoFocus
                 >
-                  {t(preview ? 'preload.addSource.back' : 'prompts.cancel')}
-                </Button>
-                <Button type="submit" isPending={isBusy}>
-                  {t(
-                    preview
-                      ? 'preload.addSource.confirm'
-                      : 'preload.addSource.check'
+                  <Label>{t('preload.addSource.label')}</Label>
+                  <Input
+                    inputMode="url"
+                    placeholder={t('preload.addSource.placeholder')}
+                  />
+                  {shownKey ? (
+                    <FieldError>{t(shownKey)}</FieldError>
+                  ) : (
+                    <Description>{t('preload.addSource.hint')}</Description>
                   )}
-                </Button>
-              </Modal.Footer>
-            </form>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+                </TextField>
+              )}
+            </Modal.Body>
+            <Modal.Footer className="flex items-center justify-end gap-2">
+              {check.isPending ? (
+                <span className="me-auto text-muted text-sm" role="status">
+                  {t('preload.addSource.checking')}
+                </span>
+              ) : null}
+              <Button
+                variant="tertiary"
+                onPress={preview ? onBack : onClose}
+                isDisabled={isBusy}
+              >
+                {t(preview ? 'preload.addSource.back' : 'prompts.cancel')}
+              </Button>
+              <Button type="submit" isPending={isBusy}>
+                {t(
+                  preview
+                    ? 'preload.addSource.confirm'
+                    : 'preload.addSource.check'
+                )}
+              </Button>
+            </Modal.Footer>
+          </form>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

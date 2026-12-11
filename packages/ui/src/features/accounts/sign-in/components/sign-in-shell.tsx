@@ -13,12 +13,10 @@ export const SignInShell = ({ onClose, children }: SignInShellProps) => {
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog>{children}</Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog>{children}</Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

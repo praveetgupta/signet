@@ -28,51 +28,47 @@ export const SignOutDialog = ({
     signOut.mutate(account.id, { onSuccess: () => onSignedOut(account) })
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog role="alertdialog">
-            <Modal.Header>
-              <Modal.Heading>
-                {t('accounts.signOut.title', { appleId: account.appleId })}
-              </Modal.Heading>
-            </Modal.Header>
-            <Modal.Body className="flex flex-col gap-3">
-              <p>{t('accounts.signOut.forgets')}</p>
-              <p className="text-muted text-sm">
-                {t('accounts.signOut.keeps')}
-              </p>
-              {signOut.error ? (
-                <Alert status="danger">
-                  <Alert.Indicator />
-                  <Alert.Content>
-                    <Alert.Title>
-                      {t(errorTitleKey(toSignetError(signOut.error).code))}
-                    </Alert.Title>
-                  </Alert.Content>
-                </Alert>
-              ) : null}
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end gap-2">
-              <Button
-                variant="tertiary"
-                onPress={onClose}
-                isDisabled={signOut.isPending}
-              >
-                {t('prompts.cancel')}
-              </Button>
-              <Button
-                variant="danger"
-                onPress={onConfirm}
-                isPending={signOut.isPending}
-                autoFocus
-              >
-                {t('accounts.signOut.confirm')}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog role="alertdialog">
+          <Modal.Header>
+            <Modal.Heading>
+              {t('accounts.signOut.title', { appleId: account.appleId })}
+            </Modal.Heading>
+          </Modal.Header>
+          <Modal.Body className="flex flex-col gap-3">
+            <p>{t('accounts.signOut.forgets')}</p>
+            <p className="text-muted text-sm">{t('accounts.signOut.keeps')}</p>
+            {signOut.error ? (
+              <Alert status="danger">
+                <Alert.Indicator />
+                <Alert.Content>
+                  <Alert.Title>
+                    {t(errorTitleKey(toSignetError(signOut.error).code))}
+                  </Alert.Title>
+                </Alert.Content>
+              </Alert>
+            ) : null}
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end gap-2">
+            <Button
+              variant="tertiary"
+              onPress={onClose}
+              isDisabled={signOut.isPending}
+            >
+              {t('prompts.cancel')}
+            </Button>
+            <Button
+              variant="danger"
+              onPress={onConfirm}
+              isPending={signOut.isPending}
+              autoFocus
+            >
+              {t('accounts.signOut.confirm')}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

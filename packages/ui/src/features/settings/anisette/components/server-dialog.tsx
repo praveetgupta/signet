@@ -48,101 +48,97 @@ export const ServerDialog = ({
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog>
-            <form onSubmit={onSubmit}>
-              <Modal.Header>
-                <Modal.Heading>
-                  {t(
-                    isEditing
-                      ? 'settings.anisette.dialog.editTitle'
-                      : 'settings.anisette.dialog.addTitle'
-                  )}
-                </Modal.Heading>
-              </Modal.Header>
-              <Modal.Body className="flex flex-col gap-3">
-                <p className="text-muted text-sm">
-                  {t('settings.anisette.dialog.body')}
-                </p>
-                <TextField
-                  value={form.name}
-                  onChange={form.onNameChange}
-                  isInvalid={form.problems.name !== undefined}
-                  validationBehavior="aria"
-                  autoFocus
-                >
-                  <Label>{t('settings.anisette.dialog.name')}</Label>
-                  <Input
-                    placeholder={t('settings.anisette.dialog.namePlaceholder')}
-                  />
-                  {form.problems.name ? (
-                    <FieldError>{t(form.problems.name)}</FieldError>
-                  ) : null}
-                </TextField>
-                <TextField
-                  type="url"
-                  value={form.address}
-                  onChange={form.onAddressChange}
-                  isInvalid={form.problems.address !== undefined}
-                  validationBehavior="aria"
-                >
-                  <Label>{t('settings.anisette.dialog.address')}</Label>
-                  <Input
-                    inputMode="url"
-                    placeholder={t(
-                      'settings.anisette.dialog.addressPlaceholder'
-                    )}
-                  />
-                  {form.problems.address ? (
-                    <FieldError>{t(form.problems.address)}</FieldError>
-                  ) : (
-                    <Description>
-                      {t('settings.anisette.dialog.addressHint')}
-                    </Description>
-                  )}
-                </TextField>
-                <div
-                  className="flex min-h-6 items-center gap-2 text-sm"
-                  role="status"
-                >
-                  {form.test ? <ServerStatus state={form.test} /> : null}
-                  {form.test?.phase === 'bad' ? (
-                    <span className="text-muted">
-                      {t('settings.anisette.dialog.stillAdd')}
-                    </span>
-                  ) : null}
-                </div>
-              </Modal.Body>
-              <Modal.Footer className="flex flex-wrap justify-end gap-2">
-                <Button
-                  variant="ghost"
-                  onPress={onClose}
-                  isDisabled={form.isSaving}
-                >
-                  {t('prompts.cancel')}
-                </Button>
-                <Button
-                  variant="secondary"
-                  onPress={form.onTest}
-                  isDisabled={form.test?.phase === 'testing'}
-                >
-                  <Activity aria-hidden="true" className="size-4" />
-                  {t('settings.anisette.test')}
-                </Button>
-                <Button type="submit" isPending={form.isSaving}>
-                  {t(
-                    isEditing
-                      ? 'settings.anisette.dialog.save'
-                      : 'settings.anisette.add'
-                  )}
-                </Button>
-              </Modal.Footer>
-            </form>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog>
+          <form onSubmit={onSubmit}>
+            <Modal.Header>
+              <Modal.Heading>
+                {t(
+                  isEditing
+                    ? 'settings.anisette.dialog.editTitle'
+                    : 'settings.anisette.dialog.addTitle'
+                )}
+              </Modal.Heading>
+            </Modal.Header>
+            <Modal.Body className="flex flex-col gap-3">
+              <p className="text-muted text-sm">
+                {t('settings.anisette.dialog.body')}
+              </p>
+              <TextField
+                value={form.name}
+                onChange={form.onNameChange}
+                isInvalid={form.problems.name !== undefined}
+                validationBehavior="aria"
+                autoFocus
+              >
+                <Label>{t('settings.anisette.dialog.name')}</Label>
+                <Input
+                  placeholder={t('settings.anisette.dialog.namePlaceholder')}
+                />
+                {form.problems.name ? (
+                  <FieldError>{t(form.problems.name)}</FieldError>
+                ) : null}
+              </TextField>
+              <TextField
+                type="url"
+                value={form.address}
+                onChange={form.onAddressChange}
+                isInvalid={form.problems.address !== undefined}
+                validationBehavior="aria"
+              >
+                <Label>{t('settings.anisette.dialog.address')}</Label>
+                <Input
+                  inputMode="url"
+                  placeholder={t('settings.anisette.dialog.addressPlaceholder')}
+                />
+                {form.problems.address ? (
+                  <FieldError>{t(form.problems.address)}</FieldError>
+                ) : (
+                  <Description>
+                    {t('settings.anisette.dialog.addressHint')}
+                  </Description>
+                )}
+              </TextField>
+              <div
+                className="flex min-h-6 items-center gap-2 text-sm"
+                role="status"
+              >
+                {form.test ? <ServerStatus state={form.test} /> : null}
+                {form.test?.phase === 'bad' ? (
+                  <span className="text-muted">
+                    {t('settings.anisette.dialog.stillAdd')}
+                  </span>
+                ) : null}
+              </div>
+            </Modal.Body>
+            <Modal.Footer className="flex flex-wrap justify-end gap-2">
+              <Button
+                variant="ghost"
+                onPress={onClose}
+                isDisabled={form.isSaving}
+              >
+                {t('prompts.cancel')}
+              </Button>
+              <Button
+                variant="secondary"
+                onPress={form.onTest}
+                isDisabled={form.test?.phase === 'testing'}
+              >
+                <Activity aria-hidden="true" className="size-4" />
+                {t('settings.anisette.test')}
+              </Button>
+              <Button type="submit" isPending={form.isSaving}>
+                {t(
+                  isEditing
+                    ? 'settings.anisette.dialog.save'
+                    : 'settings.anisette.add'
+                )}
+              </Button>
+            </Modal.Footer>
+          </form>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

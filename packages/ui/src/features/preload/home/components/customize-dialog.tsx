@@ -105,121 +105,115 @@ export const CustomizeDialog = ({
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog>
-            <form
-              className="flex min-h-0 flex-1 flex-col"
-              onSubmit={onFormSubmit}
-            >
-              <Modal.Header>
-                <Modal.Heading>
-                  {t(
-                    copyMode
-                      ? 'preload.duplicate.title'
-                      : 'preload.customize.title',
-                    { name: originalName }
-                  )}
-                </Modal.Heading>
-              </Modal.Header>
-              <Modal.Body className="flex flex-col gap-3">
-                <p className="text-muted text-sm">
-                  {t(
-                    copyMode
-                      ? 'preload.customize.copyBody'
-                      : 'preload.customize.body'
-                  )}
-                </p>
-                <TextField
-                  value={displayName}
-                  onChange={onDisplayNameChange}
-                  isInvalid={nameProblem}
-                  autoFocus
-                >
-                  <Label>{t('preload.customize.nameLabel')}</Label>
-                  <Input
-                    autoComplete="off"
-                    maxLength={120}
-                    placeholder={originalName}
-                  />
-                  {nameProblem ? (
-                    <FieldError>
-                      {t('preload.customize.invalidName')}
-                    </FieldError>
-                  ) : null}
-                </TextField>
-                <p className="-mt-2 text-muted text-xs">
-                  {t('preload.customize.nameHint')}
-                </p>
-                <TextField
-                  value={bundleId}
-                  onChange={onBundleIdChange}
-                  isInvalid={bundleProblem !== undefined}
-                >
-                  <Label>{t('preload.customize.bundleLabel')}</Label>
-                  <Input
-                    autoComplete="off"
-                    spellCheck={false}
-                    placeholder={defaultBundleId}
-                  />
-                  {bundleProblem ? (
-                    <FieldError>
-                      {t(bundleProblemKey(bundleProblem))}
-                    </FieldError>
-                  ) : null}
-                </TextField>
-                <p className="-mt-2 break-all text-muted text-xs">
-                  {t('preload.customize.bundleHint')}
-                </p>
-                <Checkbox
-                  isSelected={stripExtensions}
-                  onChange={setStripExtensions}
-                  className="w-full"
-                >
-                  <Checkbox.Content>
-                    <Checkbox.Control>
-                      <Checkbox.Indicator />
-                    </Checkbox.Control>
-                    <Label className="text-sm">
-                      {t('preload.customize.stripLabel')}
-                    </Label>
-                  </Checkbox.Content>
-                  <Description>{t('preload.customize.stripHint')}</Description>
-                </Checkbox>
-                <p className="flex gap-2 rounded-xl bg-warning-soft px-3 py-2 text-warning-soft-foreground text-xs">
-                  <TriangleAlert
-                    aria-hidden="true"
-                    className="mt-0.5 size-3.5 shrink-0"
-                  />
-                  <span>{t('preload.customize.warning')}</span>
-                </p>
-              </Modal.Body>
-              <Modal.Footer className="flex flex-wrap justify-end gap-2">
-                {!copyMode ? (
-                  <Button
-                    variant="ghost"
-                    className="mr-auto shrink-0"
-                    onPress={onReset}
-                  >
-                    {t('preload.customize.reset')}
-                  </Button>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog>
+          <form
+            className="flex min-h-0 flex-1 flex-col"
+            onSubmit={onFormSubmit}
+          >
+            <Modal.Header>
+              <Modal.Heading>
+                {t(
+                  copyMode
+                    ? 'preload.duplicate.title'
+                    : 'preload.customize.title',
+                  { name: originalName }
+                )}
+              </Modal.Heading>
+            </Modal.Header>
+            <Modal.Body className="flex flex-col gap-3">
+              <p className="text-muted text-sm">
+                {t(
+                  copyMode
+                    ? 'preload.customize.copyBody'
+                    : 'preload.customize.body'
+                )}
+              </p>
+              <TextField
+                value={displayName}
+                onChange={onDisplayNameChange}
+                isInvalid={nameProblem}
+                autoFocus
+              >
+                <Label>{t('preload.customize.nameLabel')}</Label>
+                <Input
+                  autoComplete="off"
+                  maxLength={120}
+                  placeholder={originalName}
+                />
+                {nameProblem ? (
+                  <FieldError>{t('preload.customize.invalidName')}</FieldError>
                 ) : null}
+              </TextField>
+              <p className="-mt-2 text-muted text-xs">
+                {t('preload.customize.nameHint')}
+              </p>
+              <TextField
+                value={bundleId}
+                onChange={onBundleIdChange}
+                isInvalid={bundleProblem !== undefined}
+              >
+                <Label>{t('preload.customize.bundleLabel')}</Label>
+                <Input
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder={defaultBundleId}
+                />
+                {bundleProblem ? (
+                  <FieldError>{t(bundleProblemKey(bundleProblem))}</FieldError>
+                ) : null}
+              </TextField>
+              <p className="-mt-2 break-all text-muted text-xs">
+                {t('preload.customize.bundleHint')}
+              </p>
+              <Checkbox
+                isSelected={stripExtensions}
+                onChange={setStripExtensions}
+                className="w-full"
+              >
+                <Checkbox.Content>
+                  <Checkbox.Control>
+                    <Checkbox.Indicator />
+                  </Checkbox.Control>
+                  <Label className="text-sm">
+                    {t('preload.customize.stripLabel')}
+                  </Label>
+                </Checkbox.Content>
+                <Description>{t('preload.customize.stripHint')}</Description>
+              </Checkbox>
+              <p className="flex gap-2 rounded-xl bg-warning-soft px-3 py-2 text-warning-soft-foreground text-xs">
+                <TriangleAlert
+                  aria-hidden="true"
+                  className="mt-0.5 size-3.5 shrink-0"
+                />
+                <span>{t('preload.customize.warning')}</span>
+              </p>
+            </Modal.Body>
+            <Modal.Footer className="flex flex-wrap justify-end gap-2">
+              {!copyMode ? (
                 <Button
-                  variant="tertiary"
-                  className="shrink-0"
-                  onPress={onCancel}
+                  variant="ghost"
+                  className="mr-auto shrink-0"
+                  onPress={onReset}
                 >
-                  {t('prompts.cancel')}
+                  {t('preload.customize.reset')}
                 </Button>
-                <Button type="submit" className="shrink-0">
-                  {t('preload.customize.save')}
-                </Button>
-              </Modal.Footer>
-            </form>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+              ) : null}
+              <Button
+                variant="tertiary"
+                className="shrink-0"
+                onPress={onCancel}
+              >
+                {t('prompts.cancel')}
+              </Button>
+              <Button type="submit" className="shrink-0">
+                {t('preload.customize.save')}
+              </Button>
+            </Modal.Footer>
+          </form>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

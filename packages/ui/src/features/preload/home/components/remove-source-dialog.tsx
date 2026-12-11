@@ -24,38 +24,36 @@ export const RemoveSourceDialog = ({
   const onConfirm = () => remove.mutate(source.id, { onSuccess: onClose })
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog role="alertdialog">
-            <Modal.Header>
-              <Modal.Heading>
-                {t('preload.removeSource.title', { name })}
-              </Modal.Heading>
-            </Modal.Header>
-            <Modal.Body>
-              <p className="text-sm">{t('preload.removeSource.body')}</p>
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end gap-2">
-              <Button
-                variant="tertiary"
-                onPress={onClose}
-                isDisabled={remove.isPending}
-              >
-                {t('prompts.cancel')}
-              </Button>
-              <Button
-                variant="danger"
-                onPress={onConfirm}
-                isPending={remove.isPending}
-                autoFocus
-              >
-                {t('preload.removeSource.confirm')}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog role="alertdialog">
+          <Modal.Header>
+            <Modal.Heading>
+              {t('preload.removeSource.title', { name })}
+            </Modal.Heading>
+          </Modal.Header>
+          <Modal.Body>
+            <p className="text-sm">{t('preload.removeSource.body')}</p>
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end gap-2">
+            <Button
+              variant="tertiary"
+              onPress={onClose}
+              isDisabled={remove.isPending}
+            >
+              {t('prompts.cancel')}
+            </Button>
+            <Button
+              variant="danger"
+              onPress={onConfirm}
+              isPending={remove.isPending}
+              autoFocus
+            >
+              {t('preload.removeSource.confirm')}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

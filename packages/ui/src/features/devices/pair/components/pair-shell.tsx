@@ -13,12 +13,10 @@ export const PairShell = ({ onClose, children }: PairShellProps) => {
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog className="sm:max-w-lg">{children}</Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog className="sm:max-w-lg">{children}</Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

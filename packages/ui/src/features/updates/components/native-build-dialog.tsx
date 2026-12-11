@@ -25,30 +25,28 @@ export const NativeBuildDialog = ({ url, onLater }: NativeBuildDialogProps) => {
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog role="alertdialog">
-            <Modal.Header>
-              <Modal.Heading>{t('updates.nativeBuild.title')}</Modal.Heading>
-            </Modal.Header>
-            <Modal.Body className="flex flex-col gap-3">
-              <p>{t('updates.nativeBuild.body')}</p>
-              <code className="break-all rounded-lg bg-surface-secondary px-3 py-2 text-muted text-xs">
-                {t('updates.nativeBuild.file')}
-              </code>
-            </Modal.Body>
-            <Modal.Footer className="flex justify-end gap-2">
-              <Button variant="tertiary" onPress={onLater}>
-                {t('updates.nativeBuild.later')}
-              </Button>
-              <Button onPress={onDownload}>
-                {t('updates.nativeBuild.download')}
-              </Button>
-            </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog role="alertdialog">
+          <Modal.Header>
+            <Modal.Heading>{t('updates.nativeBuild.title')}</Modal.Heading>
+          </Modal.Header>
+          <Modal.Body className="flex flex-col gap-3">
+            <p>{t('updates.nativeBuild.body')}</p>
+            <code className="break-all rounded-lg bg-surface-secondary px-3 py-2 text-muted text-xs">
+              {t('updates.nativeBuild.file')}
+            </code>
+          </Modal.Body>
+          <Modal.Footer className="flex justify-end gap-2">
+            <Button variant="tertiary" onPress={onLater}>
+              {t('updates.nativeBuild.later')}
+            </Button>
+            <Button onPress={onDownload}>
+              {t('updates.nativeBuild.download')}
+            </Button>
+          </Modal.Footer>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

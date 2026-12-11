@@ -63,56 +63,54 @@ export const PairingFilesDialog = ({
     actions.newRemote.mutate(undefined, { onSuccess: onBack })
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog className="max-w-2xl">
-            {step.kind === 'list' ? (
-              <PairingListStep
-                files={files}
-                focus={focus}
-                placing={
-                  actions.place.isPending
-                    ? actions.place.variables.bundleId
-                    : undefined
-                }
-                isBusy={isBusy}
-                error={actions.place.error}
-                onPlace={onPlace}
-                onRemove={onRemove}
-                onNewRemote={onNewRemote}
-                onClose={onClose}
-              />
-            ) : null}
-            {step.kind === 'add' ? (
-              <AddPairingStep
-                app={step.app}
-                isPending={actions.place.isPending}
-                error={actions.place.error}
-                onAdd={onAdd}
-                onBack={onBack}
-              />
-            ) : null}
-            {step.kind === 'remove' ? (
-              <RemovePairingStep
-                app={step.app}
-                isPending={actions.remove.isPending}
-                error={actions.remove.error}
-                onConfirm={onConfirmRemove}
-                onBack={onBack}
-              />
-            ) : null}
-            {step.kind === 'newRemote' ? (
-              <NewRemoteStep
-                isPending={actions.newRemote.isPending}
-                error={actions.newRemote.error}
-                onConfirm={onConfirmNewRemote}
-                onBack={onBack}
-              />
-            ) : null}
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+    <Modal.Backdrop isOpen onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog className="max-w-2xl">
+          {step.kind === 'list' ? (
+            <PairingListStep
+              files={files}
+              focus={focus}
+              placing={
+                actions.place.isPending
+                  ? actions.place.variables.bundleId
+                  : undefined
+              }
+              isBusy={isBusy}
+              error={actions.place.error}
+              onPlace={onPlace}
+              onRemove={onRemove}
+              onNewRemote={onNewRemote}
+              onClose={onClose}
+            />
+          ) : null}
+          {step.kind === 'add' ? (
+            <AddPairingStep
+              app={step.app}
+              isPending={actions.place.isPending}
+              error={actions.place.error}
+              onAdd={onAdd}
+              onBack={onBack}
+            />
+          ) : null}
+          {step.kind === 'remove' ? (
+            <RemovePairingStep
+              app={step.app}
+              isPending={actions.remove.isPending}
+              error={actions.remove.error}
+              onConfirm={onConfirmRemove}
+              onBack={onBack}
+            />
+          ) : null}
+          {step.kind === 'newRemote' ? (
+            <NewRemoteStep
+              isPending={actions.newRemote.isPending}
+              error={actions.newRemote.error}
+              onConfirm={onConfirmNewRemote}
+              onBack={onBack}
+            />
+          ) : null}
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }

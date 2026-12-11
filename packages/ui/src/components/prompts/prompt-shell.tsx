@@ -53,47 +53,42 @@ export const PromptShell = ({
   }
 
   return (
-    <Modal>
-      <Modal.Backdrop isOpen isDismissable={false} onOpenChange={onOpenChange}>
-        <Modal.Container placement="center">
-          <Modal.Dialog aria-busy={isPending}>
-            <form
-              onSubmit={onFormSubmit}
-              className="flex min-h-0 flex-col gap-4"
-            >
-              <Modal.Header>
-                <Modal.Heading>{title}</Modal.Heading>
-              </Modal.Header>
-              <Modal.Body className="flex flex-col gap-3">
-                <p className="text-muted text-sm">{description}</p>
-                {children}
-                <p aria-live="polite" className="min-h-5 text-muted text-sm">
-                  {isPending && pendingKey ? t(pendingKey) : null}
-                </p>
-              </Modal.Body>
-              <Modal.Footer className="flex flex-wrap justify-end gap-2">
+    <Modal.Backdrop isOpen isDismissable={false} onOpenChange={onOpenChange}>
+      <Modal.Container placement="center">
+        <Modal.Dialog aria-busy={isPending}>
+          <form onSubmit={onFormSubmit} className="flex min-h-0 flex-col gap-4">
+            <Modal.Header>
+              <Modal.Heading>{title}</Modal.Heading>
+            </Modal.Header>
+            <Modal.Body className="flex flex-col gap-3">
+              <p className="text-muted text-sm">{description}</p>
+              {children}
+              <p aria-live="polite" className="min-h-5 text-muted text-sm">
+                {isPending && pendingKey ? t(pendingKey) : null}
+              </p>
+            </Modal.Body>
+            <Modal.Footer className="flex flex-wrap justify-end gap-2">
+              <Button
+                variant="tertiary"
+                onPress={onDecline}
+                isDisabled={isPending}
+              >
+                {t(declineLabelKey)}
+              </Button>
+              {submit ? (
                 <Button
-                  variant="tertiary"
-                  onPress={onDecline}
-                  isDisabled={isPending}
+                  type="submit"
+                  variant={submit.isDestructive ? 'danger' : 'primary'}
+                  isDisabled={submit.isDisabled}
+                  isPending={isPending}
                 >
-                  {t(declineLabelKey)}
+                  {t(submit.labelKey, submit.labelValues ?? {})}
                 </Button>
-                {submit ? (
-                  <Button
-                    type="submit"
-                    variant={submit.isDestructive ? 'danger' : 'primary'}
-                    isDisabled={submit.isDisabled}
-                    isPending={isPending}
-                  >
-                    {t(submit.labelKey, submit.labelValues ?? {})}
-                  </Button>
-                ) : null}
-              </Modal.Footer>
-            </form>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
+              ) : null}
+            </Modal.Footer>
+          </form>
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
   )
 }
