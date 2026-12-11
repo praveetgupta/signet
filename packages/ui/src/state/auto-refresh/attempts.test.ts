@@ -5,7 +5,8 @@ import {
   canAutoRefreshAttempt,
   isFinalAutoRefreshAttempt,
   nextAutoRefreshRetryAt,
-  recordAutoRefreshAttempt
+  recordAutoRefreshAttempt,
+  stopAutoRefreshRetry
 } from '@ui/state/auto-refresh/attempts.ts'
 
 const HOUR = 60 * 60 * 1000
@@ -53,6 +54,14 @@ describe('automatic-refresh attempts', () => {
 
     const second = recordAutoRefreshAttempt(first, NOW + 6 * HOUR)
     expect(isFinalAutoRefreshAttempt(second)).toBe(true)
+  })
+
+  it('spends the retry budget for a failure waiting cannot fix', () => {
+    const stopped = stopAutoRefreshRetry()
+
+    expect(stopped.count).toBe(3)
+    expect(canAutoRefreshAttempt(stopped, Number.MAX_SAFE_INTEGER)).toBe(false)
+    expect(nextAutoRefreshRetryAt(stopped, NOW)).toBeUndefined()
   })
 
   it('only names a future retry time before the attempt budget is spent', () => {

@@ -23,7 +23,7 @@ import {
   ErrorCode,
   type FileSource,
   type HttpClient,
-  isTransientHttpStatus,
+  isRetryableDownloadFailure,
   retry,
   SignetError
 } from '@signet/kernel'
@@ -617,19 +617,6 @@ const downloadOnce = async (
   return { file, sha256: digest, cached: false }
 }
 
-const retryableDownloadFailure = (error: unknown): boolean => {
-  if (!(error instanceof SignetError)) return false
-  if (error.code === ErrorCode.Offline) return true
-  if (error.code !== ErrorCode.DownloadFailed) return false
-
-  const { status, received } = error.data ?? {}
-
-  return (
-    (typeof status === 'number' && isTransientHttpStatus(status)) ||
-    typeof received === 'number'
-  )
-}
-
 /** One download per URL at a time in this process; the second caller can continue or reuse what the first finished. */
 const downloadLocks = new Map<string, Promise<unknown>>()
 
@@ -654,7 +641,7 @@ const download = async (
 ): Promise<DirectDownloadResult> =>
   withDownloadLock(keysFor(ipa).primary, () =>
     retry(() => downloadOnce(deps, ipa, options), {
-      retryOn: retryableDownloadFailure,
+      retryOn: isRetryableDownloadFailure,
       ...compact({ signal: options.signal, sleep: deps.sleep })
     })
   )

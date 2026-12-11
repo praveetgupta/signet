@@ -17,7 +17,7 @@ import {
   compact,
   ErrorCode,
   type FileSource,
-  isTransientHttpStatus,
+  isRetryableDownloadFailure,
   retry,
   SignetError,
   toHex
@@ -152,20 +152,6 @@ const requestBodyOnce = async (
       message: `download answered HTTP ${response.status}`,
       data: { status: response.status, host: new URL(release.url).host }
     }
-  )
-}
-
-const retryableDownloadFailure = (error: unknown): boolean => {
-  if (!(error instanceof SignetError)) return false
-  if (error.code === ErrorCode.Offline) return true
-  if (error.code !== ErrorCode.DownloadFailed) return false
-
-  const { status, received } = error.data ?? {}
-
-  return (
-    (typeof status === 'number' && isTransientHttpStatus(status)) ||
-    // A connection that ends cleanly early otherwise looks final; the verified file is never kept, so resume it.
-    typeof received === 'number'
   )
 }
 
@@ -422,7 +408,7 @@ export const downloadRelease = async (
               options
             ),
       compact({
-        retryOn: retryableDownloadFailure,
+        retryOn: isRetryableDownloadFailure,
         sleep: deps.sleep,
         signal: options.signal,
         onRetry: (error: unknown, attempt: number, delayMs: number) =>

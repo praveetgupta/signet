@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useAppActions } from '@ui/features/apps/hooks/use-app-actions.ts'
 import { useApps } from '@ui/features/apps/hooks/use-apps.ts'
 import type { AppView } from '@ui/features/apps/types.ts'
 import { automaticAttention } from '@ui/features/apps/utils/attention.ts'
+import { canRetryAutomatically } from '@ui/features/apps/utils/automatic-retry.ts'
 import { dueAt } from '@ui/features/apps/utils/expiry.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
@@ -15,7 +16,8 @@ import {
   canAutoRefreshAttempt,
   isFinalAutoRefreshAttempt,
   nextAutoRefreshRetryAt,
-  recordAutoRefreshAttempt
+  recordAutoRefreshAttempt,
+  stopAutoRefreshRetry
 } from '@ui/state/auto-refresh/attempts.ts'
 import type { AutoRefreshAttempt } from '@ui/state/auto-refresh/types.ts'
 
@@ -25,14 +27,25 @@ const MAX_TIMER_MS = 2_147_483_647
 const keyOf = (view: AppView, scope: string) =>
   autoRefreshAttemptKey(`${scope}:${view.app.bundleId}`, view.app.expiresAt)
 
+/** Team-less profiles still need one stable retry/attention bucket. */
+const automaticTeamKey = (teamId: string | undefined): string =>
+  teamId ?? 'unknown-team'
+
+type AutomaticRunAttempt = {
+  readonly teamKey: string
+  readonly keys: readonly string[]
+  /** Whether the run this target started was the bounded final try when it was reserved. */
+  readonly final: boolean
+}
+
 /**
  * Refreshes apps by themselves while Signet is open: when automatic refresh is on, the device and Apple ID are
  * there and no install runs, the apps inside the refresh window are refreshed; apps signed by different teams use
  * separate queued runs. No polling: one timer
  * wakes it when the next app enters the window or a bounded retry becomes due, and new data (a device plugged
- * in, a run ended) wakes it too. An app is tried at most three times for one expiry (immediately, after six
- * hours, then after twelve), so a passing failure is not final but a persistent one does not loop. The final
- * failure is shown instead of staying behind the tray.
+ * in, a run ended) wakes it too. A failure that can plausibly clear by itself is tried at most three times for one
+ * expiry (immediately, after six hours, then after twelve); one that needs the user is shown at once instead of
+ * retried silently. The final failure of a retryable one is shown too, instead of staying behind the tray.
  */
 export const useAutoRefresh = () => {
   const { device, account, settings, managed, due } = useApps()
@@ -46,7 +59,10 @@ export const useAutoRefresh = () => {
   const failedTitle = t('apps.auto.notifyFailed.title')
   const failedBody = t('apps.auto.notifyFailed.body')
   const tried = useRef(new Map<string, AutoRefreshAttempt>())
-  const automaticFinalAttempts = useRef(new Set<string>())
+  const automaticRunAttempts = useRef(
+    new WeakMap<object, AutomaticRunAttempt>()
+  )
+  const automaticFailureAttention = useRef(new Set<string>())
   // Waking re-renders: the next due time is worked out again, and with it the next timer.
   const [, setWake] = useState(0)
   const isBusy = isRunActive(run?.view)
@@ -54,9 +70,77 @@ export const useAutoRefresh = () => {
   const nowMs = Date.now()
   // Backoff is per device and Apple ID: choosing another one is a new situation, not a reason to keep waiting.
   const scope = `${device?.udid ?? 'no-device'}:${account?.id ?? 'no-account'}`
-  const fresh = due.filter((view) =>
-    canAutoRefreshAttempt(tried.current.get(keyOf(view, scope)), nowMs)
+  const surfaceFailure = useCallback(
+    ({
+      teamKey,
+      keys,
+      retryable
+    }: {
+      readonly teamKey: string
+      readonly keys: readonly string[]
+      readonly retryable: boolean
+    }) => {
+      if (automaticFailureAttention.current.has(teamKey)) return
+      automaticFailureAttention.current.add(teamKey)
+      if (!retryable) {
+        for (const key of keys) tried.current.set(key, stopAutoRefreshRetry())
+        // Recompute the wake timer: no backoff remains for the apps this run cannot refresh.
+        setWake((count) => count + 1)
+      }
+      logger.warn(
+        retryable
+          ? 'automatic refresh failed on its final retry; getting attention'
+          : 'automatic refresh cannot succeed by waiting; getting attention'
+      )
+      void automaticAttention({
+        focused,
+        input: {
+          kind: 'automatic-refresh-failed',
+          title: failedTitle,
+          body: failedBody
+        },
+        notifications,
+        backgroundMode,
+        logger
+      })
+    },
+    [focused, failedTitle, failedBody, notifications, backgroundMode, logger]
   )
+  const automaticRunAttempt =
+    run?.kind === 'apps' && run.automatic === true
+      ? automaticRunAttempts.current.get(run.input)
+      : undefined
+  const automaticFailure =
+    run?.kind === 'apps' &&
+    run.automatic === true &&
+    run.view.status === 'failed' &&
+    run.view.failure !== undefined
+      ? {
+          teamKey:
+            automaticRunAttempt?.teamKey ?? automaticTeamKey(run.input.teamId),
+          keys: automaticRunAttempt?.keys ?? [],
+          final: automaticRunAttempt?.final === true,
+          error: run.view.failure.error
+        }
+      : undefined
+  const automaticRetryable =
+    automaticFailure !== undefined &&
+    canRetryAutomatically(automaticFailure.error)
+  // Even before the failure effect below has spent these attempts, a woken timer must not start a retry
+  // for a failure this render can already tell waiting cannot fix.
+  const blockedKeys = new Set(
+    automaticFailure !== undefined && !automaticRetryable
+      ? automaticFailure.keys
+      : undefined
+  )
+  const fresh = due.filter((view) => {
+    const key = keyOf(view, scope)
+
+    return (
+      !blockedKeys.has(key) &&
+      canAutoRefreshAttempt(tried.current.get(key), nowMs)
+    )
+  })
 
   useEffect(() => {
     if (!canRun || fresh.length === 0) return
@@ -64,20 +148,30 @@ export const useAutoRefresh = () => {
       automatic: true,
       isFinalAttempt: (view) =>
         isFinalAutoRefreshAttempt(tried.current.get(keyOf(view, scope))),
-      onAttempt: (attempted) => {
+      onAttempt: (attempted, target) => {
         const startedAt = Date.now()
         let final = false
+        const keys: string[] = []
         for (const view of attempted) {
           const key = keyOf(view, scope)
+          keys.push(key)
           const attempt = tried.current.get(key)
           final = final || isFinalAutoRefreshAttempt(attempt)
           tried.current.set(key, recordAutoRefreshAttempt(attempt, startedAt))
         }
-        const teamId = attempted[0]?.app.teamId
-        if (teamId !== undefined) {
-          if (final) automaticFinalAttempts.current.add(teamId)
-          else automaticFinalAttempts.current.delete(teamId)
-        }
+        const teamKey = automaticTeamKey(attempted[0]?.app.teamId)
+        automaticRunAttempts.current.set(target, { teamKey, keys, final })
+        automaticFailureAttention.current.delete(teamKey)
+      },
+      onFailure: (target, error) => {
+        const attempt = automaticRunAttempts.current.get(target)
+        if (!attempt || canRetryAutomatically(error)) return
+        // The caller has already shown Signet so the coming run can explain the failure. Remember that attention
+        // and spend the backoff here: the run's own failure must not notify again or retry silently.
+        automaticFailureAttention.current.add(attempt.teamKey)
+        for (const key of attempt.keys)
+          tried.current.set(key, stopAutoRefreshRetry())
+        setWake((count) => count + 1)
       }
     })
   }, [canRun, fresh, refresh, scope])
@@ -110,43 +204,27 @@ export const useAutoRefresh = () => {
     logger
   ])
 
-  // The first failures can be passing network/device trouble and are retried quietly. When the bounded tries are
-  // spent, the existing failure and its recovery must not stay behind the tray while the app expires.
-  const automaticFailedTeam =
-    run?.kind === 'apps' &&
-    run.automatic === true &&
-    run.view.status === 'failed'
-      ? run.input.teamId
-      : undefined
+  // Passing network/device trouble is retried quietly. A failure waiting cannot fix—and the final failure of one
+  // that can—is surfaced instead of staying behind the tray while the app expires.
+  const automaticFailedTeam = automaticFailure?.teamKey
   const automaticFailed =
+    automaticFailure !== undefined &&
     automaticFailedTeam !== undefined &&
-    automaticFinalAttempts.current.has(automaticFailedTeam)
+    !automaticFailureAttention.current.has(automaticFailedTeam) &&
+    (!automaticRetryable || automaticFailure.final)
   useEffect(() => {
     if (!automaticFailed || automaticFailedTeam === undefined) return
-    automaticFinalAttempts.current.delete(automaticFailedTeam)
-    logger.warn(
-      'automatic refresh failed on its final retry; getting attention'
-    )
-    void automaticAttention({
-      focused,
-      input: {
-        kind: 'automatic-refresh-failed',
-        title: failedTitle,
-        body: failedBody
-      },
-      notifications,
-      backgroundMode,
-      logger
+    surfaceFailure({
+      teamKey: automaticFailedTeam,
+      keys: automaticFailure?.keys ?? [],
+      retryable: automaticRetryable
     })
   }, [
     automaticFailed,
     automaticFailedTeam,
-    focused,
-    failedTitle,
-    failedBody,
-    notifications,
-    backgroundMode,
-    logger
+    automaticRetryable,
+    automaticFailure?.keys,
+    surfaceFailure
   ])
 
   // Wake up when the next app enters the refresh window, or when a failed try may be made again.

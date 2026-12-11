@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
+import { ErrorCode, SignetError } from '@kernel/errors/index.ts'
 import {
   backoffDelay,
+  isRetryableDownloadFailure,
   isTransientHttpStatus,
   retry
 } from '@kernel/retry/retry.ts'
@@ -50,5 +52,36 @@ describe('retry', () => {
   it('knows which HTTP statuses are transient', () => {
     expect([429, 502, 503, 504].every(isTransientHttpStatus)).toBe(true)
     expect([400, 401, 403, 404, 500].some(isTransientHttpStatus)).toBe(false)
+  })
+
+  it('knows which download failures can finish later', () => {
+    expect(isRetryableDownloadFailure(new SignetError(ErrorCode.Offline))).toBe(
+      true
+    )
+    expect(
+      isRetryableDownloadFailure(
+        new SignetError(ErrorCode.DownloadFailed, { data: { status: 503 } })
+      )
+    ).toBe(true)
+    expect(
+      isRetryableDownloadFailure(
+        new SignetError(ErrorCode.DownloadFailed, {
+          data: { received: 100, total: 200 }
+        })
+      )
+    ).toBe(true)
+  })
+
+  it('does not retry deterministic download failures', () => {
+    for (const error of [
+      new SignetError(ErrorCode.DownloadFailed, { data: { status: 404 } }),
+      new SignetError(ErrorCode.DownloadFailed, {
+        data: { reason: 'exceeds-limit' }
+      }),
+      new SignetError(ErrorCode.ChecksumMismatch),
+      new SignetError(ErrorCode.DeviceLocked),
+      new Error('offline')
+    ])
+      expect(isRetryableDownloadFailure(error)).toBe(false)
   })
 })

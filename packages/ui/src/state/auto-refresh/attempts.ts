@@ -47,3 +47,9 @@ export const nextAutoRefreshRetryAt = (
   attempt.nextAt > now
     ? attempt.nextAt
     : undefined
+
+/** Spending the retry budget without another try: deterministic failures wait for the expiry to change. */
+export const stopAutoRefreshRetry = (): AutoRefreshAttempt => ({
+  count: AUTO_REFRESH_MAX_ATTEMPTS,
+  nextAt: Number.POSITIVE_INFINITY
+})

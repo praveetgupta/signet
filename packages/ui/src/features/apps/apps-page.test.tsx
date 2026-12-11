@@ -45,6 +45,22 @@ const hideWindowFocus = () => {
   onTestFinished(() => focus.mockRestore())
 }
 
+const failingRefreshRun = (error: SignetError) =>
+  startScriptedRun({
+    pipelineId: 'refreshApps',
+    steps: [
+      {
+        stepId: 'install-0',
+        labelKey: StepLabel.install,
+        run: async () => {
+          throw error
+        }
+      }
+    ],
+    initial: {},
+    delayMs: 0
+  })
+
 const rowOf = async (name: string) =>
   waitFor(() => {
     const row = within(screen.getByRole('list', { name: t('apps.list.title') }))
@@ -288,8 +304,16 @@ describe('the Apps page', () => {
     )
 
     await waitFor(() => expect(installRuns).toHaveBeenCalledTimes(2), {
-      timeout: 3000
+      timeout: 8000
     })
+    // Calls only say each run started. Wait for their handles so a slow parallel test run cannot mistake
+    // unfinished fake work for a missing update.
+    await Promise.all(
+      installRuns.mock.results.map((result) => {
+        if (result.type !== 'return') throw new Error('install run rejected')
+        return result.value.result
+      })
+    )
     const runTeams = installRuns.mock.calls.map(([input]) => input.teamId)
     expect([...new Set(runTeams)].sort()).toEqual(['FAKETEAM01', 'FAKETEAM02'])
     expect(
@@ -345,15 +369,38 @@ describe('the Apps page', () => {
   })
 
   it('tries automatic refresh again after a passing failure instead of giving up for that expiry', async () => {
-    await renderApp('/apps', { scenario: 'apps-expired-device-locked' })
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-offline',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    await renderApp('/apps', { engine })
 
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalledOnce(), {
+      timeout: 8000
+    })
+    const first = refreshRuns.mock.results[0]
+    if (first?.type !== 'return') throw new Error('first automatic try missing')
+    await first.value.result
     expect(
       await screen.findByText(
-        t('apps.failed.title', { reason: t('errors.device.locked.title') }),
+        t('apps.failed.title', { reason: t('errors.net.offline.title') }),
         undefined,
         { timeout: 3000 }
       )
     ).toBeDefined()
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalledTimes(2), {
+      timeout: 8000
+    })
+    const retry = refreshRuns.mock.results[1]
+    if (retry?.type !== 'return') throw new Error('automatic retry missing')
+    await retry.value.result
     await waitFor(
       async () =>
         expect((await rowOf('CometPlayer')).textContent).toMatch(
@@ -647,31 +694,77 @@ describe('the Apps page', () => {
     expect(revealOrder).toBeLessThan(refreshOrder)
   })
 
-  it('notifies when an automatic refresh still fails on its final retry', async () => {
+  it('shows a deterministic certificate-check failure once instead of retrying it silently', async () => {
     hideWindowFocus()
     const backing = createFakeEngine({
       scenario: 'apps-expired',
       delayMs: 0,
       appleDelayMs: 0
     })
-    const failingRun = () =>
-      startScriptedRun({
-        pipelineId: 'refreshApps',
-        steps: [
-          {
-            stepId: 'install-0',
-            labelKey: StepLabel.install,
-            run: async () => {
-              throw new SignetError(ErrorCode.DeviceLocked)
-            }
-          }
-        ],
-        initial: {},
-        delayMs: 0
-      }) as unknown as ReturnType<typeof backing.refreshApps>
+    const error = new SignetError(ErrorCode.DeviceLocked)
+    const plans = vi.spyOn(backing, 'refreshPlan').mockRejectedValue(error)
     const refreshRuns = vi
       .spyOn(backing, 'refreshApps')
-      .mockImplementation(failingRun)
+      .mockImplementation(
+        () =>
+          failingRefreshRun(error) as unknown as ReturnType<
+            typeof backing.refreshApps
+          >
+      )
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    const showAttention = vi.fn(async () => true)
+
+    await renderApp('/apps', {
+      engine,
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal: vi.fn(async () => undefined)
+      },
+      notifications: { showAttention }
+    })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalledOnce(), {
+      timeout: 3000
+    })
+    await waitFor(() => expect(showAttention).toHaveBeenCalledOnce())
+    const attentionOrder = showAttention.mock.invocationCallOrder[0]
+    const refreshOrder = refreshRuns.mock.invocationCallOrder[0]
+    if (attentionOrder === undefined || refreshOrder === undefined)
+      throw new Error('attention and refresh call order missing')
+    expect(attentionOrder).toBeLessThan(refreshOrder)
+    // The mocked backoff would allow two more silent tries within this window.
+    await new Promise((resolve) => setTimeout(resolve, 90))
+    expect(plans).toHaveBeenCalledOnce()
+    expect(refreshRuns).toHaveBeenCalledOnce()
+    expect(showAttention).toHaveBeenCalledOnce()
+    expect(
+      screen.getByText(
+        t('apps.failed.title', { reason: t('errors.device.locked.title') })
+      )
+    ).toBeDefined()
+  })
+
+  it('notifies immediately when automatic refresh cannot succeed by waiting', async () => {
+    hideWindowFocus()
+    const backing = createFakeEngine({
+      scenario: 'apps-expired',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const refreshRuns = vi
+      .spyOn(backing, 'refreshApps')
+      .mockImplementation(
+        () =>
+          failingRefreshRun(
+            new SignetError(ErrorCode.DeviceLocked)
+          ) as unknown as ReturnType<typeof backing.refreshApps>
+      )
     const engine = createFakeEngineClient({
       delayMs: 0,
       appleDelayMs: 0,
@@ -700,12 +793,69 @@ describe('the Apps page', () => {
       body: t('apps.auto.notifyFailed.body')
     })
     expect(reveal).not.toHaveBeenCalled()
-    await waitFor(() => expect(refreshRuns).toHaveBeenCalledTimes(3))
+    // The mocked backoff would allow two more tries within this window if the deterministic failure were still retried.
+    await new Promise((resolve) => setTimeout(resolve, 90))
+    expect(refreshRuns).toHaveBeenCalledOnce()
+    expect(showAttention).toHaveBeenCalledOnce()
     expect(
       screen.getByText(
         t('apps.failed.title', { reason: t('errors.device.locked.title') })
       )
     ).toBeDefined()
+  })
+
+  it('keeps bounded backoff for a transient failure before its final notification', async () => {
+    hideWindowFocus()
+    const backing = createFakeEngine({
+      scenario: 'apps-expired',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const refreshRuns = vi
+      .spyOn(backing, 'refreshApps')
+      .mockImplementation(
+        () =>
+          failingRefreshRun(
+            new SignetError(ErrorCode.Offline)
+          ) as unknown as ReturnType<typeof backing.refreshApps>
+      )
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+    const showAttention = vi.fn(async () => true)
+
+    await renderApp('/apps', {
+      engine,
+      backgroundMode: {
+        isEnabled: vi.fn(async () => false),
+        setEnabled: vi.fn(async () => undefined),
+        reveal: vi.fn(async () => undefined)
+      },
+      notifications: { showAttention }
+    })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalledTimes(3), {
+      timeout: 3000
+    })
+    await waitFor(() => expect(showAttention).toHaveBeenCalledOnce(), {
+      timeout: 3000
+    })
+    const finalRunOrder = refreshRuns.mock.invocationCallOrder[2]
+    const attentionOrder = showAttention.mock.invocationCallOrder[0]
+    if (finalRunOrder === undefined || attentionOrder === undefined)
+      throw new Error('final run and attention call order missing')
+    expect(attentionOrder).toBeGreaterThan(finalRunOrder)
+    expect(showAttention).toHaveBeenCalledWith({
+      kind: 'automatic-refresh-failed',
+      title: t('apps.auto.notifyFailed.title'),
+      body: t('apps.auto.notifyFailed.body')
+    })
+    // Three is the whole bounded budget: no fourth silent try follows.
+    await new Promise((resolve) => setTimeout(resolve, 90))
+    expect(refreshRuns).toHaveBeenCalledTimes(3)
   })
 
   it('still lets a manual refresh go on when the plan check does not answer', async () => {

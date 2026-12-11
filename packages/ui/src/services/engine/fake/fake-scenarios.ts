@@ -21,6 +21,7 @@ export const fakeScenarioIds = [
   'apps-due',
   'apps-expired',
   'apps-expired-device-locked',
+  'apps-expired-offline',
   'apps-expired-plan-offline',
   'apps-expired-session-expired',
   'apps-expired-certificate-limit',
@@ -69,6 +70,10 @@ export const fakeFailures: Partial<Record<FakeScenarioId, FakeFailure>> = {
   'apps-expired-device-locked': {
     stepId: 'install-0',
     code: ErrorCode.DeviceLocked
+  },
+  'apps-expired-offline': {
+    stepId: 'install-0',
+    code: ErrorCode.Offline
   },
   'device-support': { stepId: 'device', code: ErrorCode.UsbmuxdUnavailable },
   'app-id-quota': { stepId: 'app-ids', code: ErrorCode.AppIdQuotaExceeded },

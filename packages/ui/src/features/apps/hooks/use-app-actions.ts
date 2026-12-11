@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next'
 
 import { ErrorCode, SignetError } from '@signet/kernel'
 import { REFRESH_PLAN_KEY } from '@ui/features/apps/constants.ts'
-import type { AppView } from '@ui/features/apps/types.ts'
+import type { AppView, RefreshOptions } from '@ui/features/apps/types.ts'
 import { automaticAttention } from '@ui/features/apps/utils/attention.ts'
+import { canRetryAutomatically } from '@ui/features/apps/utils/automatic-retry.ts'
 import { refreshBatch } from '@ui/features/apps/utils/refresh-batch.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import { useActiveAccount, useDeviceInUse } from '@ui/hooks/use-selection.ts'
@@ -59,14 +60,6 @@ const groupsByTeam = (views: readonly AppView[]): AppView[][] => {
   }
 
   return [...groups.values()]
-}
-
-type RefreshOptions = {
-  readonly onAttempt?: (views: readonly AppView[]) => void
-  /** Automatic refresh: Apple's non-interactive check must answer, and any later question reveals the window. */
-  readonly automatic?: boolean
-  /** Whether this expiry's try about to start is its last bounded one. */
-  readonly isFinalAttempt?: (view: AppView) => boolean
 }
 
 /**
@@ -142,19 +135,20 @@ export const useAppActions = () => {
     const finalAttempt = group.some(
       (view) => options.isFinalAttempt?.(view) === true
     )
-    // Synchronous, before the first await: automatic refresh can reserve its bounded attempt without a second
-    // render slipping in and asking Apple twice.
-    options.onAttempt?.(group)
-
     const target = {
       udid: device.udid,
       accountId: account.id,
       teamId: first.app.teamId
     }
+    // Synchronous, before the first await: automatic refresh can reserve its bounded attempt without a second
+    // render slipping in and asking Apple twice.
+    options.onAttempt?.(group, target)
     // Manual refresh may go on without Apple's answer (the run then shows what's wrong). So may an automatic
-    // refresh when sign-in is needed, once the window is shown, or when this is its final bounded try. Any other
-    // failed non-interactive check is postponed, since the run could otherwise stall behind the tray first.
+    // refresh when sign-in is needed, once the window is shown, when the failure is one waiting cannot fix, or
+    // when this is its final bounded try. A passing failed check is postponed, since the run could otherwise
+    // stall behind the tray first.
     let signInNeeded = false
+    let failureWaitingCannotFix: unknown
     const decisions = await plan
       .mutateAsync({
         ...target,
@@ -163,6 +157,10 @@ export const useAppActions = () => {
       .catch((error: unknown) => {
         if (needsInteractiveSignIn(error)) {
           signInNeeded = true
+          return undefined
+        }
+        if (options.automatic === true && !canRetryAutomatically(error)) {
+          failureWaitingCannotFix = error
           return undefined
         }
         if (options.automatic)
@@ -174,21 +172,39 @@ export const useAppActions = () => {
           )
         return undefined
       })
-    if (
-      decisions === undefined &&
-      !(await mayContinueWithoutPlan(
-        signInNeeded,
-        finalAttempt,
-        options.automatic === true
-      ))
-    )
-      return false
+    if (decisions === undefined) {
+      if (failureWaitingCannotFix !== undefined) {
+        // Show the run that is about to fail rather than a notification with no recovery details. Recording the
+        // spent retry below also keeps the run's own failure from asking for attention a second time.
+        logger.warn(
+          'automatic refresh cannot succeed by waiting; getting attention',
+          {
+            error: failureWaitingCannotFix
+          }
+        )
+        if (!(await attentionForAutomaticRefresh('failure'))) return false
+        options.onFailure?.(target, failureWaitingCannotFix)
+      } else if (
+        !(await mayContinueWithoutPlan(
+          signInNeeded,
+          finalAttempt,
+          options.automatic === true
+        ))
+      )
+        return false
+    }
 
     const { reinstall, profiles } = refreshBatch(group, decisions)
     if (reinstall.length + profiles.length === 0) return false
     // The Engine numbers the apps installed again first, then the ones getting new profiles.
+    // Keep the run input the same object the attempt callback saw: automatic refresh uses that identity to
+    // attribute a later failure to exactly this try, not the previous one still on screen while Apple is asked.
+    const input = Object.assign(target, {
+      apps: reinstall.map(({ view }) => refreshSource(view))
+    })
+
     return startApps(
-      { ...target, apps: reinstall.map(({ view }) => refreshSource(view)) },
+      input,
       [
         ...reinstall.map(({ view, refresh: kind }) => ({
           name: view.app.name,

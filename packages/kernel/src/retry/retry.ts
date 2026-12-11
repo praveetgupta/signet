@@ -1,5 +1,6 @@
 // Retry with exponential backoff and jitter. Callers decide which failures are worth retrying.
 
+import { ErrorCode, SignetError } from '@kernel/errors/index.ts'
 import { TRANSIENT_HTTP_STATUSES } from '@kernel/retry/constants.ts'
 
 const DEFAULT_ATTEMPTS = 4
@@ -78,3 +79,17 @@ export const retry = async <T>(
 /** HTTP statuses that are worth retrying: rate limits and temporary server failures. */
 export const isTransientHttpStatus = (status: number): boolean =>
   TRANSIENT_HTTP_STATUSES.has(status)
+
+/** Whether a failed download can plausibly finish on a later attempt: the network dropped, the server rate-limited or failed temporarily, or verified-length bytes stopped incomplete. */
+export const isRetryableDownloadFailure = (error: unknown): boolean => {
+  if (!(error instanceof SignetError)) return false
+  if (error.code === ErrorCode.Offline) return true
+  if (error.code !== ErrorCode.DownloadFailed) return false
+
+  const { status, received } = error.data ?? {}
+
+  return (
+    (typeof status === 'number' && isTransientHttpStatus(status)) ||
+    typeof received === 'number'
+  )
+}

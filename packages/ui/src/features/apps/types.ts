@@ -61,6 +61,25 @@ export type SourceChoice = {
   readonly version: string
 }
 
+export type RefreshTarget = {
+  readonly udid: string
+  readonly accountId: string
+  readonly teamId: string
+}
+
+export type RefreshOptions = {
+  readonly onAttempt?: (
+    views: readonly AppView[],
+    target: RefreshTarget
+  ) => void
+  /** An automatic certificate check failed in a way waiting cannot fix. */
+  readonly onFailure?: (target: RefreshTarget, error: unknown) => void
+  /** Automatic refresh: Apple's non-interactive check must answer, and any later question reveals the window. */
+  readonly automatic?: boolean
+  /** Whether this expiry's try about to start is its last bounded one. */
+  readonly isFinalAttempt?: (view: AppView) => boolean
+}
+
 /** Where an app is in a run started from the Apps page. */
 export type AppRunState =
   /** Refresh asks Apple first which apps need only a new profile. */
