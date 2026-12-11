@@ -50,7 +50,12 @@ const ensureOk = (response: PlistDict, messageType: string): PlistDict => {
 
 export const createMisagent = (
   link: Link,
-  options: { limits: FrameLimits; logger: Logger }
+  options: {
+    limits: FrameLimits
+    logger: Logger
+    /** The longest silence accepted for one quick answer. */
+    answerTimeoutMs?: number
+  }
 ): Misagent => {
   const { limits, logger } = options
 
@@ -67,7 +72,7 @@ export const createMisagent = (
         ...fields
       ])
     )
-    return receivePlist(link, limits, 'misagent')
+    return receivePlist(link, limits, 'misagent', options.answerTimeoutMs)
   }
 
   const summarize = (raw: Uint8Array): DeviceProfile[] => {

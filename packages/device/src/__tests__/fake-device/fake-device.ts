@@ -136,6 +136,10 @@ export type FakeDevice = {
   readonly silentHouseArrestCommands: Set<string>
   /** installation_proxy commands that get no answer after their service connection opened. */
   readonly silentProxyCommands: Set<string>
+  /** misagent message types that get no answer after their service connection opened. */
+  readonly silentMisagentTypes: Set<string>
+  /** AMFI actions that get no answer after their service connection opened. */
+  readonly silentAmfiActions: Set<string>
   /** Service connections currently open (not lockdown itself), for tests of session cleanup. */
   activeLockdownServiceConnections: number
   /** Lockdown requests the device never answers (`GetValue`, `SetValue`, …), as a locked or stuck device can do. */
@@ -253,6 +257,8 @@ export const createFakeDevice = async (
   silentServices: new Set(),
   silentHouseArrestCommands: new Set(),
   silentProxyCommands: new Set(),
+  silentMisagentTypes: new Set(),
+  silentAmfiActions: new Set(),
   activeLockdownServiceConnections: 0,
   silentLockdownRequests: new Set(),
   plainSession: false,
@@ -479,6 +485,15 @@ const serveLockdown = async (
   }
 }
 
+/** Reads without answering: a silent service, but one that still notices when the client goes away. */
+const serveSilently = async (link: Link): Promise<void> => {
+  for (
+    let message = await nextPlist(link);
+    message;
+    message = await nextPlist(link)
+  );
+}
+
 /** One installation_proxy command and a way to send its replies. */
 type ProxyCommand = {
   readonly message: PlistDict
@@ -632,18 +647,14 @@ const serveMisagent = async (link: Link, device: FakeDevice): Promise<void> => {
     message;
     message = await nextPlist(link)
   ) {
-    device.requests.push(`misagent:${String(message.MessageType)}`)
+    const type = String(message.MessageType)
+    device.requests.push(`misagent:${type}`)
+    if (device.silentMisagentTypes.has(type)) {
+      await serveSilently(link)
+      continue
+    }
     await sendPlist(link, createDict(misagentReply(device, message)))
   }
-}
-
-/** Reads without answering: a silent service, but one that still notices when the client goes away. */
-const serveSilently = async (link: Link): Promise<void> => {
-  for (
-    let message = await nextPlist(link);
-    message;
-    message = await nextPlist(link)
-  );
 }
 
 const serveHouseArrest = async (
@@ -667,7 +678,9 @@ const serveHouseArrest = async (
 const serveAmfi = async (link: Link, device: FakeDevice): Promise<void> => {
   const message = await nextPlist(link)
   if (!message) return
-  device.requests.push(`amfi:${String(message.action)}`)
+  const action = String(message.action)
+  device.requests.push(`amfi:${action}`)
+  if (device.silentAmfiActions.has(action)) return serveSilently(link)
   await sendPlist(link, createDict([['success', true]]))
 }
 

@@ -30,6 +30,8 @@ export type DeviceConfig = {
   readonly pairingFileOperationTimeoutMs: number
   /** How long installation_proxy may stay silent on a quick browse, lookup or uninstall answer. */
   readonly installationProxyQuickAnswerTimeoutMs: number
+  /** How long a quick single-answer control service (misagent or AMFI) may stay silent. */
+  readonly controlServiceAnswerTimeoutMs: number
   /** How long closing a session may wait for `StopSession` before dropping a silent lockdown connection. */
   readonly lockdownStopTimeoutMs: number
   /** How long a search for devices on the network listens for answers. */
@@ -69,6 +71,7 @@ export const DEFAULT_DEVICE_CONFIG: DeviceConfig = {
   remotePairingPrepareTimeoutMs: 8000,
   pairingFileOperationTimeoutMs: 15_000,
   installationProxyQuickAnswerTimeoutMs: 15_000,
+  controlServiceAnswerTimeoutMs: 15_000,
   lockdownStopTimeoutMs: 1000,
   networkBrowseMs: 3000,
   networkQueryIntervalMs: 10_000,

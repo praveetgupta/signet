@@ -59,14 +59,39 @@ export const sendPlist = (link: Link, message: PlistDict): Promise<void> =>
 export const receivePlist = async (
   link: Link,
   limits: FrameLimits,
-  what = 'plist service'
+  what = 'plist service',
+  answerTimeoutMs?: number
 ): Promise<PlistDict> => {
-  const header = await link.reader.readExact(PLIST_SERVICE_HEADER_SIZE)
-  const length = new DataView(
-    header.buffer,
-    header.byteOffset,
-    header.byteLength
-  ).getUint32(0, false)
-  checkLength(length, limits, what)
-  return decodeDict(await link.reader.readExact(length), limits.plist, what)
+  const reading = (async (): Promise<PlistDict> => {
+    const header = await link.reader.readExact(PLIST_SERVICE_HEADER_SIZE)
+    const length = new DataView(
+      header.buffer,
+      header.byteOffset,
+      header.byteLength
+    ).getUint32(0, false)
+    checkLength(length, limits, what)
+    return decodeDict(await link.reader.readExact(length), limits.plist, what)
+  })()
+
+  if (answerTimeoutMs === undefined) return reading
+
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const expired = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => {
+      // A late answer could otherwise be mistaken for the next request: this connection cannot be reused.
+      void link.close().catch(() => {})
+      reject(
+        new SignetError(ErrorCode.DeviceTimeout, {
+          message: `${what} was silent for ${answerTimeoutMs} ms`,
+          data: { service: what, silentMs: answerTimeoutMs }
+        })
+      )
+    }, answerTimeoutMs)
+  })
+
+  try {
+    return await Promise.race([reading, expired])
+  } finally {
+    clearTimeout(timer)
+  }
 }

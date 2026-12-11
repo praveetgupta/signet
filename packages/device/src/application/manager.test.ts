@@ -321,6 +321,26 @@ describe('device checks', () => {
     await handle.close()
   })
 
+  it('times out instead of spinning when the Developer Mode service never answers', async () => {
+    const rig = await createRig(
+      {},
+      {
+        controlServiceAnswerTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentAmfiActions.add('0')
+    const handle = await rig.manager.open(rig.device.udid)
+
+    expect(await codeOf(handle.revealDeveloperMode())).toBe(
+      ErrorCode.DeviceTimeout
+    )
+    await vi.waitFor(() =>
+      expect(rig.device.activeLockdownServiceConnections).toBe(0)
+    )
+    await handle.close()
+  })
+
   it('does not require Developer Mode before iOS 16', async () => {
     const rig = await createRig({
       productVersion: '15.8',
@@ -454,6 +474,24 @@ describe('installing apps', () => {
 })
 
 describe('profiles', () => {
+  it('times out instead of spinning when a profile list never answers', async () => {
+    const rig = await createRig(
+      {},
+      {
+        controlServiceAnswerTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentMisagentTypes.add('CopyAll')
+    const handle = await rig.manager.open(rig.device.udid)
+
+    expect(await codeOf(handle.listProfiles())).toBe(ErrorCode.DeviceTimeout)
+    await vi.waitFor(() =>
+      expect(rig.device.activeLockdownServiceConnections).toBe(0)
+    )
+    await handle.close()
+  })
+
   it('lists, installs, removes and cleans up stale profiles', async () => {
     const rig = await createRig()
     const now = new Date('2026-10-15T12:00:00Z')

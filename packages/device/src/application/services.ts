@@ -70,10 +70,10 @@ export const openMisagent = async (
   ctx: DeviceContext,
   session: DeviceSession
 ): Promise<Misagent> =>
-  createMisagent(
-    await session.startService(Service.Misagent),
-    plistOptions(ctx)
-  )
+  createMisagent(await session.startService(Service.Misagent), {
+    ...plistOptions(ctx),
+    answerTimeoutMs: ctx.deps.config.controlServiceAnswerTimeoutMs
+  })
 
 /** Runs `use` with an installation_proxy client and always closes it. */
 export const useInstallationProxy = async <T>(
@@ -94,5 +94,8 @@ export const revealDeveloperMode = async (
   session: DeviceSession
 ): Promise<void> =>
   withClient(await session.startService(Service.Amfi), (link) =>
-    revealDeveloperModeOption(link, plistOptions(ctx))
+    revealDeveloperModeOption(link, {
+      ...plistOptions(ctx),
+      answerTimeoutMs: ctx.deps.config.controlServiceAnswerTimeoutMs
+    })
   )
