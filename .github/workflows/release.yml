@@ -186,7 +186,21 @@ jobs:
       # GitHub's artifact attestation records which workflow run produced the checksummed files. Pull requests skip it:
       # they build with a read-only token, and their artifacts are validation output rather than release candidates.
       - name: Build provenance attestations
+        id: attest_first
         if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: dist/SHA256SUMS.txt
+      - name: Retry build provenance attestations
+        id: attest_second
+        if: github.event_name != 'pull_request' && steps.attest_first.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: dist/SHA256SUMS.txt
+      - name: Retry build provenance attestations once more
+        if: github.event_name != 'pull_request' && steps.attest_second.outcome == 'failure'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-checksums: dist/SHA256SUMS.txt
