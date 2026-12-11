@@ -41,6 +41,38 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.6',
+    date: '2026-12-11',
+    lead: 'A bundled catalog-artwork and polish alpha.',
+    items: [
+      {
+        kind: 'new',
+        title: 'Official artwork across the app',
+        text: 'Browse, app details, Preload, install runs and the Apps page now show validated official artwork for every curated app, with a letter tile only when no safe image exists.'
+      },
+      {
+        kind: 'new',
+        title: 'UTM SE joins the catalog',
+        text: 'The simpler no-JIT UTM build is now separate from the faster JIT-capable UTM build, so the trade-off is clear before installing.'
+      },
+      {
+        kind: 'changed',
+        title: 'Artwork survives restarts',
+        text: 'Validated icons are cached locally, checked again before use, refreshed weekly, and reused offline when the network cannot answer.'
+      },
+      {
+        kind: 'changed',
+        title: 'Automatic renewal is easier to find',
+        text: 'A completed install can open its automatic-refresh card directly, and the public website explains renewal more clearly.'
+      },
+      {
+        kind: 'fixed',
+        title: 'Clearer and safer finishing details',
+        text: 'Completion copy is truthful for saved and installed files, renderer network links are limited to public HTTPS destinations, and file-close failures are reported correctly.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.5',
     date: '2026-12-11',
     lead: 'A consolidated validation alpha focused on reliable devices, resilient downloads and background refresh.',
