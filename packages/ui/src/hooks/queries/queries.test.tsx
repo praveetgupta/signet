@@ -10,6 +10,7 @@ import {
 } from '@ui/hooks/queries/plan-downloads.ts'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useAccounts } from '@ui/hooks/queries/use-accounts.ts'
+import { useAppIcon } from '@ui/hooks/queries/use-app-icon.ts'
 import { useAppIdQuota } from '@ui/hooks/queries/use-app-id-quota.ts'
 import { useCatalogApps } from '@ui/hooks/queries/use-catalog-apps.ts'
 import { useCertificates } from '@ui/hooks/queries/use-certificates.ts'
@@ -28,8 +29,11 @@ import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-cli
 
 const WORK = 'work@example.com'
 
-const settled = async <T,>(hook: () => { isPending: boolean } & T) => {
-  const rendered = renderAppHook(hook)
+const settled = async <T,>(
+  hook: () => { isPending: boolean } & T,
+  options: Parameters<typeof renderAppHook>[1] = {}
+) => {
+  const rendered = renderAppHook(hook, options)
   await waitFor(() => expect(rendered.result.current.isPending).toBe(false))
   return rendered.result.current
 }
@@ -61,6 +65,20 @@ describe('query hooks over the fake Engine', () => {
       'stikdebug',
       'feather'
     ])
+  })
+
+  it('caches an unavailable app icon as null rather than undefined query data', async () => {
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      overrides: { appIcon: async () => undefined }
+    })
+
+    const icon = await settled(
+      () => useAppIcon('https://icons.example.com/missing.png'),
+      { engine }
+    )
+    expect(icon.data).toBeNull()
+    expect(icon.error).toBeNull()
   })
 
   it('reads a device status, and surfaces a failure as an SignetError with its code', async () => {

@@ -5,8 +5,8 @@ type AppIconProps = {
   size?: 'sm' | 'md'
   /** The app's colour from its source (`#rrggbb`); without one, a colour picked by name. */
   tint?: string | undefined
-  /** A validated raster icon as a data URL; absent while loading or unavailable. */
-  image?: string | undefined
+  /** A validated raster icon as a data URL; absent or null while loading or unavailable. */
+  image?: string | null | undefined
 }
 
 /** An app's validated icon, or its first letter on a tile in its colour when no safe icon is available. */
