@@ -238,7 +238,8 @@
       "trust": "Sul dispositivo: Impostazioni › Generali › VPN e gestione dispositivo › considera attendibile {appleId}.",
       "open": "Apri SideStore: il file di associazione e il tuo certificato sono già all'interno.",
       "done": "Fatto",
-      "validation": "Condividi validazione dispositivo"
+      "validation": "Condividi validazione dispositivo",
+      "manageAutomatic": "Gestisci il rinnovo automatico delle app"
     },
     "cancelled": {
       "title": "Interrotto a “{step}”.",

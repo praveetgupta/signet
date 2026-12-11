@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { renderApp } from '@ui/__tests__/test-services.tsx'
+import { AUTOMATIC_REFRESH_SECTION_ID } from '@ui/features/apps/constants.ts'
 import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
 import { createFixedUpdateSource } from '@ui/services/updates/fixed-update-source.ts'
 
@@ -658,6 +659,51 @@ describe('the Preload page', () => {
     // A whole run through the app: slow CI runners (Windows timers) need more than the default 5 s.
   }, 15_000)
 
+  it('opens automatic refresh from a completed apps run and still clears Preload', async () => {
+    const user = userEvent.setup()
+    const { history } = await renderApp('/preload')
+    await addFromCatalog(user, 'Feather')
+    await row('Feather')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+    await user.click(installButton())
+    expect(
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: t('preload.run.title.completed', {
+            count: 1,
+            app: 'Feather'
+          })
+        },
+        { timeout: 10_000 }
+      )
+    ).toBeDefined()
+
+    await user.click(
+      screen.getByRole('button', { name: t('install.done.manageAutomatic') })
+    )
+    expect(
+      await screen.findByRole('heading', { level: 1, name: t('nav.apps') })
+    ).toBeDefined()
+    expect(history.location.hash).toContain(AUTOMATIC_REFRESH_SECTION_ID)
+    const automatic = document.getElementById(AUTOMATIC_REFRESH_SECTION_ID)
+    expect(automatic?.textContent).toContain(t('apps.auto.body'))
+    const installed = await screen.findByRole('list', {
+      name: t('apps.list.title')
+    })
+    // The installed apps stay the page's primary content; the deep link scrolls to automatic refresh below them.
+    expect(
+      installed.compareDocumentPosition(automatic as HTMLElement) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+
+    await user.click(screen.getByRole('link', { name: t('nav.preload') }))
+    expect(await screen.findByText(t('preload.list.empty'))).toBeDefined()
+  }, 15_000)
+
   it('replaces the IPA of the app that failed inspection and starts the run again', async () => {
     const user = userEvent.setup()
     const engine = createFakeEngineClient({
@@ -864,10 +910,27 @@ describe('the Preload page', () => {
       })
     )
 
+    const signAndSave = await screen.findByRole('button', {
+      name: t('preload.signAndSave', { count: 1 })
+    })
+    await user.click(signAndSave)
     expect(
-      await screen.findByRole('button', {
-        name: t('preload.signAndSave', { count: 1 })
-      })
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: t('preload.run.title.completed', {
+            count: 1,
+            app: 'MyGame'
+          })
+        },
+        { timeout: 10_000 }
+      )
     ).toBeDefined()
-  })
+    expect(
+      screen.queryByRole('button', {
+        name: t('install.done.manageAutomatic')
+      })
+    ).toBeNull()
+  }, 15_000)
 })

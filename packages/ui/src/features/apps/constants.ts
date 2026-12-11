@@ -17,6 +17,9 @@ export const expiryTextClasses = {
   unknown: 'text-muted'
 } as const satisfies Record<ExpiryTone, string>
 
+/** The automatic-refresh card's anchor: a completed install can open Apps straight at it. */
+export const AUTOMATIC_REFRESH_SECTION_ID = 'automatic-refresh'
+
 /** The mutation that asks the Engine how to refresh apps: shared, so every Refresh button knows it's under way. */
 export const REFRESH_PLAN_KEY = ['refreshPlan'] as const
 

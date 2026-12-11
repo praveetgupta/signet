@@ -238,7 +238,8 @@
       "trust": "デバイスで「設定」›「一般」›「VPNとデバイス管理」と進み、{appleId}を信頼してください。",
       "open": "SideStoreを開いてください。ペアリングファイルと証明書はすでに入っています。",
       "done": "完了",
-      "validation": "デバイス検証を共有"
+      "validation": "デバイス検証を共有",
+      "manageAutomatic": "アプリの自動リフレッシュを管理"
     },
     "cancelled": {
       "title": "「{step}」で停止しました。",

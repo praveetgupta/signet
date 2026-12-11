@@ -238,7 +238,8 @@
       "trust": "Al dispositiu: Configuració › General › VPN i gestió de dispositius › confia en {appleId}.",
       "open": "Obre SideStore: el fitxer d’aparellament i el teu certificat ja són a dins.",
       "done": "Fet",
-      "validation": "Comparteix la validació del dispositiu"
+      "validation": "Comparteix la validació del dispositiu",
+      "manageAutomatic": "Gestiona la renovació automàtica d'apps"
     },
     "cancelled": {
       "title": "S’ha aturat a «{step}».",

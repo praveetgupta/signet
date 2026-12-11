@@ -238,7 +238,8 @@
       "trust": "Pe dispozitiv: Configurări › General › VPN și administrare dispozitiv › ai încredere în {appleId}.",
       "open": "Deschide SideStore: fișierul de asociere și certificatul tău sunt deja în ea.",
       "done": "Gata",
-      "validation": "Partajează validarea dispozitivului"
+      "validation": "Partajează validarea dispozitivului",
+      "manageAutomatic": "Gestionează reîmprospătarea automată"
     },
     "cancelled": {
       "title": "Oprit la „{step}”.",

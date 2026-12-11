@@ -238,7 +238,8 @@
       "trust": "Pada peranti: Tetapan › Umum › Pengurusan VPN & Peranti › percayai {appleId}.",
       "open": "Buka SideStore: fail pemasangan dan sijil anda sudah berada di dalamnya.",
       "done": "Selesai",
-      "validation": "Kongsi pengesahan peranti"
+      "validation": "Kongsi pengesahan peranti",
+      "manageAutomatic": "Urus segar semula automatik"
     },
     "cancelled": {
       "title": "Berhenti pada “{step}”.",

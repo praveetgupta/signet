@@ -238,7 +238,8 @@
       "trust": "Auf dem Gerät: Einstellungen › Allgemein › VPN und Geräteverwaltung › {appleId} vertrauen.",
       "open": "Öffne SideStore: Die Kopplungsdatei und dein Zertifikat sind schon darin.",
       "done": "Fertig",
-      "validation": "Gerätevalidierung teilen"
+      "validation": "Gerätevalidierung teilen",
+      "manageAutomatic": "Automatische Erneuerung verwalten"
     },
     "cancelled": {
       "title": "Angehalten bei „{step}“.",

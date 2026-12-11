@@ -238,7 +238,8 @@
       "trust": "On the device: Settings › General › VPN & Device Management › trust {appleId}.",
       "open": "Open SideStore: the pairing file and your certificate are already inside.",
       "done": "Done",
-      "validation": "Share device validation"
+      "validation": "Share device validation",
+      "manageAutomatic": "Manage automatic refresh"
     },
     "cancelled": {
       "title": "Stopped at “{step}”.",

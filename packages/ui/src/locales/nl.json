@@ -238,7 +238,8 @@
       "trust": "Op het apparaat: Instellingen › Algemeen › VPN en apparaatbeheer › vertrouw {appleId}.",
       "open": "Open SideStore: het koppelbestand en je certificaat zitten er al in.",
       "done": "Klaar",
-      "validation": "Deel apparaatvalidatie"
+      "validation": "Deel apparaatvalidatie",
+      "manageAutomatic": "Automatisch vernieuwen beheren"
     },
     "cancelled": {
       "title": "Gestopt bij “{step}”.",

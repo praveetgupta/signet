@@ -238,7 +238,8 @@
       "trust": "在裝置上：設定 › 一般 › VPN 與裝置管理 › 信任 {appleId}。",
       "open": "開啟 SideStore：配對檔案和你的憑證已在其中。",
       "done": "完成",
-      "validation": "分享裝置驗證"
+      "validation": "分享裝置驗證",
+      "manageAutomatic": "管理自動刷新"
     },
     "cancelled": {
       "title": "已停在「{step}」。",

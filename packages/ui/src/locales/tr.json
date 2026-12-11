@@ -238,7 +238,8 @@
       "trust": "Cihazda: Ayarlar › Genel › VPN ve Aygıt Yönetimi › {appleId} hesabına güvenin.",
       "open": "SideStore’u açın: eşleştirme dosyası ve sertifikanız zaten içinde.",
       "done": "Bitti",
-      "validation": "Cihaz doğrulamasını paylaş"
+      "validation": "Cihaz doğrulamasını paylaş",
+      "manageAutomatic": "Otomatik yenilemeyi yönet"
     },
     "cancelled": {
       "title": "“{step}” adımında durduruldu.",

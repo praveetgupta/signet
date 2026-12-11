@@ -238,7 +238,8 @@
       "trust": "På enheten: Inställningar › Allmänt › VPN och enhetshantering › lita på {appleId}.",
       "open": "Öppna SideStore: ihopparningsfilen och ditt certifikat finns redan där.",
       "done": "Klart",
-      "validation": "Dela enhetsvalidering"
+      "validation": "Dela enhetsvalidering",
+      "manageAutomatic": "Hantera automatisk förnyelse"
     },
     "cancelled": {
       "title": "Stoppades vid “{step}”.",

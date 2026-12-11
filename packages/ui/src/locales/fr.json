@@ -238,7 +238,8 @@
       "trust": "Sur l’appareil : Réglages › Général › VPN et gestion de l’appareil › fais confiance à {appleId}.",
       "open": "Ouvre SideStore : le fichier d’association et ton certificat sont déjà dedans.",
       "done": "Terminé",
-      "validation": "Partager la validation de l’appareil"
+      "validation": "Partager la validation de l’appareil",
+      "manageAutomatic": "Gérer l’actualisation automatique des apps"
     },
     "cancelled": {
       "title": "Arrêté à « {step} ».",

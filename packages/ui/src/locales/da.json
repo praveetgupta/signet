@@ -238,7 +238,8 @@
       "trust": "På enheden: Indstillinger › Generelt › VPN og enhedsstyring › stol på {appleId}.",
       "open": "Åbn SideStore: parringsfilen og dit certifikat ligger allerede indeni.",
       "done": "Færdig",
-      "validation": "Del enhedsvalidering"
+      "validation": "Del enhedsvalidering",
+      "manageAutomatic": "Administrer automatisk fornyelse"
     },
     "cancelled": {
       "title": "Stoppet ved “{step}”.",

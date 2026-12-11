@@ -238,7 +238,8 @@
       "trust": "En el dispositivo: Ajustes › General › Gestión de VPN y dispositivos › confía en {appleId}.",
       "open": "Abre SideStore: el archivo de emparejamiento y tu certificado ya están dentro.",
       "done": "Listo",
-      "validation": "Compartir validación del dispositivo"
+      "validation": "Compartir validación del dispositivo",
+      "manageAutomatic": "Gestionar la renovación automática de apps"
     },
     "cancelled": {
       "title": "Detenido en “{step}”.",

@@ -238,7 +238,8 @@
       "trust": "Na urządzeniu: Ustawienia › Ogólne › Zarządzanie VPN i urządzeniem › zaufaj {appleId}.",
       "open": "Otwórz SideStore: plik parowania i Twój certyfikat są już w środku.",
       "done": "Gotowe",
-      "validation": "Udostępnij walidację urządzenia"
+      "validation": "Udostępnij walidację urządzenia",
+      "manageAutomatic": "Zarządzaj automatycznym odświeżaniem"
     },
     "cancelled": {
       "title": "Zatrzymano na kroku „{step}”.",

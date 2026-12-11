@@ -238,7 +238,8 @@
       "trust": "Na uređaju: Postavke › Općenito › VPN i upravljanje uređajem › vjeruj {appleId}.",
       "open": "Otvori SideStore: datoteka za uparivanje i tvoj certifikat već su unutra.",
       "done": "Gotovo",
-      "validation": "Podijeli validaciju uređaja"
+      "validation": "Podijeli validaciju uređaja",
+      "manageAutomatic": "Upravljaj automatskim osvježavanjem aplikacija"
     },
     "cancelled": {
       "title": "Zaustavljeno na koraku “{step}”.",

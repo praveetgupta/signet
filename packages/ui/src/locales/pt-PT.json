@@ -238,7 +238,8 @@
       "trust": "No dispositivo: Definições › Geral › VPN e Gestão de Dispositivos › confiar em {appleId}.",
       "open": "Abre o SideStore: o ficheiro de emparelhamento e o teu certificado já lá estão.",
       "done": "Concluído",
-      "validation": "Partilhar validação do dispositivo"
+      "validation": "Partilhar validação do dispositivo",
+      "manageAutomatic": "Gerir a renovação automática"
     },
     "cancelled": {
       "title": "Parou em “{step}”.",

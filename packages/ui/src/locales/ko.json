@@ -238,7 +238,8 @@
       "trust": "기기에서 설정 › 일반 › VPN 및 기기 관리 › {appleId}을(를) 신뢰하세요.",
       "open": "SideStore를 여세요. 페어링 파일과 인증서가 이미 들어 있어요.",
       "done": "완료",
-      "validation": "기기 검증 공유"
+      "validation": "기기 검증 공유",
+      "manageAutomatic": "자동 갱신 관리"
     },
     "cancelled": {
       "title": "“{step}”에서 멈췄어요.",

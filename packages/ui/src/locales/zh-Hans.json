@@ -238,7 +238,8 @@
       "trust": "在设备上：设置 › 一般 › VPN 与设备管理 › 信任 {appleId}。",
       "open": "打开 SideStore：配对文件与您的证书已在其中。",
       "done": "完成",
-      "validation": "分享设备验证"
+      "validation": "分享设备验证",
+      "manageAutomatic": "管理自动更新"
     },
     "cancelled": {
       "title": "已在「{step}」停止。",

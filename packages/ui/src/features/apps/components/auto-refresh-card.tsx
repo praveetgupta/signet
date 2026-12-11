@@ -2,6 +2,7 @@ import { Label, ListBox, Select, Switch } from '@heroui/react'
 import { type Key, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { AUTOMATIC_REFRESH_SECTION_ID } from '@ui/features/apps/constants.ts'
 import { useAutoRefreshSettings } from '@ui/hooks/use-auto-refresh-settings.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import type { LoginAtLoginState } from '@ui/services/system/types.ts'
@@ -90,7 +91,10 @@ export const AutoRefreshCard = () => {
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
+    <section
+      id={AUTOMATIC_REFRESH_SECTION_ID}
+      className="flex scroll-mt-4 flex-col gap-3 rounded-xl border border-border bg-surface p-4"
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
           <h2 className="font-semibold">{t('apps.auto.title')}</h2>

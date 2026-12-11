@@ -238,7 +238,8 @@
       "trust": "No dispositivo: Ajustes › Geral › VPN e Gerenciamento de Dispositivo › confie em {appleId}.",
       "open": "Abra o SideStore: o arquivo de pareamento e seu certificado já estão lá dentro.",
       "done": "Concluir",
-      "validation": "Compartilhar validação do dispositivo"
+      "validation": "Compartilhar validação do dispositivo",
+      "manageAutomatic": "Gerir renovação automática"
     },
     "cancelled": {
       "title": "Parou em “{step}”.",

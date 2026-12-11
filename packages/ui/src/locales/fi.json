@@ -238,7 +238,8 @@
       "trust": "Laitteella: Asetukset › Yleiset › VPN ja laitehallinta › luota tiliin {appleId}.",
       "open": "Avaa SideStore: pariliitostiedosto ja varmenteesi ovat jo sen sisällä.",
       "done": "Valmis",
-      "validation": "Jaa laitevahvistus"
+      "validation": "Jaa laitevahvistus",
+      "manageAutomatic": "Hallitse automaattista uudistamista"
     },
     "cancelled": {
       "title": "Pysähtyi kohtaan “{step}”.",

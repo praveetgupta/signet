@@ -238,7 +238,8 @@
       "trust": "Di perangkat: Pengaturan › Umum › VPN & Manajemen Perangkat › percayai {appleId}.",
       "open": "Buka SideStore: file pairing dan sertifikatmu sudah ada di dalamnya.",
       "done": "Selesai",
-      "validation": "Bagikan validasi perangkat"
+      "validation": "Bagikan validasi perangkat",
+      "manageAutomatic": "Kelola refresh otomatis"
     },
     "cancelled": {
       "title": "Berhenti di “{step}”.",

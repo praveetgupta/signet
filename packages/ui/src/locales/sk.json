@@ -238,7 +238,8 @@
       "trust": "V zariadení: Nastavenia › Všeobecné › VPN a správa zariadenia › dôveruj {appleId}.",
       "open": "Otvor SideStore: súbor párovania aj tvoj certifikát sú už vnútri.",
       "done": "Hotovo",
-      "validation": "Zdieľať overenie zariadenia"
+      "validation": "Zdieľať overenie zariadenia",
+      "manageAutomatic": "Spravovať automatické obnovovanie"
     },
     "cancelled": {
       "title": "Zastavené pri kroku „{step}“.",

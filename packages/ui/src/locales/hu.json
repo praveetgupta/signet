@@ -238,7 +238,8 @@
       "trust": "Az eszközön: Beállítások › Általános › VPN és eszközkezelés › bízz meg itt: {appleId}.",
       "open": "Nyisd meg a SideStore-t: a párosítási fájl és a tanúsítványod már benne van.",
       "done": "Kész",
-      "validation": "Eszközvalidáció megosztása"
+      "validation": "Eszközvalidáció megosztása",
+      "manageAutomatic": "Automatikus megújítás kezelése"
     },
     "cancelled": {
       "title": "Megállt itt: „{step}”.",

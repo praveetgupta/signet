@@ -238,7 +238,8 @@
       "trust": "ڈیوائس پر: Settings › General › VPN & Device Management › {appleId} پر ٹرسٹ کریں۔",
       "open": "SideStore کھولیں: پیئرنگ فائل اور آپ کا سرٹیفکیٹ پہلے ہی اندر موجود ہیں۔",
       "done": "مکمل",
-      "validation": "ڈیوائس کی تصدیق شیئر کریں"
+      "validation": "ڈیوائس کی تصدیق شیئر کریں",
+      "manageAutomatic": "خودکار ریفریش کا انتظام کریں"
     },
     "cancelled": {
       "title": "“{step}” پر رک گیا۔",

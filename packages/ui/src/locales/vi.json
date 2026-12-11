@@ -238,7 +238,8 @@
       "trust": "Trên thiết bị: Cài đặt › Cài đặt chung › VPN & Quản lý thiết bị › tin cậy {appleId}.",
       "open": "Mở SideStore: tệp ghép nối và chứng chỉ của bạn đã có sẵn bên trong.",
       "done": "Xong",
-      "validation": "Chia sẻ xác thực thiết bị"
+      "validation": "Chia sẻ xác thực thiết bị",
+      "manageAutomatic": "Quản lý tự động làm mới"
     },
     "cancelled": {
       "title": "Đã dừng ở “{step}”.",
