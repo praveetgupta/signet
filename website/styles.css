@@ -431,14 +431,35 @@ h1 span {
   gap: 0.75rem;
 }
 
-.app-grid span {
-  padding: 0.72rem 1rem;
+.app-grid > .app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.56rem 0.95rem 0.56rem 0.62rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--text);
   background: color-mix(in srgb, var(--card-strong) 76%, transparent);
   font-weight: 750;
   box-shadow: 0 8px 24px rgba(31, 72, 116, 0.07);
+}
+
+.app-chip img,
+.app-letter {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 0.48rem;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.app-letter {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, #f59e0b, #c2410c);
+  font-size: 0.86rem;
+  font-weight: 850;
 }
 
 .feature-section {

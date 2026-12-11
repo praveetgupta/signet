@@ -1,5 +1,5 @@
 // Keeps the public website's catalog claim honest: the count and every curated app card come from catalog/sources.json.
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 
 type CatalogSources = {
   readonly apps?: readonly {
@@ -11,6 +11,8 @@ type CatalogSources = {
 
 const read = (path: string) =>
   readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+const exists = (path: string) =>
+  existsSync(new URL(`../${path}`, import.meta.url))
 const catalog = JSON.parse(read('catalog/sources.json')) as CatalogSources
 if (!Array.isArray(catalog.apps))
   throw new Error('catalog/sources.json has no apps array')
@@ -61,6 +63,18 @@ for (const app of catalog.apps) {
   if (!block) problems.push(`browser fake catalog is missing ${app.id}`)
   else if (icon !== expected)
     problems.push(`browser fake catalog icon for ${app.id} does not match`)
+}
+
+// Website catalog chips use small local WebP copies rather than hotlinking every upstream repository on each visit.
+const iconFiles = new Map<string, string>()
+for (const app of catalog.apps) {
+  if (typeof app.id !== 'string' || typeof app.iconUrl !== 'string') continue
+  if (!iconFiles.has(app.iconUrl)) iconFiles.set(app.iconUrl, app.id)
+  const file = `assets/catalog-icons/${iconFiles.get(app.iconUrl)}.webp`
+  if (!html.includes(`src="${file}"`))
+    problems.push(`website app grid does not use ${file} for ${app.id}`)
+  if (!exists(`website/${file}`))
+    problems.push(`website catalog icon is missing: ${file}`)
 }
 
 if (problems.length > 0) {
