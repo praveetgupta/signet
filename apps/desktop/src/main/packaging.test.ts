@@ -19,6 +19,7 @@ describe('packaged Electron hardening', () => {
     expect(config.asar).toBe(true)
     expect(config.electronFuses).toEqual({
       runAsNode: false,
+      enableCookieEncryption: true,
       enableNodeOptionsEnvironmentVariable: false,
       enableNodeCliInspectArguments: false,
       enableEmbeddedAsarIntegrityValidation: true,

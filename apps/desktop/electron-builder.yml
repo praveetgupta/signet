@@ -30,9 +30,11 @@ extraResources:
     to: trayTemplate@2x.png
 asar: true
 # A packaged copy must not be reusable as a Node runtime or debugger host, and its app code must stay inside the
-# asar; macOS and Windows builds also carry the integrity data Electron checks. Fuses flip immediately before signing.
+# asar; macOS and Windows builds also carry the integrity data Electron checks. Chromium's cookie database is encrypted
+# with OS keys, like Signet's own safeStorage secrets. Fuses flip immediately before signing.
 electronFuses:
   runAsNode: false
+  enableCookieEncryption: true
   enableNodeOptionsEnvironmentVariable: false
   enableNodeCliInspectArguments: false
   enableEmbeddedAsarIntegrityValidation: true
