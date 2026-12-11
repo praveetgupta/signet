@@ -41,6 +41,38 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.5',
+    date: '2026-12-11',
+    lead: 'A consolidated validation alpha focused on reliable devices, resilient downloads and background refresh.',
+    items: [
+      {
+        kind: 'new',
+        title: 'Custom app copies and leaner installs',
+        text: 'Rename apps, choose complete bundle identifiers, strip unneeded extensions to conserve App IDs, and install multiple independently signed copies.'
+      },
+      {
+        kind: 'new',
+        title: 'Optional background refresh',
+        text: 'Signet can stay available from the tray or menu bar, open at login, retry temporary refresh failures, and ask for attention when a refresh needs you.'
+      },
+      {
+        kind: 'changed',
+        title: 'Downloads that survive real networks',
+        text: 'Catalog and direct .ipa downloads show byte progress, resume after interruption, reuse checksum-verified files, and stay inside a cache you control.'
+      },
+      {
+        kind: 'fixed',
+        title: 'Locked devices stop spinning',
+        text: 'Silent pairing, service, lockdown, TLS and transfer responses now fail safely and close the affected connection instead of waiting forever.'
+      },
+      {
+        kind: 'changed',
+        title: 'Stronger privacy and recovery',
+        text: 'Logs redact more personal paths and account identifiers, renderer file access is more isolated, and recovery can replace IPAs, choose teams and check for updates.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.4',
     date: '2026-12-09',
     lead: 'A catalog expansion release with three more official open-source apps.',
