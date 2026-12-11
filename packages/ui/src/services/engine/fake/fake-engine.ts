@@ -23,6 +23,7 @@ import {
 } from '@ui/services/engine/fake/fake-data.ts'
 import { createFakeDeviceStates } from '@ui/services/engine/fake/fake-device-states.ts'
 import { createFakeDeviceFeed } from '@ui/services/engine/fake/fake-devices.ts'
+import { fakeAppIcon } from '@ui/services/engine/fake/fake-icon.ts'
 import { fakeInstallSteps } from '@ui/services/engine/fake/fake-install-steps.ts'
 import { createFakeInstalled } from '@ui/services/engine/fake/fake-installed.ts'
 import { createFakePairing } from '@ui/services/engine/fake/fake-pairing.ts'
@@ -325,14 +326,8 @@ export const createFakeEngine = ({
       requireSession(world, accountId)
       return teamsFor(world, accountId)
     },
-    catalogApps: async () =>
-      fakeCatalogApps.map((catalogApp) => ({
-        ...catalogApp,
-        iconUrl: `https://icons.example.com/${catalogApp.id}.png`
-      })),
-    // A flat-colour raster tile in the browser host: enough to exercise icon layout without network access.
-    appIcon: async () =>
-      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNsaGj4DwAFhAJ/2e5MiAAAAABJRU5ErkJggg==',
+    catalogApps: async () => fakeCatalogApps,
+    appIcon: fakeAppIcon,
     // Each channel the app has, as GitHub would answer: a version, the asset's link, its size and date.
     catalogReleases: async (appId, onlyChannel) => {
       const app = fakeCatalogApps.find((candidate) => candidate.id === appId)

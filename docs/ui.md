@@ -356,7 +356,7 @@ pnpm --filter @signet/ui screenshots     # the website's screenshots, in Docker 
 - **Accessibility:** axe checks every screen against WCAG 2.2 AA, in light and dark and right to left (contrast, names, roles, lists, target sizes).
 - **Keyboard** (`src/keyboard.browser.test.tsx`): the skip link shows on the first Tab and moves focus to the page, Tab walks the top bar and the sidebar in order with a visible focus ring, a picker opens with Enter and closes with Escape back on its button, and Ctrl+L opens Logs.
 
-**The website's screenshots** (`src/website-screens.browser.test.tsx`, skipped in every other run) are the screens github.com/praveetgupta/signet shows, in English, light and dark. `pnpm --filter @signet/ui screenshots` takes them in Playwright's Docker image (`mcr.microsoft.com/playwright:v1.63.0-noble`, the one CI runs these tests in, so fonts match) and leaves them in `packages/ui/website-screenshots/`, which git ignores; the website keeps them as WebP.
+**The website's screenshots** (`src/website-screens.browser.test.tsx`, skipped in every other run) are the screens github.com/praveetgupta/signet shows, in English, light and dark. Only this screenshot mode lets the fake Engine fetch the catalog's official upstream icons; ordinary development and tests stay offline with placeholder raster tiles. `pnpm --filter @signet/ui screenshots` takes them in Playwright's Docker image (`mcr.microsoft.com/playwright:v1.63.0-noble`, the one CI runs these tests in, so fonts match) and leaves them in `packages/ui/website-screenshots/`, which git ignores; selected captures are copied into `docs/assets/` for the README and website.
 
 ## Styling rules
 

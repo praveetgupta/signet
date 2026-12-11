@@ -2,7 +2,11 @@
 import { readFileSync } from 'node:fs'
 
 type CatalogSources = {
-  readonly apps?: readonly { readonly name?: unknown }[]
+  readonly apps?: readonly {
+    readonly id?: unknown
+    readonly name?: unknown
+    readonly iconUrl?: unknown
+  }[]
 }
 
 const read = (path: string) =>
@@ -41,6 +45,23 @@ if (
   !verify.includes('gh attestation verify')
 )
   problems.push('verification guide is missing Sigstore or provenance commands')
+
+// The browser fake is a demo of the real catalog: its artwork links must not drift into placeholders or stale copies.
+const fakeCatalog = read('packages/ui/src/services/engine/fake/fake-data.ts')
+for (const app of catalog.apps) {
+  if (typeof app.id !== 'string') {
+    problems.push('every catalog app needs an id')
+    continue
+  }
+  const block = fakeCatalog.match(
+    new RegExp(`id: '${app.id}',[\\s\\S]*?\\n    channels:`, 'm')
+  )?.[0]
+  const icon = block?.match(/iconUrl:\s*'([^']+)'/)?.[1]
+  const expected = typeof app.iconUrl === 'string' ? app.iconUrl : undefined
+  if (!block) problems.push(`browser fake catalog is missing ${app.id}`)
+  else if (icon !== expected)
+    problems.push(`browser fake catalog icon for ${app.id} does not match`)
+}
 
 if (problems.length > 0) {
   for (const problem of problems) console.error(`[website-catalog] ${problem}`)

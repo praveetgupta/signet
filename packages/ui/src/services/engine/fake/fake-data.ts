@@ -79,6 +79,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'com.SideStore.SideStore',
     kind: 'sidestore',
     license: 'AGPL-3.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/SideStore/SideStore/main/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/180.png',
     channels: {
       stable: {
         github: { repo: 'SideStore/SideStore', asset: 'SideStore.ipa' }
@@ -98,6 +100,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'com.kdt.livecontainer',
     kind: 'livecontainer-sidestore',
     license: 'AGPL-3.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png',
     channels: {
       stable: {
         github: {
@@ -113,6 +117,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'com.kdt.livecontainer',
     kind: 'app',
     license: 'AGPL-3.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png',
     channels: {
       stable: {
         github: {
@@ -129,6 +135,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'AGPL-3.0',
     minimumIos: '14.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/rileytestut/Delta/main/Resources/Icons.xcassets/Modern/ModernIcon.appiconset/Icon1024.png',
     channels: {
       stable: {
         github: {
@@ -146,6 +154,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'GPL-2.0+ / BSD',
     minimumIos: '15.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/hrydgard/ppsspp/master/icons/hicolor/256x256/apps/ppsspp.png',
     channels: {
       stable: {
         github: { repo: 'hrydgard/ppsspp', asset: 'PPSSPP-iOS-*.ipa' }
@@ -159,6 +169,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'AGPL-3.0 / GPL cores',
     minimumIos: '15.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/Manic-EMU/ManicEMU/main/ManicEmu/ManicEmu/Resources/Assets.xcassets/AppIcon.appiconset/180.png',
     channels: {
       stable: {
         github: {
@@ -175,6 +187,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'GPL-3.0',
     minimumIos: '15.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/Aidoku/Aidoku/main/Aidoku/App/Resources/Assets.xcassets/AppIcon.appiconset/180.png',
     channels: {
       stable: {
         github: { repo: 'Aidoku/Aidoku', asset: 'Aidoku.ipa' }
@@ -201,6 +215,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'GPL-3.0 / MPL-2.0',
     minimumIos: '13.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/minh-ton/reynard-browser/main/browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon-dark.png',
     channels: {
       stable: {
         github: { repo: 'minh-ton/reynard-browser', asset: 'Reynard.ipa' }
@@ -214,6 +230,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'GPL-3.0',
     minimumIos: '15.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/DonutWare/Fladder/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60%403x.png',
     channels: {
       stable: {
         github: { repo: 'DonutWare/Fladder', asset: 'Fladder-iOS-*.ipa' }
@@ -227,6 +245,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'GPL-3.0 / GPL-2.0',
     minimumIos: '11.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/ish-app/ish/master/app/Assets.xcassets/AppIcon.appiconset/App%20Store.png',
     channels: {
       stable: {
         github: { repo: 'ish-app/ish', asset: 'iSH.ipa' }
@@ -240,6 +260,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'Apache-2.0',
     minimumIos: '15.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/utmapp/UTM/main/Platform/Assets.xcassets/AppIcon.appiconset/icon_60pt%403x.png',
     channels: {
       stable: {
         github: { repo: 'utmapp/UTM', asset: 'UTM.ipa' }
@@ -253,6 +275,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'Apache-2.0',
     minimumIos: '15.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/utmapp/UTM/main/Platform/Assets.xcassets/AppIcon.appiconset/icon_60pt%403x.png',
     channels: {
       stable: {
         github: { repo: 'utmapp/UTM', asset: 'UTM-SE.ipa' }
@@ -266,6 +290,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'AGPL-3.0',
     minimumIos: '17.4',
+    iconUrl:
+      'https://raw.githubusercontent.com/StikDebug/StikDebug/main/assets/StikDebug_26.icon/Assets/STIKCOIN-10-removebg-preview.png',
     channels: {
       stable: {
         github: { repo: 'StikDebug/StikDebug', asset: 'StikDebug-*.ipa' }
@@ -279,6 +305,8 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'GPL-3.0',
     minimumIos: '16.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/khcrysalis/Feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png',
     channels: {
       stable: { github: { repo: 'khcrysalis/Feather', asset: 'Feather.ipa' } }
     }
