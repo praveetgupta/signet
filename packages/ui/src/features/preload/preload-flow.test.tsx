@@ -99,6 +99,31 @@ describe('the Preload page', () => {
     )
   }, 20_000)
 
+  it('shares one plan query while a duplicate waits for customization', async () => {
+    const user = userEvent.setup()
+    const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      await renderApp('/preload')
+      await addFromCatalog(user, 'Feather')
+      await row('Feather')
+
+      await user.click(
+        within(await row('Feather')).getByRole('button', {
+          name: t('preload.duplicate.title', { name: 'Feather' })
+        })
+      )
+      await screen.findByRole('dialog')
+      expect(within(await list()).getAllByRole('listitem')).toHaveLength(2)
+      const duplicateWarnings = warnings.mock.calls.filter(
+        ([message]) =>
+          typeof message === 'string' && message.includes('Duplicate Queries')
+      )
+      expect(duplicateWarnings).toEqual([])
+    } finally {
+      warnings.mockRestore()
+    }
+  }, 15_000)
+
   it('duplicates an app as an editable copy with its own identity', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

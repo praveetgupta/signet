@@ -1,4 +1,4 @@
-import { skipToken, useQueries } from '@tanstack/react-query'
+import { useQueries } from '@tanstack/react-query'
 
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
 import { finalBundleIdsOf } from '@ui/features/preload/home/utils/customization.ts'
@@ -8,6 +8,7 @@ import {
   planDownloadKey,
   reportPlanDownload
 } from '@ui/hooks/queries/plan-downloads.ts'
+import { dedupePlanInputs } from '@ui/hooks/queries/plan-inputs.ts'
 import { queryKeys } from '@ui/hooks/queries/query-keys.ts'
 import { useEngine } from '@ui/hooks/use-engine.ts'
 import type { PreloadItem } from '@ui/state/preload/types.ts'
@@ -24,35 +25,32 @@ export const usePreloadRows = (
   target: PlanTarget | undefined
 ): readonly PreloadRow[] => {
   const engine = useEngine()
+  const inputs = items.map((item) =>
+    target && item.source ? { ...target, source: item.source } : undefined
+  )
+  const deduped = dedupePlanInputs(inputs)
   const plans = useQueries({
-    queries: items.map((item) => {
-      const input =
-        target && item.source ? { ...target, source: item.source } : undefined
+    queries: deduped.inputs.map((input) => ({
+      queryKey: queryKeys.planInstall(input),
+      queryFn: ({ signal }) => {
+        const key = planDownloadKey(input)
+        clearPlanDownload(key, true)
 
-      return {
-        queryKey: queryKeys.planInstall(input),
-        queryFn: input
-          ? ({ signal }) => {
-              const key = planDownloadKey(input)
-              clearPlanDownload(key, true)
-
-              return engine
-                .planInstall(input, {
-                  signal,
-                  onProgress: (progress) => reportPlanDownload(key, progress)
-                })
-                .finally(() => clearPlanDownload(key))
-            }
-          : skipToken,
-        retry: false
-      }
-    })
+        return engine
+          .planInstall(input, {
+            signal,
+            onProgress: (progress) => reportPlanDownload(key, progress)
+          })
+          .finally(() => clearPlanDownload(key))
+      },
+      retry: false
+    }))
   })
 
   const rows = items.map((item, index) => {
-    const plan = plans[index]
-    const input =
-      target && item.source ? { ...target, source: item.source } : undefined
+    const planIndex = deduped.indexes[index] ?? -1
+    const plan = planIndex >= 0 ? plans[planIndex] : undefined
+    const input = inputs[index]
 
     const row = rowOf(
       item,
