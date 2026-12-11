@@ -1487,7 +1487,7 @@
       "stikdebug": "Zapína v zariadení JIT pre aplikácie, ktoré ho potrebujú.",
       "feather": "Podpisuje a inštaluje aplikácie v zariadení tvojím certifikátom.",
       "ish": "Spúšťajte malý shell Alpine Linux úplne vo svojom zariadení.",
-      "utm": "Spúšťajte virtuálne stroje a emulujte iné počítačové architektúry.",
+      "utm": "Rýchle virtuálne stroje; potrebuje JIT od StikDebug alebo podobne.",
       "livecontainer": "Spúšťa viac aplikácií v jednej, mimo limitu 3 aplikácií.",
       "delta": "Hrajte klasické konzolové hry s uloženými pozíciami a podporou ovládačov.",
       "ppsspp": "Hrajte hry pre PSP s vykresľovaním vo vysokom rozlíšení a podporou ovládačov.",
@@ -1495,7 +1495,8 @@
       "aidoku": "Čítajte mangu s prispôsobiteľnou knižnicou a offline sťahovaním.",
       "code": "Upravujte kód v desktopovo ladenom IDE vytvorenom pre iPhone a iPad.",
       "reynard": "Prechádzajte web s Geckom, rozšíreniami Firefoxu, ochranou pred sledovaním a DNS over HTTPS.",
-      "fladder": "Prehrávajte filmy, seriály a hudbu z vlastného servera Jellyfin."
+      "fladder": "Prehrávajte filmy, seriály a hudbu z vlastného servera Jellyfin.",
+      "utmSe": "Pomalšie virtuálne stroje, ktoré fungujú bez JIT."
     },
     "browse": {
       "title": "Prehliadať aplikácie",

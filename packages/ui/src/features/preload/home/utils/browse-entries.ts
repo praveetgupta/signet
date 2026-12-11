@@ -76,8 +76,8 @@ const matches = (entry: BrowseEntry, query: string) => {
 
 /**
  * Browse apps: the catalog first, then each source in order, filtered to one source when asked and searched by
- * name, visible description, developer and subtitle. The same app in two sources shows once, from the first
- * (trusted sources come first).
+ * name, visible description, developer and subtitle; a name match comes before one only in those other words.
+ * The same app in two sources shows once, from the first (trusted sources come first).
  */
 export const browseEntries = (input: BrowseInput): BrowseEntry[] => {
   const all = [...catalogEntries(input), ...sourceEntries(input)].filter(
@@ -86,5 +86,13 @@ export const browseEntries = (input: BrowseInput): BrowseEntry[] => {
   const query = input.query.trim().toLowerCase()
   const once = listOnce(all)
 
-  return query ? once.filter((entry) => matches(entry, query)) : once
+  if (!query) return once
+
+  return once
+    .filter((entry) => matches(entry, query))
+    .sort(
+      (a, b) =>
+        Number(!a.name.toLowerCase().includes(query)) -
+        Number(!b.name.toLowerCase().includes(query))
+    )
 }

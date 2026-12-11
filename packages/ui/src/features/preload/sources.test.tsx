@@ -90,7 +90,8 @@ describe('Browse apps', () => {
     })
 
     await user.type(search, 'stik')
-    expect(cards()).toEqual(['StikDebug'])
+    // UTM's visible description names StikDebug, but the name match comes first.
+    expect(cards()).toEqual(['StikDebug', 'UTM'])
     await user.clear(search)
     await user.type(search, 'manga')
     expect(cards()).toEqual(['Aidoku'])

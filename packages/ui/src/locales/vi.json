@@ -1487,7 +1487,7 @@
       "stikdebug": "Bật JIT cho các ứng dụng cần nó, trên thiết bị.",
       "feather": "Ký và cài đặt ứng dụng trên thiết bị bằng chứng chỉ của bạn.",
       "ish": "Chạy một shell Alpine Linux nhỏ hoàn toàn trên thiết bị của bạn.",
-      "utm": "Chạy máy ảo và mô phỏng các kiến trúc máy tính khác.",
+      "utm": "Máy ảo nhanh; cần JIT từ StikDebug hoặc tương tự.",
       "livecontainer": "Chạy nhiều ứng dụng bên trong một ứng dụng, vượt qua giới hạn 3 ứng dụng.",
       "delta": "Chơi các trò chơi console cổ điển với trạng thái lưu và hỗ trợ tay cầm.",
       "ppsspp": "Chơi các trò chơi PSP với kết xuất độ phân giải cao và hỗ trợ tay cầm.",
@@ -1495,7 +1495,8 @@
       "aidoku": "Đọc manga với thư viện tùy biến và tải xuống ngoại tuyến.",
       "code": "Chỉnh sửa mã trong IDE giống máy tính để bàn được xây dựng cho iPhone và iPad.",
       "reynard": "Duyệt web với Gecko, tiện ích Firefox, bảo vệ chống theo dõi và DNS over HTTPS.",
-      "fladder": "Phát phim, chương trình và nhạc từ máy chủ Jellyfin của riêng bạn."
+      "fladder": "Phát phim, chương trình và nhạc từ máy chủ Jellyfin của riêng bạn.",
+      "utmSe": "Máy ảo chậm hơn hoạt động mà không có JIT."
     },
     "browse": {
       "title": "Duyệt ứng dụng",

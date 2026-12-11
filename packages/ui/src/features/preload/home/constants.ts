@@ -15,6 +15,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     fladder: 'preload.catalog.fladder',
     ish: 'preload.catalog.ish',
     utm: 'preload.catalog.utm',
+    'utm-se': 'preload.catalog.utmSe',
     stikdebug: 'preload.catalog.stikdebug',
     feather: 'preload.catalog.feather'
   }

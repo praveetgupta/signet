@@ -1487,7 +1487,7 @@
       "stikdebug": "Activa JIT en el dispositivo para las apps que lo necesitan.",
       "feather": "Firma e instala apps en el dispositivo con tu certificado.",
       "ish": "Ejecuta un pequeño shell de Alpine Linux completamente en tu dispositivo.",
-      "utm": "Ejecuta máquinas virtuales y emula otras arquitecturas de computadora.",
+      "utm": "Máquinas virtuales rápidas; necesita JIT de StikDebug o similar.",
       "livecontainer": "Ejecuta varias apps dentro de un contenedor ya instalado.",
       "delta": "Juega a clásicos de consola con estados guardados y compatibilidad con mandos.",
       "ppsspp": "Juega a juegos de PSP con renderizado en alta resolución y compatibilidad con mandos.",
@@ -1495,7 +1495,8 @@
       "aidoku": "Lee manga con una biblioteca personalizable y descargas sin conexión.",
       "code": "Edita código en un IDE de estilo escritorio creado para iPhone y iPad.",
       "reynard": "Navega por la web con Gecko, extensiones de Firefox, protección contra rastreo y DNS over HTTPS.",
-      "fladder": "Reproduce películas, series y música desde tu propio servidor Jellyfin."
+      "fladder": "Reproduce películas, series y música desde tu propio servidor Jellyfin.",
+      "utmSe": "Máquinas virtuales más lentas que funcionan sin JIT."
     },
     "browse": {
       "title": "Explorar apps",

@@ -247,6 +247,19 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'utm-se',
+    name: 'UTM SE',
+    bundleId: 'com.utmapp.UTM-SE',
+    kind: 'app',
+    license: 'Apache-2.0',
+    minimumIos: '15.0',
+    channels: {
+      stable: {
+        github: { repo: 'utmapp/UTM', asset: 'UTM-SE.ipa' }
+      }
+    }
+  },
+  {
     id: 'stikdebug',
     name: 'StikDebug',
     bundleId: 'com.stik.stikdebug',

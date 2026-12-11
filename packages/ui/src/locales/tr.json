@@ -1487,7 +1487,7 @@
       "stikdebug": "JIT gerektiren uygulamalar için cihazda JIT’i açar.",
       "feather": "Uygulamaları cihazda sertifikanızla imzalar ve yükler.",
       "ish": "Küçük bir Alpine Linux kabuğunu tamamen aygıtınızda çalıştırın.",
-      "utm": "Sanal makineler çalıştırın ve diğer bilgisayar mimarilerini emüle edin.",
+      "utm": "Hızlı sanal makineler; StikDebug veya benzeri bir JIT'e ihtiyacı var.",
       "livecontainer": "Birçok uygulamayı tek bir uygulamanın içinde çalıştırır, 3 uygulama sınırını aşar.",
       "delta": "Kayıt durumları ve kumanda desteğiyle klasik konsol oyunları oynayın.",
       "ppsspp": "Yüksek çözünürlüklü işleme ve kumanda desteğiyle PSP oyunları oynayın.",
@@ -1495,7 +1495,8 @@
       "aidoku": "Özelleştirilebilir kitaplık ve çevrimdışı indirmelerle manga okuyun.",
       "code": "iPhone ve iPad için geliştirilmiş masaüstü benzeri bir IDE’de kod düzenleyin.",
       "reynard": "Gecko, Firefox uzantıları, izleme koruması ve DNS over HTTPS ile webde gezinin.",
-      "fladder": "Kendi Jellyfin sunucunuzdan film, dizi ve müzik oynatın."
+      "fladder": "Kendi Jellyfin sunucunuzdan film, dizi ve müzik oynatın.",
+      "utmSe": "JIT olmadan çalışan daha yavaş sanal makineler."
     },
     "browse": {
       "title": "Uygulamalara göz at",

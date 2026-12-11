@@ -1487,7 +1487,7 @@
       "stikdebug": "在设备上为需要 JIT 的 App 打开 JIT。",
       "feather": "以您的证书在设备上签名并安装 App。",
       "ish": "完全在您的设备上运行小型 Alpine Linux shell。",
-      "utm": "运行虚拟机并仿真其他电脑架构。",
+      "utm": "快速的虚拟机；需要 StikDebug 或类似的 JIT。",
       "livecontainer": "在一个已安装的容器内运行多个 App。",
       "delta": "以即时存档和控制器支持游玩经典主机游戏。",
       "ppsspp": "以高分辨率渲染和控制器支持游玩 PSP 游戏。",
@@ -1495,7 +1495,8 @@
       "aidoku": "以可自定义的书库和离线下载阅读漫画。",
       "code": "在专为 iPhone 和 iPad 打造的桌面风格 IDE 中编辑代码。",
       "reynard": "以 Gecko、Firefox 扩展、跟踪保护和 DNS over HTTPS 浏览网页。",
-      "fladder": "从您自己的 Jellyfin 服务器播放电影、节目和音乐。"
+      "fladder": "从您自己的 Jellyfin 服务器播放电影、节目和音乐。",
+      "utmSe": "无需 JIT 即可运行的较慢虚拟机。"
     },
     "browse": {
       "title": "浏览 App",

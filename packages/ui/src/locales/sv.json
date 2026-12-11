@@ -1487,7 +1487,7 @@
       "stikdebug": "Slår på JIT på enheten för appar som behöver det.",
       "feather": "Signerar och installerar appar på enheten med ditt certifikat.",
       "ish": "Kör ett litet Alpine Linux-skal helt på din enhet.",
-      "utm": "Kör virtuella maskiner och emulera andra datorarkitekturer.",
+      "utm": "Snabba virtuella maskiner; behöver JIT från StikDebug eller liknande.",
       "livecontainer": "Kör många appar inuti en, förbi gränsen på 3 appar.",
       "delta": "Spela klassiska konsolspel med sparställen och handkontrollstöd.",
       "ppsspp": "Spela PSP-spel med rendering i hög upplösning och handkontrollstöd.",
@@ -1495,7 +1495,8 @@
       "aidoku": "Läs manga med ett anpassningsbart bibliotek och nedladdningar offline.",
       "code": "Redigera kod i en datorlik IDE byggd för iPhone och iPad.",
       "reynard": "Surfa på webben med Gecko, Firefox-tillägg, spårningsskydd och DNS över HTTPS.",
-      "fladder": "Spela filmer, serier och musik från din egen Jellyfin-server."
+      "fladder": "Spela filmer, serier och musik från din egen Jellyfin-server.",
+      "utmSe": "Långsammare virtuella maskiner som fungerar utan JIT."
     },
     "browse": {
       "title": "Bläddra bland appar",

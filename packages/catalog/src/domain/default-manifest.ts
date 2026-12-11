@@ -265,6 +265,24 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'utm-se',
+      name: 'UTM SE',
+      bundleId: 'com.utmapp.UTM-SE',
+      kind: 'app',
+      license: 'Apache-2.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/utmapp/UTM/main/Platform/Assets.xcassets/AppIcon.appiconset/icon_60pt%403x.png',
+      minimumIos: '15.0',
+      channels: {
+        stable: {
+          github: {
+            repo: 'utmapp/UTM',
+            asset: 'UTM-SE.ipa'
+          }
+        }
+      }
+    },
+    {
       id: 'stikdebug',
       name: 'StikDebug',
       bundleId: 'com.stik.stikdebug',

@@ -1487,7 +1487,7 @@
       "stikdebug": "Mengaktifkan JIT untuk aplikasi yang membutuhkannya, di perangkat.",
       "feather": "Menandatangani dan memasang aplikasi di perangkat dengan sertifikatmu.",
       "ish": "Jalankan shell Alpine Linux kecil sepenuhnya di perangkat Anda.",
-      "utm": "Jalankan mesin virtual dan emulasikan arsitektur komputer lain.",
+      "utm": "Mesin virtual cepat; membutuhkan JIT dari StikDebug atau serupa.",
       "livecontainer": "Menjalankan banyak aplikasi di dalam satu aplikasi, melampaui batas 3 aplikasi.",
       "delta": "Mainkan game konsol klasik dengan save state dan dukungan kontroler.",
       "ppsspp": "Mainkan game PSP dengan rendering resolusi tinggi dan dukungan kontroler.",
@@ -1495,7 +1495,8 @@
       "aidoku": "Baca manga dengan pustaka yang dapat disesuaikan dan unduhan offline.",
       "code": "Edit kode dalam IDE mirip desktop yang dibuat untuk iPhone dan iPad.",
       "reynard": "Jelajahi web dengan Gecko, ekstensi Firefox, perlindungan pelacakan, dan DNS over HTTPS.",
-      "fladder": "Putar film, acara, dan musik dari server Jellyfin Anda sendiri."
+      "fladder": "Putar film, acara, dan musik dari server Jellyfin Anda sendiri.",
+      "utmSe": "Mesin virtual lebih lambat yang bekerja tanpa JIT."
     },
     "browse": {
       "title": "Jelajahi aplikasi",

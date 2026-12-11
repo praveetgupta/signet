@@ -1487,7 +1487,7 @@
       "stikdebug": "Bekapcsolja a JIT-et az azt igénylő alkalmazásoknak az eszközön.",
       "feather": "A tanúsítványoddal aláírja és telepíti az alkalmazásokat az eszközön.",
       "ish": "Futtasson egy kis Alpine Linux-shellt teljesen a készülékén.",
-      "utm": "Futtasson virtuális gépeket, és emuláljon más számítógép-architektúrákat.",
+      "utm": "Gyors virtuális gépek; JIT-re van szüksége a StikDebugtól vagy hasonlótól.",
       "livecontainer": "Sok alkalmazást futtat egyetlen alkalmazáson belül, a 3 alkalmazásos korláton túl.",
       "delta": "Játsszon klasszikus konzolos játékokkal mentési állapotokkal és vezérlőtámogatással.",
       "ppsspp": "Játsszon PSP-játékokkal nagy felbontású megjelenítéssel és vezérlőtámogatással.",
@@ -1495,7 +1495,8 @@
       "aidoku": "Olvasson mangát testreszabható könyvtárral és offline letöltésekkel.",
       "code": "Szerkesszen kódot iPhone-ra és iPadre készült, asztali géphez hasonló IDE-ben.",
       "reynard": "Böngésszen a weben Gecko-val, Firefox-bővítményekkel, nyomkövetés-védelemmel és DNS over HTTPS-szel.",
-      "fladder": "Játsszon le filmeket, sorozatokat és zenét a saját Jellyfin-kiszolgálójáról."
+      "fladder": "Játsszon le filmeket, sorozatokat és zenét a saját Jellyfin-kiszolgálójáról.",
+      "utmSe": "Lassabb virtuális gépek, amelyek JIT nélkül működnek."
     },
     "browse": {
       "title": "Alkalmazások böngészése",

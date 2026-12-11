@@ -55,7 +55,7 @@ Signet's catalog infrastructure provides downloads; it does not mean the maintai
 
 ### Current review baseline
 
-License summaries are review aids, not legal advice; the upstream license text controls. Reviewed on 9 December 2026. Every entry below is distributed from the project's own official GitHub release and is checked against a SHA-256 before installation.
+License summaries are review aids, not legal advice; the upstream license text controls. Reviewed on 11 December 2026. Every entry below is distributed from the project's own official GitHub release and is checked against a SHA-256 before installation.
 
 | Catalog entry | License review | Principal use |
 |---|---|---|
@@ -70,7 +70,8 @@ License summaries are review aids, not legal advice; the upstream license text c
 | [Reynard](https://github.com/minh-ton/reynard-browser) | GPLv3, with Firefox/Gecko components under MPLv2 | Web browser |
 | [Fladder](https://github.com/DonutWare/Fladder) | GPLv3 | Client for a user's own Jellyfin server |
 | [iSH](https://github.com/ish-app/ish) | GPLv3/GPLv2 with an App Store distribution exception | Alpine Linux shell |
-| [UTM](https://github.com/utmapp/UTM) | Apache-2.0 | Virtual machines and system emulation |
+| [UTM](https://github.com/utmapp/UTM) | Apache-2.0 | Faster virtual machines when JIT is enabled |
+| [UTM SE](https://github.com/utmapp/UTM) | Apache-2.0 | Slower system emulation that works without JIT |
 | [StikDebug](https://github.com/StikDebug/StikDebug) | AGPLv3 | On-device debugger/JIT enabler |
 | [Feather](https://github.com/khcrysalis/Feather) | GPLv3 | On-device app signer and installer |
 

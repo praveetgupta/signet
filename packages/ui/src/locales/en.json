@@ -1495,7 +1495,8 @@
       "stikdebug": "Turns on JIT for apps that need it, on the device.",
       "feather": "Signs and installs apps on the device with your certificate.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",
-      "utm": "Run virtual machines and emulate other computer architectures."
+      "utm": "Faster virtual machines; enable JIT via StikDebug or similar.",
+      "utmSe": "Slower virtual machines that work without JIT."
     },
     "browse": {
       "title": "Browse apps",

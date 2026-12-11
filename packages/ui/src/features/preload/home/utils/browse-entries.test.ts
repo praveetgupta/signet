@@ -136,4 +136,21 @@ describe('browseEntries', () => {
 
     expect(entries.map((entry) => entry.name)).toEqual(['Aidoku'])
   })
+
+  it('puts a name match before one only in a description', () => {
+    const entries = browseEntries(
+      input({
+        catalogApps: [
+          catalogApp('utm', 'UTM', 'com.utmapp.UTM'),
+          catalogApp('stikdebug', 'StikDebug', 'com.stik.stikdebug')
+        ],
+        catalogDescriptions: {
+          utm: 'Faster virtual machines; enable JIT via StikDebug or similar.'
+        },
+        query: 'stik'
+      })
+    )
+
+    expect(entries.map((entry) => entry.name)).toEqual(['StikDebug', 'UTM'])
+  })
 })
