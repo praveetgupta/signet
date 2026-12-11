@@ -35,6 +35,7 @@ import { systemCheck } from '@installer/application/system-check.ts'
 import { planInstall } from '@installer/engine/plan.ts'
 import type { EngineQueries } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
+import { withSupplementaryArtwork } from '@signet/catalog'
 import type { DeviceCheck, DeviceHandle } from '@signet/device'
 import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
@@ -110,7 +111,8 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   canSaveAccounts: async () => (await deps.secrets.isPersistent?.()) ?? true,
   listTeams: async (accountId) =>
     (await createFlowRuntime(deps).developer(accountId)).teams(),
-  catalogApps: async () => (await deps.catalog.manifest()).apps,
+  catalogApps: async () =>
+    withSupplementaryArtwork((await deps.catalog.manifest()).apps),
   recommendedChannel: (appId, iosVersion) =>
     deps.catalog.recommendedChannel(appId, iosVersion),
   appIdQuota: (query) =>

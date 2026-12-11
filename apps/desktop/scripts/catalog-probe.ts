@@ -13,7 +13,8 @@ import {
   type Catalog,
   type Channel,
   createCatalog,
-  type DownloadProgress
+  type DownloadProgress,
+  withSupplementaryArtwork
 } from '@signet/catalog'
 import { type HttpClient, SignetError } from '@signet/kernel'
 
@@ -51,7 +52,7 @@ const printIcon = async (catalog: Catalog, appId: string, url: string) => {
 
 const printEveryRelease = async (catalog: Catalog) => {
   const manifest = await catalog.manifest()
-  for (const app of manifest.apps) {
+  for (const app of withSupplementaryArtwork(manifest.apps)) {
     for (const channel of CHANNELS) {
       if (app.channels[channel]) await printRelease(catalog, app.id, channel)
     }

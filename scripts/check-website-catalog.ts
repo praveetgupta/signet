@@ -48,6 +48,18 @@ if (
 )
   problems.push('verification guide is missing Sigstore or provenance commands')
 
+// Release-reviewed supplemental artwork is not in catalog/sources.json: putting it there would make older clients
+// reject the whole remote manifest. Read the same constant so the demo and website cannot drift from production.
+const supplementaryArtwork = read(
+  'packages/catalog/src/domain/supplementary-artwork.ts'
+)
+const codeIconUrl = supplementaryArtwork.match(
+  /export const CODE_APP_ICON_URL =\s*'([^']+)'/
+)?.[1]
+const supplementalIcons = new Map<string, string>(
+  codeIconUrl ? [['code', codeIconUrl]] : []
+)
+
 // The browser fake is a demo of the real catalog: its artwork links must not drift into placeholders or stale copies.
 const fakeCatalog = read('packages/ui/src/services/engine/fake/fake-data.ts')
 for (const app of catalog.apps) {
@@ -59,7 +71,10 @@ for (const app of catalog.apps) {
     new RegExp(`id: '${app.id}',[\\s\\S]*?\\n    channels:`, 'm')
   )?.[0]
   const icon = block?.match(/iconUrl:\s*'([^']+)'/)?.[1]
-  const expected = typeof app.iconUrl === 'string' ? app.iconUrl : undefined
+  const expected =
+    typeof app.iconUrl === 'string'
+      ? app.iconUrl
+      : supplementalIcons.get(app.id)
   if (!block) problems.push(`browser fake catalog is missing ${app.id}`)
   else if (icon !== expected)
     problems.push(`browser fake catalog icon for ${app.id} does not match`)
@@ -68,9 +83,14 @@ for (const app of catalog.apps) {
 // Website catalog chips use small local WebP copies rather than hotlinking every upstream repository on each visit.
 const iconFiles = new Map<string, string>()
 for (const app of catalog.apps) {
-  if (typeof app.id !== 'string' || typeof app.iconUrl !== 'string') continue
-  if (!iconFiles.has(app.iconUrl)) iconFiles.set(app.iconUrl, app.id)
-  const file = `assets/catalog-icons/${iconFiles.get(app.iconUrl)}.webp`
+  if (typeof app.id !== 'string') continue
+  const iconUrl =
+    typeof app.iconUrl === 'string'
+      ? app.iconUrl
+      : supplementalIcons.get(app.id)
+  if (!iconUrl) continue
+  if (!iconFiles.has(iconUrl)) iconFiles.set(iconUrl, app.id)
+  const file = `assets/catalog-icons/${iconFiles.get(iconUrl)}.webp`
   if (!html.includes(`src="${file}"`))
     problems.push(`website app grid does not use ${file} for ${app.id}`)
   if (!exists(`website/${file}`))

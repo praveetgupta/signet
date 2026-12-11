@@ -17,6 +17,7 @@ import { resolveCatalogDeps } from '@catalog/deps.ts'
 import { normaliseIconUrl } from '@catalog/domain/icon.ts'
 import { recommendedChannel } from '@catalog/domain/manifest.ts'
 import type { ResolvedRelease } from '@catalog/domain/release.ts'
+import { isSupplementaryIconUrl } from '@catalog/domain/supplementary-artwork.ts'
 import type { CatalogApp, Channel, Manifest } from '@catalog/domain/types.ts'
 import type { CatalogDepsInput } from '@catalog/types.ts'
 import { ErrorCode, SignetError } from '@signet/kernel'
@@ -158,9 +159,11 @@ export const createCatalog = (input: CatalogDepsInput): Catalog => {
     icon: async (url, signal) => {
       const wanted = normaliseIconUrl(url)
       if (!wanted) return undefined
-      const catalogIcon = (await manifest(signal)).apps.some(
-        (entry) => entry.iconUrl && normaliseIconUrl(entry.iconUrl) === wanted
-      )
+      const apps = (await manifest(signal)).apps
+      const catalogIcon =
+        apps.some(
+          (entry) => entry.iconUrl && normaliseIconUrl(entry.iconUrl) === wanted
+        ) || isSupplementaryIconUrl(apps, wanted)
       const sourceIcon =
         !catalogIcon &&
         (await sources.apps(signal)).some((source) =>

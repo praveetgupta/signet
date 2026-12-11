@@ -27,6 +27,10 @@ export {
 export type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 export type { SourceStore } from '@catalog/domain/ports/source-store.ts'
 export type { ResolvedRelease } from '@catalog/domain/release.ts'
+export {
+  isSupplementaryIconUrl,
+  withSupplementaryArtwork
+} from '@catalog/domain/supplementary-artwork.ts'
 export type {
   AppKind,
   CatalogApp,

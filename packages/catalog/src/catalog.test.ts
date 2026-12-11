@@ -12,6 +12,10 @@ import {
   supportsIos
 } from '@catalog/domain/manifest.ts'
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
+import {
+  CODE_APP_ICON_URL,
+  withSupplementaryArtwork
+} from '@catalog/domain/supplementary-artwork.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
 import { createMemorySourceStore } from '@catalog/infrastructure/memory-source-store.ts'
 import {
@@ -151,6 +155,25 @@ describe('manifest', () => {
     )
     expect(DEFAULT_MANIFEST).toEqual(file)
     expect(manifestSchema.safeParse(file).success).toBe(true)
+  })
+
+  it('keeps Code artwork release-reviewed without putting it in the remote manifest', () => {
+    const undecorated = DEFAULT_MANIFEST.apps.find((app) => app.id === 'code')
+    expect(undecorated).not.toHaveProperty('iconUrl')
+
+    const code = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
+      (app) => app.id === 'code'
+    )
+    expect(code).toMatchObject({
+      bundleId: 'thebaselab.VS-Code',
+      iconUrl: CODE_APP_ICON_URL,
+      tint: '#262626'
+    })
+    expect(
+      withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
+        (app) => app.id === 'sidestore'
+      )
+    ).toEqual(DEFAULT_MANIFEST.apps.find((app) => app.id === 'sidestore'))
   })
 
   it('recommends a channel per iOS version and checks the minimum', () => {

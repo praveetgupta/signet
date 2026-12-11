@@ -1,0 +1,56 @@
+// Artwork reviewed into an app release rather than carried by the remotely updated manifest. This exists for a
+// catalog app whose upstream repository publishes no safe raster icon. Because these entries ship with Signet, they
+// do not give the remote manifest a new tracking host and older clients can keep validating catalog/sources.json.
+import { normaliseIconUrl } from '@catalog/domain/icon.ts'
+import type { CatalogApp } from '@catalog/domain/types.ts'
+
+/** The official App Store artwork for `thebaselab.VS-Code`, hosted on Apple's static image CDN. */
+export const CODE_APP_ICON_URL =
+  'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/18/6d/da186d91-c827-6fbc-ddd0-c2a87f3c5602/Iconv2-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg'
+
+const entries = [
+  {
+    id: 'code',
+    bundleId: 'thebaselab.VS-Code',
+    iconUrl: CODE_APP_ICON_URL,
+    tint: '#262626'
+  }
+] as const
+
+const supplementFor = (app: CatalogApp) =>
+  entries.find(
+    (entry) => entry.id === app.id && entry.bundleId === app.bundleId
+  )
+
+/** Catalog apps as the interface should see them: upstream artwork first, release-reviewed supplements second. */
+export const withSupplementaryArtwork = (
+  apps: readonly CatalogApp[]
+): readonly CatalogApp[] =>
+  apps.map((app) => {
+    const supplement = supplementFor(app)
+    if (!supplement || app.iconUrl) return app
+
+    return {
+      ...app,
+      iconUrl: supplement.iconUrl,
+      ...(app.tint ? {} : { tint: supplement.tint })
+    }
+  })
+
+/** True when `url` is exactly the release-reviewed supplement of an app present in the active catalog. */
+export const isSupplementaryIconUrl = (
+  apps: readonly CatalogApp[],
+  url: string
+): boolean => {
+  const wanted = normaliseIconUrl(url)
+  if (!wanted) return false
+
+  return apps.some((app) => {
+    const supplement = supplementFor(app)
+
+    return (
+      supplement !== undefined &&
+      normaliseIconUrl(supplement.iconUrl) === wanted
+    )
+  })
+}

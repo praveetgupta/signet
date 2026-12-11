@@ -202,6 +202,9 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'MIT',
     minimumIos: '16.0',
+    iconUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/18/6d/da186d91-c827-6fbc-ddd0-c2a87f3c5602/Iconv2-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg',
+    tint: '#262626',
     channels: {
       stable: {
         github: { repo: 'thebaselab/codeapp', asset: 'Code.ipa' }
