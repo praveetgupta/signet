@@ -4,6 +4,7 @@
 import { writeAppFile } from '@device/application/app-files.ts'
 import { installedBundleIds } from '@device/application/apps.ts'
 import type { DeviceContext } from '@device/application/context.ts'
+import { withinQuickOperation } from '@device/application/quick-operation.ts'
 import {
   ensureRemotePairingWithin,
   isSilentDevice
@@ -26,54 +27,6 @@ import {
 } from '@device/domain/pairing-apps.ts'
 import { remotePairingFile } from '@device/domain/remote-pairing/record.ts'
 import { compact, ErrorCode, SignetError } from '@signet/kernel'
-
-/**
- * Quick pairing-file reads and writes should answer in moments, but a locked or overloaded device can stay silent
- * forever. Bound each one so an install fails (or retries) instead of spinning at "Place pairing file". The timer
- * is real time, not `deps.sleep`: tests intentionally make that sleep instant. `signal` only stops waiting; the
- * in-flight device operation belongs to its connection and is closed with the session.
- */
-const within = <T>(
-  ctx: DeviceContext,
-  work: Promise<T>,
-  operation: string,
-  signal: AbortSignal | undefined
-): Promise<T> =>
-  new Promise<T>((resolve, reject) => {
-    let settled = false
-    const abort = () =>
-      finish(() =>
-        reject(new SignetError(ErrorCode.Aborted, { message: 'cancelled' }))
-      )
-    const timer = setTimeout(
-      () =>
-        finish(() =>
-          reject(
-            new SignetError(ErrorCode.DeviceTimeout, {
-              message: `the device did not answer while ${operation}`,
-              data: { operation }
-            })
-          )
-        ),
-      ctx.deps.config.pairingFileOperationTimeoutMs
-    )
-    const finish = (done: () => void): void => {
-      if (settled) return
-      settled = true
-      clearTimeout(timer)
-      signal?.removeEventListener('abort', abort)
-      done()
-    }
-    if (signal?.aborted) {
-      abort()
-      return
-    }
-    signal?.addEventListener('abort', abort, { once: true })
-    work.then(
-      (value) => finish(() => resolve(value)),
-      (error: unknown) => finish(() => reject(error))
-    )
-  })
 
 /** Pairing-file locations of the known pairing apps installed on the device (sideloaded copies only from `teamIds`). */
 export const pairingTargets = async (
@@ -121,7 +74,7 @@ const placeRemotePairing = async (
   }
   try {
     // Inside the try: a device that resets the connection here must not fail an install whose files are placed.
-    const { productVersion } = await within(
+    const { productVersion } = await withinQuickOperation(
       ctx,
       session.info(),
       'reading the device version',
@@ -147,12 +100,7 @@ const placeRemotePairing = async (
     const { record, how } = made
     const data = remotePairingFile(record)
     for (const target of targets)
-      await within(
-        ctx,
-        writeAppFile(ctx, session, target, data),
-        'writing the remote pairing file',
-        options.signal
-      )
+      await writeAppFile(ctx, session, target, data, options.signal)
 
     return { remote: targets, remoteHow: how }
   } catch (error) {
@@ -187,25 +135,20 @@ export const placePairingFile = async (
   options: PlacePairingOptions = {}
 ): Promise<PlacedPairing> => {
   if (options.enableWifiDebugging ?? true)
-    await within(
+    await withinQuickOperation(
       ctx,
       session.enableWifiDebugging(),
       'enabling Wi-Fi debugging',
       options.signal
     )
-  const data = await within(
+  const data = await withinQuickOperation(
     ctx,
     pairingFileData(session),
     'preparing the pairing file',
     options.signal
   )
   for (const target of targets)
-    await within(
-      ctx,
-      writeAppFile(ctx, session, target, data),
-      'writing the pairing file',
-      options.signal
-    )
+    await writeAppFile(ctx, session, target, data, options.signal)
 
   return {
     classic: targets,

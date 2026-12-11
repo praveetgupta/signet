@@ -1,5 +1,6 @@
 // Files inside an app's container (house_arrest + AFC): write, read and check them.
 import type { DeviceContext } from '@device/application/context.ts'
+import { withinQuickOperation } from '@device/application/quick-operation.ts'
 import { openAppContainer } from '@device/application/services.ts'
 import type {
   AppFileStatus,
@@ -61,6 +62,26 @@ const withAppContainer = <T>(
     )
   )
 
+/**
+ * Runs one small app-file operation with a bound. These files are pairing/control files: a silent house_arrest or
+ * AFC answer must become `device.timeout`, not an endless query or install step. A timeout is not retried here
+ * because its late answer could otherwise be mistaken for the next request on the same connection.
+ */
+const withBoundedAppContainer = <T>(
+  ctx: DeviceContext,
+  session: DeviceSession,
+  target: AppFileTarget,
+  operation: string,
+  use: (afc: AfcClient) => Promise<T>,
+  signal?: AbortSignal
+): Promise<T> =>
+  withinQuickOperation(
+    ctx,
+    withAppContainer(ctx, session, target, use),
+    operation,
+    signal
+  )
+
 const ensureParentDir = async (afc: AfcClient, path: string): Promise<void> => {
   const parent = parentOf(path)
   if (parent && !(await afc.exists(parent))) await afc.mkdir(parent)
@@ -106,26 +127,40 @@ export const writeAppFile = (
   ctx: DeviceContext,
   session: DeviceSession,
   target: AppFileTarget,
-  data: Uint8Array
+  data: Uint8Array,
+  signal?: AbortSignal
 ): Promise<void> =>
-  withAppContainer(ctx, session, target, async (afc) => {
-    await ensureParentDir(afc, target.path)
-    await afc.writeFile(target.path, data)
-    await verifySize(afc, target, data.byteLength)
-    ctx.deps.logger.info('wrote app file', {
-      device: shortUdid(session.device.udid),
-      bundleId: target.bundleId,
-      path: target.path,
-      bytes: data.byteLength
-    })
-  })
+  withBoundedAppContainer(
+    ctx,
+    session,
+    target,
+    `writing ${target.path}`,
+    async (afc) => {
+      await ensureParentDir(afc, target.path)
+      await afc.writeFile(target.path, data, compact({ signal }))
+      await verifySize(afc, target, data.byteLength)
+      ctx.deps.logger.info('wrote app file', {
+        device: shortUdid(session.device.udid),
+        bundleId: target.bundleId,
+        path: target.path,
+        bytes: data.byteLength
+      })
+    },
+    signal
+  )
 
 export const readAppFile = (
   ctx: DeviceContext,
   session: DeviceSession,
   target: AppFileTarget
 ): Promise<Uint8Array> =>
-  withAppContainer(ctx, session, target, (afc) => afc.readFile(target.path))
+  withBoundedAppContainer(
+    ctx,
+    session,
+    target,
+    `reading ${target.path}`,
+    (afc) => afc.readFile(target.path)
+  )
 
 /** Deletes a file from an app's container; a file that isn't there is left as it is. */
 export const removeAppFile = (
@@ -133,15 +168,21 @@ export const removeAppFile = (
   session: DeviceSession,
   target: AppFileTarget
 ): Promise<void> =>
-  withAppContainer(ctx, session, target, async (afc) => {
-    if (!(await afc.exists(target.path))) return
-    await afc.remove(target.path)
-    ctx.deps.logger.info('removed app file', {
-      device: shortUdid(session.device.udid),
-      bundleId: target.bundleId,
-      path: target.path
-    })
-  })
+  withBoundedAppContainer(
+    ctx,
+    session,
+    target,
+    `removing ${target.path}`,
+    async (afc) => {
+      if (!(await afc.exists(target.path))) return
+      await afc.remove(target.path)
+      ctx.deps.logger.info('removed app file', {
+        device: shortUdid(session.device.udid),
+        bundleId: target.bundleId,
+        path: target.path
+      })
+    }
+  )
 
 /** Whether each target file exists, with size and modification time. */
 export const appFileStatus = async (
@@ -152,8 +193,12 @@ export const appFileStatus = async (
   const statuses: AppFileStatus[] = []
   for (const target of targets)
     statuses.push(
-      await withAppContainer(ctx, session, target, (afc) =>
-        statusOf(afc, target)
+      await withBoundedAppContainer(
+        ctx,
+        session,
+        target,
+        `checking ${target.path}`,
+        (afc) => statusOf(afc, target)
       )
     )
   return statuses

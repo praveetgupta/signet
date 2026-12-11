@@ -99,7 +99,7 @@ On-device tools such as SideStore and StikDebug use a copy of this computer's pa
 3. shows the targets for confirmation. The file grants access to the device, so it is never written anywhere implicitly;
 4. writes every file name each app reads, then checks the size that landed.
 
-Each quick read, service answer and write in this sequence is bounded (15 seconds by default). A device that stays silent fails with `device.timeout` instead of leaving the install spinning; the session's lockdown and service connections are dropped because a late answer could otherwise be mistaken for the next request, and an idempotent retry opens a fresh session. Making remote pairing may intentionally wait for the device's Trust prompt, but cancelling stops even that wait.
+Each quick read, service answer and write in this sequence is bounded (15 seconds by default); so is reading, checking, writing or removing one of these small pairing/control files elsewhere in Signet. A device that stays silent fails with `device.timeout` instead of leaving the install or pairing state spinning; the session's lockdown and service connections are dropped because a late answer could otherwise be mistaken for the next request, and an idempotent retry opens a fresh session. Making remote pairing may intentionally wait for the device's Trust prompt, but cancelling stops even that wait.
 
 The pairing file is the whole pair record plus the device UDID, including the root private key and the Wi-Fi MAC address (read from the device when the record lacks it). On-device tools refuse a file without them: SideStore fails to start its device connection ("devicegateway not initialized").
 

@@ -532,6 +532,50 @@ describe('app files and pairing files', () => {
     await handle.close()
   })
 
+  it('times out instead of spinning when a status check never answers', async () => {
+    const rig = await createRig(
+      {},
+      {
+        pairingFileOperationTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentHouseArrestCommands.add('VendDocuments')
+    const app = addApp(rig.device, 'com.example.app')
+    const handle = await rig.manager.open(rig.device.udid)
+    const target = {
+      bundleId: app.bundleId,
+      path: 'Documents/pairingFile.plist'
+    }
+
+    expect(await codeOf(handle.appFileStatus([target]))).toBe(
+      ErrorCode.DeviceTimeout
+    )
+    await handle.close()
+  })
+
+  it('times out instead of spinning when a file read never answers', async () => {
+    const rig = await createRig(
+      {},
+      {
+        pairingFileOperationTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentHouseArrestCommands.add('VendDocuments')
+    const app = addApp(rig.device, 'com.example.app')
+    const handle = await rig.manager.open(rig.device.udid)
+    const target = {
+      bundleId: app.bundleId,
+      path: 'Documents/pairingFile.plist'
+    }
+
+    expect(await codeOf(handle.readAppFile(target))).toBe(
+      ErrorCode.DeviceTimeout
+    )
+    await handle.close()
+  })
+
   it('creates missing folders and reports unknown apps', async () => {
     const rig = await createRig()
     const app = addApp(rig.device, 'com.example.app')
