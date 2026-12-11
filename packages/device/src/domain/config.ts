@@ -30,7 +30,7 @@ export type DeviceConfig = {
   readonly pairingFileOperationTimeoutMs: number
   /** How long installation_proxy may stay silent on a quick browse, lookup or uninstall answer. */
   readonly installationProxyQuickAnswerTimeoutMs: number
-  /** How long a quick single-answer control service (misagent or AMFI) may stay silent. */
+  /** How long a quick lockdown or control-service answer (misagent, AMFI) may stay silent. */
   readonly controlServiceAnswerTimeoutMs: number
   /** How long closing a session may wait for `StopSession` before dropping a silent lockdown connection. */
   readonly lockdownStopTimeoutMs: number

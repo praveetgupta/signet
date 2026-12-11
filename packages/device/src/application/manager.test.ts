@@ -341,6 +341,22 @@ describe('device checks', () => {
     await handle.close()
   })
 
+  it('times out and drops lockdown when starting a service never answers', async () => {
+    const rig = await createRig(
+      {},
+      {
+        controlServiceAnswerTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    const handle = await rig.manager.open(rig.device.udid)
+    rig.device.silentServices.add(Service.Misagent)
+
+    expect(await codeOf(handle.listProfiles())).toBe(ErrorCode.DeviceTimeout)
+    await vi.waitFor(() => expect(rig.device.activeLockdownConnections).toBe(0))
+    await handle.close()
+  })
+
   it('does not require Developer Mode before iOS 16', async () => {
     const rig = await createRig({
       productVersion: '15.8',

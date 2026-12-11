@@ -142,6 +142,8 @@ export type FakeDevice = {
   readonly silentAmfiActions: Set<string>
   /** Service connections currently open (not lockdown itself), for tests of session cleanup. */
   activeLockdownServiceConnections: number
+  /** Lockdown connections currently open, for tests of connection cleanup. */
+  activeLockdownConnections: number
   /** Lockdown requests the device never answers (`GetValue`, `SetValue`, …), as a locked or stuck device can do. */
   readonly silentLockdownRequests: Set<string>
   /** A device (or someone answering for it) that answers StartSession with EnableSessionSSL false. */
@@ -260,6 +262,7 @@ export const createFakeDevice = async (
   silentMisagentTypes: new Set(),
   silentAmfiActions: new Set(),
   activeLockdownServiceConnections: 0,
+  activeLockdownConnections: 0,
   silentLockdownRequests: new Set(),
   plainSession: false,
   tunnels: [],
@@ -329,6 +332,7 @@ const FIRST_SERVICE_PORT = 49_152
 type LockdownRequest = {
   readonly message: PlistDict
   readonly device: FakeDevice
+  readonly link: Link
   readonly answer: (fields: Fields) => Promise<void>
   readonly fail: (error: string) => Promise<void>
   /** Starts listening for `service` and returns its port. */
@@ -423,12 +427,13 @@ const isService = (service: string, device: FakeDevice): boolean =>
 const startService: LockdownHandler = async ({
   message,
   device,
+  link,
   answer,
   fail,
   openPort
 }) => {
   const service = String(message.Service)
-  if (device.silentServices.has(service)) return new Promise<void>(() => {})
+  if (device.silentServices.has(service)) return serveSilently(link)
   if (!isService(service, device)) return fail('InvalidService')
   await answer([
     ['Port', openPort(service)],
@@ -452,6 +457,15 @@ const LOCKDOWN_HANDLERS: ReadonlyMap<string, LockdownHandler> = new Map([
 
 const unknownRequest: LockdownHandler = ({ fail }) => fail('UnknownRequest')
 
+/** Reads without answering: a silent service, but one that still notices when the client goes away. */
+const serveSilently = async (link: Link): Promise<void> => {
+  for (
+    let message = await nextPlist(link);
+    message;
+    message = await nextPlist(link)
+  );
+}
+
 const serveLockdown = async (
   link: Link,
   device: FakeDevice,
@@ -470,28 +484,19 @@ const serveLockdown = async (
   ) {
     const request = String(message.Request)
     device.requests.push(`lockdown:${request}`)
-    if (device.silentLockdownRequests.has(request))
-      return new Promise<void>(() => {})
+    if (device.silentLockdownRequests.has(request)) return serveSilently(link)
     const answer = (fields: Fields) =>
       sendPlist(link, createDict([['Request', request], ...fields]))
     const handler = LOCKDOWN_HANDLERS.get(request) ?? unknownRequest
     await handler({
       message,
       device,
+      link,
       answer,
       fail: (error) => answer([['Error', error]]),
       openPort
     })
   }
-}
-
-/** Reads without answering: a silent service, but one that still notices when the client goes away. */
-const serveSilently = async (link: Link): Promise<void> => {
-  for (
-    let message = await nextPlist(link);
-    message;
-    message = await nextPlist(link)
-  );
 }
 
 /** One installation_proxy command and a way to send its replies. */
@@ -978,7 +983,12 @@ export const createFakeUsbmuxd = (
       device.tlsUpgrades.push(credentials)
     })
     if (service === 'lockdown') {
-      await serveLockdown(link, device, portsOf(device))
+      device.activeLockdownConnections++
+      try {
+        await serveLockdown(link, device, portsOf(device))
+      } finally {
+        device.activeLockdownConnections--
+      }
       return
     }
     device.activeLockdownServiceConnections++

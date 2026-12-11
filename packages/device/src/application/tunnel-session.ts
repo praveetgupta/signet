@@ -55,7 +55,8 @@ export const openTunnelSession = async (
     const lockdown = createLockdownClient(link, {
       label: ctx.deps.config.label,
       limits: ctx.limits,
-      logger: ctx.deps.logger
+      logger: ctx.deps.logger,
+      quickAnswerTimeoutMs: ctx.deps.config.controlServiceAnswerTimeoutMs
     })
     let closed = false
     ctx.deps.logger.info('session opened through the tunnel', {

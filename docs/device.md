@@ -22,6 +22,7 @@ Signet uses the pairing the operating system already made. When the user taps **
 - **Signet never writes to usbmuxd.** It does not save, replace or delete the OS's pair record, so Finder, Apple Devices and other tools keep working.
 - If the device rejects the OS's record (for example after **Reset Location & Privacy** or **Clear Trusted Computers**), Signet does not pair over it. It fails with `device.invalid_pair_record`: unplug the device, plug it back in, unlock it and tap Trust, so the OS pairs again. If the device rejects a record Signet made itself, Signet pairs again once.
 - Every session is TLS-encrypted. The device is authenticated by **pinning**: it must present exactly the device certificate from the pair record. A failed TLS handshake is reported as `device.protocol_error` with the TLS details; it does not mean the pairing is wrong, so it never triggers pairing. The certificates in a pair record are SHA-1 with empty subject and issuer names, which OpenSSL refuses at its default security level, so device connections (and only those) run at `@SECLEVEL=0`; the pinning is what authenticates the device.
+- Quick lockdown answers are bounded (15 seconds by default). If one never arrives, the connection is dropped rather than reused, because a late answer could otherwise be mistaken for the next response; `Pair` is the exception while the device may be waiting at its Trust prompt.
 
 ## Wi-Fi without usbmuxd
 

@@ -26,7 +26,8 @@ export const openLockdown = async (
   const lockdown = createLockdownClient(link, {
     label: ctx.deps.config.label,
     limits: ctx.limits,
-    logger: ctx.deps.logger
+    logger: ctx.deps.logger,
+    quickAnswerTimeoutMs: ctx.deps.config.controlServiceAnswerTimeoutMs
   })
 
   return closeOnError(lockdown, async (client) => {

@@ -41,20 +41,32 @@ const isValidPort = (port: number | undefined): port is number =>
 
 export const createLockdownClient = (
   link: Link,
-  options: { label: string; limits: FrameLimits; logger: Logger }
+  options: {
+    label: string
+    limits: FrameLimits
+    logger: Logger
+    /** The longest silence accepted for a quick answer. Pair is excluded: the user may be at its Trust prompt. */
+    quickAnswerTimeoutMs?: number
+  }
 ) => {
   const { label, limits, logger } = options
 
   const request = async (
     name: string,
-    fields: readonly (readonly [string, PlistValue])[] = []
+    fields: readonly (readonly [string, PlistValue])[] = [],
+    { waitForUser = false }: { waitForUser?: boolean } = {}
   ): Promise<PlistDict> => {
     logger.debug('lockdown request', { request: name })
     await sendPlist(
       link,
       createDict([['Label', label], ['Request', name], ...fields])
     )
-    const response = await receivePlist(link, limits, 'lockdownd')
+    const response = await receivePlist(
+      link,
+      limits,
+      'lockdownd',
+      waitForUser ? undefined : options.quickAnswerTimeoutMs
+    )
     const error = response.Error
     if (typeof error === 'string') throw lockdownError(error, name)
     return response
@@ -96,11 +108,15 @@ export const createLockdownClient = (
     },
 
     pair: async (record) => {
-      const response = await request('Pair', [
-        ['PairRecord', pairRecordDict(record)],
-        ['PairingOptions', createDict([['ExtendedPairingErrors', true]])],
-        ['ProtocolVersion', LOCKDOWN_PROTOCOL_VERSION]
-      ])
+      const response = await request(
+        'Pair',
+        [
+          ['PairRecord', pairRecordDict(record)],
+          ['PairingOptions', createDict([['ExtendedPairingErrors', true]])],
+          ['ProtocolVersion', LOCKDOWN_PROTOCOL_VERSION]
+        ],
+        { waitForUser: true }
+      )
 
       return response.EscrowBag instanceof Uint8Array
         ? response.EscrowBag
