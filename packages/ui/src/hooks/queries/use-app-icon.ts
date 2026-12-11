@@ -12,7 +12,8 @@ export const useAppIcon = (url: string | undefined) => {
 
   return useQuery({
     queryKey: queryKeys.appIcon(url),
-    queryFn: async () => (await engine.appIcon(url ?? '')) ?? null,
+    queryFn: async ({ signal }) =>
+      (await engine.appIcon(url ?? '', signal)) ?? null,
     enabled: url !== undefined,
     staleTime: ICON_CACHE_TIME_MS,
     gcTime: ICON_CACHE_TIME_MS

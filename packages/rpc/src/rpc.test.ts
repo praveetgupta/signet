@@ -153,6 +153,36 @@ describe('queries', () => {
     await vi.waitFor(() => expect(serverAborted).toBe(true))
   })
 
+  it('cancels a slow icon query on the Engine side when the caller aborts', async () => {
+    const { client, engine } = setup()
+    let serverStarted: () => void = () => {}
+    const started = new Promise<void>((resolve) => {
+      serverStarted = resolve
+    })
+    let serverAborted = false
+    engine.appIcon = (_url, signal) =>
+      new Promise(() => {
+        serverStarted()
+        signal?.addEventListener(
+          'abort',
+          () => {
+            serverAborted = true
+          },
+          { once: true }
+        )
+      })
+    const controller = new AbortController()
+    const pending = client.appIcon(
+      'https://icons.example.com/app.png',
+      controller.signal
+    )
+    await started
+    controller.abort()
+
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' })
+    await vi.waitFor(() => expect(serverAborted).toBe(true))
+  })
+
   it('reports download progress inside a plan query to its caller only', async () => {
     const { client } = setup()
     const progress: {

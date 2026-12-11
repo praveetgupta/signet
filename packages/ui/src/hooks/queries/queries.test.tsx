@@ -81,6 +81,38 @@ describe('query hooks over the fake Engine', () => {
     expect(icon.error).toBeNull()
   })
 
+  it('passes cancellation from an unmounted icon query through to the Engine', async () => {
+    let serverStarted: () => void = () => {}
+    const started = new Promise<void>((resolve) => {
+      serverStarted = resolve
+    })
+    let serverAborted = false
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      overrides: {
+        appIcon: (_url, signal) =>
+          new Promise(() => {
+            serverStarted()
+            signal?.addEventListener(
+              'abort',
+              () => {
+                serverAborted = true
+              },
+              { once: true }
+            )
+          })
+      }
+    })
+    const rendered = renderAppHook(
+      () => useAppIcon('https://icons.example.com/slow.png'),
+      { engine }
+    )
+
+    await started
+    rendered.unmount()
+    await waitFor(() => expect(serverAborted).toBe(true))
+  })
+
   it('reads a device status, and surfaces a failure as an SignetError with its code', async () => {
     const ready = await settled(() => useDeviceStatus(FAKE_IPHONE))
     expect(ready.data?.info.productVersion).toBe('26.1')
