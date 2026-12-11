@@ -35,7 +35,7 @@ import { systemCheck } from '@installer/application/system-check.ts'
 import { planInstall } from '@installer/engine/plan.ts'
 import type { EngineQueries } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
-import type { DeviceCheck } from '@signet/device'
+import type { DeviceCheck, DeviceHandle } from '@signet/device'
 import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 /** How long reading a device's status may take: past it the answer is an error the user can retry, not a spinner. */
@@ -56,31 +56,48 @@ const within = <T>(work: Promise<T>, ms: number): Promise<T> =>
     work.then(resolve, reject).finally(() => clearTimeout(timer))
   })
 
+// Pairing waits for the user to tap Trust, so only the plain read is bounded. The bound covers opening too, and
+// once a handle exists it is closed even when the status answer never comes; a late-opening handle closes itself.
 const readStatus = async (
   deps: InstallerDeps,
   udid: string,
   autoPair: boolean
 ): Promise<DeviceCheck> => {
-  const handle = await deps.devices.open(udid, { autoPair })
+  let handle: DeviceHandle | undefined
+  let abandoned = false
+  const read = (async (): Promise<DeviceCheck> => {
+    const opened = await deps.devices.open(udid, { autoPair })
+    handle = opened
+    if (abandoned) {
+      await opened.close()
+      throw new SignetError(ErrorCode.DeviceTimeout, {
+        message: 'the device did not answer in time'
+      })
+    }
+    return opened.check()
+  })()
+
+  if (autoPair) {
+    try {
+      return await read
+    } finally {
+      await handle?.close()
+    }
+  }
+
   try {
-    return await handle.check()
+    return await within(read, STATUS_TIMEOUT_MS)
   } finally {
-    await handle.close()
+    abandoned = true
+    await handle?.close()
   }
 }
 
-// Pairing waits for the user to tap Trust, so only the plain read is bounded.
 const deviceStatus = (
   deps: InstallerDeps,
   udid: string,
   autoPair: boolean
-): Promise<DeviceCheck> => {
-  const read = readStatus(deps, udid, autoPair)
-  if (autoPair) return read
-  read.catch(() => undefined)
-
-  return within(read, STATUS_TIMEOUT_MS)
-}
+): Promise<DeviceCheck> => readStatus(deps, udid, autoPair)
 
 export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   listDevices: () => deps.devices.listDevices(),

@@ -115,6 +115,8 @@ export type FakeDeviceOptions = {
   files?: Map<string, Uint8Array>
   productVersion?: string
   deviceClass?: string
+  /** `check` never answers, as a silent device's status read can do. */
+  silentCheck?: boolean
   /** An Apple TV showing its pairing screen: the code it shows on each try, a new one every time. */
   pairingCodes?: readonly string[]
   /** It takes no more codes after this many wrong ones. */
@@ -170,19 +172,23 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
       deviceId: 1,
       connectionType: options.connection ?? ('usb' as const)
     },
-    check: async (): Promise<DeviceCheck> => ({
-      info: {
-        udid: UDID,
-        name: 'Test iPhone',
-        productType: 'iPhone1,1',
-        productVersion: options.productVersion ?? '18.0',
-        buildVersion: '1',
-        deviceClass: options.deviceClass ?? 'iPhone'
-      },
-      locked: options.locked ?? false,
-      developerMode: options.developerMode ?? 'on',
-      activated: true
-    }),
+    check: async (): Promise<DeviceCheck> => {
+      if (options.silentCheck) await new Promise(() => {})
+
+      return {
+        info: {
+          udid: UDID,
+          name: 'Test iPhone',
+          productType: 'iPhone1,1',
+          productVersion: options.productVersion ?? '18.0',
+          buildVersion: '1',
+          deviceClass: options.deviceClass ?? 'iPhone'
+        },
+        locked: options.locked ?? false,
+        developerMode: options.developerMode ?? 'on',
+        activated: true
+      }
+    },
     installIpa: async (file: FileSource, install?: InstallIpaOptions) => {
       install?.onProgress?.({ stage: 'uploading', percent: 0, stagePercent: 0 })
       install?.onProgress?.({
