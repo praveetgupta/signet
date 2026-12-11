@@ -1,5 +1,6 @@
 // The catalog facade: which apps exist, which release to install, and downloading it safely.
 import { downloadRelease } from '@catalog/application/download.ts'
+import { fetchIcon } from '@catalog/application/icon.ts'
 import { createManifestSource } from '@catalog/application/manifest-source.ts'
 import {
   readCachedRelease,
@@ -13,6 +14,7 @@ import type {
   Sources
 } from '@catalog/application/types.ts'
 import { resolveCatalogDeps } from '@catalog/deps.ts'
+import { normaliseIconUrl } from '@catalog/domain/icon.ts'
 import { recommendedChannel } from '@catalog/domain/manifest.ts'
 import type { ResolvedRelease } from '@catalog/domain/release.ts'
 import type { CatalogApp, Channel, Manifest } from '@catalog/domain/types.ts'
@@ -55,6 +57,8 @@ export type Catalog = {
     release: ResolvedRelease,
     options?: DownloadOptions
   ): Promise<DownloadResult>
+  /** A source app's validated raster icon as a data URL; `undefined` falls back to its letter tile. */
+  icon(url: string, signal?: AbortSignal): Promise<string | undefined>
   /** App sources: the built-in ones and those the user added. */
   readonly sources: Sources
 }
@@ -62,6 +66,7 @@ export type Catalog = {
 export const createCatalog = (input: CatalogDepsInput): Catalog => {
   const deps = resolveCatalogDeps(input)
   const manifest = createManifestSource(deps)
+  const sources = createSources(deps, manifest)
   const releases = new Map<
     string,
     { readonly expiresAt: number; readonly release: ResolvedRelease }
@@ -150,6 +155,24 @@ export const createCatalog = (input: CatalogDepsInput): Catalog => {
     resolve: async (appId, channel, signal, version) =>
       cachedResolve(await app(appId), channel, signal, version),
     download: (release, options) => downloadRelease(deps, release, options),
-    sources: createSources(deps, manifest)
+    icon: async (url, signal) => {
+      const wanted = normaliseIconUrl(url)
+      if (!wanted) return undefined
+      const catalogIcon = (await manifest(signal)).apps.some(
+        (entry) => entry.iconUrl && normaliseIconUrl(entry.iconUrl) === wanted
+      )
+      const sourceIcon =
+        !catalogIcon &&
+        (await sources.apps(signal)).some((source) =>
+          source.apps.some(
+            (entry) =>
+              entry.iconUrl && normaliseIconUrl(entry.iconUrl) === wanted
+          )
+        )
+      if (!catalogIcon && !sourceIcon) return undefined
+
+      return fetchIcon(deps, wanted, signal)
+    },
+    sources
   }
 }

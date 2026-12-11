@@ -41,6 +41,8 @@ export type SourceApp = {
   readonly description?: string
   /** The app's colour from the source (`#rrggbb`), for its icon. */
   readonly tint?: string
+  /** The app's icon (`iconURL` in the AltStore format): credential-free https. */
+  readonly iconUrl?: string
   readonly versions: readonly SourceAppVersion[]
 }
 

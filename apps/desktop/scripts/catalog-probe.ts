@@ -1,4 +1,4 @@
-// Maintainer tool: checks this checkout's catalog against GitHub (no account needed; set GITHUB_TOKEN when the
+// Maintainer tool: checks this checkout's catalog releases and curated icons against GitHub (no account needed; set GITHUB_TOKEN when the
 // unauthenticated API rate limit is exhausted).
 //
 //   pnpm --filter @signet/desktop catalog-probe              # resolve every app and channel
@@ -40,12 +40,22 @@ const printRelease = async (
   }
 }
 
+const printIcon = async (catalog: Catalog, appId: string, url: string) => {
+  const icon = await catalog.icon(url)
+  console.log(
+    icon
+      ? `${appId} icon: validated raster data, ${icon.length} data-url characters`
+      : `${appId} icon: ✗ unavailable or unsafe`
+  )
+}
+
 const printEveryRelease = async (catalog: Catalog) => {
   const manifest = await catalog.manifest()
   for (const app of manifest.apps) {
     for (const channel of CHANNELS) {
       if (app.channels[channel]) await printRelease(catalog, app.id, channel)
     }
+    if (app.iconUrl) await printIcon(catalog, app.id, app.iconUrl)
   }
 }
 

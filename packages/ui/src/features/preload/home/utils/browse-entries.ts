@@ -15,6 +15,8 @@ const catalogEntries = (input: BrowseInput): BrowseEntry[] =>
         sourceName: input.catalogName ?? '',
         builtin: true,
         also: [],
+        iconUrl: app.iconUrl,
+        tint: app.tint,
         description: input.catalogDescriptions[app.id],
         catalogApp: app
       }))
@@ -29,6 +31,8 @@ const sourceEntries = (input: BrowseInput): BrowseEntry[] =>
       sourceName: source.sourceName,
       builtin: source.builtin,
       also: [],
+      iconUrl: app.iconUrl,
+      tint: app.tint,
       sourceApp: app
     }))
   )
@@ -42,7 +46,12 @@ const listOnce = (entries: readonly BrowseEntry[]): BrowseEntry[] => {
     const shown = first.get(entry.bundleId)
 
     if (shown && shown.sourceId !== entry.sourceId) {
-      const merged = { ...shown, also: [...shown.also, entry.sourceName] }
+      const merged = {
+        ...shown,
+        iconUrl: shown.iconUrl ?? entry.iconUrl,
+        tint: shown.tint ?? entry.tint,
+        also: [...shown.also, entry.sourceName]
+      }
 
       first.set(entry.bundleId, merged)
       out[out.indexOf(shown)] = merged

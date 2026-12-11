@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { renderInApp } from '@ui/__tests__/hook-wrapper.tsx'
@@ -37,6 +37,36 @@ const card = (iosVersion: string | undefined) => (
     onDetails={noop}
   />
 )
+
+describe('BrowseCard icons', () => {
+  it('shows a validated icon image when the entry has one', async () => {
+    const withIcon = {
+      ...entry(),
+      iconUrl: 'https://icons.example.com/test.png',
+      tint: '#123456'
+    }
+    const { container } = await renderInApp(
+      <BrowseCard
+        entry={withIcon}
+        deviceIosVersion="26.1"
+        isAdded={false}
+        onAdd={noop}
+        onDetails={noop}
+      />
+    )
+
+    await waitFor(() =>
+      expect(container.querySelector('span[style*="url("]')).not.toBeNull()
+    )
+  })
+
+  it('falls back to the app letter without an icon link', async () => {
+    const { container } = await renderInApp(card('26.1'))
+
+    expect(container.querySelector('span[style*="url("]')).toBeNull()
+    expect(screen.getByText('T')).toBeDefined()
+  })
+})
 
 describe('BrowseCard compatibility', () => {
   it('warns before adding when the connected device is below the app minimum', async () => {

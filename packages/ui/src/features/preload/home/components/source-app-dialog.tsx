@@ -6,6 +6,7 @@ import { AppIcon } from '@ui/components/app-icon.tsx'
 import { SourceAppDetails } from '@ui/features/preload/home/components/source-app-details.tsx'
 import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
 import { InstallWithSideStore } from '@ui/features/preload/sidestore/components/install-with-sidestore.tsx'
+import { useAppIcon } from '@ui/hooks/queries/use-app-icon.ts'
 import type { SourceAppVersion } from '@ui/services/engine/types.ts'
 
 type SourceAppDialogProps = {
@@ -44,6 +45,7 @@ export const SourceAppDialog = ({
   const onAddPress = () => {
     if (version) onAdd(entry, version)
   }
+  const icon = useAppIcon(entry.iconUrl).data
 
   return (
     <Modal>
@@ -51,7 +53,7 @@ export const SourceAppDialog = ({
         <Modal.Container placement="center" size="lg">
           <Modal.Dialog>
             <Modal.Header className="flex flex-row items-center gap-3">
-              <AppIcon name={entry.name} tint={entry.sourceApp?.tint} />
+              <AppIcon image={icon} name={entry.name} tint={entry.tint} />
               <div className="flex min-w-0 flex-col">
                 <Modal.Heading>
                   {isSharing

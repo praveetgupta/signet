@@ -82,6 +82,8 @@ export const queryCallSchema = z.discriminatedUnion('method', [
   call('planInstall', z.tuple([planInstallInputSchema])),
   call('listSources', z.tuple([])),
   call('sourceApps', z.tuple([])),
+  /** Source icons are fetched by the Engine and returned as validated raster data, never followed by the renderer. */
+  call('appIcon', z.tuple([publicHttpsUrlSchema])),
   /** Sources are read over https only, like downloads. */
   call('checkSource', z.tuple([publicHttpsUrlSchema])),
   call('addSource', z.tuple([publicHttpsUrlSchema])),

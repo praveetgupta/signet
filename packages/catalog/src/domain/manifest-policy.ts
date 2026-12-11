@@ -5,6 +5,7 @@
 // change what kind of install an app is, or invent a direct-download location. Otherwise a write to the manifest
 // would become a remote app-installation primitive that bypasses the review an app release receives.
 import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
+import { normaliseIconUrl } from '@catalog/domain/icon.ts'
 import type {
   CatalogApp,
   Channel,
@@ -58,7 +59,7 @@ const trustedApp = (app: CatalogApp): TrustedApp => {
     bundleId: app.bundleId,
     kind: app.kind,
     license: app.license,
-    githubRepos,
+    githubRepos: new Set([...githubRepos].map((repo) => repo.toLowerCase())),
     urls,
     pinnedChecksums
   }
@@ -73,7 +74,7 @@ const checkLocation = (
   location: ReleaseLocation
 ): void => {
   if ('github' in location) {
-    if (!trusted.githubRepos.has(location.github.repo))
+    if (!trusted.githubRepos.has(location.github.repo.toLowerCase()))
       throw new Error(
         `remote catalog moves ${app.id} to untrusted repository ${location.github.repo}`
       )
@@ -93,6 +94,20 @@ const checkPinnedChecksum = (
   const pinned = trusted.pinnedChecksums.get(channel)
   if (pinned && location.sha256 !== pinned)
     throw new Error(`remote catalog changes the pinned file of ${app.id}`)
+}
+
+const checkIcon = (app: CatalogApp, trusted: TrustedApp): void => {
+  if (!app.iconUrl) return
+  // Icons are cosmetic, but a remotely chosen tracking host would still be a privacy primitive. Built-in
+  // catalog artwork must stay inside the upstream GitHub repositories already trusted for that app's releases.
+  const iconUrl = normaliseIconUrl(app.iconUrl)
+  const icon = iconUrl ? new URL(iconUrl) : undefined
+  const iconRepo =
+    icon?.hostname.toLowerCase() === 'raw.githubusercontent.com'
+      ? icon.pathname.split('/').slice(1, 3).join('/').toLowerCase()
+      : undefined
+  if (!iconRepo || !trusted.githubRepos.has(iconRepo))
+    throw new Error(`remote catalog uses an untrusted icon host for ${app.id}`)
 }
 
 /**
@@ -115,6 +130,7 @@ export const validateRemoteManifest = (
       throw new Error(`remote catalog changes the kind of ${app.id}`)
     if (app.license !== baselineApp.license)
       throw new Error(`remote catalog changes the license review of ${app.id}`)
+    checkIcon(app, baselineApp)
 
     for (const [channel, release] of channelReleases(app)) {
       for (const location of releaseLocations(release)) {

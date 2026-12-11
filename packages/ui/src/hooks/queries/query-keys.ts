@@ -25,6 +25,8 @@ export const queryKeys = {
   sources: ['sources'] as const,
   sourceList: ['sources', 'list'] as const,
   sourceApps: ['sources', 'apps'] as const,
+  /** One validated source/catalog app icon, keyed by its exact remote URL. */
+  appIcon: (url: string | undefined) => ['app-icon', url ?? null] as const,
   /** Every query about installed apps (refreshed when a run ends). */
   apps: ['installed-apps'] as const,
   installedApps: (udid: string | undefined, teamIds: readonly string[]) =>

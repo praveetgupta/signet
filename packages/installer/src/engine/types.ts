@@ -212,6 +212,8 @@ export type EngineQueries = {
   listSources(): Promise<readonly SourceInfo[]>
   /** The apps of every AltStore-format source that's on, read again when their copy is old. */
   sourceApps(): Promise<readonly SourceApps[]>
+  /** A source or catalog app's validated raster icon as a data URL; `undefined` uses the app's letter tile. */
+  appIcon(url: string, signal?: AbortSignal): Promise<string | undefined>
   /** Reads a link as an app source without saving it: what Add source shows before it's confirmed. */
   checkSource(url: string): Promise<SourcePreview>
   addSource(url: string): Promise<SourceInfo>

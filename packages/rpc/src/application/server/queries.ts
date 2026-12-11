@@ -67,6 +67,7 @@ const queryHandlers = (
     ),
   listSources: () => engine.listSources(),
   sourceApps: () => engine.sourceApps(),
+  appIcon: ([url], signal) => engine.appIcon(url, signal),
   checkSource: ([url]) => engine.checkSource(url),
   addSource: ([url]) => engine.addSource(url),
   removeSource: ([id]) => engine.removeSource(id),

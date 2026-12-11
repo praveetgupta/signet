@@ -2,6 +2,7 @@
 // manifest that is updated remotely without an app release; the built-in copy is the fallback.
 import { z } from 'zod'
 
+import { isIconUrl, normaliseIconUrl } from '@catalog/domain/icon.ts'
 import type { CatalogApp, Channel } from '@catalog/domain/types.ts'
 
 const sha256 = z
@@ -63,6 +64,19 @@ export const appSchema = z.object({
   kind: z.enum(appKinds),
   /** Short upstream-license review label shown in app details; the upstream license text controls. */
   license: z.string().min(1).optional(),
+  /** An official raster app icon, fetched by the Engine and validated before display. */
+  iconUrl: z
+    .url()
+    .startsWith('https://')
+    .max(2048)
+    .refine(isIconUrl)
+    .transform((value) => normaliseIconUrl(value) ?? value)
+    .optional(),
+  /** The icon's background as `#rrggbb`, used behind transparent official artwork and the letter fallback. */
+  tint: z
+    .string()
+    .regex(/^#[\da-f]{6}$/i)
+    .optional(),
   minimumIos: z
     .string()
     .regex(/^\d+(\.\d+){0,2}$/)

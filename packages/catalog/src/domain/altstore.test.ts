@@ -135,6 +135,38 @@ describe('readAltStoreSource', () => {
     expect(tintOf(undefined)).toBeUndefined()
   })
 
+  it("keeps an app's credential-free https iconURL and drops unsafe or malformed ones", () => {
+    const iconOf = (iconURL: unknown) =>
+      readAltStoreSource({
+        name: 'Icons',
+        apps: [
+          {
+            name: 'App',
+            bundleIdentifier: 'com.example.app',
+            iconURL,
+            version: '1.0',
+            downloadURL: 'https://example.com/App.ipa'
+          }
+        ]
+      })?.apps[0]?.iconUrl
+
+    expect(iconOf('https://cdn.example.com/icon.png')).toBe(
+      'https://cdn.example.com/icon.png'
+    )
+    expect(
+      iconOf('https://user:secret@cdn.example.com/icon.png')
+    ).toBeUndefined()
+    expect(iconOf('http://cdn.example.com/icon.png')).toBeUndefined()
+    expect(iconOf('not a url')).toBeUndefined()
+    expect(iconOf('https://127.0.0.1/icon.png')).toBeUndefined()
+    expect(iconOf('https://192.168.1.1/icon.png')).toBeUndefined()
+    expect(iconOf('https://localhost/icon.png')).toBeUndefined()
+    expect(iconOf('https://router.local/icon.png')).toBeUndefined()
+    expect(iconOf('https://intranet/icon.png')).toBeUndefined()
+    expect(iconOf('https://cdn.example.com:8443/icon.png')).toBeUndefined()
+    expect(iconOf(undefined)).toBeUndefined()
+  })
+
   it('is undefined for something that is not a source', () => {
     expect(readAltStoreSource({ apps: [] })).toBeUndefined()
     expect(readAltStoreSource({ name: 'x' })).toBeUndefined()

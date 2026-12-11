@@ -325,7 +325,14 @@ export const createFakeEngine = ({
       requireSession(world, accountId)
       return teamsFor(world, accountId)
     },
-    catalogApps: async () => fakeCatalogApps,
+    catalogApps: async () =>
+      fakeCatalogApps.map((catalogApp) => ({
+        ...catalogApp,
+        iconUrl: `https://icons.example.com/${catalogApp.id}.png`
+      })),
+    // A flat-colour raster tile in the browser host: enough to exercise icon layout without network access.
+    appIcon: async () =>
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNsaGj4DwAFhAJ/2e5MiAAAAABJRU5ErkJggg==',
     // Each channel the app has, as GitHub would answer: a version, the asset's link, its size and date.
     catalogReleases: async (appId, onlyChannel) => {
       const app = fakeCatalogApps.find((candidate) => candidate.id === appId)

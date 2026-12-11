@@ -13,7 +13,7 @@ For `0.1.0-alpha.5`:
 - macOS, Windows and Linux installer builds completed in the release workflow.
 - Unit, typecheck, lint, boundary, locale, license and dependency checks pass in CI on all three operating systems.
 - The browser layout/accessibility suite passes.
-- The live catalog probe resolves every built-in catalog app/channel to a downloadable release with a SHA-256.
+- The live catalog probe resolves every built-in catalog app/channel to a downloadable release with a SHA-256 and validates every curated icon as bounded raster artwork.
 - Release checksums were compared with the published GitHub asset digests, and the release carries Sigstore bundles from the release workflow.
 - **Real-device validation is still incomplete.** Do not treat the alpha as proven across devices, iOS versions, Windows configurations, or Apple account states until reports below exist.
 

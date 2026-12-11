@@ -13,6 +13,7 @@ import {
   minimumOsOf,
   unmetMinimumOs
 } from '@ui/features/preload/home/utils/minimum-os.ts'
+import { useAppIcon } from '@ui/hooks/queries/use-app-icon.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
 
 type BrowseCardProps = {
@@ -64,6 +65,7 @@ export const BrowseCard = ({
     : entry.sourceName
 
   const unmetMinimum = unmetMinimumOs(minimumOsOf(entry), deviceIosVersion)
+  const icon = useAppIcon(entry.iconUrl).data
   const onAddPress = () => onAdd(entry)
   const onDetailsPress = () => onDetails(entry)
 
@@ -73,7 +75,7 @@ export const BrowseCard = ({
       className={`relative flex h-full min-w-0 flex-col gap-3 rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-accent/50 hover:bg-surface-secondary/40`}
     >
       <div className="flex min-w-0 items-start gap-3">
-        <AppIcon name={entry.name} tint={entry.sourceApp?.tint} />
+        <AppIcon image={icon} name={entry.name} tint={entry.tint} />
         <div className="flex min-w-0 flex-col gap-0.5">
           <button
             type="button"

@@ -1,6 +1,6 @@
 name: Catalog
 
-# Resolves every built-in catalog app against its upstream release source. Runs when the catalog or resolver changes,
+# Resolves every built-in catalog app and validates curated icons against their upstream sources. Runs when the catalog or resolver changes,
 # weekly (an upstream release/asset change can break an unchanged catalog), and by hand. No IPA is downloaded here:
 # resolution already proves the asset, size and SHA-256 the installer will enforce before use.
 on:

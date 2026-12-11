@@ -81,6 +81,12 @@ describe('queries', () => {
     ])
     expect(await client.listTeams('acct')).toEqual(TEAMS)
     expect(await client.recommendedChannel('sidestore', '26.4')).toBe('nightly')
+    expect(await client.appIcon('https://icons.example.com/app.png')).toBe(
+      'data:image/png;base64,aW50ZXJmYWNl'
+    )
+    expect(
+      await client.appIcon('https://icons.example.com/missing.png')
+    ).toBeUndefined()
     expect(await client.appIdQuota({ accountId: 'acct' })).toEqual({
       query: { accountId: 'acct' }
     })

@@ -26,6 +26,7 @@ const app = (
   subtitle,
   description: `${name}: ${subtitle}`,
   tint,
+  iconUrl: `https://icons.example.com/${bundleId}.png`,
   versions: versions.map(([version, size]) => ({
     version,
     date: '2026-10-01',

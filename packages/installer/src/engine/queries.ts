@@ -129,6 +129,7 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   planInstall: (input, options) => planInstall(deps, input, options),
   listSources: () => deps.catalog.sources.list(),
   sourceApps: () => deps.catalog.sources.apps(),
+  appIcon: (url, signal) => deps.catalog.icon(url, signal),
   checkSource: (url) => deps.catalog.sources.check(url),
   addSource: (url) => deps.catalog.sources.add(url),
   removeSource: (id) => deps.catalog.sources.remove(id),

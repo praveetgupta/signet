@@ -67,6 +67,41 @@ describe('browseEntries', () => {
     expect(entries[0]?.also).toEqual(['SideStore Official', 'Community'])
   })
 
+  it('keeps catalog icon metadata and uses a duplicate source icon only when the first entry has none', () => {
+    const sidestore = {
+      ...catalogApp('sidestore', 'SideStore', 'com.SideStore.SideStore'),
+      iconUrl: 'https://icons.example.com/sidestore.png',
+      tint: '#112233'
+    } as CatalogApp
+    const feather = {
+      ...sourceApp('Feather', 'kh.feather', 'khcrysalis'),
+      iconUrl: 'https://icons.example.com/feather.png',
+      tint: '#445566'
+    }
+    const entries = browseEntries(
+      input({
+        catalogApps: [sidestore],
+        sources: [
+          {
+            sourceId: 'https://x.com/apps.json',
+            sourceName: 'Community',
+            builtin: false,
+            apps: [feather]
+          }
+        ]
+      })
+    )
+
+    expect(entries[0]).toMatchObject({
+      iconUrl: 'https://icons.example.com/sidestore.png',
+      tint: '#112233'
+    })
+    expect(entries[1]).toMatchObject({
+      iconUrl: 'https://icons.example.com/feather.png',
+      tint: '#445566'
+    })
+  })
+
   it('shows only one source when filtered, with all of its apps', () => {
     const entries = browseEntries(input({ filter: 'https://x.com/apps.json' }))
 

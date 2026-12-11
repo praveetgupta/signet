@@ -17,6 +17,10 @@ export type CatalogConfig = {
   readonly releaseFallbackTtlMs: number
   /** Largest app source (AltStore format) read. */
   readonly maxSourceBytes: number
+  /** Largest source app icon read; icons are small raster images, never executable content. */
+  readonly maxIconBytes: number
+  /** How long one source app icon may take. */
+  readonly iconTimeoutMs: number
   /** How long an app source's copy is reused before Preload reads it again (Refresh always does). */
   readonly sourceTtlMs: number
 }
@@ -32,5 +36,7 @@ export const DEFAULT_CATALOG_CONFIG: CatalogConfig = {
   releaseTtlMs: 5 * 60 * 1000,
   releaseFallbackTtlMs: 24 * 60 * 60 * 1000,
   maxSourceBytes: 8 * 1024 * 1024,
+  maxIconBytes: 512 * 1024,
+  iconTimeoutMs: 10_000,
   sourceTtlMs: 60 * 60 * 1000
 }

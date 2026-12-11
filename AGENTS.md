@@ -24,7 +24,7 @@ signet/
 │   ├── signer/       # Mach-O code signing (CodeDirectory, CodeResources, entitlements, CMS, fat, bundles, IPA)
 │   ├── device/       # usbmux, lockdown, pairing (classic, iOS 17.4+ remote, Apple TV/Vision Pro by code), AFC, house_arrest, installation_proxy, Wi-Fi without usbmuxd (mDNS), the iOS 17.4+ device tunnel (own TCP, RSD, shims)
 │   ├── apple/        # GSA auth + 2FA, anisette provider chain, developer services API
-│   ├── catalog/      # release sources (GitHub API), downloads, cache, AltStore-format app sources
+│   ├── catalog/      # release sources (GitHub API), downloads, cache, AltStore-format app sources, validated app icons
 │   ├── installer/    # pipelines/flows, diagnostics, Engine facade
 │   ├── rpc/          # typed Engine ⇄ UI RPC (Electron IPC), and the update channel
 │   └── ui/           # shared React app (features, theme palettes, i18n)

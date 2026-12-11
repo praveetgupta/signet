@@ -64,6 +64,10 @@ export type BrowseEntry = {
   readonly builtin: boolean
   /** Other sources (shown) that list the same app. */
   readonly also: readonly string[]
+  /** A remote icon the Engine can validate and fetch, from the catalog or source. */
+  readonly iconUrl?: string | undefined
+  /** The app's colour from its catalog entry or source (`#rrggbb`). */
+  readonly tint?: string | undefined
   /** The visible built-in catalog summary, when this is a catalog app. */
   readonly description?: string | undefined
   readonly catalogApp?: CatalogApp | undefined

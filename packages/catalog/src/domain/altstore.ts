@@ -6,6 +6,7 @@
 // credentials must not travel from a source into Signet's download state.
 import { z } from 'zod'
 
+import { normaliseIconUrl } from '@catalog/domain/icon.ts'
 import type {
   SourceApp,
   SourceAppVersion,
@@ -35,6 +36,7 @@ const appSchema = z.looseObject({
   size: z.number().nonnegative().optional(),
   minOSVersion: z.string().optional(),
   tintColor: z.unknown().optional(),
+  iconURL: z.unknown().optional(),
   versions: z.array(z.unknown()).optional()
 })
 
@@ -74,6 +76,12 @@ export const isIpaDownload = (url: string): boolean => {
     return false
   }
 }
+
+/** A source app's icon: a normalised credential-free public https link. */
+const readIconUrl = (value: unknown): string | undefined =>
+  typeof value === 'string' && value.length <= 2048
+    ? normaliseIconUrl(value)
+    : undefined
 
 const readVersion = (value: unknown): SourceAppVersion | undefined => {
   const parsed = versionSchema.safeParse(value)
@@ -134,6 +142,7 @@ const readApp = (value: unknown): SourceApp | undefined => {
     subtitle: app.subtitle,
     description: app.localizedDescription,
     tint: readTint(app.tintColor),
+    iconUrl: readIconUrl(app.iconURL),
     versions
   })
 }

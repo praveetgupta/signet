@@ -10,6 +10,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.SideStore.SideStore',
       kind: 'sidestore',
       license: 'AGPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/SideStore/SideStore/main/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/180.png',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -33,6 +35,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.kdt.livecontainer',
       kind: 'livecontainer-sidestore',
       license: 'AGPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -73,6 +77,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.kdt.livecontainer',
       kind: 'app',
       license: 'AGPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -97,6 +103,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.rileytestut.Delta',
       kind: 'app',
       license: 'AGPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/rileytestut/Delta/main/Resources/Icons.xcassets/Modern/ModernIcon.appiconset/Icon1024.png',
       minimumIos: '14.0',
       channels: {
         stable: {
@@ -116,6 +124,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'org.ppsspp.ppsspp',
       kind: 'app',
       license: 'GPL-2.0+ / BSD',
+      iconUrl:
+        'https://raw.githubusercontent.com/hrydgard/ppsspp/master/icons/hicolor/256x256/apps/ppsspp.png',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -132,6 +142,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.aoshuang.manicemu',
       kind: 'app',
       license: 'AGPL-3.0 / GPL cores',
+      iconUrl:
+        'https://raw.githubusercontent.com/Manic-EMU/ManicEMU/main/ManicEmu/ManicEmu/Resources/Assets.xcassets/AppIcon.appiconset/180.png',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -148,6 +160,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'app.aidoku.Aidoku',
       kind: 'app',
       license: 'GPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/Aidoku/Aidoku/main/Aidoku/App/Resources/Assets.xcassets/AppIcon.appiconset/180.png',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -180,6 +194,9 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.minh-ton.Reynard',
       kind: 'app',
       license: 'GPL-3.0 / MPL-2.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/minh-ton/reynard-browser/main/browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon-dark.png',
+      tint: '#ff3f0a',
       minimumIos: '13.0',
       channels: {
         stable: {
@@ -196,6 +213,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'nl.jknaapen.fladder',
       kind: 'app',
       license: 'GPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/DonutWare/Fladder/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60%403x.png',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -212,6 +231,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'app.ish.iSH',
       kind: 'app',
       license: 'GPL-3.0 / GPL-2.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/ish-app/ish/master/app/Assets.xcassets/AppIcon.appiconset/App%20Store.png',
       minimumIos: '11.0',
       channels: {
         stable: {
@@ -231,6 +252,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.utmapp.UTM',
       kind: 'app',
       license: 'Apache-2.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/utmapp/UTM/main/Platform/Assets.xcassets/AppIcon.appiconset/icon_60pt%403x.png',
       minimumIos: '15.0',
       channels: {
         stable: {
@@ -247,6 +270,9 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.stik.stikdebug',
       kind: 'app',
       license: 'AGPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/StikDebug/StikDebug/main/assets/StikDebug_26.icon/Assets/STIKCOIN-10-removebg-preview.png',
+      tint: '#19202c',
       minimumIos: '17.4',
       channels: {
         stable: {
@@ -263,6 +289,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'thewonderofyou.Feather',
       kind: 'app',
       license: 'GPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/khcrysalis/Feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png',
       minimumIos: '16.0',
       channels: {
         stable: {

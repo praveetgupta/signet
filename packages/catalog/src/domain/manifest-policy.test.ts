@@ -21,6 +21,19 @@ describe('validateRemoteManifest', () => {
     )
   })
 
+  it('keeps catalog icons inside upstream repositories already trusted for releases', () => {
+    const remote = remoteManifest()
+    const app = remote.apps.find((candidate) => candidate.id === 'sidestore')
+    if (!app) throw new Error('missing icon test app')
+
+    app.iconUrl =
+      'https://raw.githubusercontent.com/SideStore/SideStore/main/moved/icon.png'
+    expect(validateRemoteManifest(remote)).toBeDefined()
+
+    app.iconUrl = 'https://tracking.example.com/icon.png'
+    expect(() => validateRemoteManifest(remote)).toThrow('untrusted icon host')
+  })
+
   it('refuses a remote manifest that moves an app to another repository', () => {
     const remote = remoteManifest()
     const app = remote.apps[0]

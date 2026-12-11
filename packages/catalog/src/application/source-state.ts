@@ -2,6 +2,7 @@
 // good copy. A file that can't be read is treated as empty rather than failing Preload.
 import { z } from 'zod'
 
+import { isIconUrl } from '@catalog/domain/icon.ts'
 import type { SourceStore } from '@catalog/domain/ports/source-store.ts'
 import type { SourceContent } from '@catalog/domain/types.ts'
 import { urlWithoutCredentials, utf8Decode, utf8Encode } from '@signet/kernel'
@@ -39,6 +40,12 @@ const copySchema = z.object({
         subtitle: z.string().optional(),
         description: z.string().optional(),
         tint: z.string().optional(),
+        iconUrl: z
+          .url()
+          .startsWith('https://')
+          .max(2048)
+          .refine(isIconUrl)
+          .optional(),
         versions: z.array(versionSchema)
       })
     )

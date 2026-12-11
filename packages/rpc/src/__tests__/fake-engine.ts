@@ -241,6 +241,10 @@ export const createFakeEngine = () => {
     importCertificate: async () => ({ serialNumber: 'SERIAL1' }),
     listSources: async () => [],
     sourceApps: async () => [],
+    appIcon: async (url: string) =>
+      url === 'https://icons.example.com/app.png'
+        ? 'data:image/png;base64,aW50ZXJmYWNl'
+        : undefined,
     checkSource: async (url: string) => ({
       url,
       content: { name: 'Source', apps: [], skipped: 0 }
