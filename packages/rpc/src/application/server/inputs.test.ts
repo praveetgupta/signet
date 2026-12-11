@@ -100,4 +100,17 @@ describe('toAppSource', () => {
         }).success
       ).toBe(false)
   })
+
+  it('rejects local-network and otherwise non-public direct links at the rpc boundary', () => {
+    for (const url of [
+      'https://192.168.1.10/App.ipa',
+      'https://localhost/App.ipa',
+      'https://nas.local/App.ipa',
+      'https://example.com:4443/App.ipa',
+      'https://user:secret@example.com/App.ipa'
+    ])
+      expect(ipaSourceSchema.safeParse({ kind: 'url', url }).success).toBe(
+        false
+      )
+  })
 })

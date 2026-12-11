@@ -247,6 +247,12 @@ describe('HTTP redirects', () => {
     ).toEqual({
       Accept: 'application/json'
     })
+    expect(() =>
+      redirectTarget(from, 'https://192.168.1.10/admin', headers)
+    ).toThrow(SignetError)
+    expect(() =>
+      redirectTarget(from, 'https://printer.lan/admin', headers)
+    ).toThrow(SignetError)
   })
 })
 

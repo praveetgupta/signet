@@ -190,6 +190,15 @@ describe('app sources', () => {
       sources.check('https://user:secret@example.com/apps.json')
     ).rejects.toMatchObject({ code: ErrorCode.AppSourceInvalid })
     await expect(
+      sources.check('https://192.168.1.10/apps.json')
+    ).rejects.toMatchObject({ code: ErrorCode.AppSourceInvalid })
+    await expect(
+      sources.check('https://nas.local/apps.json')
+    ).rejects.toMatchObject({ code: ErrorCode.AppSourceInvalid })
+    await expect(
+      sources.check('https://example.com:4443/apps.json')
+    ).rejects.toMatchObject({ code: ErrorCode.AppSourceInvalid })
+    await expect(
       sources.check('https://apps.sidestore.io')
     ).rejects.toMatchObject({ code: ErrorCode.AppSourceExists })
     await expect(

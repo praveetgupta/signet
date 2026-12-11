@@ -23,6 +23,7 @@ import {
   ErrorCode,
   type FileSource,
   type HttpClient,
+  isPublicHttpsUrl,
   isRetryableDownloadFailure,
   retry,
   SignetError
@@ -638,13 +639,20 @@ const download = async (
   deps: DirectDownloaderDeps,
   ipa: DirectDownloadRequest,
   options: DirectDownloadOptions
-): Promise<DirectDownloadResult> =>
-  withDownloadLock(keysFor(ipa).primary, () =>
+): Promise<DirectDownloadResult> => {
+  if (!isPublicHttpsUrl(ipa.url))
+    throw new SignetError(ErrorCode.DownloadFailed, {
+      message: 'IPA downloads must use a public HTTPS link',
+      data: { reason: 'unsafe-url' }
+    })
+
+  return withDownloadLock(keysFor(ipa).primary, () =>
     retry(() => downloadOnce(deps, ipa, options), {
       retryOn: isRetryableDownloadFailure,
       ...compact({ signal: options.signal, sleep: deps.sleep })
     })
   )
+}
 
 export const createDirectDownloader = (
   deps: DirectDownloaderDeps

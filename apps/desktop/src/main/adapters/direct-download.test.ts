@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { createDirectDownloader } from '@desktop/main/adapters/direct-download.ts'
 import { createFileDownloadStore } from '@desktop/main/adapters/file-download-store.ts'
-import type { HttpClient } from '@signet/kernel'
+import { ErrorCode, type HttpClient } from '@signet/kernel'
 
 const dirs: string[] = []
 const tempDir = async () => {
@@ -240,5 +240,27 @@ describe('createDirectDownloader', () => {
 
     expect(secondRange).toBeUndefined()
     expect(text).toBe('bbbbbbbbbb')
+  })
+
+  it('refuses local-network links before touching the network or cache', async () => {
+    let requests = 0
+    const http: HttpClient = {
+      request: async () => {
+        requests += 1
+        return { status: 200, headers: {}, body: bodyOf('ipa') }
+      }
+    }
+    const downloader = createDirectDownloader({
+      http,
+      store: createFileDownloadStore(await tempDir())
+    })
+
+    await expect(
+      downloader.download({ url: 'https://192.168.1.10/App.ipa' })
+    ).rejects.toMatchObject({
+      code: ErrorCode.DownloadFailed,
+      data: { reason: 'unsafe-url' }
+    })
+    expect(requests).toBe(0)
   })
 })

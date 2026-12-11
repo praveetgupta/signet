@@ -135,7 +135,7 @@ describe('readAltStoreSource', () => {
     expect(tintOf(undefined)).toBeUndefined()
   })
 
-  it("keeps an app's credential-free https iconURL and drops unsafe or malformed ones", () => {
+  it("keeps an app's public https iconURL and drops unsafe or malformed ones", () => {
     const iconOf = (iconURL: unknown) =>
       readAltStoreSource({
         name: 'Icons',
@@ -175,11 +175,15 @@ describe('readAltStoreSource', () => {
 })
 
 describe('isIpaDownload', () => {
-  it('accepts only https links whose path ends in .ipa', () => {
+  it('accepts only public https links whose path ends in .ipa', () => {
     expect(isIpaDownload('https://x.com/a/App.ipa?token=1')).toBe(true)
     expect(isIpaDownload('https://x.com/a/App.IPA')).toBe(true)
     expect(isIpaDownload('https://user:secret@x.com/a/App.ipa')).toBe(false)
     expect(isIpaDownload('https://x.com/download?file=App.ipa')).toBe(false)
+    expect(isIpaDownload('https://192.168.1.10/a/App.ipa')).toBe(false)
+    expect(isIpaDownload('https://localhost/a/App.ipa')).toBe(false)
+    expect(isIpaDownload('https://nas.local/a/App.ipa')).toBe(false)
+    expect(isIpaDownload('https://x.com:4443/a/App.ipa')).toBe(false)
     // eslint-disable-next-line sonarjs/no-clear-text-protocols -- an insecure link must be refused
     expect(isIpaDownload('http://x.com/App.ipa')).toBe(false)
     expect(isIpaDownload('not a url')).toBe(false)

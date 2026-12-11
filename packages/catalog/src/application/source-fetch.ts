@@ -1,9 +1,15 @@
-// Reading an app source over the network: https only, a size limit, and errors that say whether the link couldn't
+// Reading an app source over the network: public https only, a size limit, and errors that say whether the link couldn't
 // be reached or didn't hold a source.
 import { readAltStoreSource } from '@catalog/domain/altstore.ts'
 import type { SourceContent } from '@catalog/domain/types.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { ErrorCode, readBody, SignetError, utf8Decode } from '@signet/kernel'
+import {
+  ErrorCode,
+  isPublicHttpsUrl,
+  readBody,
+  SignetError,
+  utf8Decode
+} from '@signet/kernel'
 
 const HTTP_OK = 200
 
@@ -21,7 +27,7 @@ const unreachable = (url: string, message: string, cause?: unknown) =>
     ...(cause === undefined ? {} : { cause })
   })
 
-/** The link as it's saved and compared: https only, without surrounding spaces or a fragment. */
+/** The link as it's saved and compared: public https only, without surrounding spaces or a fragment. */
 export const normaliseSourceUrl = (url: string): string => {
   let parsed: URL
 
@@ -30,9 +36,8 @@ export const normaliseSourceUrl = (url: string): string => {
   } catch (error) {
     throw invalid(url, 'not a link', error)
   }
-  if (parsed.protocol !== 'https:') throw invalid(url, 'not an https link')
-  if (parsed.username || parsed.password)
-    throw invalid(url, 'user names and passwords are not allowed')
+  if (!isPublicHttpsUrl(parsed.href))
+    throw invalid(url, 'not a public https link')
   parsed.hash = ''
 
   return parsed.href

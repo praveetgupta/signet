@@ -409,7 +409,7 @@ describe('queries', () => {
       ).rejects.toMatchObject({ code: ErrorCode.InvalidRpcMessage })
   })
 
-  it('manages app sources through the Engine, over https only', async () => {
+  it('manages app sources through the Engine, over public https only', async () => {
     const { client } = setup()
     const url = 'https://example.com/apps.json'
 

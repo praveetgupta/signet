@@ -12,7 +12,7 @@ import type {
   SourceAppVersion,
   SourceContent
 } from '@catalog/domain/types.ts'
-import { compact } from '@signet/kernel'
+import { compact, isPublicHttpsUrl } from '@signet/kernel'
 
 const text = z.string().trim().min(1)
 
@@ -61,15 +61,13 @@ const readTint = (value: unknown): string | undefined => {
   return match?.[1] ? `#${match[1].toLowerCase()}` : undefined
 }
 
-/** Only credential-free https links whose path ends in `.ipa`: what Preload accepts from a link added by hand. */
+/** Only public HTTPS links whose path ends in `.ipa`: what Preload accepts from a link added by hand. */
 export const isIpaDownload = (url: string): boolean => {
   try {
     const parsed = new URL(url)
 
     return (
-      parsed.protocol === 'https:' &&
-      !parsed.username &&
-      !parsed.password &&
+      isPublicHttpsUrl(parsed.href) &&
       parsed.pathname.toLowerCase().endsWith(IPA_EXTENSION)
     )
   } catch {

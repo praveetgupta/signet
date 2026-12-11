@@ -1,4 +1,4 @@
-import { ErrorCode, SignetError } from '@signet/kernel'
+import { ErrorCode, isPublicHttpsUrl, SignetError } from '@signet/kernel'
 
 export const MAX_REDIRECTS = 5
 
@@ -38,6 +38,13 @@ export const redirectTarget = (
   if (from.protocol === 'https:' && url.protocol !== 'https:') {
     throw new SignetError(ErrorCode.Offline, {
       message: `refused a redirect from HTTPS to ${url.protocol}`,
+      data: { host: from.host, location: url.host }
+    })
+  }
+  if (isPublicHttpsUrl(from.href) && !isPublicHttpsUrl(url.href)) {
+    throw new SignetError(ErrorCode.Offline, {
+      message:
+        'refused a redirect from a public HTTPS link to a local or non-public host',
       data: { host: from.host, location: url.host }
     })
   }

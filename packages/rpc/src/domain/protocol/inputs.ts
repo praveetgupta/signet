@@ -4,6 +4,7 @@
 import { z } from 'zod'
 
 import { idSchema, textSchema } from '@rpc/domain/protocol/common.ts'
+import { isPublicHttpsUrl } from '@signet/kernel'
 
 const channelSchema = z.enum(['stable', 'nightly'])
 
@@ -52,18 +53,14 @@ const fileIpaSchema = z.object({
   customize: customizeSchema.optional()
 })
 
-/** An HTTPS URL without embedded credentials; credentials must never be kept in source/download state. */
+/** A public HTTPS URL; local-network targets and embedded credentials must never be reachable through the renderer. */
 export const publicHttpsUrlSchema = z
   .url({ protocol: /^https$/ })
   .max(MAX_URL_LENGTH)
-  .refine(
-    (value) => {
-      const url = new URL(value)
-
-      return !url.username && !url.password
-    },
-    { message: 'user names and passwords are not allowed in links' }
-  )
+  .refine(isPublicHttpsUrl, {
+    message:
+      'links must be public HTTPS without credentials, IP literals, local names or non-default ports'
+  })
 
 // Downloads go over HTTPS only, like the catalog's.
 const urlIpaSchema = z.object({
