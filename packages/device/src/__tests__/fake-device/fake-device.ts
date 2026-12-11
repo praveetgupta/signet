@@ -132,6 +132,10 @@ export type FakeDevice = {
   readonly refusedServices: Set<string>
   /** Services lockdown's StartService never answers, as from a device that stays silent on them. */
   readonly silentServices: Set<string>
+  /** house_arrest commands that get no answer after their service connection opened. */
+  readonly silentHouseArrestCommands: Set<string>
+  /** Service connections currently open (not lockdown itself), for tests of session cleanup. */
+  activeLockdownServiceConnections: number
   /** Lockdown requests the device never answers (`GetValue`, `SetValue`, …), as a locked or stuck device can do. */
   readonly silentLockdownRequests: Set<string>
   /** A device (or someone answering for it) that answers StartSession with EnableSessionSSL false. */
@@ -245,6 +249,8 @@ export const createFakeDevice = async (
     supportsRemotePairing(parseVersion(options.productVersion ?? '18.2')),
   refusedServices: new Set(),
   silentServices: new Set(),
+  silentHouseArrestCommands: new Set(),
+  activeLockdownServiceConnections: 0,
   silentLockdownRequests: new Set(),
   plainSession: false,
   tunnels: [],
@@ -624,13 +630,24 @@ const serveMisagent = async (link: Link, device: FakeDevice): Promise<void> => {
   }
 }
 
+/** Reads without answering: a silent service, but one that still notices when the client goes away. */
+const serveSilently = async (link: Link): Promise<void> => {
+  for (
+    let message = await nextPlist(link);
+    message;
+    message = await nextPlist(link)
+  );
+}
+
 const serveHouseArrest = async (
   link: Link,
   device: FakeDevice
 ): Promise<void> => {
   const message = await nextPlist(link)
   if (!message) return
-  device.requests.push(`house_arrest:${String(message.Command)}`)
+  const command = String(message.Command)
+  device.requests.push(`house_arrest:${command}`)
+  if (device.silentHouseArrestCommands.has(command)) return serveSilently(link)
   const app = device.apps.get(String(message.Identifier))
   if (!app) {
     await sendPlist(link, createDict([['Error', 'ApplicationLookupFailed']]))
@@ -940,9 +957,16 @@ export const createFakeUsbmuxd = (
       if (device.tlsHandshakeFails) throw tlsHandshakeFailure()
       device.tlsUpgrades.push(credentials)
     })
-    if (service === 'lockdown')
+    if (service === 'lockdown') {
       await serveLockdown(link, device, portsOf(device))
-    else await serveService(service, link, device)
+      return
+    }
+    device.activeLockdownServiceConnections++
+    try {
+      await serveService(service, link, device)
+    } finally {
+      device.activeLockdownServiceConnections--
+    }
   }
 
   const listen = async (link: Link, result: UsbmuxReply['result']) => {

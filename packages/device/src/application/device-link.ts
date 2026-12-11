@@ -59,7 +59,23 @@ export const createServiceRouter = (
   const { logger } = ctx.deps
   const { lockdown, pairRecord } = session
   const credentials = tlsCredentials(pairRecord)
+  const lockdownServiceLinks = new Set<Link>()
   let tunnel: Promise<DeviceTunnel> | undefined
+  let closed = false
+  let closing: Promise<void> | undefined
+
+  // A service client normally closes its own link. The session keeps a reference too so a timed-out or cancelled
+  // operation cannot leave a silent service connection open after the device session that created it is gone.
+  const trackLockdownService = (link: Link): Link => {
+    if (!closed) {
+      lockdownServiceLinks.add(link)
+      return link
+    }
+    void link.close().catch(() => {})
+    throw new SignetError(ErrorCode.DeviceDisconnected, {
+      message: 'the device session is closed'
+    })
+  }
 
   const startLockdownService = async (
     service: string,
@@ -70,13 +86,12 @@ export const createServiceRouter = (
       escrowBag
     )
 
-    return closeOnError(
-      await connectToDevice(ctx, device, port),
-      async (link) => {
-        if (enableServiceSsl) await link.startTls(credentials)
-        return link
-      }
-    )
+    const link = trackLockdownService(await connectToDevice(ctx, device, port))
+
+    return closeOnError(link, async (starting) => {
+      if (enableServiceSsl) await starting.startTls(credentials)
+      return starting
+    })
   }
 
   const openTunnel = (): Promise<DeviceTunnel> => {
@@ -124,8 +139,14 @@ export const createServiceRouter = (
     startService,
     tunnel: openTunnel,
     close: async () => {
-      const opened = await tunnel?.catch(() => undefined)
-      await opened?.close()
+      closing ??= (async () => {
+        closed = true
+        const opened = await tunnel?.catch(() => undefined)
+        const links = [...lockdownServiceLinks].map((link) => link.close())
+        if (opened) links.push(opened.close())
+        await Promise.all(links)
+      })()
+      await closing
     }
   }
 }

@@ -198,8 +198,8 @@ export const openSession = async (
   await prepareWifi(ctx, device, started.lockdown)
   const session = sessionFor(ctx, device, pairRecord, started, options.route)
   if ((await prepareRemotePairing(ctx, session)) === 'stuck') {
-    // The device left lockdown waiting on the remote pairing: that connection is of no use, start over without it.
-    await started.lockdown.close().catch(() => undefined)
+    // The device left lockdown waiting on the remote pairing: those connections are of no use, start over without them.
+    await session.close().catch(() => undefined)
     return openSession(ctx, device, options)
   }
   return session

@@ -695,6 +695,39 @@ describe('automatic pairing placement', () => {
     await handle.close()
   })
 
+  it('closes an in-flight pairing-file service connection with the session', async () => {
+    const rig = await createRig(
+      {},
+      {
+        pairingFileOperationTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentHouseArrestCommands.add('VendDocuments')
+    const app = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+    const placing = handle.placePairingFile(
+      [
+        {
+          bundleId: app.bundleId,
+          path: 'Documents/PairingFile_Lockdown.plist'
+        }
+      ],
+      { remotePairing: false }
+    )
+    await vi.waitFor(() =>
+      expect(rig.device.requests).toContain('house_arrest:VendDocuments')
+    )
+    expect(rig.device.activeLockdownServiceConnections).toBe(1)
+    expect(await codeOf(placing)).toBe(ErrorCode.DeviceTimeout)
+
+    await handle.close()
+
+    await vi.waitFor(() =>
+      expect(rig.device.activeLockdownServiceConnections).toBe(0)
+    )
+  })
+
   it('stops waiting for a silent pairing-file write when cancelled', async () => {
     const rig = await createRig(
       {},
