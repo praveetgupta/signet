@@ -1,9 +1,17 @@
 // Source app icons are remote content. They are fetched on the Engine side, bounded, identified by their bytes
 // (not a server's content type), and handed to the renderer as raster data: never SVG, never markup, never a URL the
 // renderer itself may follow.
+import { sha256 } from '@noble/hashes/sha2.js'
+
 import { isIconUrl } from '@catalog/domain/icon.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
-import { readBody, toBase64 } from '@signet/kernel'
+import {
+  readBody,
+  toBase64,
+  toHex,
+  utf8Decode,
+  utf8Encode
+} from '@signet/kernel'
 
 const HTTP_OK = 200
 
@@ -122,16 +130,129 @@ export const hasSafeIconDimensions = (
   return sizeIsSafe(webpDimensions(bytes))
 }
 
+const validIcon = (
+  bytes: Uint8Array
+): { readonly dataUrl: string } | undefined => {
+  const mime = iconMimeType(bytes)
+  if (!mime || !hasSafeIconDimensions(bytes, mime)) return undefined
+
+  return { dataUrl: `data:${mime};base64,${toBase64(bytes)}` }
+}
+
+const iconKey = (url: string): string =>
+  `icons/${toHex(sha256(utf8Encode(url)))}`
+const metadataKey = (key: string): string => `${key}.json`
+const MAX_METADATA_BYTES = 1024
+
+const bytesStream = (bytes: Uint8Array): ReadableStream<Uint8Array> =>
+  new ReadableStream({
+    start: (controller) => {
+      controller.enqueue(bytes)
+      controller.close()
+    }
+  })
+
+const deleteCachedIcon = async (
+  deps: CatalogDeps,
+  key: string
+): Promise<void> => {
+  await Promise.all([
+    deps.store.delete(key).catch(() => {}),
+    deps.store.delete(metadataKey(key)).catch(() => {})
+  ])
+}
+
 /**
- * Fetches one icon as a `data:` URL, or `undefined` when it cannot be shown safely. Icons are decorative: a missing
- * or hostile one falls back to the letter tile and never blocks browsing the source.
+ * Reads the bounded cache only after validating those bytes again. An expired icon is not fresh enough to answer
+ * without asking upstream, but remains a harmless decorative fallback when upstream cannot answer.
  */
-export const fetchIcon = async (
+const readCachedIcon = async (
+  deps: CatalogDeps,
+  key: string
+): Promise<
+  { readonly dataUrl: string; readonly fresh: boolean } | undefined
+> => {
+  try {
+    const [metadataFile, iconFile] = await Promise.all([
+      deps.store.get(metadataKey(key)),
+      deps.store.get(key)
+    ])
+    if (
+      !metadataFile ||
+      !iconFile ||
+      metadataFile.size === 0 ||
+      metadataFile.size > MAX_METADATA_BYTES ||
+      iconFile.size === 0 ||
+      iconFile.size > deps.config.maxIconBytes
+    )
+      throw new Error('invalid icon cache entry')
+
+    const metadata: unknown = JSON.parse(
+      utf8Decode(await metadataFile.slice(0, metadataFile.size))
+    )
+    const fetchedAt =
+      typeof metadata === 'object' &&
+      metadata !== null &&
+      'fetchedAt' in metadata
+        ? metadata.fetchedAt
+        : undefined
+    if (
+      typeof metadata !== 'object' ||
+      metadata === null ||
+      !('version' in metadata) ||
+      metadata.version !== 1 ||
+      typeof fetchedAt !== 'number' ||
+      !Number.isSafeInteger(fetchedAt)
+    )
+      throw new Error('invalid icon cache metadata')
+
+    const bytes = await iconFile.slice(0, iconFile.size)
+    const valid = validIcon(bytes)
+    if (!valid) throw new Error('invalid cached icon bytes')
+    const age = deps.clock.now().getTime() - fetchedAt
+
+    return {
+      dataUrl: valid.dataUrl,
+      fresh: age >= 0 && age < deps.config.iconCacheTtlMs
+    }
+  } catch {
+    await deleteCachedIcon(deps, key)
+    return undefined
+  }
+}
+
+/** Cache persistence is an optimization; an unwritable cache must never make the icon itself unavailable. */
+const writeCachedIcon = async (
+  deps: CatalogDeps,
+  key: string,
+  bytes: Uint8Array
+): Promise<void> => {
+  try {
+    await deps.store.put(key, bytesStream(bytes), async () => {})
+    const metadata = utf8Encode(
+      JSON.stringify({
+        version: 1,
+        fetchedAt: deps.clock.now().getTime()
+      })
+    )
+    await deps.store.put(
+      metadataKey(key),
+      bytesStream(metadata),
+      async () => {}
+    )
+  } catch (error) {
+    deps.logger.debug('source app icon cache write failed', {
+      cause: error instanceof Error ? error.message : String(error)
+    })
+  }
+}
+
+/** The network half of icon loading; `undefined` means the caller may use stale cached artwork instead. */
+const fetchNetworkIcon = async (
   deps: CatalogDeps,
   url: string,
   signal?: AbortSignal
-): Promise<string | undefined> => {
-  if (!isIconUrl(url)) return undefined
+): Promise<{ bytes: Uint8Array; dataUrl: string } | undefined> => {
   const timeout = AbortSignal.timeout(deps.config.iconTimeoutMs)
 
   try {
@@ -149,10 +270,10 @@ export const fetchIcon = async (
       return undefined
     }
     const bytes = await readBody(response, deps.config.maxIconBytes)
-    const mime = iconMimeType(bytes)
-    if (!mime || !hasSafeIconDimensions(bytes, mime)) return undefined
+    const valid = validIcon(bytes)
+    if (!valid) return undefined
 
-    return `data:${mime};base64,${toBase64(bytes)}`
+    return { bytes, dataUrl: valid.dataUrl }
   } catch (error) {
     deps.logger.debug('source app icon unavailable', {
       url,
@@ -160,4 +281,25 @@ export const fetchIcon = async (
     })
     return undefined
   }
+}
+
+/**
+ * Fetches one icon as a `data:` URL, or `undefined` when it cannot be shown safely. Icons are decorative: a missing
+ * or hostile one falls back to the letter tile and never blocks browsing the source.
+ */
+export const fetchIcon = async (
+  deps: CatalogDeps,
+  url: string,
+  signal?: AbortSignal
+): Promise<string | undefined> => {
+  if (!isIconUrl(url)) return undefined
+  const key = iconKey(url)
+  const cached = await readCachedIcon(deps, key)
+  if (cached?.fresh) return cached.dataUrl
+
+  const fetched = await fetchNetworkIcon(deps, url, signal)
+  if (!fetched) return cached?.dataUrl
+  await writeCachedIcon(deps, key, fetched.bytes)
+
+  return fetched.dataUrl
 }

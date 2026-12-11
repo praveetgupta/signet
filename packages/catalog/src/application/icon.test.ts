@@ -7,11 +7,24 @@ import {
 } from '@catalog/application/icon.ts'
 import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
-import type { HttpRequest, HttpResponse } from '@signet/kernel'
-import { fromBase64, toBase64, utf8Encode } from '@signet/kernel'
+import type {
+  Clock,
+  FileSource,
+  HttpRequest,
+  HttpResponse
+} from '@signet/kernel'
+import {
+  bytesFileSource,
+  fromBase64,
+  toBase64,
+  utf8Encode
+} from '@signet/kernel'
 
 const PNG_BYTES = fromBase64(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNsaGj4DwAFhAJ/2e5MiAAAAABJRU5ErkJggg=='
+)
+const UPDATED_PNG_BYTES = fromBase64(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYPj/HwADAgH/5ncLrgAAAABJRU5ErkJggg=='
 )
 const JPEG_BYTES = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2])
 const WEBP_BYTES = new Uint8Array([
@@ -54,9 +67,57 @@ const store = {
   delete: async () => {}
 } satisfies DownloadStore
 
+const readStream = async (
+  stream: ReadableStream<Uint8Array>
+): Promise<Uint8Array> => {
+  const chunks: Uint8Array[] = []
+  for await (const chunk of stream) chunks.push(chunk)
+  const bytes = new Uint8Array(chunks.reduce((n, chunk) => n + chunk.length, 0))
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.length
+  }
+
+  return bytes
+}
+
+const memoryStore = (): DownloadStore & {
+  entries: Map<string, Uint8Array>
+} => {
+  const entries = new Map<string, Uint8Array>()
+
+  return {
+    entries,
+    get: async (key) => {
+      const bytes = entries.get(key)
+
+      return bytes ? bytesFileSource(key, bytes) : undefined
+    },
+    put: async (key, stream, verify): Promise<FileSource> => {
+      const bytes = await readStream(stream)
+      await verify()
+      entries.set(key, bytes)
+
+      return bytesFileSource(key, bytes)
+    },
+    partial: async () => undefined,
+    putPartial: async () => {},
+    completePartial: async () => {
+      throw new Error('unused')
+    },
+    deletePartial: async () => {},
+    delete: async (key) => {
+      entries.delete(key)
+    }
+  }
+}
+
 const catalogFor = (
   answer: (request: HttpRequest) => Promise<HttpResponse> | HttpResponse,
-  config = {}
+  config = {},
+  downloadStore: DownloadStore = store,
+  clock?: Clock
 ) => {
   const requested: string[] = []
 
@@ -69,7 +130,8 @@ const catalogFor = (
           return answer(request)
         }
       },
-      store,
+      store: downloadStore,
+      ...(clock ? { clock } : {}),
       config
     })
   }
@@ -184,5 +246,86 @@ describe('source app icons', () => {
       respond(200, utf8Encode('<svg xmlns="x"></svg>'))
     )
     await expect(svg.catalog.icon(KNOWN_ICON_URL)).resolves.toBeUndefined()
+  })
+
+  it('reuses validated artwork across restarts without asking the network again', async () => {
+    const cache = memoryStore()
+    const now = Date.parse('2026-12-11T00:00:00.000Z')
+    const clock: Clock = { now: () => new Date(now) }
+    const first = catalogFor(() => respond(200, PNG_BYTES), {}, cache, clock)
+    const expected = `data:image/png;base64,${toBase64(PNG_BYTES)}`
+
+    await expect(first.catalog.icon(KNOWN_ICON_URL)).resolves.toBe(expected)
+    expect(
+      first.requested.filter((url) => url === KNOWN_ICON_URL)
+    ).toHaveLength(1)
+
+    const offline = catalogFor(
+      () => {
+        throw new Error('offline')
+      },
+      {},
+      cache,
+      clock
+    )
+    await expect(offline.catalog.icon(KNOWN_ICON_URL)).resolves.toBe(expected)
+    expect(
+      offline.requested.filter((url) => url === KNOWN_ICON_URL)
+    ).toHaveLength(0)
+  })
+
+  it('revalidates expired artwork and keeps stale artwork only as an offline fallback', async () => {
+    const cache = memoryStore()
+    let now = Date.parse('2026-12-11T00:00:00.000Z')
+    const clock: Clock = { now: () => new Date(now) }
+    const first = catalogFor(() => respond(200, PNG_BYTES), {}, cache, clock)
+    const original = `data:image/png;base64,${toBase64(PNG_BYTES)}`
+    await expect(first.catalog.icon(KNOWN_ICON_URL)).resolves.toBe(original)
+
+    now += 8 * 24 * 60 * 60 * 1000
+    const offline = catalogFor(
+      () => {
+        throw new Error('offline')
+      },
+      {},
+      cache,
+      clock
+    )
+    await expect(offline.catalog.icon(KNOWN_ICON_URL)).resolves.toBe(original)
+    expect(
+      offline.requested.filter((url) => url === KNOWN_ICON_URL)
+    ).toHaveLength(1)
+
+    const updated = catalogFor(
+      () => respond(200, UPDATED_PNG_BYTES),
+      {},
+      cache,
+      clock
+    )
+    await expect(updated.catalog.icon(KNOWN_ICON_URL)).resolves.toBe(
+      `data:image/png;base64,${toBase64(UPDATED_PNG_BYTES)}`
+    )
+    expect(
+      updated.requested.filter((url) => url === KNOWN_ICON_URL)
+    ).toHaveLength(1)
+  })
+
+  it('discards cached artwork whose bytes no longer validate and fetches it again', async () => {
+    const cache = memoryStore()
+    const first = catalogFor(() => respond(200, PNG_BYTES), {}, cache)
+    const expected = `data:image/png;base64,${toBase64(PNG_BYTES)}`
+    await expect(first.catalog.icon(KNOWN_ICON_URL)).resolves.toBe(expected)
+
+    for (const [key, bytes] of cache.entries) {
+      if (!key.endsWith('.json'))
+        cache.entries.set(key, utf8Encode('<svg xmlns="x"></svg>'))
+      else if (!bytes.length) throw new Error('missing metadata')
+    }
+
+    const second = catalogFor(() => respond(200, PNG_BYTES), {}, cache)
+    await expect(second.catalog.icon(KNOWN_ICON_URL)).resolves.toBe(expected)
+    expect(
+      second.requested.filter((url) => url === KNOWN_ICON_URL)
+    ).toHaveLength(1)
   })
 })

@@ -21,6 +21,8 @@ export type CatalogConfig = {
   readonly maxIconBytes: number
   /** How long one source app icon may take. */
   readonly iconTimeoutMs: number
+  /** How long a validated icon may be reused across restarts before asking its upstream again. */
+  readonly iconCacheTtlMs: number
   /** How long an app source's copy is reused before Preload reads it again (Refresh always does). */
   readonly sourceTtlMs: number
 }
@@ -38,5 +40,6 @@ export const DEFAULT_CATALOG_CONFIG: CatalogConfig = {
   maxSourceBytes: 8 * 1024 * 1024,
   maxIconBytes: 512 * 1024,
   iconTimeoutMs: 10_000,
+  iconCacheTtlMs: 7 * 24 * 60 * 60 * 1000,
   sourceTtlMs: 60 * 60 * 1000
 }

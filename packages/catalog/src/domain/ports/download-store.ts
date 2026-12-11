@@ -1,8 +1,9 @@
 import type { FileSource } from '@signet/kernel'
 
 /**
- * Where downloaded IPAs are kept (desktop: the app's cache folder). Entries are written in full and verified
- * before they become visible, so a half-finished download is never returned.
+ * Where downloaded IPAs and small validated catalog artifacts such as icons are kept (desktop: the app's cache
+ * folder). Entries are written in full and verified before they become visible, so a half-finished download is
+ * never returned.
  */
 export type DownloadStore = {
   /** A completed entry, or `undefined`. */
