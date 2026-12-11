@@ -134,6 +134,8 @@ export type FakeDevice = {
   readonly silentServices: Set<string>
   /** house_arrest commands that get no answer after their service connection opened. */
   readonly silentHouseArrestCommands: Set<string>
+  /** installation_proxy commands that get no answer after their service connection opened. */
+  readonly silentProxyCommands: Set<string>
   /** Service connections currently open (not lockdown itself), for tests of session cleanup. */
   activeLockdownServiceConnections: number
   /** Lockdown requests the device never answers (`GetValue`, `SetValue`, …), as a locked or stuck device can do. */
@@ -250,6 +252,7 @@ export const createFakeDevice = async (
   refusedServices: new Set(),
   silentServices: new Set(),
   silentHouseArrestCommands: new Set(),
+  silentProxyCommands: new Set(),
   activeLockdownServiceConnections: 0,
   silentLockdownRequests: new Set(),
   plainSession: false,
@@ -589,6 +592,10 @@ const serveInstallationProxy = async (
   ) {
     const command = String(message.Command)
     device.requests.push(`installation_proxy:${command}`)
+    if (device.silentProxyCommands.has(command)) {
+      await serveSilently(link)
+      continue
+    }
     const handler = PROXY_HANDLERS.get(command) ?? unknownCommand
     await handler({ message, device, send })
   }

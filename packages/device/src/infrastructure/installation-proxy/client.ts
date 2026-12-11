@@ -51,9 +51,15 @@ const lookupOptionsDict = (
 
 export const createInstallationProxy = (
   link: Link,
-  options: { limits: FrameLimits; logger: Logger }
+  options: {
+    limits: FrameLimits
+    logger: Logger
+    /** The longest silence accepted on a quick browse, lookup or uninstall answer. */
+    quickAnswerTimeoutMs?: number
+  }
 ): InstallationProxy => {
   const { limits, logger } = options
+  const quickWatch = { idleTimeoutMs: options.quickAnswerTimeoutMs }
 
   /**
    * The next status message. Without `idleTimeoutMs` or `signal` it waits as long as the device takes; with them,
@@ -163,7 +169,8 @@ export const createInstallationProxy = (
           ['ApplicationIdentifier', bundleId],
           ['ClientOptions', createDict()]
         ],
-        progress(uninstallOptions.onProgress)
+        progress(uninstallOptions.onProgress),
+        quickWatch
       ),
 
     browse: async (browseOptions = {}) => {
@@ -178,7 +185,8 @@ export const createInstallationProxy = (
         [['ClientOptions', clientOptions]],
         (message) => {
           for (const app of browsedApps(message)) apps.push(app)
-        }
+        },
+        quickWatch
       )
       return apps
     },
@@ -191,7 +199,8 @@ export const createInstallationProxy = (
         [['ClientOptions', lookupOptionsDict(bundleIds, attributes)]],
         (message) => {
           for (const app of lookedUpApps(message)) found.set(app.bundleId, app)
-        }
+        },
+        quickWatch
       )
       return found
     },

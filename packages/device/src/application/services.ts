@@ -59,7 +59,11 @@ export const openInstallationProxy = async (
 ): Promise<InstallationProxy> =>
   createInstallationProxy(
     await session.startService(Service.InstallationProxy),
-    plistOptions(ctx)
+    {
+      ...plistOptions(ctx),
+      quickAnswerTimeoutMs:
+        ctx.deps.config.installationProxyQuickAnswerTimeoutMs
+    }
   )
 
 export const openMisagent = async (

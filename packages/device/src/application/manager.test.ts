@@ -360,6 +360,32 @@ describe('installing apps', () => {
     await handle.close()
   })
 
+  it.each(['Browse', 'Lookup', 'Uninstall'])(
+    'times out instead of spinning when %s never answers',
+    async (command) => {
+      const rig = await createRig(
+        {},
+        {
+          installationProxyQuickAnswerTimeoutMs: 100,
+          lockdownStopTimeoutMs: 100
+        }
+      )
+      rig.device.silentProxyCommands.add(command)
+      const handle = await rig.manager.open(rig.device.udid)
+      let work: Promise<unknown>
+      if (command === 'Browse') work = handle.listApps()
+      else if (command === 'Lookup')
+        work = handle.lookupApps(['com.example.app'])
+      else work = handle.uninstall('com.example.app')
+
+      expect(await codeOf(work)).toBe(ErrorCode.DeviceTimeout)
+      await vi.waitFor(() =>
+        expect(rig.device.activeLockdownServiceConnections).toBe(0)
+      )
+      await handle.close()
+    }
+  )
+
   it('gives up on a device that stops answering while it installs, and cleans up', async () => {
     const rig = await createRig()
     const handle = await rig.manager.open(rig.device.udid)
