@@ -132,6 +132,8 @@ export type FakeDevice = {
   readonly refusedServices: Set<string>
   /** Services lockdown's StartService never answers, as from a device that stays silent on them. */
   readonly silentServices: Set<string>
+  /** Lockdown requests the device never answers (`GetValue`, `SetValue`, …), as a locked or stuck device can do. */
+  readonly silentLockdownRequests: Set<string>
   /** A device (or someone answering for it) that answers StartSession with EnableSessionSSL false. */
   plainSession: boolean
   /** Every tunnel opened, in order. */
@@ -243,6 +245,7 @@ export const createFakeDevice = async (
     supportsRemotePairing(parseVersion(options.productVersion ?? '18.2')),
   refusedServices: new Set(),
   silentServices: new Set(),
+  silentLockdownRequests: new Set(),
   plainSession: false,
   tunnels: [],
   tunnelOptions: {}
@@ -452,6 +455,8 @@ const serveLockdown = async (
   ) {
     const request = String(message.Request)
     device.requests.push(`lockdown:${request}`)
+    if (device.silentLockdownRequests.has(request))
+      return new Promise<void>(() => {})
     const answer = (fields: Fields) =>
       sendPlist(link, createDict([['Request', request], ...fields]))
     const handler = LOCKDOWN_HANDLERS.get(request) ?? unknownRequest

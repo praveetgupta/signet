@@ -108,6 +108,8 @@ export type FakeDeviceOptions = {
   installed?: Map<string, InstalledApp>
   /** Errors thrown by successive installs (undefined = success). */
   installErrors?: (SignetError | undefined)[]
+  /** Errors thrown by successive pairing-file placements (undefined = success). */
+  placePairingErrors?: (SignetError | undefined)[]
   pairingTargets?: PairingTarget[]
   /** Files in apps' containers, by `<bundle id>/<path>`. */
   files?: Map<string, Uint8Array>
@@ -143,6 +145,7 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
   const installed = options.installed ?? new Map<string, InstalledApp>()
   let profiles = options.profiles ?? []
   const installErrors = [...(options.installErrors ?? [])]
+  const placePairingErrors = [...(options.placePairingErrors ?? [])]
   const calls = {
     opened: 0,
     openOptions: [] as unknown[],
@@ -224,6 +227,8 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
     ) => {
       calls.placed.push([...targets])
       calls.placedOptions.push(placeOptions)
+      const error = placePairingErrors.shift()
+      if (error) throw error
       for (const target of targets) files.set(fileKey(target), pairingPlist)
       const remote = options.remotePairing ? remotePairingTargets(targets) : []
 

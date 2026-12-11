@@ -4,6 +4,7 @@ import { StepLabel } from '@installer/domain/labels.ts'
 import { StepWeight } from '@installer/domain/step-weights.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
+import { resetDeviceAfterConnectionFailure } from '@installer/steps/device-reset.ts'
 import { PAIRING_APPS } from '@signet/device'
 
 const SIDESTORE_APP_ID = 'sidestore'
@@ -15,13 +16,22 @@ export const sideStorePairingStep = (
   id: 'pairing',
   labelKey: StepLabel.pairing,
   weight: StepWeight.pairing,
+  idempotent: true,
   run: async (state, context) => {
     const files =
       PAIRING_APPS.find((app) => app.id === SIDESTORE_APP_ID)?.files ?? []
     const handle = await runtime.device(state.udid)
-    const { classic, remote } = await handle.placePairingFile(
-      files.map((path) => ({ bundleId, path }))
-    )
+    const { classic, remote } = await handle
+      .placePairingFile(
+        files.map((path) => ({ bundleId, path })),
+        {
+          signal: context.signal
+        }
+      )
+      .catch(async (error: unknown) => {
+        await resetDeviceAfterConnectionFailure(runtime, error)
+        throw error
+      })
     context.detail(
       remote.length > 0
         ? { kind: 'pairing', apps: ['SideStore'], remote: true }

@@ -1,15 +1,19 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import {
   addApp,
   createFakeDevice,
-  fakeProfile
+  fakeProfile,
+  memorySecrets
 } from '@device/__tests__/fake-device/fake-device.ts'
 import { createRig, type TestRig } from '@device/__tests__/setup.ts'
+import { createDeviceManager } from '@device/application/manager.ts'
 import { pairRecordSecretKey } from '@device/application/pair-records.ts'
 import type { PairingProgress } from '@device/application/types.ts'
+import { Service } from '@device/domain/constants.ts'
 import { parsePairRecord } from '@device/domain/pairing/pair-record.ts'
 import { decodePem } from '@device/domain/pairing/pem.ts'
+import { REMOTE_PAIRING_SERVICE } from '@device/domain/remote-pairing/constants.ts'
 import {
   bytesFileSource,
   ErrorCode,
@@ -91,6 +95,10 @@ const OS_NEVER_PAIRS = {}
 
 const pairRequests = (rig: TestRig): number =>
   rig.device.requests.filter((r) => r === 'lockdown:Pair').length
+
+const startedServices = (rig: TestRig): number =>
+  rig.device.requests.filter((request) => request === 'lockdown:StartService')
+    .length
 
 /** The OS's record stays the OS's: Signet never sends `SavePairRecord` (or anything else that writes). */
 const expectUsbmuxdUntouched = (rig: TestRig): void => {
@@ -628,6 +636,136 @@ describe('automatic pairing placement', () => {
     expect(
       rig.device.requests.filter((request) => request === 'lockdown:SetValue')
     ).toHaveLength(before)
+    await handle.close()
+  })
+
+  it('times out instead of spinning when Wi-Fi debugging never answers', async () => {
+    const rig = await createRig(
+      {},
+      {
+        pairingFileOperationTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    const app = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+    rig.device.silentLockdownRequests.add('SetValue')
+
+    expect(
+      await codeOf(
+        handle.placePairingFile(
+          [
+            {
+              bundleId: app.bundleId,
+              path: 'Documents/PairingFile_Lockdown.plist'
+            }
+          ],
+          { remotePairing: false }
+        )
+      )
+    ).toBe(ErrorCode.DeviceTimeout)
+    await handle.close()
+  })
+
+  it('times out instead of spinning when the app container service never answers', async () => {
+    const rig = await createRig(
+      {},
+      {
+        pairingFileOperationTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentServices.add(Service.HouseArrest)
+    const app = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+
+    expect(
+      await codeOf(
+        handle.placePairingFile(
+          [
+            {
+              bundleId: app.bundleId,
+              path: 'Documents/PairingFile_Lockdown.plist'
+            }
+          ],
+          { remotePairing: false }
+        )
+      )
+    ).toBe(ErrorCode.DeviceTimeout)
+    await handle.close()
+  })
+
+  it('stops waiting for a silent pairing-file write when cancelled', async () => {
+    const rig = await createRig(
+      {},
+      {
+        pairingFileOperationTimeoutMs: 5000,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentServices.add(Service.HouseArrest)
+    const app = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+    const controller = new AbortController()
+    const before = startedServices(rig)
+    const placing = handle.placePairingFile(
+      [
+        {
+          bundleId: app.bundleId,
+          path: 'Documents/PairingFile_Lockdown.plist'
+        }
+      ],
+      { remotePairing: false, signal: controller.signal }
+    )
+    await vi.waitFor(() =>
+      expect(startedServices(rig)).toBeGreaterThanOrEqual(before + 1)
+    )
+    controller.abort()
+
+    expect(await codeOf(placing)).toBe(ErrorCode.Aborted)
+    await handle.close()
+  })
+
+  it('stops waiting for a silent remote-pairing service when cancelled', async () => {
+    const rig = await createRig(
+      {},
+      {
+        pairingFileOperationTimeoutMs: 5000,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    const app = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
+    // Never time out on this test's own: cancellation, not the fake rig's instant sleep, must end the wait.
+    const manager = createDeviceManager({
+      transport: rig.fake.transport,
+      secrets: memorySecrets(),
+      sleep: (_ms, signal) =>
+        new Promise((_, reject) => {
+          signal?.addEventListener('abort', () => reject(signal.reason), {
+            once: true
+          })
+        }),
+      config: { makeRemotePairing: false, lockdownStopTimeoutMs: 100 }
+    })
+    const handle = await manager.open(rig.device.udid)
+    rig.device.silentServices.add(REMOTE_PAIRING_SERVICE)
+    const controller = new AbortController()
+    const before = startedServices(rig)
+    const placing = handle.placePairingFile(
+      [
+        {
+          bundleId: app.bundleId,
+          path: 'Documents/PairingFile_Lockdown.plist'
+        }
+      ],
+      { signal: controller.signal }
+    )
+    await vi.waitFor(() =>
+      expect(startedServices(rig)).toBeGreaterThanOrEqual(before + 2)
+    )
+    controller.abort()
+
+    expect(await codeOf(placing)).toBe(ErrorCode.Aborted)
     await handle.close()
   })
 

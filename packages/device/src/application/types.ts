@@ -113,6 +113,8 @@ export type PlacePairingOptions = {
   readonly onAwaitingConsent?: () => void
   /** Make a new remote pairing even when the saved one is still accepted (the old one stops working). */
   readonly newRemotePairing?: boolean
+  /** Cancellation requested by the caller; quick device answers are also bounded by `pairingFileOperationTimeoutMs`. */
+  readonly signal?: AbortSignal
 }
 
 /** What placing the pairing file wrote: the classic files, and the remote ones with how the pairing came about. */
@@ -172,6 +174,8 @@ export type RemotePairingOptions = {
   readonly onAwaitingConsent?: () => void
   /** Make a new one even when the saved one is still accepted. */
   readonly forceNew?: boolean
+  /** Stop waiting when the caller cancels; the device connection itself is closed with the session. */
+  readonly signal?: AbortSignal
 }
 
 /** The remote pairing to give SideStore, and whether it was reused (still accepted) or made now. */

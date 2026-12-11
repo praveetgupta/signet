@@ -10,6 +10,7 @@ import { StepWeight } from '@installer/domain/step-weights.ts'
 import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
 import { appStepId, jobAt, required } from '@installer/steps/app-job.ts'
+import { resetDeviceAfterConnectionFailure } from '@installer/steps/device-reset.ts'
 import { type AppFileTarget, PAIRING_APPS } from '@signet/device'
 import { ErrorCode, SignetError } from '@signet/kernel'
 
@@ -36,6 +37,7 @@ export const installedPairingStep = (
   id: target ? appStepId('pairing', target.index) : 'pairing',
   labelKey: StepLabel.pairing,
   weight: StepWeight.pairing,
+  idempotent: true,
   skip: (state) => (target?.pairingApp ?? state.pairingApp) === undefined,
   run: async (state, context) => {
     const job = jobAt(state, target?.index ?? 0)
@@ -45,7 +47,14 @@ export const installedPairingStep = (
       bundleId
     )
     const handle = await runtime.device(state.udid)
-    const { classic, remote } = await handle.placePairingFile(targets)
+    const { classic, remote } = await handle
+      .placePairingFile(targets, {
+        signal: context.signal
+      })
+      .catch(async (error: unknown) => {
+        await resetDeviceAfterConnectionFailure(runtime, error)
+        throw error
+      })
     const apps = [
       normalizeInstallCustomization(customizationOf(job.source))?.displayName ??
         job.inspection?.app.name ??

@@ -12,6 +12,8 @@ export type FlowRuntime = {
   /** Developer services for the session the sign-in step produced, or else the account's saved session. */
   developer(accountId: string): Promise<DeveloperServices>
   useSession(session: AppleSession): void
+  /** Drops the open device connection after a timeout left its protocol state unknowable; the next use opens fresh. */
+  resetDevice(): Promise<void>
   close(): Promise<void>
 }
 
@@ -46,9 +48,16 @@ export const createFlowRuntime = (deps: InstallerDeps): FlowRuntime => {
     return device
   }
 
+  const closeDevice = async (): Promise<void> => {
+    const opened = device
+    device = undefined
+    await opened?.then((handle) => handle.close()).catch(() => {})
+  }
+
   return {
     deps,
     device: openDevice,
+    resetDevice: closeDevice,
     developer: async (accountId) => {
       session ??= await savedSession(deps, accountId)
       developer ??= deps.apple.developer(session)
@@ -58,10 +67,6 @@ export const createFlowRuntime = (deps: InstallerDeps): FlowRuntime => {
       session = next
       developer = undefined
     },
-    close: async () => {
-      const opened = device
-      device = undefined
-      await opened?.then((handle) => handle.close()).catch(() => {})
-    }
+    close: closeDevice
   }
 }

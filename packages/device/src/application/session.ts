@@ -138,11 +138,28 @@ const sessionFor = (
     await services.close().catch((error: unknown) => {
       logger.debug('closing the tunnel failed (ignored)', { cause: error })
     })
-    try {
-      await lockdown.stopSession(sessionId)
-    } catch (error) {
+    // StopSession is a courtesy: a lockdown connection already stuck behind a silent service answer cannot be
+    // allowed to keep closing (and the whole run) waiting forever. Give it a moment, then drop the connection.
+    const stopping = lockdown.stopSession(sessionId)
+    stopping.catch((error: unknown) => {
       logger.debug('StopSession failed (ignored)', { cause: error })
+    })
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const late = new Promise<'late'>((resolve) => {
+      timer = setTimeout(
+        () => resolve('late'),
+        ctx.deps.config.lockdownStopTimeoutMs
+      )
+    })
+    try {
+      const stopped = stopping.then(
+        () => 'done' as const,
+        () => 'done' as const
+      )
+      if ((await Promise.race([stopped, late])) === 'late')
+        logger.debug('StopSession timed out; closing the connection')
     } finally {
+      if (timer) clearTimeout(timer)
       await lockdown.close()
       logger.info('session closed', { device: shortUdid(device.udid) })
     }

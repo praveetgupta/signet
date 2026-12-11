@@ -99,6 +99,8 @@ On-device tools such as SideStore and StikDebug use a copy of this computer's pa
 3. shows the targets for confirmation. The file grants access to the device, so it is never written anywhere implicitly;
 4. writes every file name each app reads, then checks the size that landed.
 
+Each quick read, service answer and write in this sequence is bounded (15 seconds by default). A device that stays silent fails with `device.timeout` instead of leaving the install spinning; the connection is dropped because a late answer could otherwise be mistaken for the next request, and an idempotent retry opens a fresh session. Making remote pairing may intentionally wait for the device's Trust prompt, but cancelling stops even that wait.
+
 The pairing file is the whole pair record plus the device UDID, including the root private key and the Wi-Fi MAC address (read from the device when the record lacks it). On-device tools refuse a file without them: SideStore fails to start its device connection ("devicegateway not initialized").
 
 ### Remote pairing (iOS 17.4 and later)
@@ -126,7 +128,7 @@ iOS 17.4 added a second kind of pairing, remote pairing, which newer SideStore b
 | `device.pairing_path_invalid` | A path given for a pairing file isn't under the app's Documents or Library, or doesn't end in `.plist` or `.mobiledevicepairing` | Use the path from the app's instructions |
 | `device.locked` / `device.pairing_pending` | Waiting for unlock / Trust | Unlock the device and tap Trust |
 | `device.pairing_denied` | Don't Trust was tapped | Unplug, replug, tap Trust |
-| `device.timeout` | Nobody answered the trust prompt, or the device stopped answering while it installed (it said nothing for 90 seconds: it usually locked) | Unlock the device and try again |
+| `device.timeout` | Nobody answered the trust prompt, the device stopped answering while it installed (it said nothing for 90 seconds: it usually locked), or a quick pairing-file read/write/service answer never came | Unlock the device and try again |
 | `device.invalid_pair_record` | The device rejected this computer's pairing | Unplug, plug back in, unlock and tap Trust |
 | `device.protocol_error` | The device broke the protocol, for example a failed TLS handshake | Reconnect; the details name the TLS error |
 | `device.passcode_required` | Wi-Fi debugging needs a passcode | Set a passcode in Settings › Face ID & Passcode |

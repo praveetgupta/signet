@@ -217,6 +217,8 @@ export const ensureRemotePairingWithin = async (
   options: RemotePairingOptions = {}
 ): Promise<RemotePairingResult | undefined> => {
   const { config, sleep } = ctx.deps
+  if (options.signal?.aborted)
+    throw new SignetError(ErrorCode.Aborted, { message: 'cancelled' })
   const stop = new AbortController()
   let timer = new AbortController()
   let expire: (value?: undefined) => void = () => undefined
@@ -232,6 +234,8 @@ export const ensureRemotePairingWithin = async (
     )
   }
   stop.signal.addEventListener('abort', () => timer.abort())
+  const cancel = () => expire()
+  options.signal?.addEventListener('abort', cancel, { once: true })
   restart(config.remotePairingPrepareTimeoutMs)
   const attempt = ensureRemotePairing(ctx, session, {
     ...options,
@@ -242,8 +246,12 @@ export const ensureRemotePairingWithin = async (
   })
   attempt.catch(() => undefined)
   try {
-    return await Promise.race([attempt, timeout])
+    const result = await Promise.race([attempt, timeout])
+    if (options.signal?.aborted)
+      throw new SignetError(ErrorCode.Aborted, { message: 'cancelled' })
+    return result
   } finally {
+    options.signal?.removeEventListener('abort', cancel)
     stop.abort()
   }
 }

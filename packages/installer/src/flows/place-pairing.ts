@@ -12,6 +12,7 @@ import { pipeline } from '@installer/pipeline/pipeline.ts'
 import type { Step, StepContext } from '@installer/pipeline/types.ts'
 import { required } from '@installer/steps/app-job.ts'
 import { devicePreflightStep } from '@installer/steps/device-preflight.ts'
+import { resetDeviceAfterConnectionFailure } from '@installer/steps/device-reset.ts'
 import { signInStep } from '@installer/steps/sign-in.ts'
 import type { AppFileTarget, DeviceHandle, PairingTarget } from '@signet/device'
 import { compact } from '@signet/kernel'
@@ -89,15 +90,19 @@ const placeStep = (runtime: FlowRuntime): Step<PairingState> => ({
   id: 'place',
   labelKey: StepLabel.placePairing,
   weight: StepWeight.pairing,
+  idempotent: true,
   run: async (state, context) => {
     const targets = required(state.targets, 'pairing targets')
     if (targets.length === 0) {
       context.detail({ kind: 'pairing', apps: [] })
       return { placed: [] }
     }
-    const { classic, remote } = await (
-      await runtime.device(state.udid)
-    ).placePairingFile(targets)
+    const { classic, remote } = await (await runtime.device(state.udid))
+      .placePairingFile(targets, { signal: context.signal })
+      .catch(async (error: unknown) => {
+        await resetDeviceAfterConnectionFailure(runtime, error)
+        throw error
+      })
     context.detail(
       remote.length > 0
         ? { kind: 'pairing', apps: placedApps(targets, classic), remote: true }

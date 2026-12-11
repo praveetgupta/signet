@@ -27,6 +27,54 @@ import {
 import { remotePairingFile } from '@device/domain/remote-pairing/record.ts'
 import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
+/**
+ * Quick pairing-file reads and writes should answer in moments, but a locked or overloaded device can stay silent
+ * forever. Bound each one so an install fails (or retries) instead of spinning at "Place pairing file". The timer
+ * is real time, not `deps.sleep`: tests intentionally make that sleep instant. `signal` only stops waiting; the
+ * in-flight device operation belongs to its connection and is closed with the session.
+ */
+const within = <T>(
+  ctx: DeviceContext,
+  work: Promise<T>,
+  operation: string,
+  signal: AbortSignal | undefined
+): Promise<T> =>
+  new Promise<T>((resolve, reject) => {
+    let settled = false
+    const abort = () =>
+      finish(() =>
+        reject(new SignetError(ErrorCode.Aborted, { message: 'cancelled' }))
+      )
+    const timer = setTimeout(
+      () =>
+        finish(() =>
+          reject(
+            new SignetError(ErrorCode.DeviceTimeout, {
+              message: `the device did not answer while ${operation}`,
+              data: { operation }
+            })
+          )
+        ),
+      ctx.deps.config.pairingFileOperationTimeoutMs
+    )
+    const finish = (done: () => void): void => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', abort)
+      done()
+    }
+    if (signal?.aborted) {
+      abort()
+      return
+    }
+    signal?.addEventListener('abort', abort, { once: true })
+    work.then(
+      (value) => finish(() => resolve(value)),
+      (error: unknown) => finish(() => reject(error))
+    )
+  })
+
 /** Pairing-file locations of the known pairing apps installed on the device (sideloaded copies only from `teamIds`). */
 export const pairingTargets = async (
   ctx: DeviceContext,
@@ -73,7 +121,12 @@ const placeRemotePairing = async (
   }
   try {
     // Inside the try: a device that resets the connection here must not fail an install whose files are placed.
-    const { productVersion } = await session.info()
+    const { productVersion } = await within(
+      ctx,
+      session.info(),
+      'reading the device version',
+      options.signal
+    )
     if (!supportsRemotePairing(parseVersion(productVersion ?? '0')))
       return { remote: [] }
     const made = await ensureRemotePairingWithin(
@@ -81,7 +134,8 @@ const placeRemotePairing = async (
       session,
       compact({
         onAwaitingConsent: options.onAwaitingConsent,
-        forceNew: options.newRemotePairing
+        forceNew: options.newRemotePairing,
+        signal: options.signal
       })
     )
     if (!made) {
@@ -92,10 +146,22 @@ const placeRemotePairing = async (
     }
     const { record, how } = made
     const data = remotePairingFile(record)
-    for (const target of targets) await writeAppFile(ctx, session, target, data)
+    for (const target of targets)
+      await within(
+        ctx,
+        writeAppFile(ctx, session, target, data),
+        'writing the remote pairing file',
+        options.signal
+      )
 
     return { remote: targets, remoteHow: how }
   } catch (error) {
+    // Remote pairing is optional, cancellation is not: never swallow the user's Cancel as a successful install.
+    if (
+      options.signal?.aborted ||
+      (error instanceof SignetError && error.code === ErrorCode.Aborted)
+    )
+      throw error
     ctx.deps.logger.warn(
       'remote pairing not placed; SideStore keeps the classic pairing',
       { error }
@@ -120,9 +186,26 @@ export const placePairingFile = async (
   targets: readonly AppFileTarget[],
   options: PlacePairingOptions = {}
 ): Promise<PlacedPairing> => {
-  if (options.enableWifiDebugging ?? true) await session.enableWifiDebugging()
-  const data = await pairingFileData(session)
-  for (const target of targets) await writeAppFile(ctx, session, target, data)
+  if (options.enableWifiDebugging ?? true)
+    await within(
+      ctx,
+      session.enableWifiDebugging(),
+      'enabling Wi-Fi debugging',
+      options.signal
+    )
+  const data = await within(
+    ctx,
+    pairingFileData(session),
+    'preparing the pairing file',
+    options.signal
+  )
+  for (const target of targets)
+    await within(
+      ctx,
+      writeAppFile(ctx, session, target, data),
+      'writing the pairing file',
+      options.signal
+    )
 
   return {
     classic: targets,

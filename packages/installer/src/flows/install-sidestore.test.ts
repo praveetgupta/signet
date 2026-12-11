@@ -109,6 +109,32 @@ describe('installSideStore', () => {
     )
   })
 
+  it.each([ErrorCode.DeviceTimeout, ErrorCode.DeviceDisconnected])(
+    'opens a fresh device session to retry a pairing-file %s',
+    async (code) => {
+      const h = createHarness({
+        device: {
+          placePairingErrors: [new SignetError(code)]
+        }
+      })
+      const events: RunEvent[] = []
+      const run = h.engine.installSideStore(input, { onPrompt: scripted() })
+      run.subscribe((event) => events.push(event))
+      completed(await run.result)
+
+      expect(h.devices.calls.placed).toHaveLength(2)
+      expect(h.devices.calls.opened).toBe(2)
+      expect(h.devices.calls.closed).toBe(2)
+      expect(events).toContainEqual(
+        expect.objectContaining({
+          type: 'step-retrying',
+          stepId: 'pairing',
+          code
+        })
+      )
+    }
+  )
+
   it('shares the certificate with the catalog release, stating catalog trust', async () => {
     const h = createHarness()
     completed(
