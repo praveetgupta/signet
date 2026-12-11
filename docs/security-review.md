@@ -8,6 +8,7 @@
 
 - The renderer is sandboxed, uses context isolation, and has Node integration disabled.
 - The packaged renderer has a restrictive Content Security Policy: no remote code, objects, frames, workers or form posts. Inline styles are allowed because the UI libraries use them for positioning.
+- Packaged copies flip Electron's security fuses: they cannot be launched as plain Node.js, inherit `NODE_OPTIONS` or inspector arguments, or load application code from outside `app.asar`; supported macOS/Windows executables also carry the asar integrity data Electron checks at startup.
 - Navigation away from the bundled UI and embedded webviews are blocked. Pop-ups are denied; only allowlisted Apple, Microsoft and Signet links open in the user's default browser.
 - Permission requests are denied except sanitized clipboard writes.
 - Engine calls cross a typed RPC boundary with zod validation; URLs, identifiers and batch sizes have conservative length/count limits before they can reach the Engine. IPA file picking and save-folder picking are mediated by the main process. The window receives only random per-app-session file ids for user-picked or user-dropped `.ipa` files; main keeps the real paths, revalidates them as absolute `.ipa` paths, and the resolver accepts only ids it issued. Save folders are likewise accepted only by an id main itself issued, so the renderer cannot use the resolver or save flow to open or write arbitrary paths.
