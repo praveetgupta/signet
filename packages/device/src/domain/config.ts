@@ -32,6 +32,8 @@ export type DeviceConfig = {
   readonly installationProxyQuickAnswerTimeoutMs: number
   /** How long a quick lockdown or control-service answer (misagent, AMFI) may stay silent. */
   readonly controlServiceAnswerTimeoutMs: number
+  /** How long AFC may stay silent for one packet write or answer; large transfers get this budget per packet, not overall. */
+  readonly afcAnswerTimeoutMs: number
   /** How long closing a session may wait for `StopSession` before dropping a silent lockdown connection. */
   readonly lockdownStopTimeoutMs: number
   /** How long a search for devices on the network listens for answers. */
@@ -72,6 +74,7 @@ export const DEFAULT_DEVICE_CONFIG: DeviceConfig = {
   pairingFileOperationTimeoutMs: 15_000,
   installationProxyQuickAnswerTimeoutMs: 15_000,
   controlServiceAnswerTimeoutMs: 15_000,
+  afcAnswerTimeoutMs: 30_000,
   lockdownStopTimeoutMs: 1000,
   networkBrowseMs: 3000,
   networkQueryIntervalMs: 10_000,

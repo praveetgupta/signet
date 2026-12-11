@@ -3,6 +3,7 @@ import {
   AFC_MAGIC,
   AFC_U64_SIZE
 } from '@device/infrastructure/afc/constants.ts'
+import { withLinkAnswerTimeout } from '@device/infrastructure/framing/answer-timeout.ts'
 import type { Link } from '@device/infrastructure/framing/link.ts'
 import {
   ByteWriter,
@@ -39,32 +40,37 @@ export const encodeAfcPacket = (packet: AfcPacket): Uint8Array => {
 
 export const readAfcPacket = async (
   link: Link,
-  maxBytes: number
+  maxBytes: number,
+  answerTimeoutMs?: number
 ): Promise<AfcPacket> => {
-  const fixed = await link.reader.readExact(AFC_HEADER_SIZE)
-  if (!equalBytes(fixed.subarray(0, AFC_MAGIC.byteLength), AFC_MAGIC)) {
-    throw new SignetError(ErrorCode.AfcError, { message: 'bad AFC magic' })
-  }
-  const view = new DataView(fixed.buffer, fixed.byteOffset, fixed.byteLength)
-  const entireLength = view.getBigUint64(8, true)
-  const thisLength = view.getBigUint64(16, true)
-  const packetNumber = view.getBigUint64(24, true)
-  const operation = Number(view.getBigUint64(32, true))
-  if (
-    thisLength < AFC_HEADER_SIZE ||
-    entireLength < thisLength ||
-    entireLength > BigInt(maxBytes)
-  ) {
-    throw new SignetError(ErrorCode.AfcError, {
-      message: `invalid AFC lengths (entire ${entireLength}, this ${thisLength})`
-    })
-  }
-  const header = await link.reader.readExact(
-    Number(thisLength) - AFC_HEADER_SIZE
-  )
-  const data = await link.reader.readExact(Number(entireLength - thisLength))
+  const reading = (async (): Promise<AfcPacket> => {
+    const fixed = await link.reader.readExact(AFC_HEADER_SIZE)
+    if (!equalBytes(fixed.subarray(0, AFC_MAGIC.byteLength), AFC_MAGIC)) {
+      throw new SignetError(ErrorCode.AfcError, { message: 'bad AFC magic' })
+    }
+    const view = new DataView(fixed.buffer, fixed.byteOffset, fixed.byteLength)
+    const entireLength = view.getBigUint64(8, true)
+    const thisLength = view.getBigUint64(16, true)
+    const packetNumber = view.getBigUint64(24, true)
+    const operation = Number(view.getBigUint64(32, true))
+    if (
+      thisLength < AFC_HEADER_SIZE ||
+      entireLength < thisLength ||
+      entireLength > BigInt(maxBytes)
+    ) {
+      throw new SignetError(ErrorCode.AfcError, {
+        message: `invalid AFC lengths (entire ${entireLength}, this ${thisLength})`
+      })
+    }
+    const header = await link.reader.readExact(
+      Number(thisLength) - AFC_HEADER_SIZE
+    )
+    const data = await link.reader.readExact(Number(entireLength - thisLength))
 
-  return { operation, packetNumber, header, data }
+    return { operation, packetNumber, header, data }
+  })()
+
+  return withLinkAnswerTimeout(link, reading, 'afc', answerTimeoutMs)
 }
 
 /** Devices put response payloads in either part; callers read them as one. */

@@ -29,6 +29,7 @@ import type {
   AfcStat,
   AfcWriteOptions
 } from '@device/infrastructure/afc/types.ts'
+import { withLinkAnswerTimeout } from '@device/infrastructure/framing/answer-timeout.ts'
 import type { Link } from '@device/infrastructure/framing/link.ts'
 import {
   ByteWriter,
@@ -78,10 +79,24 @@ export const createAfcClient = (
     path
   }: AfcRequest) => {
     logger.debug('afc', compact({ op: name, path: path || undefined }))
-    await link.write(
-      encodeAfcPacket({ operation, packetNumber: packetNumber++, header, data })
+    await withLinkAnswerTimeout(
+      link,
+      link.write(
+        encodeAfcPacket({
+          operation,
+          packetNumber: packetNumber++,
+          header,
+          data
+        })
+      ),
+      'afc',
+      options.answerTimeoutMs
     )
-    const response = await readAfcPacket(link, options.maxMessageBytes)
+    const response = await readAfcPacket(
+      link,
+      options.maxMessageBytes,
+      options.answerTimeoutMs
+    )
     const payload = payloadOf(response)
     if (response.operation === AfcOperation.Status) {
       const status = Number(readU64(payload) ?? 0n)
@@ -169,14 +184,24 @@ export const createAfcClient = (
 
   const readFile = async (path: string): Promise<Uint8Array> => {
     const handle = await open(path, AfcFileMode.ReadOnly)
+    let failed = false
+    let closeError: unknown
     try {
       return concatBytes(await readChunks(handle, path))
+    } catch (error) {
+      failed = true
+      throw error
     } finally {
-      await closeHandle(handle)
+      try {
+        await closeHandle(handle)
+      } catch (error) {
+        closeError = error
+      }
     }
+    if (closeError && !failed) throw closeError
   }
 
-  const writeFile = async (
+  const writeFileUnchecked = async (
     path: string,
     content: Uint8Array | ReadableStream<Uint8Array>,
     writeOptions: AfcWriteOptions
@@ -188,6 +213,8 @@ export const createAfcClient = (
         : writeOptions.totalBytes
     const handle = await open(path, AfcFileMode.WriteOnly)
     let written = 0
+    let failed = false
+    let closeError: unknown
     try {
       await forEachChunk(content, options.writeChunkBytes, async (chunk) => {
         writeOptions.signal?.throwIfAborted()
@@ -201,13 +228,62 @@ export const createAfcClient = (
         written += chunk.byteLength
         writeOptions.onProgress?.(written, total)
       })
+    } catch (error) {
+      failed = true
+      throw error
     } finally {
-      await closeHandle(handle)
+      // The write's own error is the useful one; a close failure after it must not hide it (the connection may
+      // already have been dropped by the answer timeout).
+      try {
+        await closeHandle(handle)
+      } catch (error) {
+        closeError = error
+      }
     }
+    if (closeError && !failed) throw closeError
     logger.info('afc upload done', {
       path,
       bytes: written,
       ms: Date.now() - started
+    })
+  }
+
+  /** Cancellation closes the connection: a late packet answer can never be trusted as the response it matches. */
+  const writeFile = async (
+    path: string,
+    content: Uint8Array | ReadableStream<Uint8Array>,
+    writeOptions: AfcWriteOptions
+  ): Promise<void> => {
+    const { signal } = writeOptions
+    const aborted = () =>
+      new SignetError(ErrorCode.Aborted, { message: 'write cancelled' })
+    if (signal?.aborted) throw aborted()
+
+    const writing = writeFileUnchecked(path, content, writeOptions)
+    if (!signal) return writing
+
+    return new Promise<void>((resolve, reject) => {
+      let settled = false
+      const finish = (): boolean => {
+        if (settled) return false
+        settled = true
+        signal.removeEventListener('abort', abort)
+        return true
+      }
+      const abort = () => {
+        if (!finish()) return
+        void link.close().catch(() => {})
+        reject(aborted())
+      }
+      signal.addEventListener('abort', abort, { once: true })
+      writing.then(
+        () => {
+          if (finish()) resolve()
+        },
+        (error: unknown) => {
+          if (finish()) reject(signal.aborted ? aborted() : error)
+        }
+      )
     })
   }
 

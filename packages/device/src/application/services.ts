@@ -24,7 +24,8 @@ const afcOptions = (ctx: DeviceContext): AfcClientOptions => ({
   logger: ctx.deps.logger,
   maxMessageBytes: ctx.deps.config.maxMessageBytes,
   writeChunkBytes: ctx.deps.config.afcWriteChunkBytes,
-  readChunkBytes: ctx.deps.config.afcReadChunkBytes
+  readChunkBytes: ctx.deps.config.afcReadChunkBytes,
+  answerTimeoutMs: ctx.deps.config.afcAnswerTimeoutMs
 })
 
 const plistOptions = (ctx: DeviceContext) => ({

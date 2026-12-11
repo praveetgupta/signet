@@ -1,4 +1,5 @@
 import { PLIST_SERVICE_HEADER_SIZE } from '@device/domain/constants.ts'
+import { withLinkAnswerTimeout } from '@device/infrastructure/framing/answer-timeout.ts'
 import type { Link } from '@device/infrastructure/framing/link.ts'
 import {
   ByteWriter,
@@ -73,25 +74,5 @@ export const receivePlist = async (
     return decodeDict(await link.reader.readExact(length), limits.plist, what)
   })()
 
-  if (answerTimeoutMs === undefined) return reading
-
-  let timer: ReturnType<typeof setTimeout> | undefined
-  const expired = new Promise<never>((_resolve, reject) => {
-    timer = setTimeout(() => {
-      // A late answer could otherwise be mistaken for the next request: this connection cannot be reused.
-      void link.close().catch(() => {})
-      reject(
-        new SignetError(ErrorCode.DeviceTimeout, {
-          message: `${what} was silent for ${answerTimeoutMs} ms`,
-          data: { service: what, silentMs: answerTimeoutMs }
-        })
-      )
-    }, answerTimeoutMs)
-  })
-
-  try {
-    return await Promise.race([reading, expired])
-  } finally {
-    clearTimeout(timer)
-  }
+  return withLinkAnswerTimeout(link, reading, what, answerTimeoutMs)
 }

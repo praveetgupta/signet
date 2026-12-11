@@ -92,6 +92,7 @@
 | installation_proxy never answers a quick Browse, Lookup or Uninstall | its service closes after 15 seconds of silence → `device.timeout`; long installs keep their own 90-second silence budget |
 | misagent or AMFI never answers a quick control request | its service closes after 15 seconds of silence → `device.timeout` |
 | lockdownd never answers a quick request (service start, value read/write, session start/validation) | its connection closes after 15 seconds of silence → `device.timeout`; the user's Trust wait stays intentional |
+| AFC accepts no packet write or answer (often a device locked mid-upload) | its connection closes after 30 seconds of silence per packet → `device.timeout`; cancellation closes it immediately, and large transfers have no total deadline |
 | Apple TV / Vision Pro pair-setup: TLV8 error 2 (authentication) after the code | `device.pairing_code_wrong`; asked again, a new pair-setup with the new code on the screen |
 | Apple TV / Vision Pro pair-setup: TLV8 error 3 (back-off, with `RetryDelay`) or 5 (too many tries) | `device.pairing_backoff`, `data.seconds` when the device says |
 | The pairing advert's device refuses the connection or closes it mid-pairing (its pairing screen closed) | `device.pairing_screen_closed` |

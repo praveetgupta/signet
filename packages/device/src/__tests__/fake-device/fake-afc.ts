@@ -19,11 +19,17 @@ import {
 export type FakeFs = {
   readonly files: Map<string, Uint8Array>
   readonly dirs: Set<string>
+  /** AFC operations received, in order. */
+  readonly operations: number[]
+  /** AFC operations whose answer never comes, as when the device locks mid-transfer. */
+  readonly silentOperations: Set<number>
 }
 
 export const createFakeFs = (): FakeFs => ({
   files: new Map(),
-  dirs: new Set([''])
+  dirs: new Set(['']),
+  operations: [],
+  silentOperations: new Set()
 })
 
 const normalize = (path: string): string => trimChar(path, '/')
@@ -240,6 +246,15 @@ const nextPacket = async (link: Link): Promise<AfcPacket | undefined> => {
   }
 }
 
+/** Reads packets without answering until the client goes away. */
+const serveSilently = async (link: Link): Promise<void> => {
+  for (
+    let packet = await nextPacket(link);
+    packet;
+    packet = await nextPacket(link)
+  );
+}
+
 /** Serves AFC on `link` until the client closes it. Returns when the connection ends. */
 export const serveAfc = async (link: Link, fs: FakeFs): Promise<void> => {
   const session = createSession(link, fs)
@@ -248,6 +263,11 @@ export const serveAfc = async (link: Link, fs: FakeFs): Promise<void> => {
     packet;
     packet = await nextPacket(link)
   ) {
+    fs.operations.push(packet.operation)
+    if (fs.silentOperations.has(packet.operation)) {
+      await serveSilently(link)
+      continue
+    }
     const handler = HANDLERS[packet.operation]
     if (handler) await handler(session, toRequest(packet))
     else await session.status(STATUS.notSupported)

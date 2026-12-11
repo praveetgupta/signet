@@ -14,6 +14,7 @@ import { Service } from '@device/domain/constants.ts'
 import { parsePairRecord } from '@device/domain/pairing/pair-record.ts'
 import { decodePem } from '@device/domain/pairing/pem.ts'
 import { REMOTE_PAIRING_SERVICE } from '@device/domain/remote-pairing/constants.ts'
+import { AfcOperation } from '@device/infrastructure/afc/constants.ts'
 import {
   bytesFileSource,
   ErrorCode,
@@ -436,6 +437,57 @@ describe('installing apps', () => {
       )
     ).toBe(ErrorCode.DeviceTimeout)
     expect([...rig.device.media.files.keys()]).toEqual([])
+    await handle.close()
+  })
+
+  it('times out instead of spinning when upload packets never answer', async () => {
+    const rig = await createRig(
+      {},
+      {
+        afcAnswerTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.media.silentOperations.add(AfcOperation.FileWrite)
+    const handle = await rig.manager.open(rig.device.udid)
+
+    expect(
+      await codeOf(
+        handle.installIpa(
+          bytesFileSource('App.ipa', utf8Encode('IPA:com.example.app'))
+        )
+      )
+    ).toBe(ErrorCode.DeviceTimeout)
+    await vi.waitFor(() =>
+      expect(rig.device.activeLockdownServiceConnections).toBe(0)
+    )
+    await handle.close()
+  })
+
+  it('stops a silent upload as soon as it is cancelled', async () => {
+    const rig = await createRig(
+      {},
+      {
+        afcAnswerTimeoutMs: 5000,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.media.silentOperations.add(AfcOperation.FileWrite)
+    const handle = await rig.manager.open(rig.device.udid)
+    const controller = new AbortController()
+    const installing = handle.installIpa(
+      bytesFileSource('App.ipa', utf8Encode('IPA:com.example.app')),
+      { signal: controller.signal }
+    )
+    await vi.waitFor(() =>
+      expect(rig.device.media.operations).toContain(AfcOperation.FileWrite)
+    )
+    controller.abort()
+
+    expect(await codeOf(installing)).toBe(ErrorCode.Aborted)
+    await vi.waitFor(() =>
+      expect(rig.device.activeLockdownServiceConnections).toBe(0)
+    )
     await handle.close()
   })
 

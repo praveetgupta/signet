@@ -38,6 +38,8 @@ export type AfcClientOptions = {
   readonly maxMessageBytes: number
   readonly writeChunkBytes: number
   readonly readChunkBytes: number
+  /** The longest silence accepted for one packet answer; large transfers get this budget per packet. */
+  readonly answerTimeoutMs?: number
 }
 
 export type AfcRequest = {
