@@ -205,22 +205,26 @@ jobs:
         with:
           subject-checksums: dist/SHA256SUMS.txt
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        with:
+          cosign-release: v3.1.6
       - name: Signatures
         working-directory: dist
         run: |
+          signing_config="$RUNNER_TEMP/signing-config.json"
+          cosign signing-config create --with-default-rekor-v2 --out "$signing_config"
           sign_file() {
             local file="$1" output attempt
             for attempt in 1 2 3 4 5; do
               output="$(mktemp)"
               rm -f "${file}.sigstore.json"
-              if cosign sign-blob --yes --bundle "${file}.sigstore.json" "$file" > /dev/null 2>"$output"; then
+              if cosign sign-blob --yes --signing-config "$signing_config" --bundle "${file}.sigstore.json" "$file" > /dev/null 2>"$output"; then
                 rm "$output"
                 return 0
               fi
               cat "$output"
               # Rekor can lose an upload or create the entry but lose the response. A fresh ephemeral certificate
               # makes the next attempt independent instead of weakening the transparency-log check.
-              if ! grep -Eq 'createLogEntryConflict|error creating tlog entry|unexpected result from transparency log|giving up after|connection reset|TLS handshake|EOF|timeout' "$output" || [ "$attempt" = 5 ]; then
+              if ! grep -Eq 'createLogEntryConflict|error creating tlog entry|unexpected result from transparency log|giving up after|connection reset|TLS handshake|EOF|timeout|deadline exceeded|Unavailable|internal server error' "$output" || [ "$attempt" = 5 ]; then
                 rm "$output"
                 return 1
               fi
