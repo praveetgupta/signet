@@ -184,21 +184,17 @@ export const createAfcClient = (
 
   const readFile = async (path: string): Promise<Uint8Array> => {
     const handle = await open(path, AfcFileMode.ReadOnly)
-    let failed = false
-    let closeError: unknown
+    let bytes: Uint8Array
     try {
-      return concatBytes(await readChunks(handle, path))
+      bytes = concatBytes(await readChunks(handle, path))
     } catch (error) {
-      failed = true
+      // The read's own error is the useful one; a close failure after it must not hide it.
+      await closeHandle(handle).catch(() => undefined)
       throw error
-    } finally {
-      try {
-        await closeHandle(handle)
-      } catch (error) {
-        closeError = error
-      }
     }
-    if (closeError && !failed) throw closeError
+    await closeHandle(handle)
+
+    return bytes
   }
 
   const writeFileUnchecked = async (

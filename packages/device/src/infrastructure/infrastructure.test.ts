@@ -1,14 +1,21 @@
 import * as pkijs from 'pkijs'
 import { describe, expect, it } from 'vitest'
 
+import {
+  createFakeFs,
+  putFile,
+  serveAfc
+} from '@device/__tests__/fake-device/fake-afc.ts'
 import { createPipe } from '@device/__tests__/fake-device/pipe.ts'
 import { DEFAULT_DEVICE_CONFIG } from '@device/domain/config.ts'
 import { decodePem, encodePem } from '@device/domain/pairing/pem.ts'
+import { createAfcClient } from '@device/infrastructure/afc/client.ts'
 import {
   encodeAfcPacket,
   readAfcPacket,
   splitCStrings
 } from '@device/infrastructure/afc/codec.ts'
+import { AfcOperation } from '@device/infrastructure/afc/constants.ts'
 import { createLink } from '@device/infrastructure/framing/link.ts'
 import {
   encodePlistFrame,
@@ -22,7 +29,14 @@ import {
 } from '@device/infrastructure/pairing/certificates.ts'
 import { preferUsb } from '@device/infrastructure/usbmux/client.ts'
 import { toNetworkPort } from '@device/infrastructure/usbmux/protocol.ts'
-import { createDict, ErrorCode, SignetError, utf8Encode } from '@signet/kernel'
+import {
+  createDict,
+  ErrorCode,
+  SignetError,
+  silentLogger,
+  utf8Decode,
+  utf8Encode
+} from '@signet/kernel'
 
 const LIMITS = {
   maxMessageBytes: DEFAULT_DEVICE_CONFIG.maxMessageBytes,
@@ -155,6 +169,44 @@ describe('AFC codec', () => {
     expect(await errorCode(readAfcPacket(createLink(pipe2.client), 32))).toBe(
       ErrorCode.AfcError
     )
+  })
+})
+
+describe('AFC files', () => {
+  it('surfaces a close failure after a successful read', async () => {
+    const pipe = createPipe()
+    const fs = createFakeFs()
+    putFile(fs, 'a.txt', 'hello')
+    fs.silentOperations.add(AfcOperation.FileClose)
+    const serving = serveAfc(createLink(pipe.server), fs)
+    const afc = createAfcClient(createLink(pipe.client), {
+      logger: silentLogger,
+      maxMessageBytes: 1024,
+      writeChunkBytes: 4,
+      readChunkBytes: 2,
+      answerTimeoutMs: 20
+    })
+
+    expect(await errorCode(afc.readFile('a.txt'))).toBe(ErrorCode.DeviceTimeout)
+    await afc.close()
+    await serving
+  })
+
+  it('reads a file in chunks', async () => {
+    const pipe = createPipe()
+    const fs = createFakeFs()
+    putFile(fs, 'a.txt', 'hello')
+    const serving = serveAfc(createLink(pipe.server), fs)
+    const afc = createAfcClient(createLink(pipe.client), {
+      logger: silentLogger,
+      maxMessageBytes: 1024,
+      writeChunkBytes: 4,
+      readChunkBytes: 2
+    })
+
+    expect(utf8Decode(await afc.readFile('a.txt'))).toBe('hello')
+    await afc.close()
+    await serving
   })
 })
 
