@@ -1,4 +1,5 @@
 import { useIsMutating, useMutation } from '@tanstack/react-query'
+import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { ErrorCode, SignetError } from '@signet/kernel'
@@ -71,6 +72,7 @@ export const useAppActions = () => {
   const { startApps } = useRun()
   const { engine, logger, backgroundMode, notifications } = useUiServices()
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const device = useDeviceInUse()
   const account = useActiveAccount()
   // Asking Apple takes a few seconds: the rows say so, and Refresh can't be pressed again meanwhile.
@@ -85,9 +87,13 @@ export const useAppActions = () => {
     reason: 'sign-in' | 'failure'
   ): Promise<boolean> => {
     const question = reason === 'sign-in'
+    const focused = document.hasFocus()
+    // Failure details live on Apps. A hidden or backgrounded window may be anywhere else, so put it there before
+    // the notification or fallback reveal; a focused user is never navigated away from what they are doing.
+    if (!question && !focused) void navigate({ to: '/apps' })
 
     return automaticAttention({
-      focused: document.hasFocus(),
+      focused,
       input: {
         kind: question
           ? 'automatic-refresh-question'

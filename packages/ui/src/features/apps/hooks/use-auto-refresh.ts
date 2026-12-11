@@ -1,3 +1,4 @@
+import { useNavigate } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -53,6 +54,7 @@ export const useAutoRefresh = () => {
   const { refresh } = useAppActions()
   const { backgroundMode, logger, notifications } = useUiServices()
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const focused = useWindowFocus()
   const questionTitle = t('apps.auto.notifyQuestion.title')
   const questionBody = t('apps.auto.notifyQuestion.body')
@@ -92,6 +94,9 @@ export const useAutoRefresh = () => {
           ? 'automatic refresh failed on its final retry; getting attention'
           : 'automatic refresh cannot succeed by waiting; getting attention'
       )
+      // Failure details live on Apps. Put a hidden or backgrounded window there before it is shown; never yank a
+      // focused user away from another page.
+      if (!focused) void navigate({ to: '/apps' })
       void automaticAttention({
         focused,
         input: {
@@ -104,7 +109,15 @@ export const useAutoRefresh = () => {
         logger
       })
     },
-    [focused, failedTitle, failedBody, notifications, backgroundMode, logger]
+    [
+      focused,
+      navigate,
+      failedTitle,
+      failedBody,
+      notifications,
+      backgroundMode,
+      logger
+    ]
   )
   const automaticRunAttempt =
     run?.kind === 'apps' && run.automatic === true

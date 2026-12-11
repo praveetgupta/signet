@@ -718,7 +718,7 @@ describe('the Apps page', () => {
     })
     const showAttention = vi.fn(async () => true)
 
-    await renderApp('/apps', {
+    const { history } = await renderApp('/settings', {
       engine,
       backgroundMode: {
         isEnabled: vi.fn(async () => false),
@@ -726,6 +726,9 @@ describe('the Apps page', () => {
         reveal: vi.fn(async () => undefined)
       },
       notifications: { showAttention }
+    })
+    await waitFor(() => expect(history.location.pathname).toBe('/apps'), {
+      timeout: 3000
     })
     await screen.findByRole('list', { name: t('apps.list.title') })
 
@@ -773,7 +776,7 @@ describe('the Apps page', () => {
     const reveal = vi.fn(async () => undefined)
     const showAttention = vi.fn(async () => true)
 
-    await renderApp('/apps', {
+    const { history } = await renderApp('/settings', {
       engine,
       backgroundMode: {
         isEnabled: vi.fn(async () => false),
@@ -781,6 +784,9 @@ describe('the Apps page', () => {
         reveal
       },
       notifications: { showAttention }
+    })
+    await waitFor(() => expect(history.location.pathname).toBe('/apps'), {
+      timeout: 3000
     })
     await screen.findByRole('list', { name: t('apps.list.title') })
 
@@ -802,6 +808,43 @@ describe('the Apps page', () => {
         t('apps.failed.title', { reason: t('errors.device.locked.title') })
       )
     ).toBeDefined()
+  })
+
+  it('does not navigate a focused window when automatic refresh fails', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired',
+      delayMs: 0,
+      appleDelayMs: 0
+    })
+    const refreshRuns = vi
+      .spyOn(backing, 'refreshApps')
+      .mockImplementation(
+        () =>
+          failingRefreshRun(
+            new SignetError(ErrorCode.DeviceLocked)
+          ) as unknown as ReturnType<typeof backing.refreshApps>
+      )
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+
+    const { history, records } = await renderApp('/settings', { engine })
+
+    await waitFor(
+      () =>
+        expect(
+          records.some(
+            ({ msg }) =>
+              msg ===
+              'automatic refresh cannot succeed by waiting; getting attention'
+          )
+        ).toBe(true),
+      { timeout: 3000 }
+    )
+    expect(refreshRuns).toHaveBeenCalledOnce()
+    expect(history.location.pathname).toBe('/settings')
   })
 
   it('keeps bounded backoff for a transient failure before its final notification', async () => {
