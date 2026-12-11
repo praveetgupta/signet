@@ -11,6 +11,7 @@ import type { PreloadRow as Row } from '@ui/features/preload/home/types.ts'
 import type { CopySuggestion } from '@ui/features/preload/home/utils/copy-suggestion.ts'
 import { customizationOf } from '@ui/features/preload/home/utils/customization.ts'
 import { sourceLine } from '@ui/features/preload/home/utils/source-line.ts'
+import { useAppIcon } from '@ui/hooks/queries/use-app-icon.ts'
 import { useFormat } from '@ui/hooks/use-format.ts'
 import type { InstallCustomization } from '@ui/services/engine/types.ts'
 
@@ -70,13 +71,14 @@ export const PreloadRow = ({
   const onCustomizeClose = (saved: boolean) => onCloseCustomize(item.id, saved)
   const onDuplicatePress = () => onDuplicate(item.id)
   const onSaveChange = (save: boolean) => onSave(item.id, save)
+  const icon = useAppIcon(item.iconUrl).data
 
   return (
     <>
       <li
         className={`grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 rounded-xl border bg-surface px-3 py-2.5 ${problem ? 'border-danger/40' : 'border-border'}`}
       >
-        <AppIcon name={name} />
+        <AppIcon image={icon} name={name} tint={item.tint} />
         <div className="min-w-0">
           <p className="flex flex-wrap items-baseline gap-2 font-semibold">
             {name}

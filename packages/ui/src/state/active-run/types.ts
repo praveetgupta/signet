@@ -107,6 +107,9 @@ export type RunApp = {
   readonly name: string
   readonly version?: string | undefined
   readonly source: AppSource
+  /** Validated-icon metadata carried from Browse/Apps for display only; never sent to the Engine. */
+  readonly iconUrl?: string | undefined
+  readonly tint?: string | undefined
   /** The original bundle id a replacement file must still be, when the source itself does not carry one. */
   readonly replaces?: string | undefined
   /** Identity choices a replacement source must keep, when the source itself does not carry them. */

@@ -54,6 +54,11 @@ describe('the Preload page', () => {
     await renderApp('/preload')
 
     await addFromCatalog(user, 'StikDebug')
+    await waitFor(async () =>
+      expect(
+        (await row('StikDebug')).querySelector('span[style*="url("]')
+      ).not.toBeNull()
+    )
     expect((await waitFor(() => row('StikDebug'))).textContent).toContain(
       t('preload.row.updates', { from: '3.1.15', to: '3.2.2' })
     )
@@ -644,6 +649,7 @@ describe('the Preload page', () => {
     expect(main.scrollTop).toBe(0)
     for (const group of [t('preload.run.shared'), 'Feather', 'MyGame'])
       expect(screen.getByRole('list', { name: group })).toBeDefined()
+    expect(document.body.querySelector('span[style*="url("]')).not.toBeNull()
 
     await user.click(
       screen.getByRole('button', { name: t('install.done.done') })

@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
-/** An app icon tile's colours: its background and the letter on it. */
+/** An app icon tile's colours: its background colour and the letter on it. */
 export type IconColors = {
-  readonly background: string
+  readonly backgroundColor: string
   readonly color: string
 }
 

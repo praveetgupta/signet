@@ -4,6 +4,8 @@ import { createPreloadStore } from '@ui/state/preload/preload-store.ts'
 
 const stik = {
   label: 'StikDebug',
+  iconUrl: 'https://icons.example.com/stikdebug.png',
+  tint: '#19202c',
   source: { kind: 'catalog' as const, appId: 'stikdebug' }
 }
 const game = {
@@ -43,6 +45,8 @@ describe('createPreloadStore', () => {
     expect(copied).not.toBe(original.id)
     expect(store.getState()).toHaveLength(2)
     expect(store.getState()[1]?.source).toEqual(original.source)
+    expect(store.getState()[1]?.iconUrl).toBe(original.iconUrl)
+    expect(store.getState()[1]?.tint).toBe(original.tint)
 
     store.setCustomize(copied ?? '', { bundleId: 'dev.signet.copy' })
     expect(store.getState()[0]?.source).toEqual(stik.source)

@@ -31,6 +31,19 @@ describe('runAppsOf', () => {
     expect(app?.source).toMatchObject({ kind: 'url', sha256: PINNED })
   })
 
+  it("carries a browsed app's display artwork into the run's UI metadata", () => {
+    const artwork = {
+      iconUrl: 'https://icons.example.com/app.png',
+      tint: '#123456'
+    }
+    const browsed = { ...row(), item: { ...row().item, ...artwork } }
+    const [app] = runAppsOf([browsed])
+
+    expect(app).toMatchObject(artwork)
+    expect(app?.source).not.toHaveProperty('iconUrl')
+    expect(app?.source).not.toHaveProperty('tint')
+  })
+
   it("keeps the publisher's checksum when the link already had one", () => {
     const [app] = runAppsOf([row(SHA256)])
 

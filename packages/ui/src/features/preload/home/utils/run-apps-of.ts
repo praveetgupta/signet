@@ -29,6 +29,8 @@ export const runAppsOf = (rows: readonly PreloadRow[]): RunApp[] =>
               row.item.label,
             version: row.plan?.inspection.app.version,
             source: sourceOf(row, row.item.source),
+            iconUrl: row.item.iconUrl,
+            tint: row.item.tint,
             save: row.item.save === true
           }
         ]

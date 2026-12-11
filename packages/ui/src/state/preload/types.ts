@@ -17,6 +17,9 @@ export type PreloadItem = {
   readonly appId?: string | undefined
   /** For an app from an app source: the source's name, shown as where it comes from. */
   readonly origin?: string | undefined
+  /** For an app picked in Browse apps: its validated-icon link and tint, kept only in memory. */
+  readonly iconUrl?: string | undefined
+  readonly tint?: string | undefined
   readonly size?: number | undefined
   readonly refused?: PreloadRefusal | undefined
   /** Save signed .ipa instead: signed and saved on the computer, not installed. */

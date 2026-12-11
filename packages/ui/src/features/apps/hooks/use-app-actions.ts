@@ -216,6 +216,8 @@ export const useAppActions = () => {
           name: view.app.name,
           version: view.app.version,
           source: refreshSource(view),
+          iconUrl: view.iconUrl,
+          tint: view.tint,
           ...replacementFacts(view),
           refresh: kind
         })),
@@ -223,6 +225,8 @@ export const useAppActions = () => {
           name: view.app.name,
           version: view.app.version,
           source: { kind: 'installed', bundleId: view.app.bundleId } as const,
+          iconUrl: view.iconUrl,
+          tint: view.tint,
           ...replacementFacts(view),
           refresh: 'profile' as const
         }))
@@ -293,6 +297,8 @@ export const useAppActions = () => {
             name: view.app.name,
             version: view.update?.version ?? view.app.version,
             source: sourceOf(view),
+            iconUrl: view.iconUrl,
+            tint: view.tint,
             ...replacementFacts(view)
           })),
           { fromApps: true, ...(started ? { queue: true as const } : {}) }

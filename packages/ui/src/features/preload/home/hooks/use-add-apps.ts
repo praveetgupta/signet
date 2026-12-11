@@ -68,6 +68,8 @@ export const useAddApps = () => {
         {
           label: name,
           appId: id,
+          iconUrl: entry.iconUrl,
+          tint: entry.tint,
           source: channel
             ? { kind: 'catalog', appId: id, channel }
             : { kind: 'catalog', appId: id }
@@ -83,6 +85,8 @@ export const useAddApps = () => {
         label: entry.name,
         appId: entry.bundleId,
         origin: entry.sourceName,
+        iconUrl: entry.iconUrl,
+        tint: entry.tint,
         source: { kind: 'url', url: picked.downloadUrl }
       }
     ])

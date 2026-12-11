@@ -25,10 +25,11 @@ const luminance = (hex: string): number => {
 
 /** An app icon's tile: the source's tint or one picked by name, with a letter that reads on it. */
 export const iconColors = (name: string, tint?: string): IconColors => {
-  const background = tint ?? tintFor(name)
+  const backgroundColor = tint ?? tintFor(name)
 
   return {
-    background,
-    color: luminance(background) > LIGHT_TINT_LUMINANCE ? '#111827' : '#ffffff'
+    backgroundColor,
+    color:
+      luminance(backgroundColor) > LIGHT_TINT_LUMINANCE ? '#111827' : '#ffffff'
   }
 }
