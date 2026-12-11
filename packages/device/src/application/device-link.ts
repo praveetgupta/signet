@@ -14,6 +14,7 @@ import { tlsCredentials } from '@device/domain/pairing/pair-record.ts'
 import type { PairRecord } from '@device/domain/pairing/types.ts'
 import type { UsbmuxDevice } from '@device/domain/types.ts'
 import { closeOnError } from '@device/infrastructure/closeable.ts'
+import { withLinkAnswerTimeout } from '@device/infrastructure/framing/answer-timeout.ts'
 import { createLink, type Link } from '@device/infrastructure/framing/link.ts'
 import type { LockdownClient } from '@device/infrastructure/lockdown/types.ts'
 import { ErrorCode, SignetError } from '@signet/kernel'
@@ -89,7 +90,14 @@ export const createServiceRouter = (
     const link = trackLockdownService(await connectToDevice(ctx, device, port))
 
     return closeOnError(link, async (starting) => {
-      if (enableServiceSsl) await starting.startTls(credentials)
+      if (enableServiceSsl) {
+        await withLinkAnswerTimeout(
+          starting,
+          starting.startTls(credentials),
+          'service TLS',
+          ctx.deps.config.controlServiceAnswerTimeoutMs
+        )
+      }
       return starting
     })
   }

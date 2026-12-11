@@ -3,6 +3,7 @@ import {
   LOCKDOWN_QUERY_TYPE
 } from '@device/domain/constants.ts'
 import type { LockdownPairRecord } from '@device/domain/pairing/types.ts'
+import { withLinkAnswerTimeout } from '@device/infrastructure/framing/answer-timeout.ts'
 import type { Link } from '@device/infrastructure/framing/link.ts'
 import {
   type FrameLimits,
@@ -144,7 +145,13 @@ export const createLockdownClient = (
       return { sessionId, enableSessionSsl: response.EnableSessionSSL === true }
     },
 
-    startTls: (credentials) => link.startTls(credentials),
+    startTls: (credentials) =>
+      withLinkAnswerTimeout(
+        link,
+        link.startTls(credentials),
+        'lockdownd TLS',
+        options.quickAnswerTimeoutMs
+      ),
 
     startService: async (service, escrowBag) => {
       const response = await request('StartService', [

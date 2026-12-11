@@ -31,13 +31,14 @@ export type Pipe = {
   readonly client: Connection
   readonly server: Connection
   /** Called with the credentials whenever the client upgrades to TLS. */
-  onTls(handler: (credentials: TlsCredentials) => void): void
+  onTls(handler: (credentials: TlsCredentials) => void | Promise<void>): void
 }
 
 export const createPipe = (): Pipe => {
   const toServer = createQueue()
   const toClient = createQueue()
-  let tlsHandler: (credentials: TlsCredentials) => void = () => {}
+  let tlsHandler: (credentials: TlsCredentials) => void | Promise<void> =
+    () => {}
   const close = async () => {
     toServer.push(null)
     toClient.push(null)
@@ -51,7 +52,7 @@ export const createPipe = (): Pipe => {
       read: () => toClient.pull(),
       write: async (bytes) => toServer.push(bytes.slice()),
       startTls: async (credentials) => {
-        tlsHandler(credentials)
+        await tlsHandler(credentials)
       },
       close
     },

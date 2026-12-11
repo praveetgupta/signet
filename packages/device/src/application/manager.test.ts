@@ -243,6 +243,22 @@ describe('pairing and sessions', () => {
     expect(rig.sleeps).toHaveLength(5)
   })
 
+  it('times out opening when the lockdown TLS handshake never finishes', async () => {
+    const rig = await createRig(
+      {},
+      {
+        controlServiceAnswerTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentTlsServices.add('lockdown')
+
+    expect(await codeOf(rig.manager.open(rig.device.udid))).toBe(
+      ErrorCode.DeviceTimeout
+    )
+    await vi.waitFor(() => expect(rig.device.activeLockdownConnections).toBe(0))
+  })
+
   it('does not pair when autoPair is off', async () => {
     const rig = await createRig({}, {}, OS_NEVER_PAIRS)
     expect(
@@ -437,6 +453,24 @@ describe('installing apps', () => {
       )
     ).toBe(ErrorCode.DeviceTimeout)
     expect([...rig.device.media.files.keys()]).toEqual([])
+    await handle.close()
+  })
+
+  it('times out instead of spinning when a service TLS handshake never finishes', async () => {
+    const rig = await createRig(
+      {},
+      {
+        controlServiceAnswerTimeoutMs: 100,
+        lockdownStopTimeoutMs: 100
+      }
+    )
+    rig.device.silentTlsServices.add(Service.InstallationProxy)
+    const handle = await rig.manager.open(rig.device.udid)
+
+    expect(await codeOf(handle.listApps())).toBe(ErrorCode.DeviceTimeout)
+    await vi.waitFor(() =>
+      expect(rig.device.activeLockdownServiceConnections).toBe(0)
+    )
     await handle.close()
   })
 

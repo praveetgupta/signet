@@ -132,6 +132,8 @@ export type FakeDevice = {
   readonly refusedServices: Set<string>
   /** Services lockdown's StartService never answers, as from a device that stays silent on them. */
   readonly silentServices: Set<string>
+  /** Services whose TLS handshake never finishes after their connection opened. */
+  readonly silentTlsServices: Set<string>
   /** house_arrest commands that get no answer after their service connection opened. */
   readonly silentHouseArrestCommands: Set<string>
   /** installation_proxy commands that get no answer after their service connection opened. */
@@ -257,6 +259,7 @@ export const createFakeDevice = async (
     supportsRemotePairing(parseVersion(options.productVersion ?? '18.2')),
   refusedServices: new Set(),
   silentServices: new Set(),
+  silentTlsServices: new Set(),
   silentHouseArrestCommands: new Set(),
   silentProxyCommands: new Set(),
   silentMisagentTypes: new Set(),
@@ -741,7 +744,9 @@ const serveService = (
   }
 }
 
-type OnTls = (handler: (credentials: TlsCredentials) => void) => void
+type OnTls = (
+  handler: (credentials: TlsCredentials) => void | Promise<void>
+) => void
 
 type ConnectTarget = { readonly device: FakeDevice; readonly service: string }
 
@@ -978,9 +983,10 @@ export const createFakeUsbmuxd = (
     onTls: OnTls,
     { device, service }: ConnectTarget
   ): Promise<void> => {
-    onTls((credentials) => {
+    onTls(async (credentials) => {
       if (device.tlsHandshakeFails) throw tlsHandshakeFailure()
       device.tlsUpgrades.push(credentials)
+      if (device.silentTlsServices.has(service)) await new Promise(() => {})
     })
     if (service === 'lockdown') {
       device.activeLockdownConnections++
