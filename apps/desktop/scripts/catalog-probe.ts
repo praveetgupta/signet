@@ -89,7 +89,7 @@ const download = async (
 
 const [command = 'resolve', appId, channel] = process.argv.slice(2)
 const cacheDir = await mkdtemp(join(tmpdir(), 'signet-catalog-'))
-const nodeHttp = createNodeHttpClient()
+const nodeHttp = createNodeHttpClient({ publicOnly: true })
 const githubToken = process.env.GITHUB_TOKEN ?? process.env.GITHUB_USER_TOKEN
 const http: HttpClient = {
   request: (request) =>

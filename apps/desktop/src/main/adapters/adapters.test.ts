@@ -373,6 +373,30 @@ describe('HTTP client decompression', () => {
     )
     expect(response.headers['content-encoding']).toBeUndefined()
   })
+
+  it('refuses an IP-literal loopback address in public-only mode', async () => {
+    const { createNodeHttpClient } = await import(
+      '@desktop/main/adapters/http-client.ts'
+    )
+    const { createServer: createHttpServer } = await import('node:http')
+    let requests = 0
+    const server = createHttpServer((_request, response) => {
+      requests += 1
+      response.end('unreachable')
+    })
+    servers.push(server)
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+    const address = server.address()
+    if (!address || typeof address === 'string') throw new Error('no port')
+
+    await expect(
+      createNodeHttpClient({ publicOnly: true }).request({
+        method: 'GET',
+        url: `http://127.0.0.1:${address.port}/`
+      })
+    ).rejects.toMatchObject({ code: ErrorCode.Offline })
+    expect(requests).toBe(0)
+  })
 })
 
 describe('encrypted file secret store', () => {

@@ -19,7 +19,7 @@ const versionNumber = (version: string): number =>
     .reduce((packed, part) => packed * 1000 + part, 0)
 
 const cacheDir = await mkdtemp(join(tmpdir(), 'signet-catalog-audit-'))
-const nodeHttp = createNodeHttpClient()
+const nodeHttp = createNodeHttpClient({ publicOnly: true })
 const githubToken = process.env.GITHUB_TOKEN ?? process.env.GITHUB_USER_TOKEN
 const http: HttpClient = {
   request: (request) =>

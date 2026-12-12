@@ -36,6 +36,7 @@ const WORKSPACE_RUNTIME_IMPORTERS = [
 const DESKTOP_RUNTIME_DEV_DEPENDENCIES = [
   'electron',
   'electron-updater',
+  'ipaddr.js',
   'sigstore'
 ] as const
 

@@ -4,6 +4,11 @@ import { Buffer } from 'node:buffer'
 import { request as httpRequest, type IncomingMessage } from 'node:http'
 import { request as httpsRequest } from 'node:https'
 
+import {
+  isPublicIp,
+  publicLookup,
+  urlIpLiteral
+} from '@desktop/main/adapters/http/public-ip.ts'
 import { TRUSTED_ROOTS } from '@desktop/main/adapters/http/trusted-roots.ts'
 import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
@@ -12,6 +17,8 @@ export type SendOptions = {
   readonly headers: Record<string, string>
   readonly body?: Uint8Array | string
   readonly signal?: AbortSignal
+  /** Refuse DNS answers in private/local/special-use ranges (for renderer-controlled public downloads). */
+  readonly publicOnly?: boolean
 }
 
 /** An explicit length instead of chunked encoding: some servers read chunked bodies as empty. */
@@ -41,6 +48,16 @@ export const send = (
   options: SendOptions
 ): Promise<IncomingMessage> =>
   new Promise((resolve, reject) => {
+    const literal = urlIpLiteral(url.hostname)
+    if (options.publicOnly && literal !== undefined && !isPublicIp(literal)) {
+      reject(
+        new SignetError(ErrorCode.Offline, {
+          message: 'refused a non-public IP address for a public download',
+          data: { host: url.host }
+        })
+      )
+      return
+    }
     const isHttps = url.protocol === 'https:'
     const request = (isHttps ? httpsRequest : httpRequest)(
       url,
@@ -50,6 +67,7 @@ export const send = (
         agent: false,
         ...compact({
           ca: isHttps ? [...TRUSTED_ROOTS] : undefined,
+          lookup: options.publicOnly ? publicLookup : undefined,
           signal: options.signal
         })
       },

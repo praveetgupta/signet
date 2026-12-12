@@ -34,6 +34,9 @@ export const createDesktopEngine = ({
   logger = silentLogger
 }: DesktopEngineOptions): Engine => {
   const http = createNodeHttpClient()
+  // Catalog and renderer-supplied download links are public-only even after DNS resolution; Apple/anisette keep the
+  // general client because anisette can intentionally be self-hosted on a local network.
+  const publicHttp = createNodeHttpClient({ publicOnly: true })
   const store =
     downloadStore ?? createFileDownloadStore(join(dataDir, 'downloads'))
 
@@ -50,7 +53,7 @@ export const createDesktopEngine = ({
       logger
     }),
     catalog: createCatalog({
-      http,
+      http: publicHttp,
       store,
       // App sources aren't secret: the same 0600 key/value file the anisette identity uses, a file of their own.
       sourceStore: createFileSecretStore(join(dataDir, 'sources.json')),
@@ -63,7 +66,7 @@ export const createDesktopEngine = ({
     kept: createFileKeptIpaStore(join(dataDir, 'kept')),
     // Save signed .ipa instead: into the folder the user picked in the dialog.
     signedIpaFolder: createFileSignedIpaFolder(),
-    directDownloads: createDirectDownloader({ http, store }),
+    directDownloads: createDirectDownloader({ http: publicHttp, store }),
     logger
   })
 }

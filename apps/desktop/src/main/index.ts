@@ -129,7 +129,7 @@ const createEngineConnector = ({ logger, logs }: MainLogging) => {
   const ipaFiles = createIpaFileRegistry()
   const resolveIpa = createIpaResolver({
     files: ipaFiles,
-    http: createNodeHttpClient(),
+    http: createNodeHttpClient({ publicOnly: true }),
     store: downloadStore
   })
 

@@ -88,14 +88,22 @@ const offlineOnDrop = (
   })
 }
 
-export const createNodeHttpClient = (): HttpClient => ({
+export const createNodeHttpClient = ({
+  publicOnly = false
+}: {
+  publicOnly?: boolean
+} = {}): HttpClient => ({
   request: async (request): Promise<HttpResponse> => {
     let hop = firstHop(request)
     for (let redirects = 0; ; redirects++) {
       const message = await send(hop.url, {
         method: hop.method,
         headers: hop.headers,
-        ...compact({ body: hop.body, signal: request.signal })
+        ...compact({
+          body: hop.body,
+          publicOnly,
+          signal: request.signal
+        })
       })
       const status = message.statusCode ?? 0
       const location = message.headers.location
