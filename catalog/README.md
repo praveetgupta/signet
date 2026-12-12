@@ -86,7 +86,7 @@ Open a pull request that edits **both** `sources.json` and the built-in copy. CI
 ```bash
 pnpm --filter @signet/desktop catalog-probe                      # resolve every app and channel in this checkout
 pnpm --filter @signet/desktop catalog-probe download sidestore stable
-pnpm --filter @signet/desktop catalog-audit                      # download and inspect every stable IPA
+pnpm --filter @signet/desktop catalog-audit                      # download and inspect every stable IPA, including privacy/capability declarations
 ```
 
-The probe uses the checkout's built-in manifest, not the older copy already published on `main`. It can use the public release-page fallback when the unauthenticated GitHub API rate limit is exhausted; `GITHUB_TOKEN` remains useful for repeated maintainer probes.
+The probe uses the checkout's built-in manifest, not the older copy already published on `main`. It can use the public release-page fallback when the unauthenticated GitHub API rate limit is exhausted; `GITHUB_TOKEN` remains useful for repeated maintainer probes. The audit normally uses a fresh temporary cache; set `SIGNET_CATALOG_AUDIT_CACHE` to a local directory to reuse checksum-verified downloads instead of fetching multi-gigabyte releases again.

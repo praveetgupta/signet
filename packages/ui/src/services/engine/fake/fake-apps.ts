@@ -127,6 +127,28 @@ export const fakeAppFor = (source: FakeAppSource): FakeApp => {
   }
 }
 
+const emptyCapabilities = {
+  usageDescriptions: [],
+  backgroundModes: [],
+  requiredDeviceCapabilities: [],
+  bonjourServices: [],
+  externalAccessoryProtocols: [],
+  applicationQuerySchemes: [],
+  urlSchemes: [],
+  transportSecurity: {
+    allowsArbitraryLoads: false,
+    allowsArbitraryLoadsInMedia: false,
+    allowsArbitraryLoadsInWebContent: false,
+    allowsLocalNetworking: false,
+    exceptionDomains: [],
+    insecureExceptionDomains: []
+  },
+  entitlementKeys: [],
+  activeEntitlementKeys: [],
+  fileSharingEnabled: false,
+  openingDocumentsInPlace: false
+} as const
+
 /** The plan the fake Engine gives an app: its name and version, App IDs, slots, and what keeps it off the device. */
 export const fakePlanFor = (
   app: FakeApp,
@@ -174,7 +196,8 @@ export const fakePlanFor = (
       })),
       appGroups: [],
       keychainAccessGroups: [],
-      altAppGroups: []
+      altAppGroups: [],
+      capabilities: emptyCapabilities
     },
     ...(app.needsIos
       ? {

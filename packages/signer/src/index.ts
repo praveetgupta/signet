@@ -71,7 +71,9 @@ export type {
   CompatibilityProblem,
   InspectedApp,
   InspectedBundle,
+  IpaCapabilityDeclarations,
   IpaInspection,
+  IpaPrivacyManifestSummary,
   NestedBundleKind,
   SideloadIdentityPlan,
   TargetDevice

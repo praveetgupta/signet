@@ -7,6 +7,28 @@ import { ErrorCode } from '@signet/kernel'
 const TEAM = 'ABCDE12345'
 const MAIN = 'com.example.app'
 
+const emptyCapabilities = {
+  usageDescriptions: [],
+  backgroundModes: [],
+  requiredDeviceCapabilities: [],
+  bonjourServices: [],
+  externalAccessoryProtocols: [],
+  applicationQuerySchemes: [],
+  urlSchemes: [],
+  transportSecurity: {
+    allowsArbitraryLoads: false,
+    allowsArbitraryLoadsInMedia: false,
+    allowsArbitraryLoadsInWebContent: false,
+    allowsLocalNetworking: false,
+    exceptionDomains: [],
+    insecureExceptionDomains: []
+  },
+  entitlementKeys: [],
+  activeEntitlementKeys: [],
+  fileSharingEnabled: false,
+  openingDocumentsInPlace: false
+} as const
+
 const inspection = (overrides: Partial<IpaInspection> = {}): IpaInspection => ({
   app: {
     path: 'Payload/Example.app',
@@ -39,6 +61,7 @@ const inspection = (overrides: Partial<IpaInspection> = {}): IpaInspection => ({
   appGroups: [],
   keychainAccessGroups: [],
   altAppGroups: [],
+  capabilities: emptyCapabilities,
   ...overrides
 })
 

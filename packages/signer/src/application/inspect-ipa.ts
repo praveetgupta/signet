@@ -11,6 +11,7 @@ import { resolveLimits } from '@signer/domain/config.ts'
 import { architecturesOf } from '@signer/domain/macho/architecture.ts'
 import { isEncryptedSlice } from '@signer/domain/macho/encryption.ts'
 import { isMachO, parseMachO } from '@signer/domain/macho/parse.ts'
+import { capabilityDeclarations } from '@signer/domain/sideload/capability-declarations.ts'
 import {
   declaredGroups,
   inspectedApp,
@@ -101,7 +102,13 @@ export const inspectIpa = async (
         architectures
       ),
       nested: nested.map(inspectedBundle),
-      ...declaredGroups(main, entitlements)
+      ...declaredGroups(main, entitlements),
+      capabilities: capabilityDeclarations(
+        main,
+        entitlements,
+        ipa.app,
+        limits.plist
+      )
     }
     logger.info('inspected ipa', {
       identifier: main.identifier,

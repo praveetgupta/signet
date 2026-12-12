@@ -82,6 +82,49 @@ export type InspectedBundle = {
   readonly name: string
 }
 
+/** The meaningful facts of the app's own privacy manifest, without carrying its arbitrary XML forward. */
+export type IpaPrivacyManifestSummary = {
+  /** False when the file exists but is not a readable plist dictionary. */
+  readonly valid: boolean
+  readonly tracking: boolean
+  readonly trackingDomains: readonly string[]
+  readonly collectedDataTypes: readonly string[]
+  readonly accessedApiTypes: readonly string[]
+}
+
+/** The ways an app weakens or narrows App Transport Security. */
+export type IpaTransportSecurity = {
+  readonly allowsArbitraryLoads: boolean
+  readonly allowsArbitraryLoadsInMedia: boolean
+  readonly allowsArbitraryLoadsInWebContent: boolean
+  readonly allowsLocalNetworking: boolean
+  readonly exceptionDomains: readonly string[]
+  /** Exception domains that explicitly permit plain insecure HTTP. */
+  readonly insecureExceptionDomains: readonly string[]
+}
+
+/** Permission, background, file-sharing and capability declarations found in the IPA. Keys stay Apple's exact names. */
+export type IpaCapabilityDeclarations = {
+  readonly usageDescriptions: readonly string[]
+  readonly backgroundModes: readonly string[]
+  readonly requiredDeviceCapabilities: readonly string[]
+  readonly bonjourServices: readonly string[]
+  readonly externalAccessoryProtocols: readonly string[]
+  /** Other apps/schemes the app declares that it may probe. */
+  readonly applicationQuerySchemes: readonly string[]
+  /** URL schemes the app itself handles. */
+  readonly urlSchemes: readonly string[]
+  readonly transportSecurity: IpaTransportSecurity
+  /** Names only: entitlement values can be account/team specific and are not a capability summary. */
+  readonly entitlementKeys: readonly string[]
+  /** Entitlement names whose value is not boolean false; false entries are present in many release binaries but grant nothing. */
+  readonly activeEntitlementKeys: readonly string[]
+  readonly fileSharingEnabled: boolean
+  readonly openingDocumentsInPlace: boolean
+  /** The app bundle's own `PrivacyInfo.xcprivacy`; absent when the IPA has none. */
+  readonly privacyManifest?: IpaPrivacyManifestSummary
+}
+
 export type IpaInspection = {
   readonly app: InspectedApp
   /** Every provisioned nested bundle, by path. */
@@ -92,4 +135,6 @@ export type IpaInspection = {
   readonly keychainAccessGroups: readonly string[]
   /** `ALTAppGroups` in the main app's Info.plist. */
   readonly altAppGroups: readonly string[]
+  /** Permission, privacy and capability declarations of the inspected IPA. */
+  readonly capabilities: IpaCapabilityDeclarations
 }

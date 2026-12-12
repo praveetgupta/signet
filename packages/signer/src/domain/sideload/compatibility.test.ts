@@ -13,6 +13,28 @@ import { ErrorCode, SignetError } from '@signet/kernel'
 
 const IPHONE: TargetDevice = { iosVersion: '18.0', deviceClass: 'iPhone' }
 
+const emptyCapabilities = {
+  usageDescriptions: [],
+  backgroundModes: [],
+  requiredDeviceCapabilities: [],
+  bonjourServices: [],
+  externalAccessoryProtocols: [],
+  applicationQuerySchemes: [],
+  urlSchemes: [],
+  transportSecurity: {
+    allowsArbitraryLoads: false,
+    allowsArbitraryLoadsInMedia: false,
+    allowsArbitraryLoadsInWebContent: false,
+    allowsLocalNetworking: false,
+    exceptionDomains: [],
+    insecureExceptionDomains: []
+  },
+  entitlementKeys: [],
+  activeEntitlementKeys: [],
+  fileSharingEnabled: false,
+  openingDocumentsInPlace: false
+} as const
+
 const inspection = (app: Partial<InspectedApp> = {}): IpaInspection => ({
   app: {
     path: 'Payload/App.app',
@@ -26,7 +48,8 @@ const inspection = (app: Partial<InspectedApp> = {}): IpaInspection => ({
   nested: [],
   appGroups: [],
   keychainAccessGroups: [],
-  altAppGroups: []
+  altAppGroups: [],
+  capabilities: emptyCapabilities
 })
 
 describe('checkCompatibility', () => {

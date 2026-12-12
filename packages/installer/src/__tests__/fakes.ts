@@ -622,6 +622,28 @@ export const fakeCatalog = () => {
 
 // --- signer -------------------------------------------------------------------------------------------------
 
+const emptyCapabilities = {
+  usageDescriptions: [],
+  backgroundModes: [],
+  requiredDeviceCapabilities: [],
+  bonjourServices: [],
+  externalAccessoryProtocols: [],
+  applicationQuerySchemes: [],
+  urlSchemes: [],
+  transportSecurity: {
+    allowsArbitraryLoads: false,
+    allowsArbitraryLoadsInMedia: false,
+    allowsArbitraryLoadsInWebContent: false,
+    allowsLocalNetworking: false,
+    exceptionDomains: [],
+    insecureExceptionDomains: []
+  },
+  entitlementKeys: [],
+  activeEntitlementKeys: [],
+  fileSharingEnabled: false,
+  openingDocumentsInPlace: false
+} as const
+
 const MAIN_IDS: Readonly<Record<string, string>> = {
   'sidestore.ipa': 'com.SideStore.SideStore',
   'livecontainer-sidestore.ipa': 'com.kdt.livecontainer'
@@ -641,7 +663,8 @@ export const inspectionFor = (
   nested: [],
   appGroups: [],
   keychainAccessGroups: [],
-  altAppGroups: []
+  altAppGroups: [],
+  capabilities: emptyCapabilities
 })
 
 const bundle = (

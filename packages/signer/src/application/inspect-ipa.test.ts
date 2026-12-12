@@ -86,7 +86,9 @@ describe('inspectIpa', () => {
         'com.apple.security.application-groups',
         [`group.${MAIN}`, 'group.com.ipaforge.shared']
       ],
-      ['keychain-access-groups', ['OLDTEAM456.com.ipaforge.shared']]
+      ['keychain-access-groups', ['OLDTEAM456.com.ipaforge.shared']],
+      ['get-task-allow', false],
+      ['com.apple.developer.kernel.increased-memory-limit', true]
     ])
     setFile(
       tree,
@@ -134,7 +136,37 @@ describe('inspectIpa', () => {
       ],
       appGroups: [`group.${MAIN}`, 'group.com.ipaforge.shared'],
       keychainAccessGroups: ['OLDTEAM456.com.ipaforge.shared'],
-      altAppGroups: [`group.${MAIN}`]
+      altAppGroups: [`group.${MAIN}`],
+      capabilities: {
+        usageDescriptions: [],
+        backgroundModes: [],
+        requiredDeviceCapabilities: ['arm64'],
+        bonjourServices: [],
+        externalAccessoryProtocols: [],
+        applicationQuerySchemes: ['sidestore'],
+        urlSchemes: [],
+        transportSecurity: {
+          allowsArbitraryLoads: false,
+          allowsArbitraryLoadsInMedia: false,
+          allowsArbitraryLoadsInWebContent: false,
+          allowsLocalNetworking: false,
+          exceptionDomains: [],
+          insecureExceptionDomains: []
+        },
+        entitlementKeys: [
+          'com.apple.developer.kernel.increased-memory-limit',
+          'com.apple.security.application-groups',
+          'get-task-allow',
+          'keychain-access-groups'
+        ],
+        activeEntitlementKeys: [
+          'com.apple.developer.kernel.increased-memory-limit',
+          'com.apple.security.application-groups',
+          'keychain-access-groups'
+        ],
+        fileSharingEnabled: false,
+        openingDocumentsInPlace: false
+      }
     })
 
     const plan = planSideloadIdentity(inspection, TEAM)
@@ -146,6 +178,131 @@ describe('inspectIpa', () => {
       `${MAIN}.${TEAM}.watchkitapp.ext`
     ])
     expect(plan.appGroup).toBe(`group.${MAIN}.${TEAM}`)
+  })
+
+  it('reports privacy and capability declarations', async () => {
+    const tree = fixtureAppTree()
+    setInfoKey(tree, 'NSCameraUsageDescription', 'Scan a pairing code')
+    setInfoKey(tree, 'NSLocalNetworkUsageDescription', 'Find devices')
+    setInfoKey(tree, 'NSUserTrackingUsageDescription', 'Track the user')
+    setInfoKey(tree, 'UIBackgroundModes', ['location', 'fetch', 'location'])
+    setInfoKey(tree, 'NSBonjourServices', ['_example._tcp'])
+    setInfoKey(tree, 'UISupportedExternalAccessoryProtocols', [
+      'com.example.accessory'
+    ])
+    setInfoKey(tree, 'UIRequiredDeviceCapabilities', {
+      arm64: true,
+      'bluetooth-le': true,
+      magnetometer: false
+    })
+    setInfoKey(tree, 'CFBundleURLTypes', [
+      createDict([['CFBundleURLSchemes', ['example', 'example']]])
+    ])
+    setInfoKey(
+      tree,
+      'NSAppTransportSecurity',
+      createDict([
+        ['NSAllowsArbitraryLoadsInWebContent', true],
+        ['NSAllowsLocalNetworking', true],
+        [
+          'NSExceptionDomains',
+          createDict([
+            [
+              'example.test',
+              createDict([['NSExceptionAllowsInsecureHTTPLoads', true]])
+            ]
+          ])
+        ]
+      ])
+    )
+    setInfoKey(tree, 'UIFileSharingEnabled', true)
+    setInfoKey(tree, 'LSSupportsOpeningDocumentsInPlace', true)
+    setFile(
+      tree,
+      'PrivacyInfo.xcprivacy',
+      serializeXmlPlist(
+        createDict([
+          ['NSPrivacyTracking', true],
+          ['NSPrivacyTrackingDomains', ['example.test', 'example.test']],
+          [
+            'NSPrivacyCollectedDataTypes',
+            [
+              createDict([
+                [
+                  'NSPrivacyCollectedDataType',
+                  'NSPrivacyCollectedDataTypeUserID'
+                ]
+              ]),
+              createDict([
+                [
+                  'NSPrivacyCollectedDataType',
+                  'NSPrivacyCollectedDataTypeUserID'
+                ]
+              ])
+            ]
+          ],
+          [
+            'NSPrivacyAccessedAPITypes',
+            [
+              createDict([
+                [
+                  'NSPrivacyAccessedAPIType',
+                  'NSPrivacyAccessedAPICategoryUserDefaults'
+                ]
+              ])
+            ]
+          ]
+        ])
+      )
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+    expect(inspection.capabilities).toEqual({
+      usageDescriptions: [
+        'NSCameraUsageDescription',
+        'NSLocalNetworkUsageDescription',
+        'NSUserTrackingUsageDescription'
+      ],
+      backgroundModes: ['fetch', 'location'],
+      requiredDeviceCapabilities: ['arm64', 'bluetooth-le'],
+      bonjourServices: ['_example._tcp'],
+      externalAccessoryProtocols: ['com.example.accessory'],
+      applicationQuerySchemes: ['sidestore'],
+      urlSchemes: ['example'],
+      transportSecurity: {
+        allowsArbitraryLoads: false,
+        allowsArbitraryLoadsInMedia: false,
+        allowsArbitraryLoadsInWebContent: true,
+        allowsLocalNetworking: true,
+        exceptionDomains: ['example.test'],
+        insecureExceptionDomains: ['example.test']
+      },
+      entitlementKeys: [],
+      activeEntitlementKeys: [],
+      fileSharingEnabled: true,
+      openingDocumentsInPlace: true,
+      privacyManifest: {
+        valid: true,
+        tracking: true,
+        trackingDomains: ['example.test'],
+        collectedDataTypes: ['NSPrivacyCollectedDataTypeUserID'],
+        accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults']
+      }
+    })
+  })
+
+  it('marks an unreadable privacy manifest invalid without rejecting the IPA', async () => {
+    const tree = fixtureAppTree()
+    setFile(tree, 'PrivacyInfo.xcprivacy', new Uint8Array([1, 2, 3]))
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+    expect(inspection.capabilities.privacyManifest).toEqual({
+      valid: false,
+      tracking: false,
+      trackingDomains: [],
+      collectedDataTypes: [],
+      accessedApiTypes: []
+    })
   })
 
   it('reports the declared device families and every slice of a universal executable', async () => {

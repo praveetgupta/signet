@@ -1,5 +1,5 @@
 // Maintainer tool: downloads every stable catalog release and inspects the IPA itself. Resolution proves the asset
-// and checksum; this proves the catalog's bundle ids and minimum-iOS metadata against the bytes users would install.
+// and checksum; this proves the catalog's bundle ids, minimum-iOS metadata and privacy/capability declarations against the bytes users would install.
 //
 //   pnpm --filter @signet/desktop catalog-audit
 import { mkdtemp } from 'node:fs/promises'
@@ -10,7 +10,7 @@ import { createFileDownloadStore } from '@desktop/main/adapters/file-download-st
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import { createCatalog } from '@signet/catalog'
 import type { HttpClient } from '@signet/kernel'
-import { inspectIpa } from '@signet/signer'
+import { type IpaCapabilityDeclarations, inspectIpa } from '@signet/signer'
 
 const versionNumber = (version: string): number =>
   version
@@ -18,7 +18,83 @@ const versionNumber = (version: string): number =>
     .map((part) => Number.parseInt(part, 10) || 0)
     .reduce((packed, part) => packed * 1000 + part, 0)
 
-const cacheDir = await mkdtemp(join(tmpdir(), 'signet-catalog-audit-'))
+const permissionLabel = (key: string): string =>
+  key.replace(/^NS/, '').replace(/UsageDescription$/, '')
+
+const interestingEntitlement = (key: string): boolean =>
+  key !== 'com.apple.developer.team-identifier' &&
+  (key.startsWith('com.apple.developer.') ||
+    key === 'get-task-allow' ||
+    key === 'aps-environment')
+
+const LIST_LIMIT = 8
+
+const list = (label: string, values: readonly string[]): string | undefined => {
+  if (values.length === 0) return undefined
+  const shown = values.slice(0, LIST_LIMIT).join(',')
+  const more = values.length - LIST_LIMIT
+
+  const suffix = more > 0 ? `,+${more}-more` : ''
+
+  return `${label}=${shown}${suffix}`
+}
+
+const privacySummary = (capabilities: IpaCapabilityDeclarations): string => {
+  const manifest = capabilities.privacyManifest
+  if (!manifest) return 'manifest=none'
+  if (!manifest.valid) return 'manifest=invalid'
+  const parts = [
+    manifest.tracking ? 'tracking' : undefined,
+    list('domains', manifest.trackingDomains),
+    list('collects', manifest.collectedDataTypes),
+    list('apis', manifest.accessedApiTypes)
+  ].filter((part): part is string => part !== undefined)
+
+  return `manifest=${parts.length > 0 ? parts.join('+') : 'present'}`
+}
+
+const transportSummaries = (
+  security: IpaCapabilityDeclarations['transportSecurity']
+): string[] =>
+  [
+    security.allowsArbitraryLoads ? 'ats=arbitrary' : undefined,
+    security.allowsArbitraryLoadsInMedia ? 'ats=arbitrary-media' : undefined,
+    security.allowsArbitraryLoadsInWebContent ? 'ats=arbitrary-web' : undefined,
+    security.allowsLocalNetworking ? 'ats=local-networking' : undefined,
+    list('ats-exceptions', security.exceptionDomains),
+    list('ats-insecure', security.insecureExceptionDomains)
+  ].filter((part): part is string => part !== undefined)
+
+const capabilitySummary = (capabilities: IpaCapabilityDeclarations): string => {
+  const flags = [
+    capabilities.fileSharingEnabled ? 'file-sharing' : undefined,
+    capabilities.openingDocumentsInPlace ? 'documents-in-place' : undefined
+  ].filter((flag): flag is string => flag !== undefined)
+
+  return [
+    list('permissions', capabilities.usageDescriptions.map(permissionLabel)),
+    list('background', capabilities.backgroundModes),
+    list('requires', capabilities.requiredDeviceCapabilities),
+    list('bonjour', capabilities.bonjourServices),
+    list('accessory', capabilities.externalAccessoryProtocols),
+    list('queries', capabilities.applicationQuerySchemes),
+    list('url-schemes', capabilities.urlSchemes),
+    ...transportSummaries(capabilities.transportSecurity),
+    list(
+      'entitlements',
+      capabilities.activeEntitlementKeys.filter(interestingEntitlement)
+    ),
+    list('flags', flags),
+    privacySummary(capabilities)
+  ]
+    .filter((part): part is string => part !== undefined)
+    .join(' ')
+}
+
+// Reusing checksum-verified files is safe and saves downloading multi-gigabyte releases on every audit.
+const cacheDir =
+  process.env.SIGNET_CATALOG_AUDIT_CACHE ??
+  (await mkdtemp(join(tmpdir(), 'signet-catalog-audit-')))
 const nodeHttp = createNodeHttpClient({ publicOnly: true })
 const githubToken = process.env.GITHUB_TOKEN ?? process.env.GITHUB_USER_TOKEN
 const http: HttpClient = {
@@ -70,7 +146,15 @@ for (const app of manifest.apps) {
         `architectures ${inspection.app.architectures.join(',') || 'none'}`
       )
     if (problems.length > 0) failures++
-    const summary = `${app.id}: ${inspection.app.name} ${inspection.app.version ?? release.version}; id ${inspection.app.identifier}; min ${actualMinimum ?? '?'}; arch ${inspection.app.architectures.join(',') || 'none'}; nested ${inspection.nested.length}`
+    const groups = [
+      list('groups', inspection.appGroups),
+      list('keychain', inspection.keychainAccessGroups)
+    ]
+      .filter((part): part is string => part !== undefined)
+      .join(' ')
+    const groupSummary = groups ? `; ${groups}` : ''
+    const capabilities = capabilitySummary(inspection.capabilities)
+    const summary = `${app.id}: ${inspection.app.name} ${inspection.app.version ?? release.version}; id ${inspection.app.identifier}; min ${actualMinimum ?? '?'}; arch ${inspection.app.architectures.join(',') || 'none'}; nested ${inspection.nested.length}${groupSummary}; ${capabilities}`
     console.log(
       problems.length ? `${summary}; PROBLEMS ${problems.join(' | ')}` : summary
     )
