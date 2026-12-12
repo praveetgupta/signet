@@ -340,6 +340,36 @@ describe('SideStore links', () => {
     expect(
       within(provenance).queryByText(t('preload.catalog.provenance'))
     ).toBeNull()
+
+    await user.click(
+      within(provenance).getByRole('button', {
+        name: t('preload.detail.close')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'DolphiniOS' })
+      })
+    )
+
+    const dolphinios = await screen.findByRole('dialog')
+
+    expect(
+      (await within(dolphinios).findAllByText(/v5\.0\.0b6/)).length
+    ).toBeGreaterThan(0)
+    expect(await within(dolphinios).findByText('18 MB')).toBeDefined()
+    expect(within(dolphinios).getByText(/official beta/)).toBeDefined()
+    expect(within(dolphinios).getByText(/too slow without JIT/)).toBeDefined()
+    expect(
+      within(dolphinios).getByText(/identifiers for games being played/)
+    ).toBeDefined()
+    expect(
+      within(dolphinios).getByText(/no Apple privacy manifest/)
+    ).toBeDefined()
+    expect(
+      within(dolphinios).queryByText(t('preload.catalog.dolphinios'))
+    ).toBeNull()
   })
 
   it('adds a catalog app on the channel picked in its details', async () => {

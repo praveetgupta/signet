@@ -83,6 +83,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true,
     size: 1_076_407_494
   },
+  dolphinios: {
+    name: 'DolphiniOS',
+    version: 'v5.0.0b6',
+    extensions: 0,
+    isCatalog: true,
+    size: 17_963_367
+  },
   utm: { name: 'UTM', version: '5.0.9', extensions: 1, isCatalog: true },
   'utm-se': {
     name: 'UTM SE',

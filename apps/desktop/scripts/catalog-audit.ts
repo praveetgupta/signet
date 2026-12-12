@@ -1,5 +1,6 @@
-// Maintainer tool: downloads every stable catalog release and inspects the IPA itself. Resolution proves the asset
-// and checksum; this proves the catalog's bundle ids, direct-release versions, minimum-iOS metadata and privacy/capability declarations against the bytes users would install.
+// Maintainer tool: downloads every recommended catalog release (stable, or nightly when that is the only channel)
+// and inspects the IPA itself. Resolution proves the asset and checksum; inspection proves the catalog's bundle ids,
+// direct-release versions, minimum-iOS metadata and privacy/capability declarations against the bytes users would install.
 //
 //   pnpm --filter @signet/desktop catalog-audit
 import { mkdtemp } from 'node:fs/promises'
@@ -129,9 +130,11 @@ let failures = 0
 
 console.log(`auditing ${manifest.apps.length} catalog apps; cache ${cacheDir}`)
 for (const app of manifest.apps) {
-  if (!app.channels.stable) continue
+  const channel = app.channels.stable ? 'stable' : 'nightly'
+  const releaseLocation = app.channels[channel]
+  if (!releaseLocation) continue
   try {
-    const release = await catalog.resolve(app.id, 'stable')
+    const release = await catalog.resolve(app.id, channel)
     const downloaded = await catalog.download(release)
     const inspection = await inspectIpa(downloaded.file)
     const problems: string[] = []
@@ -139,10 +142,7 @@ for (const app of manifest.apps) {
       problems.push(
         `bundle id catalog=${app.bundleId} actual=${inspection.app.identifier}`
       )
-    if (
-      'url' in app.channels.stable &&
-      inspection.app.version !== release.version
-    )
+    if ('url' in releaseLocation && inspection.app.version !== release.version)
       problems.push(
         `version catalog=${release.version} actual=${inspection.app.version ?? 'missing'}`
       )
@@ -170,7 +170,7 @@ for (const app of manifest.apps) {
       .join(' ')
     const groupSummary = groups ? `; ${groups}` : ''
     const capabilities = capabilitySummary(inspection.capabilities)
-    const summary = `${app.id}: ${inspection.app.name} ${inspection.app.version ?? release.version}; id ${inspection.app.identifier}; min ${actualMinimum ?? '?'}; arch ${inspection.app.architectures.join(',') || 'none'}; nested ${inspection.nested.length}${groupSummary}; ${capabilities}`
+    const summary = `${app.id}: ${channel} ${inspection.app.name} ${inspection.app.version ?? release.version}; id ${inspection.app.identifier}; min ${actualMinimum ?? '?'}; arch ${inspection.app.architectures.join(',') || 'none'}; nested ${inspection.nested.length}${groupSummary}; ${capabilities}`
     console.log(
       problems.length ? `${summary}; PROBLEMS ${problems.join(' | ')}` : summary
     )

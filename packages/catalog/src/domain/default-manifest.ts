@@ -358,6 +358,26 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'dolphinios',
+      name: 'DolphiniOS',
+      bundleId: 'me.oatmealdome.DolphiniOS-njb-patreon-beta',
+      kind: 'app',
+      license: 'GPL-3.0 / GPL-2.0+',
+      iconUrl:
+        'https://raw.githubusercontent.com/OatmealDome/dolphin-ios/master/Source/iOS/App/DolphiniOS/Assets.xcassets/AppIconBeta.appiconset/diosyellowbeta.png',
+      tint: '#F4D71E',
+      minimumIos: '14.0',
+      channels: {
+        nightly: {
+          github: {
+            repo: 'OatmealDome/dolphin-ios',
+            tag: 'v5.0.0b6',
+            asset: 'Non-Jailbroken.ipa'
+          }
+        }
+      }
+    },
+    {
       id: 'utm',
       name: 'UTM',
       bundleId: 'com.utmapp.UTM',

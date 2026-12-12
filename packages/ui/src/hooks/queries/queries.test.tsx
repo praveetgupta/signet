@@ -69,6 +69,7 @@ describe('query hooks over the fake Engine', () => {
       'linuxrunner',
       'retroarch',
       'provenance',
+      'dolphinios',
       'utm',
       'utm-se',
       'stikdebug',
