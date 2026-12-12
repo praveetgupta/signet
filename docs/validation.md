@@ -2,13 +2,13 @@
 
 # Validation
 
-Last updated: 11 December 2026
+Last updated: 12 December 2026
 
 Signet separates automated verification from real-hardware validation. Passing unit tests or a simulated install is not treated as proof that a physical iPhone or iPad accepted an install.
 
 ## Current status
 
-For `0.1.0-alpha.6`:
+For `0.1.0-alpha.7`:
 
 - macOS, Windows and Linux installer builds completed in the release workflow.
 - Unit, typecheck, lint, boundary, locale, license and dependency checks pass in CI on all three operating systems.

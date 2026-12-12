@@ -41,6 +41,38 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.7',
+    date: '2026-12-12',
+    lead: 'A bundled privacy-transparency and catalog alpha.',
+    items: [
+      {
+        kind: 'new',
+        title: 'See app access before installing',
+        text: 'Access explains permission prompts, background modes, file and link sharing, network exceptions, tracking declarations, and required-reason APIs beside their exact plist values.'
+      },
+      {
+        kind: 'new',
+        title: 'Privacy manifests in detail',
+        text: 'Collected data now shows linkage, tracking and purposes; required-reason APIs show reasons; nested framework and extension manifests are included with their paths.'
+      },
+      {
+        kind: 'new',
+        title: 'Four more curated apps',
+        text: 'iTorrent, TwinDesk, Open Screen Sharing and LinuxRunner bring the reviewed open-app catalog to nineteen apps with fuller privacy and capability details.'
+      },
+      {
+        kind: 'changed',
+        title: 'Safer public downloads',
+        text: 'Catalog, source, icon and direct-IPA traffic cannot DNS-rebind into private or special-use network addresses.'
+      },
+      {
+        kind: 'fixed',
+        title: 'Clearer compatibility recovery',
+        text: 'An IPA that excludes the exact device model now says it is not made for that device instead of failing generically.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.6',
     date: '2026-12-11',
     lead: 'A bundled catalog-artwork and polish alpha.',
