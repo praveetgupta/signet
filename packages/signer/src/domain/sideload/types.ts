@@ -111,7 +111,7 @@ export type IpaUsageDescription = {
   readonly explanations: readonly string[]
 }
 
-/** Permission, background, file-sharing and capability declarations found in the IPA. Keys stay Apple's exact names. */
+/** Permission, background, file-sharing and capability declarations found in the IPA. Keys stay Apple's exact names; plist-controlled values are bounded and display-safe. */
 export type IpaCapabilityDeclarations = {
   readonly usageDescriptions: readonly IpaUsageDescription[]
   readonly backgroundModes: readonly string[]

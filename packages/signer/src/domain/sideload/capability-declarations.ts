@@ -23,6 +23,51 @@ const PRIVACY_MANIFEST = 'PrivacyInfo.xcprivacy'
 const sortedUnique = (values: readonly string[]): string[] =>
   [...new Set(values.filter((value) => value.length > 0))].sort()
 
+const MAX_FACT_VALUE_CHARACTERS = 256
+const MAX_FACT_VALUES = 64
+
+const unsafeDisplayCharacter = (character: string): boolean => {
+  const code = character.codePointAt(0) ?? 0
+
+  return (
+    code < 0x20 ||
+    (code >= 0x7f && code <= 0x9f) ||
+    code === 0x061c ||
+    code === 0x200e ||
+    code === 0x200f ||
+    (code >= 0x202a && code <= 0x202e) ||
+    (code >= 0x2066 && code <= 0x2069)
+  )
+}
+
+const FORMAT_OR_CONTROL_CHARACTER = /[\p{Cc}\p{Cf}]/u
+
+const truncateDisplayText = (text: string, maximum: number): string => {
+  const characters = Array.from(text)
+
+  return characters.length > maximum
+    ? `${characters.slice(0, maximum - 1).join('')}…`
+    : text
+}
+
+/** Capability facts are hostile input too: invisible control/bidirectional characters are stripped and size is bounded. */
+const normalizeFactValue = (text: string): string | undefined => {
+  const safe = Array.from(text)
+    .filter((character) => !FORMAT_OR_CONTROL_CHARACTER.test(character))
+    .join('')
+    .trim()
+  if (!safe) return undefined
+
+  return truncateDisplayText(safe, MAX_FACT_VALUE_CHARACTERS)
+}
+
+const boundedFacts = (values: readonly string[]): string[] =>
+  sortedUnique(
+    values
+      .map(normalizeFactValue)
+      .filter((value): value is string => value !== undefined)
+  ).slice(0, MAX_FACT_VALUES)
+
 const stringsInDicts = (
   value: PlistValue | undefined,
   key: string
@@ -38,9 +83,9 @@ const stringsInDicts = (
     : []
 
 const requiredCapabilities = (value: PlistValue | undefined): string[] => {
-  if (Array.isArray(value)) return sortedUnique(stringsOf(value))
+  if (Array.isArray(value)) return boundedFacts(stringsOf(value))
   if (isPlistDict(value))
-    return sortedUnique(
+    return boundedFacts(
       Object.entries(value)
         .filter(([, required]) => required === true)
         .map(([name]) => name)
@@ -50,7 +95,7 @@ const requiredCapabilities = (value: PlistValue | undefined): string[] => {
 
 const urlSchemes = (value: PlistValue | undefined): string[] =>
   Array.isArray(value)
-    ? sortedUnique(
+    ? boundedFacts(
         value.flatMap((entry) =>
           isPlistDict(entry) ? stringsOf(entry.CFBundleURLSchemes) : []
         )
@@ -72,8 +117,8 @@ const transportSecurity = (
     allowsArbitraryLoadsInWebContent:
       ats.NSAllowsArbitraryLoadsInWebContent === true,
     allowsLocalNetworking: ats.NSAllowsLocalNetworking === true,
-    exceptionDomains: sortedUnique(exceptions ? Object.keys(exceptions) : []),
-    insecureExceptionDomains: sortedUnique(
+    exceptionDomains: boundedFacts(exceptions ? Object.keys(exceptions) : []),
+    insecureExceptionDomains: boundedFacts(
       exceptions
         ? Object.entries(exceptions)
             .filter(
@@ -108,14 +153,14 @@ const privacyManifest = (
     return {
       valid: true,
       tracking: value.NSPrivacyTracking === true,
-      trackingDomains: sortedUnique(stringsOf(value.NSPrivacyTrackingDomains)),
-      collectedDataTypes: sortedUnique(
+      trackingDomains: boundedFacts(stringsOf(value.NSPrivacyTrackingDomains)),
+      collectedDataTypes: boundedFacts(
         stringsInDicts(
           value.NSPrivacyCollectedDataTypes,
           'NSPrivacyCollectedDataType'
         )
       ),
-      accessedApiTypes: sortedUnique(
+      accessedApiTypes: boundedFacts(
         stringsInDicts(
           value.NSPrivacyAccessedAPITypes,
           'NSPrivacyAccessedAPIType'
@@ -130,34 +175,16 @@ const privacyManifest = (
 const MAX_EXPLANATION_CHARACTERS = 500
 const MAX_EXPLANATIONS_PER_PERMISSION = 4
 
-const unsafeExplanationCharacter = (character: string): boolean => {
-  const code = character.codePointAt(0) ?? 0
-
-  return (
-    code < 0x20 ||
-    (code >= 0x7f && code <= 0x9f) ||
-    code === 0x061c ||
-    code === 0x200e ||
-    code === 0x200f ||
-    (code >= 0x202a && code <= 0x202e) ||
-    (code >= 0x2066 && code <= 0x2069)
-  )
-}
-
 /** Permission text is hostile input: strip bidirectional/control characters, collapse whitespace, and bound its size. */
 const normalizeExplanation = (text: string): string | undefined => {
   const safe = Array.from(text)
-    .filter((character) => !unsafeExplanationCharacter(character))
+    .filter((character) => !unsafeDisplayCharacter(character))
     .join('')
     .replace(/\s+/g, ' ')
     .trim()
   if (!safe) return undefined
 
-  const characters = Array.from(safe)
-
-  return characters.length > MAX_EXPLANATION_CHARACTERS
-    ? `${characters.slice(0, MAX_EXPLANATION_CHARACTERS - 1).join('')}…`
-    : safe
+  return truncateDisplayText(safe, MAX_EXPLANATION_CHARACTERS)
 }
 
 const explanationStrings = (value: PlistValue | undefined): string[] => {
@@ -208,6 +235,7 @@ const usageDescriptions = (
         MAX_EXPLANATIONS_PER_PERMISSION
       )
     }))
+    .slice(0, MAX_FACT_VALUES)
 }
 
 /** Reads only stable summary data from the app's and provisioned nested bundles' Info.plist data, the executables' entitlements and the root privacy manifest. */
@@ -226,23 +254,23 @@ export const capabilityDeclarations = (
 
   return {
     usageDescriptions: usageDescriptions(main, nested),
-    backgroundModes: sortedUnique(stringsOf(info.UIBackgroundModes)),
+    backgroundModes: boundedFacts(stringsOf(info.UIBackgroundModes)),
     requiredDeviceCapabilities: requiredCapabilities(
       info.UIRequiredDeviceCapabilities
     ),
-    bonjourServices: sortedUnique(stringsOf(info.NSBonjourServices)),
-    externalAccessoryProtocols: sortedUnique(
+    bonjourServices: boundedFacts(stringsOf(info.NSBonjourServices)),
+    externalAccessoryProtocols: boundedFacts(
       stringsOf(info.UISupportedExternalAccessoryProtocols)
     ),
-    applicationQuerySchemes: sortedUnique(
+    applicationQuerySchemes: boundedFacts(
       stringsOf(info.LSApplicationQueriesSchemes)
     ),
     urlSchemes: urlSchemes(info.CFBundleURLTypes),
     transportSecurity: transportSecurity(info.NSAppTransportSecurity),
-    entitlementKeys: sortedUnique(
+    entitlementKeys: boundedFacts(
       entitlementDicts.flatMap((dict) => Object.keys(dict))
     ),
-    activeEntitlementKeys: sortedUnique(
+    activeEntitlementKeys: boundedFacts(
       entitlementDicts.flatMap((dict) =>
         Object.entries(dict)
           .filter(([, value]) => value !== false)

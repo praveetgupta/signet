@@ -408,6 +408,129 @@ describe('inspectIpa', () => {
     ).toBe(false)
   })
 
+  it('bounds and sanitizes hostile capability fact values', async () => {
+    const tree = fixtureAppTree()
+    setInfoKey(
+      tree,
+      'UIBackgroundModes',
+      Array.from(
+        { length: 70 },
+        (_, index) => `mode${String(index).padStart(2, '0')}\u202e`
+      )
+    )
+    for (let index = 0; index < 70; index += 1) {
+      setInfoKey(
+        tree,
+        `NSItem${String(index).padStart(2, '0')}UsageDescription`,
+        'item access'
+      )
+    }
+    setInfoKey(tree, 'NSBonjourServices', [
+      '_good._tcp',
+      '_bad\u202e\u200b._tcp'
+    ])
+    setInfoKey(tree, 'LSApplicationQueriesSchemes', [
+      'other-app',
+      'x'.repeat(300)
+    ])
+    setInfoKey(tree, 'CFBundleURLTypes', [
+      createDict([['CFBundleURLSchemes', ['example\u202e']]])
+    ])
+    setInfoKey(
+      tree,
+      'NSAppTransportSecurity',
+      createDict([
+        [
+          'NSExceptionDomains',
+          createDict([
+            [
+              'example\u202e.test',
+              createDict([['NSExceptionAllowsInsecureHTTPLoads', true]])
+            ]
+          ])
+        ]
+      ])
+    )
+    setFile(
+      tree,
+      'PrivacyInfo.xcprivacy',
+      serializeXmlPlist(
+        createDict([
+          ['NSPrivacyTrackingDomains', ['tracking\u202e.example']],
+          [
+            'NSPrivacyCollectedDataTypes',
+            [
+              createDict([
+                [
+                  'NSPrivacyCollectedDataType',
+                  'NSPrivacyCollectedDataTypeUserID\u202e'
+                ]
+              ])
+            ]
+          ],
+          [
+            'NSPrivacyAccessedAPITypes',
+            [
+              createDict([
+                [
+                  'NSPrivacyAccessedAPIType',
+                  'NSPrivacyAccessedAPICategoryFileTimestamp\u202e'
+                ]
+              ])
+            ]
+          ]
+        ])
+      )
+    )
+    const hostileEntitlements = createDict([
+      ['com.apple.developer.bad\u202e', true],
+      ['x'.repeat(300), true]
+    ])
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(fileAt(tree, 'Test'), hostileEntitlements),
+      0o755
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+    const { capabilities } = inspection
+
+    expect(capabilities.usageDescriptions).toHaveLength(64)
+    expect(capabilities.backgroundModes).toHaveLength(64)
+    expect(capabilities.backgroundModes[0]).toBe('mode00')
+    expect(capabilities.bonjourServices).toEqual(['_bad._tcp', '_good._tcp'])
+    expect(capabilities.applicationQuerySchemes).toEqual([
+      'other-app',
+      `${'x'.repeat(255)}…`
+    ])
+    expect(capabilities.urlSchemes).toEqual(['example'])
+    expect(capabilities.transportSecurity.exceptionDomains).toEqual([
+      'example.test'
+    ])
+    expect(capabilities.transportSecurity.insecureExceptionDomains).toEqual([
+      'example.test'
+    ])
+    expect(capabilities.privacyManifest?.trackingDomains).toEqual([
+      'tracking.example'
+    ])
+    expect(capabilities.privacyManifest?.collectedDataTypes).toEqual([
+      'NSPrivacyCollectedDataTypeUserID'
+    ])
+    expect(capabilities.privacyManifest?.accessedApiTypes).toEqual([
+      'NSPrivacyAccessedAPICategoryFileTimestamp'
+    ])
+    expect(capabilities.activeEntitlementKeys).toContain(
+      'com.apple.developer.bad'
+    )
+    expect(
+      capabilities.activeEntitlementKeys.some((key) => key.includes('\u202e'))
+    ).toBe(false)
+    expect(
+      capabilities.activeEntitlementKeys.every((key) => key.length <= 256)
+    ).toBe(true)
+  })
+
   it('marks an unreadable privacy manifest invalid without rejecting the IPA', async () => {
     const tree = fixtureAppTree()
     setFile(tree, 'PrivacyInfo.xcprivacy', new Uint8Array([1, 2, 3]))
