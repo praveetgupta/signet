@@ -1776,7 +1776,8 @@
         "speechRecognition": "Rozpoznawanie mowy",
         "userTracking": "Śledzenie w aplikacjach"
       },
-      "noPrivacyManifest": "Brak manifestu prywatności"
+      "noPrivacyManifest": "Brak manifestu prywatności",
+      "appWrittenExplanations": "Wyjaśnienia dotyczące uprawnień są pisane przez aplikację."
     }
   },
   "repair": {

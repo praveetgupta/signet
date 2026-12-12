@@ -51,7 +51,7 @@ Updating Signet has a channel of its own beside the Engine's, posted the same wa
 
 ## Messages
 
-Every message carries `v` (the protocol version, currently `2`). Both sides ship together, so a version mismatch is rejected rather than negotiated.
+Every message carries `v` (the protocol version, currently `3`). Both sides ship together, so a version mismatch is rejected rather than negotiated.
 
 UI to Engine, each with an `id` that its response echoes:
 

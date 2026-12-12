@@ -1776,7 +1776,8 @@
         "speechRecognition": "Speech recognition",
         "userTracking": "Tracking across apps"
       },
-      "noPrivacyManifest": "No privacy manifest"
+      "noPrivacyManifest": "No privacy manifest",
+      "appWrittenExplanations": "Permission explanations are written by the app."
     }
   },
   "repair": {

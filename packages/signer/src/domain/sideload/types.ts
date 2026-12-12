@@ -103,9 +103,17 @@ export type IpaTransportSecurity = {
   readonly insecureExceptionDomains: readonly string[]
 }
 
+/** One permission prompt declaration, with bounded display-safe copies of the app-provided reason text. */
+export type IpaUsageDescription = {
+  /** Apple's exact `NS*UsageDescription` key. */
+  readonly key: string
+  /** Up to four normalized reason strings (at most 500 characters each); empty when the declaration is malformed or not textual. */
+  readonly explanations: readonly string[]
+}
+
 /** Permission, background, file-sharing and capability declarations found in the IPA. Keys stay Apple's exact names. */
 export type IpaCapabilityDeclarations = {
-  readonly usageDescriptions: readonly string[]
+  readonly usageDescriptions: readonly IpaUsageDescription[]
   readonly backgroundModes: readonly string[]
   readonly requiredDeviceCapabilities: readonly string[]
   readonly bonjourServices: readonly string[]

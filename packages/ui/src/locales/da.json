@@ -1776,7 +1776,8 @@
         "speechRecognition": "Talegenkendelse",
         "userTracking": "Sporing på tværs af apps"
       },
-      "noPrivacyManifest": "Intet privatlivsmanifest"
+      "noPrivacyManifest": "Intet privatlivsmanifest",
+      "appWrittenExplanations": "Tilladelsesforklaringer er skrevet af appen."
     }
   },
   "repair": {

@@ -1776,7 +1776,8 @@
         "speechRecognition": "Розпізнавання мовлення",
         "userTracking": "Відстеження в різних програмах"
       },
-      "noPrivacyManifest": "Немає маніфесту конфіденційності"
+      "noPrivacyManifest": "Немає маніфесту конфіденційності",
+      "appWrittenExplanations": "Пояснення дозволів пише програма."
     }
   },
   "repair": {

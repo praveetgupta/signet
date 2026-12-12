@@ -1776,7 +1776,8 @@
         "speechRecognition": "Pengenalan ucapan",
         "userTracking": "Melacak seluruh aplikasi"
       },
-      "noPrivacyManifest": "Tidak ada manifes privasi"
+      "noPrivacyManifest": "Tidak ada manifes privasi",
+      "appWrittenExplanations": "Penjelasan izin ditulis oleh aplikasi."
     }
   },
   "repair": {

@@ -1776,7 +1776,8 @@
         "speechRecognition": "Riconoscimento vocale",
         "userTracking": "Monitoraggio tra app"
       },
-      "noPrivacyManifest": "Nessun manifesto sulla privacy"
+      "noPrivacyManifest": "Nessun manifesto sulla privacy",
+      "appWrittenExplanations": "Le spiegazioni sulle autorizzazioni vengono scritte dall'app."
     }
   },
   "repair": {

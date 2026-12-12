@@ -250,6 +250,16 @@ export const openAccess = async () => {
   await waitFor(() =>
     expect(all('[role="dialog"] code').length).toBeGreaterThanOrEqual(1)
   )
+  const permission = document.querySelector(
+    '[role="dialog"] button[aria-expanded="false"]'
+  )
+  if (!(permission instanceof HTMLElement)) throw new Error('no permission yet')
+  permission.click()
+  await waitFor(() =>
+    expect(
+      document.querySelector('[role="dialog"] button[aria-expanded="true"]')
+    ).not.toBeNull()
+  )
 }
 
 /** The Devices page with its checklist open (LocalDevVPN to install, so with its QR code). */

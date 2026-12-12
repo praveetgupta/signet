@@ -1776,7 +1776,8 @@
         "speechRecognition": "Spracherkennung",
         "userTracking": "Tracking über Apps hinweg"
       },
-      "noPrivacyManifest": "Kein Datenschutzmanifest"
+      "noPrivacyManifest": "Kein Datenschutzmanifest",
+      "appWrittenExplanations": "Berechtigungstexte stammen von der App."
     }
   },
   "repair": {

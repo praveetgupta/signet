@@ -1776,7 +1776,8 @@
         "speechRecognition": "Recunoașterea vorbirii",
         "userTracking": "Urmărirea între aplicații"
       },
-      "noPrivacyManifest": "Niciun manifest de confidențialitate"
+      "noPrivacyManifest": "Niciun manifest de confidențialitate",
+      "appWrittenExplanations": "Explicațiile privind permisiunile sunt scrise de aplicație."
     }
   },
   "repair": {

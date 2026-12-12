@@ -1776,7 +1776,8 @@
         "speechRecognition": "זיהוי דיבור",
         "userTracking": "מעקב בין אפליקציות"
       },
-      "noPrivacyManifest": "אין מניפסט פרטיות"
+      "noPrivacyManifest": "אין מניפסט פרטיות",
+      "appWrittenExplanations": "הסברי ההרשאה נכתבים על ידי האפליקציה."
     }
   },
   "repair": {

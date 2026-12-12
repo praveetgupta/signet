@@ -1776,7 +1776,8 @@
         "speechRecognition": "音声認識",
         "userTracking": "アプリ間での追跡"
       },
-      "noPrivacyManifest": "プライバシーマニフェストがありません"
+      "noPrivacyManifest": "プライバシーマニフェストがありません",
+      "appWrittenExplanations": "許可の説明文はアプリが記述したものです。"
     }
   },
   "repair": {

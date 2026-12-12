@@ -1776,7 +1776,8 @@
         "speechRecognition": "Konuşma tanıma",
         "userTracking": "Uygulamalar arasında izleme"
       },
-      "noPrivacyManifest": "Gizlilik bildirimi yok"
+      "noPrivacyManifest": "Gizlilik bildirimi yok",
+      "appWrittenExplanations": "İzin açıklamaları uygulama tarafından yazılmaktadır."
     }
   },
   "repair": {

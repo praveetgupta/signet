@@ -1776,7 +1776,8 @@
         "speechRecognition": "Spraakherkenning",
         "userTracking": "Bijhouden tussen apps"
       },
-      "noPrivacyManifest": "Geen privacymanifest"
+      "noPrivacyManifest": "Geen privacymanifest",
+      "appWrittenExplanations": "Toestemmingsverklaringen worden geschreven door de app."
     }
   },
   "repair": {

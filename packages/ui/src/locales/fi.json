@@ -1776,7 +1776,8 @@
         "speechRecognition": "Puheentunnistus",
         "userTracking": "Seuranta sovellusten välillä"
       },
-      "noPrivacyManifest": "Ei tietosuojaluetteloa"
+      "noPrivacyManifest": "Ei tietosuojaluetteloa",
+      "appWrittenExplanations": "Sovellus kirjoittaa lupaselitykset."
     }
   },
   "repair": {

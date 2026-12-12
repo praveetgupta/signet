@@ -1776,7 +1776,8 @@
         "speechRecognition": "음성 인식",
         "userTracking": "앱 간 추적"
       },
-      "noPrivacyManifest": "개인 정보 보호 매니페스트 없음"
+      "noPrivacyManifest": "개인 정보 보호 매니페스트 없음",
+      "appWrittenExplanations": "권한 설명은 앱에서 작성됩니다."
     }
   },
   "repair": {

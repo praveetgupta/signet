@@ -7,7 +7,8 @@ import { stringsOf } from '@signer/domain/dict.ts'
 import type {
   IpaCapabilityDeclarations,
   IpaPrivacyManifestSummary,
-  IpaTransportSecurity
+  IpaTransportSecurity,
+  IpaUsageDescription
 } from '@signer/domain/sideload/types.ts'
 import {
   isPlistDict,
@@ -125,22 +126,105 @@ const privacyManifest = (
   }
 }
 
-/** Reads only stable summary data from the main bundle's Info.plist, entitlements and root privacy manifest. */
+const MAX_EXPLANATION_CHARACTERS = 500
+const MAX_EXPLANATIONS_PER_PERMISSION = 4
+
+const unsafeExplanationCharacter = (character: string): boolean => {
+  const code = character.codePointAt(0) ?? 0
+
+  return (
+    code < 0x20 ||
+    (code >= 0x7f && code <= 0x9f) ||
+    code === 0x061c ||
+    code === 0x200e ||
+    code === 0x200f ||
+    (code >= 0x202a && code <= 0x202e) ||
+    (code >= 0x2066 && code <= 0x2069)
+  )
+}
+
+/** Permission text is hostile input: strip bidirectional/control characters, collapse whitespace, and bound its size. */
+const normalizeExplanation = (text: string): string | undefined => {
+  const safe = Array.from(text)
+    .filter((character) => !unsafeExplanationCharacter(character))
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (!safe) return undefined
+
+  const characters = Array.from(safe)
+
+  return characters.length > MAX_EXPLANATION_CHARACTERS
+    ? `${characters.slice(0, MAX_EXPLANATION_CHARACTERS - 1).join('')}…`
+    : safe
+}
+
+const explanationStrings = (value: PlistValue | undefined): string[] => {
+  if (typeof value === 'string') return [value]
+  if (!isPlistDict(value)) return []
+
+  return Object.keys(value)
+    .sort()
+    .map((key) => value[key])
+    .filter((entry): entry is string => typeof entry === 'string')
+}
+
+const explanationsOf = (value: PlistValue | undefined): string[] =>
+  [
+    ...new Set(
+      explanationStrings(value)
+        .map(normalizeExplanation)
+        .filter((text): text is string => text !== undefined)
+    )
+  ].slice(0, MAX_EXPLANATIONS_PER_PERMISSION)
+
+const USAGE_DESCRIPTION_KEY = /^NS[A-Za-z0-9]*UsageDescription[A-Za-z0-9]*$/
+const MAX_USAGE_DESCRIPTION_KEY_LENGTH = 128
+
+const isUsageDescriptionKey = (key: string): boolean =>
+  key.length <= MAX_USAGE_DESCRIPTION_KEY_LENGTH &&
+  USAGE_DESCRIPTION_KEY.test(key)
+
+/** Permission declarations across the main app and provisioned nested bundles, merged by their exact Apple key. */
+const usageDescriptions = (
+  main: CodeBundle,
+  nested: readonly CodeBundle[]
+): IpaUsageDescription[] => {
+  const byKey = new Map<string, string[]>()
+  for (const bundle of [main, ...nested]) {
+    for (const [key, value] of Object.entries(bundle.infoPlist)) {
+      if (!isUsageDescriptionKey(key)) continue
+      byKey.set(key, [...(byKey.get(key) ?? []), ...explanationsOf(value)])
+    }
+  }
+
+  return [...byKey.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([key, explanations]) => ({
+      key,
+      explanations: [...new Set(explanations)].slice(
+        0,
+        MAX_EXPLANATIONS_PER_PERMISSION
+      )
+    }))
+}
+
+/** Reads only stable summary data from the app's and provisioned nested bundles' Info.plist data, the executables' entitlements and the root privacy manifest. */
 export const capabilityDeclarations = (
   main: CodeBundle,
-  entitlements: PlistDict | undefined,
+  nested: readonly CodeBundle[],
+  entitlements: readonly (PlistDict | undefined)[],
   tree: BundleTree,
   limits: PlistLimits
 ): IpaCapabilityDeclarations => {
   const info = main.infoPlist
   const manifest = privacyManifest(tree, limits)
+  const entitlementDicts = entitlements.filter(
+    (dict): dict is PlistDict => dict !== undefined
+  )
 
   return {
-    usageDescriptions: sortedUnique(
-      Object.keys(info).filter(
-        (key) => key.startsWith('NS') && key.includes('UsageDescription')
-      )
-    ),
+    usageDescriptions: usageDescriptions(main, nested),
     backgroundModes: sortedUnique(stringsOf(info.UIBackgroundModes)),
     requiredDeviceCapabilities: requiredCapabilities(
       info.UIRequiredDeviceCapabilities
@@ -154,11 +238,15 @@ export const capabilityDeclarations = (
     ),
     urlSchemes: urlSchemes(info.CFBundleURLTypes),
     transportSecurity: transportSecurity(info.NSAppTransportSecurity),
-    entitlementKeys: sortedUnique(Object.keys(entitlements ?? {})),
+    entitlementKeys: sortedUnique(
+      entitlementDicts.flatMap((dict) => Object.keys(dict))
+    ),
     activeEntitlementKeys: sortedUnique(
-      Object.entries(entitlements ?? {})
-        .filter(([, value]) => value !== false)
-        .map(([key]) => key)
+      entitlementDicts.flatMap((dict) =>
+        Object.entries(dict)
+          .filter(([, value]) => value !== false)
+          .map(([key]) => key)
+      )
     ),
     fileSharingEnabled: info.UIFileSharingEnabled === true,
     openingDocumentsInPlace: info.LSSupportsOpeningDocumentsInPlace === true,

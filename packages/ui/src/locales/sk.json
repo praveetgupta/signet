@@ -1776,7 +1776,8 @@
         "speechRecognition": "Rozpoznávanie reči",
         "userTracking": "Sledovanie naprieč aplikáciami"
       },
-      "noPrivacyManifest": "Žiadny prejav ochrany osobných údajov"
+      "noPrivacyManifest": "Žiadny prejav ochrany osobných údajov",
+      "appWrittenExplanations": "Vysvetlenia povolení píše aplikácia."
     }
   },
   "repair": {

@@ -1776,7 +1776,8 @@
         "speechRecognition": "Распознавание речи",
         "userTracking": "Отслеживание в приложениях"
       },
-      "noPrivacyManifest": "Нет манифеста конфиденциальности"
+      "noPrivacyManifest": "Нет манифеста конфиденциальности",
+      "appWrittenExplanations": "Пояснения к разрешениям пишутся приложением."
     }
   },
   "repair": {

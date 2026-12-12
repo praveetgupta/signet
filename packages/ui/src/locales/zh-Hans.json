@@ -1776,7 +1776,8 @@
         "speechRecognition": "语音识别",
         "userTracking": "跨应用程序跟踪"
       },
-      "noPrivacyManifest": "没有隐私清单"
+      "noPrivacyManifest": "没有隐私清单",
+      "appWrittenExplanations": "权限说明由应用程序编写。"
     }
   },
   "repair": {

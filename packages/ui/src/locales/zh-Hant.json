@@ -1776,7 +1776,8 @@
         "speechRecognition": "語音辨識",
         "userTracking": "跨應用程式追蹤"
       },
-      "noPrivacyManifest": "沒有隱私權資訊清單"
+      "noPrivacyManifest": "沒有隱私權資訊清單",
+      "appWrittenExplanations": "權限說明由應用程式編寫。"
     }
   },
   "repair": {

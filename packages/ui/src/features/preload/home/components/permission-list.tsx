@@ -1,34 +1,15 @@
-import { KeyRound } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
-
-import { permissionPresentation } from '@ui/features/preload/home/utils/permission-presentation.ts'
+import { PermissionItem } from '@ui/features/preload/home/components/permission-item.tsx'
+import type { CapabilityFacts } from '@ui/features/preload/home/utils/capability-facts.ts'
 
 type PermissionListProps = {
-  keys: readonly string[]
+  permissions: CapabilityFacts['usageDescriptions']
 }
 
-/** Plain-language permission chips, with the exact plist key available for inspection. */
-export const PermissionList = ({ keys }: PermissionListProps) => {
-  const { t } = useTranslation()
-
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {keys.map((key) => {
-        const presentation = permissionPresentation(key)
-        const Icon = presentation?.icon ?? KeyRound
-        const label = presentation ? t(presentation.label) : key
-
-        return (
-          <li
-            key={key}
-            title={key}
-            className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-surface-secondary px-2 py-1 text-xs"
-          >
-            <Icon aria-hidden="true" className="size-3.5 shrink-0 text-muted" />
-            <span className="min-w-0 break-words">{label}</span>
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
+/** Plain-language permission chips, expandable to the exact plist key and app-written explanation. */
+export const PermissionList = ({ permissions }: PermissionListProps) => (
+  <ul className="flex flex-wrap items-start gap-1.5">
+    {permissions.map((permission) => (
+      <PermissionItem key={permission.key} permission={permission} />
+    ))}
+  </ul>
+)

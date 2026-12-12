@@ -1776,7 +1776,8 @@
         "speechRecognition": "reconocimiento de voz",
         "userTracking": "Seguimiento entre aplicaciones"
       },
-      "noPrivacyManifest": "Sin manifiesto de privacidad"
+      "noPrivacyManifest": "Sin manifiesto de privacidad",
+      "appWrittenExplanations": "Las explicaciones de permisos las escribe la app."
     }
   },
   "repair": {

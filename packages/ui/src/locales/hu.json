@@ -1776,7 +1776,8 @@
         "speechRecognition": "Beszédfelismerés",
         "userTracking": "Nyomon követés az alkalmazások között"
       },
-      "noPrivacyManifest": "Nincs adatvédelmi nyilatkozat"
+      "noPrivacyManifest": "Nincs adatvédelmi nyilatkozat",
+      "appWrittenExplanations": "Az engedély magyarázatát az alkalmazás írja."
     }
   },
   "repair": {

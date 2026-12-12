@@ -1776,7 +1776,8 @@
         "speechRecognition": "تشخیص گفتار",
         "userTracking": "ردیابی در بین برنامه ها"
       },
-      "noPrivacyManifest": "مانیفست حریم خصوصی وجود ندارد"
+      "noPrivacyManifest": "مانیفست حریم خصوصی وجود ندارد",
+      "appWrittenExplanations": "توضیحات مجوز توسط برنامه نوشته شده است."
     }
   },
   "repair": {

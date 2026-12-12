@@ -1776,7 +1776,8 @@
         "speechRecognition": "वाक् पहचान",
         "userTracking": "सभी ऐप्स पर नज़र रखना"
       },
-      "noPrivacyManifest": "कोई गोपनीयता मैनिफ़ेस्ट नहीं"
+      "noPrivacyManifest": "कोई गोपनीयता मैनिफ़ेस्ट नहीं",
+      "appWrittenExplanations": "अनुमति स्पष्टीकरण ऐप द्वारा लिखे गए हैं।"
     }
   },
   "repair": {

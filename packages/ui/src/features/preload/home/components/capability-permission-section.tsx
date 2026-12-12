@@ -22,7 +22,12 @@ export const CapabilityPermissionSection = ({
     <>
       <CapabilitySection title={t('preload.access.permissions')}>
         {capabilities.usageDescriptions.length > 0 ? (
-          <PermissionList keys={capabilities.usageDescriptions} />
+          <>
+            <PermissionList permissions={capabilities.usageDescriptions} />
+            <p className="text-muted text-xs">
+              {t('preload.access.appWrittenExplanations')}
+            </p>
+          </>
         ) : (
           <p className="text-muted text-sm">{t('preload.access.none')}</p>
         )}

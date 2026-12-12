@@ -1776,7 +1776,8 @@
         "speechRecognition": "Nhận dạng giọng nói",
         "userTracking": "Theo dõi trên các ứng dụng"
       },
-      "noPrivacyManifest": "Không có bảng kê khai quyền riêng tư"
+      "noPrivacyManifest": "Không có bảng kê khai quyền riêng tư",
+      "appWrittenExplanations": "Giải thích về quyền được viết bởi ứng dụng."
     }
   },
   "repair": {

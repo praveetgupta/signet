@@ -1776,7 +1776,8 @@
         "speechRecognition": "Αναγνώριση ομιλίας",
         "userTracking": "Παρακολούθηση σε όλες τις εφαρμογές"
       },
-      "noPrivacyManifest": "Δεν υπάρχει δήλωση απορρήτου"
+      "noPrivacyManifest": "Δεν υπάρχει δήλωση απορρήτου",
+      "appWrittenExplanations": "Οι εξηγήσεις αδειών γράφονται από την εφαρμογή."
     }
   },
   "repair": {

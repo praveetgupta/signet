@@ -1776,7 +1776,8 @@
         "speechRecognition": "تقریر کی پہچان",
         "userTracking": "ایپس میں ٹریکنگ"
       },
-      "noPrivacyManifest": "کوئی پرائیویسی مینی فیسٹ نہیں۔"
+      "noPrivacyManifest": "کوئی پرائیویسی مینی فیسٹ نہیں۔",
+      "appWrittenExplanations": "اجازت کی وضاحتیں ایپ کے ذریعہ لکھی جاتی ہیں۔"
     }
   },
   "repair": {

@@ -145,6 +145,14 @@ describe('the Preload page', () => {
     expect(
       within(dialog).getByText(t('preload.access.permission.photoLibrary'))
     ).toBeDefined()
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.access.permission.camera')
+      })
+    )
+    expect(
+      within(dialog).getByText('Scan and import photos into your projects.')
+    ).toBeDefined()
     expect(
       within(dialog).getByText(t('preload.access.fileSharing'))
     ).toBeDefined()

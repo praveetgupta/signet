@@ -1776,7 +1776,8 @@
         "speechRecognition": "التعرف على الكلام",
         "userTracking": "التتبع عبر التطبيقات"
       },
-      "noPrivacyManifest": "لا يوجد بيان الخصوصية"
+      "noPrivacyManifest": "لا يوجد بيان الخصوصية",
+      "appWrittenExplanations": "تتم كتابة تفسيرات إذن من قبل التطبيق."
     }
   },
   "repair": {

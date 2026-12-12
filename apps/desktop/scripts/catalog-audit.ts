@@ -72,7 +72,10 @@ const capabilitySummary = (capabilities: IpaCapabilityDeclarations): string => {
   ].filter((flag): flag is string => flag !== undefined)
 
   return [
-    list('permissions', capabilities.usageDescriptions.map(permissionLabel)),
+    list(
+      'permissions',
+      capabilities.usageDescriptions.map(({ key }) => permissionLabel(key))
+    ),
     list('background', capabilities.backgroundModes),
     list('requires', capabilities.requiredDeviceCapabilities),
     list('bonjour', capabilities.bonjourServices),

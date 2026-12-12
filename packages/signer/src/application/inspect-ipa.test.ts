@@ -44,13 +44,21 @@ const ipaOf = async (app: BundleTree): Promise<FileSource> => {
   return bytesFileSource('Test.ipa', concatBytes(chunks))
 }
 
-const setInfoKey = (tree: BundleTree, key: string, value: PlistValue): void => {
+const setInfoKeyAt = (
+  tree: BundleTree,
+  bundlePath: string,
+  key: string,
+  value: PlistValue
+): void => {
   setFile(
     tree,
-    'Info.plist',
-    serializeXmlPlist(withKey(infoAt(tree, ''), key, value))
+    bundlePath ? `${bundlePath}/Info.plist` : 'Info.plist',
+    serializeXmlPlist(withKey(infoAt(tree, bundlePath), key, value))
   )
 }
+
+const setInfoKey = (tree: BundleTree, key: string, value: PlistValue): void =>
+  setInfoKeyAt(tree, '', key, value)
 
 /** A copy of a thin Mach-O relabelled as 32-bit ARMv7 (cputype and cpusubtype, little-endian). */
 const asArmv7 = (executable: Uint8Array): Uint8Array => {
@@ -259,9 +267,18 @@ describe('inspectIpa', () => {
     const inspection = await inspectIpa(await ipaOf(tree))
     expect(inspection.capabilities).toEqual({
       usageDescriptions: [
-        'NSCameraUsageDescription',
-        'NSLocalNetworkUsageDescription',
-        'NSUserTrackingUsageDescription'
+        {
+          key: 'NSCameraUsageDescription',
+          explanations: ['Scan a pairing code']
+        },
+        {
+          key: 'NSLocalNetworkUsageDescription',
+          explanations: ['Find devices']
+        },
+        {
+          key: 'NSUserTrackingUsageDescription',
+          explanations: ['Track the user']
+        }
       ],
       backgroundModes: ['fetch', 'location'],
       requiredDeviceCapabilities: ['arm64', 'bluetooth-le'],
@@ -289,6 +306,105 @@ describe('inspectIpa', () => {
         accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults']
       }
     })
+  })
+
+  it('includes permission declarations from provisioned nested bundles', async () => {
+    const tree = nestedTree()
+    setInfoKey(tree, 'NSCameraUsageDescription', 'Main camera')
+    setInfoKeyAt(
+      tree,
+      'Extensions/Kit.appex',
+      'NSMicrophoneUsageDescription',
+      'Extension microphone'
+    )
+    setInfoKeyAt(
+      tree,
+      'Watch/W.app/PlugIns/X.appex',
+      'NSCameraUsageDescription',
+      'Watch camera'
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+
+    expect(inspection.capabilities.usageDescriptions).toEqual([
+      {
+        key: 'NSCameraUsageDescription',
+        explanations: ['Main camera', 'Watch camera']
+      },
+      {
+        key: 'NSMicrophoneUsageDescription',
+        explanations: ['Extension microphone']
+      }
+    ])
+  })
+
+  it('includes active entitlements embedded in provisioned nested executables', async () => {
+    const tree = nestedTree()
+    setFile(
+      tree,
+      'Extensions/Kit.appex/Kit',
+      await withEntitlements(
+        fileAt(tree, 'Extensions/Kit.appex/Kit'),
+        createDict([
+          ['com.apple.developer.associated-domains', ['applinks:example.com']],
+          ['get-task-allow', false]
+        ])
+      ),
+      0o755
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+
+    expect(inspection.capabilities.entitlementKeys).toEqual([
+      'com.apple.developer.associated-domains',
+      'get-task-allow'
+    ])
+    expect(inspection.capabilities.activeEntitlementKeys).toEqual([
+      'com.apple.developer.associated-domains'
+    ])
+  })
+
+  it('bounds and sanitizes app-provided permission explanations', async () => {
+    const tree = fixtureAppTree()
+    setInfoKey(
+      tree,
+      'NSCameraUsageDescription',
+      '  Scan\n\u202e pairing\u0000 codes  '
+    )
+    setInfoKey(tree, 'NSMicrophoneUsageDescription', 'x'.repeat(600))
+    setInfoKey(
+      tree,
+      'NSLocationTemporaryUsageDescriptionDictionary',
+      createDict([
+        ['SecondPurpose', 'Precise for a while'],
+        ['FirstPurpose', 'Precise once']
+      ])
+    )
+    setInfoKey(tree, 'NSPhotoLibraryUsageDescription', 42)
+    setInfoKey(tree, 'NSCameraUsageDescription\u202e', 'hidden')
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+
+    expect(inspection.capabilities.usageDescriptions).toEqual([
+      {
+        key: 'NSCameraUsageDescription',
+        explanations: ['Scan pairing codes']
+      },
+      {
+        key: 'NSLocationTemporaryUsageDescriptionDictionary',
+        explanations: ['Precise once', 'Precise for a while']
+      },
+      {
+        key: 'NSMicrophoneUsageDescription',
+        explanations: [`${'x'.repeat(499)}…`]
+      },
+      { key: 'NSPhotoLibraryUsageDescription', explanations: [] }
+    ])
+    expect(
+      inspection.capabilities.usageDescriptions.some(({ key }) =>
+        key.includes('\u202e')
+      )
+    ).toBe(false)
   })
 
   it('marks an unreadable privacy manifest invalid without rejecting the IPA', async () => {

@@ -34,8 +34,14 @@ const emptyCapabilities: CapabilityFacts = {
 const capabilities: CapabilityFacts = {
   ...emptyCapabilities,
   usageDescriptions: [
-    'NSCameraUsageDescription',
-    'NSLocalNetworkUsageDescription'
+    {
+      key: 'NSCameraUsageDescription',
+      explanations: ['Scan example documents']
+    },
+    {
+      key: 'NSLocalNetworkUsageDescription',
+      explanations: []
+    }
   ],
   backgroundModes: ['audio', 'fetch'],
   bonjourServices: ['_example._tcp'],
@@ -69,6 +75,7 @@ const capabilities: CapabilityFacts = {
 
 describe('CapabilitiesDialog', () => {
   it('shows the IPA permission, privacy, network-security and capability facts', async () => {
+    const user = userEvent.setup()
     await renderInApp(
       <CapabilitiesDialog
         name="Test app"
@@ -80,6 +87,13 @@ describe('CapabilitiesDialog', () => {
     expect(
       screen.getByText(t('preload.access.permission.camera'))
     ).toBeDefined()
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.access.permission.camera')
+      })
+    )
+    expect(screen.getByText('NSCameraUsageDescription')).toBeDefined()
+    expect(screen.getByText('Scan example documents')).toBeDefined()
     expect(screen.getByText('audio')).toBeDefined()
     expect(screen.getByText('_example._tcp')).toBeDefined()
     expect(screen.getByText('other-app')).toBeDefined()

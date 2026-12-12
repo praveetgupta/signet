@@ -1776,7 +1776,8 @@
         "speechRecognition": "Pengecaman pertuturan",
         "userTracking": "Penjejakan merentas apl"
       },
-      "noPrivacyManifest": "Tiada manifes privasi"
+      "noPrivacyManifest": "Tiada manifes privasi",
+      "appWrittenExplanations": "Penjelasan kebenaran ditulis oleh aplikasi."
     }
   },
   "repair": {

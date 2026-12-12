@@ -91,7 +91,14 @@ export const inspectIpa = async (
     assertDecrypted(ipa.app, limits, options.signal)
 
     const executable = readFile(ipa.app, main.executable)
-    const entitlements = embeddedEntitlements(executable, limits)?.dict
+    const entitlementDicts = [main, ...nested].map(
+      (bundle) =>
+        embeddedEntitlements(
+          bundle === main ? executable : readFile(ipa.app, bundle.executable),
+          limits
+        )?.dict
+    )
+    const entitlements = entitlementDicts[0]
     const architectures = executable
       ? architecturesOf(executable, limits.machO)
       : []
@@ -105,7 +112,8 @@ export const inspectIpa = async (
       ...declaredGroups(main, entitlements),
       capabilities: capabilityDeclarations(
         main,
-        entitlements,
+        nested,
+        entitlementDicts,
         ipa.app,
         limits.plist
       )

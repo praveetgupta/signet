@@ -1776,7 +1776,8 @@
         "speechRecognition": "Talegjenkjenning",
         "userTracking": "Sporing på tvers av apper"
       },
-      "noPrivacyManifest": "Ingen personvernmanifest"
+      "noPrivacyManifest": "Ingen personvernmanifest",
+      "appWrittenExplanations": "Tillatelsesforklaringer er skrevet av appen."
     }
   },
   "repair": {

@@ -151,7 +151,14 @@ const emptyCapabilities = {
 
 const sideStoreCapabilities = {
   ...emptyCapabilities,
-  usageDescriptions: ['NSLocalNetworkUsageDescription'],
+  usageDescriptions: [
+    {
+      key: 'NSLocalNetworkUsageDescription',
+      explanations: [
+        'SideStore uses the local network to refresh apps with your pairing service.'
+      ]
+    }
+  ],
   backgroundModes: ['audio', 'fetch', 'processing', 'remote-notification'],
   bonjourServices: ['_altserver._tcp', '_remotepairing._tcp'],
   applicationQuerySchemes: ['sidestore-com.SideStore.SideStore'],
@@ -179,8 +186,14 @@ const sideStoreCapabilities = {
 const directFileCapabilities = {
   ...emptyCapabilities,
   usageDescriptions: [
-    'NSCameraUsageDescription',
-    'NSPhotoLibraryUsageDescription'
+    {
+      key: 'NSCameraUsageDescription',
+      explanations: ['Scan and import photos into your projects.']
+    },
+    {
+      key: 'NSPhotoLibraryUsageDescription',
+      explanations: ['Choose screenshots and artwork from your library.']
+    }
   ],
   fileSharingEnabled: true,
   privacyManifest: {

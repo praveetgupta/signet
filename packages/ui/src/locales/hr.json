@@ -1776,7 +1776,8 @@
         "speechRecognition": "Prepoznavanje govora",
         "userTracking": "Praćenje kroz aplikacije"
       },
-      "noPrivacyManifest": "Nema manifesta privatnosti"
+      "noPrivacyManifest": "Nema manifesta privatnosti",
+      "appWrittenExplanations": "Objašnjenja dopuštenja piše aplikacija."
     }
   },
   "repair": {

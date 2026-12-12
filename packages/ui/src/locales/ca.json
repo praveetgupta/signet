@@ -1776,7 +1776,8 @@
         "speechRecognition": "Reconeixement de la parla",
         "userTracking": "Seguiment a través de les aplicacions"
       },
-      "noPrivacyManifest": "Sense manifest de privadesa"
+      "noPrivacyManifest": "Sense manifest de privadesa",
+      "appWrittenExplanations": "Les explicacions dels permisos són escrites per l'aplicació."
     }
   },
   "repair": {

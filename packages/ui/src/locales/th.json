@@ -1776,7 +1776,8 @@
         "speechRecognition": "การรู้จำเสียง",
         "userTracking": "ติดตามข้ามแอพ"
       },
-      "noPrivacyManifest": "ไม่มีการแสดงความเป็นส่วนตัว"
+      "noPrivacyManifest": "ไม่มีการแสดงความเป็นส่วนตัว",
+      "appWrittenExplanations": "คำอธิบายการอนุญาตเขียนโดยแอป"
     }
   },
   "repair": {

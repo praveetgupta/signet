@@ -74,6 +74,7 @@ export type {
   IpaCapabilityDeclarations,
   IpaInspection,
   IpaPrivacyManifestSummary,
+  IpaUsageDescription,
   NestedBundleKind,
   SideloadIdentityPlan,
   TargetDevice
