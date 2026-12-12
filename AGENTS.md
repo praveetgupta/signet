@@ -33,7 +33,7 @@ signet/
 ├── scripts/          # check-boundaries.ts (+ boundaries.config.ts edge table), check-locales.ts, check-website-catalog.ts
 ├── tooling/          # Biome GritQL lint plugins, shared Vite aliases, ESLint plugins (own package: TypeScript 6 for the parser)
 ├── fixtures/         # golden Apple codesign outputs for signer tests
-├── └── docs/             # user, contributor and design documentation
+└── docs/             # user, contributor and design documentation
 ```
 
 ## Key Entry Points

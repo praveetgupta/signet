@@ -41,6 +41,38 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.8',
+    date: '2026-12-12',
+    lead: 'A bundled catalog, compatibility, reliability and release-hardening alpha.',
+    items: [
+      {
+        kind: 'new',
+        title: 'Six more curated apps',
+        text: 'RetroArch, Provenance, DolphiniOS, ScummVM, VCMI and Bitwarden Authenticator bring the reviewed open-app catalog to twenty-five apps.'
+      },
+      {
+        kind: 'new',
+        title: 'Xcode exports work directly',
+        text: 'Zipped exports containing exactly one .ipa can be chosen, dropped, linked or loaded from app sources without manually unzipping them.'
+      },
+      {
+        kind: 'changed',
+        title: 'More accurate compatibility',
+        text: "When an app's plist omits its minimum iOS version, Signet reads the executable's deployment target instead of treating it as universally compatible."
+      },
+      {
+        kind: 'changed',
+        title: 'More reliable cancellation and renewal',
+        text: 'Catalog and source reads cancel cleanly, automatic-refresh backoff survives restarts, and interrupted IPA downloads resume more reliably.'
+      },
+      {
+        kind: 'changed',
+        title: 'A hardened release toolchain',
+        text: 'Electron, its packaging tools, Vite and Sigstore are current, with dependency findings fixed or explicitly triaged.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.7',
     date: '2026-12-12',
     lead: 'A bundled privacy-transparency and catalog alpha.',
