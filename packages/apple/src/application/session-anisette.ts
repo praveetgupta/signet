@@ -8,11 +8,12 @@ import { compact } from '@signet/kernel'
 
 export const anisetteForSession = async (
   anisette: AnisetteService,
-  session: AppleSession
+  session: AppleSession,
+  signal?: AbortSignal
 ): Promise<AnisetteData> => {
   const preferred = (await anisette.servers()).find(
     (server) => server.name === session.anisetteServer
   )
 
-  return anisette.get(compact({ preferred }))
+  return anisette.get(compact({ preferred, signal }))
 }

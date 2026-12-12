@@ -16,6 +16,7 @@ import {
 import { plistNumber } from '@apple/infrastructure/plist-fields.ts'
 import type { AppleDeps } from '@apple/types.ts'
 import {
+  compact,
   createDict,
   ErrorCode,
   isPlistDict,
@@ -33,7 +34,11 @@ const EXPIRY_MARGIN_MS = 60_000
 const HSC_UNAUTHORIZED = 401
 
 export type AppTokenService = {
-  appToken(session: AppleSession, app?: string): Promise<AppToken>
+  appToken(
+    session: AppleSession,
+    app?: string,
+    signal?: AbortSignal
+  ): Promise<AppToken>
 }
 
 /** Asks GrandSlam for `app`'s token and returns the encrypted token blob (`et`). */
@@ -41,9 +46,10 @@ const requestEncryptedToken = async (
   deps: AppleDeps,
   anisette: AnisetteService,
   session: AppleSession,
-  app: string
+  app: string,
+  signal?: AbortSignal
 ): Promise<Uint8Array> => {
-  const data = await anisetteForSession(anisette, session)
+  const data = await anisetteForSession(anisette, session, signal)
   const checksum = await hmacSha256(
     session.sessionKey,
     utf8Encode(`apptokens${session.adsid}${app}`)
@@ -59,7 +65,8 @@ const requestEncryptedToken = async (
       ['o', 'apptokens'],
       ['t', session.idmsToken],
       ['u', session.adsid]
-    ])
+    ]),
+    compact({ signal })
   )
   if (status.ec !== 0)
     // Diagnostics for "sign-in needed": Apple's own status, never the token or the session.
@@ -109,7 +116,7 @@ export const createAppTokenService = (
     token.expiresAt.getTime() - EXPIRY_MARGIN_MS > nowMs()
 
   return {
-    appToken: async (session, app = XCODE_APP) => {
+    appToken: async (session, app = XCODE_APP, signal) => {
       const key = `${session.adsid}/${app}`
       const cached = cache.get(key)
       if (cached && isFresh(cached)) return cached
@@ -118,7 +125,8 @@ export const createAppTokenService = (
         deps,
         anisette,
         session,
-        app
+        app,
+        signal
       ).catch((error: unknown) => {
         deps.logger.info('app token request failed', {
           request: 'apptokens',

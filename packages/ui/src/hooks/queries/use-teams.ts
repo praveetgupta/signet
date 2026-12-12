@@ -27,9 +27,12 @@ export const useTeams = (accountId: string | undefined) => {
   return useQuery({
     queryKey: queryKeys.teams(accountId),
     queryFn: accountId
-      ? async (): Promise<TeamsAnswer> => {
+      ? async ({ signal }): Promise<TeamsAnswer> => {
           try {
-            return { kind: 'teams', teams: await engine.listTeams(accountId) }
+            return {
+              kind: 'teams',
+              teams: await engine.listTeams(accountId, signal)
+            }
           } catch (error) {
             if (isSessionExpired(error)) return { kind: 'sign-in-needed' }
             throw error

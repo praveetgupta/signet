@@ -12,7 +12,7 @@ import type {
   DeveloperRequestOptions
 } from '@apple/infrastructure/developer/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import type { PlistDict } from '@signet/kernel'
+import { compact, type PlistDict } from '@signet/kernel'
 
 export type DeveloperContext = {
   readonly deps: AppleDeps
@@ -30,32 +30,52 @@ export type DeveloperContext = {
   ) => Promise<PlistDict>
   /** A callback that logs a skipped malformed `what` entry (only its keys, never values). */
   readonly skip: (what: string) => (entry: unknown) => void
+  /** Same requests without caller cancellation, for finishing a server-side write that has already started. */
+  readonly uncancelledRequest: DeveloperContext['request']
+  readonly uncancelledTeamRequest: DeveloperContext['teamRequest']
 }
 
 export const createDeveloperContext = (
   deps: AppleDeps,
   anisette: AnisetteService,
   tokens: AppTokenService,
-  session: AppleSession
+  session: AppleSession,
+  signal?: AbortSignal
 ): DeveloperContext => {
-  const options: DeveloperRequestOptions = {
+  const options: DeveloperRequestOptions = compact({
+    anisette: () => anisetteForSession(anisette, session, signal),
+    auth: async () => ({
+      token: (await tokens.appToken(session, undefined, signal)).token,
+      adsid: session.adsid
+    }),
+    signal
+  })
+  const request: DeveloperContext['request'] = (
+    action,
+    platform,
+    fields = []
+  ) => developerRequest(deps, options, action, platform, fields)
+  const uncancelledOptions: DeveloperRequestOptions = {
     anisette: () => anisetteForSession(anisette, session),
     auth: async () => ({
       token: (await tokens.appToken(session)).token,
       adsid: session.adsid
     })
   }
-  const request: DeveloperContext['request'] = (
+  const uncancelledRequest: DeveloperContext['request'] = (
     action,
     platform,
     fields = []
-  ) => developerRequest(deps, options, action, platform, fields)
+  ) => developerRequest(deps, uncancelledOptions, action, platform, fields)
 
   return {
     deps,
     request,
     teamRequest: (team, action, fields = [], platform = 'ios') =>
       request(action, platform, [['teamId', team.id], ...fields]),
+    uncancelledRequest,
+    uncancelledTeamRequest: (team, action, fields = [], platform = 'ios') =>
+      uncancelledRequest(action, platform, [['teamId', team.id], ...fields]),
     skip: (what) => (entry) =>
       deps.logger.warn(`skipped a malformed ${what} entry`, {
         keys: entry && typeof entry === 'object' ? Object.keys(entry) : []

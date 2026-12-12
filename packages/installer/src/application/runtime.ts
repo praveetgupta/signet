@@ -3,7 +3,7 @@
 import type { InstallerDeps } from '@installer/types.ts'
 import type { AppleSession, DeveloperServices } from '@signet/apple'
 import type { DeviceHandle } from '@signet/device'
-import { ErrorCode, SignetError } from '@signet/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 export type FlowRuntime = {
   readonly deps: InstallerDeps
@@ -24,9 +24,13 @@ export type FlowRuntime = {
  */
 const savedSession = async (
   deps: InstallerDeps,
-  accountId: string
+  accountId: string,
+  signal?: AbortSignal
 ): Promise<AppleSession> => {
-  const resumed = await deps.apple.resume(accountId, { interactive: false })
+  const resumed = await deps.apple.resume(
+    accountId,
+    compact({ interactive: false, signal })
+  )
   if (resumed.kind === 'signed_in') return resumed.session
   throw new SignetError(ErrorCode.SessionExpired, {
     message: 'sign in again',
@@ -34,7 +38,10 @@ const savedSession = async (
   })
 }
 
-export const createFlowRuntime = (deps: InstallerDeps): FlowRuntime => {
+export const createFlowRuntime = (
+  deps: InstallerDeps,
+  options: { readonly signal?: AbortSignal } = {}
+): FlowRuntime => {
   let device: Promise<DeviceHandle> | undefined
   let session: AppleSession | undefined
   let developer: DeveloperServices | undefined
@@ -59,8 +66,11 @@ export const createFlowRuntime = (deps: InstallerDeps): FlowRuntime => {
     device: openDevice,
     resetDevice: closeDevice,
     developer: async (accountId) => {
-      session ??= await savedSession(deps, accountId)
-      developer ??= deps.apple.developer(session)
+      session ??= await savedSession(deps, accountId, options.signal)
+      developer ??= deps.apple.developer(
+        session,
+        compact({ signal: options.signal })
+      )
       return developer
     },
     useSession: (next) => {

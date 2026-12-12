@@ -18,7 +18,8 @@ export const useSideStoreCheck = () => {
     queryKey: queryKeys.sideStoreCheck(udid, account?.id),
     queryFn:
       udid && account
-        ? () => engine.checkSideStore({ udid, accountId: account.id })
+        ? ({ signal }) =>
+            engine.checkSideStore({ udid, accountId: account.id }, signal)
         : skipToken,
     retry: false
   })

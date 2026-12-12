@@ -117,7 +117,11 @@ const init = async (
       'Apple asked for an anisette resync; resyncing and retrying',
       { server: anisette.server }
     )
-    anisette = await resync(anisette, response.status.resyncData)
+    anisette = await resync(
+      anisette,
+      response.status.resyncData,
+      credentials.signal
+    )
     response = await send()
   }
   assertStepOk(deps, response, 'init')

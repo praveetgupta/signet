@@ -36,12 +36,13 @@ export const fetchV1 = async (
   deps: AppleDeps,
   server: AnisetteServer,
   timeoutMs?: number,
-  retry = true
+  retry = true,
+  signal?: AbortSignal
 ): Promise<V1Result> => {
   const response = await fetchApple(
     deps,
     `${server.address}/`,
-    compact({ timeoutMs, retryTransient: retry })
+    compact({ timeoutMs, retryTransient: retry, signal })
   )
   const data = v1Schema.parse(JSON.parse(utf8Decode(response.body)))
   const { 'X-Mme-Client-Info': clientInfo, ...rest } = data

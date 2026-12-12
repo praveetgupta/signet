@@ -43,9 +43,9 @@ export const startRun = <S>(
   build: (runtime: FlowRuntime) => Flow<S>,
   options: CommandOptions<S> = {}
 ): RunHandle<S> => {
-  const runtime = createFlowRuntime(deps)
   const controller = new AbortController()
   linkAbort(controller, options.signal)
+  const runtime = createFlowRuntime(deps, { signal: controller.signal })
   const events = createEventLog<RunEvent>()
   const prompts = createPromptQueue((request) =>
     events.emit({ type: 'prompt', request })

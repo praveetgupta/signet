@@ -121,6 +121,32 @@ describe('remote anisette server list', () => {
     expect(restarted.request).not.toHaveBeenCalled()
   })
 
+  it('keeps cancellation distinct instead of falling back to the saved list', async () => {
+    let started = false
+    const request = vi.fn(({ signal }: { signal?: AbortSignal }) => {
+      started = true
+      return new Promise<never>((_resolve, reject) => {
+        signal?.addEventListener('abort', () => reject(signal.reason), {
+          once: true
+        })
+      })
+    })
+    const deps = resolveAppleDeps({
+      http: { request } as unknown as HttpClient,
+      webSocket: undefined as never,
+      secrets: memorySecrets(),
+      config: { retryAttempts: 1 }
+    })
+    const list = createRemoteServerList(deps)
+    const controller = new AbortController()
+    const pending = list.current(controller.signal)
+    await vi.waitFor(() => expect(started).toBe(true))
+    const reason = new DOMException('cancelled', 'AbortError')
+    controller.abort(reason)
+
+    await expect(pending).rejects.toBe(reason)
+  })
+
   it('is empty when nothing was ever fetched', async () => {
     const remote = setup()
     remote.answer(undefined)

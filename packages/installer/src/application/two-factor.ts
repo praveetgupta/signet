@@ -11,7 +11,7 @@ import type {
   TwoFactorMethod,
   TwoFactorMethods
 } from '@signet/apple'
-import { ErrorCode, SignetError } from '@signet/kernel'
+import { ErrorCode, isAbortError, SignetError } from '@signet/kernel'
 
 const offeredMethods = (methods: TwoFactorMethods): TwoFactorMethod[] => [
   ...(methods.trustedDevice ? [{ type: 'trusted_device' as const }] : []),
@@ -55,7 +55,8 @@ const requestAnother = async (
   try {
     await challenge.requestCode(method)
     return true
-  } catch {
+  } catch (error) {
+    if (isAbortError(error)) throw error
     return false
   }
 }

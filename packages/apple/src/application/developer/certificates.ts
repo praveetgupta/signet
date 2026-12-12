@@ -45,12 +45,19 @@ export const createCertificate = async (
   ])
   const submitted = toSubmittedCertificate(response)
   // The submit answer does not include the certificate itself; fetch it from the list.
-  const listed = (await listCertificates(ctx, team)).find(
-    (certificate) =>
-      (submitted.serialNumber &&
-        certificate.serialNumber === submitted.serialNumber) ||
-      (submitted.id && certificate.id === submitted.id)
+  // The submit has started, so cancellation must not strand Apple's certificate without its private key:
+  // finish the short follow-up read even when the caller has already stopped waiting.
+  const listed = toCertificates(
+    await ctx.uncancelledTeamRequest(team, 'listAllDevelopmentCerts'),
+    ctx.skip('certificate')
   )
+    .filter(isIosCertificate)
+    .find(
+      (certificate) =>
+        (submitted.serialNumber &&
+          certificate.serialNumber === submitted.serialNumber) ||
+        (submitted.id && certificate.id === submitted.id)
+    )
   if (!listed?.content) {
     throw new SignetError(ErrorCode.AppleProtocolError, {
       message: 'new certificate not found in the list'

@@ -7,19 +7,24 @@ import { PLIST_CONTENT_TYPE } from '@apple/infrastructure/apple-headers.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
 import { parseApplePlist } from '@apple/infrastructure/plist-diagnostics.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { ErrorCode, isPlistDict, SignetError } from '@signet/kernel'
+import { compact, ErrorCode, isPlistDict, SignetError } from '@signet/kernel'
 
 export type UrlBag = Readonly<Record<string, string>>
 
 const bags = new WeakMap<AppleDeps, Promise<UrlBag>>()
+const resolvedBags = new WeakMap<AppleDeps, UrlBag>()
 
-const fetchBag = async (deps: AppleDeps): Promise<UrlBag> => {
+const fetchBag = async (
+  deps: AppleDeps,
+  signal?: AbortSignal
+): Promise<UrlBag> => {
   const response = await fetchApple(deps, deps.config.endpoints.gsaLookup, {
     headers: {
       'User-Agent': deps.config.defaultIdentity.userAgent,
       'X-Mme-Client-Info': deps.config.urlBagClientInfo,
       Accept: PLIST_CONTENT_TYPE
-    }
+    },
+    ...compact({ signal })
   })
   const value = parseApplePlist(response.body, 'URL bag')
   const urls =
@@ -35,9 +40,14 @@ const fetchBag = async (deps: AppleDeps): Promise<UrlBag> => {
 }
 
 export const urlBag = (deps: AppleDeps): Promise<UrlBag> => {
+  const resolved = resolvedBags.get(deps)
+  if (resolved) return Promise.resolve(resolved)
   let bag = bags.get(deps)
   if (!bag) {
-    bag = fetchBag(deps)
+    bag = fetchBag(deps).then((urls) => {
+      resolvedBags.set(deps, urls)
+      return urls
+    })
     bags.set(deps, bag)
     bag.catch(() => bags.delete(deps))
   }
@@ -48,13 +58,22 @@ export const urlBag = (deps: AppleDeps): Promise<UrlBag> => {
 export const bagUrl = async (
   deps: AppleDeps,
   key: string,
-  fallback?: string
+  fallback?: string,
+  signal?: AbortSignal
 ): Promise<string> => {
   try {
-    const url = (await urlBag(deps))[key]
+    // A cancelled lookup cannot share the global in-flight cache: cancelling it would also cancel every other
+    // caller. A resolved bag is only data, though, and the first caller-scoped answer joins that cache.
+    let urls = resolvedBags.get(deps)
+    if (!urls && signal) {
+      urls = await fetchBag(deps, signal)
+      resolvedBags.set(deps, urls)
+    }
+    urls ??= await urlBag(deps)
+    const url = urls[key]
     if (url) return url
   } catch (error) {
-    if (!fallback) throw error
+    if (!fallback || signal?.aborted) throw error
     deps.logger.warn('URL bag unavailable; using the built-in endpoint', {
       key,
       cause: error

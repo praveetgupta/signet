@@ -583,6 +583,31 @@ describe('installApps', () => {
     expect(h.devices.calls.installs).toEqual([])
   })
 
+  it('cancels an in-flight Apple session resume as a cancelled run', async () => {
+    const h = createHarness()
+    let waiting = false
+    h.apple.apple.resume = (_id, options) =>
+      new Promise<never>((_resolve, reject) => {
+        if (options?.signal?.aborted) {
+          reject(options.signal.reason)
+          return
+        }
+        waiting = true
+        options?.signal?.addEventListener(
+          'abort',
+          () => reject(options.signal?.reason),
+          { once: true }
+        )
+      })
+    const run = h.engine.installApps(install([file('one.ipa')]), {
+      onPrompt: scripted()
+    })
+    await vi.waitFor(() => expect(waiting).toBe(true))
+    run.cancel()
+
+    await expect(run.result).resolves.toMatchObject({ status: 'cancelled' })
+  })
+
   it('refuses an empty list', () => {
     const h = createHarness()
     expect(() => h.engine.installApps(install([]))).toThrow()

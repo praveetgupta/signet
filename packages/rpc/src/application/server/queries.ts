@@ -34,12 +34,13 @@ const queryHandlers = (
   removeAnisetteServer: ([address]) => engine.removeAnisetteServer(address),
   testAnisetteServer: ([address]) => engine.testAnisetteServer(address),
   updateAnisetteServerList: () => engine.updateAnisetteServerList(),
-  revokeCertificate: ([query, serialNumber]) =>
-    engine.revokeCertificate(compact(query), serialNumber),
-  deleteAppId: ([query, appIdId]) =>
-    engine.deleteAppId(compact(query), appIdId),
-  appGroups: ([query]) => engine.appGroups(compact(query)),
-  registeredDevices: ([query]) => engine.registeredDevices(compact(query)),
+  revokeCertificate: ([query, serialNumber], signal) =>
+    engine.revokeCertificate(compact(query), serialNumber, signal),
+  deleteAppId: ([query, appIdId], signal) =>
+    engine.deleteAppId(compact(query), appIdId, signal),
+  appGroups: ([query], signal) => engine.appGroups(compact(query), signal),
+  registeredDevices: ([query], signal) =>
+    engine.registeredDevices(compact(query), signal),
   deviceProfiles: ([udid]) => engine.deviceProfiles(udid),
   removeDeviceProfiles: ([udid, uuids]) =>
     engine.removeDeviceProfiles(udid, uuids),
@@ -48,19 +49,20 @@ const queryHandlers = (
   removeAppPairing: ([query]) => engine.removeAppPairing(query),
   newRemotePairing: ([query]) => engine.newRemotePairing(query),
   devicePairingFile: ([udid]) => engine.devicePairingFile(udid),
-  exportCertificate: ([query, password]) =>
-    engine.exportCertificate(compact(query), password),
-  importCertificate: ([query, p12, password]) =>
-    engine.importCertificate(compact(query), p12, password),
+  exportCertificate: ([query, password], signal) =>
+    engine.exportCertificate(compact(query), password, signal),
+  importCertificate: ([query, p12, password], signal) =>
+    engine.importCertificate(compact(query), p12, password, signal),
   signOut: ([accountId]) => engine.signOut(accountId),
-  listTeams: ([accountId]) => engine.listTeams(accountId),
+  listTeams: ([accountId], signal) => engine.listTeams(accountId, signal),
   catalogApps: (_args, signal) => engine.catalogApps(signal),
   catalogReleases: ([appId, channel], signal) =>
     engine.catalogReleases(appId, channel, signal),
   recommendedChannel: ([appId, iosVersion], signal) =>
     engine.recommendedChannel(appId, iosVersion, signal),
-  appIdQuota: ([query]) => engine.appIdQuota(compact(query)),
-  listCertificates: ([query]) => engine.listCertificates(compact(query)),
+  appIdQuota: ([query], signal) => engine.appIdQuota(compact(query), signal),
+  listCertificates: ([query], signal) =>
+    engine.listCertificates(compact(query), signal),
   planInstall: async ([input], signal, context) =>
     engine.planInstall(
       await toPlanInstallInput(input, { resolveIpa, engine }, signal),
@@ -76,8 +78,9 @@ const queryHandlers = (
   refreshSources: ([id], signal) => engine.refreshSources(id, signal),
   installedApps: ([query]) => engine.installedApps(query),
   removeApp: ([input]) => engine.removeApp(input),
-  refreshPlan: ([query]) => engine.refreshPlan(compact(query)),
-  checkSideStore: ([query]) => engine.checkSideStore(compact(query))
+  refreshPlan: ([query], signal) => engine.refreshPlan(compact(query), signal),
+  checkSideStore: ([query], signal) =>
+    engine.checkSideStore(compact(query), signal)
 })
 
 export const createQueryRunner = (

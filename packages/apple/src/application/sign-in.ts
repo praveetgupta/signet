@@ -56,7 +56,7 @@ export const createSignInService = (
   ): Promise<TwoFactorChallenge> =>
     createTwoFactorChallenge(
       deps,
-      () => anisette.get(),
+      () => anisette.get(compact({ signal: input.signal })),
       session,
       secondFactor.kind,
       // After the code is accepted, signing in again completes without a second factor.
@@ -68,10 +68,11 @@ export const createSignInService = (
           })
         }),
       // A code that is already on its way, or that nobody can type in, must not be sent (again).
-      {
+      compact({
         codeAlreadySent:
-          secondFactor.codeAlreadySent || input.sendCode === false
-      }
+          secondFactor.codeAlreadySent || input.sendCode === false,
+        signal: input.signal
+      })
     )
 
   const signIn = async (input: SignInInput): Promise<SignInResult> => {

@@ -104,9 +104,10 @@ export const createDeveloperServices = (
   deps: AppleDeps,
   anisette: AnisetteService,
   tokens: AppTokenService,
-  session: AppleSession
+  session: AppleSession,
+  signal?: AbortSignal
 ): DeveloperServices => {
-  const ctx = createDeveloperContext(deps, anisette, tokens, session)
+  const ctx = createDeveloperContext(deps, anisette, tokens, session, signal)
 
   return {
     teams: () => listTeams(ctx),

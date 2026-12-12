@@ -10,6 +10,6 @@ export const useAppGroups = (query: TeamQuery | undefined) => {
 
   return useQuery({
     queryKey: queryKeys.appGroups(query),
-    queryFn: query ? () => engine.appGroups(query) : skipToken
+    queryFn: query ? ({ signal }) => engine.appGroups(query, signal) : skipToken
   })
 }

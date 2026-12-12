@@ -78,7 +78,11 @@ export type AnisetteService = {
    * Resyncs this machine with the same server after GSA answered hsc 434, returning corrected headers.
    * `resyncData` is the base64 `X-Apple-I-MD-DATA` from that answer.
    */
-  resync(data: AnisetteData, resyncData: string): Promise<AnisetteData>
+  resync(
+    data: AnisetteData,
+    resyncData: string,
+    signal?: AbortSignal
+  ): Promise<AnisetteData>
   /** Forgets provisioning state (all servers when omitted). Missing state is not an error. */
   reset(server?: AnisetteServer): Promise<void>
   /** The servers, the choice, the last one that worked and SideStore's list's age, for Settings. */
@@ -111,6 +115,7 @@ export type ResumeOptions = {
    * Default: true.
    */
   readonly interactive?: boolean
+  readonly signal?: AbortSignal
 }
 
 export type AppleAccounts = {
@@ -118,14 +123,21 @@ export type AppleAccounts = {
   readonly accounts: AccountStore
   preflight(): Promise<PreflightReport>
   signIn(input: SignInInput): Promise<SignInResult>
-  appToken(session: AppleSession, app?: string): Promise<AppToken>
+  appToken(
+    session: AppleSession,
+    app?: string,
+    signal?: AbortSignal
+  ): Promise<AppToken>
   /**
    * Re-opens a saved account: reuses its session while Apple accepts it, otherwise signs in again with the
    * saved password (usually without 2FA, since this machine is already known), otherwise asks for the password.
    */
   resume(id: string, options?: ResumeOptions): Promise<ResumeResult>
   /** Developer services (teams, certificates, App IDs, profiles) for a signed-in session. */
-  developer(session: AppleSession): DeveloperServices
+  developer(
+    session: AppleSession,
+    options?: { readonly signal?: AbortSignal }
+  ): DeveloperServices
   /** Records that Apple blocked this account's profiles on a device, so the UI can offer another account. */
   markBanned(id: string, udid: string): Promise<void>
 }
@@ -144,7 +156,8 @@ export type ResumeServices = {
 
 export type Resync = (
   data: AnisetteData,
-  resyncData: string
+  resyncData: string,
+  signal?: AbortSignal
 ) => Promise<AnisetteData>
 
 export type Credentials = {
@@ -209,4 +222,5 @@ export type BodyFormat = 'plist' | 'json'
 export type TwoFactorContext = {
   readonly deps: AppleDeps
   readonly headers: (format: BodyFormat) => Promise<Record<string, string>>
+  readonly signal?: AbortSignal
 }

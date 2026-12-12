@@ -55,6 +55,8 @@ When a saved session is not accepted, the main process logs why at info level un
 
 ## Developer services
 
+Cancellation is scoped to the sign-in, install, refresh or Developer Portal query that started the work. Sign-in, two-factor, token, anisette and developer-service reads stop in flight and are reported as cancellation, not as the network being offline. A developer-service write that has not started yet is not started after cancellation; one already in flight is allowed to finish within its ordinary timeout because closing the socket cannot undo a write Apple may already have applied. Certificate creation finishes its short follow-up read for the same reason, so Apple's certificate is not stranded without the private key Signet just generated.
+
 After sign-in, Signet uses the same developer API Xcode uses, through `apple.developer(session)`:
 
 | Task | What Signet does |

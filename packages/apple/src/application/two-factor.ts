@@ -38,6 +38,7 @@ import {
   compact,
   createDict,
   ErrorCode,
+  isAbortError,
   isPlistDict,
   parsePlist,
   SignetError,
@@ -97,7 +98,8 @@ const fetchMethods = async (
     ctx.deps.config.endpoints.authStatus,
     {
       headers: await ctx.headers('json'),
-      acceptStatus: successOr(HTTP_FORBIDDEN)
+      acceptStatus: successOr(HTTP_FORBIDDEN),
+      ...compact({ signal: ctx.signal })
     }
   )
   if (response.status !== HTTP_FORBIDDEN)
@@ -124,11 +126,13 @@ const requestDeviceCode = async (ctx: TwoFactorContext): Promise<void> => {
     await bagUrl(
       ctx.deps,
       'trustedDeviceSecondaryAuth',
-      endpoints.trustedDevice
+      endpoints.trustedDevice,
+      ctx.signal
     ),
     {
       headers: await ctx.headers('plist'),
-      acceptStatus: successOr(HTTP_CONFLICT)
+      acceptStatus: successOr(HTTP_CONFLICT),
+      ...compact({ signal: ctx.signal })
     }
   )
   ctx.deps.logger.info('asked Apple to send a code to trusted devices', {
@@ -153,7 +157,8 @@ const requestSmsCode = async (
         HTTP_CONFLICT,
         HTTP_PRECONDITION_FAILED,
         HTTP_LOCKED
-      )
+      ),
+      ...compact({ signal: ctx.signal })
     }
   )
   ctx.deps.logger.info('asked Apple to text a code', {
@@ -187,11 +192,12 @@ const submitDeviceCode = async (
   const { endpoints } = ctx.deps.config
   const response = await fetchApple(
     ctx.deps,
-    await bagUrl(ctx.deps, 'validateCode', endpoints.validateCode),
+    await bagUrl(ctx.deps, 'validateCode', endpoints.validateCode, ctx.signal),
     {
       headers: { ...(await ctx.headers('plist')), 'security-code': code },
       acceptStatus: () => true,
-      retryTransient: false
+      retryTransient: false,
+      ...compact({ signal: ctx.signal })
     }
   )
   const value = parsePlist(response.body)
@@ -242,7 +248,8 @@ const submitPhoneCode = async (
     headers: await ctx.headers('json'),
     body: JSON.stringify(body),
     acceptStatus: () => true,
-    retryTransient: false
+    retryTransient: false,
+    ...compact({ signal: ctx.signal })
   })
   if (response.status < HTTP_BAD_REQUEST) return
   const serviceCode = serviceErrorCode(response.body)
@@ -260,12 +267,16 @@ export const createTwoFactorChallenge = async (
   session: AppleSession,
   requested: SecondFactorKind,
   finish: () => Promise<AppleSession>,
-  options: { readonly codeAlreadySent?: boolean } = {}
+  options: {
+    readonly codeAlreadySent?: boolean
+    readonly signal?: AbortSignal
+  } = {}
 ): Promise<TwoFactorChallenge> => {
-  const ctx: TwoFactorContext = {
+  const ctx: TwoFactorContext = compact({
     deps,
-    headers: twoFactorHeaders(deps, freshAnisette, session)
-  }
+    headers: twoFactorHeaders(deps, freshAnisette, session),
+    ...compact({ signal: options.signal })
+  })
   let cachedMethods: TwoFactorMethods | undefined
 
   const methods = async (): Promise<TwoFactorMethods> => {
@@ -302,11 +313,12 @@ export const createTwoFactorChallenge = async (
   // Ask Apple to push a code to trusted devices right away, unless it already did (hsc 409): a second push
   // would invalidate the code the user is looking at.
   if (requested === 'trusted_device' && !options.codeAlreadySent) {
-    await requestDeviceCode(ctx).catch((error: unknown) =>
+    await requestDeviceCode(ctx).catch((error: unknown) => {
+      if (isAbortError(error)) throw error
       deps.logger.warn('could not trigger the trusted-device prompt', {
         cause: error
       })
-    )
+    })
   }
   return challenge
 }

@@ -36,7 +36,8 @@ const sameAddress = (a: string, b: string): boolean =>
 /** Added by the user (newest first), then SideStore's list in its order, then the built-in servers it lacks. */
 export const serverEntries = async (
   catalog: ServerCatalog,
-  settings: AnisetteSettings
+  settings: AnisetteSettings,
+  signal?: AbortSignal
 ): Promise<AnisetteServerEntry[]> => {
   const tag =
     (source: AnisetteServerEntry['source']) =>
@@ -44,7 +45,7 @@ export const serverEntries = async (
   const all = [
     ...(catalog.configured ? [catalog.configured] : []).map(tag('custom')),
     ...settings.custom.map(tag('custom')),
-    ...(await catalog.remoteList.current()).map(tag('list')),
+    ...(await catalog.remoteList.current(signal)).map(tag('list')),
     ...catalog.deps.config.fallbackAnisetteServers.map(tag('backup'))
   ]
 

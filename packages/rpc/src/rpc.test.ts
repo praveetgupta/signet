@@ -73,6 +73,13 @@ const rawPeer = (end: ReturnType<typeof createMemoryTransportPair>[number]) => {
   return { received, send: end.send, settle }
 }
 
+const neverUntilAborted =
+  (onStart: () => void, onAbort: () => void) => (signal?: AbortSignal) =>
+    new Promise<never>(() => {
+      onStart()
+      signal?.addEventListener('abort', onAbort, { once: true })
+    })
+
 describe('queries', () => {
   it("answers queries with the Engine's values, Dates included", async () => {
     const { client } = setup()
@@ -187,17 +194,14 @@ describe('queries', () => {
     const { client, engine } = setup()
     let started = 0
     let aborted = 0
-    const waitForAbort = (signal?: AbortSignal) =>
-      new Promise<never>(() => {
+    const waitForAbort = neverUntilAborted(
+      () => {
         started++
-        signal?.addEventListener(
-          'abort',
-          () => {
-            aborted++
-          },
-          { once: true }
-        )
-      })
+      },
+      () => {
+        aborted++
+      }
+    )
     engine.catalogApps = (signal) => waitForAbort(signal)
     engine.catalogReleases = (_appId, _channel, signal) => waitForAbort(signal)
     engine.recommendedChannel = (_appId, _iosVersion, signal) =>
@@ -224,6 +228,48 @@ describe('queries', () => {
     for (const query of pending)
       await expect(query).rejects.toMatchObject({ name: 'AbortError' })
     await vi.waitFor(() => expect(aborted).toBe(8))
+  })
+
+  it('cancels Apple-backed queries on the Engine side when the caller aborts', async () => {
+    const { client, engine } = setup()
+    let started = 0
+    let aborted = 0
+    const waitForAbort = neverUntilAborted(
+      () => {
+        started++
+      },
+      () => {
+        aborted++
+      }
+    )
+    engine.listTeams = (_accountId, signal) => waitForAbort(signal)
+    engine.appIdQuota = (_query, signal) => waitForAbort(signal)
+    engine.listCertificates = (_query, signal) => waitForAbort(signal)
+    engine.registeredDevices = (_query, signal) => waitForAbort(signal)
+    engine.refreshPlan = (_query, signal) => waitForAbort(signal)
+    engine.checkSideStore = (_query, signal) => waitForAbort(signal)
+    const controller = new AbortController()
+    const teamQuery = { accountId: 'account', teamId: 'TEAM' }
+    const pending = [
+      client.listTeams('account', controller.signal),
+      client.appIdQuota(teamQuery, controller.signal),
+      client.listCertificates(teamQuery, controller.signal),
+      client.registeredDevices(teamQuery, controller.signal),
+      client.refreshPlan(
+        { udid: 'udid', accountId: 'account', bundleIds: ['com.example.app'] },
+        controller.signal
+      ),
+      client.checkSideStore(
+        { udid: 'udid', accountId: 'account' },
+        controller.signal
+      )
+    ]
+    await vi.waitFor(() => expect(started).toBe(6))
+    controller.abort()
+
+    for (const query of pending)
+      await expect(query).rejects.toMatchObject({ name: 'AbortError' })
+    await vi.waitFor(() => expect(aborted).toBe(6))
   })
 
   it('reports download progress inside a plan query to its caller only', async () => {

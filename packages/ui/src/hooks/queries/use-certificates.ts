@@ -10,6 +10,8 @@ export const useCertificates = (query: TeamQuery | undefined) => {
 
   return useQuery({
     queryKey: queryKeys.certificates(query),
-    queryFn: query ? () => engine.listCertificates(query) : skipToken
+    queryFn: query
+      ? ({ signal }) => engine.listCertificates(query, signal)
+      : skipToken
   })
 }

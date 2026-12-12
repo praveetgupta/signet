@@ -29,7 +29,7 @@ import {
   getHeadersV3
 } from '@apple/infrastructure/anisette/v3.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { ErrorCode, SignetError } from '@signet/kernel'
+import { ErrorCode, isAbortError, SignetError } from '@signet/kernel'
 
 export const createAnisetteService = (
   deps: AppleDeps,
@@ -45,26 +45,27 @@ export const createAnisetteService = (
     ...(options.custom ? { configured: options.custom } : {})
   }
 
-  const servers = async (): Promise<AnisetteServer[]> =>
-    (await serverEntries(catalog, await settings.load())).map(
+  const servers = async (signal?: AbortSignal): Promise<AnisetteServer[]> =>
+    (await serverEntries(catalog, await settings.load(), signal)).map(
       ({ name, address, protocol }) =>
         protocol ? { name, address, protocol } : { name, address }
     )
 
   /** The servers to try, in order: the chosen one alone, or Automatic's order. */
   const candidates = async (
-    preferred: AnisetteServer | undefined
+    preferred: AnisetteServer | undefined,
+    signal?: AbortSignal
   ): Promise<AnisetteServer[]> => {
     const { choice, custom } = await settings.load()
     const chosen = choice.mode === 'chosen' ? choice.server : undefined
     if (chosen) {
-      const listed = (await servers()).find(
+      const listed = (await servers(signal)).find(
         (server) => dedupe([server, chosen]).length === 1
       )
 
       return [listed ?? chosen]
     }
-    const all = await servers()
+    const all = await servers(signal)
     const lastGood = await states.lastGood()
 
     return dedupe([
@@ -103,11 +104,11 @@ export const createAnisetteService = (
     signal?: AbortSignal
   ): Promise<AnisetteData> =>
     server.protocol === 'v1'
-      ? fromV1(deps, server)
+      ? fromV1(deps, server, signal)
       : fromV3(deps, states, server, signal)
 
   const get: AnisetteService['get'] = async (getOptions = {}) => {
-    const ordered = await candidates(getOptions.preferred)
+    const ordered = await candidates(getOptions.preferred, getOptions.signal)
     const lastGood = await states.lastGood()
     const failures: { server: string; error: string }[] = []
     for (const server of ordered) {
@@ -119,6 +120,7 @@ export const createAnisetteService = (
         logger.debug('anisette ready', { server: server.name })
         return data
       } catch (error) {
+        if (getOptions.signal?.aborted && isAbortError(error)) throw error
         const message = errorMessage(error)
         failures.push({ server: server.name, error: message })
         logger.warn('anisette server failed; trying the next one', {
@@ -127,6 +129,7 @@ export const createAnisetteService = (
         })
       }
     }
+    getOptions.signal?.throwIfAborted()
     const { choice } = await settings.load()
     throw new SignetError(ErrorCode.AnisetteUnavailable, {
       message: `no anisette server worked (${failures.length} tried)`,
@@ -139,9 +142,10 @@ export const createAnisetteService = (
 
   const resync = async (
     data: AnisetteData,
-    resyncData: string
+    resyncData: string,
+    signal?: AbortSignal
   ): Promise<AnisetteData> => {
-    const server = (await servers()).find(
+    const server = (await servers(signal)).find(
       (candidate) => candidate.address === data.serverAddress
     ) ?? {
       name: data.server,
@@ -162,7 +166,8 @@ export const createAnisetteService = (
       server,
       state.identifier,
       state.adiPb,
-      resyncData
+      resyncData,
+      signal
     )
     if (result.kind !== 'headers') {
       throw new SignetError(ErrorCode.AnisetteNotProvisioned, {

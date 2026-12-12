@@ -109,24 +109,35 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   forgetCodePaired: (udid) => deps.devices.forgetCodePaired(udid),
   listAccounts: () => deps.apple.accounts.list(),
   canSaveAccounts: async () => (await deps.secrets.isPersistent?.()) ?? true,
-  listTeams: async (accountId) =>
-    (await createFlowRuntime(deps).developer(accountId)).teams(),
+  listTeams: async (accountId, signal) =>
+    (
+      await createFlowRuntime(deps, compact({ signal })).developer(accountId)
+    ).teams(),
   catalogApps: async (signal) =>
     withSupplementaryArtwork((await deps.catalog.manifest(signal)).apps),
   recommendedChannel: (appId, iosVersion, signal) =>
     deps.catalog.recommendedChannel(appId, iosVersion, signal),
-  appIdQuota: (query) =>
-    withTeam(deps, query, async (developer, team) => ({
-      team,
-      ...(await developer.appIds(team))
-    })),
-  listCertificates: (query) =>
-    withTeam(deps, query, async (developer, team) =>
-      compact({
+  appIdQuota: (query, signal) =>
+    withTeam(
+      deps,
+      query,
+      async (developer, team) => ({
         team,
-        certificates: await developer.certificates(team),
-        storedSerial: await storedSerial(deps, query.accountId, team.id)
-      })
+        ...(await developer.appIds(team))
+      }),
+      signal
+    ),
+  listCertificates: (query, signal) =>
+    withTeam(
+      deps,
+      query,
+      async (developer, team) =>
+        compact({
+          team,
+          certificates: await developer.certificates(team),
+          storedSerial: await storedSerial(deps, query.accountId, team.id)
+        }),
+      signal
     ),
   planInstall: (input, options) => planInstall(deps, input, options),
   listSources: (signal) => deps.catalog.sources.list(signal),
@@ -140,8 +151,8 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   refreshSources: (id, signal) => deps.catalog.sources.refresh(id, signal),
   installedApps: ({ udid, teamIds }) => listInstalledApps(deps, udid, teamIds),
   removeApp: ({ udid, bundleId }) => removeInstalledApp(deps, udid, bundleId),
-  refreshPlan: (query) => planRefresh(deps, query),
-  checkSideStore: (query) => checkSideStore(deps, query),
+  refreshPlan: (query, signal) => planRefresh(deps, query, signal),
+  checkSideStore: (query, signal) => checkSideStore(deps, query, signal),
   catalogReleases: (appId, channel, signal) =>
     catalogReleases(deps, appId, channel, signal),
   deviceApps: (udid) => deviceApps(deps, udid),
@@ -154,11 +165,12 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   removeAnisetteServer: (address) => deps.apple.anisette.removeServer(address),
   testAnisetteServer: (address) => deps.apple.anisette.test(address),
   updateAnisetteServerList: () => deps.apple.anisette.updateList(),
-  revokeCertificate: (query, serialNumber) =>
-    revokeCertificate(deps, query, serialNumber),
-  deleteAppId: (query, appIdId) => deleteAppId(deps, query, appIdId),
-  appGroups: (query) => teamAppGroups(deps, query),
-  registeredDevices: (query) => registeredDevices(deps, query),
+  revokeCertificate: (query, serialNumber, signal) =>
+    revokeCertificate(deps, query, serialNumber, signal),
+  deleteAppId: (query, appIdId, signal) =>
+    deleteAppId(deps, query, appIdId, signal),
+  appGroups: (query, signal) => teamAppGroups(deps, query, signal),
+  registeredDevices: (query, signal) => registeredDevices(deps, query, signal),
   deviceProfiles: (udid) => deviceProfiles(deps, udid),
   removeDeviceProfiles: (udid, uuids) =>
     removeDeviceProfiles(deps, udid, uuids),
@@ -167,8 +179,8 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   removeAppPairing: (query) => removeAppPairing(deps, query),
   newRemotePairing: (query) => newRemotePairing(deps, query),
   devicePairingFile: (udid) => devicePairingFile(deps, udid),
-  exportCertificate: (query, password) =>
-    exportCertificate(deps, query, password),
-  importCertificate: (query, p12, password) =>
-    importCertificate(deps, query, p12, password)
+  exportCertificate: (query, password, signal) =>
+    exportCertificate(deps, query, password, signal),
+  importCertificate: (query, p12, password, signal) =>
+    importCertificate(deps, query, p12, password, signal)
 })

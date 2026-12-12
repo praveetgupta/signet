@@ -198,15 +198,18 @@ export type EngineQueries = {
   listAccounts(): Promise<SavedAccount[]>
   /** False when saved Apple IDs last only until the app quits: no OS keychain, or access to it was denied. */
   canSaveAccounts(): Promise<boolean>
-  listTeams(accountId: string): Promise<Team[]>
+  listTeams(accountId: string, signal?: AbortSignal): Promise<Team[]>
   catalogApps(signal?: AbortSignal): Promise<readonly CatalogApp[]>
   recommendedChannel(
     appId: string,
     iosVersion?: string,
     signal?: AbortSignal
   ): Promise<Channel>
-  appIdQuota(query: TeamQuery): Promise<AppIdUsage>
-  listCertificates(query: TeamQuery): Promise<TeamCertificates>
+  appIdQuota(query: TeamQuery, signal?: AbortSignal): Promise<AppIdUsage>
+  listCertificates(
+    query: TeamQuery,
+    signal?: AbortSignal
+  ): Promise<TeamCertificates>
   /** Read-only preview of installing one app (identity, App ID budget, free-app slots, certificate). */
   planInstall(
     input: PlanInstallInput,
@@ -237,12 +240,18 @@ export type EngineQueries = {
   /** Deletes the app from the device and forgets it, with its kept IPA. */
   removeApp(input: RemoveAppInput): Promise<void>
   /** For each app to refresh: a new profile only (its certificate is still valid), or signed and installed again. */
-  refreshPlan(query: RefreshPlanQuery): Promise<RefreshDecision[]>
+  refreshPlan(
+    query: RefreshPlanQuery,
+    signal?: AbortSignal
+  ): Promise<RefreshDecision[]>
   /**
    * Repair SideStore's check: the device's state and SideStore's (version, expiry, the certificates that signed it
    * and that it holds, its pairing file). Asks Apple for the team's certificates.
    */
-  checkSideStore(query: CheckSideStoreQuery): Promise<SideStoreCheck>
+  checkSideStore(
+    query: CheckSideStoreQuery,
+    signal?: AbortSignal
+  ): Promise<SideStoreCheck>
   /** A catalog app's latest release on each of its channels, or one channel: version, link, checksum, size and date. */
   catalogReleases(
     appId: string,
@@ -256,11 +265,22 @@ export type EngineQueries = {
   /** The setup guide's check of this computer: the device service, Apple, the clock and anisette. */
   systemCheck(): Promise<SystemCheck>
   /** Revokes one of the team's certificates: every app it signed stops opening until it's signed again. */
-  revokeCertificate(query: TeamQuery, serialNumber: string): Promise<void>
+  revokeCertificate(
+    query: TeamQuery,
+    serialNumber: string,
+    signal?: AbortSignal
+  ): Promise<void>
   /** Deletes one of the team's App IDs (by Apple's id); on a free team it still counts until it expires. */
-  deleteAppId(query: TeamQuery, appIdId: string): Promise<void>
-  appGroups(query: TeamQuery): Promise<TeamAppGroups>
-  registeredDevices(query: TeamQuery): Promise<TeamDevices>
+  deleteAppId(
+    query: TeamQuery,
+    appIdId: string,
+    signal?: AbortSignal
+  ): Promise<void>
+  appGroups(query: TeamQuery, signal?: AbortSignal): Promise<TeamAppGroups>
+  registeredDevices(
+    query: TeamQuery,
+    signal?: AbortSignal
+  ): Promise<TeamDevices>
   /** The provisioning profiles on the device, each with whether an installed app uses it. */
   deviceProfiles(udid: string): Promise<DeviceProfileInfo[]>
   removeDeviceProfiles(udid: string, uuids: readonly string[]): Promise<void>
@@ -272,7 +292,11 @@ export type EngineQueries = {
   /** A new remote pairing (may ask to Trust again), placed in every app that reads one; the old one stops working. */
   newRemotePairing(query: PairingQuery): Promise<void>
   /** This computer's certificate for the team, with its private key, as a .p12 under `password`. */
-  exportCertificate(query: TeamQuery, password: string): Promise<Uint8Array>
+  exportCertificate(
+    query: TeamQuery,
+    password: string,
+    signal?: AbortSignal
+  ): Promise<Uint8Array>
   /**
    * Keeps a .p12's certificate and key as this computer's for the team (no new certificate, no slot used), once
    * Apple lists that certificate for the team and the key is its own.
@@ -280,7 +304,8 @@ export type EngineQueries = {
   importCertificate(
     query: TeamQuery,
     p12: Uint8Array,
-    password: string
+    password: string,
+    signal?: AbortSignal
   ): Promise<{ readonly serialNumber: string }>
   /** This computer's pairing file for the device (an XML plist), for saving: another tool asks for it. */
   devicePairingFile(udid: string): Promise<string>

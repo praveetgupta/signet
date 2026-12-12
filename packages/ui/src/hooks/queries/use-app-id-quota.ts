@@ -10,6 +10,8 @@ export const useAppIdQuota = (query: TeamQuery | undefined) => {
 
   return useQuery({
     queryKey: queryKeys.appIdQuota(query),
-    queryFn: query ? () => engine.appIdQuota(query) : skipToken
+    queryFn: query
+      ? ({ signal }) => engine.appIdQuota(query, signal)
+      : skipToken
   })
 }

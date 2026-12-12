@@ -164,6 +164,8 @@ export const fetchApple = async (
       })
     )
   } catch (error) {
+    // Caller cancellation is not a network failure; keep its original abort reason so the run becomes cancelled.
+    if (options.signal?.aborted) throw options.signal.reason ?? error
     throw toFetchError(url, error)
   }
 }

@@ -10,6 +10,8 @@ export const useRegisteredDevices = (query: TeamQuery | undefined) => {
 
   return useQuery({
     queryKey: queryKeys.registeredDevices(query),
-    queryFn: query ? () => engine.registeredDevices(query) : skipToken
+    queryFn: query
+      ? ({ signal }) => engine.registeredDevices(query, signal)
+      : skipToken
   })
 }

@@ -255,13 +255,17 @@ export const createEngineClient = (
       query({ method: 'testAnisetteServer', args: [address] }),
     updateAnisetteServerList: () =>
       query({ method: 'updateAnisetteServerList', args: [] }),
-    revokeCertificate: (teamQuery, serialNumber) =>
-      query({ method: 'revokeCertificate', args: [teamQuery, serialNumber] }),
-    deleteAppId: (teamQuery, appIdId) =>
-      query({ method: 'deleteAppId', args: [teamQuery, appIdId] }),
-    appGroups: (teamQuery) => query({ method: 'appGroups', args: [teamQuery] }),
-    registeredDevices: (teamQuery) =>
-      query({ method: 'registeredDevices', args: [teamQuery] }),
+    revokeCertificate: (teamQuery, serialNumber, signal) =>
+      query(
+        { method: 'revokeCertificate', args: [teamQuery, serialNumber] },
+        signal
+      ),
+    deleteAppId: (teamQuery, appIdId, signal) =>
+      query({ method: 'deleteAppId', args: [teamQuery, appIdId] }, signal),
+    appGroups: (teamQuery, signal) =>
+      query({ method: 'appGroups', args: [teamQuery] }, signal),
+    registeredDevices: (teamQuery, signal) =>
+      query({ method: 'registeredDevices', args: [teamQuery] }, signal),
     deviceProfiles: (udid) => query({ method: 'deviceProfiles', args: [udid] }),
     removeDeviceProfiles: (udid, uuids) =>
       query({ method: 'removeDeviceProfiles', args: [udid, [...uuids]] }),
@@ -287,28 +291,35 @@ export const createEngineClient = (
       }),
     devicePairingFile: (udid) =>
       query({ method: 'devicePairingFile', args: [udid] }),
-    exportCertificate: (team, password) =>
-      query({ method: 'exportCertificate', args: [team, password] }),
-    importCertificate: (team, p12, password) =>
-      query({
-        method: 'importCertificate',
-        args: [team, new Uint8Array(p12), password]
-      }),
+    exportCertificate: (team, password, signal) =>
+      query({ method: 'exportCertificate', args: [team, password] }, signal),
+    importCertificate: (team, p12, password, signal) =>
+      query(
+        {
+          method: 'importCertificate',
+          args: [team, new Uint8Array(p12), password]
+        },
+        signal
+      ),
     installedApps: (installedQuery) =>
       query({
         method: 'installedApps',
         args: [{ ...installedQuery, teamIds: [...installedQuery.teamIds] }]
       }),
     removeApp: (input) => query({ method: 'removeApp', args: [input] }),
-    refreshPlan: (planQuery) =>
-      query({
-        method: 'refreshPlan',
-        args: [{ ...planQuery, bundleIds: [...planQuery.bundleIds] }]
-      }),
-    checkSideStore: (sideStoreQuery) =>
-      query({ method: 'checkSideStore', args: [sideStoreQuery] }),
+    refreshPlan: (planQuery, signal) =>
+      query(
+        {
+          method: 'refreshPlan',
+          args: [{ ...planQuery, bundleIds: [...planQuery.bundleIds] }]
+        },
+        signal
+      ),
+    checkSideStore: (sideStoreQuery, signal) =>
+      query({ method: 'checkSideStore', args: [sideStoreQuery] }, signal),
     signOut: (accountId) => query({ method: 'signOut', args: [accountId] }),
-    listTeams: (accountId) => query({ method: 'listTeams', args: [accountId] }),
+    listTeams: (accountId, signal) =>
+      query({ method: 'listTeams', args: [accountId] }, signal),
     catalogApps: (signal) => query({ method: 'catalogApps', args: [] }, signal),
     catalogReleases: (appId, channel, signal) =>
       query({ method: 'catalogReleases', args: [appId, channel] }, signal),
@@ -317,10 +328,10 @@ export const createEngineClient = (
         { method: 'recommendedChannel', args: [appId, iosVersion] },
         signal
       ),
-    appIdQuota: (teamQuery) =>
-      query({ method: 'appIdQuota', args: [teamQuery] }),
-    listCertificates: (teamQuery) =>
-      query({ method: 'listCertificates', args: [teamQuery] }),
+    appIdQuota: (teamQuery, signal) =>
+      query({ method: 'appIdQuota', args: [teamQuery] }, signal),
+    listCertificates: (teamQuery, signal) =>
+      query({ method: 'listCertificates', args: [teamQuery] }, signal),
     planInstall: (input, options) => {
       if (!options?.onProgress)
         return query<InstallPlan>(

@@ -16,4 +16,5 @@ export type DeveloperAuth = {
 export type DeveloperRequestOptions = {
   readonly anisette: () => Promise<AnisetteData>
   readonly auth: () => Promise<DeveloperAuth>
+  readonly signal?: AbortSignal
 }

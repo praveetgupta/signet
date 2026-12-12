@@ -69,11 +69,13 @@ export const fetchClientInfo = async (
   deps: AppleDeps,
   server: AnisetteServer,
   timeoutMs = deps.config.timeouts.requestMs,
-  retry = true
+  retry = true,
+  signal?: AbortSignal
 ): Promise<ClientIdentity> => {
   const response = await fetchApple(deps, `${server.address}/v3/client_info`, {
     timeoutMs,
-    retryTransient: retry
+    retryTransient: retry,
+    ...compact({ signal })
   })
   const parsed = clientInfoSchema.parse(json(response.body))
 
@@ -100,7 +102,8 @@ const applePlist = async (
   deps: AppleDeps,
   url: string,
   headers: Record<string, string>,
-  request: PlistDict
+  request: PlistDict,
+  signal?: AbortSignal
 ): Promise<PlistDict> => {
   const response = await fetchApple(deps, url, {
     method: 'POST',
@@ -110,7 +113,8 @@ const applePlist = async (
         ['Header', createDict()],
         ['Request', request]
       ])
-    )
+    ),
+    ...compact({ signal })
   })
   const value = parsePlist(response.body)
   const inner = isPlistDict(value) ? value.Response : undefined
@@ -121,9 +125,9 @@ const applePlist = async (
   return inner
 }
 
-const provisioningUrls = async (deps: AppleDeps) => ({
-  start: await bagUrl(deps, 'midStartProvisioning'),
-  finish: await bagUrl(deps, 'midFinishProvisioning')
+const provisioningUrls = async (deps: AppleDeps, signal?: AbortSignal) => ({
+  start: await bagUrl(deps, 'midStartProvisioning', undefined, signal),
+  finish: await bagUrl(deps, 'midFinishProvisioning', undefined, signal)
 })
 
 const anisetteError = (message: string, cause?: unknown): SignetError =>
@@ -136,14 +140,18 @@ const parseSocketMessage = (value: unknown): SocketMessage => {
 }
 
 /** Pull-based reader over a WebSocket's JSON messages. */
-const socketReader = (socket: WebSocketLike, timeoutMs: number) => {
+const socketReader = (
+  socket: WebSocketLike,
+  timeoutMs: number,
+  signal?: AbortSignal
+) => {
   const queue: unknown[] = []
   const waiters: {
     resolve: (value: unknown) => void
     reject: (error: unknown) => void
   }[] = []
-  let failure: SignetError | undefined
-  const fail = (error: SignetError) => {
+  let failure: unknown
+  const fail = (error: unknown) => {
     failure ??= error
     for (const waiter of waiters.splice(0)) waiter.reject(failure)
   }
@@ -193,6 +201,20 @@ const socketReader = (socket: WebSocketLike, timeoutMs: number) => {
     return parseSocketMessage(await wait())
   }
 
+  const abortReason = () =>
+    signal?.reason ??
+    new DOMException('The operation was aborted.', 'AbortError')
+  if (signal?.aborted) fail(abortReason())
+  else
+    signal?.addEventListener(
+      'abort',
+      () => {
+        socket.close()
+        fail(abortReason())
+      },
+      { once: true }
+    )
+
   return { next }
 }
 
@@ -219,20 +241,31 @@ export const provisionV3 = async (
   deps: AppleDeps,
   server: AnisetteServer,
   identifier: Uint8Array,
-  identity: ClientIdentity
+  identity: ClientIdentity,
+  signal?: AbortSignal
 ): Promise<Uint8Array> => {
   const headers = await machineHeaders(deps, identity, identifier)
-  const urls = await provisioningUrls(deps)
+  const urls = await provisioningUrls(deps, signal)
   const socket = deps.webSocket(
     toWebSocketUrl(server.address, '/v3/provisioning_session')
   )
-  const reader = socketReader(socket, deps.config.timeouts.provisioningMs)
+  const reader = socketReader(
+    socket,
+    deps.config.timeouts.provisioningMs,
+    signal
+  )
   try {
     expectStep(await reader.next(), 'GiveIdentifier')
     socket.send(JSON.stringify({ identifier: toBase64(identifier) }))
 
     expectStep(await reader.next(), 'GiveStartProvisioningData')
-    const start = await applePlist(deps, urls.start, headers, createDict())
+    const start = await applePlist(
+      deps,
+      urls.start,
+      headers,
+      createDict(),
+      signal
+    )
     socket.send(JSON.stringify({ spim: stringField(start, 'spim') }))
 
     const end = await reader.next()
@@ -242,7 +275,8 @@ export const provisionV3 = async (
       deps,
       urls.finish,
       headers,
-      createDict([['cpim', cpim]])
+      createDict([['cpim', cpim]]),
+      signal
     )
     socket.send(
       JSON.stringify({
@@ -272,7 +306,8 @@ export const getHeadersV3 = async (
   identifier: Uint8Array,
   adiPb: Uint8Array,
   /** Resync data (`X-Apple-I-MD-DATA`, base64) from a GSA hsc 434 answer. */
-  resyncData?: string
+  resyncData?: string,
+  signal?: AbortSignal
 ): Promise<HeadersResult> => {
   const body: Record<string, string> = {
     identifier: toBase64(identifier),
@@ -286,7 +321,8 @@ export const getHeadersV3 = async (
   const response = await fetchApple(deps, `${server.address}/v3/get_headers`, {
     method: 'POST',
     headers: { 'Content-Type': JSON_CONTENT_TYPE },
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    ...compact({ signal })
   })
   const parsed = headersSchema.parse(json(response.body))
   if (parsed.result === 'GetHeadersError')

@@ -206,7 +206,7 @@ export const planInstall = async (
   input: PlanInstallInput,
   options?: PlanInstallOptions
 ): Promise<InstallPlan> => {
-  const runtime = createFlowRuntime(deps)
+  const runtime = createFlowRuntime(deps, compact({ signal: options?.signal }))
   try {
     return await buildPlan(runtime, input, options)
   } finally {

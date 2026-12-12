@@ -107,6 +107,86 @@ describe('developer client', () => {
     )
   })
 
+  it('cancels reads but lets a started write finish within its ordinary timeout', async () => {
+    const sent: HttpRequest[] = []
+    let finish: (() => void) | undefined
+    const deps = resolveAppleDeps({
+      http: {
+        request: async (request) => {
+          sent.push(request)
+          await new Promise<void>((resolve, reject) => {
+            finish = resolve
+            request.signal?.addEventListener(
+              'abort',
+              () => reject(request.signal?.reason),
+              { once: true }
+            )
+          })
+          const body = serializeXmlPlist(createDict([['resultCode', 0]]))
+
+          return {
+            status: 200,
+            headers: {},
+            body: new ReadableStream({
+              start: (controller) => {
+                controller.enqueue(body)
+                controller.close()
+              }
+            })
+          }
+        }
+      },
+      webSocket: () => {
+        throw new Error('unused')
+      },
+      secrets: {
+        get: async () => undefined,
+        set: async () => {},
+        delete: async () => {}
+      }
+    })
+    const controller = new AbortController()
+    const options = {
+      anisette: async () => anisette,
+      auth: async () => ({ token: 'gs-token', adsid: 'adsid-1' }),
+      signal: controller.signal
+    }
+    const write = developerRequest(deps, options, 'submitDevelopmentCSR', 'ios')
+    let settled = false
+    void write.then(
+      () => {
+        settled = true
+      },
+      () => {
+        settled = true
+      }
+    )
+    for (let index = 0; index < 10 && sent.length < 1; index++)
+      await Promise.resolve()
+    expect(sent).toHaveLength(1)
+    controller.abort()
+    await Promise.resolve()
+    expect(settled).toBe(false)
+    finish?.()
+    await expect(write).resolves.toBeDefined()
+    expect(sent).toHaveLength(1)
+
+    const readController = new AbortController()
+    const reason = new DOMException('cancelled', 'AbortError')
+    const read = developerRequest(
+      deps,
+      { ...options, signal: readController.signal },
+      'listTeams',
+      'any'
+    )
+    for (let index = 0; index < 10 && sent.length < 2; index++)
+      await Promise.resolve()
+    expect(sent).toHaveLength(2)
+    readController.abort(reason)
+    await expect(read).rejects.toBe(reason)
+    expect(sent[1]?.signal?.aborted).toBe(true)
+  })
+
   it('turns resultCode into catalogued errors and 401/403 into session/eligibility errors', async () => {
     const limit = recordingDeps(
       createDict([

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
+import { XCODE_APP } from '@apple/application/app-token.ts'
 import { resumeAccount } from '@apple/application/apple-accounts.ts'
 import type { AccountStore, ResumeServices } from '@apple/application/types.ts'
 import type { AppleSession } from '@apple/domain/types.ts'
@@ -49,22 +50,21 @@ const setup = (options: { password?: string; tokenError?: unknown }) => {
     kind: 'signed_in' as const,
     session: { ...session, idmsToken: 'test-renewed-token' }
   }))
+  const appToken = vi.fn(async () => {
+    if (options.tokenError) throw options.tokenError
+    return { app: 'x', token: 't', expiresAt: new Date(1) }
+  })
   const services: ResumeServices = {
     deps: {
       logger,
       clock: { now: () => new Date(0) }
     } as unknown as AppleDeps,
     accounts,
-    tokens: {
-      appToken: async () => {
-        if (options.tokenError) throw options.tokenError
-        return { app: 'x', token: 't', expiresAt: new Date(1) }
-      }
-    },
+    tokens: { appToken },
     signIn: { signIn }
   }
 
-  return { services, records, signIn, accounts }
+  return { services, records, signIn, accounts, appToken }
 }
 
 const logged = (records: LogRecord[]) => JSON.stringify(records)
@@ -141,6 +141,24 @@ describe('resumeAccount', () => {
     expect(records.map((record) => record.msg)).toContain(
       'no saved password; the password is needed'
     )
+  })
+
+  it('passes cancellation into session validation and renewal sign-in', async () => {
+    const { services, signIn, appToken } = setup({
+      password: PASSWORD,
+      tokenError: expired
+    })
+    const controller = new AbortController()
+
+    await resumeAccount(services, ID, { signal: controller.signal })
+
+    expect(appToken).toHaveBeenCalledWith(session, XCODE_APP, controller.signal)
+    expect(signIn).toHaveBeenCalledWith({
+      appleId: ID,
+      password: PASSWORD,
+      sendCode: true,
+      signal: controller.signal
+    })
   })
 
   it('never logs the account, session, tokens or password', async () => {

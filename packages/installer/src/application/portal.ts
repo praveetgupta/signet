@@ -12,15 +12,19 @@ import type {
 } from '@installer/engine/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { DeveloperServices, RegisteredDevice, Team } from '@signet/apple'
-import { compact, ErrorCode, SignetError } from '@signet/kernel'
+import { compact, ErrorCode, isAbortError, SignetError } from '@signet/kernel'
 
 /** Runs `use` with the account's developer services and the queried team. */
 export const withTeam = async <T>(
   deps: InstallerDeps,
   query: TeamQuery,
-  use: (developer: DeveloperServices, team: Team) => Promise<T>
+  use: (developer: DeveloperServices, team: Team) => Promise<T>,
+  signal?: AbortSignal
 ): Promise<T> => {
-  const developer = await createFlowRuntime(deps).developer(query.accountId)
+  const developer = await createFlowRuntime(
+    deps,
+    compact({ signal })
+  ).developer(query.accountId)
 
   return use(
     developer,
@@ -47,42 +51,60 @@ export const storedSerial = async (
 export const revokeCertificate = (
   deps: InstallerDeps,
   query: TeamQuery,
-  serialNumber: string
+  serialNumber: string,
+  signal?: AbortSignal
 ): Promise<void> =>
-  withTeam(deps, query, async (developer, team) => {
-    await developer.revokeCertificate(team, serialNumber)
-    deps.logger.info('certificate revoked from the Developer Portal page', {
-      team: team.id
-    })
-  })
+  withTeam(
+    deps,
+    query,
+    async (developer, team) => {
+      await developer.revokeCertificate(team, serialNumber)
+      deps.logger.info('certificate revoked from the Developer Portal page', {
+        team: team.id
+      })
+    },
+    signal
+  )
 
 export const deleteAppId = (
   deps: InstallerDeps,
   query: TeamQuery,
-  appIdId: string
+  appIdId: string,
+  signal?: AbortSignal
 ): Promise<void> =>
-  withTeam(deps, query, async (developer, team) => {
-    const { appIds } = await developer.appIds(team)
-    const appId = appIds.find((candidate) => candidate.id === appIdId)
-    if (!appId)
-      throw new SignetError(ErrorCode.AppIdUnavailable, {
-        message: 'no such App ID on the team',
-        data: { appId: appIdId }
+  withTeam(
+    deps,
+    query,
+    async (developer, team) => {
+      const { appIds } = await developer.appIds(team)
+      const appId = appIds.find((candidate) => candidate.id === appIdId)
+      if (!appId)
+        throw new SignetError(ErrorCode.AppIdUnavailable, {
+          message: 'no such App ID on the team',
+          data: { appId: appIdId }
+        })
+      await developer.deleteAppId(team, appId)
+      deps.logger.info('App ID deleted from the Developer Portal page', {
+        identifier: appId.identifier
       })
-    await developer.deleteAppId(team, appId)
-    deps.logger.info('App ID deleted from the Developer Portal page', {
-      identifier: appId.identifier
-    })
-  })
+    },
+    signal
+  )
 
 export const teamAppGroups = (
   deps: InstallerDeps,
-  query: TeamQuery
+  query: TeamQuery,
+  signal?: AbortSignal
 ): Promise<TeamAppGroups> =>
-  withTeam(deps, query, async (developer, team) => ({
-    team,
-    groups: await developer.appGroups(team)
-  }))
+  withTeam(
+    deps,
+    query,
+    async (developer, team) => ({
+      team,
+      groups: await developer.appGroups(team)
+    }),
+    signal
+  )
 
 /**
  * The team's Apple TVs, which Apple lists only under `tvos/`. A team that can't list them there still shows its
@@ -96,6 +118,7 @@ const appleTvs = async (
   try {
     return await developer.devices(team, 'tvos')
   } catch (error) {
+    if (isAbortError(error)) throw error
     deps.logger.warn('could not list the Apple TVs on the team', {
       cause: error
     })
@@ -105,23 +128,29 @@ const appleTvs = async (
 
 export const registeredDevices = (
   deps: InstallerDeps,
-  query: TeamQuery
+  query: TeamQuery,
+  signal?: AbortSignal
 ): Promise<TeamDevices> =>
-  withTeam(deps, query, async (developer, team) => {
-    const [devices, tvs] = await Promise.all([
-      developer.devices(team),
-      appleTvs(deps, developer, team)
-    ])
-    const listed = new Set(devices.map((device) => device.udid.toLowerCase()))
+  withTeam(
+    deps,
+    query,
+    async (developer, team) => {
+      const [devices, tvs] = await Promise.all([
+        developer.devices(team),
+        appleTvs(deps, developer, team)
+      ])
+      const listed = new Set(devices.map((device) => device.udid.toLowerCase()))
 
-    return {
-      team,
-      devices: [
-        ...devices,
-        ...tvs.filter((tv) => !listed.has(tv.udid.toLowerCase()))
-      ]
-    }
-  })
+      return {
+        team,
+        devices: [
+          ...devices,
+          ...tvs.filter((tv) => !listed.has(tv.udid.toLowerCase()))
+        ]
+      }
+    },
+    signal
+  )
 
 /** `ABCDE12345.com.example.app` → `com.example.app`; undefined for a wildcard or a missing one. */
 const bundleIdOf = (applicationIdentifier: string | undefined) => {

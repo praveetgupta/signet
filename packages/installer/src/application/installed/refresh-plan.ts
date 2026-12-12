@@ -24,6 +24,7 @@ import type {
 import { CATALOG_PAIRING_APPS } from '@installer/flows/constants.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { InstalledApp as DeviceApp } from '@signet/device'
+import { compact, isAbortError } from '@signet/kernel'
 
 export type RefreshPlanQuery = {
   readonly udid: string
@@ -42,13 +43,14 @@ const isSideStore = (marker: AppMarker): boolean =>
 const canDownloadVersion = async (
   deps: InstallerDeps,
   origin: Extract<AppOrigin, { kind: 'catalog' }>,
-  version: string | undefined
+  version: string | undefined,
+  signal?: AbortSignal
 ): Promise<boolean> => {
   const requested = origin.releaseVersion ?? version
   if (requested === undefined) return false
   try {
     const channel = origin.channel ?? 'stable'
-    const app = (await deps.catalog.manifest()).apps.find(
+    const app = (await deps.catalog.manifest(signal)).apps.find(
       (candidate) => candidate.id === origin.appId
     )
     const location = app?.channels[channel]
@@ -57,21 +59,26 @@ const canDownloadVersion = async (
     const release = await deps.catalog.resolve(
       origin.appId,
       channel,
-      undefined,
+      signal,
       requested
     )
 
     return release.version.replace(/^v/, '') === requested.replace(/^v/, '')
-  } catch {
+  } catch (error) {
+    if (isAbortError(error)) throw error
     return false
   }
 }
 
 export const planRefresh = async (
   deps: InstallerDeps,
-  query: RefreshPlanQuery
+  query: RefreshPlanQuery,
+  signal?: AbortSignal
 ): Promise<RefreshDecision[]> => {
-  const developer = await createFlowRuntime(deps).developer(query.accountId)
+  const developer = await createFlowRuntime(
+    deps,
+    compact({ signal })
+  ).developer(query.accountId)
   const team = await queryTeam(deps, developer, {
     accountId: query.accountId,
     requested: query.teamId
@@ -117,7 +124,8 @@ export const planRefresh = async (
           (await canDownloadVersion(
             deps,
             marker.origin,
-            app?.shortVersion ?? app?.version
+            app?.shortVersion ?? app?.version,
+            signal
           ))
 
         if (canInstall)

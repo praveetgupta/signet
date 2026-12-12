@@ -7,7 +7,7 @@ import { PromptKind } from '@installer/domain/prompts.ts'
 import type { StepContext } from '@installer/pipeline/types.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { AppleSession, SavedAccount, SignInResult } from '@signet/apple'
-import { ErrorCode, SignetError } from '@signet/kernel'
+import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
 const finish = async (
   deps: InstallerDeps,
@@ -55,7 +55,10 @@ export const signInAccount = async (
   accountId: string
 ): Promise<OpenedAccount> => {
   const saved = await deps.apple.accounts.session(accountId)
-  const resumed = await deps.apple.resume(accountId)
+  const resumed = await deps.apple.resume(
+    accountId,
+    compact({ signal: context.signal })
+  )
   if (resumed.kind === 'signed_in')
     return {
       session: resumed.session,

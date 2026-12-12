@@ -9,7 +9,7 @@ export type FetchedList = {
 
 export type RemoteServerList = {
   /** The remote list, fetched again when older than `anisetteServerListMaxAgeMs`; the last known one otherwise. */
-  current(): Promise<AnisetteServer[]>
+  current(signal?: AbortSignal): Promise<AnisetteServer[]>
   /** The last list fetched (as `current` keeps it up to date), with when and what was left out; none yet: undefined. */
   snapshot(): Promise<FetchedList | undefined>
   /** Fetches the list now, whatever its age; the last known one stays when that fails. */

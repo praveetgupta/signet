@@ -107,6 +107,12 @@ const assertResultOk = (
   })
 }
 
+// Reads may be cancelled in flight. Writes are not: aborting the socket cannot undo a write Apple may already
+// have applied, and certificate creation would leave Apple's certificate without its newly generated private key.
+// A write is bounded by its ordinary timeout instead; cancellation is checked again before the next request.
+const isReadAction = (action: string): boolean =>
+  action.startsWith('list') || action.startsWith('download')
+
 /** Sends one developer-API request and returns the response dict (throws a catalogued error on resultCode ≠ 0). */
 export const developerRequest = async (
   deps: AppleDeps,
@@ -124,11 +130,16 @@ export const developerRequest = async (
     action,
     fields: fields.map(([key]) => key)
   })
+  // A write that has not started yet must not start after cancellation; once started, it is allowed to finish.
+  options.signal?.throwIfAborted()
   const response = await fetchApple(deps, developerUrl(action, platform), {
     method: 'POST',
     headers: requestHeaders(deps, anisette, auth),
     body: serializeXmlPlist(body),
-    acceptStatus: successOr(HTTP_UNAUTHORIZED, HTTP_FORBIDDEN)
+    acceptStatus: successOr(HTTP_UNAUTHORIZED, HTTP_FORBIDDEN),
+    ...compact({
+      signal: isReadAction(action) ? options.signal : undefined
+    })
   })
   if (response.status === HTTP_UNAUTHORIZED)
     deps.logger.info('developer services refused the app token', {

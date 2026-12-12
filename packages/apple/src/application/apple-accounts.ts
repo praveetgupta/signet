@@ -35,7 +35,8 @@ const isSessionExpired = (error: unknown): error is SignetError =>
 /** The saved session when Apple still accepts it (checked with an app token request). */
 const reuseSession = async (
   services: ResumeServices,
-  id: string
+  id: string,
+  signal?: AbortSignal
 ): Promise<AppleSession | undefined> => {
   const session = await services.accounts.session(id)
   if (!session) {
@@ -43,7 +44,7 @@ const reuseSession = async (
     return undefined
   }
   try {
-    await services.tokens.appToken(session, XCODE_APP)
+    await services.tokens.appToken(session, XCODE_APP, signal)
     await services.accounts.update(id, {
       health: { lastSuccessAt: services.deps.clock.now().toISOString() }
     })
@@ -72,7 +73,7 @@ export const resumeAccount = async (
   const account = await findSaved(services.accounts, id)
   if (!account)
     throw new SignetError(ErrorCode.AccountNotFound, { data: { id } })
-  const session = await reuseSession(services, id)
+  const session = await reuseSession(services, id, options.signal)
   if (session) return { kind: 'signed_in', session }
   const password = await services.accounts.password(id)
   if (!password) {
@@ -87,7 +88,8 @@ export const resumeAccount = async (
   const result = await services.signIn.signIn({
     appleId: account.appleId,
     password,
-    sendCode: interactive
+    sendCode: interactive,
+    ...compact({ signal: options.signal })
   })
   if (result.kind === 'signed_in') await services.accounts.save(result.session)
   if (result.kind === 'two_factor' && !interactive) {
@@ -124,11 +126,17 @@ export const createAppleAccounts = (
     accounts,
     preflight: () => runPreflight(deps, anisette),
     signIn: (signInInput) => signInService.signIn(signInInput),
-    appToken: (session, app) => tokens.appToken(session, app),
+    appToken: (session, app, signal) => tokens.appToken(session, app, signal),
     resume: (id, resumeOptions) =>
       resumeAccount(resumeServices, id, resumeOptions),
-    developer: (session) =>
-      createDeveloperServices(deps, anisette, tokens, session),
+    developer: (session, developerOptions) =>
+      createDeveloperServices(
+        deps,
+        anisette,
+        tokens,
+        session,
+        developerOptions?.signal
+      ),
     markBanned: async (id, udid) => {
       const account = await findSaved(accounts, id)
       await accounts.update(id, {

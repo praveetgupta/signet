@@ -16,7 +16,7 @@ import {
   provisionV3
 } from '@apple/infrastructure/anisette/v3.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { ErrorCode, SignetError } from '@signet/kernel'
+import { ErrorCode, isAbortError, SignetError } from '@signet/kernel'
 
 /** A rejected state is provisioned again once; a second rejection fails this server. */
 const V3_ATTEMPTS = 2
@@ -24,11 +24,13 @@ const V3_ATTEMPTS = 2
 /** The identity the server impersonates, or the default one when it does not say. */
 const identityFor = async (
   deps: AppleDeps,
-  server: AnisetteServer
+  server: AnisetteServer,
+  signal?: AbortSignal
 ): Promise<ClientIdentity> => {
   try {
-    return await fetchClientInfo(deps, server)
+    return await fetchClientInfo(deps, server, undefined, true, signal)
   } catch (error) {
+    if (isAbortError(error)) throw error
     deps.logger.debug(
       'anisette server has no client_info; using the default identity',
       {
@@ -45,12 +47,13 @@ const provisioned = async (
   states: AnisetteStateStore,
   server: AnisetteServer,
   state: AnisetteState,
-  identity: ClientIdentity
+  identity: ClientIdentity,
+  signal?: AbortSignal
 ): Promise<AnisetteState & { readonly adiPb: Uint8Array }> => {
   if (state.adiPb) return { ...state, adiPb: state.adiPb }
   const ready = {
     ...state,
-    adiPb: await provisionV3(deps, server, state.identifier, identity)
+    adiPb: await provisionV3(deps, server, state.identifier, identity, signal)
   }
   await states.save(server, ready)
   return ready
@@ -62,18 +65,27 @@ export const fromV3 = async (
   server: AnisetteServer,
   signal?: AbortSignal
 ): Promise<AnisetteData> => {
-  const identity = await identityFor(deps, server)
+  const identity = await identityFor(deps, server, signal)
   let state = (await states.load(server)) ?? {
     identifier: deps.randomBytes(ANISETTE_IDENTIFIER_BYTES)
   }
   for (let attempt = 0; attempt < V3_ATTEMPTS; attempt++) {
     signal?.throwIfAborted()
-    const ready = await provisioned(deps, states, server, state, identity)
+    const ready = await provisioned(
+      deps,
+      states,
+      server,
+      state,
+      identity,
+      signal
+    )
     const result = await getHeadersV3(
       deps,
       server,
       ready.identifier,
-      ready.adiPb
+      ready.adiPb,
+      undefined,
+      signal
     )
     if (result.kind === 'headers') {
       return {
@@ -96,9 +108,10 @@ export const fromV3 = async (
 
 export const fromV1 = async (
   deps: AppleDeps,
-  server: AnisetteServer
+  server: AnisetteServer,
+  signal?: AbortSignal
 ): Promise<AnisetteData> => {
-  const result = await fetchV1(deps, server)
+  const result = await fetchV1(deps, server, undefined, true, signal)
 
   return {
     headers: result.headers,

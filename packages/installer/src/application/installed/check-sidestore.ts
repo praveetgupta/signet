@@ -159,9 +159,13 @@ const ownCertificateOf = (
 
 export const checkSideStore = async (
   deps: InstallerDeps,
-  query: CheckSideStoreQuery
+  query: CheckSideStoreQuery,
+  signal?: AbortSignal
 ): Promise<SideStoreCheck> => {
-  const developer = await createFlowRuntime(deps).developer(query.accountId)
+  const developer = await createFlowRuntime(
+    deps,
+    compact({ signal })
+  ).developer(query.accountId)
   const teams = await developer.teams()
   const team = await queryTeam(deps, developer, {
     accountId: query.accountId,

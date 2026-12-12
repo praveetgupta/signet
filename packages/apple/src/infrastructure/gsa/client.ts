@@ -108,7 +108,12 @@ export const gsaRequest = async (
   logRequestShape(deps, request, headers)
   const result = await fetchApple(
     deps,
-    await bagUrl(deps, 'gsService', deps.config.endpoints.gsaService),
+    await bagUrl(
+      deps,
+      'gsService',
+      deps.config.endpoints.gsaService,
+      options.signal
+    ),
     compact({
       method: 'POST' as const,
       headers,

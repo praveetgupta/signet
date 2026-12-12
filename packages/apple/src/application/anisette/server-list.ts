@@ -12,7 +12,7 @@ import type {
 import type { AnisetteServer } from '@apple/domain/types.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { compact, utf8Decode, utf8Encode } from '@signet/kernel'
+import { compact, isAbortError, utf8Decode, utf8Encode } from '@signet/kernel'
 
 const serverListSchema = z.looseObject({
   servers: z.array(z.looseObject({ name: z.string().min(1), address: z.url() }))
@@ -69,12 +69,14 @@ const httpsOnly = (
 
 /** The remote list's HTTPS servers and the names left out, or undefined when it cannot be fetched. */
 const fetchRemoteServers = async (
-  deps: AppleDeps
+  deps: AppleDeps,
+  signal?: AbortSignal
 ): Promise<{ servers: AnisetteServer[]; skipped: string[] } | undefined> => {
   const { config } = deps
   try {
     const response = await fetchApple(deps, config.anisetteServerListUrl, {
-      timeoutMs: config.timeouts.healthCheckMs
+      timeoutMs: config.timeouts.healthCheckMs,
+      ...compact({ signal })
     })
 
     return httpsOnly(
@@ -82,6 +84,7 @@ const fetchRemoteServers = async (
       serverListSchema.parse(JSON.parse(utf8Decode(response.body))).servers
     )
   } catch (error) {
+    if (signal?.aborted && isAbortError(error)) throw error
     deps.logger.warn(
       'anisette server list unavailable; using the last known list',
       { cause: error }
@@ -145,12 +148,16 @@ export const createRemoteServerList = (deps: AppleDeps): RemoteServerList => {
     loaded = true
   }
 
-  const refresh = async (force: boolean): Promise<AnisetteServer[]> => {
+  const refresh = async (
+    force: boolean,
+    signal?: AbortSignal
+  ): Promise<AnisetteServer[]> => {
+    signal?.throwIfAborted()
     await loadOnce()
     const now = clock.now().getTime()
     if (!force && (isFresh(now) || !isRetryDue(now)))
       return known?.servers ?? []
-    const fetched = await fetchRemoteServers(deps)
+    const fetched = await fetchRemoteServers(deps, signal)
     if (!fetched) {
       failedAt = now
       return known?.servers ?? []
@@ -161,11 +168,17 @@ export const createRemoteServerList = (deps: AppleDeps): RemoteServerList => {
     deps.logger.debug('anisette server list updated', {
       servers: fetched.servers.length
     })
+    signal?.throwIfAborted()
 
     return fetched.servers
   }
 
-  const run = (force: boolean): Promise<AnisetteServer[]> => {
+  const run = (
+    force: boolean,
+    signal?: AbortSignal
+  ): Promise<AnisetteServer[]> => {
+    // A caller-scoped cancellation cannot cancel a fetch shared with every other caller; fetch separately instead.
+    if (signal) return refresh(force, signal)
     // A forced update waits for a fetch already going, then fetches itself.
     const previous = inFlight ?? Promise.resolve([])
     const next = force
@@ -183,7 +196,7 @@ export const createRemoteServerList = (deps: AppleDeps): RemoteServerList => {
   }
 
   return {
-    current: () => run(false),
+    current: (signal) => run(false, signal),
     snapshot: async () => {
       await loadOnce()
       return known
