@@ -124,6 +124,7 @@ export type InstallCustomization = {
 /** Where an app comes from: a catalog app (checksum-verified download), a direct link, a file, or an app installed before. */
 export type AppSource =
   | {
+      /** A reviewed catalog app; inspection must match its original bundle ID. */
       readonly kind: 'catalog'
       readonly appId: string
       readonly channel?: Channel

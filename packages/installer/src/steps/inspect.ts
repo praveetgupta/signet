@@ -1,7 +1,7 @@
 // Reads the IPA before any Apple call, so a broken or encrypted app, one the device cannot run (iOS too old,
-// wrong device family, no 64-bit slice), or another app than the one a Refresh or Update replaces, fails without
-// using up App IDs. A Refresh that has to install an app again keeps its version: any other version is refused.
-// The device step runs first.
+// wrong device family, no 64-bit slice), a catalog download for another app, or another app than the one a Refresh
+// or Update replaces, fails without using up App IDs. A Refresh that has to install an app again keeps its version:
+// any other version is refused. The device step runs first.
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import { StepLabel } from '@installer/domain/labels.ts'
 import { StepWeight } from '@installer/domain/step-weights.ts'
@@ -28,10 +28,14 @@ export const inspectStep = (
     const job = jobAt(state, index)
     const file = required(job.file, 'IPA file')
     const inspection = await runtime.deps.signer.inspect(file, context.signal)
-    const replaces =
-      job.source.kind === 'file' || job.source.kind === 'url'
-        ? job.source.replaces
-        : undefined
+    let expected: string | undefined
+    if (job.source.kind === 'catalog') {
+      expected = (
+        await runtime.deps.catalog.app(job.source.appId, context.signal)
+      ).bundleId
+    } else if (job.source.kind === 'file' || job.source.kind === 'url') {
+      expected = job.source.replaces
+    }
 
     const version =
       job.source.kind === 'catalog' ||
@@ -40,9 +44,9 @@ export const inspectStep = (
         ? job.source.version
         : undefined
 
-    if (replaces !== undefined && inspection.app.identifier !== replaces)
+    if (expected !== undefined && inspection.app.identifier !== expected)
       throw new SignetError(ErrorCode.WrongApp, {
-        data: { expected: replaces, found: inspection.app.identifier }
+        data: { expected, found: inspection.app.identifier }
       })
     if (version !== undefined && inspection.app.version !== version)
       throw new SignetError(ErrorCode.VersionUnavailable, {

@@ -43,31 +43,14 @@ export const DEFAULT_MANIFEST: Manifest = {
           github: {
             repo: 'LiveContainer/LiveContainer',
             asset: 'LiveContainer+SideStore.ipa'
-          },
-          mirrors: [
-            {
-              github: {
-                repo: 'LiveContainerMirror/LiveContainer',
-                asset: 'LiveContainer+SideStore.ipa'
-              }
-            }
-          ]
+          }
         },
         nightly: {
           github: {
             repo: 'LiveContainer/LiveContainer',
             tag: 'nightly',
             asset: 'LiveContainer+SideStore.ipa'
-          },
-          mirrors: [
-            {
-              github: {
-                repo: 'LiveContainerMirror/LiveContainer',
-                tag: 'nightly',
-                asset: 'LiveContainer+SideStore.ipa'
-              }
-            }
-          ]
+          }
         }
       }
     },
@@ -85,15 +68,7 @@ export const DEFAULT_MANIFEST: Manifest = {
           github: {
             repo: 'LiveContainer/LiveContainer',
             asset: 'LiveContainer.ipa'
-          },
-          mirrors: [
-            {
-              github: {
-                repo: 'LiveContainerMirror/LiveContainer',
-                asset: 'LiveContainer.ipa'
-              }
-            }
-          ]
+          }
         }
       }
     },
@@ -410,7 +385,9 @@ export const DEFAULT_MANIFEST: Manifest = {
             repo: 'OatmealDome/dolphin-ios',
             tag: 'v5.0.0b6',
             asset: 'Non-Jailbroken.ipa'
-          }
+          },
+          sha256:
+            '8460c194f0b24ab3a15594e800e1533cb14e90e0aa51527b3609c7ac0f9745c2'
         }
       }
     },

@@ -5,10 +5,13 @@ import { sha256 } from '@noble/hashes/sha2.js'
 import { describe, expect, it } from 'vitest'
 
 import { createCatalog } from '@catalog/application/catalog.ts'
+import { resolveRelease } from '@catalog/application/resolve.ts'
+import { resolveCatalogDeps } from '@catalog/deps.ts'
 import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
 import {
   manifestSchema,
   recommendedChannel,
+  releaseSchema,
   supportsIos,
   urlLocationSchema
 } from '@catalog/domain/manifest.ts'
@@ -175,6 +178,50 @@ describe('manifest', () => {
     expect(
       urlLocationSchema.safeParse({ ...location, version: '1.2.3' }).success
     ).toBe(true)
+  })
+
+  it('pins every fixed non-nightly GitHub tag in the built-in catalog', () => {
+    const unpinned = DEFAULT_MANIFEST.apps.flatMap((app) =>
+      Object.entries(app.channels).flatMap(([channel, release]) =>
+        release &&
+        'github' in release &&
+        release.github.tag &&
+        release.github.tag !== 'nightly' &&
+        !release.sha256
+          ? [`${app.id}/${channel}`]
+          : []
+      )
+    )
+
+    expect(unpinned).toEqual([])
+  })
+
+  it('requires mirrors to pin exactly the primary file', () => {
+    const pinned = '0'.repeat(64)
+    const primary = {
+      github: { repo: 'a/b', tag: 'v1', asset: 'App.ipa' },
+      sha256: pinned
+    }
+    const mirror = {
+      github: { repo: 'mirror/project', tag: 'v1', asset: 'App.ipa' },
+      sha256: pinned
+    }
+
+    expect(
+      releaseSchema.safeParse({ ...primary, mirrors: [mirror] }).success
+    ).toBe(true)
+    expect(
+      releaseSchema.safeParse({
+        github: { repo: 'a/b', asset: 'App.ipa' },
+        mirrors: [mirror]
+      }).success
+    ).toBe(false)
+    expect(
+      releaseSchema.safeParse({
+        ...primary,
+        mirrors: [{ ...mirror, sha256: '1'.repeat(64) }]
+      }).success
+    ).toBe(false)
   })
 
   it('keeps supplemental artwork release-reviewed without putting it in the remote manifest', () => {
@@ -540,6 +587,40 @@ describe('release resolution', () => {
     )
   })
 
+  it('uses the release page when the API answers unreadable metadata', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+        respond(200, '<html>not json</html>'),
+      'github.com/SideStore/SideStore/releases/latest': () =>
+        respond(
+          200,
+          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0">'
+        ),
+      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0': () =>
+        respond(
+          200,
+          `<li><a href="/SideStore/SideStore/releases/download/0.7.0/SideStore.ipa" rel="nofollow">
+            <span class="text-bold">SideStore.ipa</span>
+          </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
+        ),
+      '/releases/download/0.7.0/SideStore.ipa': () =>
+        respond(200, '', { 'content-length': String(ipa.byteLength) })
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('sidestore', 'stable')).resolves.toMatchObject(
+      {
+        version: '0.7.0',
+        fileName: 'SideStore.ipa',
+        sha256: ipaSha
+      }
+    )
+  })
+
   it('uses the release page when the API cannot be reached', async () => {
     const http = fakeHttp({
       'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
@@ -826,47 +907,41 @@ describe('release resolution', () => {
     })
   })
 
-  it('tries a mirror when GitHub rate-limits the primary source', async () => {
+  it('tries an exactly pinned mirror when the primary source cannot answer', async () => {
+    const app: CatalogApp = {
+      id: 'x',
+      name: 'X',
+      bundleId: 'com.example.x',
+      kind: 'app',
+      channels: {
+        stable: {
+          github: { repo: 'x/y', tag: 'v1', asset: 'X.ipa' },
+          sha256: ipaSha,
+          mirrors: [
+            {
+              github: { repo: 'mirror/project', tag: 'v1', asset: 'X.ipa' },
+              sha256: ipaSha
+            }
+          ]
+        }
+      }
+    }
     const http = fakeHttp({
-      'LiveContainer/LiveContainer/releases/latest': () =>
+      'api.github.com/repos/x/y/releases/tags/v1': () =>
         respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
-      'LiveContainerMirror/LiveContainer/releases/latest': () =>
-        respond(200, githubRelease('LiveContainer+SideStore.ipa', ipaSha))
+      'api.github.com/repos/mirror/project/releases/tags/v1': () =>
+        respond(200, githubRelease('X.ipa', ipaSha))
     })
-    const catalog = createCatalog({
-      http: http.client,
-      store: memoryStore(),
-      config: { manifestUrl: 'https://example.invalid/m.json' }
-    })
-    const release = await catalog.resolve('livecontainer-sidestore', 'stable')
-    expect(release).toMatchObject({ from: 'mirror', sha256: ipaSha })
-  })
-
-  it('tries a mirror when the primary source cannot be reached', async () => {
-    const http = fakeHttp({
-      'api.github.com/repos/LiveContainer/LiveContainer/releases/latest':
-        () => {
-          throw new SignetError(ErrorCode.Offline, {
-            data: { host: 'api.github.com' }
-          })
-        },
-      'LiveContainerMirror/LiveContainer/releases/latest': () =>
-        respond(200, githubRelease('LiveContainer+SideStore.ipa', ipaSha))
-    })
-    const catalog = createCatalog({
+    const deps = resolveCatalogDeps({
       http: http.client,
       store: memoryStore(),
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(
-      catalog.resolve('livecontainer-sidestore', 'stable')
-    ).resolves.toMatchObject({ from: 'mirror', sha256: ipaSha })
-    expect(
-      http.requested.some((url) =>
-        url.includes('github.com/LiveContainer/LiveContainer/releases/latest')
-      )
-    ).toBe(true)
+    await expect(resolveRelease(deps, app, 'stable')).resolves.toMatchObject({
+      from: 'mirror',
+      sha256: ipaSha
+    })
   })
 
   it('reports offline when no release source can be reached', async () => {
@@ -928,26 +1003,6 @@ describe('release resolution', () => {
       fileName: 'Delta_1_6.ipa',
       sha256: '2e41f24f617b2e73618b786efadfd9d27a9c9de119e6576caa4b51dd36c2d07e'
     })
-  })
-
-  it('falls back to a mirror when the source repository has gone', async () => {
-    const http = fakeHttp({
-      'LiveContainerMirror/LiveContainer/releases/latest': () =>
-        respond(200, githubRelease('LiveContainer+SideStore.ipa', ipaSha))
-    })
-    const catalog = createCatalog({
-      http: http.client,
-      store: memoryStore(),
-      config: { manifestUrl: 'https://example.invalid/m.json' }
-    })
-    const release = await catalog.resolve('livecontainer-sidestore', 'stable')
-    expect(release.from).toBe('mirror')
-    expect(release.sha256).toBe(ipaSha)
-    expect(
-      http.requested.some((url) =>
-        url.includes('/repos/LiveContainer/LiveContainer/')
-      )
-    ).toBe(true)
   })
 
   it('skips sources without a checksum and reports that nothing verifiable was found', async () => {

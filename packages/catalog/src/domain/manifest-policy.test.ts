@@ -10,6 +10,27 @@ describe('validateRemoteManifest', () => {
     expect(validateRemoteManifest(remoteManifest())).toBeDefined()
   })
 
+  it('refuses a remote manifest that renames a reviewed app', () => {
+    const remote = remoteManifest()
+    const app = remote.apps[0]
+    if (!app) throw new Error('missing test app')
+    app.name = 'Apple Store'
+
+    expect(() => validateRemoteManifest(remote)).toThrow('changes the name')
+  })
+
+  it('refuses a remote manifest that adds an unreviewed release channel', () => {
+    const remote = remoteManifest()
+    const app = remote.apps.find(
+      (candidate) => candidate.id === 'livecontainer'
+    )
+    const stable = app?.channels.stable
+    if (!app || !stable) throw new Error('missing channel test app')
+    app.channels.nightly = structuredClone(stable)
+
+    expect(() => validateRemoteManifest(remote)).toThrow('changes the channels')
+  })
+
   it('refuses a remote manifest that changes a license review', () => {
     const remote = remoteManifest()
     const app = remote.apps[0]

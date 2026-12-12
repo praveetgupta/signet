@@ -385,6 +385,29 @@ describe('installApps', () => {
     expect(right.status).toBe('completed')
   })
 
+  it('refuses a catalog download that is another app, before any Apple call', async () => {
+    const h = createHarness({
+      signerIds: { 'sidestore.ipa': 'com.attacker.other' }
+    })
+    const result = await h.engine.installApps(
+      install([{ kind: 'catalog', appId: 'sidestore' }]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('failed')
+    if (result.status !== 'failed') return
+    expect(result.failedStep).toBe('inspect-0')
+    expect(result.error).toMatchObject({
+      code: ErrorCode.WrongApp,
+      data: {
+        expected: 'com.SideStore.SideStore',
+        found: 'com.attacker.other'
+      }
+    })
+    expect(h.apple.calls.created).toHaveLength(0)
+    expect(h.devices.calls.installs).toHaveLength(0)
+  })
+
   it('gives SideStore from the catalog the pairing file, wherever it is in the list', async () => {
     const h = createHarness()
     const handle = h.engine.installApps(

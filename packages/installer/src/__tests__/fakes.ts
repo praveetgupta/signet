@@ -586,6 +586,7 @@ export const fakeCatalog = () => {
     resolveSignals: [] as (AbortSignal | undefined)[],
     downloadOptions: [] as unknown[],
     manifestSignals: [] as (AbortSignal | undefined)[],
+    appSignals: [] as (AbortSignal | undefined)[],
     recommendedSignals: [] as (AbortSignal | undefined)[],
     sourceSignals: {
       list: [] as (AbortSignal | undefined)[],
@@ -609,6 +610,25 @@ export const fakeCatalog = () => {
     manifest: async (signal?: AbortSignal) => {
       calls.manifestSignals.push(signal)
       return { version: 1, apps: [] }
+    },
+    app: async (appId: string, signal?: AbortSignal) => {
+      calls.appSignals.push(signal)
+      const bundleIds: Record<string, string> = {
+        sidestore: 'com.SideStore.SideStore',
+        'livecontainer-sidestore': 'com.kdt.livecontainer',
+        livecontainer: 'com.kdt.livecontainer',
+        ppsspp: 'org.ppsspp.ppsspp'
+      }
+
+      return {
+        id: appId,
+        name: appId,
+        bundleId: bundleIds[appId] ?? 'com.example.app',
+        kind: 'app',
+        channels: {
+          stable: { github: { repo: 'example/app', asset: 'App.ipa' } }
+        }
+      }
     },
     sources: {
       list: async (signal?: AbortSignal) => {
@@ -703,7 +723,8 @@ const emptyCapabilities = {
 
 const MAIN_IDS: Readonly<Record<string, string>> = {
   'sidestore.ipa': 'com.SideStore.SideStore',
-  'livecontainer-sidestore.ipa': 'com.kdt.livecontainer'
+  'livecontainer-sidestore.ipa': 'com.kdt.livecontainer',
+  'ppsspp.ipa': 'org.ppsspp.ppsspp'
 }
 
 export const inspectionFor = (

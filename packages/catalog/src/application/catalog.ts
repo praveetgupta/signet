@@ -39,7 +39,7 @@ export type {
 export type Catalog = {
   /** The remote manifest when reachable, otherwise the built-in one. */
   manifest(signal?: AbortSignal): Promise<Manifest>
-  app(appId: string): Promise<CatalogApp>
+  app(appId: string, signal?: AbortSignal): Promise<CatalogApp>
   /** The channel to suggest for this iOS version. */
   recommendedChannel(
     appId: string,

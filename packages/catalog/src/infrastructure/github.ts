@@ -76,7 +76,17 @@ const githubBody = async (
     },
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout
   })
-  const body = await readBody(response, MAX_API_BYTES)
+  const body = await readBody(response, MAX_API_BYTES).catch(
+    (error: unknown) => {
+      if (error instanceof RangeError)
+        throw new SignetError(ErrorCode.CatalogUnavailable, {
+          message: `GitHub answered more release metadata than Signet can read for ${repo}`,
+          cause: error,
+          data: { repo }
+        })
+      throw error
+    }
+  )
   if (response.status === 404) return undefined
   if (isRateLimited(response))
     throw new SignetError(ErrorCode.GithubRateLimited, {
@@ -90,6 +100,32 @@ const githubBody = async (
   }
 
   return body
+}
+
+const parseGithubBody = <T>(
+  body: Uint8Array,
+  repo: string,
+  parse: (value: unknown) => T
+): T => {
+  let json: unknown
+  try {
+    json = JSON.parse(utf8Decode(body))
+  } catch (error) {
+    throw new SignetError(ErrorCode.CatalogUnavailable, {
+      message: `GitHub answered unreadable release metadata for ${repo}`,
+      cause: error,
+      data: { repo }
+    })
+  }
+  try {
+    return parse(json)
+  } catch (error) {
+    throw new SignetError(ErrorCode.CatalogUnavailable, {
+      message: `GitHub answered unexpected release metadata for ${repo}`,
+      cause: error,
+      data: { repo }
+    })
+  }
 }
 
 const fetchRelease = async (
@@ -106,7 +142,9 @@ const fetchRelease = async (
     )
 
     return body
-      ? githubReleaseSchema.parse(JSON.parse(utf8Decode(body)))
+      ? parseGithubBody(body, query.repo, (json) =>
+          githubReleaseSchema.parse(json)
+        )
       : undefined
   }
 
@@ -118,11 +156,11 @@ const fetchRelease = async (
   )
   if (!body) return undefined
 
-  return githubReleaseListSchema
-    .parse(JSON.parse(utf8Decode(body)))
-    .find((release) =>
-      matchesAssetName(release.tag_name, query.tagPattern ?? '')
-    )
+  return parseGithubBody(body, query.repo, (json) =>
+    githubReleaseListSchema.parse(json)
+  ).find((release) =>
+    matchesAssetName(release.tag_name, query.tagPattern ?? '')
+  )
 }
 
 const sha256Of = (digest: string | null | undefined): string | undefined =>

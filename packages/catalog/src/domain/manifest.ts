@@ -47,10 +47,31 @@ export const urlLocationSchema = z.object({
 
 export const locationSchema = z.union([githubLocationSchema, urlLocationSchema])
 
-export const releaseSchema = z.intersection(
-  locationSchema,
-  z.object({ mirrors: z.array(locationSchema).optional() })
-)
+export const releaseSchema = z
+  .intersection(
+    locationSchema,
+    z.object({ mirrors: z.array(locationSchema).optional() })
+  )
+  .superRefine((release, context) => {
+    const mirrors = release.mirrors ?? []
+    if (mirrors.length === 0) return
+    if (!release.sha256) {
+      context.addIssue({
+        code: 'custom',
+        message: 'mirrors require the primary file to pin a checksum',
+        path: ['mirrors']
+      })
+      return
+    }
+    mirrors.forEach((mirror, index) => {
+      if (mirror.sha256 !== release.sha256)
+        context.addIssue({
+          code: 'custom',
+          message: 'a mirror must pin the identical file',
+          path: ['mirrors', index, 'sha256']
+        })
+    })
+  })
 
 const compatibilitySchema = z.object({
   /** Inclusive lower bound, e.g. "26.4". */

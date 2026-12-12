@@ -15,9 +15,11 @@ import type {
 } from '@catalog/domain/types.ts'
 
 type TrustedApp = {
+  readonly name: string
   readonly bundleId: string
   readonly kind: CatalogApp['kind']
   readonly license: CatalogApp['license']
+  readonly channels: ReadonlySet<Channel>
   readonly githubRepos: ReadonlySet<string>
   readonly urls: ReadonlySet<string>
   /** Version metadata belongs to the reviewed file at one exact URL; it is not remotely editable either. */
@@ -62,9 +64,11 @@ const trustedApp = (app: CatalogApp): TrustedApp => {
   }
 
   return {
+    name: app.name,
     bundleId: app.bundleId,
     kind: app.kind,
     license: app.license,
+    channels: new Set(channelReleases(app).map(([channel]) => channel)),
     githubRepos: new Set([...githubRepos].map((repo) => repo.toLowerCase())),
     urls,
     urlVersions,
@@ -141,6 +145,23 @@ const checkIcon = (app: CatalogApp, trusted: TrustedApp): void => {
     throw new Error(`remote catalog uses an untrusted icon host for ${app.id}`)
 }
 
+const checkIdentity = (app: CatalogApp, trusted: TrustedApp): void => {
+  if (app.name !== trusted.name)
+    throw new Error(`remote catalog changes the name of ${app.id}`)
+  if (app.bundleId !== trusted.bundleId)
+    throw new Error(`remote catalog changes the bundle ID of ${app.id}`)
+  if (app.kind !== trusted.kind)
+    throw new Error(`remote catalog changes the kind of ${app.id}`)
+  if (app.license !== trusted.license)
+    throw new Error(`remote catalog changes the license review of ${app.id}`)
+  const channels = channelReleases(app).map(([channel]) => channel)
+  if (
+    channels.length !== trusted.channels.size ||
+    channels.some((channel) => !trusted.channels.has(channel))
+  )
+    throw new Error(`remote catalog changes the channels of ${app.id}`)
+}
+
 /**
  * Returns the remote manifest when every app and download location stays inside the built-in trust boundary.
  * Throws otherwise; callers fall back to the last trusted or built-in manifest.
@@ -155,12 +176,7 @@ export const validateRemoteManifest = (
     const baselineApp = trusted.get(app.id)
     if (!baselineApp)
       throw new Error(`remote catalog adds unreviewed app ${app.id}`)
-    if (app.bundleId !== baselineApp.bundleId)
-      throw new Error(`remote catalog changes the bundle ID of ${app.id}`)
-    if (app.kind !== baselineApp.kind)
-      throw new Error(`remote catalog changes the kind of ${app.id}`)
-    if (app.license !== baselineApp.license)
-      throw new Error(`remote catalog changes the license review of ${app.id}`)
+    checkIdentity(app, baselineApp)
     checkIcon(app, baselineApp)
 
     for (const [channel, release] of channelReleases(app)) {

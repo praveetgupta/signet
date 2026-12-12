@@ -2,7 +2,7 @@
 
 `sources.json` lists what Signet can install and where each release comes from. The app downloads this file from `main`, so a change merged here reaches every user **without an app release**. That's how Signet keeps working when a release moves inside a project or a mirror disappears. A built-in copy (`packages/catalog/src/domain/default-manifest.ts`, which must stay identical; a test checks this) is used when the file cannot be fetched.
 
-The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, but it cannot add an app, move an app to another repository, change its bundle ID or install kind, or introduce a new direct-download URL. It also cannot change or remove the checksum of a channel that pins one file or alter a direct download's version metadata; every mirror of that channel must pin the same file. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
+The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, but it cannot add an app, move an app to another repository, change its reviewed name, bundle ID, install kind or release-channel set, or introduce a new direct-download URL. It also cannot change or remove the checksum of a channel that pins one file or alter a direct download's version metadata. A mirror is valid only when the primary release and that mirror pin the same file. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
 
 ## Format
 
@@ -18,9 +18,11 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
       "license": "AGPL-3.0",                   // short review label shown in the app; upstream license text controls
       "minimumIos": "15.0",
       "channels": {
-        "stable":  { "github": { "repo": "owner/name", "asset": "App.ipa" } },
-        "nightly": { "github": { "repo": "owner/name", "tag": "nightly", "asset": "App.ipa" },
-                     "mirrors": [{ "github": { "repo": "mirror-owner/name", "tag": "nightly", "asset": "App.ipa" } }] }
+        "stable":  { "github": { "repo": "owner/name", "tag": "v1.2.3", "asset": "App.ipa" },
+                     "sha256": "<64 hex characters>",
+                     "mirrors": [{ "github": { "repo": "mirror-owner/name", "tag": "v1.2.3", "asset": "App.ipa" },
+                                   "sha256": "<the same 64 hex characters>" }] },
+        "nightly": { "github": { "repo": "owner/name", "tag": "nightly", "asset": "App.ipa" } }
       },
       "compatibility": [{ "iosFrom": "26.4", "channel": "nightly", "note": "stable cannot refresh on 26.4+" }]
     }
@@ -31,10 +33,10 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
 - **Locations:**
   - `github` resolves through the GitHub API: the latest release, or `tag`, or—with `tagPattern` such as `v*-bwa`—the newest of the ten newest releases whose tag fits one `*` wildcard, for repositories publishing several product lines. The asset has exactly the given name, or, with one `*` in it, the first asset that fits (`StikDebug-*.ipa` for releases whose file name carries the version). No regular expressions: the manifest is fetched over the network. When the API is rate-limited or unavailable, Signet may use the same project's public GitHub release page as a narrow fallback, reading only the matching asset link, its displayed SHA-256 and its exact size; a repository rename is followed only through GitHub-generated release markup, and unusable markup keeps the original API error.
   - `{ "url": "https://…", "sha256": "…", "size": …, "version": … }` is a direct HTTPS download. `size` is optional metadata; the checksum and reviewed version are not.
-- **Mirrors** are tried in order when the primary repository, release or asset is gone.
+- **Mirrors** are tried in order when the primary repository, release or asset is gone. A mirror is valid only when the primary release and mirror pin the same SHA-256; a rolling latest/nightly channel cannot have a mirror because an unreachable primary leaves no independent proof that the files are identical.
 - **Checksums are mandatory (fail closed).**
   - Every download is verified against a SHA-256, either the one GitHub publishes for the release asset or a `sha256` in the manifest, which pins a specific file.
-  - `url` entries must always include `sha256` and `version`.
+  - `url` entries must always include `sha256` and `version`; fixed non-nightly GitHub tags also pin `sha256`, because the tag names one reviewed file even though GitHub release assets remain mutable.
   - A release without any known checksum is refused (`catalog.checksum_missing`), never installed unverified.
 - **`compatibility`** picks the recommended channel per iOS range (first match wins).
 
@@ -49,7 +51,7 @@ The built-in catalog is curated. An app belongs in it only when all of these are
 - the copy is not repacked with injected advertising, tracking, cryptocurrency mining, or unrelated payloads;
 - the project appears maintained enough that a broken or withdrawn release can be corrected.
 
-Mirrors are for availability, not for substituting a different build. A mirror must publish the identical file and fail checksum verification if it does not.
+Mirrors are for availability, not for substituting a different build. They are accepted only for pinned files: the primary location and every mirror must carry the same reviewed SHA-256, and installation fails closed if the bytes differ.
 
 Signet's catalog infrastructure provides downloads; it does not mean the maintainer endorses every use of an app. Users remain responsible for having the right to install the apps they choose. To report a catalog entry that violates this policy, open a GitHub issue. To suggest an app, use the [catalog app suggestion](https://github.com/praveetgupta/signet/issues/new?template=catalog-app.yml) form; inclusion is a review decision, not a promise. To report a security problem privately, use [SECURITY.md](../docs/SECURITY.md).
 
