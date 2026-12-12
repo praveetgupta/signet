@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Não foi feita para este dispositivo",
-        "body": "Esta app não suporta este tipo de dispositivo, por exemplo uma app só para iPad num iPhone, ou uma app de iPhone numa Apple TV. Escolhe outro IPA."
+        "body": "Esta aplicação não é compatível com este modelo ou tipo de dispositivo. Escolhe uma versão feita para este dispositivo ou outro ficheiro IPA."
       },
       "no_arm64_build": {
         "title": "Sem versão para iPhone ou iPad",

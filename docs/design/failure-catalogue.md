@@ -73,6 +73,7 @@
 | `0xe8008015` profile not found | `device.profile_not_found` |
 | `0xe8008018` identity no longer valid | `device.identity_invalid` |
 | `0xe8008024` profile banned | `device.profile_banned` |
+| installation_proxy `DeviceNotSupportedByThinning` | `signer.unsupported_device` (the app's `UISupportedDevices` excludes this device) |
 | "maximum number of installed apps using a free developer profile" | `device.free_app_limit` (with the app list) |
 | lockdown `PasswordProtected` | `device.locked` |
 | lockdown `PairingDialogResponsePending` | `device.pairing_pending` (polled until Trust) |

@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Not made for this device",
-        "body": "This app doesn't support this kind of device, for example an iPad-only app on an iPhone, or an iPhone app on an Apple TV. Choose another IPA."
+        "body": "This app doesn't support this device model or device type. Choose a build made for this device, or another IPA file."
       },
       "no_arm64_build": {
         "title": "No build for iPhone or iPad",

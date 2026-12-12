@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "不適用於此裝置",
-        "body": "此應用程式不支援此類裝置，例如在 iPhone 上安裝僅限 iPad 的應用程式，或在 Apple TV 上安裝 iPhone 應用程式。請選擇另一個 IPA。"
+        "body": "此應用程式不支援此裝置型號或裝置類型。請選擇為此裝置製作的版本，或其他 IPA 檔案。"
       },
       "no_arm64_build": {
         "title": "沒有適用於 iPhone 或 iPad 的版本",

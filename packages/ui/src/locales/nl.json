@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Niet gemaakt voor dit apparaat",
-        "body": "Deze app ondersteunt dit soort apparaat niet, bijvoorbeeld een app alleen voor iPad op een iPhone, of een iPhone-app op een Apple TV. Kies een andere IPA."
+        "body": "Deze app ondersteunt dit apparaatmodel of apparaattype niet. Kies een build die voor dit apparaat is gemaakt, of een ander IPA-bestand."
       },
       "no_arm64_build": {
         "title": "Geen build voor iPhone of iPad",

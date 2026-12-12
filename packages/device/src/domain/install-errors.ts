@@ -6,6 +6,7 @@ import { compact, ErrorCode } from '@signet/kernel'
 
 const FREE_APP_LIMIT =
   /maximum number of installed apps using a free developer profile/i
+const DEVICE_NOT_SUPPORTED_BY_THINNING = /DeviceNotSupportedByThinning/
 const HEX_CODE = /0x[0-9a-f]{8}/i
 const BUNDLE_SET = /\{\(([^)]*)\)\}/
 
@@ -47,6 +48,12 @@ export const classifyInstallError = (
     })
   }
   const hex = installdCodeOf(error, description)
+  if (
+    DEVICE_NOT_SUPPORTED_BY_THINNING.test(error) ||
+    DEVICE_NOT_SUPPORTED_BY_THINNING.test(description)
+  ) {
+    return compact({ code: ErrorCode.UnsupportedDevice, installdCode: hex })
+  }
   const mapped = hex ? INSTALLD_CODE_ERRORS[hex] : undefined
 
   return compact({ code: mapped ?? ErrorCode.InstallFailed, installdCode: hex })

@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Ikke lavet til denne enhed",
-        "body": "Denne app understøtter ikke denne type enhed, for eksempel en app kun til iPad på en iPhone, eller en iPhone-app på en Apple TV. Vælg en anden IPA."
+        "body": "Denne app understøtter ikke denne enhedsmodel eller enhedstype. Vælg en build lavet til denne enhed eller en anden IPA-fil."
       },
       "no_arm64_build": {
         "title": "Ingen version til iPhone eller iPad",

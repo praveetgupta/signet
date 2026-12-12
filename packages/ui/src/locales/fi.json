@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Ei tehty tälle laitteelle",
-        "body": "Tämä sovellus ei tue tämän tyyppistä laitetta, esimerkiksi vain iPadille tehty sovellus iPhonessa tai iPhone-sovellus Apple TV:ssä. Valitse toinen IPA."
+        "body": "Tämä sovellus ei tue tätä laitemallia tai laitetyyppiä. Valitse tälle laitteelle tehty koontiversio tai toinen IPA-tiedosto."
       },
       "no_arm64_build": {
         "title": "Ei versiota iPhonelle tai iPadille",

@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Nie je určená pre toto zariadenie",
-        "body": "Táto aplikácia nepodporuje tento druh zariadenia, napríklad aplikácia len pre iPad na iPhone alebo aplikácia pre iPhone na Apple TV. Vyber iný IPA."
+        "body": "Táto aplikácia nepodporuje tento model alebo typ zariadenia. Vyber zostavu vyrobenú pre toto zariadenie alebo iný súbor IPA."
       },
       "no_arm64_build": {
         "title": "Žiadna zostava pre iPhone ani iPad",

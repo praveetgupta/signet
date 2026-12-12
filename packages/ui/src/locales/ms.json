@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Tidak dibuat untuk peranti ini",
-        "body": "Apl ini tidak menyokong jenis peranti ini, contohnya apl khas iPad pada iPhone, atau apl iPhone pada Apple TV. Pilih IPA lain."
+        "body": "Apl ini tidak menyokong model peranti atau jenis peranti ini. Pilih binaan yang dibuat untuk peranti ini atau fail IPA yang lain."
       },
       "no_arm64_build": {
         "title": "Tiada binaan untuk iPhone atau iPad",

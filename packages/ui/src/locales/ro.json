@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Nu este făcută pentru acest dispozitiv",
-        "body": "Această aplicație nu acceptă acest tip de dispozitiv, de exemplu o aplicație doar pentru iPad pe un iPhone sau o aplicație pentru iPhone pe un Apple TV. Alege alt IPA."
+        "body": "Această aplicație nu acceptă acest model de dispozitiv sau tip de dispozitiv. Alege o versiune creată pentru acest dispozitiv sau un alt fișier IPA."
       },
       "no_arm64_build": {
         "title": "Nicio versiune pentru iPhone sau iPad",

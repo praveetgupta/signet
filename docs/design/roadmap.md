@@ -71,7 +71,6 @@ Every feature below maps to the phases that deliver it. "Automatic" means the us
     - a pseudo-locale (accented and about 40 % longer) for catching truncation and untranslated strings, plus screenshot tests in German (long), Arabic (RTL) and Japanese (CJK)
   - done along the way: the 2FA code field takes the length Apple asks for, 4-digit codes for older (`hsa`) accounts included (#40); devices coming and going (a refresh, a cable wiggle) never open a full-screen error, the picker and the Devices page say it quietly (#45); a keyboard shortcut to open the logs, Ctrl+L or ⌘L on macOS (#56)
   - still open:
-    - recovery: a dedicated error for an app that doesn't support the device (installation_proxy `DeviceNotSupportedByThinning`, today the generic `device.install_failed`), with its own screen
     - to check by hand: the sign-in dialog with password managers filling the form (e.g. Bitwarden)
   - progress (one PR per step):
     - [x] 6a: UI package, palettes and the sidebar shell (#28), with a minimal Electron shell (#29, #34)

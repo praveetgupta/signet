@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Không dành cho thiết bị này",
-        "body": "Ứng dụng này không hỗ trợ loại thiết bị này, chẳng hạn ứng dụng chỉ dành cho iPad trên iPhone, hoặc ứng dụng iPhone trên Apple TV. Hãy chọn IPA khác."
+        "body": "Ứng dụng này không hỗ trợ kiểu thiết bị hoặc loại thiết bị này. Hãy chọn bản dựng được tạo cho thiết bị này hoặc tệp IPA khác."
       },
       "no_arm64_build": {
         "title": "Không có bản dựng cho iPhone hoặc iPad",

@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "이 기기용이 아니에요",
-        "body": "이 앱은 이 종류의 기기를 지원하지 않아요. 예를 들어 iPhone에서의 iPad 전용 앱이나 Apple TV에서의 iPhone 앱이 그래요. 다른 IPA를 고르세요."
+        "body": "이 앱은 이 기기 모델이나 기기 유형을 지원하지 않아요. 이 기기용으로 만들어진 빌드나 다른 IPA 파일을 고르세요."
       },
       "no_arm64_build": {
         "title": "iPhone 또는 iPad용 빌드가 없어요",

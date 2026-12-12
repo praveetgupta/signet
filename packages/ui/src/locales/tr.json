@@ -714,7 +714,7 @@
       },
       "unsupported_device": {
         "title": "Bu cihaz için yapılmamış",
-        "body": "Bu uygulama bu tür cihazı desteklemiyor; örneğin iPhone’da yalnızca iPad’e özel bir uygulama ya da Apple TV’de bir iPhone uygulaması. Başka bir IPA seçin."
+        "body": "Bu uygulama bu cihaz modelini veya cihaz türünü desteklemiyor. Bu cihaz için yapılmış bir yapıyı veya başka bir IPA dosyasını seçin."
       },
       "no_arm64_build": {
         "title": "iPhone veya iPad için derleme yok",

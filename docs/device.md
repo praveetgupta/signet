@@ -138,6 +138,7 @@ iOS 17.4 added a second kind of pairing, remote pairing, which newer SideStore b
 | `device.profile_banned` (`0xe8008024`) | Apple blocked this Apple ID's team for sideloading on this device | Use another Apple ID |
 | `device.identity_invalid` (`0xe8008018`) | The signing certificate was revoked or is no longer valid | Sign again with a valid certificate; check the computer's clock |
 | `device.profile_not_found` (`0xe8008015`) | A bundle has no matching profile, or the device registration is still pending | Retry later; re-provision |
+| `signer.unsupported_device` (`DeviceNotSupportedByThinning`) | The IPA's `UISupportedDevices` list excludes every identifier iOS considers this device compatible with | Choose a universal or device-compatible IPA; retrying the same file cannot help |
 | `device.install_failed` | Any other installd error; its name is in the details | See the details |
 | `device.local_network_denied` | macOS refused Signet local network access, so devices on Wi-Fi can't be found | System Settings › Privacy & Security › Local Network › Signet; or use a cable |
 | `device.tunnel_unavailable` | The device didn't open its tunnel (it runs an iOS before 17.4, or refused CoreDeviceProxy) | Update the device to iOS 17.4 or later; reconnect it |

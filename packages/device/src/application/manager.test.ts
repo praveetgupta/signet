@@ -1041,7 +1041,12 @@ describe('install failure classification', () => {
       '… 0xe8008015 (A valid provisioning profile for this executable was not found.)',
       ErrorCode.ProfileNotFound
     ],
-    ['DeviceNotSupportedByThinning', '', ErrorCode.InstallFailed]
+    ['DeviceNotSupportedByThinning', '', ErrorCode.UnsupportedDevice],
+    [
+      'ApplicationVerificationFailed',
+      'DeviceNotSupportedByThinning (Device iPad7,3 not in SupportedDevices list)',
+      ErrorCode.UnsupportedDevice
+    ]
   ])('%s / %s → %s', async (error, description, expected) => {
     const rig = await createRig()
     const handle = await rig.manager.open(rig.device.udid)
