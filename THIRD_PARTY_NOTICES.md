@@ -4414,7 +4414,7 @@ Apache License
    limitations under the License.
 ```
 
-## @sigstore/bundle 5.0.0
+## @sigstore/bundle 5.0.1
 
 License: Apache-2.0
 Copyright: bdehamer@github.com
@@ -4623,7 +4623,7 @@ Apache License
    limitations under the License.
 ```
 
-## @sigstore/core 4.0.1
+## @sigstore/core 4.0.2
 
 License: Apache-2.0
 Copyright: bdehamer@github.com
@@ -5041,7 +5041,7 @@ Apache License
    limitations under the License.
 ```
 
-## @sigstore/sign 5.0.0
+## @sigstore/sign 5.1.2
 
 License: Apache-2.0
 Copyright: bdehamer@github.com
@@ -5250,7 +5250,7 @@ Apache License
    limitations under the License.
 ```
 
-## @sigstore/tuf 5.0.0
+## @sigstore/tuf 5.0.2
 
 License: Apache-2.0
 Copyright: bdehamer@github.com
@@ -5459,7 +5459,7 @@ Apache License
    limitations under the License.
 ```
 
-## @sigstore/verify 4.1.2
+## @sigstore/verify 4.1.5
 
 License: Apache-2.0
 Copyright: bdehamer@github.com
@@ -6383,7 +6383,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## @tufjs/models 5.0.0
+## @tufjs/models 5.0.3
 
 License: MIT
 Copyright: bdehamer@github.com
@@ -7022,7 +7022,7 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## cacache 21.0.1
+## cacache 21.0.2
 
 License: ISC
 Copyright: GitHub Inc.
@@ -7219,7 +7219,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## electron-updater 6.8.10
+## electron-updater 6.8.11
 
 License: MIT
 Copyright: Vladimir Krivosheev
@@ -7248,7 +7248,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## electron 44.9.1
+## electron 44.12.2
 
 License: MIT
 Copyright: Electron Community
@@ -8143,7 +8143,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## make-fetch-happen 16.0.1
+## make-fetch-happen 16.0.2
 
 License: ISC
 Copyright: GitHub Inc.
@@ -10192,7 +10192,7 @@ The above copyright notice and this permission notice (including the next paragr
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## sigstore 5.0.0
+## sigstore 5.0.2
 
 License: Apache-2.0
 Copyright: bdehamer@github.com
@@ -10844,7 +10844,7 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## tuf-js 6.0.0
+## tuf-js 6.0.3
 
 License: MIT
 Copyright: bdehamer@github.com
@@ -11604,7 +11604,7 @@ SOFTWARE.
 
 - @electron-internal/extract-zip 1.0.5: BSD-2-Clause
 - @npmcli/agent 5.0.2: ISC
-- @sigstore/verify 4.1.2: Apache-2.0
+- @sigstore/verify 4.1.5: Apache-2.0
 - client-only 0.0.1: MIT
 - lazy-val 1.0.5: MIT
 - proxy-agent-negotiate 1.1.0: MIT

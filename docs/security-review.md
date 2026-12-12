@@ -44,8 +44,8 @@
 - Release files also carry `SHA256SUMS.txt`, individual Sigstore bundles, and GitHub build-provenance attestations for manual verification.
 - The macOS self-signed certificate gives versions a stable local code-signing identity but is not Apple notarisation and is not treated as release-authenticity proof.
 - Release actions are pinned by commit SHA. The release workflow verifies macOS code signatures before upload.
-- Runtime dependency licenses are audited and shipped in `THIRD_PARTY_NOTICES.md`; `pnpm audit:security` runs in CI.
-- Dependency overrides and pnpm patches are checked in, including the Sigstore patches needed for Electron's BoringSSL behavior.
+- Runtime dependency licenses are audited and shipped in `THIRD_PARTY_NOTICES.md`; `pnpm audit:security` audits the whole dependency graph for moderate-and-higher advisories in CI. The one remaining moderate glob advisory is explicitly ignored because it requires a build-time path containing braces, which Signet's checkout and CI paths do not use.
+- Dependency overrides are checked in; Sigstore 4.0.2 and @tufjs/models 5.0.3 name SHA-256 themselves for Electron's BoringSSL behavior.
 
 ## Residual risks and honest limits
 

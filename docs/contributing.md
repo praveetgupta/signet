@@ -141,7 +141,7 @@ Trusted Apple signing is prepared but inactive until the maintainer adds five re
 
 Signet is an AGPL-3.0-or-later derivative of IPAForge; preserve upstream attribution and license notices. Use public specs and other projects as **references**, but do not copy code unless its license is compatible with AGPL-3.0-or-later and the required attribution is added. Never copy proprietary-licensed code.
 
-When dependencies change, run `pnpm licenses:generate` and commit the regenerated `THIRD_PARTY_NOTICES.md`. CI runs `pnpm check:licenses`: the runtime dependency closure must stay within the allowlisted licenses and the committed notices must be current. CI also runs `pnpm audit:security`, so newly disclosed moderate-or-higher dependency vulnerabilities block the build until they are fixed or deliberately triaged.
+When dependencies change, run `pnpm licenses:generate` and commit the regenerated `THIRD_PARTY_NOTICES.md`. CI runs `pnpm check:licenses`: the runtime dependency closure must stay within the allowlisted licenses and the committed notices must be current. CI also runs `pnpm audit:security` across production and development dependencies, so newly disclosed moderate-or-higher dependency vulnerabilities block the build until they are fixed or deliberately triaged. One build-time glob advisory is explicitly ignored because it requires a checkout path containing braces.
 
 ## See Also
 

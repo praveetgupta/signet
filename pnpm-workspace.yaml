@@ -9,18 +9,22 @@ allowBuilds:
   # Squirrel.Windows only; the Windows installer is NSIS, so its download script is not needed.
   electron-winstaller: false
 
-patchedDependencies:
-  '@sigstore/core@4.0.1': patches/@sigstore__core@4.0.1.patch
-  '@tufjs/models@5.0.0': patches/@tufjs__models@5.0.0.patch
+# Transitive dependencies pinned to fixed versions (security advisories).
+auditConfig:
+  ignoreGhsas:
+    # Build-time glob 7: absolute ignore patterns can be bypassed only when the checkout path contains braces.
+    - GHSA-c6wh-w8c3-cv3g
 
-# Transitive dependencies pinned to their patched versions (Dependabot alerts).
 overrides:
   undici@>=7 <7.30.1: 7.30.1
   fast-uri@<3.1.9: 3.1.9
   seroval@<1.6.11: 1.6.11
+  # Sigstore 4.0.2 names SHA-256 itself, replacing the local BoringSSL compatibility patch.
+  '@sigstore/core@>=4 <4.0.2': 4.0.2
   # glob: ignore-pattern advisories. minimatch: ReDoS and incorrect escaping advisories.
-  # cross-spawn: Windows argument/command injection advisories.
+  # cross-spawn: Windows argument/command injection advisories. tar: extraction containment advisories.
   glob@>=9 <14.0.6: 14.0.6
+  tar@>=7 <8.0.2: 8.0.2
   minimatch@>=7 <11.0.10: 11.0.10
   cross-spawn@>=7 <7.1.2: 7.1.2
   # ws: memory-exhaustion advisory in unbounded automatic pong responses.
