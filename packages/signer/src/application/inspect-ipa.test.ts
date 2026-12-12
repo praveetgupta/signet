@@ -15,8 +15,10 @@ import { MINIMUM_OS_VERSION } from '@signer/domain/bundle/info-keys.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import {
   CPU_SUBTYPE_ARM_V7,
-  CPU_TYPE_ARM
+  CPU_TYPE_ARM,
+  LC_BUILD_VERSION
 } from '@signer/domain/macho/constants.ts'
+import { packVersion } from '@signer/domain/macho/version.ts'
 import { planSideloadIdentity } from '@signer/domain/sideload/identity-plan.ts'
 import { writeIpa } from '@signer/infrastructure/ipa/index.ts'
 import {
@@ -68,6 +70,28 @@ const asArmv7 = (executable: Uint8Array): Uint8Array => {
   view.setInt32(4, CPU_TYPE_ARM, true)
   view.setInt32(8, CPU_SUBTYPE_ARM_V7, true)
   return bytes
+}
+
+/** A copy of a thin Mach-O whose LC_BUILD_VERSION minimum is replaced. */
+const withMinimumOs = (
+  executable: Uint8Array,
+  major: number,
+  minor = 0
+): Uint8Array => {
+  const bytes = executable.slice()
+  const view = new DataView(bytes.buffer)
+  const ncmds = view.getUint32(16, true)
+  let offset = 32
+  for (let index = 0; index < ncmds; index++) {
+    const cmd = view.getUint32(offset, true)
+    const size = view.getUint32(offset + 4, true)
+    if (cmd === LC_BUILD_VERSION) {
+      view.setUint32(offset + 12, packVersion(major, minor), true)
+      return bytes
+    }
+    offset += size
+  }
+  throw new Error('fixture has no LC_BUILD_VERSION')
 }
 
 /** The fixture app with an ExtensionKit extension, a watch app and its extension. */
@@ -212,6 +236,20 @@ describe('inspectIpa', () => {
 
     expect(lower.app.minimumOSVersion).toBe('14.0')
     expect(higher.app.minimumOSVersion).toBe('15.0')
+  })
+
+  it('does not let a nested executable raise the main app minimum', async () => {
+    const tree = nestedTree()
+    setFile(
+      tree,
+      'Extensions/Kit.appex/Kit',
+      withMinimumOs(fileAt(tree, 'Extensions/Kit.appex/Kit'), 26),
+      0o755
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+
+    expect(inspection.app.minimumOSVersion).toBe('14.0')
   })
 
   it('reports privacy and capability declarations', async () => {
