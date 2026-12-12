@@ -256,7 +256,13 @@ export const createFileDownloadStore = (
       for (;;) {
         const { done, value } = await reader.read()
         if (done) break
-        await file.write(value)
+        let written = 0
+        while (written < value.length) {
+          const { bytesWritten } = await file.write(value, written)
+          if (bytesWritten === 0)
+            throw new Error('partial download write made no progress')
+          written += bytesWritten
+        }
       }
     } finally {
       await file.close()
