@@ -9,16 +9,27 @@ const sha256 = z
   .string()
   .regex(/^[0-9a-f]{64}$/i, 'SHA-256 as 64 hex characters')
 
-/** A GitHub release asset. `tag` defaults to the latest release. */
-const githubSchema = z.object({
-  repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'owner/name'),
-  tag: z.string().min(1).optional(),
-  /** The asset's name, e.g. `SideStore.ipa`; one `*` stands for any text (`StikDebug-*.ipa`). */
-  asset: z
-    .string()
-    .min(1)
-    .refine((name) => name.split('*').length <= 2, 'at most one *')
-})
+/** A GitHub release asset. `tag` pins one release; `tagPattern` follows the newest release whose tag fits it; neither means the latest release. */
+const githubSchema = z
+  .object({
+    repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'owner/name'),
+    tag: z.string().min(1).optional(),
+    /** Release tag pattern for repositories publishing several products; one `*` stands for any text. */
+    tagPattern: z
+      .string()
+      .min(1)
+      .refine((tag) => tag.split('*').length <= 2, 'at most one *')
+      .optional(),
+    /** The asset's name, e.g. `SideStore.ipa`; one `*` stands for any text (`StikDebug-*.ipa`). */
+    asset: z
+      .string()
+      .min(1)
+      .refine((name) => name.split('*').length <= 2, 'at most one *')
+  })
+  .refine(
+    (location) => !(location.tag && location.tagPattern),
+    'tag and tagPattern are alternatives'
+  )
 
 export const githubLocationSchema = z.object({
   github: githubSchema,

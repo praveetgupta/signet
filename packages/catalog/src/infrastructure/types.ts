@@ -20,8 +20,10 @@ export type GithubLookup =
 
 export type GithubQuery = {
   readonly repo: string
-  /** Release tag; the latest release when omitted. */
+  /** Release tag; the latest release when neither this nor `tagPattern` is given. */
   readonly tag?: string | undefined
+  /** Newest release whose tag fits this one-`*` pattern, for repositories publishing several products. */
+  readonly tagPattern?: string | undefined
   readonly asset: string
 }
 

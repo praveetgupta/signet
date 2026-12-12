@@ -42,8 +42,13 @@ export const githubReleaseSchema = z.looseObject({
 const releasePath = (tag: string | undefined): string =>
   tag ? `releases/tags/${encodeURIComponent(tag)}` : 'releases/latest'
 
+const githubReleaseListSchema = z.array(githubReleaseSchema)
+
 const releaseUrl = (deps: CatalogDeps, { repo, tag }: GithubQuery): string =>
   `${deps.config.githubApi}/repos/${repo}/${releasePath(tag)}`
+
+const releaseListUrl = (deps: CatalogDeps, repo: string): string =>
+  `${deps.config.githubApi}/repos/${repo}/releases?per_page=10`
 
 const header = (response: HttpResponse, name: string): string | undefined =>
   Object.entries(response.headers).find(
@@ -54,15 +59,16 @@ const isRateLimited = (response: HttpResponse): boolean =>
   response.status === 429 ||
   (response.status === 403 && header(response, 'x-ratelimit-remaining') === '0')
 
-const fetchRelease = async (
+const githubBody = async (
   deps: CatalogDeps,
-  query: GithubQuery,
+  url: string,
+  repo: string,
   signal?: AbortSignal
-): Promise<GithubRelease | undefined> => {
+): Promise<Uint8Array | undefined> => {
   const timeout = AbortSignal.timeout(deps.config.requestTimeoutMs)
   const response = await deps.http.request({
     method: 'GET',
-    url: releaseUrl(deps, query),
+    url,
     headers: {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
@@ -74,15 +80,49 @@ const fetchRelease = async (
   if (response.status === 404) return undefined
   if (isRateLimited(response))
     throw new SignetError(ErrorCode.GithubRateLimited, {
-      data: { repo: query.repo }
+      data: { repo }
     })
   if (response.status !== 200) {
     throw new SignetError(ErrorCode.CatalogUnavailable, {
-      message: `GitHub answered HTTP ${response.status} for ${query.repo}`,
-      data: { repo: query.repo, status: response.status }
+      message: `GitHub answered HTTP ${response.status} for ${repo}`,
+      data: { repo, status: response.status }
     })
   }
-  return githubReleaseSchema.parse(JSON.parse(utf8Decode(body)))
+
+  return body
+}
+
+const fetchRelease = async (
+  deps: CatalogDeps,
+  query: GithubQuery,
+  signal?: AbortSignal
+): Promise<GithubRelease | undefined> => {
+  if (query.tag || !query.tagPattern) {
+    const body = await githubBody(
+      deps,
+      releaseUrl(deps, query),
+      query.repo,
+      signal
+    )
+
+    return body
+      ? githubReleaseSchema.parse(JSON.parse(utf8Decode(body)))
+      : undefined
+  }
+
+  const body = await githubBody(
+    deps,
+    releaseListUrl(deps, query.repo),
+    query.repo,
+    signal
+  )
+  if (!body) return undefined
+
+  return githubReleaseListSchema
+    .parse(JSON.parse(utf8Decode(body)))
+    .find((release) =>
+      matchesAssetName(release.tag_name, query.tagPattern ?? '')
+    )
 }
 
 const sha256Of = (digest: string | null | undefined): string | undefined =>
@@ -126,7 +166,8 @@ const releasePageFallback = async (
   error: unknown,
   signal: AbortSignal | undefined
 ): Promise<GithubLookup | undefined> => {
-  if (!canUseReleasePage(error, signal)) return undefined
+  // A tag pattern first has to be resolved through the API's release list; guessing one from HTML would not be strict.
+  if (query.tagPattern || !canUseReleasePage(error, signal)) return undefined
   try {
     const fallback = await findGithubAssetHtml(deps, query, signal)
     if (fallback.kind !== 'found') return undefined
