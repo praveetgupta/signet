@@ -1502,6 +1502,7 @@
       "aidoku": "以可自定义的书库和离线下载阅读漫画。",
       "itorrent": "Torrent 客户端。使用 Firebase Analytics。",
       "code": "在专为 iPhone 和 iPad 打造的桌面风格 IDE 中编辑代码。",
+      "bitwardenAuthenticator": "在加密保管库中生成并同步双因素代码。",
       "twindesk": "将手机和电脑当作同一个工作台使用。",
       "openscreensharing": "用于 Mac 屏幕共享、VNC 或 RDP 的远程桌面客户端。",
       "reynard": "以 Gecko、Firefox 扩展、跟踪保护和 DNS over HTTPS 浏览网页。",
@@ -1510,6 +1511,7 @@
     },
     "catalogDetails": {
       "itorrent": "iTorrent 通过文件集成和后台传输来下载和管理种子。 iTorrent 项目声称它包括用于使用分析和崩溃报告的 Firebase Analytics 和 Crashlytics。",
+      "bitwardenAuthenticator": "Bitwarden Authenticator 是 Bitwarden 的免费开源应用程序，用于基于时间的双因素身份验证代码。它可以在设备上保存代码或将其与您选择的 Bitwarden 帐户同步； Bitwarden 表示保管库内容是端到端加密的，因此无法读取它们。您可以导入或导出代码、使用摄像头扫描二维码并使用生物识别技术保护保管库。\n\n官方下载的是 Xcode 导出的压缩包，在 Signet 读取其中的 40 MB IPA 之前大约有 61 MB。它在iPhone和iPad上支持iOS 15或更高版本，并且没有应用程序扩展，因此它只使用一个App ID。如果启用生物识别解锁，它会要求相机扫描 QR 码和 Face ID。它声明远程通知后台工作和应用程序/钥匙串组以进行 Bitwarden 数据共享；它不会削弱传输安全或共享文件。该应用程序本身没有苹果隐私清单。其捆绑的 Firebase 隐私清单声明了应用程序功能或分析的崩溃和诊断数据，不链接到身份，也不用于跟踪。\n\nBitwarden 的密码管理器是一个单独审查的候选产品，并不在 Signet 的目录中：它的六个嵌套应用程序/扩展程序将消耗免费 Apple ID 上的七个应用程序 ID，并且免费配置无法授予 AutoFill 凭据提供者权利等关键功能，因此重要的集成将被部分破坏。 Bitwarden Authenticator 没有该成本。 Bitwarden 的 iOS 应用程序是 GPLv3； Signet 链接到 Bitwarden 的官方版本，而不是重新托管它。",
       "twindesk": "将 iPhone 或 iPad 与 Mac、Windows 或 Linux 电脑用作一张办公桌，提供屏幕共享、文件传输、剪贴板同步、通知、摄像头、麦克风以及通过 Wi-Fi、USB 或蓝牙进行远程控制。\n\nTwinDesk 设计为本地工作。 TwinDesk 项目声称它没有帐户、云服务、分析或遥测。它可以使用本地网络、蓝牙、照片、相机和麦克风，以及用于粗略定位和音频的可选背景模式； iOS 在授予访问权限之前会询问。",
       "openscreensharing": "Open Screen Sharing通过macOS屏幕共享、VNC和RDP连接到计算机。它可以使用本地网络查找并连接到计算机，并且可以在连接时使用麦克风和背景音频进行语音。\n\n该项目的苹果隐私清单指出，该应用程序不会跟踪用户，也不会收集数据。",
       "linuxrunner": "LinuxRunner无需越狱即可在iPhone和iPad上运行ARM64 Linux程序和可选的桌面环境； JIT 是可选的。 Linux 系统和模式是在应用程序内单独下载的，可能需要许多 GB 的存储空间。可选模式可以使 SSH、RDP 和自托管服务在您的网络上可访问。\n\n该应用程序声明对本地网络、蓝牙串行设备、相机、位置和后台位置的访问。 iOS 在授予访问权限之前会进行询问。上游表示，在您安装并启动它们之前，模式将处于关闭状态。它说位置仅用于 Linux 程序或保持 Linux 运行，LinuxRunner 不会存储或发送它。除非禁用，否则该应用程序可以每天检查 GitHub 一次更新。 Signet 的审查发现没有已知的分析或崩溃报告 SDK，但该版本没有 Apple 隐私清单。 iOS 15 是一个预期目标，尚未得到广泛验证；上游推荐更新的设备和版本。",

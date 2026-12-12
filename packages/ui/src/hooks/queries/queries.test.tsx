@@ -61,6 +61,7 @@ describe('query hooks over the fake Engine', () => {
       'aidoku',
       'itorrent',
       'code',
+      'bitwarden-authenticator',
       'twindesk',
       'openscreensharing',
       'reynard',

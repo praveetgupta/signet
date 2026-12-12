@@ -1502,6 +1502,7 @@
       "aidoku": "以可自訂的資料庫和離線下載閱讀漫畫。",
       "itorrent": "Torrent 用戶端。使用 Firebase Analytics。",
       "code": "在專為 iPhone 和 iPad 打造的桌面風格 IDE 中編輯程式碼。",
+      "bitwardenAuthenticator": "在加密保管庫中產生並同步雙因素程式碼。",
       "twindesk": "將手機和電腦當作同一個工作台使用。",
       "openscreensharing": "用於 Mac 螢幕共用、VNC 或 RDP 的遠端桌面用戶端。",
       "reynard": "以 Gecko、Firefox 擴充功能、追蹤防護和 DNS over HTTPS 瀏覽網頁。",
@@ -1510,6 +1511,7 @@
     },
     "catalogDetails": {
       "itorrent": "iTorrent 透過檔案整合和背景傳輸來下載和管理種子。 iTorrent 計畫聲稱它包括用於使用分析和崩潰報告的 Firebase Analytics 和 Crashlytics。",
+      "bitwardenAuthenticator": "Bitwarden Authenticator 是 Bitwarden 的免費開源應用程序，用於基於時間的雙重認證程式碼。它可以在裝置上保存程式碼或將其與您選擇的 Bitwarden 帳戶同步；Bitwarden 表示保管庫內容是端對端加密的，因此無法讀取它們。您可以匯入或匯出程式碼、使用攝影機掃描二維碼並使用生物辨識技術保護保管庫。\n\n官方下載的是 Xcode 匯出的壓縮包，在 Signet 讀取其中的 40 MB IPA 之前大約有 61 MB。它在iPhone和iPad上支援iOS 15或更高版本，並且沒有應用程式擴展，因此它只使用一個App ID。如果啟用生物辨識解鎖，它會要求相機掃描 QR 碼和 Face ID。它聲明遠端通知後台工作和應用程式/鑰匙串組以進行 Bitwarden 資料共享；它不會削弱傳輸安全性或共享文件。該應用程式本身沒有蘋果隱私清單。其捆綁的 Firebase 隱私清單聲明了應用程式功能或分析的崩潰和診斷數據，不連結到身份，也不用於追蹤。\n\nBitwarden 的密碼管理器是一個單獨審查的候選產品，並不在 Signet 的目錄中：它的六個嵌套應用程式/擴充程式將消耗免費 Apple ID 上的七個應用程式 ID，並且免費設定無法授予 AutoFill 憑證提供者等關鍵功能，因此重要的關鍵部分將被破壞部分。 Bitwarden Authenticator 沒有該成本。 Bitwarden 的 iOS 應用程式是 GPLv3； Signet 連結到 Bitwarden 的官方版本，而不是重新託管它。",
       "twindesk": "將 iPhone 或 iPad 與 Mac、Windows 或 Linux 電腦用作辦公桌，提供螢幕共享、文件傳輸、剪貼簿同步、通知、相機、麥克風以及透過 Wi-Fi、USB 或藍牙進行遠端控制。\n\nTwinDesk 設計為本地工作。 TwinDesk 計畫聲稱它沒有帳戶、雲端服務、分析或遙測。它可以使用本地網路、藍牙、照片、相機和麥克風，以及用於粗略定位和音訊的可選背景模式； iOS 在授予存取權限之前會詢問。",
       "openscreensharing": "Open Screen Sharing透過macOS螢幕共享、VNC和RDP連接到電腦。它可以使用本地網路查找並連接到計算機，並且可以在連接時使用麥克風和背景音訊進行語音。\n\n該專案的蘋果隱私清單指出，該應用程式不會追蹤用戶，也不會收集資料。",
       "linuxrunner": "LinuxRunner無需越獄即可在iPhone和iPad上運行ARM64 Linux程式和可選的桌面環境； JIT 是可選的。 Linux 系統和模式是在應用程式內單獨下載的，可能需要許多 GB 的儲存空間。可選模式可使 SSH、RDP 和自架服務在您的網路上可存取。\n\n該應用程式聲明對本地網路、藍牙串行設備、相機、位置和後台位置的存取。 iOS 在授予存取權限之前會進行詢問。上游表示，在您安裝並啟動它們之前，模式將處於關閉狀態。它說位置僅用於 Linux 程式或保持 Linux 運行，LinuxRunner 不會儲存或發送它。除非停用，否則該應用程式可以每天檢查 GitHub 一次更新。 Signet 的審查發現沒有已知的分析或崩潰報告 SDK，但該版本沒有 Apple 隱私清單。 iOS 15 是一個預期目標，尚未廣泛驗證；上游建議更新的裝置和版本。",

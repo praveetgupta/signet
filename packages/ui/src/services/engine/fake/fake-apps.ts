@@ -39,6 +39,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true
   },
   code: { name: 'Code', version: '1.12.4', extensions: 1, isCatalog: true },
+  'bitwarden-authenticator': {
+    name: 'Bitwarden Authenticator',
+    version: 'v2026.12.0-bwa',
+    extensions: 0,
+    isCatalog: true,
+    size: 60_796_140
+  },
   twindesk: {
     name: 'TwinDesk',
     version: '3.3.4',

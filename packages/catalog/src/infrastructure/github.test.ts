@@ -141,6 +141,20 @@ describe('findGithubAsset tag patterns', () => {
     })
   })
 
+  it('uses the exact installed tag during refresh even when the channel has a pattern', async () => {
+    const assetName = 'com.bitwarden.authenticator-2026.12.0.ipa.zip'
+    const { deps, requested } = catalogDeps(
+      JSON.stringify(authenticatorRelease(assetName, 'a'.repeat(64)))
+    )
+
+    await expect(
+      findGithubAsset(deps, { ...query, tag: 'v2026.12.0-bwa' })
+    ).resolves.toMatchObject({ kind: 'found' })
+    expect(requested).toEqual([
+      'https://api.github.com/repos/bitwarden/ios/releases/tags/v2026.12.0-bwa'
+    ])
+  })
+
   it('accepts a tag pattern in the manifest, but not beside a pinned tag', () => {
     const location = {
       repo: 'bitwarden/ios',
