@@ -15,9 +15,12 @@ import {
   CPU_TYPE_ARM,
   CPU_TYPE_ARM64,
   CPU_TYPE_ARM64_32,
-  CPU_TYPE_X86_64
+  CPU_TYPE_X86_64,
+  Platform
 } from '@signer/domain/macho/constants.ts'
 import { parseMachO } from '@signer/domain/macho/parse.ts'
+import type { MachOFile } from '@signer/domain/macho/types.ts'
+import { formatVersion } from '@signer/domain/macho/version.ts'
 import type { MachOLimits } from '@signer/domain/types.ts'
 
 const KNOWN: readonly (readonly [
@@ -42,6 +45,23 @@ export const architectureOf = (cputype: number, cpusubtype: number): string => {
   const known = KNOWN.find(([type, sub]) => type === cputype && sub === subtype)
 
   return known ? known[2] : `cpu ${cputype}/${subtype}`
+}
+
+/**
+ * The executable's iOS deployment target. Slices normally agree; when they do not, use the highest because
+ * inspection does not model which slice a particular CPU will choose.
+ */
+export const iosDeploymentTargetOf = (macho: MachOFile): string | undefined => {
+  let highest: number | undefined
+  for (const slice of macho.slices) {
+    if (slice.buildVersion?.platform !== Platform.IOS) continue
+    highest =
+      highest === undefined
+        ? slice.buildVersion.minOS
+        : Math.max(highest, slice.buildVersion.minOS)
+  }
+
+  return highest === undefined ? undefined : formatVersion(highest)
 }
 
 /** The architecture of every slice of a Mach-O file; none when the bytes are not a usable Mach-O. */

@@ -65,6 +65,7 @@ export type InspectedApp = {
   readonly name: string
   /** `CFBundleShortVersionString`. */
   readonly version?: string
+  /** The effective minimum OS: the plist value, raised to the executable's deployment target when that is higher. */
   readonly minimumOSVersion?: string
   /** `UIDeviceFamily` (1 iPhone and iPod touch, 2 iPad); Apple's default, iPhone only, when absent. */
   readonly deviceFamilies: readonly number[]

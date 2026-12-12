@@ -11,6 +11,7 @@ import {
 } from '@signer/__tests__/app-tree.ts'
 import { readFixture } from '@signer/__tests__/fixtures.ts'
 import { inspectIpa } from '@signer/application/inspect-ipa.ts'
+import { MINIMUM_OS_VERSION } from '@signer/domain/bundle/info-keys.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import {
   CPU_SUBTYPE_ARM_V7,
@@ -187,6 +188,30 @@ describe('inspectIpa', () => {
       `${MAIN}.${TEAM}.watchkitapp.ext`
     ])
     expect(plan.appGroup).toBe(`group.${MAIN}.${TEAM}`)
+  })
+
+  it("uses the executable's deployment target when the plist omits MinimumOSVersion", async () => {
+    const tree = fixtureAppTree()
+    const info = { ...infoAt(tree, '') }
+    delete info[MINIMUM_OS_VERSION]
+    setFile(tree, 'Info.plist', serializeXmlPlist(info))
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+
+    expect(inspection.app.minimumOSVersion).toBe('14.0')
+  })
+
+  it('uses the higher of the plist and executable deployment targets', async () => {
+    const lowerTree = fixtureAppTree()
+    setInfoKey(lowerTree, MINIMUM_OS_VERSION, '12.0')
+    const higherTree = fixtureAppTree()
+    setInfoKey(higherTree, MINIMUM_OS_VERSION, '15.0')
+
+    const lower = await inspectIpa(await ipaOf(lowerTree))
+    const higher = await inspectIpa(await ipaOf(higherTree))
+
+    expect(lower.app.minimumOSVersion).toBe('14.0')
+    expect(higher.app.minimumOSVersion).toBe('15.0')
   })
 
   it('reports privacy and capability declarations', async () => {

@@ -14,6 +14,7 @@ import {
   APPLICATION_GROUPS,
   KEYCHAIN_ACCESS_GROUPS
 } from '@signer/domain/entitlements/names.ts'
+import { isVersionAtLeast } from '@signer/domain/macho/version.ts'
 import { deviceFamiliesOf } from '@signer/domain/sideload/device-families.ts'
 import type {
   InspectedApp,
@@ -34,20 +35,34 @@ export const isNestedProvisioned = (
 ): bundle is CodeBundle & { readonly kind: NestedBundleKind } =>
   bundle.kind === 'appex' || bundle.kind === 'watch-app'
 
+const higherVersion = (
+  first: string | undefined,
+  second: string | undefined
+): string | undefined => {
+  if (first === undefined) return second
+  if (second === undefined) return first
+
+  return isVersionAtLeast(first, second) ? first : second
+}
+
 export const inspectedApp = (
   bundle: CodeBundle,
   path: string,
-  architectures: readonly string[]
-): InspectedApp =>
-  compact({
+  architectures: readonly string[],
+  deploymentTarget?: string
+): InspectedApp => {
+  const plistMinimum = stringAt(bundle.infoPlist, MINIMUM_OS_VERSION)
+
+  return compact({
     path,
     identifier: bundle.identifier,
     name: bundleName(bundle),
     version: stringAt(bundle.infoPlist, CF_BUNDLE_SHORT_VERSION),
-    minimumOSVersion: stringAt(bundle.infoPlist, MINIMUM_OS_VERSION),
+    minimumOSVersion: higherVersion(plistMinimum, deploymentTarget),
     deviceFamilies: deviceFamiliesOf(bundle.infoPlist),
     architectures
   })
+}
 
 export const inspectedBundle = (
   bundle: CodeBundle & { readonly kind: NestedBundleKind }

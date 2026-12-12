@@ -8,9 +8,13 @@ import { IPA_PAYLOAD_DIR } from '@signer/domain/bundle/layout.ts'
 import { joinPath, readFile } from '@signer/domain/bundle/tree.ts'
 import type { BundleTree, CodeBundle } from '@signer/domain/bundle/types.ts'
 import { resolveLimits } from '@signer/domain/config.ts'
-import { architecturesOf } from '@signer/domain/macho/architecture.ts'
+import {
+  architectureOf,
+  iosDeploymentTargetOf
+} from '@signer/domain/macho/architecture.ts'
 import { isEncryptedSlice } from '@signer/domain/macho/encryption.ts'
 import { isMachO, parseMachO } from '@signer/domain/macho/parse.ts'
+import type { MachOFile } from '@signer/domain/macho/types.ts'
 import { capabilityDeclarations } from '@signer/domain/sideload/capability-declarations.ts'
 import {
   declaredGroups,
@@ -45,6 +49,19 @@ const isEncryptedMachO = (data: Uint8Array, limits: SignerLimits): boolean => {
     return parseMachO(data, limits.machO).slices.some(isEncryptedSlice)
   } catch {
     return false
+  }
+}
+
+/** Malformed Mach-O is left to signing, which rejects or skips it. */
+const parseExecutable = (
+  executable: Uint8Array | undefined,
+  limits: SignerLimits
+): MachOFile | undefined => {
+  if (!executable) return undefined
+  try {
+    return parseMachO(executable, limits.machO)
+  } catch {
+    return undefined
   }
 }
 
@@ -99,14 +116,17 @@ export const inspectIpa = async (
         )?.dict
     )
     const entitlements = entitlementDicts[0]
-    const architectures = executable
-      ? architecturesOf(executable, limits.machO)
-      : []
+    const macho = parseExecutable(executable, limits)
+    const architectures =
+      macho?.slices.map((slice) =>
+        architectureOf(slice.cputype, slice.cpusubtype)
+      ) ?? []
     const inspection: IpaInspection = {
       app: inspectedApp(
         main,
         joinPath(IPA_PAYLOAD_DIR, ipa.appName),
-        architectures
+        architectures,
+        macho ? iosDeploymentTargetOf(macho) : undefined
       ),
       nested: nested.map(inspectedBundle),
       ...declaredGroups(main, entitlements),

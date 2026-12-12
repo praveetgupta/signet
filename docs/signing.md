@@ -29,11 +29,11 @@ An iPhone only runs code that carries a valid signature from a certificate Apple
 - `signer.encrypted_binary` when any Mach-O in the app is FairPlay-encrypted;
 - `signer.extension_prefix` when an extension or watch app ID is not under the app's ID.
 
-It also records what the app needs from a device: its `MinimumOSVersion`, its device families (`UIDeviceFamily`: 1 for iPhone and iPod touch, 2 for iPad, 3 for Apple TV, 7 for Apple Vision Pro; iPhone only when the key is absent, as on Apple's side) and the architectures of the main executable's slices (`arm64`, `arm64e`, `armv7`, …). `checkCompatibility(inspection, device)` compares them with the target device and returns the first problem, or nothing; `assertCompatible` throws it:
+It also records what the app needs from a device: its effective minimum OS (`MinimumOSVersion`, or the executable's iOS deployment target when that target is higher or the plist key is absent), its device families (`UIDeviceFamily`: 1 for iPhone and iPod touch, 2 for iPad, 3 for Apple TV, 7 for Apple Vision Pro; iPhone only when the key is absent, as on Apple's side) and the architectures of the main executable's slices (`arm64`, `arm64e`, `armv7`, …). `checkCompatibility(inspection, device)` compares them with the target device and returns the first problem, or nothing; `assertCompatible` throws it:
 
 | Check | Fails with | `data` |
 |---|---|---|
-| The device's OS is at least `MinimumOSVersion` (dotted, numeric: `9.3.5` < `10.0` < `26.1`). An iPhone or iPad app on a Vision Pro is compared with the iOS release visionOS runs it as (visionOS 1 as iOS 17, 2 as 18, from 26 the same number) | `signer.unsupported_ios` | `minimumOSVersion`, `iosVersion` |
+| The device's OS is at least the effective minimum (dotted, numeric: `9.3.5` < `10.0` < `26.1`). An iPhone or iPad app on a Vision Pro is compared with the iOS release visionOS runs it as (visionOS 1 as iOS 17, 2 as 18, from 26 the same number) | `signer.unsupported_ios` | `minimumOSVersion`, `iosVersion` |
 | The device runs one of the app's families: an iPhone or iPod touch needs family 1; an iPad takes 1 or 2, since it runs iPhone apps in compatibility mode; an Apple TV (`AppleTV`) only 3; a Vision Pro (`RealityDevice`) 1, 2 or 7. Other device classes are not checked | `signer.unsupported_device` | `deviceFamilies`, `deviceClass` |
 | The main executable has an `arm64` or `arm64e` slice. Devices that run current iOS are 64-bit only, so a 32-bit-only (`armv7`) or simulator (`x86_64`) build fails. An executable that cannot be read is left to signing | `signer.no_arm64_build` | `architectures`, `supported` |
 
