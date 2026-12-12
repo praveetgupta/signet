@@ -19,6 +19,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     ish: 'preload.catalog.ish',
     linuxrunner: 'preload.catalog.linuxrunner',
     retroarch: 'preload.catalog.retroarch',
+    scummvm: 'preload.catalog.scummvm',
     provenance: 'preload.catalog.provenance',
     dolphinios: 'preload.catalog.dolphinios',
     utm: 'preload.catalog.utm',
@@ -34,6 +35,7 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   openscreensharing: 'preload.catalogDetails.openscreensharing',
   linuxrunner: 'preload.catalogDetails.linuxrunner',
   retroarch: 'preload.catalogDetails.retroarch',
+  scummvm: 'preload.catalogDetails.scummvm',
   provenance: 'preload.catalogDetails.provenance',
   dolphinios: 'preload.catalogDetails.dolphinios'
 }

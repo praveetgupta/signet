@@ -68,6 +68,7 @@ describe('query hooks over the fake Engine', () => {
       'ish',
       'linuxrunner',
       'retroarch',
+      'scummvm',
       'provenance',
       'dolphinios',
       'utm',

@@ -16,6 +16,7 @@ import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import {
   CODE_APP_ICON_URL,
   RETROARCH_APP_ICON_URL,
+  SCUMMVM_APP_ICON_URL,
   withSupplementaryArtwork
 } from '@catalog/domain/supplementary-artwork.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
@@ -183,6 +184,10 @@ describe('manifest', () => {
       (app) => app.id === 'retroarch'
     )
     expect(undecoratedRetroArch).not.toHaveProperty('iconUrl')
+    const undecoratedScummVM = DEFAULT_MANIFEST.apps.find(
+      (app) => app.id === 'scummvm'
+    )
+    expect(undecoratedScummVM).not.toHaveProperty('iconUrl')
 
     const code = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
       (app) => app.id === 'code'
@@ -199,6 +204,14 @@ describe('manifest', () => {
       bundleId: 'com.libretro.RetroArchiOS11',
       iconUrl: RETROARCH_APP_ICON_URL,
       tint: '#333333'
+    })
+    const scummvm = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
+      (app) => app.id === 'scummvm'
+    )
+    expect(scummvm).toMatchObject({
+      bundleId: 'org.scummvm.scummvm',
+      iconUrl: SCUMMVM_APP_ICON_URL,
+      tint: '#CC6600'
     })
     expect(
       withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(

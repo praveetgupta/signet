@@ -342,6 +342,26 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'scummvm',
+    name: 'ScummVM',
+    bundleId: 'org.scummvm.scummvm',
+    kind: 'app',
+    license: 'GPL-3.0',
+    minimumIos: '9.0',
+    iconUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dc/09/99/dc0999e9-f4fb-66ec-5b8a-08d63efecd81/AppIcon-0-1x_U007epad-0-11-0-85-220-0.png/512x512bb.jpg',
+    tint: '#CC6600',
+    channels: {
+      stable: {
+        url: 'https://downloads.scummvm.org/frs/scummvm/2026.4.0/scummvm-2026.4.0-ios9-15.5-armv7-arm64-signed.ipa',
+        sha256:
+          'f2e837993c6f466b55622f9f230cd4b8039e01246fb5824050d26ba54be6df0f',
+        size: 148282206,
+        version: '2026.4.0'
+      }
+    }
+  },
+  {
     id: 'provenance',
     name: 'Provenance',
     bundleId: 'org.provenance-emu.provenance',

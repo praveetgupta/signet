@@ -1,6 +1,7 @@
-// Artwork reviewed into an app release rather than carried by the remotely updated manifest. This exists for a
-// catalog app whose upstream repository publishes no safe raster icon. Because these entries ship with Signet, they
-// do not give the remote manifest a new tracking host and older clients can keep validating catalog/sources.json.
+// Artwork reviewed into an app release rather than carried by the remotely updated manifest. This exists when a
+// catalog app's upstream project publishes no safe raster icon, or when its direct release does not establish a
+// trusted GitHub repository for remote icon metadata. Because these entries ship with Signet, they do not give the
+// remote manifest a new tracking host and older clients can keep validating catalog/sources.json.
 import { normaliseIconUrl } from '@catalog/domain/icon.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
 
@@ -11,6 +12,10 @@ export const CODE_APP_ICON_URL =
 /** RetroArch's official App Store artwork, hosted on Apple's static image CDN and matched to the sideload bundle by app review. */
 export const RETROARCH_APP_ICON_URL =
   'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3a/fe/54/3afe5483-a53a-150d-7524-cd1dc40cb915/Default-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg'
+
+/** ScummVM's official App Store artwork, hosted on Apple's static image CDN and matched to the sideload bundle by app review. */
+export const SCUMMVM_APP_ICON_URL =
+  'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dc/09/99/dc0999e9-f4fb-66ec-5b8a-08d63efecd81/AppIcon-0-1x_U007epad-0-11-0-85-220-0.png/512x512bb.jpg'
 
 const entries = [
   {
@@ -24,6 +29,12 @@ const entries = [
     bundleId: 'com.libretro.RetroArchiOS11',
     iconUrl: RETROARCH_APP_ICON_URL,
     tint: '#333333'
+  },
+  {
+    id: 'scummvm',
+    bundleId: 'org.scummvm.scummvm',
+    iconUrl: SCUMMVM_APP_ICON_URL,
+    tint: '#CC6600'
   }
 ] as const
 

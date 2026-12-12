@@ -76,6 +76,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 1,
     isCatalog: true
   },
+  scummvm: {
+    name: 'ScummVM',
+    version: '2026.4.0',
+    extensions: 0,
+    isCatalog: true,
+    size: 148_282_206
+  },
   provenance: {
     name: 'Provenance',
     version: '3.3.0',
