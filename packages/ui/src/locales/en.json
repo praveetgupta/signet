@@ -1504,7 +1504,7 @@
       "scummvm": "Play classic point-and-click adventures and RPGs.",
       "provenance": "Play games from 50+ retro systems in one polished library.",
       "dolphinios": "GameCube and Wii games in a small, focused emulator.",
-      "vcmi": "Play Heroes of Might and Magic III with your own game data.",
+      "vcmi": "Play Heroes III with your game data.",
       "utm": "Faster virtual machines; enable JIT via StikDebug or similar.",
       "utmSe": "Slower virtual machines that work without JIT."
     },
