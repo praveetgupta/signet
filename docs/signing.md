@@ -29,6 +29,8 @@ An iPhone only runs code that carries a valid signature from a certificate Apple
 - `signer.encrypted_binary` when any Mach-O in the app is FairPlay-encrypted;
 - `signer.extension_prefix` when an extension or watch app ID is not under the app's ID.
 
+An Xcode-style export archive is accepted when it contains exactly one `.ipa`; dSYMs, build results and other export artifacts are ignored. An archive with no candidate, several candidates or nested wrapping is refused.
+
 It also records what the app needs from a device: its effective minimum OS (`MinimumOSVersion`, or the main executable's iOS deployment target when that target is higher or the plist key is absent), its device families (`UIDeviceFamily`: 1 for iPhone and iPod touch, 2 for iPad, 3 for Apple TV, 7 for Apple Vision Pro; iPhone only when the key is absent, as on Apple's side) and the architectures of the main executable's slices (`arm64`, `arm64e`, `armv7`, …). Targets in nested extensions and frameworks are not folded in because they can belong to optional or conditionally loaded features; using their maximum would reject devices that can still run the main app. `checkCompatibility(inspection, device)` compares them with the target device and returns the first problem, or nothing; `assertCompatible` throws it:
 
 | Check | Fails with | `data` |

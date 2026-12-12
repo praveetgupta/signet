@@ -163,6 +163,62 @@ describe('IPA round trip', () => {
     expect(toHex(a ?? new Uint8Array())).toBe(toHex(b ?? new Uint8Array()))
   })
 
+  it('reads the one ipa inside an Xcode export archive and ignores export artifacts', async () => {
+    const inner = await collect(
+      writeIpa(
+        {
+          appName: 'Wrapped.app',
+          app: new Map([
+            [
+              'Info.plist',
+              { kind: 'file', data: utf8Encode('info'), mode: 0o644 }
+            ]
+          ]),
+          extras: new Map()
+        },
+        { logger }
+      )
+    )
+    const outer = await zipOf([
+      ['export/Wrapped.ipa', inner],
+      ['export/dSYMs/Wrapped.dwarf', utf8Encode('debug')],
+      ['export/build.xcresult/Info.plist', utf8Encode('build')]
+    ])
+
+    const ipa = await readIpa(bytesFileSource('export.zip', outer), { logger })
+
+    expect(ipa.appName).toBe('Wrapped.app')
+    expect(ipa.app.get('Info.plist')).toEqual({
+      kind: 'file',
+      data: utf8Encode('info'),
+      mode: 0o644
+    })
+    expect(ipa.extras.size).toBe(0)
+  })
+
+  it('refuses an archive with more than one candidate ipa', async () => {
+    const inner = await collect(
+      writeIpa(
+        {
+          appName: 'Wrapped.app',
+          app: new Map([
+            ['Info.plist', { kind: 'file', data: utf8Encode('x'), mode: 0o644 }]
+          ]),
+          extras: new Map()
+        },
+        { logger }
+      )
+    )
+    const outer = await zipOf([
+      ['export/One.ipa', inner],
+      ['export/Two.ipa', inner]
+    ])
+
+    await expect(
+      readIpa(bytesFileSource('export.zip', outer), { logger })
+    ).rejects.toMatchObject({ code: ErrorCode.InvalidBundle })
+  })
+
   it.skipIf(!isMac)(
     "produces an archive that macOS extracts with Apple's signature still valid",
     async () => {
