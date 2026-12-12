@@ -99,6 +99,63 @@ describe('the Preload page', () => {
     )
   }, 20_000)
 
+  it('shows the access an IPA declares before installing it', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'SideStore')
+    const item = await row('SideStore')
+
+    await user.click(
+      within(item).getByRole('button', {
+        name: t('preload.access.title', { name: 'SideStore' })
+      })
+    )
+    const dialog = await screen.findByRole('dialog')
+    expect(
+      within(dialog).getByText(t('preload.access.permission.localNetwork'))
+    ).toBeDefined()
+    expect(within(dialog).getByText('UIBackgroundModes')).toBeDefined()
+    expect(within(dialog).getByText('NSAllowsArbitraryLoads')).toBeDefined()
+    expect(within(dialog).getByText('get-task-allow')).toBeDefined()
+
+    await user.click(
+      within(dialog).getByRole('button', { name: t('preload.detail.close') })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  }, 20_000)
+
+  it('shows privacy facts declared by a direct IPA file', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+
+    await user.click(
+      await screen.findByRole('button', { name: t('preload.add.choose') })
+    )
+    const item = await row('MyGame')
+    await user.click(
+      within(item).getByRole('button', {
+        name: t('preload.access.title', { name: 'MyGame' })
+      })
+    )
+
+    const dialog = await screen.findByRole('dialog')
+    expect(
+      within(dialog).getByText(t('preload.access.permission.camera'))
+    ).toBeDefined()
+    expect(
+      within(dialog).getByText(t('preload.access.permission.photoLibrary'))
+    ).toBeDefined()
+    expect(
+      within(dialog).getByText(t('preload.access.fileSharing'))
+    ).toBeDefined()
+    expect(
+      within(dialog).getByText('NSPrivacyAccessedAPICategoryFileTimestamp')
+    ).toBeDefined()
+    expect(
+      within(dialog).getByText(t('preload.access.noAtsExceptions'))
+    ).toBeDefined()
+  }, 20_000)
+
   it('shares one plan query while a duplicate waits for customization', async () => {
     const user = userEvent.setup()
     const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {})

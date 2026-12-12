@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
+import { AccessFacts } from '@ui/features/preload/home/components/access-facts.tsx'
 import { InspectionChips } from '@ui/features/preload/home/components/inspection-chips.tsx'
 import { InstallChips } from '@ui/features/preload/home/components/install-chips.tsx'
 import { RowChip } from '@ui/features/preload/home/components/row-chip.tsx'
@@ -16,7 +17,8 @@ type RowChipsProps = { row: PreloadRow }
 export const RowChips = ({ row }: RowChipsProps) => {
   const { t } = useTranslation()
   const { status, plan, item } = row
-  const customized = customizationOf(item.source) ? (
+  const customization = customizationOf(item.source)
+  const customized = customization ? (
     <RowChip tone="accent">{t('preload.customize.customized')}</RowChip>
   ) : null
   if (status === 'waiting')
@@ -31,13 +33,20 @@ export const RowChips = ({ row }: RowChipsProps) => {
   if (status !== 'ready' || !plan) return customized
   const appIds = plan.appIds.create.length + plan.appIds.reuse.length
   const extensions = Math.max(0, plan.identity.bundles.length - 1)
-  const stripExtensions = customizationOf(item.source)?.stripExtensions === true
+  const stripExtensions = customization?.stripExtensions === true
   const isPairingApp =
     item.source?.kind === 'catalog' && pairingCatalogApps.has(item.source.appId)
+  const access = (
+    <AccessFacts
+      name={customization?.displayName ?? plan.inspection.app.name}
+      capabilities={plan.inspection.capabilities}
+    />
+  )
 
   return (
     <>
       {customized}
+      {access}
       {stripExtensions ? (
         <RowChip tone="accent">{t('preload.customize.stripped')}</RowChip>
       ) : null}

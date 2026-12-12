@@ -237,6 +237,21 @@ export const openCustomize = async () => {
   )
 }
 
+/** The first app's declared access facts open in Preload. */
+export const openAccess = async () => {
+  const button = await waitFor(() => {
+    const found = document.querySelector(
+      'main ul li button[aria-haspopup="dialog"]'
+    )
+    if (!(found instanceof HTMLElement)) throw new Error('no Access yet')
+    return found
+  })
+  button.click()
+  await waitFor(() =>
+    expect(all('[role="dialog"] code').length).toBeGreaterThanOrEqual(1)
+  )
+}
+
 /** The Devices page with its checklist open (LocalDevVPN to install, so with its QR code). */
 export const checklistShown = () =>
   waitFor(() => expect(all('main svg[role="img"]')).toHaveLength(1))

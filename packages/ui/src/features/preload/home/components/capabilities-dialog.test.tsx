@@ -1,0 +1,149 @@
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+
+import { renderInApp } from '@ui/__tests__/hook-wrapper.tsx'
+import { t } from '@ui/__tests__/test-i18n.ts'
+import { CapabilitiesDialog } from '@ui/features/preload/home/components/capabilities-dialog.tsx'
+import type { CapabilityFacts } from '@ui/features/preload/home/utils/capability-facts.ts'
+
+const noop = () => {}
+
+const emptyCapabilities: CapabilityFacts = {
+  usageDescriptions: [],
+  backgroundModes: [],
+  requiredDeviceCapabilities: [],
+  bonjourServices: [],
+  externalAccessoryProtocols: [],
+  applicationQuerySchemes: [],
+  urlSchemes: [],
+  transportSecurity: {
+    allowsArbitraryLoads: false,
+    allowsArbitraryLoadsInMedia: false,
+    allowsArbitraryLoadsInWebContent: false,
+    allowsLocalNetworking: false,
+    exceptionDomains: [],
+    insecureExceptionDomains: []
+  },
+  entitlementKeys: [],
+  activeEntitlementKeys: [],
+  fileSharingEnabled: false,
+  openingDocumentsInPlace: false
+}
+
+const capabilities: CapabilityFacts = {
+  ...emptyCapabilities,
+  usageDescriptions: [
+    'NSCameraUsageDescription',
+    'NSLocalNetworkUsageDescription'
+  ],
+  backgroundModes: ['audio', 'fetch'],
+  bonjourServices: ['_example._tcp'],
+  applicationQuerySchemes: ['other-app'],
+  urlSchemes: ['example'],
+  transportSecurity: {
+    ...emptyCapabilities.transportSecurity,
+    allowsArbitraryLoadsInWebContent: true,
+    exceptionDomains: ['example.test'],
+    insecureExceptionDomains: ['example.test']
+  },
+  entitlementKeys: [
+    'com.apple.developer.kernel.increased-memory-limit',
+    'com.apple.developer.team-identifier',
+    'get-task-allow'
+  ],
+  activeEntitlementKeys: [
+    'com.apple.developer.kernel.increased-memory-limit',
+    'com.apple.developer.team-identifier'
+  ],
+  fileSharingEnabled: true,
+  openingDocumentsInPlace: true,
+  privacyManifest: {
+    valid: true,
+    tracking: false,
+    trackingDomains: [],
+    collectedDataTypes: ['NSPrivacyCollectedDataTypeUserID'],
+    accessedApiTypes: ['NSPrivacyAccessedAPICategoryFileTimestamp']
+  }
+}
+
+describe('CapabilitiesDialog', () => {
+  it('shows the IPA permission, privacy, network-security and capability facts', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={capabilities}
+        onClose={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.access.permission.camera'))
+    ).toBeDefined()
+    expect(screen.getByText('audio')).toBeDefined()
+    expect(screen.getByText('_example._tcp')).toBeDefined()
+    expect(screen.getByText('other-app')).toBeDefined()
+    expect(screen.getByText('example')).toBeDefined()
+    expect(screen.getByText('NSAllowsArbitraryLoadsInWebContent')).toBeDefined()
+    expect(screen.getByText('example.test')).toBeDefined()
+    expect(screen.getByText('NSPrivacyCollectedDataTypeUserID')).toBeDefined()
+    expect(
+      screen.getByText('com.apple.developer.kernel.increased-memory-limit')
+    ).toBeDefined()
+    expect(screen.queryByText('get-task-allow')).toBeNull()
+  })
+
+  it('says plainly when no permission or network-security exception is declared', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={emptyCapabilities}
+        onClose={noop}
+      />
+    )
+
+    expect(screen.getByText(t('preload.access.none'))).toBeDefined()
+    expect(
+      screen.getByText(t('preload.access.noPrivacyManifest'))
+    ).toBeDefined()
+    expect(screen.getByText(t('preload.access.noAtsExceptions'))).toBeDefined()
+  })
+
+  it('shows an unreadable privacy manifest as a warning', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={{
+          ...emptyCapabilities,
+          privacyManifest: {
+            valid: false,
+            tracking: false,
+            trackingDomains: [],
+            collectedDataTypes: [],
+            accessedApiTypes: []
+          }
+        }}
+        onClose={noop}
+      />
+    )
+
+    expect(screen.getByText(t('preload.access.invalid'))).toBeDefined()
+  })
+
+  it('closes from its footer action', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={capabilities}
+        onClose={onClose}
+      />
+    )
+
+    await user.click(
+      screen.getByRole('button', { name: t('preload.detail.close') })
+    )
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+})

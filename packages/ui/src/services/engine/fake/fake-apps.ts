@@ -149,6 +149,57 @@ const emptyCapabilities = {
   openingDocumentsInPlace: false
 } as const
 
+const sideStoreCapabilities = {
+  ...emptyCapabilities,
+  usageDescriptions: ['NSLocalNetworkUsageDescription'],
+  backgroundModes: ['audio', 'fetch', 'processing', 'remote-notification'],
+  bonjourServices: ['_altserver._tcp', '_remotepairing._tcp'],
+  applicationQuerySchemes: ['sidestore-com.SideStore.SideStore'],
+  urlSchemes: ['sidestore', 'sidestore-com.SideStore.SideStore'],
+  transportSecurity: {
+    ...emptyCapabilities.transportSecurity,
+    allowsArbitraryLoads: true
+  },
+  entitlementKeys: [
+    'aps-environment',
+    'com.apple.developer.siri',
+    'com.apple.developer.team-identifier',
+    'get-task-allow'
+  ],
+  activeEntitlementKeys: [
+    'aps-environment',
+    'com.apple.developer.siri',
+    'com.apple.developer.team-identifier',
+    'get-task-allow'
+  ],
+  fileSharingEnabled: true,
+  openingDocumentsInPlace: true
+}
+
+const directFileCapabilities = {
+  ...emptyCapabilities,
+  usageDescriptions: [
+    'NSCameraUsageDescription',
+    'NSPhotoLibraryUsageDescription'
+  ],
+  fileSharingEnabled: true,
+  privacyManifest: {
+    valid: true,
+    tracking: false,
+    trackingDomains: [],
+    collectedDataTypes: [],
+    accessedApiTypes: ['NSPrivacyAccessedAPICategoryFileTimestamp']
+  }
+}
+
+/** Enough realistic declarations for the browser host to demonstrate the pre-install access disclosure. */
+const capabilitiesFor = (app: FakeApp) => {
+  if (app.name === 'SideStore') return sideStoreCapabilities
+  if (app.isCatalog) return emptyCapabilities
+
+  return directFileCapabilities
+}
+
 /** The plan the fake Engine gives an app: its name and version, App IDs, slots, and what keeps it off the device. */
 export const fakePlanFor = (
   app: FakeApp,
@@ -197,7 +248,7 @@ export const fakePlanFor = (
       appGroups: [],
       keychainAccessGroups: [],
       altAppGroups: [],
-      capabilities: emptyCapabilities
+      capabilities: capabilitiesFor(app)
     },
     ...(app.needsIos
       ? {

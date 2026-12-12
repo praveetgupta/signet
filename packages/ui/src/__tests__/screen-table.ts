@@ -8,6 +8,7 @@ import {
   fillPreload,
   localNetworkNoticeShown,
   logsShown,
+  openAccess,
   openAddAllToSideStore,
   openCustomize,
   openPairDialog,
@@ -67,6 +68,11 @@ export const screens = {
     await renderScreen('/preload', options)
     await fillPreload()
     await openCustomize()
+  },
+  'preload-access': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await fillPreload()
+    await openAccess()
   },
   'preload-save': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
