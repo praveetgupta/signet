@@ -12,7 +12,7 @@ export const useCatalogReleases = (
 
   return useQuery({
     queryKey: queryKeys.catalogReleases(appId, channel),
-    queryFn: () => engine.catalogReleases(appId, channel),
+    queryFn: ({ signal }) => engine.catalogReleases(appId, channel, signal),
     retry: false
   })
 }

@@ -9,6 +9,6 @@ export const useCatalogApps = () => {
 
   return useQuery({
     queryKey: queryKeys.catalogApps,
-    queryFn: () => engine.catalogApps()
+    queryFn: ({ signal }) => engine.catalogApps(signal)
   })
 }

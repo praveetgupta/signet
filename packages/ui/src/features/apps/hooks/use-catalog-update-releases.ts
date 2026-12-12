@@ -54,7 +54,8 @@ export const useCatalogUpdateReleases = (
   const queries = useQueries({
     queries: origins.map((origin) => ({
       queryKey: queryKeys.catalogReleases(origin.appId, origin.channel),
-      queryFn: () => engine.catalogReleases(origin.appId, origin.channel),
+      queryFn: ({ signal }) =>
+        engine.catalogReleases(origin.appId, origin.channel, signal),
       retry: false,
       staleTime: CATALOG_UPDATE_STALE_TIME_MS,
       refetchOnWindowFocus: false,

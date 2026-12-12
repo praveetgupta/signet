@@ -199,8 +199,12 @@ export type EngineQueries = {
   /** False when saved Apple IDs last only until the app quits: no OS keychain, or access to it was denied. */
   canSaveAccounts(): Promise<boolean>
   listTeams(accountId: string): Promise<Team[]>
-  catalogApps(): Promise<readonly CatalogApp[]>
-  recommendedChannel(appId: string, iosVersion?: string): Promise<Channel>
+  catalogApps(signal?: AbortSignal): Promise<readonly CatalogApp[]>
+  recommendedChannel(
+    appId: string,
+    iosVersion?: string,
+    signal?: AbortSignal
+  ): Promise<Channel>
   appIdQuota(query: TeamQuery): Promise<AppIdUsage>
   listCertificates(query: TeamQuery): Promise<TeamCertificates>
   /** Read-only preview of installing one app (identity, App ID budget, free-app slots, certificate). */
@@ -209,19 +213,22 @@ export type EngineQueries = {
     options?: PlanInstallOptions
   ): Promise<InstallPlan>
   /** App sources (the built-in ones and those added) with what was last read from each. */
-  listSources(): Promise<readonly SourceInfo[]>
+  listSources(signal?: AbortSignal): Promise<readonly SourceInfo[]>
   /** The apps of every AltStore-format source that's on, read again when their copy is old. */
-  sourceApps(): Promise<readonly SourceApps[]>
+  sourceApps(signal?: AbortSignal): Promise<readonly SourceApps[]>
   /** A source or catalog app's validated raster icon as a data URL; `undefined` uses the app's letter tile. */
   appIcon(url: string, signal?: AbortSignal): Promise<string | undefined>
   /** Reads a link as an app source without saving it: what Add source shows before it's confirmed. */
-  checkSource(url: string): Promise<SourcePreview>
-  addSource(url: string): Promise<SourceInfo>
+  checkSource(url: string, signal?: AbortSignal): Promise<SourcePreview>
+  addSource(url: string, signal?: AbortSignal): Promise<SourceInfo>
   /** Forgets a source the user added (a built-in one can only be turned off). */
   removeSource(id: string): Promise<void>
   setSourceEnabled(id: string, enabled: boolean): Promise<void>
   /** Reads one source again, or every source that's on; returns the list after. */
-  refreshSources(id?: string): Promise<readonly SourceInfo[]>
+  refreshSources(
+    id?: string,
+    signal?: AbortSignal
+  ): Promise<readonly SourceInfo[]>
   /**
    * The apps on the device signed with one of `teamIds`, soonest to expire first, each with the Engine's record
    * when it installed it (then it can be refreshed). Read from the device: its profiles say when each expires.
@@ -237,7 +244,11 @@ export type EngineQueries = {
    */
   checkSideStore(query: CheckSideStoreQuery): Promise<SideStoreCheck>
   /** A catalog app's latest release on each of its channels, or one channel: version, link, checksum, size and date. */
-  catalogReleases(appId: string, channel?: Channel): Promise<CatalogRelease[]>
+  catalogReleases(
+    appId: string,
+    channel?: Channel,
+    signal?: AbortSignal
+  ): Promise<CatalogRelease[]>
   /** What the on-device checklist needs about the device's apps (LocalDevVPN installed). */
   deviceApps(udid: string): Promise<DeviceApps>
   /** Makes the Developer Mode switch appear in the device's Settings. */

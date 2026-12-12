@@ -39,6 +39,7 @@ export const createManifestSource = (deps: CatalogDeps): ManifestSource => {
       cached = { manifest: await fetchManifest(deps, signal), fetchedAt: now }
       return cached.manifest
     } catch (error) {
+      if (signal?.aborted) throw error
       deps.logger.warn('remote catalog unavailable; using the built-in one', {
         cause: error
       })

@@ -103,6 +103,7 @@ export const createSources = (
 
       return fresh
     } catch (error) {
+      if (signal?.aborted) throw error
       const code =
         error instanceof SignetError
           ? error.code

@@ -13,11 +13,14 @@ import { useAccounts } from '@ui/hooks/queries/use-accounts.ts'
 import { useAppIcon } from '@ui/hooks/queries/use-app-icon.ts'
 import { useAppIdQuota } from '@ui/hooks/queries/use-app-id-quota.ts'
 import { useCatalogApps } from '@ui/hooks/queries/use-catalog-apps.ts'
+import { useCatalogReleases } from '@ui/hooks/queries/use-catalog-releases.ts'
 import { useCertificates } from '@ui/hooks/queries/use-certificates.ts'
 import { useDeviceStatus } from '@ui/hooks/queries/use-device-status.ts'
 import { uniqueDevices, useDevices } from '@ui/hooks/queries/use-devices.ts'
 import { usePlanInstall } from '@ui/hooks/queries/use-plan-install.ts'
 import { useRecommendedChannel } from '@ui/hooks/queries/use-recommended-channel.ts'
+import { useSourceApps } from '@ui/hooks/queries/use-source-apps.ts'
+import { useSources } from '@ui/hooks/queries/use-sources.ts'
 import { useTeams } from '@ui/hooks/queries/use-teams.ts'
 import {
   FAKE_IPAD,
@@ -116,6 +119,48 @@ describe('query hooks over the fake Engine', () => {
     await started
     rendered.unmount()
     await waitFor(() => expect(serverAborted).toBe(true))
+  })
+
+  it('passes cancellation from unmounted catalog and source queries through to the Engine', async () => {
+    let started = 0
+    let aborted = 0
+    const waitForAbort = (signal?: AbortSignal) =>
+      new Promise<never>(() => {
+        started++
+        signal?.addEventListener(
+          'abort',
+          () => {
+            aborted++
+          },
+          { once: true }
+        )
+      })
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      overrides: {
+        catalogApps: (signal) => waitForAbort(signal),
+        catalogReleases: (_appId, _channel, signal) => waitForAbort(signal),
+        recommendedChannel: (_appId, _iosVersion, signal) =>
+          waitForAbort(signal),
+        listSources: (signal) => waitForAbort(signal),
+        sourceApps: (signal) => waitForAbort(signal)
+      }
+    })
+    const rendered = renderAppHook(
+      () => {
+        useCatalogApps()
+        useCatalogReleases('sidestore')
+        useRecommendedChannel('sidestore', '26.4')
+        useSources()
+        useSourceApps()
+        return true
+      },
+      { engine }
+    )
+
+    await waitFor(() => expect(started).toBe(5))
+    rendered.unmount()
+    await waitFor(() => expect(aborted).toBe(5))
   })
 
   it('reads a device status, and surfaces a failure as an SignetError with its code', async () => {

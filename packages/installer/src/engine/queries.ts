@@ -111,10 +111,10 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
   canSaveAccounts: async () => (await deps.secrets.isPersistent?.()) ?? true,
   listTeams: async (accountId) =>
     (await createFlowRuntime(deps).developer(accountId)).teams(),
-  catalogApps: async () =>
-    withSupplementaryArtwork((await deps.catalog.manifest()).apps),
-  recommendedChannel: (appId, iosVersion) =>
-    deps.catalog.recommendedChannel(appId, iosVersion),
+  catalogApps: async (signal) =>
+    withSupplementaryArtwork((await deps.catalog.manifest(signal)).apps),
+  recommendedChannel: (appId, iosVersion, signal) =>
+    deps.catalog.recommendedChannel(appId, iosVersion, signal),
   appIdQuota: (query) =>
     withTeam(deps, query, async (developer, team) => ({
       team,
@@ -129,20 +129,21 @@ export const createEngineQueries = (deps: InstallerDeps): EngineQueries => ({
       })
     ),
   planInstall: (input, options) => planInstall(deps, input, options),
-  listSources: () => deps.catalog.sources.list(),
-  sourceApps: () => deps.catalog.sources.apps(),
+  listSources: (signal) => deps.catalog.sources.list(signal),
+  sourceApps: (signal) => deps.catalog.sources.apps(signal),
   appIcon: (url, signal) => deps.catalog.icon(url, signal),
-  checkSource: (url) => deps.catalog.sources.check(url),
-  addSource: (url) => deps.catalog.sources.add(url),
+  checkSource: (url, signal) => deps.catalog.sources.check(url, signal),
+  addSource: (url, signal) => deps.catalog.sources.add(url, signal),
   removeSource: (id) => deps.catalog.sources.remove(id),
   setSourceEnabled: (id, enabled) =>
     deps.catalog.sources.setEnabled(id, enabled),
-  refreshSources: (id) => deps.catalog.sources.refresh(id),
+  refreshSources: (id, signal) => deps.catalog.sources.refresh(id, signal),
   installedApps: ({ udid, teamIds }) => listInstalledApps(deps, udid, teamIds),
   removeApp: ({ udid, bundleId }) => removeInstalledApp(deps, udid, bundleId),
   refreshPlan: (query) => planRefresh(deps, query),
   checkSideStore: (query) => checkSideStore(deps, query),
-  catalogReleases: (appId, channel) => catalogReleases(deps, appId, channel),
+  catalogReleases: (appId, channel, signal) =>
+    catalogReleases(deps, appId, channel, signal),
   deviceApps: (udid) => deviceApps(deps, udid),
   revealDeveloperMode: (udid) => revealDeveloperMode(deps, udid),
   anisetteServers: () => deps.apple.anisette.overview(),

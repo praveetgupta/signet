@@ -41,7 +41,11 @@ export type Catalog = {
   manifest(signal?: AbortSignal): Promise<Manifest>
   app(appId: string): Promise<CatalogApp>
   /** The channel to suggest for this iOS version. */
-  recommendedChannel(appId: string, iosVersion?: string): Promise<Channel>
+  recommendedChannel(
+    appId: string,
+    iosVersion?: string,
+    signal?: AbortSignal
+  ): Promise<Channel>
   /**
    * The release to download; tries mirrors when the primary source is unusable. Always carries a checksum. A
    * successful answer is reused briefly (`releaseTtlMs`) so planning and installing do not ask GitHub twice; when the
@@ -136,8 +140,11 @@ export const createCatalog = (input: CatalogDepsInput): Catalog => {
     }
   }
 
-  const app = async (appId: string): Promise<CatalogApp> => {
-    const found = (await manifest()).apps.find(
+  const app = async (
+    appId: string,
+    signal?: AbortSignal
+  ): Promise<CatalogApp> => {
+    const found = (await manifest(signal)).apps.find(
       (candidate) => candidate.id === appId
     )
     if (!found)
@@ -151,10 +158,10 @@ export const createCatalog = (input: CatalogDepsInput): Catalog => {
   return {
     manifest,
     app,
-    recommendedChannel: async (appId, iosVersion) =>
-      recommendedChannel(await app(appId), iosVersion),
+    recommendedChannel: async (appId, iosVersion, signal) =>
+      recommendedChannel(await app(appId, signal), iosVersion),
     resolve: async (appId, channel, signal, version) =>
-      cachedResolve(await app(appId), channel, signal, version),
+      cachedResolve(await app(appId, signal), channel, signal, version),
     download: (release, options) => downloadRelease(deps, release, options),
     icon: async (url, signal) => {
       const wanted = normaliseIconUrl(url)

@@ -584,11 +584,67 @@ export const fakeCatalog = () => {
     downloads: 0,
     resolved: [] as string[],
     resolveSignals: [] as (AbortSignal | undefined)[],
-    downloadOptions: [] as unknown[]
+    downloadOptions: [] as unknown[],
+    manifestSignals: [] as (AbortSignal | undefined)[],
+    recommendedSignals: [] as (AbortSignal | undefined)[],
+    sourceSignals: {
+      list: [] as (AbortSignal | undefined)[],
+      apps: [] as (AbortSignal | undefined)[],
+      check: [] as (AbortSignal | undefined)[],
+      add: [] as (AbortSignal | undefined)[],
+      refresh: [] as (AbortSignal | undefined)[]
+    }
+  }
+  const sourceInfo = {
+    id: 'https://example.com/apps.json',
+    kind: 'altstore' as const,
+    url: 'https://example.com/apps.json',
+    builtin: false,
+    enabled: true,
+    name: 'Example',
+    appCount: 0,
+    skipped: 0
   }
   const catalog = {
-    manifest: async () => ({ version: 1, apps: [] }),
-    recommendedChannel: async () => 'stable' as const,
+    manifest: async (signal?: AbortSignal) => {
+      calls.manifestSignals.push(signal)
+      return { version: 1, apps: [] }
+    },
+    sources: {
+      list: async (signal?: AbortSignal) => {
+        calls.sourceSignals.list.push(signal)
+        return [sourceInfo]
+      },
+      apps: async (signal?: AbortSignal) => {
+        calls.sourceSignals.apps.push(signal)
+        return []
+      },
+      check: async (url: string, signal?: AbortSignal) => {
+        calls.sourceSignals.check.push(signal)
+        return {
+          url,
+          content: { name: 'Example', apps: [], skipped: 0 }
+        }
+      },
+      add: async (url: string, signal?: AbortSignal) => {
+        calls.sourceSignals.add.push(signal)
+        return { ...sourceInfo, id: url, url }
+      },
+      remove: async () => {},
+      setEnabled: async () => {},
+      refresh: async (_id?: string, signal?: AbortSignal) => {
+        calls.sourceSignals.refresh.push(signal)
+        return [sourceInfo]
+      }
+    },
+    recommendedChannel: async (
+      _appId: string,
+      _iosVersion?: string,
+      signal?: AbortSignal
+    ) => {
+      calls.recommendedSignals.push(signal)
+      return 'stable' as const
+    },
     resolve: async (
       appId: string,
       channel: 'stable' | 'nightly',

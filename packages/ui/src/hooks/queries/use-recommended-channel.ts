@@ -12,6 +12,7 @@ export const useRecommendedChannel = (
 
   return useQuery({
     queryKey: queryKeys.recommendedChannel(appId, iosVersion),
-    queryFn: () => engine.recommendedChannel(appId, iosVersion)
+    queryFn: ({ signal }) =>
+      engine.recommendedChannel(appId, iosVersion, signal)
   })
 }

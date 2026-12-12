@@ -67,12 +67,17 @@ const githubRelease = (asset: string, digest?: string) =>
 /** A fake HTTP client routing by URL substring. */
 const fakeHttp = (routes: Record<string, () => HttpResponse>) => {
   const requested: string[] = []
+  const signals: (AbortSignal | undefined)[] = []
 
   return {
     requested,
+    signals,
     client: {
       request: async (request: HttpRequest) => {
         requested.push(request.url)
+        signals.push(request.signal)
+        if (request.signal?.aborted)
+          throw new DOMException('cancelled', 'AbortError')
         const match = Object.entries(routes).find(([fragment]) =>
           request.url.includes(fragment)
         )
@@ -254,6 +259,18 @@ describe('manifest', () => {
     })
     const catalog = createCatalog({ http: http.client, store: memoryStore() })
     expect(await catalog.manifest()).toEqual(DEFAULT_MANIFEST)
+  })
+
+  it('passes cancellation into the manifest read behind a channel recommendation', async () => {
+    const http = fakeHttp({})
+    const catalog = createCatalog({ http: http.client, store: memoryStore() })
+    const controller = new AbortController()
+    controller.abort()
+
+    await expect(
+      catalog.recommendedChannel('sidestore', undefined, controller.signal)
+    ).rejects.toMatchObject({ name: 'AbortError' })
+    expect(http.signals[0]?.aborted).toBe(true)
   })
 
   it('uses a remote manifest that stays inside the built-in trust boundary', async () => {
@@ -548,8 +565,10 @@ describe('release resolution', () => {
   })
 
   it('uses the release page when the API times out, without hiding cancellation', async () => {
+    let abortApi: (() => void) | undefined
     const timeoutHttp = fakeHttp({
       'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+        abortApi?.()
         throw new DOMException('timed out', 'TimeoutError')
       },
       'github.com/SideStore/SideStore/releases/latest': () =>
@@ -582,7 +601,7 @@ describe('release resolution', () => {
     )
 
     const controller = new AbortController()
-    controller.abort()
+    abortApi = () => controller.abort()
     const cancelled = createCatalog({
       http: timeoutHttp.client,
       store: memoryStore(),

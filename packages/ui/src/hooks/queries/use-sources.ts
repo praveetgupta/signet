@@ -9,6 +9,6 @@ export const useSources = () => {
 
   return useQuery({
     queryKey: queryKeys.sourceList,
-    queryFn: () => engine.listSources()
+    queryFn: ({ signal }) => engine.listSources(signal)
   })
 }

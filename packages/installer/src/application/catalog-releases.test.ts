@@ -92,6 +92,38 @@ describe('catalogReleases', () => {
     ])
   })
 
+  it('does not turn cancellation into a per-channel failure', async () => {
+    const harness = createHarness()
+    const controller = new AbortController()
+    controller.abort()
+    Object.assign(harness.catalog.catalog, {
+      manifest: async () => ({
+        version: 1,
+        apps: [
+          {
+            id: 'sidestore',
+            name: 'SideStore',
+            bundleId: 'com.SideStore.SideStore',
+            kind: 'sidestore',
+            channels: { stable: release, nightly: release }
+          }
+        ]
+      }),
+      resolve: async (
+        appId: string,
+        channel: 'stable' | 'nightly'
+      ): Promise<never> => {
+        harness.catalog.calls.resolved.push(`${appId}:${channel}`)
+        throw new DOMException('cancelled', 'AbortError')
+      }
+    })
+
+    await expect(
+      harness.engine.catalogReleases('sidestore', undefined, controller.signal)
+    ).rejects.toMatchObject({ name: 'AbortError' })
+    expect(harness.catalog.calls.resolved).toEqual(['sidestore:stable'])
+  })
+
   it('throws the failure when no channel can be read', async () => {
     const harness = createHarness()
     const rateLimited = new SignetError(ErrorCode.GithubRateLimited)

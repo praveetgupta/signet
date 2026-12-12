@@ -183,6 +183,49 @@ describe('queries', () => {
     await vi.waitFor(() => expect(serverAborted).toBe(true))
   })
 
+  it('cancels catalog and source queries on the Engine side when the caller aborts', async () => {
+    const { client, engine } = setup()
+    let started = 0
+    let aborted = 0
+    const waitForAbort = (signal?: AbortSignal) =>
+      new Promise<never>(() => {
+        started++
+        signal?.addEventListener(
+          'abort',
+          () => {
+            aborted++
+          },
+          { once: true }
+        )
+      })
+    engine.catalogApps = (signal) => waitForAbort(signal)
+    engine.catalogReleases = (_appId, _channel, signal) => waitForAbort(signal)
+    engine.recommendedChannel = (_appId, _iosVersion, signal) =>
+      waitForAbort(signal)
+    engine.listSources = (signal) => waitForAbort(signal)
+    engine.sourceApps = (signal) => waitForAbort(signal)
+    engine.checkSource = (_url, signal) => waitForAbort(signal)
+    engine.addSource = (_url, signal) => waitForAbort(signal)
+    engine.refreshSources = (_id, signal) => waitForAbort(signal)
+    const controller = new AbortController()
+    const pending = [
+      client.catalogApps(controller.signal),
+      client.catalogReleases('sidestore', undefined, controller.signal),
+      client.recommendedChannel('sidestore', '26.4', controller.signal),
+      client.listSources(controller.signal),
+      client.sourceApps(controller.signal),
+      client.checkSource('https://example.com/apps.json', controller.signal),
+      client.addSource('https://example.com/apps.json', controller.signal),
+      client.refreshSources(undefined, controller.signal)
+    ]
+    await vi.waitFor(() => expect(started).toBe(8))
+    controller.abort()
+
+    for (const query of pending)
+      await expect(query).rejects.toMatchObject({ name: 'AbortError' })
+    await vi.waitFor(() => expect(aborted).toBe(8))
+  })
+
   it('reports download progress inside a plan query to its caller only', async () => {
     const { client } = setup()
     const progress: {

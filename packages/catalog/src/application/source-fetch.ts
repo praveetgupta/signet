@@ -5,6 +5,7 @@ import type { SourceContent } from '@catalog/domain/types.ts'
 import type { CatalogDeps } from '@catalog/types.ts'
 import {
   ErrorCode,
+  isAbortError,
   isPublicHttpsUrl,
   readBody,
   SignetError,
@@ -70,6 +71,7 @@ const download = async (
     return await readBody(response, deps.config.maxSourceBytes)
   } catch (error) {
     if (isSourceError(error)) throw error
+    if (signal?.aborted && isAbortError(error)) throw error
     if (error instanceof RangeError) throw invalid(url, 'too large', error)
     throw unreachable(url, 'request failed', error)
   }

@@ -54,10 +54,11 @@ const queryHandlers = (
     engine.importCertificate(compact(query), p12, password),
   signOut: ([accountId]) => engine.signOut(accountId),
   listTeams: ([accountId]) => engine.listTeams(accountId),
-  catalogApps: () => engine.catalogApps(),
-  catalogReleases: ([appId, channel]) => engine.catalogReleases(appId, channel),
-  recommendedChannel: ([appId, iosVersion]) =>
-    engine.recommendedChannel(appId, iosVersion),
+  catalogApps: (_args, signal) => engine.catalogApps(signal),
+  catalogReleases: ([appId, channel], signal) =>
+    engine.catalogReleases(appId, channel, signal),
+  recommendedChannel: ([appId, iosVersion], signal) =>
+    engine.recommendedChannel(appId, iosVersion, signal),
   appIdQuota: ([query]) => engine.appIdQuota(compact(query)),
   listCertificates: ([query]) => engine.listCertificates(compact(query)),
   planInstall: async ([input], signal, context) =>
@@ -65,14 +66,14 @@ const queryHandlers = (
       await toPlanInstallInput(input, { resolveIpa, engine }, signal),
       compact({ signal, onProgress: context?.onProgress })
     ),
-  listSources: () => engine.listSources(),
-  sourceApps: () => engine.sourceApps(),
+  listSources: (_args, signal) => engine.listSources(signal),
+  sourceApps: (_args, signal) => engine.sourceApps(signal),
   appIcon: ([url], signal) => engine.appIcon(url, signal),
-  checkSource: ([url]) => engine.checkSource(url),
-  addSource: ([url]) => engine.addSource(url),
+  checkSource: ([url], signal) => engine.checkSource(url, signal),
+  addSource: ([url], signal) => engine.addSource(url, signal),
   removeSource: ([id]) => engine.removeSource(id),
   setSourceEnabled: ([id, enabled]) => engine.setSourceEnabled(id, enabled),
-  refreshSources: ([id]) => engine.refreshSources(id),
+  refreshSources: ([id], signal) => engine.refreshSources(id, signal),
   installedApps: ([query]) => engine.installedApps(query),
   removeApp: ([input]) => engine.removeApp(input),
   refreshPlan: ([query]) => engine.refreshPlan(compact(query)),

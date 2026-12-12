@@ -197,6 +197,54 @@ describe('engine queries', () => {
     expect(h.apple.calls.provisioned).toEqual([])
   })
 
+  it('passes cancellation into catalog and source network work', async () => {
+    const h = createHarness()
+    const controller = new AbortController()
+    const signal = controller.signal
+    Object.assign(h.catalog.catalog, {
+      manifest: async (requested?: AbortSignal) => {
+        h.catalog.calls.manifestSignals.push(requested)
+        return {
+          version: 1,
+          apps: [
+            {
+              id: 'sidestore',
+              name: 'SideStore',
+              bundleId: 'com.SideStore.SideStore',
+              kind: 'sidestore',
+              channels: {
+                stable: {
+                  github: { owner: 'SideStore', repo: 'SideStore' },
+                  asset: 'SideStore.ipa'
+                }
+              }
+            }
+          ]
+        }
+      }
+    })
+
+    await h.engine.catalogApps(signal)
+    await h.engine.recommendedChannel('sidestore', '26.4', signal)
+    await h.engine.catalogReleases('sidestore', 'stable', signal)
+    await h.engine.listSources(signal)
+    await h.engine.sourceApps(signal)
+    await h.engine.checkSource('https://example.com/apps.json', signal)
+    await h.engine.addSource('https://example.com/apps.json', signal)
+    await h.engine.refreshSources(undefined, signal)
+
+    expect(h.catalog.calls.manifestSignals).toEqual([signal, signal])
+    expect(h.catalog.calls.recommendedSignals).toEqual([signal])
+    expect(h.catalog.calls.resolveSignals).toEqual([signal])
+    expect(h.catalog.calls.sourceSignals).toEqual({
+      list: [signal],
+      apps: [signal],
+      check: [signal],
+      add: [signal],
+      refresh: [signal]
+    })
+  })
+
   it('never asks for a team: an open choice is installer.team_required', async () => {
     const h = createHarness({ apple: { teams: [FREE_TEAM, OTHER_TEAM] } })
     await expect(

@@ -212,6 +212,20 @@ describe('app sources', () => {
     ).rejects.toMatchObject({ code: ErrorCode.AppSourceUnreachable })
   })
 
+  it('keeps cancellation while reading a source as cancellation', async () => {
+    const controller = new AbortController()
+    const { sources } = setup({
+      'https://apps.sidestore.io': () => {
+        controller.abort()
+        throw new DOMException('cancelled', 'AbortError')
+      }
+    })
+
+    await expect(sources.apps(controller.signal)).rejects.toMatchObject({
+      name: 'AbortError'
+    })
+  })
+
   it("keeps a source's last copy when a refresh fails, and says why", async () => {
     let up = true
     const { sources } = setup({

@@ -230,15 +230,18 @@ export const createEngineClient = (
       query({ method: 'forgetCodePaired', args: [udid] }),
     listAccounts: () => query({ method: 'listAccounts', args: [] }),
     canSaveAccounts: () => query({ method: 'canSaveAccounts', args: [] }),
-    listSources: () => query({ method: 'listSources', args: [] }),
-    sourceApps: () => query({ method: 'sourceApps', args: [] }),
+    listSources: (signal) => query({ method: 'listSources', args: [] }, signal),
+    sourceApps: (signal) => query({ method: 'sourceApps', args: [] }, signal),
     appIcon: (url, signal) => query({ method: 'appIcon', args: [url] }, signal),
-    checkSource: (url) => query({ method: 'checkSource', args: [url] }),
-    addSource: (url) => query({ method: 'addSource', args: [url] }),
+    checkSource: (url, signal) =>
+      query({ method: 'checkSource', args: [url] }, signal),
+    addSource: (url, signal) =>
+      query({ method: 'addSource', args: [url] }, signal),
     removeSource: (id) => query({ method: 'removeSource', args: [id] }),
     setSourceEnabled: (id, enabled) =>
       query({ method: 'setSourceEnabled', args: [id, enabled] }),
-    refreshSources: (id) => query({ method: 'refreshSources', args: [id] }),
+    refreshSources: (id, signal) =>
+      query({ method: 'refreshSources', args: [id] }, signal),
     anisetteServers: () => query({ method: 'anisetteServers', args: [] }),
     chooseAnisetteServer: (choice) =>
       query({ method: 'chooseAnisetteServer', args: [choice] }),
@@ -306,11 +309,14 @@ export const createEngineClient = (
       query({ method: 'checkSideStore', args: [sideStoreQuery] }),
     signOut: (accountId) => query({ method: 'signOut', args: [accountId] }),
     listTeams: (accountId) => query({ method: 'listTeams', args: [accountId] }),
-    catalogApps: () => query({ method: 'catalogApps', args: [] }),
-    catalogReleases: (appId, channel) =>
-      query({ method: 'catalogReleases', args: [appId, channel] }),
-    recommendedChannel: (appId, iosVersion) =>
-      query({ method: 'recommendedChannel', args: [appId, iosVersion] }),
+    catalogApps: (signal) => query({ method: 'catalogApps', args: [] }, signal),
+    catalogReleases: (appId, channel, signal) =>
+      query({ method: 'catalogReleases', args: [appId, channel] }, signal),
+    recommendedChannel: (appId, iosVersion, signal) =>
+      query(
+        { method: 'recommendedChannel', args: [appId, iosVersion] },
+        signal
+      ),
     appIdQuota: (teamQuery) =>
       query({ method: 'appIdQuota', args: [teamQuery] }),
     listCertificates: (teamQuery) =>
