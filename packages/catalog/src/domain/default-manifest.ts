@@ -173,6 +173,24 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'itorrent',
+      name: 'iTorrent',
+      bundleId: 'com.xitrix.iTorrent2',
+      kind: 'app',
+      license: 'MIT',
+      iconUrl:
+        'https://raw.githubusercontent.com/XITRIX/iTorrent/main/iTorrent/Core/Assets/Assets.xcassets/AppIcons/AppIcon.appiconset/Frame%2018.png',
+      minimumIos: '16.0',
+      channels: {
+        stable: {
+          github: {
+            repo: 'XITRIX/iTorrent',
+            asset: 'iTorrent.ipa'
+          }
+        }
+      }
+    },
+    {
       id: 'code',
       name: 'Code',
       bundleId: 'thebaselab.VS-Code',

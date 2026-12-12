@@ -1493,6 +1493,7 @@
       "ppsspp": "Spill PSP-spill med oppløsning i høy kvalitet og kontrollerstøtte.",
       "manicemu": "Spill retrospill på mange systemer med lagringspunkter, kontrollere og et velpleid bibliotek.",
       "aidoku": "Les manga med et tilpassbart bibliotek og nedlastinger for frakoblet bruk.",
+      "itorrent": "Torrentklient. Bruker Firebase Analytics.",
       "code": "Rediger kode i en desktoplignende IDE laget for iPhone og iPad.",
       "reynard": "Surf på nettet med Gecko, Firefox-utvidelser, sporingsbeskyttelse og DNS over HTTPS.",
       "fladder": "Spill filmer, serier og musikk fra din egen Jellyfin-server.",

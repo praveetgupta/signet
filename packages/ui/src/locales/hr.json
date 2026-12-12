@@ -1493,6 +1493,7 @@
       "ppsspp": "Igrajte PSP igre s prikazom visoke razlučivosti i podrškom za kontrolere.",
       "manicemu": "Igrajte retro igre na mnogim sustavima sa spremljenim stanjima, kontrolerima i dotjeranom bibliotekom.",
       "aidoku": "Čitajte mangu s prilagodljivom bibliotekom i preuzimanjem za offline.",
+      "itorrent": "Torrent klijent. Koristi Firebase Analytics.",
       "code": "Uređujte kod u IDE-u nalik desktopu, izrađenom za iPhone i iPad.",
       "reynard": "Pregledavajte web uz Gecko, Firefox proširenja, zaštitu od praćenja i DNS over HTTPS.",
       "fladder": "Reproducirajte filmove, serije i glazbu s vlastitog Jellyfin servera.",

@@ -1493,6 +1493,7 @@
       "ppsspp": "Pelaa PSP-pelejä korkearesoluutisella renderöinnillä ja ohjaintuella.",
       "manicemu": "Pelaa retropelejä monilla järjestelmillä tallennustiloilla, ohjaimilla ja viimeistellyllä kirjastolla.",
       "aidoku": "Lue mangaa muokattavalla kirjastolla ja offline-latauksilla.",
+      "itorrent": "Torrent-ohjelma. Käyttää Firebase Analyticsia.",
       "code": "Muokkaa koodia työpöytämäisessä IDE:ssä, joka on tehty iPhonelle ja iPadille.",
       "reynard": "Selaa verkkoa Geckolla, Firefox-laajennuksilla, seurannanestolla ja DNS over HTTPS:llä.",
       "fladder": "Toista elokuvia, sarjoja ja musiikkia omasta Jellyfin-palvelimestasi.",

@@ -1493,6 +1493,7 @@
       "ppsspp": "Graj w gry PSP z renderowaniem w wysokiej rozdzielczości i obsługą kontrolerów.",
       "manicemu": "Graj w gry retro na wielu systemach ze stanami zapisu, kontrolerami i dopracowaną biblioteką.",
       "aidoku": "Czytaj mangę z konfigurowalną biblioteką i pobieraniem offline.",
+      "itorrent": "Klient torrentów. Korzysta z Firebase Analytics.",
       "code": "Edytuj kod w środowisku IDE podobnym do desktopowego, zaprojektowanym dla iPhone’a i iPada.",
       "reynard": "Przeglądaj internet z Gecko, rozszerzeniami Firefoksa, ochroną przed śledzeniem i DNS over HTTPS.",
       "fladder": "Odtwarzaj filmy, seriale i muzykę z własnego serwera Jellyfin.",

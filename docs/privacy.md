@@ -2,7 +2,7 @@
 
 # Privacy
 
-Last updated: 10 December 2026
+Last updated: 12 December 2026
 
 Signet is a desktop application, not an account service. It has **no analytics, tracking, advertising, crash-reporting service, or Signet account**. The project does not receive your Apple ID, password, verification codes, device identifier, installed-app list, or files unless you deliberately include them in a GitHub issue or another support message.
 
@@ -52,7 +52,7 @@ Device communication happens locally over USB or your local network. Pairing rec
 
 ## Third parties
 
-Apple, GitHub, Sigstore, SideStore, anisette-server operators, app-source operators, and app release hosts have their own privacy practices. Signet does not control what those services log. Public anisette servers are community infrastructure; you can choose another server or run your own in Signet's settings.
+Apple, GitHub, Sigstore, SideStore, anisette-server operators, app-source operators, app release hosts, and the third-party apps you install have their own privacy practices. Signet does not control what those services or apps log or transmit once you use them. Public anisette servers are community infrastructure; you can choose another server or run your own in Signet's settings.
 
 ## Your choices
 

@@ -196,6 +196,21 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'itorrent',
+    name: 'iTorrent',
+    bundleId: 'com.xitrix.iTorrent2',
+    kind: 'app',
+    license: 'MIT',
+    minimumIos: '16.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/XITRIX/iTorrent/main/iTorrent/Core/Assets/Assets.xcassets/AppIcons/AppIcon.appiconset/Frame%2018.png',
+    channels: {
+      stable: {
+        github: { repo: 'XITRIX/iTorrent', asset: 'iTorrent.ipa' }
+      }
+    }
+  },
+  {
     id: 'code',
     name: 'Code',
     bundleId: 'thebaselab.VS-Code',

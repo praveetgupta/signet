@@ -55,7 +55,7 @@ Signet's catalog infrastructure provides downloads; it does not mean the maintai
 
 ### Current review baseline
 
-License summaries are review aids, not legal advice; the upstream license text controls. Reviewed on 11 December 2026. Every entry below is distributed from the project's own official GitHub release and is checked against a SHA-256 before installation.
+License summaries are review aids, not legal advice; the upstream license text controls. Reviewed on 12 December 2026. Every entry below is distributed from the project's own official GitHub release and is checked against a SHA-256 before installation.
 
 | Catalog entry | License review | Principal use |
 |---|---|---|
@@ -66,6 +66,7 @@ License summaries are review aids, not legal advice; the upstream license text c
 | [PPSSPP](https://github.com/hrydgard/ppsspp) | GPLv2 or later, with BSD-licensed components | PSP emulator; users supply content they are entitled to use |
 | [Manic EMU](https://github.com/Manic-EMU/ManicEMU) | AGPLv3, with emulator cores under their own open-source licenses | Multi-system retro emulator; users supply content they are entitled to use |
 | [Aidoku](https://github.com/Aidoku/Aidoku) | GPLv3 | Manga reader; users choose and supply sources |
+| [iTorrent](https://github.com/XITRIX/iTorrent) | MIT | Torrent client for content the user is entitled to download; upstream states that the app includes Firebase analytics and crash reporting |
 | [Code](https://github.com/thebaselab/codeapp) | MIT | Code editor |
 | [Reynard](https://github.com/minh-ton/reynard-browser) | GPLv3, with Firefox/Gecko components under MPLv2 | Web browser |
 | [Fladder](https://github.com/DonutWare/Fladder) | GPLv3 | Client for a user's own Jellyfin server |

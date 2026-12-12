@@ -56,6 +56,7 @@ describe('query hooks over the fake Engine', () => {
       'ppsspp',
       'manicemu',
       'aidoku',
+      'itorrent',
       'code',
       'reynard',
       'fladder',

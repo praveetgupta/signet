@@ -1493,6 +1493,7 @@
       "ppsspp": "Jogue games de PSP com renderização em alta resolução e suporte a controles.",
       "manicemu": "Jogue games retrô de muitos sistemas com estados salvos, controles e uma biblioteca refinada.",
       "aidoku": "Leia mangá com uma biblioteca personalizável e downloads offline.",
+      "itorrent": "Cliente de torrent. Usa Firebase Analytics.",
       "code": "Edite código em um IDE parecido com um desktop, feito para iPhone e iPad.",
       "reynard": "Navegue na web com Gecko, extensões do Firefox, proteção contra rastreamento e DNS over HTTPS.",
       "fladder": "Reproduza filmes, séries e música do seu próprio servidor Jellyfin.",

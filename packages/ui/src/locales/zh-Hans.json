@@ -1493,6 +1493,7 @@
       "ppsspp": "以高分辨率渲染和控制器支持游玩 PSP 游戏。",
       "manicemu": "以即时存档、控制器和精致的游戏库游玩多种系统的复古游戏。",
       "aidoku": "以可自定义的书库和离线下载阅读漫画。",
+      "itorrent": "Torrent 客户端。使用 Firebase Analytics。",
       "code": "在专为 iPhone 和 iPad 打造的桌面风格 IDE 中编辑代码。",
       "reynard": "以 Gecko、Firefox 扩展、跟踪保护和 DNS over HTTPS 浏览网页。",
       "fladder": "从您自己的 Jellyfin 服务器播放电影、节目和音乐。",
