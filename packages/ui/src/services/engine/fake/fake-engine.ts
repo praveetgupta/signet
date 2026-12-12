@@ -351,7 +351,10 @@ export const createFakeEngine = ({
               direct?.url ??
               `https://example.com/${appId}/${channel}/${appId}.ipa`,
             sha256: direct?.sha256 ?? fakeReleaseSha256(appId, channel),
-            size: direct?.size ?? 24_000_000,
+            size:
+              direct?.size ??
+              fakeAppFor({ kind: 'catalog', appId }).size ??
+              24_000_000,
             ...(direct ? {} : { publishedAt: new Date('2026-10-12T10:00:00Z') })
           }
         })

@@ -76,6 +76,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 1,
     isCatalog: true
   },
+  provenance: {
+    name: 'Provenance',
+    version: '3.3.0',
+    extensions: 3,
+    isCatalog: true,
+    size: 1_076_407_494
+  },
   utm: { name: 'UTM', version: '5.0.9', extensions: 1, isCatalog: true },
   'utm-se': {
     name: 'UTM SE',

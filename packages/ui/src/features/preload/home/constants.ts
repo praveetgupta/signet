@@ -19,6 +19,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     ish: 'preload.catalog.ish',
     linuxrunner: 'preload.catalog.linuxrunner',
     retroarch: 'preload.catalog.retroarch',
+    provenance: 'preload.catalog.provenance',
     utm: 'preload.catalog.utm',
     'utm-se': 'preload.catalog.utmSe',
     stikdebug: 'preload.catalog.stikdebug',
@@ -31,7 +32,8 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   twindesk: 'preload.catalogDetails.twindesk',
   openscreensharing: 'preload.catalogDetails.openscreensharing',
   linuxrunner: 'preload.catalogDetails.linuxrunner',
-  retroarch: 'preload.catalogDetails.retroarch'
+  retroarch: 'preload.catalogDetails.retroarch',
+  provenance: 'preload.catalogDetails.provenance'
 }
 
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */

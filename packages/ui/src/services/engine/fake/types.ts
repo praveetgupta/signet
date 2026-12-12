@@ -134,6 +134,8 @@ export type FakeApp = {
   readonly version: string
   readonly extensions: number
   readonly isCatalog: boolean
+  /** Release download size shown in catalog details; ordinary fake apps use a compact default. */
+  readonly size?: number | undefined
   /** A direct link: downloaded in the run like the real Engine. */
   readonly isDirect?: boolean | undefined
   /** Whether its download carried a SHA-256 (catalog apps leave this undefined: always verified). */

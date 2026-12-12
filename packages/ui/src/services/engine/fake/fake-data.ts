@@ -342,6 +342,25 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'provenance',
+    name: 'Provenance',
+    bundleId: 'org.provenance-emu.provenance',
+    kind: 'app',
+    license: 'BSD-like / core licenses',
+    minimumIos: '16.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/Provenance-Emu/Provenance/develop/Provenance/Resources/Assets.xcassets/AppIcon.appiconset/iTunesArtwork%402x.png',
+    tint: '#8A2BE2',
+    channels: {
+      stable: {
+        github: {
+          repo: 'Provenance-Emu/Provenance',
+          asset: 'Provenance-*-iOS.ipa'
+        }
+      }
+    }
+  },
+  {
     id: 'utm',
     name: 'UTM',
     bundleId: 'com.utmapp.UTM',

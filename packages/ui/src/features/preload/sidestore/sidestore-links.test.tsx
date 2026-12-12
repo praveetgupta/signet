@@ -308,6 +308,38 @@ describe('SideStore links', () => {
     expect(
       within(retroArch).queryByText(t('preload.catalog.retroarch'))
     ).toBeNull()
+
+    await user.click(
+      within(retroArch).getByRole('button', {
+        name: t('preload.detail.close')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'Provenance' })
+      })
+    )
+
+    const provenance = await screen.findByRole('dialog')
+
+    expect(
+      within(provenance).getAllByText(/3\.3\.0 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(provenance).getByText('1,076.4 MB')).toBeDefined()
+    expect(within(provenance).getByText(/1\.1 GB/)).toBeDefined()
+    expect(
+      within(provenance).getByText(/three optional extensions/)
+    ).toBeDefined()
+    expect(
+      within(provenance).getByText(/Sentry crash\/performance reporting/)
+    ).toBeDefined()
+    expect(
+      within(provenance).getByText(/commercial use of its name and logo/)
+    ).toBeDefined()
+    expect(
+      within(provenance).queryByText(t('preload.catalog.provenance'))
+    ).toBeNull()
   })
 
   it('adds a catalog app on the channel picked in its details', async () => {
