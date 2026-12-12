@@ -1474,7 +1474,7 @@
       "sources": "Surse"
     },
     "add": {
-      "drop": "Trage fișiere .ipa aici",
+      "drop": "Aruncați fișierele .ipa sau arhivate .ipa aici",
       "or": "sau",
       "choose": "Alege fișiere…",
       "link": "Adaugă dintr-un link…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# aplicație} few {# aplicații} other {# de aplicații}}",
       "updated": "actualizată {when}",
       "notRead": "Necitită încă",
-      "skipped": "{count, plural, one {# omisă (nu e .ipa)} few {# omise (nu sunt .ipa)} other {# omise (nu sunt .ipa)}}",
+      "skipped": "{count, plural, one {# omis (nu .ipa sau .ipa zip)} other {# omis (nu .ipa sau .ipa zip)}}",
       "failed": "Nu a putut fi accesată.",
       "failedCopy": "Se afișează ultima copie, din {when}.",
       "refreshing": "Se reîmprospătează…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Folosește un link https://: Signet citește surse doar printr-o conexiune securizată.",
       "previewTitle": "Adaugi această sursă?",
       "includes": "{count, plural, one {# aplicație, printre care:} few {# aplicații, printre care:} other {# de aplicații, printre care:}}",
-      "skipped": "{count, plural, one {Încă # omisă: descărcarea ei nu e un .ipa.} few {Încă # omise: descărcarea lor nu e un .ipa.} other {Încă # omise: descărcarea lor nu e un .ipa.}}",
+      "skipped": "{count, plural, one {Încă # omis: descărcarea sa nu este un .ipa sau un .ipa arhivat.} other {Încă # omis: descărcarea lor nu este un .ipa sau un .ipa arhivat.}}",
       "warningTitle": "Adaugă doar surse în care ai încredere",
       "warningBody": "Signet nu verifică aplicațiile din sursele pe care le adaugi. Fiecare aplicație este totuși verificată înainte de instalare.",
       "back": "Înapoi",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "De instalat",
       "count": "{count, plural, one {# aplicație} few {# aplicații} other {# de aplicații}}",
-      "empty": "Nicio aplicație încă. Trage fișiere .ipa aici, alege-le, adaugă un link sau alege una din „Răsfoiește aplicații”."
+      "empty": "Încă nu există aplicații. Aruncați fișierele .ipa sau .ipa arhivate aici, alegeți-le, adăugați un link sau alegeți unul în Răsfoire aplicații."
     },
     "row": {
       "waiting": "Așteaptă dispozitivul și Apple ID-ul",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 verificat"
     },
     "problem": {
-      "notIpa": "Doar fișierele .ipa pot fi instalate.",
+      "notIpa": "Numai fișierele .ipa și arhivele .ipa arhivate pot fi instalate.",
       "unreadable": "Signet nu poate citi acest fișier. Adaugă-l cu „Alege fișiere…”.",
       "duplicateIdentity": "O altă aplicație din această listă folosește același identificator de pachet."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Adaugă dintr-un link",
-      "body": "Un link direct către un fișier .ipa. Signet îl descarcă, apoi îl verifică la fel ca pe orice altă aplicație.",
+      "body": "O legătură directă către un fișier .ipa sau o arhivă .ipa arhivată. Signet îl descarcă, apoi îl verifică ca orice altă aplicație.",
       "label": "Link",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Adaugă",
       "httpsOnly": "Doar linkurile https pot fi descărcate.",
       "invalid": "Acesta nu este un link.",
-      "notIpa": "Linkul trebuie să ducă la un fișier .ipa.",
+      "notIpa": "Linkul trebuie să trimită către un fișier .ipa sau o arhivă .ipa arhivată.",
       "noCredentials": "Elimină numele de utilizator sau parola din link. Signet nu păstrează acreditări în linkurile de descărcare.",
       "required": "Introdu un link.",
       "checksumLabel": "Sumă de control SHA-256 (opțional)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Preîncărcare",
-        "text": "Adaugă aplicațiile tale: fișiere .ipa, linkuri, surse. Sau salvează-le ca fișiere .ipa semnate.",
+        "text": "Adăugați propriile aplicații: fișiere .ipa, arhive .ipa arhivate, linkuri, surse. Sau salvați-le ca fișiere .ipa semnate.",
         "where": "Bara laterală › Preîncărcare"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Preîncărcare",
-      "text": "Adaugă aplicațiile tale: fișiere .ipa, linkuri sau aplicații din surse. Bifează una ca s-o salvezi ca .ipa semnat."
+      "text": "Adăugați propriile aplicații: fișiere .ipa, arhive .ipa arhivate, linkuri sau aplicații din surse. Bifați unul pentru al salva ca .ipa semnat."
     },
     "apps": {
       "title": "Aplicații",

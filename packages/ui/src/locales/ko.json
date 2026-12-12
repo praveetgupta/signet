@@ -1474,7 +1474,7 @@
       "sources": "소스"
     },
     "add": {
-      "drop": "여기에 .ipa 파일을 놓으세요",
+      "drop": ".ipa 또는 압축된 .ipa 파일을 여기에 드롭하세요.",
       "or": "또는",
       "choose": "파일 선택…",
       "link": "링크로 추가…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, other {앱 #개}}",
       "updated": "{when} 업데이트됨",
       "notRead": "아직 읽지 않음",
-      "skipped": "{count, plural, other {#개 건너뜀 (.ipa 아님)}}",
+      "skipped": "{count, plural, one {# 건너뛰었습니다(.ipa 또는 압축된 .ipa 아님).} other {# 건너뛰었습니다(.ipa 또는 압축된 .ipa 아님).}}",
       "failed": "연결할 수 없어요.",
       "failedCopy": "{when}의 마지막 사본을 표시하고 있어요.",
       "refreshing": "새로 고치는 중…",
@@ -1596,7 +1596,7 @@
       "notHttps": "https:// 링크를 사용하세요. Signet는 보안 연결을 통한 소스만 읽어요.",
       "previewTitle": "이 소스를 추가할까요?",
       "includes": "{count, plural, other {앱 #개, 포함:}}",
-      "skipped": "{count, plural, other {#개는 제외됨: 다운로드가 .ipa가 아니에요.}}",
+      "skipped": "{count, plural, one {# 더 빠졌습니다. 다운로드가 .ipa 또는 압축된 .ipa이 아닙니다.} other {# 더 빠졌습니다. 다운로드가 .ipa 또는 압축된 .ipa이 아닙니다.}}",
       "warningTitle": "신뢰하는 소스만 추가하세요",
       "warningBody": "Signet는 직접 추가한 소스의 앱을 검토하지 않아요. 그래도 각 앱은 설치하기 전에 검사해요.",
       "back": "뒤로",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "설치 대기",
       "count": "{count, plural, other {앱 #개}}",
-      "empty": "아직 앱이 없어요. 여기에 .ipa 파일을 놓거나, 선택하거나, 링크를 추가하거나, 앱 둘러보기에서 고르세요."
+      "empty": "아직 앱이 없습니다. .ipa 또는 압축된 .ipa 파일을 여기에 드롭하고, 선택하고, 링크를 추가하거나, 앱 찾아보기에서 하나를 선택하세요."
     },
     "row": {
       "waiting": "기기와 Apple ID를 기다리는 중",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 확인됨"
     },
     "problem": {
-      "notIpa": ".ipa 파일만 설치할 수 있어요.",
+      "notIpa": ".ipa 파일과 압축된 .ipa 아카이브만 설치할 수 있습니다.",
       "unreadable": "Signet가 이 파일을 읽을 수 없어요. 대신 파일 선택…으로 추가하세요.",
       "duplicateIdentity": "이 목록의 다른 앱은 동일한 번들 식별자를 사용합니다."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "링크로 추가",
-      "body": ".ipa 파일로 바로 연결되는 링크예요. Signet가 다운로드한 뒤 다른 앱과 똑같이 검사해요.",
+      "body": ".ipa 파일 또는 압축된 .ipa 아카이브에 대한 직접 링크입니다. Signet은 이를 다운로드한 다음 다른 앱과 마찬가지로 확인합니다.",
       "label": "링크",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "추가",
       "httpsOnly": "https 링크만 다운로드할 수 있어요.",
       "invalid": "링크가 아니에요.",
-      "notIpa": "링크가 .ipa 파일을 가리켜야 해요.",
+      "notIpa": "링크는 .ipa 파일 또는 압축된 .ipa 아카이브를 가리켜야 합니다.",
       "noCredentials": "링크에서 사용자 이름이나 비밀번호를 제거하세요. Signet는 다운로드 링크에 자격 증명을 저장하지 않아요.",
       "required": "링크를 입력하세요.",
       "checksumLabel": "SHA-256 체크섬(선택 사항)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "미리 넣기",
-        "text": "내 앱을 추가해요. .ipa 파일, 링크, 소스를 쓰거나 서명된 .ipa 파일로 저장할 수도 있어요.",
+        "text": "자신만의 앱을 추가하세요: .ipa 파일, 압축된 .ipa 아카이브, 링크, 소스. 또는 서명된 .ipa 파일로 저장하세요.",
         "where": "사이드바 › 미리 넣기"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "미리 넣기",
-      "text": "내 앱을 추가해요. .ipa 파일, 링크, 소스의 앱을 쓸 수 있어요. 하나를 체크하면 대신 서명된 .ipa로 저장해요."
+      "text": "자신만의 앱을 추가하세요: .ipa 파일, 압축된 .ipa 아카이브, 링크 또는 소스의 앱. 대신 서명된 .ipa으로 저장하려면 하나를 선택하세요."
     },
     "apps": {
       "title": "앱",

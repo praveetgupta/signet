@@ -1474,7 +1474,7 @@
       "sources": "Fontes"
     },
     "add": {
-      "drop": "Solte arquivos .ipa aqui",
+      "drop": "Solte os arquivos .ipa ou .ipa compactados aqui",
       "or": "ou",
       "choose": "Escolher arquivos…",
       "link": "Adicionar de um link…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "atualizada {when}",
       "notRead": "Ainda não lida",
-      "skipped": "{count, plural, one {# ignorado (não é .ipa)} other {# ignorados (não são .ipa)}}",
+      "skipped": "{count, plural, one {# ignorado (não .ipa ou .ipa compactado)} other {# ignorado (não .ipa ou .ipa compactado)}}",
       "failed": "Não foi possível acessá-la.",
       "failedCopy": "Mostrando a última cópia, de {when}.",
       "refreshing": "Atualizando…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Use um link https://: o Signet só lê fontes por conexão segura.",
       "previewTitle": "Adicionar esta fonte?",
       "includes": "{count, plural, one {# app, incluindo:} other {# apps, incluindo:}}",
-      "skipped": "{count, plural, one {Mais # ficou de fora: o download dele não é um .ipa.} other {Mais # ficaram de fora: o download deles não é um .ipa.}}",
+      "skipped": "{count, plural, one {# mais deixado de fora: seu download não é um .ipa ou .ipa compactado.} other {# mais deixado de fora: o download deles não é um .ipa ou um .ipa compactado.}}",
       "warningTitle": "Adicione só fontes em que você confia",
       "warningBody": "O Signet não analisa os apps das fontes que você adiciona. Cada app ainda é verificado antes de ser instalado.",
       "back": "Voltar",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Para instalar",
       "count": "{count, plural, one {# app} other {# apps}}",
-      "empty": "Nenhum app ainda. Solte arquivos .ipa aqui, escolha-os, adicione um link ou escolha um em Explorar apps."
+      "empty": "Nenhum aplicativo ainda. Solte os arquivos .ipa ou .ipa compactados aqui, escolha-os, adicione um link ou escolha um em Navegar pelos aplicativos."
     },
     "row": {
       "waiting": "Aguardando o dispositivo e o Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 verificado"
     },
     "problem": {
-      "notIpa": "Só arquivos .ipa podem ser instalados.",
+      "notIpa": "Somente arquivos .ipa e arquivos compactados .ipa podem ser instalados.",
       "unreadable": "O Signet não consegue ler este arquivo. Adicione-o com Escolher arquivos….",
       "duplicateIdentity": "Outro aplicativo nesta lista usa o mesmo identificador de pacote."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Adicionar de um link",
-      "body": "Um link direto para um arquivo .ipa. O Signet o baixa e o verifica como qualquer outro app.",
+      "body": "Um link direto para um arquivo .ipa ou arquivo .ipa compactado. Signet faz o download e verifica como qualquer outro aplicativo.",
       "label": "Link",
       "placeholder": "https://exemplo.com/MeuApp.ipa",
       "add": "Adicionar",
       "httpsOnly": "Só links https podem ser baixados.",
       "invalid": "Isso não é um link.",
-      "notIpa": "O link deve apontar para um arquivo .ipa.",
+      "notIpa": "O link deve apontar para um arquivo .ipa ou arquivo .ipa compactado.",
       "noCredentials": "Remova o nome de usuário ou a senha do link. O Signet não guarda credenciais em links de download.",
       "required": "Digite um link.",
       "checksumLabel": "Checksum SHA-256 (opcional)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Pré-carregar",
-        "text": "Adicione seus próprios apps: arquivos .ipa, links, fontes. Ou salve-os como arquivos .ipa assinados.",
+        "text": "Adicione seus próprios aplicativos: arquivos .ipa, arquivos compactados .ipa, links, fontes. Ou salve-os como arquivos .ipa assinados.",
         "where": "Barra lateral › Pré-carregar"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Pré-carregar",
-      "text": "Adicione seus próprios apps: arquivos .ipa, links ou apps de fontes. Marque um para salvá-lo como .ipa assinado em vez disso."
+      "text": "Adicione seus próprios aplicativos: arquivos .ipa, arquivos compactados .ipa, links ou aplicativos de fontes. Marque um para salvá-lo como um .ipa assinado."
     },
     "apps": {
       "title": "Apps",

@@ -1474,7 +1474,7 @@
       "sources": "Izvori"
     },
     "add": {
-      "drop": "Ovdje ispusti .ipa datoteke",
+      "drop": "Ovdje ispustite .ipa ili komprimirane .ipa datoteke",
       "or": "ili",
       "choose": "Odaberi datoteke…",
       "link": "Dodaj s poveznice…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# aplikacija} few {# aplikacije} other {# aplikacija}}",
       "updated": "ažurirano {when}",
       "notRead": "Još nije pročitano",
-      "skipped": "{count, plural, one {# preskočena (nije .ipa)} few {# preskočene (nisu .ipa)} other {# preskočenih (nisu .ipa)}}",
+      "skipped": "{count, plural, one {# preskočeno (nije .ipa ili komprimirani .ipa)} other {# preskočeno (nije .ipa ili komprimirani .ipa)}}",
       "failed": "Nije bilo moguće doći do njega.",
       "failedCopy": "Prikazuje se zadnja kopija, od {when}.",
       "refreshing": "Osvježavanje…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Koristi poveznicu https://: Signet čita izvore samo putem sigurne veze.",
       "previewTitle": "Dodati ovaj izvor?",
       "includes": "{count, plural, one {# aplikacija, uključujući:} few {# aplikacije, uključujući:} other {# aplikacija, uključujući:}}",
-      "skipped": "{count, plural, one {Izostavljena je još # aplikacija: njezino preuzimanje nije .ipa.} few {Izostavljene su još # aplikacije: njihovo preuzimanje nije .ipa.} other {Izostavljeno je još # aplikacija: njihovo preuzimanje nije .ipa.}}",
+      "skipped": "{count, plural, one {Još # izostavljeno: njegovo preuzimanje nije .ipa ili komprimirani .ipa.} other {Još # izostavljeno: njihovo preuzimanje nije .ipa ili komprimirani .ipa.}}",
       "warningTitle": "Dodaj samo izvore kojima vjeruješ",
       "warningBody": "Signet ne pregledava aplikacije u izvorima koje dodaš. Svaka se aplikacija i dalje provjerava prije instalacije.",
       "back": "Natrag",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Za instalaciju",
       "count": "{count, plural, one {# aplikacija} few {# aplikacije} other {# aplikacija}}",
-      "empty": "Još nema aplikacija. Ispusti .ipa datoteke ovdje, odaberi ih, dodaj poveznicu ili odaberi jednu u Pregledu aplikacija."
+      "empty": "Još nema aplikacija. Ovdje ispustite .ipa ili komprimirane .ipa datoteke, odaberite ih, dodajte vezu ili odaberite jednu u aplikaciji Pregledaj."
     },
     "row": {
       "waiting": "Čeka se uređaj i Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 provjeren"
     },
     "problem": {
-      "notIpa": "Mogu se instalirati samo .ipa datoteke.",
+      "notIpa": "Mogu se instalirati samo .ipa datoteke i komprimirane .ipa arhive.",
       "unreadable": "Signet ne može pročitati ovu datoteku. Umjesto toga dodaj je pomoću Odaberi datoteke…",
       "duplicateIdentity": "Druga aplikacija na ovom popisu koristi isti identifikator paketa."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Dodaj s poveznice",
-      "body": "Izravna poveznica na .ipa datoteku. Signet je preuzima, zatim je provjerava kao i svaku drugu aplikaciju.",
+      "body": "Izravna poveznica na .ipa datoteku ili komprimiranu .ipa arhivu. Signet ga preuzima, zatim provjerava kao i bilo koja druga aplikacija.",
       "label": "Poveznica",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Dodaj",
       "httpsOnly": "Mogu se preuzeti samo https poveznice.",
       "invalid": "To nije poveznica.",
-      "notIpa": "Poveznica mora upućivati na .ipa datoteku.",
+      "notIpa": "Veza mora upućivati ​​na .ipa datoteku ili komprimiranu .ipa arhivu.",
       "noCredentials": "Uklonite korisničko ime ili lozinku iz veze. Signet ne čuva vjerodajnice u vezama za preuzimanje.",
       "required": "Unesite vezu.",
       "checksumLabel": "SHA-256 kontrolni zbroj (neobavezno)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Predinstalacija",
-        "text": "Dodaj vlastite aplikacije: .ipa datoteke, poveznice, izvore. Ili ih spremi kao potpisane .ipa datoteke.",
+        "text": "Dodajte vlastite aplikacije: .ipa datoteke, komprimirane .ipa arhive, veze, izvore. Ili ih spremite kao potpisane .ipa datoteke.",
         "where": "Bočna traka › Predinstalacija"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Predinstalacija",
-      "text": "Dodaj vlastite aplikacije: .ipa datoteke, poveznice ili aplikacije iz izvora. Označi jednu da je umjesto toga spremiš kao potpisani .ipa."
+      "text": "Dodajte vlastite aplikacije: .ipa datoteke, komprimirane .ipa arhive, veze ili aplikacije iz izvora. Označite jedan da biste ga umjesto toga spremili kao potpisani .ipa."
     },
     "apps": {
       "title": "Aplikacije",

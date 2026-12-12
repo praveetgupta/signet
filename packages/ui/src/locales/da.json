@@ -1474,7 +1474,7 @@
       "sources": "Kilder"
     },
     "add": {
-      "drop": "Slip .ipa-filer her",
+      "drop": "Drop .ipa eller zippede .ipa-filer her",
       "or": "eller",
       "choose": "Vælg filer…",
       "link": "Tilføj fra et link…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "opdateret {when}",
       "notRead": "Ikke læst endnu",
-      "skipped": "{count, plural, one {# sprunget over (ikke .ipa)} other {# sprunget over (ikke .ipa)}}",
+      "skipped": "{count, plural, one {# sprunget over (ikke .ipa eller zippet .ipa)} other {# sprunget over (ikke .ipa eller zippet .ipa)}}",
       "failed": "Kunne ikke nås.",
       "failedCopy": "Viser dens seneste kopi fra {when}.",
       "refreshing": "Opdaterer…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Brug et https://-link: Signet læser kun kilder over en sikker forbindelse.",
       "previewTitle": "Tilføj denne kilde?",
       "includes": "{count, plural, one {# app, bl.a.:} other {# apps, bl.a.:}}",
-      "skipped": "{count, plural, one {# mere er udeladt: dens download er ikke en .ipa.} other {# flere er udeladt: deres download er ikke en .ipa.}}",
+      "skipped": "{count, plural, one {# mere udeladt: dens download er ikke en .ipa eller zippet .ipa.} other {# mere udeladt: deres download er ikke en .ipa eller zippet .ipa.}}",
       "warningTitle": "Tilføj kun kilder, du stoler på",
       "warningBody": "Signet gennemgår ikke apps i kilder, du tilføjer. Hver app tjekkes stadig, før den installeres.",
       "back": "Tilbage",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Skal installeres",
       "count": "{count, plural, one {# app} other {# apps}}",
-      "empty": "Ingen apps endnu. Slip .ipa-filer her, vælg dem, tilføj et link, eller vælg en i Gennemse apps."
+      "empty": "Ingen apps endnu. Drop .ipa eller zippede .ipa-filer her, vælg dem, tilføj et link, eller vælg en i Gennemse apps."
     },
     "row": {
       "waiting": "Venter på enheden og Apple ID'et",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 verificeret"
     },
     "problem": {
-      "notIpa": "Kun .ipa-filer kan installeres.",
+      "notIpa": "Kun .ipa-filer og zippede .ipa-arkiver kan installeres.",
       "unreadable": "Signet kan ikke læse denne fil. Tilføj den i stedet med Vælg filer….",
       "duplicateIdentity": "En anden app på denne liste bruger den samme bundle-id."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Tilføj fra et link",
-      "body": "Et direkte link til en .ipa-fil. Signet downloader den og tjekker den derefter som enhver anden app.",
+      "body": "Et direkte link til en .ipa-fil eller zippet .ipa-arkiv. Signet downloader det og tjekker det derefter som enhver anden app.",
       "label": "Link",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Tilføj",
       "httpsOnly": "Kun https-links kan downloades.",
       "invalid": "Det er ikke et link.",
-      "notIpa": "Linket skal pege på en .ipa-fil.",
+      "notIpa": "Linket skal pege på en .ipa-fil eller et zippet .ipa-arkiv.",
       "noCredentials": "Fjern brugernavnet eller adgangskoden fra linket. Signet gemmer ikke legitimationsoplysninger i downloadlinks.",
       "required": "Indtast et link.",
       "checksumLabel": "SHA-256-checksum (valgfri)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Forudindlæs",
-        "text": "Tilføj dine egne apps: .ipa-filer, links, kilder. Eller gem dem som signerede .ipa-filer.",
+        "text": "Tilføj dine egne apps: .ipa-filer, zippede .ipa-arkiver, links, kilder. Eller gem dem som signerede .ipa-filer.",
         "where": "Sidepanel › Forudindlæs"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Forudindlæs",
-      "text": "Tilføj dine egne apps: .ipa-filer, links eller apps fra kilder. Markér en for at gemme den som en signeret .ipa i stedet."
+      "text": "Tilføj dine egne apps: .ipa-filer, zippede .ipa-arkiver, links eller apps fra kilder. Sæt kryds ved en for at gemme den som en signeret .ipa i stedet."
     },
     "apps": {
       "title": "Apps",

@@ -7,8 +7,8 @@ import type { IpaFileRegistry } from '@desktop/main/rpc/ipa-file-registry.ts'
 import type { ChooseIpasDeps } from '@desktop/main/rpc/types.ts'
 import type { ChooseIpas } from '@signet/rpc'
 
-// The file type's name is the same in every language: this process doesn't know the user's.
-const IPA_FILTER = { name: 'IPA', extensions: ['ipa'] }
+// The file types' names are the same in every language: this process doesn't know the user's.
+const IPA_FILTER = { name: 'IPA / Xcode export', extensions: ['ipa', 'zip'] }
 
 export const createIpaChooser =
   ({

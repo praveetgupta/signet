@@ -85,7 +85,7 @@ describe('readAltStoreSource', () => {
     })
   })
 
-  it('leaves out, and counts, apps without an https .ipa download, broken entries and repeated bundle ids', () => {
+  it('leaves out, and counts, apps without an https app-archive download, broken entries and repeated bundle ids', () => {
     const source = readAltStoreSource({
       name: 'Mixed',
       apps: [
@@ -109,8 +109,8 @@ describe('readAltStoreSource', () => {
       ]
     })
 
-    expect(source?.apps.map((app) => app.name)).toEqual(['Feather'])
-    expect(source?.skipped).toBe(5)
+    expect(source?.apps.map((app) => app.name)).toEqual(['Feather', 'Zip'])
+    expect(source?.skipped).toBe(4)
   })
 
   it("keeps an app's tint as #rrggbb, with or without the #, and drops anything else", () => {
@@ -175,9 +175,10 @@ describe('readAltStoreSource', () => {
 })
 
 describe('isIpaDownload', () => {
-  it('accepts only public https links whose path ends in .ipa', () => {
+  it('accepts only public https links whose path ends in .ipa or .zip', () => {
     expect(isIpaDownload('https://x.com/a/App.ipa?token=1')).toBe(true)
     expect(isIpaDownload('https://x.com/a/App.IPA')).toBe(true)
+    expect(isIpaDownload('https://x.com/a/App.ipa.zip?token=1')).toBe(true)
     expect(isIpaDownload('https://user:secret@x.com/a/App.ipa')).toBe(false)
     expect(isIpaDownload('https://x.com/download?file=App.ipa')).toBe(false)
     expect(isIpaDownload('https://192.168.1.10/a/App.ipa')).toBe(false)

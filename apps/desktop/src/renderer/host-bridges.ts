@@ -32,7 +32,7 @@ export const hostServiceAddons = (host: object): HostServiceAddons => {
   )
 
   return {
-    // A host-issued file id only for a dropped .ipa; anything else gives undefined (unusable).
+    // A host-issued file id only for a dropped app archive; anything else gives undefined (unusable).
     droppedFileId: async (file) => (await files?.fileIdOf(file)) || undefined,
     ...(backgroundMode ? { backgroundMode } : {}),
     ...(notifications ? { notifications } : {})

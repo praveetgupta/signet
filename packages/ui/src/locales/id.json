@@ -1474,7 +1474,7 @@
       "sources": "Sumber"
     },
     "add": {
-      "drop": "Letakkan file .ipa di sini",
+      "drop": "Letakkan .ipa atau zip file .ipa di sini",
       "or": "atau",
       "choose": "Pilih file…",
       "link": "Tambah dari tautan…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, other {# aplikasi}}",
       "updated": "diperbarui {when}",
       "notRead": "Belum dibaca",
-      "skipped": "{count, plural, other {# dilewati (bukan .ipa)}}",
+      "skipped": "{count, plural, one {# dilewati (bukan .ipa atau zip .ipa)} other {# dilewati (bukan .ipa atau zip .ipa)}}",
       "failed": "Tidak bisa dijangkau.",
       "failedCopy": "Menampilkan salinan terakhirnya, dari {when}.",
       "refreshing": "Me-refresh…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Gunakan tautan https://: Signet hanya membaca sumber lewat koneksi aman.",
       "previewTitle": "Tambahkan sumber ini?",
       "includes": "{count, plural, other {# aplikasi, termasuk:}}",
-      "skipped": "{count, plural, other {# lagi dikecualikan: unduhannya bukan .ipa.}}",
+      "skipped": "{count, plural, one {# lebih tertinggal: unduhannya bukan .ipa atau .ipa yang di-zip.} other {# lainnya yang tertinggal: unduhannya bukan .ipa atau .ipa yang di-zip.}}",
       "warningTitle": "Tambahkan hanya sumber yang kamu percaya",
       "warningBody": "Signet tidak meninjau aplikasi di sumber yang kamu tambahkan. Setiap aplikasi tetap diperiksa sebelum dipasang.",
       "back": "Kembali",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Akan dipasang",
       "count": "{count, plural, other {# aplikasi}}",
-      "empty": "Belum ada aplikasi. Letakkan file .ipa di sini, pilih file, tambahkan tautan, atau pilih satu di Jelajahi aplikasi."
+      "empty": "Belum ada aplikasi. Letakkan .ipa atau zip file .ipa di sini, pilih file tersebut, tambahkan tautan, atau pilih salah satu di Telusuri aplikasi."
     },
     "row": {
       "waiting": "Menunggu perangkat dan Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 terverifikasi"
     },
     "problem": {
-      "notIpa": "Hanya file .ipa yang bisa dipasang.",
+      "notIpa": "Hanya file .ipa dan arsip zip .ipa yang dapat diinstal.",
       "unreadable": "Signet tidak bisa membaca file ini. Tambahkan dengan Pilih file… sebagai gantinya.",
       "duplicateIdentity": "Aplikasi lain dalam daftar ini menggunakan pengenal paket yang sama."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Tambah dari tautan",
-      "body": "Tautan langsung ke file .ipa. Signet mengunduhnya, lalu memeriksanya seperti aplikasi lain.",
+      "body": "Tautan langsung ke file .ipa atau arsip .ipa yang di-zip. Stempel mengunduhnya, lalu memeriksanya seperti aplikasi lainnya.",
       "label": "Tautan",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Tambah",
       "httpsOnly": "Hanya tautan https yang bisa diunduh.",
       "invalid": "Itu bukan tautan.",
-      "notIpa": "Tautan harus mengarah ke file .ipa.",
+      "notIpa": "Tautan harus mengarah ke file .ipa atau arsip .ipa yang di-zip.",
       "noCredentials": "Hapus nama pengguna atau kata sandi dari tautan. Signet tidak menyimpan kredensial dalam tautan unduhan.",
       "required": "Masukkan tautan.",
       "checksumLabel": "Checksum SHA-256 (opsional)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Pramuat",
-        "text": "Tambahkan aplikasimu sendiri: file .ipa, tautan, sumber. Atau simpan sebagai file .ipa bertanda tangan.",
+        "text": "Tambahkan aplikasi Anda sendiri: file .ipa, arsip zip .ipa, tautan, sumber. Atau simpan sebagai file .ipa yang ditandatangani.",
         "where": "Bilah sisi › Pramuat"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Pramuat",
-      "text": "Tambahkan aplikasimu sendiri: file .ipa, tautan, atau aplikasi dari sumber. Centang satu untuk menyimpannya sebagai .ipa bertanda tangan."
+      "text": "Tambahkan aplikasi Anda sendiri: file .ipa, arsip zip .ipa, tautan, atau aplikasi dari sumber. Centang salah satu untuk menyimpannya sebagai .ipa yang ditandatangani."
     },
     "apps": {
       "title": "Aplikasi",

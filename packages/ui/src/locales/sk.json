@@ -1474,7 +1474,7 @@
       "sources": "Zdroje"
     },
     "add": {
-      "drop": "Pusti sem súbory .ipa",
+      "drop": "Sem presuňte súbory .ipa alebo zazipované súbory .ipa",
       "or": "alebo",
       "choose": "Vybrať súbory…",
       "link": "Pridať z odkazu…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# aplikácia} few {# aplikácie} other {# aplikácií}}",
       "updated": "aktualizované {when}",
       "notRead": "Zatiaľ neprečítané",
-      "skipped": "{count, plural, one {# preskočená (nie .ipa)} few {# preskočené (nie .ipa)} other {# preskočených (nie .ipa)}}",
+      "skipped": "{count, plural, one {# preskočené (nie .ipa ani zazipované .ipa)} other {# preskočené (nie .ipa ani zazipované .ipa)}}",
       "failed": "Nepodarilo sa ho kontaktovať.",
       "failedCopy": "Zobrazuje sa jeho posledná kópia z {when}.",
       "refreshing": "Obnovujem…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Použi odkaz https://: Signet číta zdroje len cez zabezpečené spojenie.",
       "previewTitle": "Pridať tento zdroj?",
       "includes": "{count, plural, one {# aplikácia, vrátane:} few {# aplikácie, vrátane:} other {# aplikácií, vrátane:}}",
-      "skipped": "{count, plural, one {# ďalšia vynechaná: jej stiahnutie nie je .ipa.} few {# ďalšie vynechané: ich stiahnutie nie je .ipa.} other {# ďalších vynechaných: ich stiahnutie nie je .ipa.}}",
+      "skipped": "{count, plural, one {# ďalšie vynechané: jeho stiahnutie nie je .ipa ani zazipovaný .ipa.} other {# ďalšie vynechané: ich stiahnutie nie je .ipa ani zazipovaný .ipa.}}",
       "warningTitle": "Pridávaj len zdroje, ktorým dôveruješ",
       "warningBody": "Signet nekontroluje aplikácie v zdrojoch, ktoré pridáš. Každá aplikácia sa pred inštaláciou aj tak kontroluje.",
       "back": "Späť",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Na inštaláciu",
       "count": "{count, plural, one {# aplikácia} few {# aplikácie} other {# aplikácií}}",
-      "empty": "Zatiaľ žiadne aplikácie. Pusti sem súbory .ipa, vyber ich, pridaj odkaz alebo vyber jednu v Prehliadaní aplikácií."
+      "empty": "Zatiaľ žiadne aplikácie. Sem presuňte súbory .ipa alebo zazipované súbory .ipa, vyberte ich, pridajte odkaz alebo jeden vyberte v aplikáciách Prehľadávať."
     },
     "row": {
       "waiting": "Čaká na zariadenie a Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 overené"
     },
     "problem": {
-      "notIpa": "Nainštalovať sa dajú len súbory .ipa.",
+      "notIpa": "Je možné nainštalovať iba súbory .ipa a zazipované archívy .ipa.",
       "unreadable": "Signet tento súbor nevie prečítať. Pridaj ho radšej cez Vybrať súbory….",
       "duplicateIdentity": "Iná aplikácia v tomto zozname používa rovnaký identifikátor balíka."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Pridať z odkazu",
-      "body": "Priamy odkaz na súbor .ipa. Signet ho stiahne a potom skontroluje ako každú inú aplikáciu.",
+      "body": "Priamy odkaz na súbor .ipa alebo zazipovaný archív .ipa. Signet si ho stiahne a potom ho skontroluje ako ktorúkoľvek inú aplikáciu.",
       "label": "Odkaz",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Pridať",
       "httpsOnly": "Stiahnuť sa dajú len odkazy https.",
       "invalid": "To nie je odkaz.",
-      "notIpa": "Odkaz musí smerovať na súbor .ipa.",
+      "notIpa": "Odkaz musí smerovať na súbor .ipa alebo zazipovaný archív .ipa.",
       "noCredentials": "Odstráňte z odkazu používateľské meno alebo heslo. Signet neukladá prihlasovacie údaje v odkazoch na stiahnutie.",
       "required": "Zadajte odkaz.",
       "checksumLabel": "Kontrolný súčet SHA-256 (voliteľný)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Predinštalácia",
-        "text": "Pridaj vlastné aplikácie: súbory .ipa, odkazy, zdroje. Alebo ich ulož ako podpísané súbory .ipa.",
+        "text": "Pridajte svoje vlastné aplikácie: súbory .ipa, zazipované archívy .ipa, odkazy, zdroje. Alebo ich uložte ako podpísané súbory .ipa.",
         "where": "Bočný panel › Predinštalácia"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Predinštalácia",
-      "text": "Pridaj vlastné aplikácie: súbory .ipa, odkazy alebo aplikácie zo zdrojov. Zaškrtni jednu, aby sa namiesto toho uložila ako podpísaný .ipa."
+      "text": "Pridajte svoje vlastné aplikácie: súbory .ipa, zazipované archívy .ipa, odkazy alebo aplikácie zo zdrojov. Zaškrtnutím jedného uložte ho ako podpísaný .ipa."
     },
     "apps": {
       "title": "Aplikácie",

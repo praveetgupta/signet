@@ -1474,7 +1474,7 @@
       "sources": "Sumber"
     },
     "add": {
-      "drop": "Letakkan fail .ipa di sini",
+      "drop": "Lepaskan .ipa atau zip fail .ipa di sini",
       "or": "atau",
       "choose": "Pilih fail…",
       "link": "Tambah daripada pautan…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, other {# apl}}",
       "updated": "dikemas kini {when}",
       "notRead": "Belum dibaca",
-      "skipped": "{count, plural, other {# dilangkau (bukan .ipa)}}",
+      "skipped": "{count, plural, one {# dilangkau (bukan .ipa atau zip .ipa)} other {# dilangkau (bukan .ipa atau zip .ipa)}}",
       "failed": "Tidak dapat dicapai.",
       "failedCopy": "Menunjukkan salinan terakhirnya, daripada {when}.",
       "refreshing": "Menyegar semula…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Gunakan pautan https://: Signet hanya membaca sumber melalui sambungan selamat.",
       "previewTitle": "Tambah sumber ini?",
       "includes": "{count, plural, other {# apl, termasuk:}}",
-      "skipped": "{count, plural, other {# lagi ditinggalkan: muat turunnya bukan .ipa.}}",
+      "skipped": "{count, plural, one {# lagi ditinggalkan: muat turunnya bukan .ipa atau .ipa berzip.} other {# lagi ditinggalkan: muat turun mereka bukan .ipa atau .ipa berzip.}}",
       "warningTitle": "Tambah hanya sumber yang anda percayai",
       "warningBody": "Signet tidak menyemak apl dalam sumber yang anda tambah. Setiap apl tetap disemak sebelum dipasang.",
       "back": "Kembali",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Untuk dipasang",
       "count": "{count, plural, other {# apl}}",
-      "empty": "Belum ada apl. Letakkan fail .ipa di sini, pilihnya, tambah pautan, atau pilih satu dalam Semak imbas apl."
+      "empty": "Tiada apl lagi. Lepaskan fail .ipa atau zip .ipa di sini, pilihnya, tambahkan pautan atau pilih satu dalam Semak imbas apl."
     },
     "row": {
       "waiting": "Menunggu peranti dan Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 disahkan"
     },
     "problem": {
-      "notIpa": "Hanya fail .ipa boleh dipasang.",
+      "notIpa": "Hanya fail .ipa dan arkib .ipa berzip boleh dipasang.",
       "unreadable": "Signet tidak dapat membaca fail ini. Tambahkannya dengan Pilih fail… sebaliknya.",
       "duplicateIdentity": "Apl lain dalam senarai ini menggunakan pengecam berkas yang sama."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Tambah daripada pautan",
-      "body": "Pautan terus ke fail .ipa. Signet memuat turunnya, kemudian menyemaknya seperti apl lain.",
+      "body": "Pautan terus ke fail .ipa atau arkib .ipa yang dizip. Signet memuat turunnya, kemudian menyemaknya seperti mana-mana apl lain.",
       "label": "Pautan",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Tambah",
       "httpsOnly": "Hanya pautan https boleh dimuat turun.",
       "invalid": "Itu bukan pautan.",
-      "notIpa": "Pautan mesti menunjuk ke fail .ipa.",
+      "notIpa": "Pautan mesti menghala ke fail .ipa atau arkib .ipa yang dizip.",
       "noCredentials": "Alih keluar nama pengguna atau kata laluan daripada pautan. Signet tidak menyimpan kelayakan dalam pautan muat turun.",
       "required": "Masukkan pautan.",
       "checksumLabel": "Checksum SHA-256 (pilihan)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Pramuat",
-        "text": "Tambah apl anda sendiri: fail .ipa, pautan, sumber. Atau simpan sebagai fail .ipa yang ditandatangani.",
+        "text": "Tambahkan apl anda sendiri: fail .ipa, arkib .ipa yang dizip, pautan, sumber. Atau simpannya sebagai fail .ipa yang ditandatangani.",
         "where": "Bar sisi › Pramuat"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Pramuat",
-      "text": "Tambah apl anda sendiri: fail .ipa, pautan, atau apl daripada sumber. Tandakan satu untuk menyimpannya sebagai .ipa yang ditandatangani."
+      "text": "Tambahkan apl anda sendiri: fail .ipa, arkib .ipa yang dizip, pautan atau apl daripada sumber. Tandakan satu untuk menyimpannya sebagai .ipa yang ditandatangani sebaliknya."
     },
     "apps": {
       "title": "Apl",

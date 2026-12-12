@@ -26,7 +26,7 @@ describe('createIpaChooser', () => {
     expect(files.pathOf(chosen[0]?.id ?? '')).toBe(path)
     expect(showOpenDialog).toHaveBeenCalledWith({
       properties: ['openFile', 'multiSelections'],
-      filters: [{ name: 'IPA', extensions: ['ipa'] }]
+      filters: [{ name: 'IPA / Xcode export', extensions: ['ipa', 'zip'] }]
     })
   })
 
@@ -50,14 +50,14 @@ describe('createIpaChooser', () => {
     expect(files.pathOf(chosen[0]?.id ?? '')).toBe(path)
     expect(showOpenDialog).toHaveBeenCalledWith({
       properties: ['openFile'],
-      filters: [{ name: 'IPA', extensions: ['ipa'] }],
+      filters: [{ name: 'IPA / Xcode export', extensions: ['ipa', 'zip'] }],
       title: 'Choose another IPA'
     })
   })
 
-  it('does not expose a non-.ipa path even if a dialog answers with one', async () => {
+  it('does not expose another archive type even if a dialog answers with one', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'signet-choose-'))
-    const path = join(dir, 'secret.zip')
+    const path = join(dir, 'secret.rar')
     await writeFile(path, 'secret')
     const showOpenDialog = vi.fn(async () => ({
       canceled: false,

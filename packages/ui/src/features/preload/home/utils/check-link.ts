@@ -2,7 +2,7 @@ import { decodeUrlComponent } from '@signet/kernel'
 import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 
 const HTTPS = 'https:'
-const IPA = /\.ipa$/i
+const APP_ARCHIVE = /\.(ipa|zip)$/i
 
 const parse = (value: string): URL | undefined => {
   try {
@@ -12,7 +12,7 @@ const parse = (value: string): URL | undefined => {
   }
 }
 
-/** Why a link can't be used: not a link, not https, or not to an .ipa file. Undefined when it can. */
+/** Why a link can't be used: not a link, not https, or not to an app archive. Undefined when it can. */
 export const linkProblem = (value: string): TranslationKey | undefined => {
   if (!value.trim()) return 'preload.link.required'
   const url = parse(value)
@@ -21,7 +21,7 @@ export const linkProblem = (value: string): TranslationKey | undefined => {
   if (url.username || url.password) return 'preload.link.noCredentials'
   const path = decodeUrlComponent(url.pathname)
   if (path === undefined) return 'preload.link.invalid'
-  if (!IPA.test(path)) return 'preload.link.notIpa'
+  if (!APP_ARCHIVE.test(path)) return 'preload.link.notIpa'
   return undefined
 }
 

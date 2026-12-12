@@ -1474,7 +1474,7 @@
       "sources": "Sources"
     },
     "add": {
-      "drop": "Drop .ipa files here",
+      "drop": "Drop .ipa or zipped .ipa files here",
       "or": "or",
       "choose": "Choose files…",
       "link": "Add from a link…"
@@ -1572,7 +1572,7 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "updated {when}",
       "notRead": "Not read yet",
-      "skipped": "{count, plural, one {# skipped (not .ipa)} other {# skipped (not .ipa)}}",
+      "skipped": "{count, plural, one {# skipped (not .ipa or zipped .ipa)} other {# skipped (not .ipa or zipped .ipa)}}",
       "failed": "Couldn't be reached.",
       "failedCopy": "Showing its last copy, from {when}.",
       "refreshing": "Refreshing…",
@@ -1597,7 +1597,7 @@
       "noCredentials": "Remove the user name or password from the link. Signet does not keep credentials in source links.",
       "previewTitle": "Add this source?",
       "includes": "{count, plural, one {# app, including:} other {# apps, including:}}",
-      "skipped": "{count, plural, one {# more left out: its download isn't an .ipa.} other {# more left out: their download isn't an .ipa.}}",
+      "skipped": "{count, plural, one {# more left out: its download isn't an .ipa or zipped .ipa.} other {# more left out: their download isn't an .ipa or zipped .ipa.}}",
       "warningTitle": "Only add sources you trust",
       "warningBody": "Signet doesn't review the apps in sources you add. Each app is still checked before it's installed.",
       "back": "Back",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "To install",
       "count": "{count, plural, one {# app} other {# apps}}",
-      "empty": "No apps yet. Drop .ipa files here, choose them, add a link, or pick one in Browse apps."
+      "empty": "No apps yet. Drop .ipa or zipped .ipa files here, choose them, add a link, or pick one in Browse apps."
     },
     "row": {
       "waiting": "Waiting for the device and Apple ID",
@@ -1630,7 +1630,7 @@
       "savedOnComputer": "Saved on this computer, not installed"
     },
     "problem": {
-      "notIpa": "Only .ipa files can be installed.",
+      "notIpa": "Only .ipa files and zipped .ipa archives can be installed.",
       "unreadable": "Signet can't read this file. Add it with Choose files… instead.",
       "duplicateIdentity": "Another app in this list uses the same bundle identifier."
     },
@@ -1651,7 +1651,7 @@
     },
     "link": {
       "title": "Add from a link",
-      "body": "A direct link to an .ipa file. Signet downloads it, then checks it like any other app.",
+      "body": "A direct link to an .ipa file or zipped .ipa archive. Signet downloads it, then checks it like any other app.",
       "label": "Link",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Add",
@@ -1659,7 +1659,7 @@
       "noCredentials": "Remove the user name or password from the link. Signet does not keep credentials in download links.",
       "required": "Enter a link.",
       "invalid": "That isn't a link.",
-      "notIpa": "The link must point to an .ipa file.",
+      "notIpa": "The link must point to an .ipa file or zipped .ipa archive.",
       "checksumLabel": "SHA-256 checksum (optional)",
       "checksumPlaceholder": "64 hexadecimal characters",
       "checksumInvalid": "A SHA-256 checksum is 64 hexadecimal characters.",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Preload",
-        "text": "Add your own apps: .ipa files, links, sources. Or save them as signed .ipa files.",
+        "text": "Add your own apps: .ipa files, zipped .ipa archives, links, sources. Or save them as signed .ipa files.",
         "where": "Sidebar › Preload"
       },
       "repair": {
@@ -2362,7 +2362,7 @@
     },
     "preload": {
       "title": "Preload",
-      "text": "Add your own apps: .ipa files, links, or apps from sources. Tick one to save it as a signed .ipa instead."
+      "text": "Add your own apps: .ipa files, zipped .ipa archives, links, or apps from sources. Tick one to save it as a signed .ipa instead."
     },
     "apps": {
       "title": "Apps",

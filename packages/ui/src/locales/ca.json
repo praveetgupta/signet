@@ -1474,7 +1474,7 @@
       "sources": "Fonts"
     },
     "add": {
-      "drop": "Deixa anar aquí els fitxers .ipa",
+      "drop": "Deixeu anar fitxers .ipa o .ipa comprimits aquí",
       "or": "o",
       "choose": "Tria fitxers…",
       "link": "Afegeix des d’un enllaç…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "actualitzada {when}",
       "notRead": "Encara no s’ha llegit",
-      "skipped": "{count, plural, one {# omesa (no és .ipa)} other {# omeses (no són .ipa)}}",
+      "skipped": "{count, plural, one {# omès (no .ipa ni .ipa comprimit)} other {# omès (no .ipa ni .ipa comprimit)}}",
       "failed": "No s’hi ha pogut accedir.",
       "failedCopy": "Es mostra l’última còpia, de {when}.",
       "refreshing": "Actualitzant…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Fes servir un enllaç https://: Signet només llegeix fonts mitjançant una connexió segura.",
       "previewTitle": "Vols afegir aquesta font?",
       "includes": "{count, plural, one {# app, entre les quals:} other {# apps, entre les quals:}}",
-      "skipped": "{count, plural, one {# més exclosa: la seva descàrrega no és un .ipa.} other {# més excloses: la seva descàrrega no és un .ipa.}}",
+      "skipped": "{count, plural, one {# més deixats de banda: la seva baixada no és un .ipa ni un .ipa comprimit.} other {# més deixats de banda: la seva baixada no és un .ipa ni un .ipa comprimit.}}",
       "warningTitle": "Afegeix només fonts de confiança",
       "warningBody": "Signet no revisa les apps de les fonts que afegeixes. Cada app es comprova igualment abans d’instal·lar-la.",
       "back": "Enrere",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Per instal·lar",
       "count": "{count, plural, one {# app} other {# apps}}",
-      "empty": "Encara no hi ha cap app. Deixa anar fitxers .ipa aquí, tria’ls, afegeix un enllaç o escull una app a Explora apps."
+      "empty": "Encara no hi ha aplicacions. Deixeu anar aquí els fitxers .ipa o comprimits .ipa, trieu-los, afegiu-ne un enllaç o trieu-ne un a Explora aplicacions."
     },
     "row": {
       "waiting": "Esperant el dispositiu i l’Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 verificat"
     },
     "problem": {
-      "notIpa": "Només es poden instal·lar fitxers .ipa.",
+      "notIpa": "Només es poden instal·lar fitxers .ipa i arxius .ipa comprimits.",
       "unreadable": "Signet no pot llegir aquest fitxer. Afegeix-lo amb Tria fitxers… en lloc d’això.",
       "duplicateIdentity": "Una altra aplicació d'aquesta llista utilitza el mateix identificador de paquet."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Afegeix des d’un enllaç",
-      "body": "Un enllaç directe a un fitxer .ipa. Signet el descarrega i el comprova com qualsevol altra app.",
+      "body": "Un enllaç directe a un fitxer .ipa o a un arxiu .ipa comprimit. Signet el descarrega i després el comprova com qualsevol altra aplicació.",
       "label": "Enllaç",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Afegeix",
       "httpsOnly": "Només es poden descarregar enllaços https.",
       "invalid": "Això no és un enllaç.",
-      "notIpa": "L’enllaç ha d’apuntar a un fitxer .ipa.",
+      "notIpa": "L'enllaç ha d'apuntar a un fitxer .ipa o a un arxiu .ipa comprimit.",
       "noCredentials": "Elimina el nom d’usuari o la contrasenya de l’enllaç. Signet no conserva credencials als enllaços de baixada.",
       "required": "Introdueix un enllaç.",
       "checksumLabel": "Suma de comprovació SHA-256 (opcional)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Precàrrega",
-        "text": "Afegeix les teves pròpies apps: fitxers .ipa, enllaços, fonts. O desa-les com a fitxers .ipa signats.",
+        "text": "Afegiu les vostres pròpies aplicacions: fitxers .ipa, arxius .ipa comprimits, enllaços, fonts. O deseu-los com a fitxers .ipa signats.",
         "where": "Barra lateral › Precàrrega"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Precàrrega",
-      "text": "Afegeix les teves pròpies apps: fitxers .ipa, enllaços o apps de fonts. Marca’n una per desar-la com a .ipa signat en lloc d’això."
+      "text": "Afegiu les vostres pròpies aplicacions: fitxers .ipa, arxius comprimits .ipa, enllaços o aplicacions de fonts. Marqueu-ne una per desar-la com a .ipa signat."
     },
     "apps": {
       "title": "Apps",

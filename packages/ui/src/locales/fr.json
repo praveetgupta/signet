@@ -1474,7 +1474,7 @@
       "sources": "Sources"
     },
     "add": {
-      "drop": "Dépose des fichiers .ipa ici",
+      "drop": "Déposez ici les fichiers .ipa ou .ipa compressés",
       "or": "ou",
       "choose": "Choisir des fichiers…",
       "link": "Ajouter depuis un lien…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "actualisée {when}",
       "notRead": "Pas encore lue",
-      "skipped": "{count, plural, one {# ignorée (pas un .ipa)} other {# ignorées (pas un .ipa)}}",
+      "skipped": "{count, plural, one {# ignoré (pas .ipa ni .ipa compressé)} other {# ignoré (pas .ipa ni .ipa compressé)}}",
       "failed": "Injoignable.",
       "failedCopy": "Affichage de sa dernière copie, du {when}.",
       "refreshing": "Actualisation…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Utilise un lien https:// : Signet ne lit les sources que via une connexion sécurisée.",
       "previewTitle": "Ajouter cette source ?",
       "includes": "{count, plural, one {# app, dont :} other {# apps, dont :}}",
-      "skipped": "{count, plural, one {# de plus écartée : son téléchargement n’est pas un .ipa.} other {# de plus écartées : leur téléchargement n’est pas un .ipa.}}",
+      "skipped": "{count, plural, one {# plus laissé de côté : son téléchargement n'est pas un .ipa ou un .ipa zippé.} other {# autres laissés de côté : leur téléchargement n'est pas un .ipa ou un .ipa zippé.}}",
       "warningTitle": "N’ajoute que des sources de confiance",
       "warningBody": "Signet ne vérifie pas les apps des sources que tu ajoutes. Chaque app est tout de même contrôlée avant d’être installée.",
       "back": "Retour",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "À installer",
       "count": "{count, plural, one {# app} other {# apps}}",
-      "empty": "Aucune app pour l’instant. Dépose des fichiers .ipa ici, choisis-en, ajoute un lien, ou sélectionne une app dans Parcourir les apps."
+      "empty": "Aucune application pour l'instant. Déposez ici les fichiers .ipa ou .ipa compressés, choisissez-les, ajoutez un lien ou choisissez-en un dans Parcourir les applications."
     },
     "row": {
       "waiting": "En attente de l’appareil et de l’Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 vérifié"
     },
     "problem": {
-      "notIpa": "Seuls les fichiers .ipa peuvent être installés.",
+      "notIpa": "Seuls les fichiers .ipa et les archives .ipa compressées peuvent être installés.",
       "unreadable": "Signet ne peut pas lire ce fichier. Ajoute-le plutôt avec Choisir des fichiers….",
       "duplicateIdentity": "Une autre application de cette liste utilise le même identifiant de bundle."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Ajouter depuis un lien",
-      "body": "Un lien direct vers un fichier .ipa. Signet le télécharge, puis le vérifie comme n’importe quelle autre app.",
+      "body": "Un lien direct vers un fichier .ipa ou une archive .ipa compressée. Signet le télécharge, puis le vérifie comme n'importe quelle autre application.",
       "label": "Lien",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Ajouter",
       "httpsOnly": "Seuls les liens https peuvent être téléchargés.",
       "invalid": "Ce n’est pas un lien.",
-      "notIpa": "Le lien doit pointer vers un fichier .ipa.",
+      "notIpa": "Le lien doit pointer vers un fichier .ipa ou une archive .ipa compressée.",
       "noCredentials": "Retire le nom d’utilisateur ou le mot de passe du lien. Signet ne conserve pas les identifiants dans les liens de téléchargement.",
       "required": "Saisis un lien.",
       "checksumLabel": "Checksum SHA-256 (facultatif)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Préchargement",
-        "text": "Ajoute tes propres apps : fichiers .ipa, liens, sources. Ou enregistre-les en fichiers .ipa signés.",
+        "text": "Ajoutez vos propres applications : fichiers .ipa, archives .ipa compressées, liens, sources. Ou enregistrez-les sous forme de fichiers .ipa signés.",
         "where": "Barre latérale › Préchargement"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Préchargement",
-      "text": "Ajoute tes propres apps : fichiers .ipa, liens, ou apps issues de sources. Coche-en une pour l’enregistrer plutôt en .ipa signé."
+      "text": "Ajoutez vos propres applications : fichiers .ipa, archives .ipa compressées, liens ou applications provenant de sources. Cochez-en une pour l'enregistrer en tant qu'.ipa signé."
     },
     "apps": {
       "title": "Apps",

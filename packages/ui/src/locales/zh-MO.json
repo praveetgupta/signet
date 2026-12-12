@@ -1474,7 +1474,7 @@
       "sources": "來源"
     },
     "add": {
-      "drop": "將 .ipa 檔案拖放到這裡",
+      "drop": "將 .ipa 或壓縮的 .ipa 檔案拖曳到此處",
       "or": "或",
       "choose": "選擇檔案…",
       "link": "從連結新增…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, other {# 個應用程式}}",
       "updated": "{when}更新",
       "notRead": "尚未讀取",
-      "skipped": "{count, plural, other {已略過 #（不是 .ipa）}}",
+      "skipped": "{count, plural, one {# 已跳過（不是 .ipa 或壓縮的 .ipa）} other {# 已跳過（不是 .ipa 或壓縮的 .ipa）}}",
       "failed": "無法連上。",
       "failedCopy": "顯示其最後一份副本，來自 {when}。",
       "refreshing": "正在刷新…",
@@ -1596,7 +1596,7 @@
       "notHttps": "請使用 https:// 連結：Signet 只會經安全連線讀取來源。",
       "previewTitle": "新增此來源？",
       "includes": "{count, plural, other {# 個應用程式，包括：}}",
-      "skipped": "{count, plural, other {另有 # 個被排除：其下載內容不是 .ipa。}}",
+      "skipped": "{count, plural, one {# 更多遺漏：它的下載不是 .ipa 或壓縮的 .ipa。} other {# 更多遺漏：他們下載的不是 .ipa 或壓縮的 .ipa。}}",
       "warningTitle": "只新增你信任的來源",
       "warningBody": "Signet 不會審核你新增的來源中的應用程式。每個應用程式在安裝前仍會經過檢查。",
       "back": "返回",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "待安裝",
       "count": "{count, plural, other {# 個應用程式}}",
-      "empty": "尚無應用程式。將 .ipa 檔案拖放到這裡、選擇檔案、新增連結，或在「瀏覽應用程式」中挑選。"
+      "empty": "還沒有應用程式。將 .ipa 或壓縮的 .ipa 檔案拖放到此處，選擇它們，添加鏈接，或在瀏覽應用程式中選擇一個。"
     },
     "row": {
       "waiting": "正在等待裝置和 Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 已驗證"
     },
     "problem": {
-      "notIpa": "只能安裝 .ipa 檔案。",
+      "notIpa": "只能安裝 .ipa 檔案和壓縮的 .ipa 檔案。",
       "unreadable": "Signet 無法讀取此檔案。請改用「選擇檔案…」新增。",
       "duplicateIdentity": "此清單中的另一個應用程式使用相同的套件標識符。"
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "從連結新增",
-      "body": ".ipa 檔案的直接連結。Signet 會下載它，然後像其他應用程式一樣檢查。",
+      "body": "指向 .ipa 檔案或壓縮的 .ipa 存檔的直接連結。 Signet 下載它，然後像任何其他應用程式一樣檢查它。",
       "label": "連結",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "新增",
       "httpsOnly": "只能下載 https 連結。",
       "invalid": "那不是連結。",
-      "notIpa": "連結必須指向 .ipa 檔案。",
+      "notIpa": "此連結必須指向 .ipa 檔案或壓縮的 .ipa 存檔。",
       "noCredentials": "請移除連結中的使用者名稱或密碼。Signet 不會在下載連結中保存憑證。",
       "required": "請輸入連結。",
       "checksumLabel": "SHA-256 校驗碼（選用）",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "預載",
-        "text": "新增你自己的應用程式：.ipa 檔案、連結、來源。或將它們儲存為已簽署的 .ipa 檔案。",
+        "text": "新增您自己的應用程式：.ipa 檔案、壓縮的 .ipa 檔案、連結、來源。或將它們儲存為已簽署的 .ipa 檔案。",
         "where": "側邊欄 › 預載"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "預載",
-      "text": "新增你自己的應用程式：.ipa 檔案、連結，或來源中的應用程式。勾選一個可改為儲存為已簽署的 .ipa。"
+      "text": "新增您自己的應用程式：.ipa 檔案、壓縮的 .ipa 檔案、連結或來自來源的應用程式。勾選一項將其另存為簽署的 .ipa。"
     },
     "apps": {
       "title": "應用程式",

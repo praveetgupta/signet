@@ -164,9 +164,33 @@ describe('the preload', () => {
       true
     )
   })
-  it('does not register a dropped file that is not an .ipa', async () => {
+  it('registers a dropped zipped .ipa', async () => {
     vi.stubGlobal('postMessage', vi.fn())
-    electron.webUtils.getPathForFile.mockReturnValueOnce('/Users/me/secret.zip')
+    electron.webUtils.getPathForFile.mockReturnValueOnce('/Users/me/Game.zip')
+    await import('@desktop/preload/expose-file-references.ts').then(
+      ({ exposeFileReferences }) =>
+        exposeFileReferences({
+          contextBridge: electron.contextBridge,
+          ipcRenderer: electron.ipcRenderer,
+          webUtils: electron.webUtils
+        })
+    )
+    const [, api] = electron.contextBridge.exposeInMainWorld.mock
+      .calls[0] as unknown as [
+      string,
+      Record<string, (file: unknown) => Promise<string>>
+    ]
+
+    await expect(api.fileIdOf?.({})).resolves.toBe('file-game')
+    expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
+      'signet:register-ipa-file',
+      '/Users/me/Game.zip'
+    )
+  })
+
+  it('does not register a dropped file that is not an app archive', async () => {
+    vi.stubGlobal('postMessage', vi.fn())
+    electron.webUtils.getPathForFile.mockReturnValueOnce('/Users/me/secret.rar')
     await import('@desktop/preload/expose-file-references.ts').then(
       ({ exposeFileReferences }) =>
         exposeFileReferences({

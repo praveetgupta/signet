@@ -96,7 +96,7 @@ Start on **Install**. On a first run, the setup guide checks the same things one
 2. **Developer Mode** (iOS 16 and later): Signet makes the switch appear in **Settings › Privacy & Security**. Turn it on, and the device restarts.
 3. **Sign in with your Apple ID** and enter the code shown on your trusted device.
 4. **Choose your team**, if your Apple ID has more than one.
-5. **Choose what to install:** SideStore, LiveContainer + SideStore, or your own `.ipa` files.
+5. **Choose what to install:** SideStore, LiveContainer + SideStore, or your own `.ipa`/zipped `.ipa` files.
 
 After installing SideStore:
 - **Trust the developer profile:** **Settings › General › VPN & Device Management**.

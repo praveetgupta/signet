@@ -1474,7 +1474,7 @@
       "sources": "Bronnen"
     },
     "add": {
-      "drop": "Sleep .ipa-bestanden hierheen",
+      "drop": "Zet hier .ipa- of gecomprimeerde .ipa-bestanden neer",
       "or": "of",
       "choose": "Bestanden kiezen…",
       "link": "Toevoegen via een link…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "bijgewerkt {when}",
       "notRead": "Nog niet gelezen",
-      "skipped": "{count, plural, one {# overgeslagen (geen .ipa)} other {# overgeslagen (geen .ipa)}}",
+      "skipped": "{count, plural, one {# overgeslagen (niet .ipa of gecomprimeerde .ipa)} other {# overgeslagen (niet .ipa of gecomprimeerde .ipa)}}",
       "failed": "Kon niet worden bereikt.",
       "failedCopy": "De laatste kopie wordt getoond, van {when}.",
       "refreshing": "Vernieuwen…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Gebruik een https://-link: Signet leest bronnen alleen via een beveiligde verbinding.",
       "previewTitle": "Deze bron toevoegen?",
       "includes": "{count, plural, one {# app, waaronder:} other {# apps, waaronder:}}",
-      "skipped": "{count, plural, one {# andere weggelaten: de download is geen .ipa.} other {# andere weggelaten: hun download is geen .ipa.}}",
+      "skipped": "{count, plural, one {# meer weggelaten: de download is geen .ipa of gecomprimeerde .ipa.} other {# meer weggelaten: hun download is geen .ipa of gecomprimeerde .ipa.}}",
       "warningTitle": "Voeg alleen bronnen toe die je vertrouwt",
       "warningBody": "Signet beoordeelt de apps in bronnen die je toevoegt niet. Elke app wordt nog steeds gecontroleerd voordat hij wordt geïnstalleerd.",
       "back": "Terug",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Te installeren",
       "count": "{count, plural, one {# app} other {# apps}}",
-      "empty": "Nog geen apps. Sleep .ipa-bestanden hierheen, kies ze, voeg een link toe of kies er een in Apps bladeren."
+      "empty": "Nog geen apps. Zet hier .ipa- of gecomprimeerde .ipa-bestanden neer, kies ze, voeg een link toe of kies er een in Bladeren door apps."
     },
     "row": {
       "waiting": "Wacht op het apparaat en de Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 geverifieerd"
     },
     "problem": {
-      "notIpa": "Alleen .ipa-bestanden kunnen worden geïnstalleerd.",
+      "notIpa": "Alleen .ipa-bestanden en gecomprimeerde .ipa-archieven kunnen worden geïnstalleerd.",
       "unreadable": "Signet kan dit bestand niet lezen. Voeg het in plaats daarvan toe met Bestanden kiezen….",
       "duplicateIdentity": "Een andere app in deze lijst gebruikt dezelfde bundel-ID."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Toevoegen via een link",
-      "body": "Een directe link naar een .ipa-bestand. Signet downloadt het en controleert het daarna zoals elke andere app.",
+      "body": "Een directe link naar een .ipa-bestand of een gecomprimeerd .ipa-archief. Signet downloadt het en controleert het vervolgens zoals elke andere app.",
       "label": "Link",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Toevoegen",
       "httpsOnly": "Alleen https-links kunnen worden gedownload.",
       "invalid": "Dat is geen link.",
-      "notIpa": "De link moet naar een .ipa-bestand wijzen.",
+      "notIpa": "De link moet verwijzen naar een .ipa-bestand of een gecomprimeerd .ipa-archief.",
       "noCredentials": "Verwijder de gebruikersnaam of het wachtwoord uit de link. Signet bewaart geen inloggegevens in downloadlinks.",
       "required": "Voer een link in.",
       "checksumLabel": "SHA-256-checksum (optioneel)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Vooraf laden",
-        "text": "Voeg je eigen apps toe: .ipa-bestanden, links, bronnen. Of sla ze op als ondertekende .ipa-bestanden.",
+        "text": "Voeg uw eigen apps toe: .ipa-bestanden, gecomprimeerde .ipa-archieven, links, bronnen. Of sla ze op als ondertekende .ipa-bestanden.",
         "where": "Zijbalk › Vooraf laden"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Vooraf laden",
-      "text": "Voeg je eigen apps toe: .ipa-bestanden, links of apps uit bronnen. Vink er een aan om hem in plaats daarvan als ondertekende .ipa op te slaan."
+      "text": "Voeg uw eigen apps toe: .ipa-bestanden, gecomprimeerde .ipa-archieven, links of apps uit bronnen. Vink er één aan om deze op te slaan als een ondertekende .ipa."
     },
     "apps": {
       "title": "Apps",

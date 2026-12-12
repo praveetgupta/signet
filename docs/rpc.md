@@ -68,7 +68,7 @@ UI to Engine, each with an `id` that its response echoes:
 | `logs` | `query: { minLevel?, scopes?, text?, from?, to?, after?, before?, limit? }` | A page of the host's log buffer, filtered and searched there (at most 1,000 entries) |
 | `log-level` | `level?` | The level the host records at; with `level`, changes it first |
 | `log` | `record` | A record the UI logged, kept with the Engine's if the level would have recorded it |
-| `choose-ipas` | `options?: { multiple?, title? }` | The host's file dialog for IPAs: the files picked, or none |
+| `choose-ipas` | `options?: { multiple?, title? }` | The host's file dialog for IPA/zipped-IPA archives: the files picked, or none |
 | `choose-save-folder` | | The host's folder dialog for Save signed .ipa instead: `{ id, name }` of the folder picked, or null |
 | `download-cache` | | The host's download-cache size: `{ bytes, files }`, or null when the host cannot manage it |
 | `clear-download-cache` | | Empties the host's download cache and answers with what was removed, or null when unsupported |
@@ -112,14 +112,14 @@ A `FileSource` cannot cross the channel, so the UI names an IPA instead:
 
 | Source | Resolved by |
 |---|---|
-| `{ kind: "file", fileId }` | `resolveIpa`: the desktop opens the file whose id main issued for a user-picked or user-dropped `.ipa` |
+| `{ kind: "file", fileId }` | `resolveIpa`: the desktop opens the file whose id main issued for a user-picked or user-dropped `.ipa`/`.zip` archive |
 | `{ kind: "url", url }` | carried into the Engine as a direct-link source; its install/refresh run downloads it (HTTPS only) as a visible step |
 | `{ kind: "catalog", appId, channel? }` | Nobody: the flows download and verify catalog apps themselves |
 | `{ kind: "installed", bundleId }` | The Engine (`installedSource`): the app's kept IPA and record, for Refresh |
 
 A file, URL or catalog source may carry `customize: { displayName?, bundleId?, stripExtensions? }`. `bundleId` is the complete replacement main bundle identifier, not a suffix; empty fields mean Signet's default `<original>.<TEAMID>` identity. `stripExtensions` removes optional `.appex` plug-ins before signing so they need no App IDs; Watch apps and their required extensions are kept. The rpc schema validates its shape, and the installer validates it again before planning App IDs. File and URL sources may also carry `replaces` and `version` (the app and exact version a refresh/update must remain), catalog sources `version` and `releaseVersion`; a replacement file chosen in import recovery uses the same fields.
 
-The UI never opens the file system itself and never receives a file-system path. To pick IPAs it sends `choose-ipas` and gets back `[{ id, name, size }]` from the host's own file dialog (`createRpcServer({ chooseIpas })`; the desktop app opens it in the main process, bound to the window, and registers each picked path there). `options.multiple: false` opens it for one replacement file, and `options.title` gives it the dialog's title; Preload omits both and keeps the default multi-file picker. Without a dialog, or when the user cancels, the answer is empty. A file dropped on the window is registered in main by the preload, which returns only its opaque file id (see [User Interface](ui.md)). Main keeps the id-to-path registry; a file source may name only an id main issued in that app instance.
+The UI never opens the file system itself and never receives a file-system path. To pick app archives it sends `choose-ipas` and gets back `[{ id, name, size }]` from the host's own file dialog (`createRpcServer({ chooseIpas })`; the desktop app opens it in the main process, bound to the window, and registers each picked path there). `options.multiple: false` opens it for one replacement file, and `options.title` gives it the dialog's title; Preload omits both and keeps the default multi-file picker. Without a dialog, or when the user cancels, the answer is empty. An app archive dropped on the window is registered in main by the preload, which returns only its opaque file id (see [User Interface](ui.md)). Main keeps the id-to-path registry; a file source may name only an id main issued in that app instance.
 
 Save signed .ipa instead works the same way the other direction: `choose-save-folder` opens the host's folder dialog (`createRpcServer({ chooseSaveFolder })`), and the server keeps the path and answers with an id and the folder's name. `installApps` names the folder by that id (`save: { folderId, apps }`); the server turns it into the path, and an id it didn't give (or from another connection) is refused with `rpc.invalid_message`. A page can't make a run write anywhere the user didn't pick.
 

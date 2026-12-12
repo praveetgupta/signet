@@ -9,7 +9,7 @@ type DropZoneProps = {
   onLink: () => void
 }
 
-/** Where to drop .ipa files (anywhere on the window works; this lights up), or choose them, or add a link. */
+/** Where to drop app archives (anywhere on the window works; this lights up), or choose them, or add a link. */
 export const DropZone = ({
   isOver,
   isChoosing,

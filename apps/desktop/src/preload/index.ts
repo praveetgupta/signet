@@ -1,5 +1,5 @@
 // Preload: the only bridge between the sandboxed renderer and the main process. It forwards the rpc and update
-// MessagePorts to the page and exposes three small surfaces: the opaque id of a dropped .ipa file, the
+// MessagePorts to the page and exposes three small surfaces: the opaque id of a dropped app archive, the
 // background-mode preference and fixed-kind attention notifications. The page gets neither ipcRenderer nor Node.
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
 

@@ -1474,7 +1474,7 @@
       "sources": "Fontes"
     },
     "add": {
-      "drop": "Larga aqui ficheiros .ipa",
+      "drop": "Solte os ficheiros .ipa ou .ipa comprimidos aqui",
       "or": "ou",
       "choose": "Escolher ficheiros…",
       "link": "Adicionar a partir de uma ligação…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# app} other {# apps}}",
       "updated": "atualizada {when}",
       "notRead": "Ainda não lida",
-      "skipped": "{count, plural, one {# ignorada (não é .ipa)} other {# ignoradas (não são .ipa)}}",
+      "skipped": "{count, plural, one {# ignorado (não .ipa ou .ipa comprimido)} other {# ignorado (não .ipa ou .ipa comprimido)}}",
       "failed": "Não foi possível aceder.",
       "failedCopy": "A mostrar a última cópia, de {when}.",
       "refreshing": "A atualizar…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Usa uma ligação https://: o Signet só lê fontes através de uma ligação segura.",
       "previewTitle": "Adicionar esta fonte?",
       "includes": "{count, plural, one {# app, incluindo:} other {# apps, incluindo:}}",
-      "skipped": "{count, plural, one {Mais # ficou de fora: a transferência não é um .ipa.} other {Mais # ficaram de fora: a transferência não é um .ipa.}}",
+      "skipped": "{count, plural, one {# mais deixado de fora: o seu download não é um .ipa ou .ipa comprimido.} other {# mais deixado de fora: o download deles não é um .ipa ou um .ipa comprimido.}}",
       "warningTitle": "Adiciona apenas fontes em que confies",
       "warningBody": "O Signet não revê as apps das fontes que adicionas. Cada app continua a ser verificada antes de ser instalada.",
       "back": "Voltar",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Por instalar",
       "count": "{count, plural, one {# app} other {# apps}}",
-      "empty": "Ainda não há apps. Larga aqui ficheiros .ipa, escolhe-os, adiciona uma ligação ou escolhe uma em Explorar apps."
+      "empty": "Nenhum aplicativo ainda. Solte aqui os ficheiros .ipa ou .ipa comprimidos, escolha-os, adicione um link ou escolha um em Navegar pelas aplicações."
     },
     "row": {
       "waiting": "À espera do dispositivo e do Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 verificado"
     },
     "problem": {
-      "notIpa": "Só podem ser instalados ficheiros .ipa.",
+      "notIpa": "Apenas os ficheiros .ipa e os ficheiros compactados .ipa podem ser instalados.",
       "unreadable": "O Signet não consegue ler este ficheiro. Adiciona-o antes com Escolher ficheiros….",
       "duplicateIdentity": "Outra aplicação nesta lista usa o mesmo identificador de pacote."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Adicionar a partir de uma ligação",
-      "body": "Uma ligação direta para um ficheiro .ipa. O Signet transfere-o e depois verifica-o como qualquer outra app.",
+      "body": "Uma ligação direta para um ficheiro .ipa ou ficheiro .ipa comprimido. O Signet faz o download e verifica como qualquer outra aplicação.",
       "label": "Ligação",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Adicionar",
       "httpsOnly": "Só podem ser transferidas ligações https.",
       "invalid": "Isso não é uma ligação.",
-      "notIpa": "A ligação tem de apontar para um ficheiro .ipa.",
+      "notIpa": "O link deve apontar para um ficheiro .ipa ou ficheiro .ipa comprimido.",
       "noCredentials": "Remove o nome de utilizador ou a palavra-passe da ligação. O Signet não guarda credenciais em ligações de transferência.",
       "required": "Introduz uma ligação.",
       "checksumLabel": "Checksum SHA-256 (opcional)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Pré-carregar",
-        "text": "Adiciona as tuas próprias apps: ficheiros .ipa, ligações, fontes. Ou guarda-as como ficheiros .ipa assinados.",
+        "text": "Adicione as suas próprias aplicações: ficheiros .ipa, ficheiros comprimidos .ipa, links, fontes. Ou guarde-os como ficheiros .ipa assinados.",
         "where": "Barra lateral › Pré-carregar"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Pré-carregar",
-      "text": "Adiciona as tuas próprias apps: ficheiros .ipa, ligações ou apps de fontes. Assinala uma para a guardar antes como .ipa assinado."
+      "text": "Adicione as suas próprias aplicações: ficheiros .ipa, ficheiros comprimidos .ipa, links ou aplicações de fontes. Marque um para o guardar como um .ipa assinado."
     },
     "apps": {
       "title": "Apps",

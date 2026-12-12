@@ -1474,7 +1474,7 @@
       "sources": "Források"
     },
     "add": {
-      "drop": "Húzd ide az .ipa fájlokat",
+      "drop": "Dobja ide az .ipa vagy a tömörített .ipa fájlokat",
       "or": "vagy",
       "choose": "Fájlok kiválasztása…",
       "link": "Hozzáadás hivatkozásból…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# alkalmazás} other {# alkalmazás}}",
       "updated": "frissítve: {when}",
       "notRead": "Még nincs beolvasva",
-      "skipped": "{count, plural, one {# kihagyva (nem .ipa)} other {# kihagyva (nem .ipa)}}",
+      "skipped": "{count, plural, one {# kihagyva (nem .ipa vagy cipzáras .ipa)} other {# kihagyva (nem .ipa vagy cipzáras .ipa)}}",
       "failed": "Nem érhető el.",
       "failedCopy": "Az utolsó másolata látható, ebből: {when}.",
       "refreshing": "Megújítás…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Használj https:// hivatkozást: az Signet csak biztonságos kapcsolaton olvas forrásokat.",
       "previewTitle": "Hozzáadod ezt a forrást?",
       "includes": "{count, plural, one {# alkalmazás, többek között:} other {# alkalmazás, többek között:}}",
-      "skipped": "{count, plural, one {# további kihagyva: a letöltése nem .ipa.} other {# további kihagyva: a letöltésük nem .ipa.}}",
+      "skipped": "{count, plural, one {# további kimaradt: a letöltése nem .ipa vagy zip-csomagolt .ipa.} other {# további kimaradt: a letöltésük nem .ipa vagy zip-csomagolt .ipa.}}",
       "warningTitle": "Csak megbízható forrást adj hozzá",
       "warningBody": "Az Signet nem vizsgálja az általad hozzáadott források alkalmazásait. Minden alkalmazást ellenőriz a telepítés előtt.",
       "back": "Vissza",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Telepítendő",
       "count": "{count, plural, one {# alkalmazás} other {# alkalmazás}}",
-      "empty": "Még nincs alkalmazás. Húzd ide az .ipa fájlokat, válaszd ki őket, adj hozzá hivatkozást, vagy válassz egyet az Alkalmazások böngészésében."
+      "empty": "Még nincsenek alkalmazások. Dobja ide az .ipa vagy a tömörített .ipa fájlokat, válassza ki őket, adjon hozzá hivatkozást, vagy válasszon egyet az Alkalmazások tallózásában."
     },
     "row": {
       "waiting": "Várakozás az eszközre és az Apple ID-re",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 ellenőrizve"
     },
     "problem": {
-      "notIpa": "Csak .ipa fájlok telepíthetők.",
+      "notIpa": "Csak .ipa fájlok és tömörített .ipa archívumok telepíthetők.",
       "unreadable": "Az Signet nem tudja beolvasni ezt a fájlt. Add hozzá inkább a Fájlok kiválasztása… paranccsal.",
       "duplicateIdentity": "A listában egy másik alkalmazás ugyanazt a kötegazonosítót használja."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Hozzáadás hivatkozásból",
-      "body": "Közvetlen hivatkozás egy .ipa fájlra. Az Signet letölti, majd úgy ellenőrzi, mint bármely más alkalmazást.",
+      "body": "Közvetlen hivatkozás egy .ipa fájlra vagy tömörített .ipa archívumra. A Signet letölti, majd minden más alkalmazáshoz hasonlóan ellenőrzi.",
       "label": "Hivatkozás",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Hozzáadás",
       "httpsOnly": "Csak https hivatkozások tölthetők le.",
       "invalid": "Ez nem hivatkozás.",
-      "notIpa": "A hivatkozásnak egy .ipa fájlra kell mutatnia.",
+      "notIpa": "A hivatkozásnak .ipa fájlra vagy tömörített .ipa archívumra kell mutatnia.",
       "noCredentials": "Távolítsa el a felhasználónevet vagy jelszót a hivatkozásból. A Signet nem tárol hitelesítő adatokat a letöltési hivatkozásokban.",
       "required": "Adjon meg egy hivatkozást.",
       "checksumLabel": "SHA-256-ellenőrzőösszeg (nem kötelező)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Előtöltés",
-        "text": "Add hozzá a saját alkalmazásaidat: .ipa fájlokat, hivatkozásokat, forrásokat. Vagy mentsd őket aláírt .ipa fájlként.",
+        "text": "Adja hozzá saját alkalmazásait: .ipa fájlok, tömörített .ipa archívumok, hivatkozások, források. Vagy mentse el őket aláírt .ipa fájlként.",
         "where": "Oldalsáv › Előtöltés"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Előtöltés",
-      "text": "Add hozzá a saját alkalmazásaidat: .ipa fájlokat, hivatkozásokat vagy forrásokból származó alkalmazásokat. Jelölj ki egyet, hogy inkább aláírt .ipa-ként mentsd."
+      "text": "Adja hozzá saját alkalmazásait: .ipa-fájlok, tömörített .ipa-archívumok, hivatkozások vagy forrásokból származó alkalmazások. Jelölje be az egyiket, ha aláírt .ipa-ként szeretné menteni."
     },
     "apps": {
       "title": "Alkalmazások",

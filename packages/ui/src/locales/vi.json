@@ -1474,7 +1474,7 @@
       "sources": "Nguồn"
     },
     "add": {
-      "drop": "Thả tệp .ipa vào đây",
+      "drop": "Thả file .ipa hoặc file nén .ipa vào đây",
       "or": "hoặc",
       "choose": "Chọn tệp…",
       "link": "Thêm từ liên kết…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, other {# ứng dụng}}",
       "updated": "cập nhật {when}",
       "notRead": "Chưa đọc",
-      "skipped": "{count, plural, other {# bị bỏ qua (không phải .ipa)}}",
+      "skipped": "{count, plural, one {# bị bỏ qua (không phải .ipa hoặc .ipa đã nén)} other {# bị bỏ qua (không phải .ipa hoặc .ipa đã nén)}}",
       "failed": "Không thể kết nối.",
       "failedCopy": "Đang hiển thị bản sao gần nhất của nó, từ {when}.",
       "refreshing": "Đang làm mới…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Hãy dùng liên kết https://: Signet chỉ đọc nguồn qua kết nối an toàn.",
       "previewTitle": "Thêm nguồn này?",
       "includes": "{count, plural, other {# ứng dụng, bao gồm:}}",
-      "skipped": "{count, plural, other {# ứng dụng nữa bị loại: bản tải xuống của chúng không phải .ipa.}}",
+      "skipped": "{count, plural, one {# còn sót lại: bản tải xuống của nó không phải là .ipa hoặc .ipa được nén.} other {# còn sót lại: nội dung tải xuống của họ không phải là .ipa hoặc .ipa được nén.}}",
       "warningTitle": "Chỉ thêm nguồn bạn tin tưởng",
       "warningBody": "Signet không xem xét các ứng dụng trong nguồn bạn thêm. Mỗi ứng dụng vẫn được kiểm tra trước khi cài đặt.",
       "back": "Quay lại",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Sẽ cài đặt",
       "count": "{count, plural, other {# ứng dụng}}",
-      "empty": "Chưa có ứng dụng nào. Hãy thả tệp .ipa vào đây, chọn tệp, thêm liên kết, hoặc chọn một ứng dụng trong Duyệt ứng dụng."
+      "empty": "Chưa có ứng dụng nào. Thả các tệp .ipa hoặc .ipa đã nén vào đây, chọn chúng, thêm liên kết hoặc chọn một liên kết trong Duyệt ứng dụng."
     },
     "row": {
       "waiting": "Đang chờ thiết bị và Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 đã xác minh"
     },
     "problem": {
-      "notIpa": "Chỉ có thể cài đặt tệp .ipa.",
+      "notIpa": "Chỉ có thể cài đặt các tệp .ipa và kho lưu trữ .ipa đã nén.",
       "unreadable": "Signet không đọc được tệp này. Hãy thêm nó bằng Chọn tệp… thay thế.",
       "duplicateIdentity": "Một ứng dụng khác trong danh sách này sử dụng cùng một mã định danh gói."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Thêm từ liên kết",
-      "body": "Liên kết trực tiếp đến tệp .ipa. Signet tải nó xuống, rồi kiểm tra như mọi ứng dụng khác.",
+      "body": "Liên kết trực tiếp đến tệp .ipa hoặc kho lưu trữ .ipa được nén. Signet tải xuống rồi kiểm tra nó như bất kỳ ứng dụng nào khác.",
       "label": "Liên kết",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Thêm",
       "httpsOnly": "Chỉ có thể tải xuống từ liên kết https.",
       "invalid": "Đó không phải liên kết.",
-      "notIpa": "Liên kết phải trỏ đến một tệp .ipa.",
+      "notIpa": "Liên kết phải trỏ đến tệp .ipa hoặc kho lưu trữ .ipa được nén.",
       "noCredentials": "Xóa tên người dùng hoặc mật khẩu khỏi liên kết. Signet không lưu thông tin xác thực trong liên kết tải xuống.",
       "required": "Nhập một liên kết.",
       "checksumLabel": "Checksum SHA-256 (tùy chọn)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Tải trước",
-        "text": "Thêm ứng dụng của riêng bạn: tệp .ipa, liên kết, nguồn. Hoặc lưu chúng thành tệp .ipa đã ký.",
+        "text": "Thêm ứng dụng của riêng bạn: tệp .ipa, kho lưu trữ .ipa được nén, liên kết, nguồn. Hoặc lưu chúng dưới dạng tệp .ipa đã ký.",
         "where": "Thanh bên › Tải trước"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Tải trước",
-      "text": "Thêm ứng dụng của riêng bạn: tệp .ipa, liên kết, hoặc ứng dụng từ các nguồn. Đánh dấu một ứng dụng để lưu nó thành .ipa đã ký thay vì cài."
+      "text": "Thêm ứng dụng của riêng bạn: tệp .ipa, kho lưu trữ .ipa được nén, liên kết hoặc ứng dụng từ các nguồn. Thay vào đó hãy đánh dấu vào một cái để lưu nó dưới dạng .ipa đã ký."
     },
     "apps": {
       "title": "Ứng dụng",

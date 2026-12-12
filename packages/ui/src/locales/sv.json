@@ -1474,7 +1474,7 @@
       "sources": "Källor"
     },
     "add": {
-      "drop": "Släpp .ipa-filer här",
+      "drop": "Släpp .ipa eller zippade .ipa-filer här",
       "or": "eller",
       "choose": "Välj filer…",
       "link": "Lägg till från en länk…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# app} other {# appar}}",
       "updated": "uppdaterad {when}",
       "notRead": "Inte läst än",
-      "skipped": "{count, plural, one {# hoppades över (inte .ipa)} other {# hoppades över (inte .ipa)}}",
+      "skipped": "{count, plural, one {# hoppade över (inte .ipa eller zippad .ipa)} other {# hoppade över (inte .ipa eller zippad .ipa)}}",
       "failed": "Kunde inte nås.",
       "failedCopy": "Visar dess senaste kopia, från {when}.",
       "refreshing": "Uppdaterar…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Använd en https://-länk: Signet läser bara källor över en säker anslutning.",
       "previewTitle": "Lägga till den här källan?",
       "includes": "{count, plural, one {# app, bland annat:} other {# appar, bland annat:}}",
-      "skipped": "{count, plural, one {# till utelämnades: dess nedladdning är ingen .ipa.} other {# till utelämnades: deras nedladdning är ingen .ipa.}}",
+      "skipped": "{count, plural, one {# utelämnad: dess nedladdning är inte en .ipa eller zippad .ipa.} other {# utelämnad: deras nedladdning är inte en .ipa eller zippad .ipa.}}",
       "warningTitle": "Lägg bara till källor du litar på",
       "warningBody": "Signet granskar inte apparna i källor du lägger till. Varje app kontrolleras ändå innan den installeras.",
       "back": "Tillbaka",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Att installera",
       "count": "{count, plural, one {# app} other {# appar}}",
-      "empty": "Inga appar än. Släpp .ipa-filer här, välj dem, lägg till en länk eller välj en i Bläddra bland appar."
+      "empty": "Inga appar ännu. Släpp .ipa eller zippade .ipa-filer här, välj dem, lägg till en länk eller välj en i Bläddra i appar."
     },
     "row": {
       "waiting": "Väntar på enheten och Apple-ID:t",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 verifierad"
     },
     "problem": {
-      "notIpa": "Bara .ipa-filer kan installeras.",
+      "notIpa": "Endast .ipa-filer och zippade .ipa-arkiv kan installeras.",
       "unreadable": "Signet kan inte läsa den här filen. Lägg till den med Välj filer… i stället.",
       "duplicateIdentity": "En annan app i den här listan använder samma paketidentifierare."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Lägg till från en länk",
-      "body": "En direktlänk till en .ipa-fil. Signet laddar ned den och kontrollerar den sedan som vilken annan app som helst.",
+      "body": "En direktlänk till en .ipa-fil eller ett zippat .ipa-arkiv. Signet laddar ner den och kontrollerar den som vilken annan app som helst.",
       "label": "Länk",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Lägg till",
       "httpsOnly": "Bara https-länkar kan laddas ned.",
       "invalid": "Det är ingen länk.",
-      "notIpa": "Länken måste peka på en .ipa-fil.",
+      "notIpa": "Länken måste peka till en .ipa-fil eller ett zippat .ipa-arkiv.",
       "noCredentials": "Ta bort användarnamnet eller lösenordet från länken. Signet sparar inte inloggningsuppgifter i nedladdningslänkar.",
       "required": "Ange en länk.",
       "checksumLabel": "SHA-256-kontrollsumma (valfri)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Förladda",
-        "text": "Lägg till dina egna appar: .ipa-filer, länkar, källor. Eller spara dem som signerade .ipa-filer.",
+        "text": "Lägg till dina egna appar: .ipa-filer, zippade .ipa-arkiv, länkar, källor. Eller spara dem som signerade .ipa-filer.",
         "where": "Sidofält › Förladda"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Förladda",
-      "text": "Lägg till dina egna appar: .ipa-filer, länkar eller appar från källor. Bocka i en för att spara den som en signerad .ipa i stället."
+      "text": "Lägg till dina egna appar: .ipa-filer, zippade .ipa-arkiv, länkar eller appar från källor. Markera en för att spara den som en signerad .ipa istället."
     },
     "apps": {
       "title": "Appar",

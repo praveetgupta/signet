@@ -1,4 +1,4 @@
-// Opens the IPAs the UI names: a picked file is read where it is; a URL uses the desktop's direct downloader.
+// Opens the app archives the UI names: a picked file is read where it is; a URL uses the desktop's direct downloader.
 // Catalog apps never get here: the install flows download and verify them themselves.
 import { createDirectDownloader } from '@desktop/main/adapters/direct-download.ts'
 import { nodeFileSource } from '@desktop/main/adapters/file-source.ts'
@@ -22,13 +22,13 @@ const openFile = async (
   // keeps the file dialog, drop registration and resolver honest even if one of them changes.
   if (path === undefined || !isIpaPath(path))
     throw new SignetError(ErrorCode.InvalidBundle, {
-      message: 'only a picked or dropped .ipa file can be opened'
+      message: 'only a picked or dropped app archive can be opened'
     })
   try {
     return await nodeFileSource(path)
   } catch (cause) {
     throw new SignetError(ErrorCode.InvalidBundle, {
-      message: 'the picked IPA cannot be read',
+      message: 'the picked app archive cannot be read',
       cause
     })
   }

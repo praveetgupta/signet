@@ -1474,7 +1474,7 @@
       "sources": "Kaynaklar"
     },
     "add": {
-      "drop": ".ipa dosyalarını buraya bırakın",
+      "drop": ".ipa veya sıkıştırılmış .ipa dosyalarını buraya bırakın",
       "or": "veya",
       "choose": "Dosya seç…",
       "link": "Bağlantıdan ekle…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# uygulama} other {# uygulama}}",
       "updated": "{when} güncellendi",
       "notRead": "Henüz okunmadı",
-      "skipped": "{count, plural, one {# atlandı (.ipa değil)} other {# atlandı (.ipa değil)}}",
+      "skipped": "{count, plural, one {# atlandı (.ipa veya sıkıştırılmış .ipa değil)} other {# atlandı (.ipa veya sıkıştırılmış .ipa değil)}}",
       "failed": "Ulaşılamadı.",
       "failedCopy": "Son kopyası, {when}, gösteriliyor.",
       "refreshing": "Yenileniyor…",
@@ -1596,7 +1596,7 @@
       "notHttps": "https:// bağlantısı kullanın: Signet kaynakları yalnızca güvenli bağlantıyla okur.",
       "previewTitle": "Bu kaynak eklensin mi?",
       "includes": "{count, plural, one {# uygulama, şunlar dahil:} other {# uygulama, şunlar dahil:}}",
-      "skipped": "{count, plural, one {# tane daha dışarıda bırakıldı: indirmesi bir .ipa değil.} other {# tane daha dışarıda bırakıldı: indirmeleri bir .ipa değil.}}",
+      "skipped": "{count, plural, one {# tane daha dışarıda bırakıldı: indirilmesi bir .ipa veya sıkıştırılmış .ipa değil.} other {# kişi daha dışarıda bırakıldı: indirdikleri dosya bir .ipa veya sıkıştırılmış .ipa değil.}}",
       "warningTitle": "Yalnızca güvendiğiniz kaynakları ekleyin",
       "warningBody": "Signet, eklediğiniz kaynaklardaki uygulamaları incelemez. Yine de her uygulama yüklenmeden önce denetlenir.",
       "back": "Geri",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Yüklenecekler",
       "count": "{count, plural, one {# uygulama} other {# uygulama}}",
-      "empty": "Henüz uygulama yok. .ipa dosyalarını buraya bırakın, seçin, bir bağlantı ekleyin ya da Uygulamalara göz at’ta birini seçin."
+      "empty": "Henüz uygulama yok. .ipa veya sıkıştırılmış .ipa dosyalarını buraya bırakın, bunları seçin, bir bağlantı ekleyin veya Uygulamalara göz at'tan bir tane seçin."
     },
     "row": {
       "waiting": "Cihaz ve Apple ID bekleniyor",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 doğrulandı"
     },
     "problem": {
-      "notIpa": "Yalnızca .ipa dosyaları yüklenebilir.",
+      "notIpa": "Yalnızca .ipa dosyaları ve sıkıştırılmış .ipa arşivleri yüklenebilir.",
       "unreadable": "Signet bu dosyayı okuyamıyor. Bunun yerine Dosya seç… ile ekleyin.",
       "duplicateIdentity": "Bu listedeki başka bir uygulama aynı paket tanımlayıcısını kullanıyor."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Bağlantıdan ekle",
-      "body": "Bir .ipa dosyasına doğrudan bağlantı. Signet onu indirir, sonra diğer uygulamalar gibi denetler.",
+      "body": "Bir .ipa dosyasına veya sıkıştırılmış .ipa arşivine doğrudan bağlantı. Signet uygulamayı indirir ve diğer uygulamalar gibi kontrol eder.",
       "label": "Bağlantı",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Ekle",
       "httpsOnly": "Yalnızca https bağlantıları indirilebilir.",
       "invalid": "Bu bir bağlantı değil.",
-      "notIpa": "Bağlantı bir .ipa dosyasını göstermelidir.",
+      "notIpa": "Bağlantı bir .ipa dosyasına veya sıkıştırılmış .ipa arşivine işaret etmelidir.",
       "noCredentials": "Bağlantıdan kullanıcı adını veya parolayı kaldırın. Signet indirme bağlantılarında kimlik bilgilerini saklamaz.",
       "required": "Bir bağlantı girin.",
       "checksumLabel": "SHA-256 sağlama toplamı (isteğe bağlı)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Ön yükleme",
-        "text": "Kendi uygulamalarınızı ekleyin: .ipa dosyaları, bağlantılar, kaynaklar. Ya da bunları imzalı .ipa dosyaları olarak kaydedin.",
+        "text": "Kendi uygulamalarınızı ekleyin: .ipa dosyaları, sıkıştırılmış .ipa arşivleri, bağlantılar, kaynaklar. Veya bunları imzalı .ipa dosyaları olarak kaydedin.",
         "where": "Kenar çubuğu › Ön yükleme"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Ön yükleme",
-      "text": "Kendi uygulamalarınızı ekleyin: .ipa dosyaları, bağlantılar ya da kaynaklardaki uygulamalar. Bunun yerine imzalı .ipa olarak kaydetmek için birini işaretleyin."
+      "text": "Kendi uygulamalarınızı ekleyin: .ipa dosyaları, sıkıştırılmış .ipa arşivleri, bağlantılar veya kaynaklardan uygulamalar. Bunun yerine imzalı bir .ipa olarak kaydetmek için birini işaretleyin."
     },
     "apps": {
       "title": "Uygulamalar",

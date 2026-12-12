@@ -1474,7 +1474,7 @@
       "sources": "Kilder"
     },
     "add": {
-      "drop": "Slipp .ipa-filer her",
+      "drop": "Slipp .ipa eller zippede .ipa-filer her",
       "or": "eller",
       "choose": "Velg filer…",
       "link": "Legg til fra en lenke…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# app} other {# apper}}",
       "updated": "oppdatert {when}",
       "notRead": "Ikke lest ennå",
-      "skipped": "{count, plural, one {# hoppet over (ikke .ipa)} other {# hoppet over (ikke .ipa)}}",
+      "skipped": "{count, plural, one {# hoppet over (ikke .ipa eller zippet .ipa)} other {# hoppet over (ikke .ipa eller zippet .ipa)}}",
       "failed": "Kunne ikke nås.",
       "failedCopy": "Viser siste kopi, fra {when}.",
       "refreshing": "Oppdaterer…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Bruk en https://-lenke: Signet leser bare kilder over en sikker tilkobling.",
       "previewTitle": "Legge til denne kilden?",
       "includes": "{count, plural, one {# app, blant annet:} other {# apper, blant annet:}}",
-      "skipped": "{count, plural, one {# til er utelatt: nedlastingen er ikke en .ipa.} other {# til er utelatt: nedlastingene er ikke .ipa.}}",
+      "skipped": "{count, plural, one {# mer utelatt: nedlastingen er ikke en .ipa eller zippet .ipa.} other {# mer utelatt: nedlastingen deres er ikke en .ipa eller zippet .ipa.}}",
       "warningTitle": "Legg bare til kilder du stoler på",
       "warningBody": "Signet går ikke gjennom appene i kilder du legger til. Hver app kontrolleres likevel før den installeres.",
       "back": "Tilbake",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Skal installeres",
       "count": "{count, plural, one {# app} other {# apper}}",
-      "empty": "Ingen apper ennå. Slipp .ipa-filer her, velg dem, legg til en lenke, eller velg en i Bla gjennom apper."
+      "empty": "Ingen apper ennå. Slipp .ipa eller zippede .ipa-filer her, velg dem, legg til en lenke eller velg en i Bla gjennom apper."
     },
     "row": {
       "waiting": "Venter på enheten og Apple-ID-en",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 verifisert"
     },
     "problem": {
-      "notIpa": "Bare .ipa-filer kan installeres.",
+      "notIpa": "Bare .ipa-filer og zippede .ipa-arkiver kan installeres.",
       "unreadable": "Signet kan ikke lese denne filen. Legg den til med Velg filer… i stedet.",
       "duplicateIdentity": "En annen app i denne listen bruker den samme pakkeidentifikatoren."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Legg til fra en lenke",
-      "body": "En direkte lenke til en .ipa-fil. Signet laster den ned og kontrollerer den som alle andre apper.",
+      "body": "En direkte lenke til en .ipa-fil eller zippet .ipa-arkiv. Signet laster den ned, og sjekker den som alle andre apper.",
       "label": "Lenke",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Legg til",
       "httpsOnly": "Bare https-lenker kan lastes ned.",
       "invalid": "Det er ikke en lenke.",
-      "notIpa": "Lenken må peke til en .ipa-fil.",
+      "notIpa": "Linken må peke til en .ipa-fil eller et zippet .ipa-arkiv.",
       "noCredentials": "Fjern brukernavnet eller passordet fra lenken. Signet lagrer ikke legitimasjon i nedlastingslenker.",
       "required": "Skriv inn en lenke.",
       "checksumLabel": "SHA-256-sjekksum (valgfri)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Forhåndslast",
-        "text": "Legg til dine egne apper: .ipa-filer, lenker, kilder. Eller lagre dem som signerte .ipa-filer.",
+        "text": "Legg til dine egne apper: .ipa-filer, zippede .ipa-arkiver, lenker, kilder. Eller lagre dem som signerte .ipa-filer.",
         "where": "Sidefelt › Forhåndslast"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Forhåndslast",
-      "text": "Legg til dine egne apper: .ipa-filer, lenker eller apper fra kilder. Huk av for en for å lagre den som en signert .ipa i stedet."
+      "text": "Legg til dine egne apper: .ipa-filer, zippede .ipa-arkiver, lenker eller apper fra kilder. Kryss av en for å lagre den som en signert .ipa i stedet."
     },
     "apps": {
       "title": "Apper",

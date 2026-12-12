@@ -1474,7 +1474,7 @@
       "sources": "Lähteet"
     },
     "add": {
-      "drop": "Pudota .ipa-tiedostot tähän",
+      "drop": "Pudota .ipa- tai pakatut .ipa-tiedostot tähän",
       "or": "tai",
       "choose": "Valitse tiedostoja…",
       "link": "Lisää linkistä…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# sovellus} other {# sovellusta}}",
       "updated": "päivitetty {when}",
       "notRead": "Ei vielä luettu",
-      "skipped": "{count, plural, one {# ohitettu (ei .ipa)} other {# ohitettu (ei .ipa)}}",
+      "skipped": "{count, plural, one {# ohitettu (ei .ipa tai vetoketjullinen .ipa)} other {# ohitettu (ei .ipa tai vetoketjullinen .ipa)}}",
       "failed": "Ei tavoitettu.",
       "failedCopy": "Näytetään sen viimeisin kopio, ajalta {when}.",
       "refreshing": "Päivitetään…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Käytä https://-linkkiä: Signet lukee lähteitä vain suojatun yhteyden yli.",
       "previewTitle": "Lisätäänkö tämä lähde?",
       "includes": "{count, plural, one {# sovellus, mukaan lukien:} other {# sovellusta, mukaan lukien:}}",
-      "skipped": "{count, plural, one {# lisää jätetty pois: sen lataus ei ole .ipa.} other {# lisää jätetty pois: niiden lataus ei ole .ipa.}}",
+      "skipped": "{count, plural, one {# muuta jätetty pois: sen lataus ei ole .ipa tai pakattu .ipa.} other {# muuta jätetty pois: heidän latauksensa ei ole .ipa tai pakattu .ipa.}}",
       "warningTitle": "Lisää vain lähteitä, joihin luotat",
       "warningBody": "Signet ei tarkista lisäämiesi lähteiden sovelluksia. Jokainen sovellus tarkistetaan silti ennen asennusta.",
       "back": "Takaisin",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Asennettavat",
       "count": "{count, plural, one {# sovellus} other {# sovellusta}}",
-      "empty": "Ei vielä sovelluksia. Pudota .ipa-tiedostot tähän, valitse ne, lisää linkki tai valitse yksi kohdassa Selaa sovelluksia."
+      "empty": "Ei sovelluksia vielä. Pudota .ipa- tai pakatut .ipa-tiedostot tähän, valitse ne, lisää linkki tai valitse yksi Selaa sovelluksia -kohdasta."
     },
     "row": {
       "waiting": "Odotetaan laitetta ja Apple ID:tä",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 vahvistettu"
     },
     "problem": {
-      "notIpa": "Vain .ipa-tiedostoja voi asentaa.",
+      "notIpa": "Vain .ipa-tiedostot ja pakatut .ipa-arkistot voidaan asentaa.",
       "unreadable": "Signet ei voi lukea tätä tiedostoa. Lisää se sen sijaan toiminnolla Valitse tiedostoja….",
       "duplicateIdentity": "Toinen tämän luettelon sovellus käyttää samaa paketin tunnistetta."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Lisää linkistä",
-      "body": "Suora linkki .ipa-tiedostoon. Signet lataa sen ja tarkistaa sen kuten minkä tahansa muun sovelluksen.",
+      "body": "Suora linkki .ipa-tiedostoon tai pakattuun .ipa-arkistoon. Signet lataa sen ja tarkistaa sen sitten kuten mikä tahansa muu sovellus.",
       "label": "Linkki",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Lisää",
       "httpsOnly": "Vain https-linkkejä voi ladata.",
       "invalid": "Tuo ei ole linkki.",
-      "notIpa": "Linkin täytyy osoittaa .ipa-tiedostoon.",
+      "notIpa": "Linkin on osoitettava .ipa-tiedostoon tai pakattuun .ipa-arkistoon.",
       "noCredentials": "Poista käyttäjänimi tai salasana linkistä. Signet ei säilytä tunnistetietoja latauslinkeissä.",
       "required": "Anna linkki.",
       "checksumLabel": "SHA-256-tarkistesumma (valinnainen)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Esilataa",
-        "text": "Lisää omia sovelluksiasi: .ipa-tiedostoja, linkkejä, lähteitä. Tai tallenna ne allekirjoitettuina .ipa-tiedostoina.",
+        "text": "Lisää omat sovelluksesi: .ipa-tiedostot, pakatut .ipa-arkistot, linkit, lähteet. Tai tallenna ne allekirjoitettuina .ipa-tiedostoina.",
         "where": "Sivupalkki › Esilataa"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Esilataa",
-      "text": "Lisää omia sovelluksiasi: .ipa-tiedostoja, linkkejä tai sovelluksia lähteistä. Merkitse yksi tallennettavaksi sen sijaan allekirjoitettuna .ipa-tiedostona."
+      "text": "Lisää omat sovelluksesi: .ipa-tiedostot, pakatut .ipa-arkistot, linkit tai sovellukset lähteistä. Valitse yksi, jos haluat tallentaa sen allekirjoitettuna .ipa-tiedostona."
     },
     "apps": {
       "title": "Sovellukset",

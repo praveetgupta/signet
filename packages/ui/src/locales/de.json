@@ -1474,7 +1474,7 @@
       "sources": "Quellen"
     },
     "add": {
-      "drop": ".ipa-Dateien hier ablegen",
+      "drop": "Legen Sie .ipa- oder gezippte .ipa-Dateien hier ab",
       "or": "oder",
       "choose": "Dateien auswählen…",
       "link": "Über einen Link hinzufügen…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# App} other {# Apps}}",
       "updated": "aktualisiert {when}",
       "notRead": "Noch nicht gelesen",
-      "skipped": "{count, plural, one {# übersprungen (keine .ipa)} other {# übersprungen (keine .ipa)}}",
+      "skipped": "{count, plural, one {# übersprungen (nicht .ipa oder gezipptes .ipa)} other {# übersprungen (nicht .ipa oder gezipptes .ipa)}}",
       "failed": "Nicht erreichbar.",
       "failedCopy": "Es wird die zuletzt geladene Kopie angezeigt ({when}).",
       "refreshing": "Wird aktualisiert…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Verwende einen https://-Link: Signet liest Quellen nur über eine sichere Verbindung.",
       "previewTitle": "Diese Quelle hinzufügen?",
       "includes": "{count, plural, one {# App, darunter:} other {# Apps, darunter:}}",
-      "skipped": "{count, plural, one {# weitere ausgelassen: Ihr Download ist keine .ipa.} other {# weitere ausgelassen: Ihre Downloads sind keine .ipa-Dateien.}}",
+      "skipped": "{count, plural, one {# weitere ausgelassen: Der Download ist kein .ipa oder gezipptes .ipa.} other {# weitere ausgelassen: Ihr Download ist kein .ipa oder gezipptes .ipa.}}",
       "warningTitle": "Füge nur Quellen hinzu, denen du vertraust",
       "warningBody": "Signet prüft die Apps in Quellen, die du hinzufügst, nicht. Jede App wird trotzdem vor der Installation geprüft.",
       "back": "Zurück",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Zu installieren",
       "count": "{count, plural, one {# App} other {# Apps}}",
-      "empty": "Noch keine Apps. Lege .ipa-Dateien hier ab, wähle sie aus, füge einen Link hinzu oder wähle eine unter „Apps durchsuchen“."
+      "empty": "Noch keine Apps. Legen Sie .ipa- oder gezippte .ipa-Dateien hier ab, wählen Sie sie aus, fügen Sie einen Link hinzu oder wählen Sie unter „Apps durchsuchen“ eine aus."
     },
     "row": {
       "waiting": "Wartet auf Gerät und Apple-ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 überprüft"
     },
     "problem": {
-      "notIpa": "Nur .ipa-Dateien können installiert werden.",
+      "notIpa": "Es können nur .ipa-Dateien und gezippte .ipa-Archive installiert werden.",
       "unreadable": "Signet kann diese Datei nicht lesen. Füge sie stattdessen mit „Dateien auswählen…“ hinzu.",
       "duplicateIdentity": "Eine andere App in dieser Liste verwendet dieselbe Bundle-ID."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Über einen Link hinzufügen",
-      "body": "Ein direkter Link zu einer .ipa-Datei. Signet lädt sie herunter und prüft sie dann wie jede andere App.",
+      "body": "Ein direkter Link zu einer .ipa-Datei oder einem gezippten .ipa-Archiv. Signet lädt es herunter und überprüft es dann wie jede andere App.",
       "label": "Link",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Hinzufügen",
       "httpsOnly": "Nur https-Links können heruntergeladen werden.",
       "invalid": "Das ist kein Link.",
-      "notIpa": "Der Link muss auf eine .ipa-Datei verweisen.",
+      "notIpa": "Der Link muss auf eine .ipa-Datei oder ein komprimiertes .ipa-Archiv verweisen.",
       "noCredentials": "Entferne Benutzername oder Passwort aus dem Link. Signet bewahrt keine Zugangsdaten in Download-Links auf.",
       "required": "Gib einen Link ein.",
       "checksumLabel": "SHA-256-Prüfsumme (optional)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Vorladen",
-        "text": "Füge eigene Apps hinzu: .ipa-Dateien, Links, Quellen. Oder speichere sie als signierte .ipa-Dateien.",
+        "text": "Fügen Sie Ihre eigenen Apps hinzu: .ipa-Dateien, gezippte .ipa-Archive, Links, Quellen. Oder speichern Sie sie als signierte .ipa-Dateien.",
         "where": "Seitenleiste › Vorladen"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Vorladen",
-      "text": "Füge eigene Apps hinzu: .ipa-Dateien, Links oder Apps aus Quellen. Hake eine an, um sie stattdessen als signierte .ipa zu speichern."
+      "text": "Fügen Sie Ihre eigenen Apps hinzu: .ipa-Dateien, gezippte .ipa-Archive, Links oder Apps aus Quellen. Markieren Sie eines, um es stattdessen als signiertes .ipa zu speichern."
     },
     "apps": {
       "title": "Apps",

@@ -79,11 +79,13 @@ describe('createIpaResolver', () => {
     })
   })
 
-  it('opens only registered .ipa files: a renderer cannot name any other file', async () => {
+  it('opens only registered app archives: a renderer cannot name any other file', async () => {
     const dir = await tempDir()
     const upper = join(dir, 'Upper.IPA')
+    const zipped = join(dir, 'Zipped.zip')
     const unopened = join(dir, 'Unopened.ipa')
     await writeFile(upper, 'ipa bytes')
+    await writeFile(zipped, 'zip bytes')
     await writeFile(unopened, 'not for this renderer')
     const files = createIpaFileRegistry()
     const upperId = files.register(upper) as string
@@ -104,6 +106,9 @@ describe('createIpaResolver', () => {
       ).rejects.toMatchObject({ code: ErrorCode.InvalidBundle })
     const file = await resolve({ kind: 'file', fileId: upperId }, signal)
     expect(file.name).toBe('Upper.IPA')
+    const zippedId = files.register(zipped) as string
+    const zippedFile = await resolve({ kind: 'file', fileId: zippedId }, signal)
+    expect(zippedFile.name).toBe('Zipped.zip')
   })
 
   it('downloads a URL into the download store', async () => {

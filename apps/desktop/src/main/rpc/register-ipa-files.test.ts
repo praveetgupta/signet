@@ -16,7 +16,7 @@ afterEach(async () => {
 })
 
 describe('serveIpaFileRegistration', () => {
-  it('registers only .ipa paths the preload sends, and never answers with the path', async () => {
+  it('registers only app-archive paths the preload sends, and never answers with the path', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'signet-register-ipa-'))
     dirs.push(dir)
     const path = join(dir, 'Game.ipa')
@@ -36,7 +36,8 @@ describe('serveIpaFileRegistration', () => {
     const id = register?.({}, path) as string
     expect(id).toBeDefined()
     expect(id).not.toBe(path)
-    expect(register?.({}, join(dir, 'secret.zip'))).toBeNull()
+    expect(register?.({}, join(dir, 'Game.zip'))).toBeDefined()
+    expect(register?.({}, join(dir, 'secret.rar'))).toBeNull()
     expect(register?.({}, 42)).toBeNull()
   })
 })

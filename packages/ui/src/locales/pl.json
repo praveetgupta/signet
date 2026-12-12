@@ -1474,7 +1474,7 @@
       "sources": "Źródła"
     },
     "add": {
-      "drop": "Upuść tu pliki .ipa",
+      "drop": "Upuść tutaj pliki .ipa lub spakowane pliki .ipa",
       "or": "albo",
       "choose": "Wybierz pliki…",
       "link": "Dodaj z linku…"
@@ -1571,7 +1571,7 @@
       "apps": "{count, plural, one {# aplikacja} few {# aplikacje} many {# aplikacji} other {# aplikacji}}",
       "updated": "zaktualizowano {when}",
       "notRead": "Jeszcze nie wczytano",
-      "skipped": "{count, plural, one {# pominięta (nie .ipa)} few {# pominięte (nie .ipa)} many {# pominiętych (nie .ipa)} other {# pominiętej (nie .ipa)}}",
+      "skipped": "{count, plural, one {# pominięty (nie .ipa ani spakowany .ipa)} other {# pominięty (nie .ipa ani spakowany .ipa)}}",
       "failed": "Nie udało się połączyć.",
       "failedCopy": "Pokazuję jego ostatnią kopię, z {when}.",
       "refreshing": "Odświeżanie…",
@@ -1596,7 +1596,7 @@
       "notHttps": "Użyj linku https://: Signet czyta źródła tylko przez bezpieczne połączenie.",
       "previewTitle": "Dodać to źródło?",
       "includes": "{count, plural, one {# aplikacja, w tym:} few {# aplikacje, w tym:} many {# aplikacji, w tym:} other {# aplikacji, w tym:}}",
-      "skipped": "{count, plural, one {# kolejna pominięta: jej pobranie nie jest plikiem .ipa.} few {# kolejne pominięte: ich pobranie nie jest plikiem .ipa.} many {# kolejnych pominiętych: ich pobranie nie jest plikiem .ipa.} other {# kolejnej pominiętej: jej pobranie nie jest plikiem .ipa.}}",
+      "skipped": "{count, plural, one {# więcej pominięto: jego pobranie nie jest plikiem .ipa ani spakowanym .ipa.} other {# więcej pominięto: ich pobrany plik nie jest plikiem .ipa ani spakowanym .ipa.}}",
       "warningTitle": "Dodawaj tylko źródła, którym ufasz",
       "warningBody": "Signet nie sprawdza aplikacji w dodanych przez Ciebie źródłach. Każda aplikacja jest nadal sprawdzana przed instalacją.",
       "back": "Wstecz",
@@ -1611,7 +1611,7 @@
     "list": {
       "title": "Do zainstalowania",
       "count": "{count, plural, one {# aplikacja} few {# aplikacje} many {# aplikacji} other {# aplikacji}}",
-      "empty": "Brak aplikacji. Upuść tu pliki .ipa, wybierz je, dodaj link albo wybierz aplikację w Przeglądaj aplikacje."
+      "empty": "Nie ma jeszcze aplikacji. Upuść tutaj pliki .ipa lub spakowane pliki .ipa, wybierz je, dodaj łącze lub wybierz je w Przeglądaj aplikacje."
     },
     "row": {
       "waiting": "Czekam na urządzenie i Apple ID",
@@ -1630,7 +1630,7 @@
       "checksumVerified": "SHA-256 zweryfikowano"
     },
     "problem": {
-      "notIpa": "Można instalować tylko pliki .ipa.",
+      "notIpa": "Można instalować tylko pliki .ipa i spakowane archiwa .ipa.",
       "unreadable": "Signet nie może odczytać tego pliku. Dodaj go zamiast tego przez Wybierz pliki….",
       "duplicateIdentity": "Inna aplikacja na tej liście używa tego samego identyfikatora pakietu."
     },
@@ -1651,13 +1651,13 @@
     },
     "link": {
       "title": "Dodaj z linku",
-      "body": "Bezpośredni link do pliku .ipa. Signet go pobiera, a potem sprawdza jak każdą inną aplikację.",
+      "body": "Bezpośredni link do pliku .ipa lub spakowanego archiwum .ipa. Signet pobiera ją, a następnie sprawdza jak każdą inną aplikację.",
       "label": "Link",
       "placeholder": "https://example.com/MyApp.ipa",
       "add": "Dodaj",
       "httpsOnly": "Można pobierać tylko linki https.",
       "invalid": "To nie jest link.",
-      "notIpa": "Link musi wskazywać plik .ipa.",
+      "notIpa": "Link musi wskazywać plik .ipa lub spakowane archiwum .ipa.",
       "noCredentials": "Usuń nazwę użytkownika lub hasło z linku. Signet nie przechowuje danych logowania w linkach pobierania.",
       "required": "Wpisz link.",
       "checksumLabel": "Suma kontrolna SHA-256 (opcjonalna)",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Preload",
-        "text": "Dodawaj własne aplikacje: pliki .ipa, linki, źródła. Albo zapisuj je jako podpisane pliki .ipa.",
+        "text": "Dodaj własne aplikacje: pliki .ipa, spakowane archiwa .ipa, linki, źródła. Lub zapisz je jako podpisane pliki .ipa.",
         "where": "Pasek boczny › Preload"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Preload",
-      "text": "Dodawaj własne aplikacje: pliki .ipa, linki albo aplikacje ze źródeł. Zaznacz jedną, aby zamiast tego zapisać ją jako podpisany plik .ipa."
+      "text": "Dodaj własne aplikacje: pliki .ipa, spakowane archiwa .ipa, linki lub aplikacje ze źródeł. Zamiast tego zaznacz jedno, aby zapisać je jako podpisany .ipa."
     },
     "apps": {
       "title": "Aplikacje",

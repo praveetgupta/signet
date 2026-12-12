@@ -144,6 +144,9 @@ describe('links and files', () => {
       'preload.link.invalid'
     )
     expect(linkProblem('https://example.com/App.IPA?token=1')).toBeUndefined()
+    expect(
+      linkProblem('https://example.com/App.ipa.zip?token=1')
+    ).toBeUndefined()
     expect(linkProblem('https://user:secret@example.com/App.ipa')).toBe(
       'preload.link.noCredentials'
     )
@@ -160,9 +163,12 @@ describe('links and files', () => {
     expect(checksumProblem('abc123')).toBe('preload.link.checksumInvalid')
   })
 
-  it('turns away a dropped file that is not an .ipa or has no path', () => {
+  it('turns away a dropped file that is not an app archive or has no path', () => {
     expect(itemFromFile({ name: 'a.IPA', size: 1 }, '/x/a.IPA').source).toEqual(
       { kind: 'file', fileId: '/x/a.IPA' }
+    )
+    expect(itemFromFile({ name: 'a.zip', size: 1 }, '/x/a.zip').source).toEqual(
+      { kind: 'file', fileId: '/x/a.zip' }
     )
     expect(
       itemFromFile({ name: 'notes.txt', size: 1 }, '/x/notes.txt').refused

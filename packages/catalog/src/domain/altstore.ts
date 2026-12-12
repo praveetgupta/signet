@@ -1,6 +1,6 @@
 // The AltStore source format, the one SideStore reads: a source's name and its apps, each with versions to download.
 // Sources are written by hand, so this reads leniently: unknown fields are ignored, an app that doesn't fit is left
-// out (and counted) rather than failing the whole source, and so is any version that isn't an https `.ipa` download.
+// out (and counted) rather than failing the whole source, and so is any version that isn't an https `.ipa` or zipped `.ipa` download.
 // Older sources put the latest version on the app itself (version, versionDate, downloadURL, size); that counts as
 // one more version when `versions` doesn't list it. Downloads carrying a user name or password are refused too:
 // credentials must not travel from a source into Signet's download state.
@@ -49,7 +49,7 @@ const sourceSchema = z.looseObject({
 
 type RawApp = z.infer<typeof appSchema>
 
-const IPA_EXTENSION = '.ipa'
+const APP_ARCHIVE = /\.(ipa|zip)$/i
 
 const HEX_COLOR = /^#?([\da-f]{6})$/i
 
@@ -61,15 +61,12 @@ const readTint = (value: unknown): string | undefined => {
   return match?.[1] ? `#${match[1].toLowerCase()}` : undefined
 }
 
-/** Only public HTTPS links whose path ends in `.ipa`: what Preload accepts from a link added by hand. */
+/** Only public HTTPS links whose path ends in `.ipa` or `.zip`: what Preload accepts from a link added by hand. */
 export const isIpaDownload = (url: string): boolean => {
   try {
     const parsed = new URL(url)
 
-    return (
-      isPublicHttpsUrl(parsed.href) &&
-      parsed.pathname.toLowerCase().endsWith(IPA_EXTENSION)
-    )
+    return isPublicHttpsUrl(parsed.href) && APP_ARCHIVE.test(parsed.pathname)
   } catch {
     return false
   }

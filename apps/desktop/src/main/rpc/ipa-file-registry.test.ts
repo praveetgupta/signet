@@ -19,7 +19,7 @@ afterEach(async () => {
 })
 
 describe('createIpaFileRegistry', () => {
-  it('issues unguessable reusable ids only for absolute .ipa paths', async () => {
+  it('issues unguessable reusable ids only for absolute app-archive paths', async () => {
     const dir = await tempDir()
     const path = join(dir, 'Game.IPA')
     const registry = createIpaFileRegistry()
@@ -39,7 +39,8 @@ describe('createIpaFileRegistry', () => {
     const registry = createIpaFileRegistry()
 
     expect(registry.register('Downloads/Game.ipa')).toBeUndefined()
-    expect(registry.register(join(dir, 'secret.zip'))).toBeUndefined()
+    expect(registry.register(join(dir, 'Game.zip'))).toBeDefined()
+    expect(registry.register(join(dir, 'secret.rar'))).toBeUndefined()
     expect(registry.register(join(dir, 'notes.txt'))).toBeUndefined()
   })
 })

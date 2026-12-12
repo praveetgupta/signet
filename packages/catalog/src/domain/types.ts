@@ -26,7 +26,7 @@ export type SourceAppVersion = {
   readonly channel?: Channel
   /** As the source wrote it (ISO 8601, sometimes loosely); shown, never computed with. */
   readonly date?: string
-  /** https, and the path ends in `.ipa`. */
+  /** https, and the path ends in `.ipa` or `.zip`. */
   readonly downloadUrl: string
   readonly size?: number
   readonly minOsVersion?: string
@@ -52,7 +52,7 @@ export type SourceContent = {
   readonly subtitle?: string
   readonly website?: string
   readonly apps: readonly SourceApp[]
-  /** Apps left out: no version with an https `.ipa` download, or not in the expected shape. */
+  /** Apps left out: no version with an https `.ipa` or zipped `.ipa` download, or not in the expected shape. */
   readonly skipped: number
 }
 
