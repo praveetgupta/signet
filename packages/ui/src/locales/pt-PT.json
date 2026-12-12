@@ -1777,7 +1777,12 @@
         "userTracking": "Rastreamento em aplicações"
       },
       "noPrivacyManifest": "Sem manifesto de privacidade",
-      "appWrittenExplanations": "As explicações de permissões são escritas pela aplicação."
+      "appWrittenExplanations": "As explicações de permissões são escritas pela aplicação.",
+      "insecureAnywhere": "Declara uma ampla exceção de segurança de rede para HTTP não encriptado.",
+      "insecureSome": "Declara exceções de segurança de rede para HTTP não encriptado nos casos abaixo.",
+      "trackingDeclared": "Declara o rastreio conforme a Apple o define.",
+      "debuggerAllowed": "Permite que um depurador seja anexado. Algumas aplicações usam isso para JIT.",
+      "trackingDomainsDeclared": "Lista os domínios utilizados para rastreamento."
     }
   },
   "repair": {

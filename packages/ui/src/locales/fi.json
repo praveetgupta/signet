@@ -1777,7 +1777,12 @@
         "userTracking": "Seuranta sovellusten välillä"
       },
       "noPrivacyManifest": "Ei tietosuojaluetteloa",
-      "appWrittenExplanations": "Sovellus kirjoittaa lupaselitykset."
+      "appWrittenExplanations": "Sovellus kirjoittaa lupaselitykset.",
+      "insecureAnywhere": "Ilmoittaa laajan verkon suojauspoikkeuksen salaamattomalle HTTP:lle.",
+      "insecureSome": "Ilmoittaa verkkoturvallisuuspoikkeukset salaamattomalle HTTP:lle alla olevissa tapauksissa.",
+      "trackingDeclared": "Ilmoittaa seurannan Applen määrittelemällä tavalla.",
+      "debuggerAllowed": "Mahdollistaa debuggerin liittämisen. Jotkut sovellukset käyttävät tätä JIT:lle.",
+      "trackingDomainsDeclared": "Luetteloi seurantaan käytetyt verkkotunnukset."
     }
   },
   "repair": {

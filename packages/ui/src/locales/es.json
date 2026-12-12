@@ -1777,7 +1777,12 @@
         "userTracking": "Seguimiento entre aplicaciones"
       },
       "noPrivacyManifest": "Sin manifiesto de privacidad",
-      "appWrittenExplanations": "Las explicaciones de permisos las escribe la app."
+      "appWrittenExplanations": "Las explicaciones de permisos las escribe la app.",
+      "insecureAnywhere": "Declara una excepción amplia de seguridad de red para HTTP no cifrado.",
+      "insecureSome": "Declara excepciones de seguridad de red para HTTP no cifrado en los casos siguientes.",
+      "trackingDeclared": "Declara seguimiento como lo define Apple.",
+      "debuggerAllowed": "Permite adjuntar un depurador. Algunas aplicaciones usan esto para JIT.",
+      "trackingDomainsDeclared": "Enumera los dominios utilizados para el seguimiento."
     }
   },
   "repair": {

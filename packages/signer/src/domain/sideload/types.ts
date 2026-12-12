@@ -95,7 +95,7 @@ export type IpaPrivacyManifestSummary = {
 /** The ways an app weakens or narrows App Transport Security. */
 export type IpaTransportSecurity = {
   readonly allowsArbitraryLoads: boolean
-  readonly allowsArbitraryLoadsInMedia: boolean
+  readonly allowsArbitraryLoadsForMedia: boolean
   readonly allowsArbitraryLoadsInWebContent: boolean
   readonly allowsLocalNetworking: boolean
   readonly exceptionDomains: readonly string[]

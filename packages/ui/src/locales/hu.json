@@ -1777,7 +1777,12 @@
         "userTracking": "Nyomon követés az alkalmazások között"
       },
       "noPrivacyManifest": "Nincs adatvédelmi nyilatkozat",
-      "appWrittenExplanations": "Az engedély magyarázatát az alkalmazás írja."
+      "appWrittenExplanations": "Az engedély magyarázatát az alkalmazás írja.",
+      "insecureAnywhere": "Széles körű hálózati biztonsági kivételt deklarál a titkosítatlan HTTP esetén.",
+      "insecureSome": "Hálózatbiztonsági kivételeket deklarál a titkosítatlan HTTP esetén az alábbi esetekben.",
+      "trackingDeclared": "A követést az Apple által meghatározott módon deklarálja.",
+      "debuggerAllowed": "Lehetővé teszi a hibakereső csatolását. Egyes alkalmazások ezt használják a JIT-hez.",
+      "trackingDomainsDeclared": "Felsorolja a nyomon követéshez használt domaineket."
     }
   },
   "repair": {

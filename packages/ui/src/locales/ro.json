@@ -1777,7 +1777,12 @@
         "userTracking": "Urmărirea între aplicații"
       },
       "noPrivacyManifest": "Niciun manifest de confidențialitate",
-      "appWrittenExplanations": "Explicațiile privind permisiunile sunt scrise de aplicație."
+      "appWrittenExplanations": "Explicațiile privind permisiunile sunt scrise de aplicație.",
+      "insecureAnywhere": "Declara o excepție amplă de securitate a rețelei pentru HTTP necriptat.",
+      "insecureSome": "Declara excepții de securitate de rețea pentru HTTP necriptat în cazurile de mai jos.",
+      "trackingDeclared": "Declara urmărirea așa cum o definește Apple.",
+      "debuggerAllowed": "Permite atașarea unui depanator. Unele aplicații folosesc acest lucru pentru JIT.",
+      "trackingDomainsDeclared": "Listează domeniile utilizate pentru urmărire."
     }
   },
   "repair": {

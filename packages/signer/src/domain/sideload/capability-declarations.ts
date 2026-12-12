@@ -67,7 +67,8 @@ const transportSecurity = (
 
   return {
     allowsArbitraryLoads: ats.NSAllowsArbitraryLoads === true,
-    allowsArbitraryLoadsInMedia: ats.NSAllowsArbitraryLoadsInMedia === true,
+    // Apple's documented media key is `ForMedia`, not the similar `InMedia` spelling.
+    allowsArbitraryLoadsForMedia: ats.NSAllowsArbitraryLoadsForMedia === true,
     allowsArbitraryLoadsInWebContent:
       ats.NSAllowsArbitraryLoadsInWebContent === true,
     allowsLocalNetworking: ats.NSAllowsLocalNetworking === true,

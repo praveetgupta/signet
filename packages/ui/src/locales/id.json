@@ -1777,7 +1777,12 @@
         "userTracking": "Melacak seluruh aplikasi"
       },
       "noPrivacyManifest": "Tidak ada manifes privasi",
-      "appWrittenExplanations": "Penjelasan izin ditulis oleh aplikasi."
+      "appWrittenExplanations": "Penjelasan izin ditulis oleh aplikasi.",
+      "insecureAnywhere": "Mendeklarasikan pengecualian keamanan jaringan yang luas untuk HTTP yang tidak terenkripsi.",
+      "insecureSome": "Mendeklarasikan pengecualian keamanan jaringan untuk HTTP yang tidak terenkripsi dalam kasus di bawah ini.",
+      "trackingDeclared": "Menyatakan pelacakan sebagaimana Apple mendefinisikannya.",
+      "debuggerAllowed": "Memungkinkan debugger untuk melampirkan. Beberapa aplikasi menggunakan ini untuk JIT.",
+      "trackingDomainsDeclared": "Mencantumkan domain yang digunakan untuk pelacakan."
     }
   },
   "repair": {

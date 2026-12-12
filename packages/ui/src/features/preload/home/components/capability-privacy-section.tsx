@@ -40,6 +40,16 @@ export const CapabilityPrivacySection = ({
   return (
     <CapabilitySection title={t('preload.access.privacy')}>
       <div className="flex flex-col gap-3">
+        {manifest.tracking || manifest.trackingDomains.length > 0 ? (
+          <p className="flex items-center gap-2 rounded-xl bg-warning-soft px-3 py-2 text-warning-soft-foreground text-sm">
+            <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />
+            {t(
+              manifest.tracking
+                ? 'preload.access.trackingDeclared'
+                : 'preload.access.trackingDomainsDeclared'
+            )}
+          </p>
+        ) : null}
         {privacyFactGroups(manifest).map((group) => (
           <CapabilityValueList
             key={group.label}

@@ -1777,7 +1777,12 @@
         "userTracking": "Śledzenie w aplikacjach"
       },
       "noPrivacyManifest": "Brak manifestu prywatności",
-      "appWrittenExplanations": "Wyjaśnienia dotyczące uprawnień są pisane przez aplikację."
+      "appWrittenExplanations": "Wyjaśnienia dotyczące uprawnień są pisane przez aplikację.",
+      "insecureAnywhere": "Deklaruje szeroki wyjątek zabezpieczeń sieci dla niezaszyfrowanego protokołu HTTP.",
+      "insecureSome": "Deklaruje wyjątki zabezpieczeń sieci dla niezaszyfrowanego protokołu HTTP w poniższych przypadkach.",
+      "trackingDeclared": "Deklaruje śledzenie zgodnie z definicją Apple.",
+      "debuggerAllowed": "Umożliwia dołączenie debugera. Niektóre aplikacje używają tego do JIT.",
+      "trackingDomainsDeclared": "Wyświetla listę domen używanych do śledzenia."
     }
   },
   "repair": {

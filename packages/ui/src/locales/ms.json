@@ -1777,7 +1777,12 @@
         "userTracking": "Penjejakan merentas apl"
       },
       "noPrivacyManifest": "Tiada manifes privasi",
-      "appWrittenExplanations": "Penjelasan kebenaran ditulis oleh aplikasi."
+      "appWrittenExplanations": "Penjelasan kebenaran ditulis oleh aplikasi.",
+      "insecureAnywhere": "Mengisytiharkan pengecualian keselamatan rangkaian yang luas untuk HTTP yang tidak disulitkan.",
+      "insecureSome": "Mengisytiharkan pengecualian keselamatan rangkaian untuk HTTP tidak disulitkan dalam kes di bawah.",
+      "trackingDeclared": "Mengisytiharkan penjejakan seperti yang ditakrifkan oleh Apple.",
+      "debuggerAllowed": "Membenarkan penyahpepijat untuk dilampirkan. Sesetengah apl menggunakan ini untuk JIT.",
+      "trackingDomainsDeclared": "Menyenaraikan domain yang digunakan untuk penjejakan."
     }
   },
   "repair": {

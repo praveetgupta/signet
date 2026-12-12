@@ -1777,7 +1777,12 @@
         "userTracking": "Spårning över appar"
       },
       "noPrivacyManifest": "Inget sekretessmanifest",
-      "appWrittenExplanations": "Tillståndsförklaringar skrivs av appen."
+      "appWrittenExplanations": "Tillståndsförklaringar skrivs av appen.",
+      "insecureAnywhere": "Deklarerar ett brett undantag för nätverkssäkerhet för okrypterad HTTP.",
+      "insecureSome": "Anger undantag för nätverkssäkerhet för okrypterad HTTP i fallen nedan.",
+      "trackingDeclared": "Deklarerar spårning som Apple definierar det.",
+      "debuggerAllowed": "Tillåter en debugger att ansluta. Vissa appar använder detta för JIT.",
+      "trackingDomainsDeclared": "Listar domäner som används för spårning."
     }
   },
   "repair": {

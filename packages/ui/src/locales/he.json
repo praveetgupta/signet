@@ -1777,7 +1777,12 @@
         "userTracking": "מעקב בין אפליקציות"
       },
       "noPrivacyManifest": "אין מניפסט פרטיות",
-      "appWrittenExplanations": "הסברי ההרשאה נכתבים על ידי האפליקציה."
+      "appWrittenExplanations": "הסברי ההרשאה נכתבים על ידי האפליקציה.",
+      "insecureAnywhere": "מכריז על חריג רחב של אבטחת רשת עבור HTTP לא מוצפן.",
+      "insecureSome": "מכריז על חריגים באבטחת רשת עבור HTTP לא מוצפן במקרים הבאים.",
+      "trackingDeclared": "מכריזה על מעקב כפי שאפל מגדירה אותו.",
+      "debuggerAllowed": "מאפשר לצרף מאתר באגים. אפליקציות מסוימות משתמשות בזה עבור JIT.",
+      "trackingDomainsDeclared": "מפרט דומיינים המשמשים למעקב."
     }
   },
   "repair": {

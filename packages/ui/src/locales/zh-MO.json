@@ -1777,7 +1777,12 @@
         "userTracking": "跨應用程式追蹤"
       },
       "noPrivacyManifest": "沒有隱私清單",
-      "appWrittenExplanations": "權限說明由應用程式編寫。"
+      "appWrittenExplanations": "權限說明由應用程式編寫。",
+      "insecureAnywhere": "聲明未加密 HTTP 的廣泛網路安全例外。",
+      "insecureSome": "在以下情況下聲明未加密 HTTP 的網路安全例外。",
+      "trackingDeclared": "按照 Apple 的定義聲明追蹤。",
+      "debuggerAllowed": "允許附加偵錯器。有些應用程式將其用於 JIT。",
+      "trackingDomainsDeclared": "列出用於追蹤的網域。"
     }
   },
   "repair": {

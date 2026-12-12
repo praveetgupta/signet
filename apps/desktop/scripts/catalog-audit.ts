@@ -58,7 +58,7 @@ const transportSummaries = (
 ): string[] =>
   [
     security.allowsArbitraryLoads ? 'ats=arbitrary' : undefined,
-    security.allowsArbitraryLoadsInMedia ? 'ats=arbitrary-media' : undefined,
+    security.allowsArbitraryLoadsForMedia ? 'ats=arbitrary-media' : undefined,
     security.allowsArbitraryLoadsInWebContent ? 'ats=arbitrary-web' : undefined,
     security.allowsLocalNetworking ? 'ats=local-networking' : undefined,
     list('ats-exceptions', security.exceptionDomains),

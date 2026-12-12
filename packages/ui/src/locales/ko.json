@@ -1777,7 +1777,12 @@
         "userTracking": "앱 간 추적"
       },
       "noPrivacyManifest": "개인 정보 보호 매니페스트 없음",
-      "appWrittenExplanations": "권한 설명은 앱에서 작성됩니다."
+      "appWrittenExplanations": "권한 설명은 앱에서 작성됩니다.",
+      "insecureAnywhere": "암호화되지 않은 HTTP에 대한 광범위한 네트워크 보안 예외를 선언합니다.",
+      "insecureSome": "아래의 경우 암호화되지 않은 HTTP에 대한 네트워크 보안 예외를 선언합니다.",
+      "trackingDeclared": "Apple이 정의한 대로 추적을 선언합니다.",
+      "debuggerAllowed": "디버거 연결을 허용합니다. 일부 앱에서는 이를 JIT에 사용합니다.",
+      "trackingDomainsDeclared": "추적에 사용되는 도메인을 나열합니다."
     }
   },
   "repair": {

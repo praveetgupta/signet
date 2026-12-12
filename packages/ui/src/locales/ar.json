@@ -1777,7 +1777,12 @@
         "userTracking": "التتبع عبر التطبيقات"
       },
       "noPrivacyManifest": "لا يوجد بيان الخصوصية",
-      "appWrittenExplanations": "تتم كتابة تفسيرات إذن من قبل التطبيق."
+      "appWrittenExplanations": "تتم كتابة تفسيرات إذن من قبل التطبيق.",
+      "insecureAnywhere": "يعلن عن استثناء واسع النطاق لأمان الشبكة لـ HTTP غير المشفر.",
+      "insecureSome": "يعلن عن استثناءات أمان الشبكة لـ HTTP غير المشفر في الحالات أدناه.",
+      "trackingDeclared": "تعلن عن التتبع كما تحدده Apple.",
+      "debuggerAllowed": "يسمح بإرفاق مصحح الأخطاء. تستخدم بعض التطبيقات هذا لـ JIT.",
+      "trackingDomainsDeclared": "يسرد المجالات المستخدمة للتتبع."
     }
   },
   "repair": {

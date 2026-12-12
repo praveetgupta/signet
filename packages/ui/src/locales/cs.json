@@ -1777,7 +1777,12 @@
         "userTracking": "Sledování napříč aplikacemi"
       },
       "noPrivacyManifest": "Žádný manifest ochrany osobních údajů",
-      "appWrittenExplanations": "Vysvětlení oprávnění píše aplikace."
+      "appWrittenExplanations": "Vysvětlení oprávnění píše aplikace.",
+      "insecureAnywhere": "Deklaruje širokou výjimku zabezpečení sítě pro nešifrovaný HTTP.",
+      "insecureSome": "V níže uvedených případech deklaruje výjimky zabezpečení sítě pro nešifrovaný HTTP.",
+      "trackingDeclared": "Deklaruje sledování tak, jak jej definuje Apple.",
+      "debuggerAllowed": "Umožňuje připojení ladicího programu. Některé aplikace to používají pro JIT.",
+      "trackingDomainsDeclared": "Uvádí domény používané pro sledování."
     }
   },
   "repair": {

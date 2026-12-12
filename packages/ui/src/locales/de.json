@@ -1777,7 +1777,12 @@
         "userTracking": "Tracking über Apps hinweg"
       },
       "noPrivacyManifest": "Kein Datenschutzmanifest",
-      "appWrittenExplanations": "Berechtigungstexte stammen von der App."
+      "appWrittenExplanations": "Berechtigungstexte stammen von der App.",
+      "insecureAnywhere": "Deklariert eine umfassende Netzwerksicherheitsausnahme für unverschlüsseltes HTTP.",
+      "insecureSome": "Deklariert Netzwerksicherheitsausnahmen für unverschlüsseltes HTTP in den folgenden Fällen.",
+      "trackingDeclared": "Deklariert Tracking so, wie Apple es definiert.",
+      "debuggerAllowed": "Ermöglicht das Anhängen eines Debuggers. Einige Apps nutzen dies für JIT.",
+      "trackingDomainsDeclared": "Listet die für die Nachverfolgung verwendeten Domänen auf."
     }
   },
   "repair": {

@@ -19,7 +19,7 @@ const emptyCapabilities: CapabilityFacts = {
   urlSchemes: [],
   transportSecurity: {
     allowsArbitraryLoads: false,
-    allowsArbitraryLoadsInMedia: false,
+    allowsArbitraryLoadsForMedia: false,
     allowsArbitraryLoadsInWebContent: false,
     allowsLocalNetworking: false,
     exceptionDomains: [],
@@ -49,6 +49,7 @@ const capabilities: CapabilityFacts = {
   urlSchemes: ['example'],
   transportSecurity: {
     ...emptyCapabilities.transportSecurity,
+    allowsArbitraryLoadsForMedia: true,
     allowsArbitraryLoadsInWebContent: true,
     exceptionDomains: ['example.test'],
     insecureExceptionDomains: ['example.test']
@@ -98,6 +99,8 @@ describe('CapabilitiesDialog', () => {
     expect(screen.getByText('_example._tcp')).toBeDefined()
     expect(screen.getByText('other-app')).toBeDefined()
     expect(screen.getByText('example')).toBeDefined()
+    expect(screen.getByText(t('preload.access.insecureSome'))).toBeDefined()
+    expect(screen.getByText('NSAllowsArbitraryLoadsForMedia')).toBeDefined()
     expect(screen.getByText('NSAllowsArbitraryLoadsInWebContent')).toBeDefined()
     expect(screen.getByText('example.test')).toBeDefined()
     expect(screen.getByText('NSPrivacyCollectedDataTypeUserID')).toBeDefined()
@@ -142,6 +145,57 @@ describe('CapabilitiesDialog', () => {
     )
 
     expect(screen.getByText(t('preload.access.invalid'))).toBeDefined()
+  })
+
+  it('explains global insecure HTTP, declared tracking and debugger access plainly', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={{
+          ...emptyCapabilities,
+          transportSecurity: {
+            ...emptyCapabilities.transportSecurity,
+            allowsArbitraryLoads: true
+          },
+          activeEntitlementKeys: ['get-task-allow'],
+          privacyManifest: {
+            valid: true,
+            tracking: true,
+            trackingDomains: ['tracking.example'],
+            collectedDataTypes: [],
+            accessedApiTypes: []
+          }
+        }}
+        onClose={noop}
+      />
+    )
+
+    expect(screen.getByText(t('preload.access.insecureAnywhere'))).toBeDefined()
+    expect(screen.getByText(t('preload.access.trackingDeclared'))).toBeDefined()
+    expect(screen.getByText(t('preload.access.debuggerAllowed'))).toBeDefined()
+  })
+
+  it('explains tracking domains even when tracking itself is not declared', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={{
+          ...emptyCapabilities,
+          privacyManifest: {
+            valid: true,
+            tracking: false,
+            trackingDomains: ['tracking.example'],
+            collectedDataTypes: [],
+            accessedApiTypes: []
+          }
+        }}
+        onClose={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.access.trackingDomainsDeclared'))
+    ).toBeDefined()
   })
 
   it('closes from its footer action', async () => {

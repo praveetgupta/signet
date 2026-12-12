@@ -1777,7 +1777,12 @@
         "userTracking": "Theo dõi trên các ứng dụng"
       },
       "noPrivacyManifest": "Không có bảng kê khai quyền riêng tư",
-      "appWrittenExplanations": "Giải thích về quyền được viết bởi ứng dụng."
+      "appWrittenExplanations": "Giải thích về quyền được viết bởi ứng dụng.",
+      "insecureAnywhere": "Khai báo một ngoại lệ bảo mật mạng rộng rãi cho HTTP không được mã hóa.",
+      "insecureSome": "Khai báo các ngoại lệ về bảo mật mạng đối với HTTP không được mã hóa trong các trường hợp bên dưới.",
+      "trackingDeclared": "Tuyên bố theo dõi như Apple định nghĩa.",
+      "debuggerAllowed": "Cho phép đính kèm trình gỡ lỗi. Một số ứng dụng sử dụng điều này cho JIT.",
+      "trackingDomainsDeclared": "Liệt kê các tên miền được sử dụng để theo dõi."
     }
   },
   "repair": {

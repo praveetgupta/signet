@@ -1777,7 +1777,12 @@
         "userTracking": "Sporing på tvers av apper"
       },
       "noPrivacyManifest": "Ingen personvernmanifest",
-      "appWrittenExplanations": "Tillatelsesforklaringer er skrevet av appen."
+      "appWrittenExplanations": "Tillatelsesforklaringer er skrevet av appen.",
+      "insecureAnywhere": "Erklærer et bredt unntak for nettverkssikkerhet for ukryptert HTTP.",
+      "insecureSome": "Erklærer unntak for nettverkssikkerhet for ukryptert HTTP i tilfellene nedenfor.",
+      "trackingDeclared": "Erklærer sporing slik Apple definerer det.",
+      "debuggerAllowed": "Lar en debugger koble til. Noen apper bruker dette for JIT.",
+      "trackingDomainsDeclared": "Viser domener som brukes til sporing."
     }
   },
   "repair": {

@@ -632,7 +632,7 @@ const emptyCapabilities = {
   urlSchemes: [],
   transportSecurity: {
     allowsArbitraryLoads: false,
-    allowsArbitraryLoadsInMedia: false,
+    allowsArbitraryLoadsForMedia: false,
     allowsArbitraryLoadsInWebContent: false,
     allowsLocalNetworking: false,
     exceptionDomains: [],

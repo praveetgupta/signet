@@ -1777,7 +1777,12 @@
         "userTracking": "アプリ間での追跡"
       },
       "noPrivacyManifest": "プライバシーマニフェストがありません",
-      "appWrittenExplanations": "許可の説明文はアプリが記述したものです。"
+      "appWrittenExplanations": "許可の説明文はアプリが記述したものです。",
+      "insecureAnywhere": "暗号化されていない HTTP に対する広範なネットワーク セキュリティ例外を宣言します。",
+      "insecureSome": "以下の場合、暗号化されていない HTTP に対するネットワーク セキュリティ例外を宣言します。",
+      "trackingDeclared": "Apple の定義に従ってトラッキングを宣言します。",
+      "debuggerAllowed": "デバッガーの接続を許可します。一部のアプリではこれを JIT に使用します。",
+      "trackingDomainsDeclared": "追跡に使用されるドメインをリストします。"
     }
   },
   "repair": {

@@ -1777,7 +1777,12 @@
         "userTracking": "Uygulamalar arasında izleme"
       },
       "noPrivacyManifest": "Gizlilik bildirimi yok",
-      "appWrittenExplanations": "İzin açıklamaları uygulama tarafından yazılmaktadır."
+      "appWrittenExplanations": "İzin açıklamaları uygulama tarafından yazılmaktadır.",
+      "insecureAnywhere": "Şifrelenmemiş HTTP için geniş bir ağ güvenliği istisnası bildirir.",
+      "insecureSome": "Aşağıdaki durumlarda şifrelenmemiş HTTP için ağ güvenliği istisnalarını bildirir.",
+      "trackingDeclared": "İzlemeyi Apple'ın tanımladığı şekilde bildirir.",
+      "debuggerAllowed": "Bir hata ayıklayıcının eklenmesine izin verir. Bazı uygulamalar bunu JIT için kullanır.",
+      "trackingDomainsDeclared": "İzleme için kullanılan etki alanlarını listeler."
     }
   },
   "repair": {

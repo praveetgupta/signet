@@ -1777,7 +1777,12 @@
         "userTracking": "跨应用程序跟踪"
       },
       "noPrivacyManifest": "没有隐私清单",
-      "appWrittenExplanations": "权限说明由应用程序编写。"
+      "appWrittenExplanations": "权限说明由应用程序编写。",
+      "insecureAnywhere": "声明未加密 HTTP 的广泛网络安全例外。",
+      "insecureSome": "在以下情况下声明未加密 HTTP 的网络安全例外。",
+      "trackingDeclared": "按照 Apple 的定义声明跟踪。",
+      "debuggerAllowed": "允许附加调试器。有些应用程序将其用于 JIT。",
+      "trackingDomainsDeclared": "列出用于跟踪的域。"
     }
   },
   "repair": {

@@ -1777,7 +1777,12 @@
         "userTracking": "Bijhouden tussen apps"
       },
       "noPrivacyManifest": "Geen privacymanifest",
-      "appWrittenExplanations": "Toestemmingsverklaringen worden geschreven door de app."
+      "appWrittenExplanations": "Toestemmingsverklaringen worden geschreven door de app.",
+      "insecureAnywhere": "Verklaart een brede netwerkbeveiligingsuitzondering voor niet-versleutelde HTTP.",
+      "insecureSome": "Verklaart netwerkbeveiligingsuitzonderingen voor niet-versleutelde HTTP in de onderstaande gevallen.",
+      "trackingDeclared": "Verklaart tracking zoals Apple het definieert.",
+      "debuggerAllowed": "Hiermee kan een debugger worden gekoppeld. Sommige apps gebruiken dit voor JIT.",
+      "trackingDomainsDeclared": "Geeft een overzicht van domeinen die worden gebruikt voor tracking."
     }
   },
   "repair": {

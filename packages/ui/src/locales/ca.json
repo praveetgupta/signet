@@ -1777,7 +1777,12 @@
         "userTracking": "Seguiment a través de les aplicacions"
       },
       "noPrivacyManifest": "Sense manifest de privadesa",
-      "appWrittenExplanations": "Les explicacions dels permisos són escrites per l'aplicació."
+      "appWrittenExplanations": "Les explicacions dels permisos són escrites per l'aplicació.",
+      "insecureAnywhere": "Declara una excepció àmplia de seguretat de xarxa per a HTTP no xifrat.",
+      "insecureSome": "Declara excepcions de seguretat de xarxa per a HTTP no xifrat en els casos següents.",
+      "trackingDeclared": "Declara el seguiment tal com el defineix Apple.",
+      "debuggerAllowed": "Permet adjuntar un depurador. Algunes aplicacions utilitzen això per a JIT.",
+      "trackingDomainsDeclared": "Llista els dominis utilitzats per al seguiment."
     }
   },
   "repair": {

@@ -155,7 +155,7 @@ describe('inspectIpa', () => {
         urlSchemes: [],
         transportSecurity: {
           allowsArbitraryLoads: false,
-          allowsArbitraryLoadsInMedia: false,
+          allowsArbitraryLoadsForMedia: false,
           allowsArbitraryLoadsInWebContent: false,
           allowsLocalNetworking: false,
           exceptionDomains: [],
@@ -210,6 +210,7 @@ describe('inspectIpa', () => {
       tree,
       'NSAppTransportSecurity',
       createDict([
+        ['NSAllowsArbitraryLoadsForMedia', true],
         ['NSAllowsArbitraryLoadsInWebContent', true],
         ['NSAllowsLocalNetworking', true],
         [
@@ -288,7 +289,7 @@ describe('inspectIpa', () => {
       urlSchemes: ['example'],
       transportSecurity: {
         allowsArbitraryLoads: false,
-        allowsArbitraryLoadsInMedia: false,
+        allowsArbitraryLoadsForMedia: true,
         allowsArbitraryLoadsInWebContent: true,
         allowsLocalNetworking: true,
         exceptionDomains: ['example.test'],

@@ -42,8 +42,8 @@ export const transportKeys = (capabilities: CapabilityFacts): string[] => {
 
   return [
     security.allowsArbitraryLoads ? 'NSAllowsArbitraryLoads' : undefined,
-    security.allowsArbitraryLoadsInMedia
-      ? 'NSAllowsArbitraryLoadsInMedia'
+    security.allowsArbitraryLoadsForMedia
+      ? 'NSAllowsArbitraryLoadsForMedia'
       : undefined,
     security.allowsArbitraryLoadsInWebContent
       ? 'NSAllowsArbitraryLoadsInWebContent'

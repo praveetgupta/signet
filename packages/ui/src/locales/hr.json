@@ -1777,7 +1777,12 @@
         "userTracking": "Praćenje kroz aplikacije"
       },
       "noPrivacyManifest": "Nema manifesta privatnosti",
-      "appWrittenExplanations": "Objašnjenja dopuštenja piše aplikacija."
+      "appWrittenExplanations": "Objašnjenja dopuštenja piše aplikacija.",
+      "insecureAnywhere": "Proglašava opću iznimku mrežne sigurnosti za nekriptirani HTTP.",
+      "insecureSome": "Proglašava iznimke mrežne sigurnosti za nekriptirani HTTP u slučajevima u nastavku.",
+      "trackingDeclared": "Izjavljuje praćenje kako ga Apple definira.",
+      "debuggerAllowed": "Omogućuje pričvršćivanje programa za ispravljanje pogrešaka. Neke aplikacije to koriste za JIT.",
+      "trackingDomainsDeclared": "Popisuje domene koje se koriste za praćenje."
     }
   },
   "repair": {

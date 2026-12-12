@@ -1777,7 +1777,12 @@
         "userTracking": "Suivi à travers les applications"
       },
       "noPrivacyManifest": "Pas de manifeste de confidentialité",
-      "appWrittenExplanations": "Les explications des autorisations sont écrites par l'application."
+      "appWrittenExplanations": "Les explications des autorisations sont écrites par l'application.",
+      "insecureAnywhere": "Déclare une large exception de sécurité réseau pour HTTP non chiffré.",
+      "insecureSome": "Déclare des exceptions de sécurité réseau pour HTTP non chiffré dans les cas ci-dessous.",
+      "trackingDeclared": "Déclare le suivi tel qu'Apple le définit.",
+      "debuggerAllowed": "Permet à un débogueur de se connecter. Certaines applications l'utilisent pour JIT.",
+      "trackingDomainsDeclared": "Répertorie les domaines utilisés pour le suivi."
     }
   },
   "repair": {
