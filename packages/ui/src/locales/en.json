@@ -1500,6 +1500,10 @@
       "utm": "Faster virtual machines; enable JIT via StikDebug or similar.",
       "utmSe": "Slower virtual machines that work without JIT."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent downloads and manages torrents with Files integration and background transfers. The iTorrent project states that it includes Firebase Analytics and Crashlytics for usage analytics and crash reporting.",
+      "twindesk": "Use your iPhone or iPad with your Mac, Windows, or Linux computers as one desk, with screen sharing, file transfer, clipboard sync, notifications, camera, microphone, and remote control over Wi-Fi, USB, or Bluetooth.\n\nTwinDesk is designed to work locally. The TwinDesk project states that it has no account, cloud service, analytics, or telemetry. It can use local networking, Bluetooth, photos, camera, and microphone, plus optional background modes for rough location and audio; iOS asks before granting access."
+    },
     "browse": {
       "title": "Browse apps",
       "count": "{apps, plural, one {# app} other {# apps}} from {sources, plural, one {# source} other {# sources}}",

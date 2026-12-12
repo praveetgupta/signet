@@ -1500,6 +1500,10 @@
       "fladder": "Afspil film, serier og musik fra din egen Jellyfin-server.",
       "utmSe": "Langsommere virtuelle maskiner, der fungerer uden JIT."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent downloader og administrerer torrents med filintegration og baggrundsoverførsler. iTorrent-projektet angiver, at det inkluderer Firebase Analytics og Crashlytics til brugsanalyse og nedbrudsrapportering.",
+      "twindesk": "Brug din iPhone eller iPad med dine Mac-, Windows- eller Linux-computere som ét skrivebord med skærmdeling, filoverførsel, klippebordssynkronisering, meddelelser, kamera, mikrofon og fjernbetjening over Wi-Fi, USB eller Bluetooth.\n\nTwinDesk er designet til at fungere lokalt. TwinDesk-projektet angiver, at det ikke har nogen konto, cloud-tjeneste, analyse eller telemetri. Den kan bruge lokalt netværk, Bluetooth, fotos, kamera og mikrofon, plus valgfri baggrundstilstande til ujævn placering og lyd; iOS spørger, før der gives adgang."
+    },
     "browse": {
       "title": "Gennemse apps",
       "count": "{apps, plural, one {# app} other {# apps}} fra {sources, plural, one {# kilde} other {# kilder}}",

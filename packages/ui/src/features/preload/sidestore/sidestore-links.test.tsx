@@ -200,6 +200,45 @@ describe('SideStore links', () => {
     ).toBeNull()
   })
 
+  it('shows fuller privacy details for a curated app instead of only its card copy', async () => {
+    const user = userEvent.setup()
+
+    await renderApp('/preload')
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.browse.details', { name: 'TwinDesk' })
+      })
+    )
+
+    const details = await screen.findByRole('dialog')
+
+    expect(
+      within(details).getByText(/TwinDesk is designed to work locally\./)
+    ).toBeDefined()
+    expect(
+      within(details).queryByText(t('preload.catalog.twindesk'))
+    ).toBeNull()
+
+    await user.click(
+      within(details).getByRole('button', { name: t('preload.detail.close') })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'iTorrent' })
+      })
+    )
+
+    const torrent = await screen.findByRole('dialog')
+
+    expect(
+      within(torrent).getByText(/Crashlytics for usage analytics/)
+    ).toBeDefined()
+    expect(
+      within(torrent).queryByText(t('preload.catalog.itorrent'))
+    ).toBeNull()
+  })
+
   it('adds a catalog app on the channel picked in its details', async () => {
     const user = userEvent.setup()
 

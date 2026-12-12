@@ -1500,6 +1500,10 @@
       "fladder": "Toista elokuvia, sarjoja ja musiikkia omasta Jellyfin-palvelimestasi.",
       "utmSe": "Hitaammat virtuaalikoneet, jotka toimivat ilman JIT:tä."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent lataa ja hallitsee torrentteja Files-integraation ja taustasiirtojen avulla. iTorrent-projekti ilmoittaa, että se sisältää Firebase Analytics- ja Crashlytics-sovellukset käyttöanalytiikkaa ja kaatumisraportointia varten.",
+      "twindesk": "Käytä iPhonea tai iPadia Mac-, Windows- tai Linux-tietokoneiden kanssa samana työpöydänä, jossa on näytön jakaminen, tiedostojen siirto, leikepöydän synkronointi, ilmoitukset, kamera, mikrofoni ja kaukosäädin Wi-Fin, USB:n tai Bluetoothin kautta.\n\nTwinDesk on suunniteltu toimimaan paikallisesti. TwinDesk-projekti ilmoittaa, ettei sillä ole tiliä, pilvipalvelua, analytiikkaa tai telemetriaa. Se voi käyttää paikallista verkkoa, Bluetoothia, valokuvia, kameraa ja mikrofonia sekä valinnaisia ​​taustatiloja epätasaiseen sijaintiin ja ääneen. iOS kysyy ennen käyttöoikeuden myöntämistä."
+    },
     "browse": {
       "title": "Selaa sovelluksia",
       "count": "{apps, plural, one {# sovellus} other {# sovellusta}}, {sources, plural, one {# lähde} other {# lähdettä}}",

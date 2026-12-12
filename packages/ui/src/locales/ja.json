@@ -1500,6 +1500,10 @@
       "fladder": "自分のJellyfinサーバーから映画、番組、音楽を再生できます。",
       "utmSe": "JIT なしで動作する低速の仮想マシン。"
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent は、ファイル統合とバックグラウンド転送を使用して torrent をダウンロードおよび管理します。 iTorrent プロジェクトには、使用状況分析とクラッシュ レポート用の Firebase Analytics と Crashlytics が含まれていると記載されています。",
+      "twindesk": "iPhone または iPad と Mac、Windows、または Linux コンピュータを 1 つのデスクとして使用し、画面共有、ファイル転送、クリップボード同期、通知、カメラ、マイク、Wi-Fi、USB、または Bluetooth 経由のリモコンを使用できます。\n\nTwinDesk はローカルで動作するように設計されています。 TwinDesk プロジェクトには、アカウント、クラウド サービス、分析、またはテレメトリがないことが記載されています。ローカル ネットワーク、Bluetooth、写真、カメラ、マイクを使用できるほか、大まかな位置や音声用のオプションのバックグラウンド モードも使用できます。 iOS はアクセスを許可する前に質問します。"
+    },
     "browse": {
       "title": "アプリを探す",
       "count": "{sources, plural, other {#個のソース}}から{apps, plural, other {#個のアプリ}}",

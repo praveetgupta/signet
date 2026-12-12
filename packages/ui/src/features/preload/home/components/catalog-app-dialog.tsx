@@ -5,6 +5,7 @@ import { toSignetError } from '@signet/kernel'
 import { SourceAppDialog } from '@ui/features/preload/home/components/source-app-dialog.tsx'
 import {
   catalogDescriptionKeys,
+  catalogDetailKeys,
   SIDESTORE_CATALOG_APPS
 } from '@ui/features/preload/home/constants.ts'
 import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
@@ -37,7 +38,8 @@ export const CatalogAppDialog = ({
   const { date } = useFormat()
   const appId = entry.catalogApp?.id ?? ''
   const releases = useCatalogReleases(appId)
-  const descriptionKey = catalogDescriptionKeys[appId]
+  const descriptionKey =
+    catalogDetailKeys[appId] ?? catalogDescriptionKeys[appId]
   const onOpenChange = (isOpen: boolean) => {
     if (!isOpen) onClose()
   }

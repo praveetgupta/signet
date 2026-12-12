@@ -1500,6 +1500,10 @@
       "fladder": "Redă filme, seriale și muzică de pe propriul server Jellyfin.",
       "utmSe": "Mașini virtuale mai lente care funcționează fără JIT."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent descarcă și gestionează torrente cu integrarea fișierelor și transferurile în fundal. Proiectul iTorrent afirmă că include Firebase Analytics și Crashlytics pentru analiza utilizării și raportarea erorilor.",
+      "twindesk": "Utilizați iPhone-ul sau iPad-ul cu computerele Mac, Windows sau Linux ca un singur birou, cu partajarea ecranului, transfer de fișiere, sincronizare clipboard, notificări, cameră, microfon și control de la distanță prin Wi-Fi, USB sau Bluetooth.\n\nTwinDesk este proiectat să funcționeze local. Proiectul TwinDesk afirmă că nu are cont, serviciu cloud, analiză sau telemetrie. Poate folosi rețele locale, Bluetooth, fotografii, cameră și microfon, plus moduri de fundal opționale pentru locație și sunet brute; iOS întreabă înainte de a acorda acces."
+    },
     "browse": {
       "title": "Răsfoiește aplicații",
       "count": "{apps, plural, one {# aplicație} few {# aplicații} other {# de aplicații}} din {sources, plural, one {# sursă} few {# surse} other {# de surse}}",

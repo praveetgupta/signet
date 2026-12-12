@@ -1500,6 +1500,10 @@
       "fladder": "Prehrávajte filmy, seriály a hudbu z vlastného servera Jellyfin.",
       "utmSe": "Pomalšie virtuálne stroje, ktoré fungujú bez JIT."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent sťahuje a spravuje torrenty pomocou integrácie súborov a prenosov na pozadí. Projekt iTorrent uvádza, že zahŕňa Firebase Analytics a Crashlytics na analýzu používania a hlásenie zlyhaní.",
+      "twindesk": "Používajte svoj iPhone alebo iPad s počítačmi Mac, Windows alebo Linux ako jeden stôl so zdieľaním obrazovky, prenosom súborov, synchronizáciou schránky, upozorneniami, fotoaparátom, mikrofónom a diaľkovým ovládaním cez Wi-Fi, USB alebo Bluetooth.\n\nTwinDesk je navrhnutý tak, aby fungoval lokálne. Projekt TwinDesk uvádza, že nemá žiadny účet, cloudovú službu, analytiku ani telemetriu. Môže využívať lokálnu sieť, Bluetooth, fotografie, kameru a mikrofón, plus voliteľné režimy na pozadí pre približnú polohu a zvuk; iOS sa pýta pred udelením prístupu."
+    },
     "browse": {
       "title": "Prehliadať aplikácie",
       "count": "{apps, plural, one {# aplikácia} few {# aplikácie} other {# aplikácií}} z {sources, plural, one {# zdroja} few {# zdrojov} other {# zdrojov}}",

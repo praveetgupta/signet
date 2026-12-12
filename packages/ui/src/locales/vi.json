@@ -1500,6 +1500,10 @@
       "fladder": "Phát phim, chương trình và nhạc từ máy chủ Jellyfin của riêng bạn.",
       "utmSe": "Máy ảo chậm hơn hoạt động mà không có JIT."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent tải xuống và quản lý torrent bằng cách tích hợp Tệp và chuyển nền. Dự án iTorrent tuyên bố rằng nó bao gồm Firebase Analytics và Crashlytics để phân tích việc sử dụng và báo cáo sự cố.",
+      "twindesk": "Sử dụng iPhone hoặc iPad với máy tính Mac, Windows hoặc Linux làm bàn làm việc với tính năng chia sẻ màn hình, truyền tệp, đồng bộ hóa bảng nhớ tạm, thông báo, máy ảnh, micrô và điều khiển từ xa qua Wi-Fi, USB hoặc Bluetooth.\n\nTwinDesk được thiết kế để hoạt động cục bộ. Dự án TwinDesk tuyên bố rằng nó không có tài khoản, dịch vụ đám mây, phân tích hoặc đo từ xa. Nó có thể sử dụng mạng cục bộ, Bluetooth, ảnh, máy ảnh và micrô, cùng với các chế độ nền tùy chọn cho vị trí và âm thanh thô; iOS hỏi trước khi cấp quyền truy cập."
+    },
     "browse": {
       "title": "Duyệt ứng dụng",
       "count": "{apps, plural, other {# ứng dụng}} từ {sources, plural, other {# nguồn}}",

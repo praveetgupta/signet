@@ -22,6 +22,12 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     feather: 'preload.catalog.feather'
   }
 
+/** Fuller catalog-app details, by catalog id; sensitive permissions and upstream telemetry belong here, not cramped into the card. */
+export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
+  itorrent: 'preload.catalogDetails.itorrent',
+  twindesk: 'preload.catalogDetails.twindesk'
+}
+
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */
 export const pairingCatalogApps: ReadonlySet<string> = new Set([
   'sidestore',

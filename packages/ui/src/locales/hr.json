@@ -1500,6 +1500,10 @@
       "fladder": "Reproducirajte filmove, serije i glazbu s vlastitog Jellyfin servera.",
       "utmSe": "Sporiji virtualni strojevi koji rade bez JIT-a."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent preuzima i upravlja torrentima uz integraciju datoteka i pozadinske prijenose. Projekt iTorrent navodi da uključuje Firebase Analytics i Crashlytics za analizu korištenja i izvješćivanje o rušenju.",
+      "twindesk": "Koristite svoj iPhone ili iPad sa svojim Mac, Windows ili Linux računalima kao jednim stolom, uz dijeljenje zaslona, ​​prijenos datoteka, sinkronizaciju međuspremnika, obavijesti, kameru, mikrofon i daljinsko upravljanje preko Wi-Fi-ja, USB-a ili Bluetootha.\n\nTwinDesk je dizajniran za lokalni rad. Projekt TwinDesk navodi da nema račun, uslugu u oblaku, analitiku ili telemetriju. Može koristiti lokalno umrežavanje, Bluetooth, fotografije, kameru i mikrofon, plus izborne pozadinske načine rada za grubu lokaciju i zvuk; iOS pita prije odobravanja pristupa."
+    },
     "browse": {
       "title": "Pregled aplikacija",
       "count": "{apps, plural, one {# aplikacija} few {# aplikacije} other {# aplikacija}} iz {sources, plural, one {# izvor} few {# izvora} other {# izvora}}",

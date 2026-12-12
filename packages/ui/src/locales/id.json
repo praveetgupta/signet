@@ -1500,6 +1500,10 @@
       "fladder": "Putar film, acara, dan musik dari server Jellyfin Anda sendiri.",
       "utmSe": "Mesin virtual lebih lambat yang bekerja tanpa JIT."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent mengunduh dan mengelola torrent dengan integrasi File dan transfer latar belakang. Proyek iTorrent menyatakan bahwa ia menyertakan Firebase Analytics dan Crashlytics untuk analisis penggunaan dan pelaporan kerusakan.",
+      "twindesk": "Gunakan iPhone atau iPad Anda dengan komputer Mac, Windows, atau Linux sebagai satu meja, dengan berbagi layar, transfer file, sinkronisasi papan klip, notifikasi, kamera, mikrofon, dan kendali jarak jauh melalui Wi-Fi, USB, atau Bluetooth.\n\nTwinDesk dirancang untuk bekerja secara lokal. Proyek TwinDesk menyatakan bahwa ia tidak memiliki akun, layanan cloud, analitik, atau telemetri. Itu dapat menggunakan jaringan lokal, Bluetooth, foto, kamera, dan mikrofon, ditambah mode latar belakang opsional untuk lokasi kasar dan audio; iOS bertanya sebelum memberikan akses."
+    },
     "browse": {
       "title": "Jelajahi aplikasi",
       "count": "{apps, plural, other {# aplikasi}} dari {sources, plural, other {# sumber}}",

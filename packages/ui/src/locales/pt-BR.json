@@ -1500,6 +1500,10 @@
       "fladder": "Reproduza filmes, séries e música do seu próprio servidor Jellyfin.",
       "utmSe": "Máquinas virtuais mais lentas que funcionam sem JIT."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent baixa e gerencia torrents com integração de arquivos e transferências em segundo plano. O projeto iTorrent afirma que inclui Firebase Analytics e Crashlytics para análise de uso e relatórios de falhas.",
+      "twindesk": "Use seu iPhone ou iPad com computadores Mac, Windows ou Linux como uma única mesa, com compartilhamento de tela, transferência de arquivos, sincronização da área de transferência, notificações, câmera, microfone e controle remoto por Wi-Fi, USB ou Bluetooth.\n\nTwinDesk foi projetado para funcionar localmente. O projeto TwinDesk afirma não ter conta, serviço de nuvem, análise ou telemetria. Ele pode usar rede local, Bluetooth, fotos, câmera e microfone, além de modos de fundo opcionais para localização aproximada e áudio; iOS pergunta antes de conceder acesso."
+    },
     "browse": {
       "title": "Explorar apps",
       "count": "{apps, plural, one {# app} other {# apps}} de {sources, plural, one {# fonte} other {# fontes}}",

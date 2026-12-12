@@ -1500,6 +1500,10 @@
       "fladder": "Játsszon le filmeket, sorozatokat és zenét a saját Jellyfin-kiszolgálójáról.",
       "utmSe": "Lassabb virtuális gépek, amelyek JIT nélkül működnek."
     },
+    "catalogDetails": {
+      "itorrent": "Az iTorrent fájlintegrációval és háttérátvitellel tölti le és kezeli a torrenteket. Az iTorrent projekt kijelenti, hogy tartalmazza az Firebase Analytics-et és az Crashlytics-et a használati elemzéshez és a hibajelentésekhez.",
+      "twindesk": "Használja iPhone vagy iPad készülékét Mac, Windows vagy Linux számítógépekkel egy asztalként, képernyőmegosztással, fájlátvitellel, vágólap-szinkronizálással, értesítésekkel, kamerával, mikrofonnal és távirányítóval Wi-Fi-n, USB-n vagy Bluetooth-on keresztül.\n\nAz TwinDesk helyi működésre készült. Az TwinDesk projekt azt állítja, hogy nincs fiókja, felhőszolgáltatása, elemzése vagy telemetriája. Használhatja a helyi hálózatot, Bluetooth-ot, fényképeket, kamerát és mikrofont, valamint opcionális háttérmódokat a durva helymeghatározáshoz és hangzáshoz; A iOS rákérdez a hozzáférés megadása előtt."
+    },
     "browse": {
       "title": "Alkalmazások böngészése",
       "count": "{apps, plural, one {# alkalmazás} other {# alkalmazás}} {sources, plural, one {# forrásból} other {# forrásból}}",

@@ -1500,6 +1500,10 @@
       "fladder": "Kendi Jellyfin sunucunuzdan film, dizi ve müzik oynatın.",
       "utmSe": "JIT olmadan çalışan daha yavaş sanal makineler."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent, Dosya entegrasyonu ve arka planda aktarımlarla torrentleri indirir ve yönetir. iTorrent projesi, kullanım analitiği ve kilitlenme raporlaması için Firebase Analytics ve Crashlytics'i içerdiğini belirtiyor.",
+      "twindesk": "Wi-Fi, USB veya Bluetooth üzerinden ekran paylaşımı, dosya aktarımı, pano senkronizasyonu, bildirimler, kamera, mikrofon ve uzaktan kumanda özellikleriyle iPhone veya iPad'inizi Mac, Windows veya Linux bilgisayarlarınızla tek masa gibi kullanın.\n\nTwinDesk yerel olarak çalışacak şekilde tasarlanmıştır. TwinDesk projesi, hesabının, bulut hizmetinin, analitiğinin veya telemetrisinin olmadığını belirtiyor. Yerel ağ, Bluetooth, fotoğraflar, kamera ve mikrofonun yanı sıra kaba konum ve ses için isteğe bağlı arka plan modlarını kullanabilir; iOS erişim izni vermeden önce sorar."
+    },
     "browse": {
       "title": "Uygulamalara göz at",
       "count": "{sources, plural, one {# kaynaktan} other {# kaynaktan}} {apps, plural, one {# uygulama} other {# uygulama}}",

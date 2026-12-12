@@ -1500,6 +1500,10 @@
       "fladder": "Reprodueix pel·lícules, sèries i música des del teu servidor Jellyfin.",
       "utmSe": "Màquines virtuals més lentes que funcionen sense JIT."
     },
+    "catalogDetails": {
+      "itorrent": "iTorrent descarrega i gestiona torrents amb integració de fitxers i transferències de fons. El projecte iTorrent estableix que inclou Firebase Analytics i Crashlytics per a l'anàlisi d'ús i informes d'error.",
+      "twindesk": "Utilitzeu el vostre iPhone o iPad amb els vostres ordinadors Mac, Windows o Linux com un sol escriptori, amb compartició de pantalla, transferència de fitxers, sincronització del porta-retalls, notificacions, càmera, micròfon i control remot per Wi-Fi, USB o Bluetooth.\n\nTwinDesk està dissenyat per funcionar localment. El projecte TwinDesk afirma que no té cap compte, servei al núvol, anàlisi o telemetria. Pot utilitzar xarxes locals, Bluetooth, fotos, càmera i micròfon, a més de modes de fons opcionals per a la ubicació i l'àudio aproximats; pregunta iOS abans de concedir l'accés."
+    },
     "browse": {
       "title": "Explora apps",
       "count": "{apps, plural, one {# app} other {# apps}} de {sources, plural, one {# font} other {# fonts}}",
