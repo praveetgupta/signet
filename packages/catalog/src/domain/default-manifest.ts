@@ -207,6 +207,24 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'twindesk',
+      name: 'TwinDesk',
+      bundleId: 'com.twindesk.ios',
+      kind: 'app',
+      license: 'GPL-3.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/InukaAsith/TwinDesk/main/ios/TwinDesk/Assets.xcassets/AppIcon.appiconset/icon-1024.png',
+      minimumIos: '16.0',
+      channels: {
+        stable: {
+          github: {
+            repo: 'InukaAsith/TwinDesk',
+            asset: 'TwinDesk.ipa'
+          }
+        }
+      }
+    },
+    {
       id: 'reynard',
       name: 'Reynard',
       bundleId: 'com.minh-ton.Reynard',

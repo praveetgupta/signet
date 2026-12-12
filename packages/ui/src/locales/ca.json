@@ -1495,6 +1495,7 @@
       "aidoku": "Llegeix manga amb una biblioteca personalitzable i baixades fora de línia.",
       "itorrent": "Client de torrents. Utilitza Firebase Analytics.",
       "code": "Edita codi en un IDE semblant al d’escriptori pensat per a iPhone i iPad.",
+      "twindesk": "Utilitza el telèfon i els ordinadors com un sol escriptori.",
       "reynard": "Navega per la web amb Gecko, extensions de Firefox, protecció contra el seguiment i DNS over HTTPS.",
       "fladder": "Reprodueix pel·lícules, sèries i música des del teu servidor Jellyfin.",
       "utmSe": "Màquines virtuals més lentes que funcionen sense JIT."

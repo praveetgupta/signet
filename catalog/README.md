@@ -68,6 +68,7 @@ License summaries are review aids, not legal advice; the upstream license text c
 | [Aidoku](https://github.com/Aidoku/Aidoku) | GPLv3 | Manga reader; users choose and supply sources |
 | [iTorrent](https://github.com/XITRIX/iTorrent) | MIT | Torrent client for content the user is entitled to download; upstream states that the app includes Firebase analytics and crash reporting |
 | [Code](https://github.com/thebaselab/codeapp) | MIT | Code editor |
+| [TwinDesk](https://github.com/InukaAsith/TwinDesk) | GPLv3 | Local-first screen, file, clipboard and control sharing between the user's own devices; uses local networking/Bluetooth and optional rough-location/audio background modes, while upstream states that it has no telemetry or cloud service |
 | [Reynard](https://github.com/minh-ton/reynard-browser) | GPLv3, with Firefox/Gecko components under MPLv2 | Web browser |
 | [Fladder](https://github.com/DonutWare/Fladder) | GPLv3 | Client for a user's own Jellyfin server |
 | [iSH](https://github.com/ish-app/ish) | GPLv3/GPLv2 with an App Store distribution exception | Alpine Linux shell |

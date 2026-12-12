@@ -1495,6 +1495,7 @@
       "aidoku": "Läs manga med ett anpassningsbart bibliotek och nedladdningar offline.",
       "itorrent": "Torrentklient. Använder Firebase Analytics.",
       "code": "Redigera kod i en datorlik IDE byggd för iPhone och iPad.",
+      "twindesk": "Använd telefonen och datorerna som ett enda skrivbord.",
       "reynard": "Surfa på webben med Gecko, Firefox-tillägg, spårningsskydd och DNS över HTTPS.",
       "fladder": "Spela filmer, serier och musik från din egen Jellyfin-server.",
       "utmSe": "Långsammare virtuella maskiner som fungerar utan JIT."

@@ -1495,6 +1495,7 @@
       "aidoku": "Czytaj mangę z konfigurowalną biblioteką i pobieraniem offline.",
       "itorrent": "Klient torrentów. Korzysta z Firebase Analytics.",
       "code": "Edytuj kod w środowisku IDE podobnym do desktopowego, zaprojektowanym dla iPhone’a i iPada.",
+      "twindesk": "Używaj telefonu i komputerów jak jednego biurka.",
       "reynard": "Przeglądaj internet z Gecko, rozszerzeniami Firefoksa, ochroną przed śledzeniem i DNS over HTTPS.",
       "fladder": "Odtwarzaj filmy, seriale i muzykę z własnego serwera Jellyfin.",
       "utmSe": "Wolniejsze maszyny wirtualne, które działają bez JIT."

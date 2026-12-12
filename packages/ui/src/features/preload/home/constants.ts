@@ -12,6 +12,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     aidoku: 'preload.catalog.aidoku',
     itorrent: 'preload.catalog.itorrent',
     code: 'preload.catalog.code',
+    twindesk: 'preload.catalog.twindesk',
     reynard: 'preload.catalog.reynard',
     fladder: 'preload.catalog.fladder',
     ish: 'preload.catalog.ish',

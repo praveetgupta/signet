@@ -39,6 +39,12 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true
   },
   code: { name: 'Code', version: '1.12.4', extensions: 1, isCatalog: true },
+  twindesk: {
+    name: 'TwinDesk',
+    version: '3.3.4',
+    extensions: 2,
+    isCatalog: true
+  },
   reynard: {
     name: 'Reynard',
     version: '0.24.3',
