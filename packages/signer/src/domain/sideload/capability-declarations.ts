@@ -23,6 +23,10 @@ import {
 } from '@signet/kernel'
 
 const PRIVACY_MANIFEST = 'PrivacyInfo.xcprivacy'
+const PRIVACY_MANIFEST_BUNDLE_SUFFIXES = [
+  ...BUNDLE_SUFFIXES.map(([ending]) => ending),
+  '.bundle'
+]
 
 const sortedUnique = (values: readonly string[]): string[] =>
   [...new Set(values.filter((value) => value.length > 0))].sort()
@@ -276,7 +280,7 @@ const explanationsOf = (value: PlistValue | undefined): string[] =>
     )
   ].slice(0, MAX_EXPLANATIONS_PER_PERMISSION)
 
-/** Privacy manifests in nested bundle directories, including resource-only frameworks; paths are display-safe because IPA paths are hostile input too. */
+/** Privacy manifests in nested bundle directories, including resource-only frameworks and Swift Package resource bundles; paths are display-safe because IPA paths are hostile input too. */
 const nestedPrivacyManifests = (
   tree: BundleTree,
   limits: PlistLimits
@@ -287,7 +291,11 @@ const nestedPrivacyManifests = (
   for (const filePath of tree.keys()) {
     if (!filePath.endsWith(suffix)) continue
     const bundlePath = filePath.slice(0, -suffix.length)
-    if (!BUNDLE_SUFFIXES.some(([ending]) => bundlePath.endsWith(ending)))
+    if (
+      !PRIVACY_MANIFEST_BUNDLE_SUFFIXES.some((ending) =>
+        bundlePath.endsWith(ending)
+      )
+    )
       continue
 
     const manifest = privacyManifest(tree, limits, bundlePath)

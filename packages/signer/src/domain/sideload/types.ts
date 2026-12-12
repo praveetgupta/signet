@@ -155,7 +155,7 @@ export type IpaCapabilityDeclarations = {
   readonly openingDocumentsInPlace: boolean
   /** The app bundle's own `PrivacyInfo.xcprivacy`; absent when the IPA has none. */
   readonly privacyManifest?: IpaPrivacyManifestSummary
-  /** Privacy manifests inside nested bundle directories, including frameworks. */
+  /** Privacy manifests inside nested bundle directories, including frameworks and resource bundles. */
   readonly nestedPrivacyManifests: readonly IpaNestedPrivacyManifest[]
 }
 

@@ -445,7 +445,7 @@ describe('inspectIpa', () => {
     ).toBe(false)
   })
 
-  it('reports privacy manifests inside nested frameworks', async () => {
+  it('reports privacy manifests inside nested frameworks and resource bundles', async () => {
     const tree = fixtureAppTree()
     addBundle(tree, 'Frameworks/OpenSSL.framework', [
       ['CFBundleIdentifier', 'org.openssl.framework']
@@ -484,11 +484,53 @@ describe('inspectIpa', () => {
       'Frameworks/ResourceOnly.framework/PrivacyInfo.xcprivacy',
       serializeXmlPlist(createDict([]))
     )
+    setFile(
+      tree,
+      'Firebase_FirebaseCrashlytics.bundle/PrivacyInfo.xcprivacy',
+      serializeXmlPlist(
+        createDict([
+          [
+            'NSPrivacyCollectedDataTypes',
+            [
+              createDict([
+                [
+                  'NSPrivacyCollectedDataType',
+                  'NSPrivacyCollectedDataTypeCrashData'
+                ],
+                ['NSPrivacyCollectedDataTypeLinked', false],
+                ['NSPrivacyCollectedDataTypeTracking', false],
+                [
+                  'NSPrivacyCollectedDataTypePurposes',
+                  ['NSPrivacyCollectedDataTypePurposeAppFunctionality']
+                ]
+              ])
+            ]
+          ]
+        ])
+      )
+    )
 
     const inspection = await inspectIpa(await ipaOf(tree))
 
     expect(inspection.capabilities.privacyManifest).toBeUndefined()
     expect(inspection.capabilities.nestedPrivacyManifests).toEqual([
+      {
+        valid: true,
+        tracking: false,
+        trackingDomains: [],
+        collectedDataTypes: ['NSPrivacyCollectedDataTypeCrashData'],
+        accessedApiTypes: [],
+        collectedData: [
+          {
+            type: 'NSPrivacyCollectedDataTypeCrashData',
+            linked: false,
+            tracking: false,
+            purposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality']
+          }
+        ],
+        accessedApis: [],
+        path: 'Firebase_FirebaseCrashlytics.bundle'
+      },
       {
         valid: true,
         tracking: false,
