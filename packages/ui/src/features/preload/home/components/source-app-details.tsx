@@ -17,7 +17,7 @@ type SourceAppDetailsProps = {
   version: SourceAppVersion | undefined
   isAdded: boolean
   onVersion: (key: Key | null) => void
-  /** Install with SideStore is offered (not for SideStore itself). */
+  /** Install with SideStore is offered (not for SideStore itself or a zipped archive). */
   canShare: boolean
   onShare: () => void
   onAdd: () => void

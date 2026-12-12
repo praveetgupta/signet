@@ -737,8 +737,8 @@
         "body": "Signet herkent niet wie het certificaat heeft uitgegeven. Werk Signet bij en controleer je netwerk."
       },
       "invalid_bundle": {
-        "title": "De appbundel is ongeldig",
-        "body": "De IPA bevat geen geldige app. Kies een andere IPA."
+        "title": "Het app-archief is ongeldig",
+        "body": "Het bestand bevat geen geldige app. Als het een gecomprimeerde Xcode-export is, moet deze precies één .ipa-bestand bevatten. Kies een ander archief."
       },
       "invalid_profile": {
         "title": "Het provisioning-profiel is ongeldig",

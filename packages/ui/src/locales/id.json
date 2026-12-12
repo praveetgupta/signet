@@ -737,8 +737,8 @@
         "body": "Signet tidak mengenali penerbit sertifikat ini. Perbarui Signet dan periksa jaringanmu."
       },
       "invalid_bundle": {
-        "title": "Bundel aplikasi tidak valid",
-        "body": "IPA ini tidak berisi aplikasi yang valid. Pilih IPA lain."
+        "title": "Arsip aplikasi tidak valid",
+        "body": "File tidak berisi satu aplikasi yang valid. Jika ini adalah ekspor Xcode yang di-zip, maka harus berisi tepat satu file .ipa. Pilih arsip lain."
       },
       "invalid_profile": {
         "title": "Provisioning profile tidak valid",

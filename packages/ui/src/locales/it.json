@@ -737,8 +737,8 @@
         "body": "Signet non riconosce chi ha emesso il certificato. Aggiorna Signet e controlla la rete."
       },
       "invalid_bundle": {
-        "title": "Il bundle dell'app non è valido",
-        "body": "L'IPA non contiene un'app valida. Scegli un altro IPA."
+        "title": "L'archivio dell'app non è valido",
+        "body": "Il file non contiene un'app valida. Se si tratta di un'esportazione Xcode compressa, deve contenere esattamente un file .ipa. Scegli un altro archivio."
       },
       "invalid_profile": {
         "title": "Il profilo di provisioning non è valido",

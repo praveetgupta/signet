@@ -737,8 +737,8 @@
         "body": "Signet sertifikayı kimin verdiğini tanımıyor. Signet’u güncelleyin ve ağınızı denetleyin."
       },
       "invalid_bundle": {
-        "title": "Uygulama paketi geçersiz",
-        "body": "IPA geçerli bir uygulama içermiyor. Başka bir IPA seçin."
+        "title": "Uygulama arşivi geçersiz",
+        "body": "Dosya tek bir geçerli uygulama içermiyor. Sıkıştırılmış bir Xcode dışa aktarımıysa tam olarak bir .ipa dosyası içermelidir. Başka bir arşiv seçin."
       },
       "invalid_profile": {
         "title": "Sağlama profili geçersiz",

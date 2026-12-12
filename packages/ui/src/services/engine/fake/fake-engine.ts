@@ -340,6 +340,11 @@ export const createFakeEngine = ({
         .map((channel) => {
           const location = app?.channels[channel]
           const direct = location && 'url' in location ? location : undefined
+          const asset =
+            location && 'github' in location ? location.github.asset : undefined
+          const extension = asset?.toLowerCase().endsWith('.zip')
+            ? 'zip'
+            : 'ipa'
 
           return {
             channel,
@@ -349,7 +354,7 @@ export const createFakeEngine = ({
                 : 'nightly-20261018',
             downloadUrl:
               direct?.url ??
-              `https://example.com/${appId}/${channel}/${appId}.ipa`,
+              `https://example.com/${appId}/${channel}/${appId}.${extension}`,
             sha256: direct?.sha256 ?? fakeReleaseSha256(appId, channel),
             size:
               direct?.size ??

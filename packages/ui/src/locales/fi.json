@@ -737,8 +737,8 @@
         "body": "Signet ei tunnista, kuka varmenteen myönsi. Päivitä Signet ja tarkista verkkosi."
       },
       "invalid_bundle": {
-        "title": "Sovelluspaketti on virheellinen",
-        "body": "IPA ei sisällä kelvollista sovellusta. Valitse toinen IPA."
+        "title": "Sovellusarkisto on virheellinen",
+        "body": "Tiedosto ei sisällä yhtä kelvollista sovellusta. Jos se on pakattu Xcode-vienti, sen on sisällettävä täsmälleen yksi .ipa-tiedosto. Valitse toinen arkisto."
       },
       "invalid_profile": {
         "title": "Provisiointiprofiili on virheellinen",

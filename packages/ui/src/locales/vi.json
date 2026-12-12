@@ -737,8 +737,8 @@
         "body": "Signet không nhận ra ai đã cấp chứng chỉ. Hãy cập nhật Signet và kiểm tra mạng của bạn."
       },
       "invalid_bundle": {
-        "title": "Gói ứng dụng không hợp lệ",
-        "body": "IPA không chứa ứng dụng hợp lệ. Hãy chọn IPA khác."
+        "title": "Kho lưu trữ ứng dụng không hợp lệ",
+        "body": "Tệp không chứa một ứng dụng hợp lệ. Nếu đó là bản xuất Xcode được nén thì nó phải chứa chính xác một tệp .ipa. Chọn một kho lưu trữ khác."
       },
       "invalid_profile": {
         "title": "Hồ sơ cấp phép không hợp lệ",

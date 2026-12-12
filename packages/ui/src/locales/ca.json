@@ -737,8 +737,8 @@
         "body": "Signet no reconeix qui ha emès el certificat. Actualitza Signet i comprova la xarxa."
       },
       "invalid_bundle": {
-        "title": "El paquet de l’app no és vàlid",
-        "body": "L’IPA no conté cap app vàlida. Tria un altre IPA."
+        "title": "L'arxiu de l'aplicació no és vàlid",
+        "body": "El fitxer no conté cap aplicació vàlida. Si es tracta d'una exportació Xcode comprimida, ha de contenir exactament un fitxer .ipa. Trieu un altre arxiu."
       },
       "invalid_profile": {
         "title": "El perfil d’aprovisionament no és vàlid",

@@ -737,8 +737,8 @@
         "body": "Signet nie rozpoznaje wystawcy certyfikatu. Zaktualizuj Signet i sprawdź sieć."
       },
       "invalid_bundle": {
-        "title": "Pakiet aplikacji jest nieprawidłowy",
-        "body": "Plik IPA nie zawiera prawidłowej aplikacji. Wybierz inny plik IPA."
+        "title": "Archiwum aplikacji jest nieprawidłowe",
+        "body": "Plik nie zawiera ani jednej prawidłowej aplikacji. Jeśli jest to spakowany eksport Xcode, musi zawierać dokładnie jeden plik .ipa. Wybierz inne archiwum."
       },
       "invalid_profile": {
         "title": "Profil provisioningu jest nieprawidłowy",

@@ -737,8 +737,8 @@
         "body": "Signet nepoznává, kdo certifikát vydal. Aktualizuj Signet a zkontroluj síť."
       },
       "invalid_bundle": {
-        "title": "Balíček aplikace je neplatný",
-        "body": "IPA neobsahuje platnou aplikaci. Vyber jiné IPA."
+        "title": "Archiv aplikace je neplatný",
+        "body": "Soubor neobsahuje jednu platnou aplikaci. Pokud se jedná o zazipovaný export Xcode, musí obsahovat přesně jeden soubor .ipa. Vyberte jiný archiv."
       },
       "invalid_profile": {
         "title": "Provisioning profil je neplatný",

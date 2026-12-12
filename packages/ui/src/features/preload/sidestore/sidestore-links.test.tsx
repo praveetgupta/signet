@@ -200,6 +200,26 @@ describe('SideStore links', () => {
     ).toBeNull()
   })
 
+  it('does not offer a zipped archive to SideStore, which expects an IPA', async () => {
+    const user = userEvent.setup()
+
+    await renderApp('/preload')
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.browse.details', { name: 'Bitwarden Authenticator' })
+      })
+    )
+
+    const details = await screen.findByRole('dialog')
+
+    await within(details).findByRole('button', {
+      name: t('preload.detail.add')
+    })
+    expect(
+      within(details).queryByRole('button', { name: t('sidestore.install') })
+    ).toBeNull()
+  })
+
   it('shows fuller privacy details for a curated app instead of only its card copy', async () => {
     const user = userEvent.setup()
 

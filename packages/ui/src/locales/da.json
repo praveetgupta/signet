@@ -737,8 +737,8 @@
         "body": "Signet genkender ikke, hvem der har udstedt certifikatet. Opdater Signet, og tjek dit netværk."
       },
       "invalid_bundle": {
-        "title": "Appbundlen er ugyldig",
-        "body": "IPA'en indeholder ikke en gyldig app. Vælg en anden IPA."
+        "title": "App-arkivet er ugyldigt",
+        "body": "Filen indeholder ikke én gyldig app. Hvis det er en zippet Xcode-eksport, skal den indeholde nøjagtig én .ipa-fil. Vælg et andet arkiv."
       },
       "invalid_profile": {
         "title": "Provisioneringsprofilen er ugyldig",

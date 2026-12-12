@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { AppIcon } from '@ui/components/app-icon.tsx'
 import { SourceAppDetails } from '@ui/features/preload/home/components/source-app-details.tsx'
 import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
+import { isZippedDownload } from '@ui/features/preload/home/utils/is-zipped-download.ts'
 import { InstallWithSideStore } from '@ui/features/preload/sidestore/components/install-with-sidestore.tsx'
 import { useAppIcon } from '@ui/hooks/queries/use-app-icon.ts'
 import type { SourceAppVersion } from '@ui/services/engine/types.ts'
@@ -15,7 +16,7 @@ type SourceAppDialogProps = {
   isAdded: boolean
   onAdd: (entry: BrowseEntry, version: SourceAppVersion) => void
   onClose: () => void
-  /** Install with SideStore is offered; not for SideStore itself. */
+  /** Install with SideStore is offered; not for SideStore itself or a zipped archive. */
   canInstallWithSideStore?: boolean
 }
 
@@ -81,7 +82,10 @@ export const SourceAppDialog = ({
               version={version}
               isAdded={isAdded}
               onVersion={onVersion}
-              canShare={canInstallWithSideStore}
+              canShare={
+                canInstallWithSideStore &&
+                !(version && isZippedDownload(version.downloadUrl))
+              }
               onShare={onShare}
               onAdd={onAddPress}
               onClose={onClose}

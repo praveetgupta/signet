@@ -737,8 +737,8 @@
         "body": "Signet tidak mengenali siapa yang mengeluarkan sijil. Kemas kini Signet dan semak rangkaian anda."
       },
       "invalid_bundle": {
-        "title": "Bundle apl tidak sah",
-        "body": "IPA tidak mengandungi apl yang sah. Pilih IPA lain."
+        "title": "Arkib apl tidak sah",
+        "body": "Fail tidak mengandungi satu apl yang sah. Jika ia adalah eksport Xcode yang dizip, ia mesti mengandungi satu fail .ipa. Pilih arkib lain."
       },
       "invalid_profile": {
         "title": "Profil peruntukan tidak sah",

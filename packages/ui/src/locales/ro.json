@@ -737,8 +737,8 @@
         "body": "Signet nu recunoaște emitentul certificatului. Actualizează Signet și verifică rețeaua."
       },
       "invalid_bundle": {
-        "title": "Pachetul aplicației nu este valid",
-        "body": "IPA-ul nu conține o aplicație validă. Alege alt IPA."
+        "title": "Arhiva aplicației este nevalidă",
+        "body": "Fișierul nu conține o aplicație validă. Dacă este un export Xcode arhivat, acesta trebuie să conțină exact un fișier .ipa. Alege o altă arhivă."
       },
       "invalid_profile": {
         "title": "Profilul de provizionare nu este valid",

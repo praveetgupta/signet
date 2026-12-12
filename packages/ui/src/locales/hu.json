@@ -737,8 +737,8 @@
         "body": "Az Signet nem ismeri fel, ki állította ki a tanúsítványt. Frissítsd az Signet-ot, és ellenőrizd a hálózatot."
       },
       "invalid_bundle": {
-        "title": "Az alkalmazáscsomag érvénytelen",
-        "body": "Az IPA nem tartalmaz érvényes alkalmazást. Válassz másik IPA-t."
+        "title": "Az alkalmazásarchívum érvénytelen",
+        "body": "A fájl nem tartalmaz egy érvényes alkalmazást. Ha ez egy tömörített Xcode export, akkor pontosan egy .ipa fájlt kell tartalmaznia. Válasszon másik archívumot."
       },
       "invalid_profile": {
         "title": "A kiépítési profil érvénytelen",

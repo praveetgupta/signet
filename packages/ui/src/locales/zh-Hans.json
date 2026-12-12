@@ -737,8 +737,8 @@
         "body": "Signet 无法识别此证书的签发者。请更新 Signet 并检查网络。"
       },
       "invalid_bundle": {
-        "title": "App 软件包无效",
-        "body": "此 IPA 不含有效的 App。请选择其他 IPA。"
+        "title": "应用程序存档无效",
+        "body": "该文件不包含有效的应用程序。如果它是压缩的 Xcode 导出，则它必须恰好包含一个 .ipa 文件。选择另一个存档。"
       },
       "invalid_profile": {
         "title": "描述文件无效",

@@ -737,8 +737,8 @@
         "body": "Signet erkennt nicht, wer das Zertifikat ausgestellt hat. Aktualisiere Signet und prüfe dein Netzwerk."
       },
       "invalid_bundle": {
-        "title": "Das App-Bundle ist ungültig",
-        "body": "Die IPA enthält keine gültige App. Wähle eine andere IPA."
+        "title": "Das App-Archiv ist ungültig",
+        "body": "Die Datei enthält keine gültige App. Wenn es sich um einen gezippten Xcode-Export handelt, muss er genau eine .ipa-Datei enthalten. Wählen Sie ein anderes Archiv."
       },
       "invalid_profile": {
         "title": "Das Bereitstellungsprofil ist ungültig",

@@ -737,8 +737,8 @@
         "body": "Signet ne prepoznaje tko je izdao certifikat. Ažuriraj Signet i provjeri mrežu."
       },
       "invalid_bundle": {
-        "title": "Paket aplikacije nije valjan",
-        "body": "IPA ne sadrži valjanu aplikaciju. Odaberi drugi IPA."
+        "title": "Arhiva aplikacije nije važeća",
+        "body": "Datoteka ne sadrži niti jednu valjanu aplikaciju. Ako se radi o komprimiranom Xcode izvozu, mora sadržavati točno jednu .ipa datoteku. Odaberite drugu arhivu."
       },
       "invalid_profile": {
         "title": "Provisioning profil nije valjan",
