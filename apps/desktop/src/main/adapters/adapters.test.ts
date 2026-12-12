@@ -506,13 +506,15 @@ describe('file download store', () => {
     )
     const dir = await mkdtemp(join(tmpdir(), 'signet-dl-partial-'))
     const key = 'sidestore/stable/0.7.0/abc/SideStore.ipa'
-    let sentFirstChunk = false
+    let pulls = 0
     const interrupted = new ReadableStream<Uint8Array>({
       pull: (controller) => {
-        if (sentFirstChunk) return
-        sentFirstChunk = true
-        controller.enqueue(utf8Encode('he'))
-        setTimeout(() => controller.error(new Error('connection dropped')), 10)
+        pulls += 1
+        if (pulls === 1) {
+          controller.enqueue(utf8Encode('he'))
+          return
+        }
+        controller.error(new Error('connection dropped'))
       }
     })
 

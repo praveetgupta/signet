@@ -6,6 +6,7 @@ import { createReadStream, createWriteStream } from 'node:fs'
 import {
   lstat,
   mkdir,
+  open,
   readdir,
   rename,
   rm,
@@ -247,10 +248,19 @@ export const createFileDownloadStore = (
           `partial download has ${actual} bytes, not the expected ${offset}`
         )
     }
-    await pipeline(
-      Readable.fromWeb(stream as Parameters<typeof Readable.fromWeb>[0]),
-      createWriteStream(path, { flags: offset === 0 ? 'w' : 'a' })
-    )
+    // Write every received chunk before reading the next. `pipeline` destroys the file stream when the network
+    // stream fails, which can discard the very buffered bytes a resumable partial download exists to keep.
+    const file = await open(path, offset === 0 ? 'w' : 'a')
+    try {
+      const reader = stream.getReader()
+      for (;;) {
+        const { done, value } = await reader.read()
+        if (done) break
+        await file.write(value)
+      }
+    } finally {
+      await file.close()
+    }
   }
 
   return {
