@@ -96,16 +96,38 @@ const checkPinnedChecksum = (
     throw new Error(`remote catalog changes the pinned file of ${app.id}`)
 }
 
+/** The GitHub repository a raw file or release-asset icon belongs to; any other shape is not repository artwork. */
+const githubIconRepo = (icon: URL): string | undefined => {
+  const host = icon.hostname.toLowerCase()
+  const parts = icon.pathname.split('/').filter(Boolean)
+  const [owner, repo] = parts
+  if (!owner || !repo) return undefined
+
+  if (host === 'raw.githubusercontent.com')
+    return `${owner}/${repo}`.toLowerCase()
+  if (host !== 'github.com') return undefined
+
+  const taggedAsset =
+    parts.length === 6 && parts[2] === 'releases' && parts[3] === 'download'
+  const latestAsset =
+    parts.length === 6 &&
+    parts[2] === 'releases' &&
+    parts[3] === 'latest' &&
+    parts[4] === 'download'
+
+  return taggedAsset || latestAsset
+    ? `${owner}/${repo}`.toLowerCase()
+    : undefined
+}
+
 const checkIcon = (app: CatalogApp, trusted: TrustedApp): void => {
   if (!app.iconUrl) return
   // Icons are cosmetic, but a remotely chosen tracking host would still be a privacy primitive. Built-in
-  // catalog artwork must stay inside the upstream GitHub repositories already trusted for that app's releases.
+  // catalog artwork must stay inside the upstream GitHub repositories already trusted for that app's releases;
+  // release assets are inside that same boundary because release downloads already depend on them.
   const iconUrl = normaliseIconUrl(app.iconUrl)
   const icon = iconUrl ? new URL(iconUrl) : undefined
-  const iconRepo =
-    icon?.hostname.toLowerCase() === 'raw.githubusercontent.com'
-      ? icon.pathname.split('/').slice(1, 3).join('/').toLowerCase()
-      : undefined
+  const iconRepo = icon ? githubIconRepo(icon) : undefined
   if (!iconRepo || !trusted.githubRepos.has(iconRepo))
     throw new Error(`remote catalog uses an untrusted icon host for ${app.id}`)
 }

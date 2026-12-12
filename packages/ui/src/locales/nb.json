@@ -1496,13 +1496,15 @@
       "itorrent": "Torrentklient. Bruker Firebase Analytics.",
       "code": "Rediger kode i en desktoplignende IDE laget for iPhone og iPad.",
       "twindesk": "Bruk telefonen og datamaskinene dine som én arbeidsflate.",
+      "openscreensharing": "Eksternt skrivebordsklient for Mac Screen Sharing, VNC eller RDP.",
       "reynard": "Surf på nettet med Gecko, Firefox-utvidelser, sporingsbeskyttelse og DNS over HTTPS.",
       "fladder": "Spill filmer, serier og musikk fra din egen Jellyfin-server.",
       "utmSe": "Tregere virtuelle maskiner som fungerer uten JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent laster ned og administrerer torrenter med filintegrasjon og bakgrunnsoverføringer. iTorrent-prosjektet sier at det inkluderer Firebase Analytics og Crashlytics for bruksanalyse og krasjrapportering.",
-      "twindesk": "Bruk iPhone eller iPad med Mac-, Windows- eller Linux-datamaskiner som ett skrivebord, med skjermdeling, filoverføring, utklippstavlesynkronisering, varsler, kamera, mikrofon og fjernkontroll over Wi-Fi, USB eller Bluetooth.\n\nTwinDesk er designet for å fungere lokalt. TwinDesk-prosjektet sier at det ikke har noen konto, skytjeneste, analyse eller telemetri. Den kan bruke lokalt nettverk, Bluetooth, bilder, kamera og mikrofon, pluss valgfrie bakgrunnsmoduser for grov plassering og lyd; iOS spør før du gir tilgang."
+      "twindesk": "Bruk iPhone eller iPad med Mac-, Windows- eller Linux-datamaskiner som ett skrivebord, med skjermdeling, filoverføring, utklippstavlesynkronisering, varsler, kamera, mikrofon og fjernkontroll over Wi-Fi, USB eller Bluetooth.\n\nTwinDesk er designet for å fungere lokalt. TwinDesk-prosjektet sier at det ikke har noen konto, skytjeneste, analyse eller telemetri. Den kan bruke lokalt nettverk, Bluetooth, bilder, kamera og mikrofon, pluss valgfrie bakgrunnsmoduser for grov plassering og lyd; iOS spør før du gir tilgang.",
+      "openscreensharing": "Open Screen Sharing kobles til datamaskiner gjennom macOS Screen Sharing, VNC og RDP. Den kan bruke det lokale nettverket til å finne og koble til datamaskiner, og den kan bruke mikrofonen og bakgrunnslyden for stemme mens den er tilkoblet.\n\nProsjektets Apple-personvernmanifest sier at appen ikke sporer brukeren og samler ikke inn data."
     },
     "browse": {
       "title": "Bla gjennom apper",

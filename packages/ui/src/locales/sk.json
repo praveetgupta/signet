@@ -1496,13 +1496,15 @@
       "itorrent": "Torrent klient. Používa Firebase Analytics.",
       "code": "Upravujte kód v desktopovo ladenom IDE vytvorenom pre iPhone a iPad.",
       "twindesk": "Používajte telefón a počítače ako jednu pracovnú plochu.",
+      "openscreensharing": "Klient vzdialenej plochy pre zdieľanie obrazovky Mac, VNC alebo RDP.",
       "reynard": "Prechádzajte web s Geckom, rozšíreniami Firefoxu, ochranou pred sledovaním a DNS over HTTPS.",
       "fladder": "Prehrávajte filmy, seriály a hudbu z vlastného servera Jellyfin.",
       "utmSe": "Pomalšie virtuálne stroje, ktoré fungujú bez JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent sťahuje a spravuje torrenty pomocou integrácie súborov a prenosov na pozadí. Projekt iTorrent uvádza, že zahŕňa Firebase Analytics a Crashlytics na analýzu používania a hlásenie zlyhaní.",
-      "twindesk": "Používajte svoj iPhone alebo iPad s počítačmi Mac, Windows alebo Linux ako jeden stôl so zdieľaním obrazovky, prenosom súborov, synchronizáciou schránky, upozorneniami, fotoaparátom, mikrofónom a diaľkovým ovládaním cez Wi-Fi, USB alebo Bluetooth.\n\nTwinDesk je navrhnutý tak, aby fungoval lokálne. Projekt TwinDesk uvádza, že nemá žiadny účet, cloudovú službu, analytiku ani telemetriu. Môže využívať lokálnu sieť, Bluetooth, fotografie, kameru a mikrofón, plus voliteľné režimy na pozadí pre približnú polohu a zvuk; iOS sa pýta pred udelením prístupu."
+      "twindesk": "Používajte svoj iPhone alebo iPad s počítačmi Mac, Windows alebo Linux ako jeden stôl so zdieľaním obrazovky, prenosom súborov, synchronizáciou schránky, upozorneniami, fotoaparátom, mikrofónom a diaľkovým ovládaním cez Wi-Fi, USB alebo Bluetooth.\n\nTwinDesk je navrhnutý tak, aby fungoval lokálne. Projekt TwinDesk uvádza, že nemá žiadny účet, cloudovú službu, analytiku ani telemetriu. Môže využívať lokálnu sieť, Bluetooth, fotografie, kameru a mikrofón, plus voliteľné režimy na pozadí pre približnú polohu a zvuk; iOS sa pýta pred udelením prístupu.",
+      "openscreensharing": "Open Screen Sharing sa pripája k počítačom prostredníctvom zdieľania obrazovky macOS, VNC a RDP. Môže použiť lokálnu sieť na nájdenie a pripojenie k počítačom a počas pripojenia môže použiť mikrofón a zvuk na pozadí pre hlas.\n\nManifest ochrany osobných údajov Apple projektu uvádza, že aplikácia nesleduje používateľa a nezhromažďuje údaje."
     },
     "browse": {
       "title": "Prehliadať aplikácie",

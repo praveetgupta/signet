@@ -1496,13 +1496,15 @@
       "itorrent": "Torrent 用戶端。使用 Firebase Analytics。",
       "code": "在專為 iPhone 和 iPad 打造的桌面風格 IDE 中編輯程式碼。",
       "twindesk": "將手機和電腦當作同一個工作台使用。",
+      "openscreensharing": "用於 Mac 螢幕共用、VNC 或 RDP 的遠端桌面用戶端。",
       "reynard": "以 Gecko、Firefox 擴充功能、追蹤防護和 DNS over HTTPS 瀏覽網頁。",
       "fladder": "從您自己的 Jellyfin 伺服器播放電影、節目和音樂。",
       "utmSe": "無需 JIT 即可運作的較慢虛擬機器。"
     },
     "catalogDetails": {
       "itorrent": "iTorrent 透過檔案整合和背景傳輸來下載和管理種子。 iTorrent 計畫聲稱它包括用於使用分析和崩潰報告的 Firebase Analytics 和 Crashlytics。",
-      "twindesk": "將 iPhone 或 iPad 與 Mac、Windows 或 Linux 電腦用作辦公桌，提供螢幕共享、文件傳輸、剪貼簿同步、通知、相機、麥克風以及透過 Wi-Fi、USB 或藍牙進行遠端控制。\n\nTwinDesk 設計為本地工作。 TwinDesk 計畫聲稱它沒有帳戶、雲端服務、分析或遙測。它可以使用本地網路、藍牙、照片、相機和麥克風，以及用於粗略定位和音訊的可選背景模式； iOS 在授予存取權限之前會詢問。"
+      "twindesk": "將 iPhone 或 iPad 與 Mac、Windows 或 Linux 電腦用作辦公桌，提供螢幕共享、文件傳輸、剪貼簿同步、通知、相機、麥克風以及透過 Wi-Fi、USB 或藍牙進行遠端控制。\n\nTwinDesk 設計為本地工作。 TwinDesk 計畫聲稱它沒有帳戶、雲端服務、分析或遙測。它可以使用本地網路、藍牙、照片、相機和麥克風，以及用於粗略定位和音訊的可選背景模式； iOS 在授予存取權限之前會詢問。",
+      "openscreensharing": "Open Screen Sharing透過macOS螢幕共享、VNC和RDP連接到電腦。它可以使用本地網路查找並連接到計算機，並且可以在連接時使用麥克風和背景音訊進行語音。\n\n該專案的蘋果隱私清單指出，該應用程式不會追蹤用戶，也不會收集資料。"
     },
     "browse": {
       "title": "瀏覽應用程式",

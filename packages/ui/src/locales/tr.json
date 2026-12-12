@@ -1496,13 +1496,15 @@
       "itorrent": "Torrent istemcisi. Firebase Analytics kullanır.",
       "code": "iPhone ve iPad için geliştirilmiş masaüstü benzeri bir IDE’de kod düzenleyin.",
       "twindesk": "Telefonunuzu ve bilgisayarlarınızı tek bir masa gibi kullanın.",
+      "openscreensharing": "Mac Ekran Paylaşımı, VNC veya RDP için uzak masaüstü istemcisi.",
       "reynard": "Gecko, Firefox uzantıları, izleme koruması ve DNS over HTTPS ile webde gezinin.",
       "fladder": "Kendi Jellyfin sunucunuzdan film, dizi ve müzik oynatın.",
       "utmSe": "JIT olmadan çalışan daha yavaş sanal makineler."
     },
     "catalogDetails": {
       "itorrent": "iTorrent, Dosya entegrasyonu ve arka planda aktarımlarla torrentleri indirir ve yönetir. iTorrent projesi, kullanım analitiği ve kilitlenme raporlaması için Firebase Analytics ve Crashlytics'i içerdiğini belirtiyor.",
-      "twindesk": "Wi-Fi, USB veya Bluetooth üzerinden ekran paylaşımı, dosya aktarımı, pano senkronizasyonu, bildirimler, kamera, mikrofon ve uzaktan kumanda özellikleriyle iPhone veya iPad'inizi Mac, Windows veya Linux bilgisayarlarınızla tek masa gibi kullanın.\n\nTwinDesk yerel olarak çalışacak şekilde tasarlanmıştır. TwinDesk projesi, hesabının, bulut hizmetinin, analitiğinin veya telemetrisinin olmadığını belirtiyor. Yerel ağ, Bluetooth, fotoğraflar, kamera ve mikrofonun yanı sıra kaba konum ve ses için isteğe bağlı arka plan modlarını kullanabilir; iOS erişim izni vermeden önce sorar."
+      "twindesk": "Wi-Fi, USB veya Bluetooth üzerinden ekran paylaşımı, dosya aktarımı, pano senkronizasyonu, bildirimler, kamera, mikrofon ve uzaktan kumanda özellikleriyle iPhone veya iPad'inizi Mac, Windows veya Linux bilgisayarlarınızla tek masa gibi kullanın.\n\nTwinDesk yerel olarak çalışacak şekilde tasarlanmıştır. TwinDesk projesi, hesabının, bulut hizmetinin, analitiğinin veya telemetrisinin olmadığını belirtiyor. Yerel ağ, Bluetooth, fotoğraflar, kamera ve mikrofonun yanı sıra kaba konum ve ses için isteğe bağlı arka plan modlarını kullanabilir; iOS erişim izni vermeden önce sorar.",
+      "openscreensharing": "Open Screen Sharing bilgisayarlara macOS Ekran Paylaşımı, VNC ve RDP aracılığıyla bağlanır. Bilgisayarları bulmak ve bağlanmak için yerel ağı kullanabilir ve bağlıyken ses için mikrofonu ve arka plan sesini kullanabilir.\n\nProjenin Apple gizlilik bildiriminde uygulamanın kullanıcıyı takip etmediği ve veri toplamadığı belirtiliyor."
     },
     "browse": {
       "title": "Uygulamalara göz at",

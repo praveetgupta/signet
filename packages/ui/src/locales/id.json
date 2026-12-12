@@ -1496,13 +1496,15 @@
       "itorrent": "Klien torrent. Menggunakan Firebase Analytics.",
       "code": "Edit kode dalam IDE mirip desktop yang dibuat untuk iPhone dan iPad.",
       "twindesk": "Gunakan ponsel dan komputer Anda sebagai satu meja kerja.",
+      "openscreensharing": "Klien desktop jarak jauh untuk Berbagi Layar Mac, VNC atau RDP.",
       "reynard": "Jelajahi web dengan Gecko, ekstensi Firefox, perlindungan pelacakan, dan DNS over HTTPS.",
       "fladder": "Putar film, acara, dan musik dari server Jellyfin Anda sendiri.",
       "utmSe": "Mesin virtual lebih lambat yang bekerja tanpa JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent mengunduh dan mengelola torrent dengan integrasi File dan transfer latar belakang. Proyek iTorrent menyatakan bahwa ia menyertakan Firebase Analytics dan Crashlytics untuk analisis penggunaan dan pelaporan kerusakan.",
-      "twindesk": "Gunakan iPhone atau iPad Anda dengan komputer Mac, Windows, atau Linux sebagai satu meja, dengan berbagi layar, transfer file, sinkronisasi papan klip, notifikasi, kamera, mikrofon, dan kendali jarak jauh melalui Wi-Fi, USB, atau Bluetooth.\n\nTwinDesk dirancang untuk bekerja secara lokal. Proyek TwinDesk menyatakan bahwa ia tidak memiliki akun, layanan cloud, analitik, atau telemetri. Itu dapat menggunakan jaringan lokal, Bluetooth, foto, kamera, dan mikrofon, ditambah mode latar belakang opsional untuk lokasi kasar dan audio; iOS bertanya sebelum memberikan akses."
+      "twindesk": "Gunakan iPhone atau iPad Anda dengan komputer Mac, Windows, atau Linux sebagai satu meja, dengan berbagi layar, transfer file, sinkronisasi papan klip, notifikasi, kamera, mikrofon, dan kendali jarak jauh melalui Wi-Fi, USB, atau Bluetooth.\n\nTwinDesk dirancang untuk bekerja secara lokal. Proyek TwinDesk menyatakan bahwa ia tidak memiliki akun, layanan cloud, analitik, atau telemetri. Itu dapat menggunakan jaringan lokal, Bluetooth, foto, kamera, dan mikrofon, ditambah mode latar belakang opsional untuk lokasi kasar dan audio; iOS bertanya sebelum memberikan akses.",
+      "openscreensharing": "Open Screen Sharing terhubung ke komputer melalui macOS Screen Sharing, VNC, dan RDP. Itu dapat menggunakan jaringan lokal untuk menemukan dan terhubung ke komputer, dan dapat menggunakan mikrofon dan audio latar belakang untuk suara saat terhubung.\n\nManifes privasi proyek Apple menyatakan bahwa aplikasi tidak melacak pengguna dan tidak mengumpulkan data."
     },
     "browse": {
       "title": "Jelajahi aplikasi",

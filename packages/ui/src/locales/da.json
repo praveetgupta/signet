@@ -1496,13 +1496,15 @@
       "itorrent": "Torrentklient. Bruger Firebase Analytics.",
       "code": "Rediger kode i en desktoplignende IDE bygget til iPhone og iPad.",
       "twindesk": "Brug din telefon og dine computere som ét skrivebord.",
+      "openscreensharing": "Remote desktop-klient til Mac Screen Sharing, VNC eller RDP.",
       "reynard": "Surf på nettet med Gecko, Firefox-udvidelser, beskyttelse mod sporing og DNS over HTTPS.",
       "fladder": "Afspil film, serier og musik fra din egen Jellyfin-server.",
       "utmSe": "Langsommere virtuelle maskiner, der fungerer uden JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent downloader og administrerer torrents med filintegration og baggrundsoverførsler. iTorrent-projektet angiver, at det inkluderer Firebase Analytics og Crashlytics til brugsanalyse og nedbrudsrapportering.",
-      "twindesk": "Brug din iPhone eller iPad med dine Mac-, Windows- eller Linux-computere som ét skrivebord med skærmdeling, filoverførsel, klippebordssynkronisering, meddelelser, kamera, mikrofon og fjernbetjening over Wi-Fi, USB eller Bluetooth.\n\nTwinDesk er designet til at fungere lokalt. TwinDesk-projektet angiver, at det ikke har nogen konto, cloud-tjeneste, analyse eller telemetri. Den kan bruge lokalt netværk, Bluetooth, fotos, kamera og mikrofon, plus valgfri baggrundstilstande til ujævn placering og lyd; iOS spørger, før der gives adgang."
+      "twindesk": "Brug din iPhone eller iPad med dine Mac-, Windows- eller Linux-computere som ét skrivebord med skærmdeling, filoverførsel, klippebordssynkronisering, meddelelser, kamera, mikrofon og fjernbetjening over Wi-Fi, USB eller Bluetooth.\n\nTwinDesk er designet til at fungere lokalt. TwinDesk-projektet angiver, at det ikke har nogen konto, cloud-tjeneste, analyse eller telemetri. Den kan bruge lokalt netværk, Bluetooth, fotos, kamera og mikrofon, plus valgfri baggrundstilstande til ujævn placering og lyd; iOS spørger, før der gives adgang.",
+      "openscreensharing": "Open Screen Sharing opretter forbindelse til computere via macOS Screen Sharing, VNC og RDP. Den kan bruge det lokale netværk til at finde og oprette forbindelse til computere, og den kan bruge mikrofonen og baggrundslyden til stemme, mens den er tilsluttet.\n\nI projektets Apple-privatlivsmanifest står der, at appen ikke sporer brugeren og indsamler ikke data."
     },
     "browse": {
       "title": "Gennemse apps",

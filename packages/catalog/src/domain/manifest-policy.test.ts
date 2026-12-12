@@ -30,6 +30,21 @@ describe('validateRemoteManifest', () => {
       'https://raw.githubusercontent.com/SideStore/SideStore/main/moved/icon.png'
     expect(validateRemoteManifest(remote)).toBeDefined()
 
+    app.iconUrl =
+      'https://github.com/SideStore/SideStore/releases/download/v0.7.0/icon.png'
+    expect(validateRemoteManifest(remote)).toBeDefined()
+
+    app.iconUrl =
+      'https://github.com/SideStore/SideStore/releases/latest/download/icon.png'
+    expect(validateRemoteManifest(remote)).toBeDefined()
+
+    app.iconUrl = 'https://github.com/SideStore/SideStore/raw/main/icon.png'
+    expect(() => validateRemoteManifest(remote)).toThrow('untrusted icon host')
+
+    app.iconUrl =
+      'https://github.com/SideStore/Other/releases/download/v0.7.0/icon.png'
+    expect(() => validateRemoteManifest(remote)).toThrow('untrusted icon host')
+
     app.iconUrl = 'https://tracking.example.com/icon.png'
     expect(() => validateRemoteManifest(remote)).toThrow('untrusted icon host')
   })

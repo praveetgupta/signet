@@ -237,6 +237,25 @@ describe('SideStore links', () => {
     expect(
       within(torrent).queryByText(t('preload.catalog.itorrent'))
     ).toBeNull()
+
+    await user.click(
+      within(torrent).getByRole('button', { name: t('preload.detail.close') })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'Open Screen Sharing' })
+      })
+    )
+
+    const screenSharing = await screen.findByRole('dialog')
+
+    expect(
+      within(screenSharing).getByText(/privacy manifest states/)
+    ).toBeDefined()
+    expect(
+      within(screenSharing).queryByText(t('preload.catalog.openscreensharing'))
+    ).toBeNull()
   })
 
   it('adds a catalog app on the channel picked in its details', async () => {

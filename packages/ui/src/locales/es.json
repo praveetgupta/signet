@@ -1496,13 +1496,15 @@
       "itorrent": "Cliente de torrents. Usa Firebase Analytics.",
       "code": "Edita código en un IDE de estilo escritorio creado para iPhone y iPad.",
       "twindesk": "Usa tu teléfono y tus ordenadores como un solo escritorio.",
+      "openscreensharing": "Cliente de escritorio remoto para Mac Screen Sharing, VNC o RDP.",
       "reynard": "Navega por la web con Gecko, extensiones de Firefox, protección contra rastreo y DNS over HTTPS.",
       "fladder": "Reproduce películas, series y música desde tu propio servidor Jellyfin.",
       "utmSe": "Máquinas virtuales más lentas que funcionan sin JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent descarga y administra torrents con integración de archivos y transferencias en segundo plano. El proyecto iTorrent afirma que incluye Firebase Analytics y Crashlytics para análisis de uso e informes de fallos.",
-      "twindesk": "Utilice su iPhone o iPad con sus computadoras Mac, Windows o Linux como un solo escritorio, con pantalla compartida, transferencia de archivos, sincronización del portapapeles, notificaciones, cámara, micrófono y control remoto a través de Wi-Fi, USB o Bluetooth.\n\nTwinDesk está diseñado para funcionar localmente. El proyecto TwinDesk afirma que no tiene cuenta, servicio en la nube, análisis ni telemetría. Puede usar redes locales, Bluetooth, fotos, cámara y micrófono, además de modos de fondo opcionales para ubicación aproximada y audio; iOS pregunta antes de conceder el acceso."
+      "twindesk": "Utilice su iPhone o iPad con sus computadoras Mac, Windows o Linux como un solo escritorio, con pantalla compartida, transferencia de archivos, sincronización del portapapeles, notificaciones, cámara, micrófono y control remoto a través de Wi-Fi, USB o Bluetooth.\n\nTwinDesk está diseñado para funcionar localmente. El proyecto TwinDesk afirma que no tiene cuenta, servicio en la nube, análisis ni telemetría. Puede usar redes locales, Bluetooth, fotos, cámara y micrófono, además de modos de fondo opcionales para ubicación aproximada y audio; iOS pregunta antes de conceder el acceso.",
+      "openscreensharing": "Open Screen Sharing se conecta a computadoras a través de macOS Screen Sharing, VNC y RDP. Puede usar la red local para buscar computadoras y conectarse a ellas, y puede usar el micrófono y el audio de fondo para la voz mientras está conectado.\n\nEl manifiesto de privacidad de Apple del proyecto establece que la aplicación no rastrea al usuario ni recopila datos."
     },
     "browse": {
       "title": "Explorar apps",

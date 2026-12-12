@@ -13,6 +13,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     itorrent: 'preload.catalog.itorrent',
     code: 'preload.catalog.code',
     twindesk: 'preload.catalog.twindesk',
+    openscreensharing: 'preload.catalog.openscreensharing',
     reynard: 'preload.catalog.reynard',
     fladder: 'preload.catalog.fladder',
     ish: 'preload.catalog.ish',
@@ -25,7 +26,8 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
 /** Fuller catalog-app details, by catalog id; sensitive permissions and upstream telemetry belong here, not cramped into the card. */
 export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   itorrent: 'preload.catalogDetails.itorrent',
-  twindesk: 'preload.catalogDetails.twindesk'
+  twindesk: 'preload.catalogDetails.twindesk',
+  openscreensharing: 'preload.catalogDetails.openscreensharing'
 }
 
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */

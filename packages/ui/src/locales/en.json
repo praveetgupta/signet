@@ -1492,6 +1492,7 @@
       "itorrent": "Torrent client. Uses Firebase Analytics.",
       "code": "Edit code in a desktop-like IDE built for iPhone and iPad.",
       "twindesk": "Use your phone and computers as one desk.",
+      "openscreensharing": "Remote desktop client for Mac Screen Sharing, VNC or RDP.",
       "reynard": "Browse the web with Gecko, Firefox extensions, tracking protection and DNS over HTTPS.",
       "fladder": "Play films, shows and music from your own Jellyfin server.",
       "stikdebug": "Turns on JIT for apps that need it, on the device.",
@@ -1502,7 +1503,8 @@
     },
     "catalogDetails": {
       "itorrent": "iTorrent downloads and manages torrents with Files integration and background transfers. The iTorrent project states that it includes Firebase Analytics and Crashlytics for usage analytics and crash reporting.",
-      "twindesk": "Use your iPhone or iPad with your Mac, Windows, or Linux computers as one desk, with screen sharing, file transfer, clipboard sync, notifications, camera, microphone, and remote control over Wi-Fi, USB, or Bluetooth.\n\nTwinDesk is designed to work locally. The TwinDesk project states that it has no account, cloud service, analytics, or telemetry. It can use local networking, Bluetooth, photos, camera, and microphone, plus optional background modes for rough location and audio; iOS asks before granting access."
+      "twindesk": "Use your iPhone or iPad with your Mac, Windows, or Linux computers as one desk, with screen sharing, file transfer, clipboard sync, notifications, camera, microphone, and remote control over Wi-Fi, USB, or Bluetooth.\n\nTwinDesk is designed to work locally. The TwinDesk project states that it has no account, cloud service, analytics, or telemetry. It can use local networking, Bluetooth, photos, camera, and microphone, plus optional background modes for rough location and audio; iOS asks before granting access.",
+      "openscreensharing": "Open Screen Sharing connects to computers through macOS Screen Sharing, VNC, and RDP. It can use the local network to find and connect to computers, and it can use the microphone and background audio for voice while connected.\n\nThe project's Apple privacy manifest states that the app does not track the user and does not collect data."
     },
     "browse": {
       "title": "Browse apps",

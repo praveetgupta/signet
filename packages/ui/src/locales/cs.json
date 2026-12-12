@@ -1496,13 +1496,15 @@
       "itorrent": "Torrent klient. Používá Firebase Analytics.",
       "code": "Upravujte kód v desktopově laděném IDE vytvořeném pro iPhone a iPad.",
       "twindesk": "Používejte telefon a počítače jako jednu pracovní plochu.",
+      "openscreensharing": "Klient vzdálené plochy pro Mac Screen Sharing, VNC nebo RDP.",
       "reynard": "Procházejte web s Geckem, rozšířeními Firefoxu, ochranou proti sledování a DNS over HTTPS.",
       "fladder": "Přehrávejte filmy, seriály a hudbu z vlastního serveru Jellyfin.",
       "utmSe": "Pomalejší virtuální stroje, které fungují bez JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent stahuje a spravuje torrenty pomocí integrace souborů a přenosů na pozadí. Projekt iTorrent uvádí, že zahrnuje Firebase Analytics a Crashlytics pro analýzu využití a hlášení o selhání.",
-      "twindesk": "Používejte svůj iPhone nebo iPad s počítači Mac, Windows nebo Linux jako jeden stůl se sdílením obrazovky, přenosem souborů, synchronizací schránky, upozorněními, fotoaparátem, mikrofonem a dálkovým ovládáním přes Wi-Fi, USB nebo Bluetooth.\n\nTwinDesk je navržen tak, aby fungoval lokálně. Projekt TwinDesk uvádí, že nemá žádný účet, cloudovou službu, analytiku ani telemetrii. Může používat místní síť, Bluetooth, fotografie, kameru a mikrofon plus volitelné režimy na pozadí pro hrubé umístění a zvuk; iOS se před udělením přístupu zeptá."
+      "twindesk": "Používejte svůj iPhone nebo iPad s počítači Mac, Windows nebo Linux jako jeden stůl se sdílením obrazovky, přenosem souborů, synchronizací schránky, upozorněními, fotoaparátem, mikrofonem a dálkovým ovládáním přes Wi-Fi, USB nebo Bluetooth.\n\nTwinDesk je navržen tak, aby fungoval lokálně. Projekt TwinDesk uvádí, že nemá žádný účet, cloudovou službu, analytiku ani telemetrii. Může používat místní síť, Bluetooth, fotografie, kameru a mikrofon plus volitelné režimy na pozadí pro hrubé umístění a zvuk; iOS se před udělením přístupu zeptá.",
+      "openscreensharing": "Open Screen Sharing se připojuje k počítačům prostřednictvím sdílení obrazovky macOS, VNC a RDP. Může použít místní síť k vyhledání a připojení k počítačům a během připojení může používat mikrofon a zvuk na pozadí pro hlas.\n\nManifest ochrany osobních údajů Apple projektu uvádí, že aplikace nesleduje uživatele a neshromažďuje data."
     },
     "browse": {
       "title": "Procházet aplikace",

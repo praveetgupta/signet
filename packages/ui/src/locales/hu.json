@@ -1496,13 +1496,15 @@
       "itorrent": "Torrentkliens. Firebase Analytics-et használ.",
       "code": "Szerkesszen kódot iPhone-ra és iPadre készült, asztali géphez hasonló IDE-ben.",
       "twindesk": "Használd a telefonodat és a számítógépeidet egyetlen íróasztalként.",
+      "openscreensharing": "Távoli asztali kliens Mac képernyőmegosztáshoz, VNC-hez vagy RDP-hez.",
       "reynard": "Böngésszen a weben Gecko-val, Firefox-bővítményekkel, nyomkövetés-védelemmel és DNS over HTTPS-szel.",
       "fladder": "Játsszon le filmeket, sorozatokat és zenét a saját Jellyfin-kiszolgálójáról.",
       "utmSe": "Lassabb virtuális gépek, amelyek JIT nélkül működnek."
     },
     "catalogDetails": {
       "itorrent": "Az iTorrent fájlintegrációval és háttérátvitellel tölti le és kezeli a torrenteket. Az iTorrent projekt kijelenti, hogy tartalmazza az Firebase Analytics-et és az Crashlytics-et a használati elemzéshez és a hibajelentésekhez.",
-      "twindesk": "Használja iPhone vagy iPad készülékét Mac, Windows vagy Linux számítógépekkel egy asztalként, képernyőmegosztással, fájlátvitellel, vágólap-szinkronizálással, értesítésekkel, kamerával, mikrofonnal és távirányítóval Wi-Fi-n, USB-n vagy Bluetooth-on keresztül.\n\nAz TwinDesk helyi működésre készült. Az TwinDesk projekt azt állítja, hogy nincs fiókja, felhőszolgáltatása, elemzése vagy telemetriája. Használhatja a helyi hálózatot, Bluetooth-ot, fényképeket, kamerát és mikrofont, valamint opcionális háttérmódokat a durva helymeghatározáshoz és hangzáshoz; A iOS rákérdez a hozzáférés megadása előtt."
+      "twindesk": "Használja iPhone vagy iPad készülékét Mac, Windows vagy Linux számítógépekkel egy asztalként, képernyőmegosztással, fájlátvitellel, vágólap-szinkronizálással, értesítésekkel, kamerával, mikrofonnal és távirányítóval Wi-Fi-n, USB-n vagy Bluetooth-on keresztül.\n\nAz TwinDesk helyi működésre készült. Az TwinDesk projekt azt állítja, hogy nincs fiókja, felhőszolgáltatása, elemzése vagy telemetriája. Használhatja a helyi hálózatot, Bluetooth-ot, fényképeket, kamerát és mikrofont, valamint opcionális háttérmódokat a durva helymeghatározáshoz és hangzáshoz; A iOS rákérdez a hozzáférés megadása előtt.",
+      "openscreensharing": "A Open Screen Sharing a macOS képernyőmegosztáson, a VNC-n és az RDP-n keresztül csatlakozik a számítógépekhez. Használhatja a helyi hálózatot a számítógépek megkeresésére és az azokhoz való csatlakozásra, valamint a mikrofont és a háttérhangot is használhatja a beszédhez csatlakozás közben.\n\nA projekt Apple adatvédelmi jegyzékében az szerepel, hogy az alkalmazás nem követi nyomon a felhasználót és nem gyűjt adatokat."
     },
     "browse": {
       "title": "Alkalmazások böngészése",

@@ -69,6 +69,7 @@ License summaries are review aids, not legal advice; the upstream license text c
 | [iTorrent](https://github.com/XITRIX/iTorrent) | MIT | Torrent client for content the user is entitled to download; upstream states that the app includes Firebase analytics and crash reporting |
 | [Code](https://github.com/thebaselab/codeapp) | MIT | Code editor |
 | [TwinDesk](https://github.com/InukaAsith/TwinDesk) | GPLv3 | Local-first screen, file, clipboard and control sharing between the user's own devices; uses local networking/Bluetooth and optional rough-location/audio background modes, while upstream states that it has no telemetry or cloud service |
+| [Open Screen Sharing](https://github.com/nekohasekai/open-screen-sharing) | GPLv3 or later, with an upstream naming restriction | Remote desktop client for the user's own computers over macOS Screen Sharing, VNC or RDP; upstream explicitly offers the release IPA/source for sideloading; uses local networking, optional microphone/background audio, and its Apple privacy manifest states no tracking or collected data |
 | [Reynard](https://github.com/minh-ton/reynard-browser) | GPLv3, with Firefox/Gecko components under MPLv2 | Web browser |
 | [Fladder](https://github.com/DonutWare/Fladder) | GPLv3 | Client for a user's own Jellyfin server |
 | [iSH](https://github.com/ish-app/ish) | GPLv3/GPLv2 with an App Store distribution exception | Alpine Linux shell |

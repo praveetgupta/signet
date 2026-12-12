@@ -1496,13 +1496,15 @@
       "itorrent": "Torrent-ohjelma. Käyttää Firebase Analyticsia.",
       "code": "Muokkaa koodia työpöytämäisessä IDE:ssä, joka on tehty iPhonelle ja iPadille.",
       "twindesk": "Käytä puhelinta ja tietokoneitasi yhtenä työpöytänä.",
+      "openscreensharing": "Etätyöpöytäohjelma Mac-näytön jakamiseen, VNC:hen tai RDP:hen.",
       "reynard": "Selaa verkkoa Geckolla, Firefox-laajennuksilla, seurannanestolla ja DNS over HTTPS:llä.",
       "fladder": "Toista elokuvia, sarjoja ja musiikkia omasta Jellyfin-palvelimestasi.",
       "utmSe": "Hitaammat virtuaalikoneet, jotka toimivat ilman JIT:tä."
     },
     "catalogDetails": {
       "itorrent": "iTorrent lataa ja hallitsee torrentteja Files-integraation ja taustasiirtojen avulla. iTorrent-projekti ilmoittaa, että se sisältää Firebase Analytics- ja Crashlytics-sovellukset käyttöanalytiikkaa ja kaatumisraportointia varten.",
-      "twindesk": "Käytä iPhonea tai iPadia Mac-, Windows- tai Linux-tietokoneiden kanssa samana työpöydänä, jossa on näytön jakaminen, tiedostojen siirto, leikepöydän synkronointi, ilmoitukset, kamera, mikrofoni ja kaukosäädin Wi-Fin, USB:n tai Bluetoothin kautta.\n\nTwinDesk on suunniteltu toimimaan paikallisesti. TwinDesk-projekti ilmoittaa, ettei sillä ole tiliä, pilvipalvelua, analytiikkaa tai telemetriaa. Se voi käyttää paikallista verkkoa, Bluetoothia, valokuvia, kameraa ja mikrofonia sekä valinnaisia ​​taustatiloja epätasaiseen sijaintiin ja ääneen. iOS kysyy ennen käyttöoikeuden myöntämistä."
+      "twindesk": "Käytä iPhonea tai iPadia Mac-, Windows- tai Linux-tietokoneiden kanssa samana työpöydänä, jossa on näytön jakaminen, tiedostojen siirto, leikepöydän synkronointi, ilmoitukset, kamera, mikrofoni ja kaukosäädin Wi-Fin, USB:n tai Bluetoothin kautta.\n\nTwinDesk on suunniteltu toimimaan paikallisesti. TwinDesk-projekti ilmoittaa, ettei sillä ole tiliä, pilvipalvelua, analytiikkaa tai telemetriaa. Se voi käyttää paikallista verkkoa, Bluetoothia, valokuvia, kameraa ja mikrofonia sekä valinnaisia ​​taustatiloja epätasaiseen sijaintiin ja ääneen. iOS kysyy ennen käyttöoikeuden myöntämistä.",
+      "openscreensharing": "Open Screen Sharing muodostaa yhteyden tietokoneisiin macOS-näytönjaon, VNC:n ja RDP:n kautta. Se voi käyttää paikallisverkkoa löytääkseen tietokoneita ja muodostaakseen niihin yhteyden, ja se voi käyttää mikrofonia ja taustaääntä ääneen ollessaan yhteydessä.\n\nProjektin Applen tietosuojaluettelossa todetaan, että sovellus ei seuraa käyttäjää eikä kerää tietoja."
     },
     "browse": {
       "title": "Selaa sovelluksia",

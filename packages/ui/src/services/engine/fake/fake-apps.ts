@@ -45,6 +45,12 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 2,
     isCatalog: true
   },
+  openscreensharing: {
+    name: 'Open Screen Sharing',
+    version: '1.0.12',
+    extensions: 0,
+    isCatalog: true
+  },
   reynard: {
     name: 'Reynard',
     version: '0.24.3',

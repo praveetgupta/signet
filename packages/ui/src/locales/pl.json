@@ -1496,13 +1496,15 @@
       "itorrent": "Klient torrentów. Korzysta z Firebase Analytics.",
       "code": "Edytuj kod w środowisku IDE podobnym do desktopowego, zaprojektowanym dla iPhone’a i iPada.",
       "twindesk": "Używaj telefonu i komputerów jak jednego biurka.",
+      "openscreensharing": "Klient zdalnego pulpitu do udostępniania ekranu Mac, VNC lub RDP.",
       "reynard": "Przeglądaj internet z Gecko, rozszerzeniami Firefoksa, ochroną przed śledzeniem i DNS over HTTPS.",
       "fladder": "Odtwarzaj filmy, seriale i muzykę z własnego serwera Jellyfin.",
       "utmSe": "Wolniejsze maszyny wirtualne, które działają bez JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent pobiera torrenty i zarządza nimi dzięki integracji plików i przesyłaniu w tle. Projekt iTorrent stwierdza, że ​​zawiera Firebase Analytics i Crashlytics do analizy użytkowania i raportowania awarii.",
-      "twindesk": "Używaj iPhone'a lub iPada z komputerem Mac, Windows lub Linux jak z jednego biurka, udostępniając ekran, przesyłając pliki, synchronizując schowek, powiadomienia, kamerę, mikrofon i zdalne sterowanie przez Wi-Fi, USB lub Bluetooth.\n\nTwinDesk jest przeznaczony do pracy lokalnej. Projekt TwinDesk twierdzi, że nie ma konta, usługi w chmurze, analiz ani telemetrii. Może korzystać z sieci lokalnej, Bluetooth, zdjęć, aparatu i mikrofonu, a także opcjonalnych trybów tła dla dokładnej lokalizacji i dźwięku; iOS pyta przed udzieleniem dostępu."
+      "twindesk": "Używaj iPhone'a lub iPada z komputerem Mac, Windows lub Linux jak z jednego biurka, udostępniając ekran, przesyłając pliki, synchronizując schowek, powiadomienia, kamerę, mikrofon i zdalne sterowanie przez Wi-Fi, USB lub Bluetooth.\n\nTwinDesk jest przeznaczony do pracy lokalnej. Projekt TwinDesk twierdzi, że nie ma konta, usługi w chmurze, analiz ani telemetrii. Może korzystać z sieci lokalnej, Bluetooth, zdjęć, aparatu i mikrofonu, a także opcjonalnych trybów tła dla dokładnej lokalizacji i dźwięku; iOS pyta przed udzieleniem dostępu.",
+      "openscreensharing": "Open Screen Sharing łączy się z komputerami poprzez udostępnianie ekranu macOS, VNC i RDP. Może korzystać z sieci lokalnej, aby znajdować komputery i łączyć się z nimi, a także może używać mikrofonu i dźwięku w tle do odtwarzania głosu podczas połączenia.\n\nW manifeście prywatności Apple zawartym w projekcie stwierdza się, że aplikacja nie śledzi użytkownika i nie zbiera danych."
     },
     "browse": {
       "title": "Przeglądaj aplikacje",

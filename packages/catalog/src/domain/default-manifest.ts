@@ -225,6 +225,25 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'openscreensharing',
+      name: 'Open Screen Sharing',
+      bundleId: 'io.nekohasekai.screensharing',
+      kind: 'app',
+      license: 'GPL-3.0-or-later',
+      iconUrl:
+        'https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.0.12/icon.png',
+      tint: '#edeff0',
+      minimumIos: '15.0',
+      channels: {
+        stable: {
+          github: {
+            repo: 'nekohasekai/open-screen-sharing',
+            asset: 'OpenScreenSharing.ipa'
+          }
+        }
+      }
+    },
+    {
       id: 'reynard',
       name: 'Reynard',
       bundleId: 'com.minh-ton.Reynard',

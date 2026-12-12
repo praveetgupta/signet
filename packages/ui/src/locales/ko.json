@@ -1496,13 +1496,15 @@
       "itorrent": "토렌트 클라이언트. Firebase Analytics를 사용합니다.",
       "code": "iPhone과 iPad용으로 만들어진 데스크톱 스타일 IDE에서 코드를 편집하세요.",
       "twindesk": "휴대폰과 컴퓨터를 하나의 책상처럼 사용하세요.",
+      "openscreensharing": "Mac 화면 공유, VNC 또는 RDP용 원격 데스크톱 클라이언트.",
       "reynard": "Gecko, Firefox 확장, 추적 방지, DNS over HTTPS로 웹을 탐색하세요.",
       "fladder": "내 Jellyfin 서버에서 영화, 프로그램, 음악을 재생하세요.",
       "utmSe": "JIT 없이 작동하는 더 느린 가상 머신."
     },
     "catalogDetails": {
       "itorrent": "iTorrent는 파일 통합 및 백그라운드 전송을 통해 토렌트를 다운로드하고 관리합니다. iTorrent 프로젝트에는 사용 분석 및 충돌 보고를 위한 Firebase Analytics 및 Crashlytics가 포함되어 있다고 명시되어 있습니다.",
-      "twindesk": "화면 공유, 파일 전송, 클립보드 동기화, 알림, 카메라, 마이크 및 Wi-Fi, USB 또는 Bluetooth를 통한 원격 제어 기능을 통해 iPhone 또는 iPad를 Mac, Windows 또는 Linux 컴퓨터와 하나의 책상처럼 사용할 수 있습니다.\n\nTwinDesk는 로컬에서 작동하도록 설계되었습니다. TwinDesk 프로젝트에는 계정, 클라우드 서비스, 분석 또는 원격 측정이 없다고 명시되어 있습니다. 로컬 네트워킹, Bluetooth, 사진, 카메라 및 마이크를 사용할 수 있으며 대략적인 위치 및 오디오를 위한 선택적 배경 모드도 사용할 수 있습니다. iOS는 액세스 권한을 부여하기 전에 묻습니다."
+      "twindesk": "화면 공유, 파일 전송, 클립보드 동기화, 알림, 카메라, 마이크 및 Wi-Fi, USB 또는 Bluetooth를 통한 원격 제어 기능을 통해 iPhone 또는 iPad를 Mac, Windows 또는 Linux 컴퓨터와 하나의 책상처럼 사용할 수 있습니다.\n\nTwinDesk는 로컬에서 작동하도록 설계되었습니다. TwinDesk 프로젝트에는 계정, 클라우드 서비스, 분석 또는 원격 측정이 없다고 명시되어 있습니다. 로컬 네트워킹, Bluetooth, 사진, 카메라 및 마이크를 사용할 수 있으며 대략적인 위치 및 오디오를 위한 선택적 배경 모드도 사용할 수 있습니다. iOS는 액세스 권한을 부여하기 전에 묻습니다.",
+      "openscreensharing": "Open Screen Sharing는 macOS 화면 공유, VNC 및 RDP를 통해 컴퓨터에 연결됩니다. 로컬 네트워크를 사용하여 컴퓨터를 찾고 연결할 수 있으며, 연결된 동안 마이크와 배경 오디오를 음성으로 사용할 수 있습니다.\n\n프로젝트의 Apple 개인 정보 보호 매니페스트에는 앱이 사용자를 추적하지 않으며 데이터를 수집하지 않는다고 명시되어 있습니다."
     },
     "browse": {
       "title": "앱 둘러보기",

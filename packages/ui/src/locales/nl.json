@@ -1496,13 +1496,15 @@
       "itorrent": "Torrentclient. Gebruikt Firebase Analytics.",
       "code": "Bewerk code in een desktopachtige IDE voor iPhone en iPad.",
       "twindesk": "Gebruik je telefoon en computers als één bureau.",
+      "openscreensharing": "Externe desktopclient voor Mac-scherm delen, VNC of RDP.",
       "reynard": "Surf op het web met Gecko, Firefox-extensies, trackingbescherming en DNS over HTTPS.",
       "fladder": "Speel films, series en muziek af van je eigen Jellyfin-server.",
       "utmSe": "Langzamere virtuele machines die werken zonder JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent downloadt en beheert torrents met bestandsintegratie en achtergrondoverdrachten. Het iTorrent-project stelt dat het Firebase Analytics en Crashlytics omvat voor gebruiksanalyses en crashrapportage.",
-      "twindesk": "Gebruik uw iPhone of iPad met uw Mac-, Windows- of Linux-computers als één bureau, met scherm delen, bestandsoverdracht, klembordsynchronisatie, meldingen, camera, microfoon en afstandsbediening via Wi-Fi, USB of Bluetooth.\n\nTwinDesk is ontworpen om lokaal te werken. Het TwinDesk-project stelt dat het geen account, cloudservice, analyse of telemetrie heeft. Het kan gebruik maken van lokale netwerken, Bluetooth, foto's, camera en microfoon, plus optionele achtergrondmodi voor ruwe locatie en audio; iOS vraagt ​​alvorens toegang te verlenen."
+      "twindesk": "Gebruik uw iPhone of iPad met uw Mac-, Windows- of Linux-computers als één bureau, met scherm delen, bestandsoverdracht, klembordsynchronisatie, meldingen, camera, microfoon en afstandsbediening via Wi-Fi, USB of Bluetooth.\n\nTwinDesk is ontworpen om lokaal te werken. Het TwinDesk-project stelt dat het geen account, cloudservice, analyse of telemetrie heeft. Het kan gebruik maken van lokale netwerken, Bluetooth, foto's, camera en microfoon, plus optionele achtergrondmodi voor ruwe locatie en audio; iOS vraagt ​​alvorens toegang te verlenen.",
+      "openscreensharing": "Open Screen Sharing maakt verbinding met computers via macOS Screen Sharing, VNC en RDP. Het kan het lokale netwerk gebruiken om computers te vinden en er verbinding mee te maken, en het kan de microfoon en achtergrondaudio gebruiken voor spraak terwijl het verbonden is.\n\nIn het Apple-privacymanifest van het project staat dat de app de gebruiker niet volgt en geen gegevens verzamelt."
     },
     "browse": {
       "title": "Apps bladeren",
