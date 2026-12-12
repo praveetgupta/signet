@@ -4,7 +4,12 @@ import { resolveCatalogDeps } from '@catalog/deps.ts'
 import { githubLocationSchema } from '@catalog/domain/manifest.ts'
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import { findGithubAsset } from '@catalog/infrastructure/github.ts'
-import { type HttpRequest, type HttpResponse, utf8Encode } from '@signet/kernel'
+import {
+  ErrorCode,
+  type HttpRequest,
+  type HttpResponse,
+  utf8Encode
+} from '@signet/kernel'
 
 const respond = (
   status: number,
@@ -17,6 +22,19 @@ const respond = (
     start: (controller) => {
       controller.enqueue(utf8Encode(body))
       controller.close()
+    }
+  })
+})
+
+const respondWithBrokenBody = (
+  status: number,
+  headers: Record<string, string> = {}
+): HttpResponse => ({
+  status,
+  headers,
+  body: new ReadableStream({
+    start: (controller) => {
+      controller.error(new Error('response body failed'))
     }
   })
 })
@@ -221,5 +239,32 @@ describe('findGithubAsset tag patterns', () => {
         github: { ...location, tag: 'v2026.12.0-bwa' }
       }).success
     ).toBe(false)
+  })
+})
+
+describe('findGithubAsset error precedence', () => {
+  const latestQuery = { repo: 'x/y', asset: 'X.ipa' }
+
+  const depsForStatus = (status: number, headers = {}) =>
+    resolveCatalogDeps({
+      store: store(),
+      http: {
+        request: async (request: HttpRequest) =>
+          request.url.startsWith('https://api.github.com/')
+            ? respondWithBrokenBody(status, headers)
+            : respond(404, 'not found')
+      }
+    })
+
+  it('treats a missing release as gone without reading its error body', async () => {
+    await expect(
+      findGithubAsset(depsForStatus(404), latestQuery)
+    ).resolves.toEqual({ kind: 'gone' })
+  })
+
+  it('keeps rate limiting distinct without reading its error body', async () => {
+    await expect(
+      findGithubAsset(depsForStatus(429), latestQuery)
+    ).rejects.toMatchObject({ code: ErrorCode.GithubRateLimited })
   })
 })

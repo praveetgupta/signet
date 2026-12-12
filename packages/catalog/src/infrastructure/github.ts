@@ -59,6 +59,10 @@ const isRateLimited = (response: HttpResponse): boolean =>
   response.status === 429 ||
   (response.status === 403 && header(response, 'x-ratelimit-remaining') === '0')
 
+const discardBody = (response: HttpResponse): void => {
+  void response.body.cancel().catch(() => undefined)
+}
+
 const githubBody = async (
   deps: CatalogDeps,
   url: string,
@@ -76,30 +80,33 @@ const githubBody = async (
     },
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout
   })
-  const body = await readBody(response, MAX_API_BYTES).catch(
-    (error: unknown) => {
-      if (error instanceof RangeError)
-        throw new SignetError(ErrorCode.CatalogUnavailable, {
-          message: `GitHub answered more release metadata than Signet can read for ${repo}`,
-          cause: error,
-          data: { repo }
-        })
-      throw error
-    }
-  )
-  if (response.status === 404) return undefined
-  if (isRateLimited(response))
+  if (response.status === 404) {
+    discardBody(response)
+    return undefined
+  }
+  if (isRateLimited(response)) {
+    discardBody(response)
     throw new SignetError(ErrorCode.GithubRateLimited, {
       data: { repo }
     })
+  }
   if (response.status !== 200) {
+    discardBody(response)
     throw new SignetError(ErrorCode.CatalogUnavailable, {
       message: `GitHub answered HTTP ${response.status} for ${repo}`,
       data: { repo, status: response.status }
     })
   }
 
-  return body
+  return readBody(response, MAX_API_BYTES).catch((error: unknown) => {
+    if (error instanceof RangeError)
+      throw new SignetError(ErrorCode.CatalogUnavailable, {
+        message: `GitHub answered more release metadata than Signet can read for ${repo}`,
+        cause: error,
+        data: { repo }
+      })
+    throw error
+  })
 }
 
 const parseGithubBody = <T>(
