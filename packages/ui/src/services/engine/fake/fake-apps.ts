@@ -97,6 +97,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true,
     size: 17_963_367
   },
+  vcmi: {
+    name: 'VCMI',
+    version: '1.7.5',
+    extensions: 0,
+    isCatalog: true,
+    size: 28_187_923
+  },
   utm: { name: 'UTM', version: '5.0.9', extensions: 1, isCatalog: true },
   'utm-se': {
     name: 'UTM SE',

@@ -71,6 +71,7 @@ describe('query hooks over the fake Engine', () => {
       'scummvm',
       'provenance',
       'dolphinios',
+      'vcmi',
       'utm',
       'utm-se',
       'stikdebug',

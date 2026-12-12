@@ -401,6 +401,25 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'vcmi',
+    name: 'VCMI',
+    bundleId: 'eu.vcmi.vcmiclient',
+    kind: 'app',
+    license: 'GPL-2.0 or later',
+    minimumIos: '12.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/vcmi/vcmi/develop/clientapp/ios/Images.xcassets/AppIcon.appiconset/Icon-App-60x60%403x.png',
+    tint: '#A8622A',
+    channels: {
+      stable: {
+        github: {
+          repo: 'vcmi/vcmi',
+          asset: 'VCMI-iOS.ipa'
+        }
+      }
+    }
+  },
+  {
     id: 'utm',
     name: 'UTM',
     bundleId: 'com.utmapp.UTM',

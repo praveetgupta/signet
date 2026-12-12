@@ -22,6 +22,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     scummvm: 'preload.catalog.scummvm',
     provenance: 'preload.catalog.provenance',
     dolphinios: 'preload.catalog.dolphinios',
+    vcmi: 'preload.catalog.vcmi',
     utm: 'preload.catalog.utm',
     'utm-se': 'preload.catalog.utmSe',
     stikdebug: 'preload.catalog.stikdebug',
@@ -37,7 +38,8 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   retroarch: 'preload.catalogDetails.retroarch',
   scummvm: 'preload.catalogDetails.scummvm',
   provenance: 'preload.catalogDetails.provenance',
-  dolphinios: 'preload.catalogDetails.dolphinios'
+  dolphinios: 'preload.catalogDetails.dolphinios',
+  vcmi: 'preload.catalogDetails.vcmi'
 }
 
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */
