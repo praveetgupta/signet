@@ -1489,6 +1489,7 @@
       "feather": "以您的证书在设备上签名并安装 App。",
       "ish": "完全在您的设备上运行小型 Alpine Linux shell。",
       "linuxrunner": "在您的设备上运行 ARM64 Linux 应用程序和桌面。",
+      "retroarch": "在一个应用中运行多种模拟器和游戏引擎核心。",
       "utm": "快速的虚拟机；需要 StikDebug 或类似的 JIT。",
       "livecontainer": "在一个已安装的容器内运行多个 App。",
       "delta": "以即时存档和控制器支持游玩经典主机游戏。",
@@ -1507,7 +1508,8 @@
       "itorrent": "iTorrent 通过文件集成和后台传输来下载和管理种子。 iTorrent 项目声称它包括用于使用分析和崩溃报告的 Firebase Analytics 和 Crashlytics。",
       "twindesk": "将 iPhone 或 iPad 与 Mac、Windows 或 Linux 电脑用作一张办公桌，提供屏幕共享、文件传输、剪贴板同步、通知、摄像头、麦克风以及通过 Wi-Fi、USB 或蓝牙进行远程控制。\n\nTwinDesk 设计为本地工作。 TwinDesk 项目声称它没有帐户、云服务、分析或遥测。它可以使用本地网络、蓝牙、照片、相机和麦克风，以及用于粗略定位和音频的可选背景模式； iOS 在授予访问权限之前会询问。",
       "openscreensharing": "Open Screen Sharing通过macOS屏幕共享、VNC和RDP连接到计算机。它可以使用本地网络查找并连接到计算机，并且可以在连接时使用麦克风和背景音频进行语音。\n\n该项目的苹果隐私清单指出，该应用程序不会跟踪用户，也不会收集数据。",
-      "linuxrunner": "LinuxRunner无需越狱即可在iPhone和iPad上运行ARM64 Linux程序和可选的桌面环境； JIT 是可选的。 Linux 系统和模式是在应用程序内单独下载的，可能需要许多 GB 的存储空间。可选模式可以使 SSH、RDP 和自托管服务在您的网络上可访问。\n\n该应用程序声明对本地网络、蓝牙串行设备、相机、位置和后台位置的访问。 iOS 在授予访问权限之前会进行询问。上游表示，在您安装并启动它们之前，模式将处于关闭状态。它说位置仅用于 Linux 程序或保持 Linux 运行，LinuxRunner 不会存储或发送它。除非禁用，否则该应用程序可以每天检查 GitHub 一次更新。 Signet 的审查发现没有已知的分析或崩溃报告 SDK，但该版本没有 Apple 隐私清单。 iOS 15 是一个预期目标，尚未得到广泛验证；上游推荐更新的设备和版本。"
+      "linuxrunner": "LinuxRunner无需越狱即可在iPhone和iPad上运行ARM64 Linux程序和可选的桌面环境； JIT 是可选的。 Linux 系统和模式是在应用程序内单独下载的，可能需要许多 GB 的存储空间。可选模式可以使 SSH、RDP 和自托管服务在您的网络上可访问。\n\n该应用程序声明对本地网络、蓝牙串行设备、相机、位置和后台位置的访问。 iOS 在授予访问权限之前会进行询问。上游表示，在您安装并启动它们之前，模式将处于关闭状态。它说位置仅用于 Linux 程序或保持 Linux 运行，LinuxRunner 不会存储或发送它。除非禁用，否则该应用程序可以每天检查 GitHub 一次更新。 Signet 的审查发现没有已知的分析或崩溃报告 SDK，但该版本没有 Apple 隐私清单。 iOS 15 是一个预期目标，尚未得到广泛验证；上游推荐更新的设备和版本。",
+      "retroarch": "RetroArch 是一个免费的开源前端，支持多种模拟器和游戏引擎核心。侧载版本可以通过 JIT 加快部分核心或启用更多核心；请使用 StikDebug 或类似工具开启 JIT。RetroArch 也在 App Store 提供，但 App Store 版本包含的核心更少，且不能使用 JIT。\n\n稳定的 1.22.2 版本下载体积较大，约为 460 MB，因为它包含许多核心。RetroArch 可将本地网络用于 Netplay 联机，也可使用蓝牙手柄、摄像头、麦克风，以及核心请求的位置信息；iOS 会在授予访问权限前询问。其 App Store 隐私标签称开发者不收集数据，但此侧载版本不包含 Apple 隐私清单。模拟器核心各有自己的许可证，你必须提供自己有权使用的游戏。"
     },
     "browse": {
       "title": "浏览 App",

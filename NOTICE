@@ -16,5 +16,5 @@ Catalog application icons are used only to identify the corresponding upstream
 apps. They remain the copyrights and trademarks of their respective projects;
 inclusion does not imply endorsement by those projects. The small website copies
 in website/assets/catalog-icons are resized from the upstream artwork referenced
-by catalog/sources.json or, for Code, the official App Store artwork for the
-same bundle ID.
+by catalog/sources.json or, for Code and RetroArch, the official App Store
+artwork for the same app.

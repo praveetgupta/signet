@@ -70,6 +70,12 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 1,
     isCatalog: true
   },
+  retroarch: {
+    name: 'RetroArch',
+    version: '1.22.2',
+    extensions: 1,
+    isCatalog: true
+  },
   utm: { name: 'UTM', version: '5.0.9', extensions: 1, isCatalog: true },
   'utm-se': {
     name: 'UTM SE',

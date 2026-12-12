@@ -18,6 +18,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     fladder: 'preload.catalog.fladder',
     ish: 'preload.catalog.ish',
     linuxrunner: 'preload.catalog.linuxrunner',
+    retroarch: 'preload.catalog.retroarch',
     utm: 'preload.catalog.utm',
     'utm-se': 'preload.catalog.utmSe',
     stikdebug: 'preload.catalog.stikdebug',
@@ -29,7 +30,8 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   itorrent: 'preload.catalogDetails.itorrent',
   twindesk: 'preload.catalogDetails.twindesk',
   openscreensharing: 'preload.catalogDetails.openscreensharing',
-  linuxrunner: 'preload.catalogDetails.linuxrunner'
+  linuxrunner: 'preload.catalogDetails.linuxrunner',
+  retroarch: 'preload.catalogDetails.retroarch'
 }
 
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */

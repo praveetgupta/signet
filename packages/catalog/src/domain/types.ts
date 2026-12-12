@@ -56,7 +56,7 @@ export type SourceContent = {
   readonly skipped: number
 }
 
-/** `catalog` is Signet's own catalog (GitHub releases); `altstore` an app source in the AltStore format. */
+/** `catalog` is Signet's own release catalog; `altstore` an app source in the AltStore format. */
 export type SourceKind = 'catalog' | 'altstore'
 
 /** A source as the user manages it: which one, where, and whether its apps are shown. */

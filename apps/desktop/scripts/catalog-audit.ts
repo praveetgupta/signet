@@ -1,5 +1,5 @@
 // Maintainer tool: downloads every stable catalog release and inspects the IPA itself. Resolution proves the asset
-// and checksum; this proves the catalog's bundle ids, minimum-iOS metadata and privacy/capability declarations against the bytes users would install.
+// and checksum; this proves the catalog's bundle ids, direct-release versions, minimum-iOS metadata and privacy/capability declarations against the bytes users would install.
 //
 //   pnpm --filter @signet/desktop catalog-audit
 import { mkdtemp } from 'node:fs/promises'
@@ -138,6 +138,13 @@ for (const app of manifest.apps) {
     if (inspection.app.identifier !== app.bundleId)
       problems.push(
         `bundle id catalog=${app.bundleId} actual=${inspection.app.identifier}`
+      )
+    if (
+      'url' in app.channels.stable &&
+      inspection.app.version !== release.version
+    )
+      problems.push(
+        `version catalog=${release.version} actual=${inspection.app.version ?? 'missing'}`
       )
     const catalogMinimum = app.minimumIos
     const actualMinimum = inspection.app.minimumOSVersion

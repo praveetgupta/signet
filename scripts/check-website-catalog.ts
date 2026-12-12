@@ -53,12 +53,20 @@ if (
 const supplementaryArtwork = read(
   'packages/catalog/src/domain/supplementary-artwork.ts'
 )
-const codeIconUrl = supplementaryArtwork.match(
-  /export const CODE_APP_ICON_URL =\s*'([^']+)'/
-)?.[1]
-const supplementalIcons = new Map<string, string>(
-  codeIconUrl ? [['code', codeIconUrl]] : []
+const artworkConstants = new Map(
+  [...supplementaryArtwork.matchAll(/export const (\w+) =\s*'([^']+)'/g)].map(
+    (match) => [match[1], match[2]] as const
+  )
 )
+const supplementalIcons = new Map<string, string>()
+for (const match of supplementaryArtwork.matchAll(
+  /id: '([^']+)',[\s\S]*?iconUrl: (\w+)[,\s]/g
+)) {
+  const [, id, constant] = match
+  if (!id || !constant) continue
+  const url = artworkConstants.get(constant)
+  if (url) supplementalIcons.set(id, url)
+}
 
 // The browser fake is a demo of the real catalog: its artwork links must not drift into placeholders or stale copies.
 const fakeCatalog = read('packages/ui/src/services/engine/fake/fake-data.ts')

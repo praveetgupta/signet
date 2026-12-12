@@ -29,7 +29,9 @@ export const urlLocationSchema = z.object({
   url: z.url().startsWith('https://'),
   // A direct download has no other integrity source, so its checksum is mandatory.
   sha256,
-  size: z.number().int().positive().optional()
+  size: z.number().int().positive().optional(),
+  /** The app version inside the pinned file. Direct downloads cannot discover it, so review must record it. */
+  version: z.string().min(1).max(64)
 })
 
 export const locationSchema = z.union([githubLocationSchema, urlLocationSchema])

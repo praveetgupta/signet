@@ -42,7 +42,7 @@ The whole engine is written in **TypeScript** and runs in Electron on all three 
 - **Ports and adapters.** Core packages are pure TypeScript with no `node:*` or DOM imports. They define ports (`DeviceTransport`, `HttpClient`, `SecretStore`, `FileSource`, `Clock`, `Logger`), and `apps/desktop` provides the adapters.
 - **Verified signer.** It is developed against golden fixtures produced by Apple `codesign` on macOS CI.
 - **Install pipeline.** An explicit, resumable sequence of typed steps. Each step emits progress events and fails with a catalogued error.
-- **Release catalog.** Release sources (SideStore, LiveContainer, user sources) are data, resolved through the GitHub Releases API. Upstream repository moves and deletions are expected, not exceptional. LiveContainer's GitHub repository returned 404 on 2026-10-13.
+- **Release catalog.** Release sources (SideStore, LiveContainer, user sources) are data, resolved through the GitHub Releases API or a pinned official HTTPS download. Upstream repository moves and deletions are expected, not exceptional. LiveContainer's GitHub repository returned 404 on 2026-10-13.
 
 See `docs/design/architecture.md` for the full architecture guidelines.
 

@@ -9,11 +9,13 @@ import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
 import {
   manifestSchema,
   recommendedChannel,
-  supportsIos
+  supportsIos,
+  urlLocationSchema
 } from '@catalog/domain/manifest.ts'
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import {
   CODE_APP_ICON_URL,
+  RETROARCH_APP_ICON_URL,
   withSupplementaryArtwork
 } from '@catalog/domain/supplementary-artwork.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
@@ -157,9 +159,25 @@ describe('manifest', () => {
     expect(manifestSchema.safeParse(file).success).toBe(true)
   })
 
-  it('keeps Code artwork release-reviewed without putting it in the remote manifest', () => {
+  it('requires direct downloads to carry their reviewed version', () => {
+    const location = {
+      url: 'https://example.com/App.ipa',
+      sha256: '0'.repeat(64)
+    }
+
+    expect(urlLocationSchema.safeParse(location).success).toBe(false)
+    expect(
+      urlLocationSchema.safeParse({ ...location, version: '1.2.3' }).success
+    ).toBe(true)
+  })
+
+  it('keeps supplemental artwork release-reviewed without putting it in the remote manifest', () => {
     const undecorated = DEFAULT_MANIFEST.apps.find((app) => app.id === 'code')
     expect(undecorated).not.toHaveProperty('iconUrl')
+    const undecoratedRetroArch = DEFAULT_MANIFEST.apps.find(
+      (app) => app.id === 'retroarch'
+    )
+    expect(undecoratedRetroArch).not.toHaveProperty('iconUrl')
 
     const code = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
       (app) => app.id === 'code'
@@ -169,11 +187,45 @@ describe('manifest', () => {
       iconUrl: CODE_APP_ICON_URL,
       tint: '#262626'
     })
+    const retroArch = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
+      (app) => app.id === 'retroarch'
+    )
+    expect(retroArch).toMatchObject({
+      bundleId: 'com.libretro.RetroArchiOS11',
+      iconUrl: RETROARCH_APP_ICON_URL,
+      tint: '#333333'
+    })
     expect(
       withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
         (app) => app.id === 'sidestore'
       )
     ).toEqual(DEFAULT_MANIFEST.apps.find((app) => app.id === 'sidestore'))
+  })
+
+  it('resolves a versioned direct catalog release without asking GitHub', async () => {
+    const http = fakeHttp({})
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/catalog.json' }
+    })
+
+    await expect(catalog.resolve('retroarch', 'stable')).resolves.toMatchObject(
+      {
+        appId: 'retroarch',
+        channel: 'stable',
+        version: '1.22.2',
+        url: 'https://buildbot.libretro.com/stable/1.22.2/apple/ios-arm64/RetroArch.ipa',
+        fileName: 'RetroArch.ipa',
+        size: 461036714,
+        sha256:
+          '0e6bc9667a6df42563aed5c9a130386fe4f1d45191ba93935520bfeda7a4e88c',
+        from: 'primary'
+      }
+    )
+    expect(http.requested.some((url) => url.includes('api.github.com'))).toBe(
+      false
+    )
   })
 
   it('recommends a channel per iOS version and checks the minimum', () => {
@@ -1174,7 +1226,9 @@ describe('downloads', () => {
       name: 'X',
       bundleId: 'com.x',
       kind: 'app',
-      channels: { stable: { url: 'https://example.com/X.ipa' } }
+      channels: {
+        stable: { url: 'https://example.com/X.ipa', version: '1.0' }
+      }
     }
     expect(
       manifestSchema.safeParse({ version: 1, apps: [entry] }).success

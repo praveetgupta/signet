@@ -64,6 +64,7 @@ describe('query hooks over the fake Engine', () => {
       'fladder',
       'ish',
       'linuxrunner',
+      'retroarch',
       'utm',
       'utm-se',
       'stikdebug',

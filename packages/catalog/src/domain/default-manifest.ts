@@ -321,6 +321,24 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'retroarch',
+      name: 'RetroArch',
+      bundleId: 'com.libretro.RetroArchiOS11',
+      kind: 'app',
+      license: 'GPL-3.0 / core licenses',
+      tint: '#333333',
+      minimumIos: '12.0',
+      channels: {
+        stable: {
+          url: 'https://buildbot.libretro.com/stable/1.22.2/apple/ios-arm64/RetroArch.ipa',
+          sha256:
+            '0e6bc9667a6df42563aed5c9a130386fe4f1d45191ba93935520bfeda7a4e88c',
+          size: 461036714,
+          version: '1.22.2'
+        }
+      }
+    },
+    {
       id: 'utm',
       name: 'UTM',
       bundleId: 'com.utmapp.UTM',

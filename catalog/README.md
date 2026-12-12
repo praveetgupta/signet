@@ -2,7 +2,7 @@
 
 `sources.json` lists what Signet can install and where each release comes from. The app downloads this file from `main`, so a change merged here reaches every user **without an app release**. That's how Signet keeps working when a release moves inside a project or a mirror disappears. A built-in copy (`packages/catalog/src/domain/default-manifest.ts`, which must stay identical; a test checks this) is used when the file cannot be fetched.
 
-The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, but it cannot add an app, move an app to another repository, change its bundle ID or install kind, or introduce a new direct-download URL. It also cannot change or remove the checksum of a channel that pins one file; every mirror of that channel must pin the same file. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
+The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, but it cannot add an app, move an app to another repository, change its bundle ID or install kind, or introduce a new direct-download URL. It also cannot change or remove the checksum of a channel that pins one file or alter a direct download's version metadata; every mirror of that channel must pin the same file. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
 
 ## Format
 
@@ -30,11 +30,11 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
 
 - **Locations:**
   - `github` resolves through the GitHub API: the latest release, or `tag`, and the asset with exactly that name, or, with one `*` in it, the first asset that fits (`StikDebug-*.ipa` for releases whose file name carries the version). No regular expressions: the manifest is fetched over the network. When the API is rate-limited or unavailable, Signet may use the same project's public GitHub release page as a narrow fallback, reading only the matching asset link, its displayed SHA-256 and its exact size; a repository rename is followed only through GitHub-generated release markup, and unusable markup keeps the original API error.
-  - `{ "url": "https://…", "sha256": "…", "size": … }` is a direct HTTPS download.
+  - `{ "url": "https://…", "sha256": "…", "size": …, "version": … }` is a direct HTTPS download. `size` is optional metadata; the checksum and reviewed version are not.
 - **Mirrors** are tried in order when the primary repository, release or asset is gone.
 - **Checksums are mandatory (fail closed).**
   - Every download is verified against a SHA-256, either the one GitHub publishes for the release asset or a `sha256` in the manifest, which pins a specific file.
-  - `url` entries must always include `sha256`.
+  - `url` entries must always include `sha256` and `version`.
   - A release without any known checksum is refused (`catalog.checksum_missing`), never installed unverified.
 - **`compatibility`** picks the recommended channel per iOS range (first match wins).
 
@@ -55,7 +55,7 @@ Signet's catalog infrastructure provides downloads; it does not mean the maintai
 
 ### Current review baseline
 
-License summaries are review aids, not legal advice; the upstream license text controls. Reviewed on 12 December 2026. Every entry below is distributed from the project's own official GitHub release and is checked against a SHA-256 before installation.
+License summaries are review aids, not legal advice; the upstream license text controls. Reviewed on 12 December 2026. Every entry below is distributed from the project's own official release location—GitHub Releases, or RetroArch's official buildbot—and is checked against a SHA-256 before installation.
 
 | Catalog entry | License review | Principal use |
 |---|---|---|
@@ -74,6 +74,7 @@ License summaries are review aids, not legal advice; the upstream license text c
 | [Fladder](https://github.com/DonutWare/Fladder) | GPLv3 | Client for a user's own Jellyfin server |
 | [iSH](https://github.com/ish-app/ish) | GPLv3/GPLv2 with an App Store distribution exception | Alpine Linux shell |
 | [LinuxRunner](https://github.com/mxhm11cr/LinuxRunner) | GPLv3/GPLv2 with upstream licensing notices | ARM64 Linux programs and optional desktops; upstream explicitly offers the release IPA for sideloading and provides matching source; user-installed Linux systems/modes can use substantial storage and expose network services, while the app declares optional local-network, Bluetooth, camera, location and background-location access, automatically checks GitHub for updates unless disabled, and has no Apple privacy manifest |
+| [RetroArch](https://github.com/libretro/RetroArch) | GPLv3, with emulator/game-engine cores under their own licenses | Multi-system emulator and game-engine frontend; users supply content they are entitled to use. The pinned official buildbot IPA is large because it includes many cores; sideloading can enable JIT/extra cores compared with the App Store build. It declares local-network, Bluetooth, camera, microphone and location access for cores/features; its App Store privacy label says no data is collected, but the sideload release has no Apple privacy manifest |
 | [UTM](https://github.com/utmapp/UTM) | Apache-2.0 | Faster virtual machines when JIT is enabled |
 | [UTM SE](https://github.com/utmapp/UTM) | Apache-2.0 | Slower system emulation that works without JIT |
 | [StikDebug](https://github.com/StikDebug/StikDebug) | AGPLv3 | On-device debugger/JIT enabler |

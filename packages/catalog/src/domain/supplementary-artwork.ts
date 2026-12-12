@@ -8,12 +8,22 @@ import type { CatalogApp } from '@catalog/domain/types.ts'
 export const CODE_APP_ICON_URL =
   'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/18/6d/da186d91-c827-6fbc-ddd0-c2a87f3c5602/Iconv2-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg'
 
+/** RetroArch's official App Store artwork, hosted on Apple's static image CDN and matched to the sideload bundle by app review. */
+export const RETROARCH_APP_ICON_URL =
+  'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3a/fe/54/3afe5483-a53a-150d-7524-cd1dc40cb915/Default-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg'
+
 const entries = [
   {
     id: 'code',
     bundleId: 'thebaselab.VS-Code',
     iconUrl: CODE_APP_ICON_URL,
     tint: '#262626'
+  },
+  {
+    id: 'retroarch',
+    bundleId: 'com.libretro.RetroArchiOS11',
+    iconUrl: RETROARCH_APP_ICON_URL,
+    tint: '#333333'
   }
 ] as const
 

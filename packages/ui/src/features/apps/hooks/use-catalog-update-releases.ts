@@ -44,7 +44,7 @@ const catalogOriginsOf = (apps: readonly InstalledApp[]): CatalogOrigin[] => {
 
 /**
  * The latest release on the channel each installed catalog app came from, keyed by its installed bundle id. Only
- * installed apps are looked up: asking GitHub about the whole catalog on every visit would hit its rate limit.
+ * installed apps are looked up: asking release hosts about the whole catalog on every visit would hit rate limits.
  */
 export const useCatalogUpdateReleases = (
   apps: readonly InstalledApp[]

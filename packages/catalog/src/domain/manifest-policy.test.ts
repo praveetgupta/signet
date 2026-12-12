@@ -85,6 +85,23 @@ describe('validateRemoteManifest', () => {
       'changes the pinned file'
     )
   })
+  it.each(['changes', 'removes'])(
+    'refuses a remote manifest that %s direct-release version metadata',
+    (change) => {
+      const remote = remoteManifest()
+      const app = remote.apps.find((candidate) => candidate.id === 'retroarch')
+      const stable = app?.channels.stable
+      if (!stable || !('url' in stable))
+        throw new Error('missing direct test app')
+      if (change === 'changes') stable.version = '1.22.3'
+      else Reflect.deleteProperty(stable, 'version')
+
+      expect(() => validateRemoteManifest(remote)).toThrow(
+        'changes the version metadata'
+      )
+    }
+  )
+
   it('requires a mirror of a pinned channel to pin the same file', () => {
     const remote = remoteManifest()
     const app = remote.apps.find((candidate) => candidate.id === 'ish')

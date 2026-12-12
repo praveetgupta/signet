@@ -280,6 +280,34 @@ describe('SideStore links', () => {
     expect(
       within(linuxRunner).queryByText(t('preload.catalog.linuxrunner'))
     ).toBeNull()
+
+    await user.click(
+      within(linuxRunner).getByRole('button', {
+        name: t('preload.detail.close')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'RetroArch' })
+      })
+    )
+
+    const retroArch = await screen.findByRole('dialog')
+
+    expect(
+      within(retroArch).getAllByText(/1\.22\.2 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(retroArch).queryByText(/\burl\b/i)).toBeNull()
+    expect(within(retroArch).getByText('461 MB')).toBeDefined()
+    expect(within(retroArch).getByText('buildbot.libretro.com')).toBeDefined()
+    expect(within(retroArch).getByText(/fewer cores and no JIT/)).toBeDefined()
+    expect(
+      within(retroArch).getByText(/no Apple privacy manifest/)
+    ).toBeDefined()
+    expect(
+      within(retroArch).queryByText(t('preload.catalog.retroarch'))
+    ).toBeNull()
   })
 
   it('adds a catalog app on the channel picked in its details', async () => {

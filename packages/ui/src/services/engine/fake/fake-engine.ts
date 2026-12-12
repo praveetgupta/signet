@@ -328,7 +328,7 @@ export const createFakeEngine = ({
     },
     catalogApps: async () => fakeCatalogApps,
     appIcon: fakeAppIcon,
-    // Each channel the app has, as GitHub would answer: a version, the asset's link, its size and date.
+    // Each channel the app has, as the release host would answer: a version, the .ipa link, its size and date.
     catalogReleases: async (appId, onlyChannel) => {
       const app = fakeCatalogApps.find((candidate) => candidate.id === appId)
 
@@ -337,17 +337,24 @@ export const createFakeEngine = ({
         .filter(
           (channel) => onlyChannel === undefined || channel === onlyChannel
         )
-        .map((channel) => ({
-          channel,
-          version:
-            channel === 'stable'
-              ? fakeAppFor({ kind: 'catalog', appId }).version
-              : 'nightly-20261018',
-          downloadUrl: `https://example.com/${appId}/${channel}/${appId}.ipa`,
-          sha256: fakeReleaseSha256(appId, channel),
-          size: 24_000_000,
-          publishedAt: new Date('2026-10-12T10:00:00Z')
-        }))
+        .map((channel) => {
+          const location = app?.channels[channel]
+          const direct = location && 'url' in location ? location : undefined
+
+          return {
+            channel,
+            version:
+              channel === 'stable'
+                ? fakeAppFor({ kind: 'catalog', appId }).version
+                : 'nightly-20261018',
+            downloadUrl:
+              direct?.url ??
+              `https://example.com/${appId}/${channel}/${appId}.ipa`,
+            sha256: direct?.sha256 ?? fakeReleaseSha256(appId, channel),
+            size: direct?.size ?? 24_000_000,
+            ...(direct ? {} : { publishedAt: new Date('2026-10-12T10:00:00Z') })
+          }
+        })
     },
     recommendedChannel: async () => 'stable',
     planInstall: async (input, options) => {

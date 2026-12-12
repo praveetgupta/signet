@@ -1,4 +1,4 @@
-// Last good release answers, saved outside memory so a GitHub rate limit or an offline start does not empty the catalog.
+// Last good release answers, saved outside memory so a release-host rate limit or an offline start does not empty the catalog.
 // They are fallback metadata only: the SHA-256 they carry is still enforced before anything is installed.
 import { z } from 'zod'
 

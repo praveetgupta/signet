@@ -24,8 +24,8 @@ type CatalogAppDialogProps = {
 }
 
 /**
- * A catalog app's details: its latest release on each channel (looked up on GitHub when they open), shown like a
- * source app's, so a channel can be picked, added, or installed with SideStore.
+ * A catalog app's details: its current release on each channel, shown like a source app's, so a channel can be
+ * picked, added, or installed with SideStore.
  */
 export const CatalogAppDialog = ({
   entry,

@@ -20,6 +20,8 @@ type TrustedApp = {
   readonly license: CatalogApp['license']
   readonly githubRepos: ReadonlySet<string>
   readonly urls: ReadonlySet<string>
+  /** Version metadata belongs to the reviewed file at one exact URL; it is not remotely editable either. */
+  readonly urlVersions: ReadonlyMap<string, string | undefined>
   /** A pinned channel has one file; every mirror of it must carry the same checksum. */
   readonly pinnedChecksums: ReadonlyMap<Channel, string>
 }
@@ -44,12 +46,16 @@ const channelReleases = (
 const trustedApp = (app: CatalogApp): TrustedApp => {
   const githubRepos = new Set<string>()
   const urls = new Set<string>()
+  const urlVersions = new Map<string, string | undefined>()
   const pinnedChecksums = new Map<Channel, string>()
 
   for (const [channel, release] of channelReleases(app)) {
     for (const location of releaseLocations(release)) {
       if ('github' in location) githubRepos.add(location.github.repo)
-      else urls.add(location.url)
+      else {
+        urls.add(location.url)
+        urlVersions.set(location.url, location.version)
+      }
       if (location.sha256 && !pinnedChecksums.has(channel))
         pinnedChecksums.set(channel, location.sha256)
     }
@@ -61,6 +67,7 @@ const trustedApp = (app: CatalogApp): TrustedApp => {
     license: app.license,
     githubRepos: new Set([...githubRepos].map((repo) => repo.toLowerCase())),
     urls,
+    urlVersions,
     pinnedChecksums
   }
 }
@@ -83,6 +90,8 @@ const checkLocation = (
 
   if (!trusted.urls.has(location.url))
     throw new Error(`remote catalog uses an untrusted URL for ${app.id}`)
+  if (trusted.urlVersions.get(location.url) !== location.version)
+    throw new Error(`remote catalog changes the version metadata of ${app.id}`)
 }
 
 const checkPinnedChecksum = (

@@ -49,7 +49,7 @@ const fromUrl = (
   const release: ResolvedRelease = compact({
     appId: app.id,
     channel,
-    version: 'url',
+    version: location.version,
     url: location.url,
     fileName: fileNameOf(location.url, `${app.id}.ipa`),
     size: location.size,

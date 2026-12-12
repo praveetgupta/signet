@@ -322,6 +322,26 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'retroarch',
+    name: 'RetroArch',
+    bundleId: 'com.libretro.RetroArchiOS11',
+    kind: 'app',
+    license: 'GPL-3.0 / core licenses',
+    minimumIos: '12.0',
+    iconUrl:
+      'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3a/fe/54/3afe5483-a53a-150d-7524-cd1dc40cb915/Default-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg',
+    tint: '#333333',
+    channels: {
+      stable: {
+        url: 'https://buildbot.libretro.com/stable/1.22.2/apple/ios-arm64/RetroArch.ipa',
+        sha256:
+          '0e6bc9667a6df42563aed5c9a130386fe4f1d45191ba93935520bfeda7a4e88c',
+        size: 461036714,
+        version: '1.22.2'
+      }
+    }
+  },
+  {
     id: 'utm',
     name: 'UTM',
     bundleId: 'com.utmapp.UTM',
