@@ -1487,6 +1487,7 @@
       "stikdebug": "Activa JIT al dispositiu per a les apps que el necessiten.",
       "feather": "Signa i instal·la apps al dispositiu amb el teu certificat.",
       "ish": "Executa una petita shell d’Alpine Linux completament al teu dispositiu.",
+      "linuxrunner": "Executeu les aplicacions i els escriptoris ARM64 Linux al vostre dispositiu.",
       "utm": "Màquines virtuals ràpides; necessita JIT de StikDebug o similar.",
       "livecontainer": "Executa moltes apps dins d’una de sola, més enllà del límit de 3 apps.",
       "delta": "Juga a jocs clàssics de consola amb estats de desat i compatibilitat amb comandaments.",
@@ -1504,7 +1505,8 @@
     "catalogDetails": {
       "itorrent": "iTorrent descarrega i gestiona torrents amb integració de fitxers i transferències de fons. El projecte iTorrent estableix que inclou Firebase Analytics i Crashlytics per a l'anàlisi d'ús i informes d'error.",
       "twindesk": "Utilitzeu el vostre iPhone o iPad amb els vostres ordinadors Mac, Windows o Linux com un sol escriptori, amb compartició de pantalla, transferència de fitxers, sincronització del porta-retalls, notificacions, càmera, micròfon i control remot per Wi-Fi, USB o Bluetooth.\n\nTwinDesk està dissenyat per funcionar localment. El projecte TwinDesk afirma que no té cap compte, servei al núvol, anàlisi o telemetria. Pot utilitzar xarxes locals, Bluetooth, fotos, càmera i micròfon, a més de modes de fons opcionals per a la ubicació i l'àudio aproximats; pregunta iOS abans de concedir l'accés.",
-      "openscreensharing": "Open Screen Sharing es connecta a ordinadors mitjançant macOS Screen Sharing, VNC i RDP. Pot utilitzar la xarxa local per trobar i connectar-se a ordinadors, i pot utilitzar el micròfon i l'àudio de fons per a la veu mentre està connectat.\n\nEl manifest de privadesa d'Apple del projecte indica que l'aplicació no fa un seguiment de l'usuari i no recull dades."
+      "openscreensharing": "Open Screen Sharing es connecta a ordinadors mitjançant macOS Screen Sharing, VNC i RDP. Pot utilitzar la xarxa local per trobar i connectar-se a ordinadors, i pot utilitzar el micròfon i l'àudio de fons per a la veu mentre està connectat.\n\nEl manifest de privadesa d'Apple del projecte indica que l'aplicació no fa un seguiment de l'usuari i no recull dades.",
+      "linuxrunner": "LinuxRunner executa programes ARM64 Linux i entorns d'escriptori opcionals a iPhone i iPad sense jailbreak; JIT és opcional. Els sistemes i modes Linux són descàrregues independents dins de l'aplicació i poden requerir molts gigabytes d'emmagatzematge. Els modes opcionals poden fer que SSH, RDP i serveis autoallotjats siguin accessibles a la vostra xarxa.\n\nL'aplicació declara l'accés a la xarxa local, els dispositius sèrie Bluetooth, la càmera, la ubicació i la ubicació de fons. iOS pregunta abans de concedir l'accés. Amunt diu que els modes estan desactivats fins que els instal·leu i els inicieu. Diu que la ubicació només s'utilitza per a programes Linux o per mantenir Linux en funcionament, i que LinuxRunner no l'emmagatzema ni l'envia. L'aplicació pot comprovar les actualitzacions de GitHub una vegada al dia tret que estigui desactivada. La revisió de Signet no va trobar cap SDK d'anàlisi ni d'informes d'error coneguts, però el llançament no té cap manifest de privadesa d'Apple. iOS 15 és un objectiu previst, no verificat àmpliament; upstream recomana dispositius i versions més nous."
     },
     "browse": {
       "title": "Explora apps",

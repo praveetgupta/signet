@@ -73,6 +73,7 @@ License summaries are review aids, not legal advice; the upstream license text c
 | [Reynard](https://github.com/minh-ton/reynard-browser) | GPLv3, with Firefox/Gecko components under MPLv2 | Web browser |
 | [Fladder](https://github.com/DonutWare/Fladder) | GPLv3 | Client for a user's own Jellyfin server |
 | [iSH](https://github.com/ish-app/ish) | GPLv3/GPLv2 with an App Store distribution exception | Alpine Linux shell |
+| [LinuxRunner](https://github.com/mxhm11cr/LinuxRunner) | GPLv3/GPLv2 with upstream licensing notices | ARM64 Linux programs and optional desktops; upstream explicitly offers the release IPA for sideloading and provides matching source; user-installed Linux systems/modes can use substantial storage and expose network services, while the app declares optional local-network, Bluetooth, camera, location and background-location access, automatically checks GitHub for updates unless disabled, and has no Apple privacy manifest |
 | [UTM](https://github.com/utmapp/UTM) | Apache-2.0 | Faster virtual machines when JIT is enabled |
 | [UTM SE](https://github.com/utmapp/UTM) | Apache-2.0 | Slower system emulation that works without JIT |
 | [StikDebug](https://github.com/StikDebug/StikDebug) | AGPLv3 | On-device debugger/JIT enabler |

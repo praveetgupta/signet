@@ -1498,13 +1498,15 @@
       "stikdebug": "Turns on JIT for apps that need it, on the device.",
       "feather": "Signs and installs apps on the device with your certificate.",
       "ish": "Run a small Alpine Linux shell entirely on your device.",
+      "linuxrunner": "Run ARM64 Linux apps and desktops on your device.",
       "utm": "Faster virtual machines; enable JIT via StikDebug or similar.",
       "utmSe": "Slower virtual machines that work without JIT."
     },
     "catalogDetails": {
       "itorrent": "iTorrent downloads and manages torrents with Files integration and background transfers. The iTorrent project states that it includes Firebase Analytics and Crashlytics for usage analytics and crash reporting.",
       "twindesk": "Use your iPhone or iPad with your Mac, Windows, or Linux computers as one desk, with screen sharing, file transfer, clipboard sync, notifications, camera, microphone, and remote control over Wi-Fi, USB, or Bluetooth.\n\nTwinDesk is designed to work locally. The TwinDesk project states that it has no account, cloud service, analytics, or telemetry. It can use local networking, Bluetooth, photos, camera, and microphone, plus optional background modes for rough location and audio; iOS asks before granting access.",
-      "openscreensharing": "Open Screen Sharing connects to computers through macOS Screen Sharing, VNC, and RDP. It can use the local network to find and connect to computers, and it can use the microphone and background audio for voice while connected.\n\nThe project's Apple privacy manifest states that the app does not track the user and does not collect data."
+      "openscreensharing": "Open Screen Sharing connects to computers through macOS Screen Sharing, VNC, and RDP. It can use the local network to find and connect to computers, and it can use the microphone and background audio for voice while connected.\n\nThe project's Apple privacy manifest states that the app does not track the user and does not collect data.",
+      "linuxrunner": "LinuxRunner runs ARM64 Linux programs and optional desktop environments on iPhone and iPad without a jailbreak; JIT is optional. Linux systems and modes are separate downloads inside the app and can require many gigabytes of storage. Optional modes can make SSH, RDP, and self-hosted services reachable on your network.\n\nThe app declares access to the local network, Bluetooth serial devices, the camera, location, and background location. iOS asks before granting access. Upstream says modes are off until you install and start them. It says location is used only for Linux programs or to keep Linux running, and that LinuxRunner does not store or send it. The app can check GitHub for updates once a day unless disabled. Signet's review found no known analytics or crash-reporting SDK, but the release has no Apple privacy manifest. iOS 15 is an intended target, not broadly verified; upstream recommends newer devices and versions."
     },
     "browse": {
       "title": "Browse apps",

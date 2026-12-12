@@ -1487,6 +1487,7 @@
       "stikdebug": "Slår JIT til på enheden for apps, der har brug for det.",
       "feather": "Signerer og installerer apps på enheden med dit certifikat.",
       "ish": "Kør en lille Alpine Linux-shell helt på din enhed.",
+      "linuxrunner": "Kør ARM64 Linux-apps og desktops på din enhed.",
       "utm": "Hurtige virtuelle maskiner; har brug for JIT fra StikDebug eller lignende.",
       "livecontainer": "Kører mange apps inde i én, ud over grænsen på 3 apps.",
       "delta": "Spil klassiske konsolspil med gemmepunkter og controllerunderstøttelse.",
@@ -1504,7 +1505,8 @@
     "catalogDetails": {
       "itorrent": "iTorrent downloader og administrerer torrents med filintegration og baggrundsoverførsler. iTorrent-projektet angiver, at det inkluderer Firebase Analytics og Crashlytics til brugsanalyse og nedbrudsrapportering.",
       "twindesk": "Brug din iPhone eller iPad med dine Mac-, Windows- eller Linux-computere som ét skrivebord med skærmdeling, filoverførsel, klippebordssynkronisering, meddelelser, kamera, mikrofon og fjernbetjening over Wi-Fi, USB eller Bluetooth.\n\nTwinDesk er designet til at fungere lokalt. TwinDesk-projektet angiver, at det ikke har nogen konto, cloud-tjeneste, analyse eller telemetri. Den kan bruge lokalt netværk, Bluetooth, fotos, kamera og mikrofon, plus valgfri baggrundstilstande til ujævn placering og lyd; iOS spørger, før der gives adgang.",
-      "openscreensharing": "Open Screen Sharing opretter forbindelse til computere via macOS Screen Sharing, VNC og RDP. Den kan bruge det lokale netværk til at finde og oprette forbindelse til computere, og den kan bruge mikrofonen og baggrundslyden til stemme, mens den er tilsluttet.\n\nI projektets Apple-privatlivsmanifest står der, at appen ikke sporer brugeren og indsamler ikke data."
+      "openscreensharing": "Open Screen Sharing opretter forbindelse til computere via macOS Screen Sharing, VNC og RDP. Den kan bruge det lokale netværk til at finde og oprette forbindelse til computere, og den kan bruge mikrofonen og baggrundslyden til stemme, mens den er tilsluttet.\n\nI projektets Apple-privatlivsmanifest står der, at appen ikke sporer brugeren og indsamler ikke data.",
+      "linuxrunner": "LinuxRunner kører ARM64 Linux-programmer og valgfri desktop-miljøer på iPhone og iPad uden jailbreak; JIT er valgfrit. Linux-systemer og -tilstande er separate downloads inde i appen og kan kræve mange gigabyte lagerplads. Valgfri tilstande kan gøre SSH, RDP og selvhostede tjenester tilgængelige på dit netværk.\n\nAppen erklærer adgang til det lokale netværk, seriel Bluetooth-enheder, kameraet, placering og baggrundsplacering. iOS spørger, før der gives adgang. Upstream siger, at tilstande er slået fra, indtil du installerer og starter dem. Det siger, at placering kun bruges til Linux-programmer eller for at holde Linux kørende, og at LinuxRunner ikke gemmer eller sender det. Appen kan tjekke GitHub for opdateringer én gang om dagen, medmindre den er deaktiveret. Signets anmeldelse fandt ingen kendte analyser eller nedbrudsrapporterende SDK, men udgivelsen har ikke noget Apple-privatlivsmanifest. iOS 15 er et tilsigtet mål, ikke bredt verificeret; upstream anbefaler nyere enheder og versioner."
     },
     "browse": {
       "title": "Gennemse apps",

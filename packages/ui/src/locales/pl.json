@@ -1487,6 +1487,7 @@
       "stikdebug": "Włącza JIT na urządzeniu dla aplikacji, które go potrzebują.",
       "feather": "Podpisuje i instaluje aplikacje na urządzeniu Twoim certyfikatem.",
       "ish": "Uruchamiaj małą powłokę Alpine Linux całkowicie na swoim urządzeniu.",
+      "linuxrunner": "Uruchom aplikacje i komputery stacjonarne ARM64 Linux na swoim urządzeniu.",
       "utm": "Szybkie maszyny wirtualne; potrzebuje JIT ze StikDebug lub podobnego.",
       "livecontainer": "Uruchamia wiele aplikacji wewnątrz jednej, ponad limit 3 aplikacji.",
       "delta": "Graj w klasyczne gry konsolowe ze stanami zapisu i obsługą kontrolerów.",
@@ -1504,7 +1505,8 @@
     "catalogDetails": {
       "itorrent": "iTorrent pobiera torrenty i zarządza nimi dzięki integracji plików i przesyłaniu w tle. Projekt iTorrent stwierdza, że ​​zawiera Firebase Analytics i Crashlytics do analizy użytkowania i raportowania awarii.",
       "twindesk": "Używaj iPhone'a lub iPada z komputerem Mac, Windows lub Linux jak z jednego biurka, udostępniając ekran, przesyłając pliki, synchronizując schowek, powiadomienia, kamerę, mikrofon i zdalne sterowanie przez Wi-Fi, USB lub Bluetooth.\n\nTwinDesk jest przeznaczony do pracy lokalnej. Projekt TwinDesk twierdzi, że nie ma konta, usługi w chmurze, analiz ani telemetrii. Może korzystać z sieci lokalnej, Bluetooth, zdjęć, aparatu i mikrofonu, a także opcjonalnych trybów tła dla dokładnej lokalizacji i dźwięku; iOS pyta przed udzieleniem dostępu.",
-      "openscreensharing": "Open Screen Sharing łączy się z komputerami poprzez udostępnianie ekranu macOS, VNC i RDP. Może korzystać z sieci lokalnej, aby znajdować komputery i łączyć się z nimi, a także może używać mikrofonu i dźwięku w tle do odtwarzania głosu podczas połączenia.\n\nW manifeście prywatności Apple zawartym w projekcie stwierdza się, że aplikacja nie śledzi użytkownika i nie zbiera danych."
+      "openscreensharing": "Open Screen Sharing łączy się z komputerami poprzez udostępnianie ekranu macOS, VNC i RDP. Może korzystać z sieci lokalnej, aby znajdować komputery i łączyć się z nimi, a także może używać mikrofonu i dźwięku w tle do odtwarzania głosu podczas połączenia.\n\nW manifeście prywatności Apple zawartym w projekcie stwierdza się, że aplikacja nie śledzi użytkownika i nie zbiera danych.",
+      "linuxrunner": "LinuxRunner obsługuje programy ARM64 Linux i opcjonalne środowiska graficzne na iPhonie i iPadzie bez jailbreaka; JIT jest opcjonalny. Systemy i tryby systemu Linux można pobrać osobno z aplikacji i mogą one wymagać wielu gigabajtów pamięci. Opcjonalne tryby umożliwiają dostęp do usług SSH, RDP i usług hostowanych samodzielnie w Twojej sieci.\n\nAplikacja deklaruje dostęp do sieci lokalnej, urządzeń szeregowych Bluetooth, kamery, lokalizacji i lokalizacji w tle. iOS pyta przed udzieleniem dostępu. Upstream mówi, że tryby są wyłączone, dopóki ich nie zainstalujesz i nie uruchomisz. Mówi, że lokalizacja jest używana tylko dla programów linuksowych lub do utrzymania działania Linuksa i że LinuxRunner jej nie przechowuje ani nie wysyła. Aplikacja może raz dziennie sprawdzać dostępność aktualizacji w serwisie GitHub, chyba że jest wyłączona. Przegląd firmy Signet nie wykazał żadnego znanego pakietu SDK do analiz ani raportowania awarii, ale w tej wersji nie ma manifestu prywatności Apple. iOS 15 jest celem zamierzonym, nie szerzej zweryfikowanym; upstream poleca nowsze urządzenia i wersje."
     },
     "browse": {
       "title": "Przeglądaj aplikacje",

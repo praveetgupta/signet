@@ -1487,6 +1487,7 @@
       "stikdebug": "Slår på JIT for apper som trenger det, på enheten.",
       "feather": "Signerer og installerer apper på enheten med sertifikatet ditt.",
       "ish": "Kjør et lite Alpine Linux-skall helt på enheten din.",
+      "linuxrunner": "Kjør ARM64 Linux-apper og skrivebord på enheten din.",
       "utm": "Raske virtuelle maskiner; trenger JIT fra StikDebug eller lignende.",
       "livecontainer": "Kjører mange apper inni én, forbi grensen på 3 apper.",
       "delta": "Spill klassiske konsollspill med lagringspunkter og kontrollerstøtte.",
@@ -1504,7 +1505,8 @@
     "catalogDetails": {
       "itorrent": "iTorrent laster ned og administrerer torrenter med filintegrasjon og bakgrunnsoverføringer. iTorrent-prosjektet sier at det inkluderer Firebase Analytics og Crashlytics for bruksanalyse og krasjrapportering.",
       "twindesk": "Bruk iPhone eller iPad med Mac-, Windows- eller Linux-datamaskiner som ett skrivebord, med skjermdeling, filoverføring, utklippstavlesynkronisering, varsler, kamera, mikrofon og fjernkontroll over Wi-Fi, USB eller Bluetooth.\n\nTwinDesk er designet for å fungere lokalt. TwinDesk-prosjektet sier at det ikke har noen konto, skytjeneste, analyse eller telemetri. Den kan bruke lokalt nettverk, Bluetooth, bilder, kamera og mikrofon, pluss valgfrie bakgrunnsmoduser for grov plassering og lyd; iOS spør før du gir tilgang.",
-      "openscreensharing": "Open Screen Sharing kobles til datamaskiner gjennom macOS Screen Sharing, VNC og RDP. Den kan bruke det lokale nettverket til å finne og koble til datamaskiner, og den kan bruke mikrofonen og bakgrunnslyden for stemme mens den er tilkoblet.\n\nProsjektets Apple-personvernmanifest sier at appen ikke sporer brukeren og samler ikke inn data."
+      "openscreensharing": "Open Screen Sharing kobles til datamaskiner gjennom macOS Screen Sharing, VNC og RDP. Den kan bruke det lokale nettverket til å finne og koble til datamaskiner, og den kan bruke mikrofonen og bakgrunnslyden for stemme mens den er tilkoblet.\n\nProsjektets Apple-personvernmanifest sier at appen ikke sporer brukeren og samler ikke inn data.",
+      "linuxrunner": "LinuxRunner kjører ARM64 Linux-programmer og valgfrie skrivebordsmiljøer på iPhone og iPad uten jailbreak; JIT er valgfritt. Linux-systemer og -moduser er separate nedlastinger inne i appen og kan kreve mange gigabyte lagringsplass. Valgfrie moduser kan gjøre SSH, RDP og selvvertsbaserte tjenester tilgjengelige på nettverket ditt.\n\nAppen erklærer tilgang til det lokale nettverket, seriell Bluetooth-enheter, kameraet, plassering og bakgrunnsplassering. iOS spør før du gir tilgang. Upstream sier at moduser er av til du installerer og starter dem. Det står at plassering bare brukes for Linux-programmer eller for å holde Linux i gang, og at LinuxRunner ikke lagrer eller sender det. Appen kan sjekke GitHub for oppdateringer en gang om dagen med mindre den er deaktivert. Signets anmeldelse fant ingen kjente analyser eller krasjrapporterende SDK, men utgivelsen har ikke noe Apples personvernmanifest. iOS 15 er et tiltenkt mål, ikke bredt verifisert; upstream anbefaler nyere enheter og versjoner."
     },
     "browse": {
       "title": "Bla gjennom apper",

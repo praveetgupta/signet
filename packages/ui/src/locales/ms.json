@@ -1487,6 +1487,7 @@
       "stikdebug": "Menghidupkan JIT untuk apl yang memerlukannya, pada peranti.",
       "feather": "Menandatangani dan memasang apl pada peranti dengan sijil anda.",
       "ish": "Jalankan shell Alpine Linux kecil sepenuhnya pada peranti anda.",
+      "linuxrunner": "Jalankan apl dan desktop ARM64 Linux pada peranti anda.",
       "utm": "Mesin maya pantas; memerlukan JIT daripada StikDebug atau yang serupa.",
       "livecontainer": "Menjalankan banyak apl di dalam satu apl, melepasi had 3 apl.",
       "delta": "Mainkan permainan konsol klasik dengan keadaan simpanan dan sokongan alat kawalan.",
@@ -1504,7 +1505,8 @@
     "catalogDetails": {
       "itorrent": "iTorrent memuat turun dan mengurus torrents dengan penyepaduan Fail dan pemindahan latar belakang. Projek iTorrent menyatakan bahawa ia termasuk Firebase Analytics dan Crashlytics untuk analisis penggunaan dan pelaporan ranap sistem.",
       "twindesk": "Gunakan iPhone atau iPad anda dengan komputer Mac, Windows atau Linux anda sebagai satu meja, dengan perkongsian skrin, pemindahan fail, penyegerakan papan keratan, pemberitahuan, kamera, mikrofon dan alat kawalan jauh melalui Wi-Fi, USB atau Bluetooth.\n\nTwinDesk direka untuk berfungsi secara tempatan. Projek TwinDesk menyatakan bahawa ia tidak mempunyai akaun, perkhidmatan awan, analitik atau telemetri. Ia boleh menggunakan rangkaian tempatan, Bluetooth, foto, kamera dan mikrofon, serta mod latar belakang pilihan untuk lokasi kasar dan audio; iOS bertanya sebelum memberikan akses.",
-      "openscreensharing": "Open Screen Sharing menyambung ke komputer melalui Perkongsian Skrin macOS, VNC dan RDP. Ia boleh menggunakan rangkaian tempatan untuk mencari dan menyambung ke komputer, dan ia boleh menggunakan mikrofon dan audio latar belakang untuk suara semasa disambungkan.\n\nManifes privasi Apple projek menyatakan bahawa apl itu tidak menjejaki pengguna dan tidak mengumpul data."
+      "openscreensharing": "Open Screen Sharing menyambung ke komputer melalui Perkongsian Skrin macOS, VNC dan RDP. Ia boleh menggunakan rangkaian tempatan untuk mencari dan menyambung ke komputer, dan ia boleh menggunakan mikrofon dan audio latar belakang untuk suara semasa disambungkan.\n\nManifes privasi Apple projek menyatakan bahawa apl itu tidak menjejaki pengguna dan tidak mengumpul data.",
+      "linuxrunner": "LinuxRunner menjalankan program ARM64 Linux dan persekitaran desktop pilihan pada iPhone dan iPad tanpa jailbreak; JIT adalah pilihan. Sistem dan mod Linux ialah muat turun berasingan dalam apl dan boleh memerlukan banyak gigabait storan. Mod pilihan boleh menjadikan SSH, RDP dan perkhidmatan dihoskan sendiri boleh dicapai pada rangkaian anda.\n\nApl mengisytiharkan akses kepada rangkaian tempatan, peranti bersiri Bluetooth, kamera, lokasi dan lokasi latar belakang. iOS bertanya sebelum memberikan akses. Hulu mengatakan mod dimatikan sehingga anda memasang dan memulakannya. Ia mengatakan lokasi hanya digunakan untuk program Linux atau untuk memastikan Linux berjalan, dan LinuxRunner tidak menyimpan atau menghantarnya. Apl ini boleh menyemak GitHub untuk kemas kini sekali sehari melainkan dilumpuhkan. Semakan Signet tidak menemui analitik atau SDK pelaporan ranap yang diketahui, tetapi keluaran itu tidak mempunyai manifes privasi Apple. iOS 15 ialah sasaran yang dimaksudkan, tidak disahkan secara meluas; huluan mengesyorkan peranti dan versi yang lebih baharu."
     },
     "browse": {
       "title": "Semak imbas apl",

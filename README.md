@@ -17,7 +17,7 @@ Visit the [Signet website](https://praveetgupta.github.io/signet/) for the produ
 
 ## What it does
 
-- Installs SideStore, LiveContainer, Delta, PPSSPP, Aidoku, iTorrent, Code, TwinDesk, Open Screen Sharing, Reynard, Fladder, iSH, UTM, UTM SE, other catalog apps, local `.ipa` files, and direct `.ipa` download links with a free or paid Apple ID.
+- Installs SideStore, LiveContainer, Delta, PPSSPP, Aidoku, iTorrent, Code, TwinDesk, Open Screen Sharing, Reynard, Fladder, iSH, LinuxRunner, UTM, UTM SE, other catalog apps, local `.ipa` files, and direct `.ipa` download links with a free or paid Apple ID.
 - Works from Windows, macOS, and Linux; Windows uses Apple's Apple Devices/iTunes device-service components without redistributing them.
 - Refreshes apps automatically before free-account seven-day profiles expire when the device is reachable. On macOS and Windows, Signet can stay behind the menu-bar/system-tray icon and open at login so renewal continues after the window closes.
 - Handles Apple ID sign-in, two-factor authentication, anisette-server failover, developer-team state, certificates, App IDs, profiles, pairing, and installation progress.

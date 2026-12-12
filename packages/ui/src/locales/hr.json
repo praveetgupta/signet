@@ -1487,6 +1487,7 @@
       "stikdebug": "Uključuje JIT za aplikacije koje ga trebaju, na uređaju.",
       "feather": "Potpisuje i instalira aplikacije na uređaju tvojim certifikatom.",
       "ish": "Pokrenite malu Alpine Linux ljusku u potpunosti na svom uređaju.",
+      "linuxrunner": "Pokrenite ARM64 Linux aplikacije i stolna računala na svom uređaju.",
       "utm": "Brzi virtualni strojevi; treba JIT iz StikDebuga ili slično.",
       "livecontainer": "Pokreće mnogo aplikacija unutar jedne, mimo ograničenja od 3 aplikacije.",
       "delta": "Igrajte klasične konzolne igre sa spremljenim stanjima i podrškom za kontrolere.",
@@ -1504,7 +1505,8 @@
     "catalogDetails": {
       "itorrent": "iTorrent preuzima i upravlja torrentima uz integraciju datoteka i pozadinske prijenose. Projekt iTorrent navodi da uključuje Firebase Analytics i Crashlytics za analizu korištenja i izvješćivanje o rušenju.",
       "twindesk": "Koristite svoj iPhone ili iPad sa svojim Mac, Windows ili Linux računalima kao jednim stolom, uz dijeljenje zaslona, ​​prijenos datoteka, sinkronizaciju međuspremnika, obavijesti, kameru, mikrofon i daljinsko upravljanje preko Wi-Fi-ja, USB-a ili Bluetootha.\n\nTwinDesk je dizajniran za lokalni rad. Projekt TwinDesk navodi da nema račun, uslugu u oblaku, analitiku ili telemetriju. Može koristiti lokalno umrežavanje, Bluetooth, fotografije, kameru i mikrofon, plus izborne pozadinske načine rada za grubu lokaciju i zvuk; iOS pita prije odobravanja pristupa.",
-      "openscreensharing": "Open Screen Sharing se povezuje s računalima putem macOS Screen Sharing, VNC i RDP. Može koristiti lokalnu mrežu za pronalaženje i povezivanje s računalima, a može koristiti mikrofon i pozadinski zvuk za glas dok je povezan.\n\nAppleov manifest o privatnosti projekta navodi da aplikacija ne prati korisnika i ne prikuplja podatke."
+      "openscreensharing": "Open Screen Sharing se povezuje s računalima putem macOS Screen Sharing, VNC i RDP. Može koristiti lokalnu mrežu za pronalaženje i povezivanje s računalima, a može koristiti mikrofon i pozadinski zvuk za glas dok je povezan.\n\nAppleov manifest o privatnosti projekta navodi da aplikacija ne prati korisnika i ne prikuplja podatke.",
+      "linuxrunner": "LinuxRunner pokreće ARM64 Linux programe i izborna desktop okruženja na iPhoneu i iPadu bez jailbreaka; JIT nije obavezan. Linux sustavi i načini rada zasebna su preuzimanja unutar aplikacije i mogu zahtijevati mnogo gigabajta prostora za pohranu. Izborni načini mogu učiniti SSH, RDP i usluge koje se samostalno hostiraju dostupnima na vašoj mreži.\n\nAplikacija deklarira pristup lokalnoj mreži, Bluetooth serijskim uređajima, kameri, lokaciji i lokaciji u pozadini. iOS pita prije odobravanja pristupa. Upstream kaže da su modovi isključeni dok ih ne instalirate i pokrenete. Kaže da se lokacija koristi samo za Linux programe ili za pokretanje Linuxa i da je LinuxRunner ne pohranjuje niti šalje. Aplikacija može provjeravati GitHub za ažuriranja jednom dnevno osim ako nije onemogućena. Signetov pregled nije pronašao poznatu analitiku ili SDK za izvješćivanje o padu, ali izdanje nema Appleov manifest privatnosti. iOS 15 je planirana meta, nije široko provjerena; upstream preporučuje novije uređaje i verzije."
     },
     "browse": {
       "title": "Pregled aplikacija",

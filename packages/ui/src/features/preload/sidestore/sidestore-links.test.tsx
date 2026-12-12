@@ -256,6 +256,30 @@ describe('SideStore links', () => {
     expect(
       within(screenSharing).queryByText(t('preload.catalog.openscreensharing'))
     ).toBeNull()
+
+    await user.click(
+      within(screenSharing).getByRole('button', {
+        name: t('preload.detail.close')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'LinuxRunner' })
+      })
+    )
+
+    const linuxRunner = await screen.findByRole('dialog')
+
+    expect(
+      within(linuxRunner).getByText(/Bluetooth serial devices, the camera/)
+    ).toBeDefined()
+    expect(
+      within(linuxRunner).getByText(/check GitHub for updates once a day/)
+    ).toBeDefined()
+    expect(
+      within(linuxRunner).queryByText(t('preload.catalog.linuxrunner'))
+    ).toBeNull()
   })
 
   it('adds a catalog app on the channel picked in its details', async () => {

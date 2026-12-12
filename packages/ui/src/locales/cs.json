@@ -1487,6 +1487,7 @@
       "stikdebug": "Zapíná na zařízení JIT pro aplikace, které ho potřebují.",
       "feather": "Podepisuje a instaluje aplikace na zařízení tvým certifikátem.",
       "ish": "Spouštějte malý shell Alpine Linux zcela na svém zařízení.",
+      "linuxrunner": "Spouštějte na svém zařízení aplikace a desktopy ARM64 Linux.",
       "utm": "Rychlé virtuální stroje; potřebuje JIT ze StikDebug nebo podobného.",
       "livecontainer": "Spouští mnoho aplikací v jedné, mimo limit 3 aplikací.",
       "delta": "Hrajte klasické konzolové hry s uloženými pozicemi a podporou ovladačů.",
@@ -1504,7 +1505,8 @@
     "catalogDetails": {
       "itorrent": "iTorrent stahuje a spravuje torrenty pomocí integrace souborů a přenosů na pozadí. Projekt iTorrent uvádí, že zahrnuje Firebase Analytics a Crashlytics pro analýzu využití a hlášení o selhání.",
       "twindesk": "Používejte svůj iPhone nebo iPad s počítači Mac, Windows nebo Linux jako jeden stůl se sdílením obrazovky, přenosem souborů, synchronizací schránky, upozorněními, fotoaparátem, mikrofonem a dálkovým ovládáním přes Wi-Fi, USB nebo Bluetooth.\n\nTwinDesk je navržen tak, aby fungoval lokálně. Projekt TwinDesk uvádí, že nemá žádný účet, cloudovou službu, analytiku ani telemetrii. Může používat místní síť, Bluetooth, fotografie, kameru a mikrofon plus volitelné režimy na pozadí pro hrubé umístění a zvuk; iOS se před udělením přístupu zeptá.",
-      "openscreensharing": "Open Screen Sharing se připojuje k počítačům prostřednictvím sdílení obrazovky macOS, VNC a RDP. Může použít místní síť k vyhledání a připojení k počítačům a během připojení může používat mikrofon a zvuk na pozadí pro hlas.\n\nManifest ochrany osobních údajů Apple projektu uvádí, že aplikace nesleduje uživatele a neshromažďuje data."
+      "openscreensharing": "Open Screen Sharing se připojuje k počítačům prostřednictvím sdílení obrazovky macOS, VNC a RDP. Může použít místní síť k vyhledání a připojení k počítačům a během připojení může používat mikrofon a zvuk na pozadí pro hlas.\n\nManifest ochrany osobních údajů Apple projektu uvádí, že aplikace nesleduje uživatele a neshromažďuje data.",
+      "linuxrunner": "LinuxRunner spouští linuxové programy ARM64 a volitelná desktopová prostředí na iPhone a iPad bez útěku z vězení; JIT je volitelný. Systémy a režimy Linuxu jsou samostatná stahování uvnitř aplikace a mohou vyžadovat mnoho gigabajtů úložiště. Volitelné režimy mohou zpřístupnit služby SSH, RDP a samoobslužné služby ve vaší síti.\n\nAplikace deklaruje přístup k místní síti, sériovým zařízením Bluetooth, kameře, umístění a umístění na pozadí. iOS se před udělením přístupu zeptá. Upstream říká, že režimy jsou vypnuté, dokud je nenainstalujete a nespustíte. Říká, že umístění se používá pouze pro linuxové programy nebo pro udržení Linuxu v chodu a že LinuxRunner je neukládá ani neodesílá. Aplikace může kontrolovat aktualizace GitHubu jednou denně, pokud není deaktivována. Recenze společnosti Signet nenalezla žádnou známou sadu SDK pro analýzu nebo hlášení selhání, ale vydání neobsahuje žádný manifest společnosti Apple o ochraně osobních údajů. iOS 15 je zamýšlený cíl, který není široce ověřen; upstream doporučuje novější zařízení a verze."
     },
     "browse": {
       "title": "Procházet aplikace",

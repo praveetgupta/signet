@@ -284,6 +284,24 @@
       }
     },
     {
+      "id": "linuxrunner",
+      "name": "LinuxRunner",
+      "bundleId": "dev.linuxrunner.app",
+      "kind": "app",
+      "license": "GPL-3.0 / GPL-2.0",
+      "iconUrl": "https://raw.githubusercontent.com/mxhm11cr/LinuxRunner/main/app/Assets.xcassets/LinuxRunnerAppIcon.appiconset/App%20Store.png",
+      "tint": "#162c42",
+      "minimumIos": "15.0",
+      "channels": {
+        "stable": {
+          "github": {
+            "repo": "mxhm11cr/LinuxRunner",
+            "asset": "LinuxRunner-*.ipa"
+          }
+        }
+      }
+    },
+    {
       "id": "utm",
       "name": "UTM",
       "bundleId": "com.utmapp.UTM",

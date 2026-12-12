@@ -1487,6 +1487,7 @@
       "stikdebug": "在裝置上為需要 JIT 的應用程式開啟 JIT。",
       "feather": "用你的憑證在裝置上簽署並安裝應用程式。",
       "ish": "完全在您的裝置上執行小型 Alpine Linux shell。",
+      "linuxrunner": "在您的裝置上執行 ARM64 Linux 應用程式和桌面。",
       "utm": "快速的虛擬機器；需要 StikDebug 或類似的 JIT。",
       "livecontainer": "在一個應用程式內運行多個應用程式，突破 3 個應用程式的上限。",
       "delta": "以即時存檔和控制器支援遊玩經典主機遊戲。",
@@ -1504,7 +1505,8 @@
     "catalogDetails": {
       "itorrent": "iTorrent 透過檔案整合和背景傳輸來下載和管理種子。 iTorrent 計畫聲稱它包括用於使用分析和崩潰報告的 Firebase Analytics 和 Crashlytics。",
       "twindesk": "將 iPhone 或 iPad 與 Mac、Windows 或 Linux 電腦用作辦公桌，提供螢幕共享、文件傳輸、剪貼簿同步、通知、相機、麥克風以及透過 Wi-Fi、USB 或藍牙進行遠端控制。\n\nTwinDesk 設計為本地工作。 TwinDesk 計畫聲稱它沒有帳戶、雲端服務、分析或遙測。它可以使用本地網路、藍牙、照片、相機和麥克風，以及用於粗略定位和音訊的可選背景模式； iOS 在授予存取權限之前會詢問。",
-      "openscreensharing": "Open Screen Sharing透過macOS螢幕共享、VNC和RDP連接到電腦。它可以使用本地網路查找並連接到計算機，並且可以在連接時使用麥克風和背景音訊進行語音。\n\n該專案的蘋果隱私清單指出，該應用程式不會追蹤用戶，也不會收集資料。"
+      "openscreensharing": "Open Screen Sharing透過macOS螢幕共享、VNC和RDP連接到電腦。它可以使用本地網路查找並連接到計算機，並且可以在連接時使用麥克風和背景音訊進行語音。\n\n該專案的蘋果隱私清單指出，該應用程式不會追蹤用戶，也不會收集資料。",
+      "linuxrunner": "LinuxRunner無需越獄即可在iPhone和iPad上運行ARM64 Linux程式和可選的桌面環境； JIT 是可選的。 Linux 系統和模式是在應用程式內單獨下載的，可能需要許多 GB 的儲存空間。可選模式可使 SSH、RDP 和自架服務在您的網路上可存取。\n\n該應用程式聲明對本地網路、藍牙串行設備、相機、位置和後台位置的存取。 iOS 在授予存取權限之前會進行詢問。上游表示，在您安裝並啟動它們之前，模式將處於關閉狀態。它說位置僅用於 Linux 程式或保持 Linux 運行，LinuxRunner 不會儲存或發送它。除非停用，否則該應用程式可以每天檢查 GitHub 一次更新。 Signet 的審查發現沒有已知的分析或崩潰報告 SDK，但該版本沒有 Apple 隱私清單。 iOS 15 是一個預期目標，尚未廣泛驗證；上游建議更新的裝置和版本。"
     },
     "browse": {
       "title": "瀏覽應用程式",
