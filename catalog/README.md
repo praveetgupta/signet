@@ -83,6 +83,14 @@ License summaries are review aids, not legal advice; the upstream license text c
 | [StikDebug](https://github.com/StikDebug/StikDebug) | AGPLv3 | On-device debugger/JIT enabler |
 | [Feather](https://github.com/khcrysalis/Feather) | GPLv3 | On-device app signer and installer |
 
+### Reviewed but not included
+
+These review notes are not criticism of the projects; they record why a candidate does not currently meet the inclusion policy.
+
+| Candidate | Review outcome |
+|---|---|
+| [DevilutionX](https://github.com/diasurgical/devilutionX) | The official 1.5.5 iOS release is maintained and checksum-verifiable, and the real IPA is unusually small and capability-clean. It is nevertheless distributed under the Sustainable Use License, which is not OSI-approved and limits use/distribution to internal, personal or non-commercial purposes. Because Signet may be commercially distributed, catalog inclusion needs broader written redistribution authorization from the authors. Users can still install the official IPA themselves through Add from a link or a local file. |
+
 ## Changing it
 
 Open a pull request that edits **both** `sources.json` and the built-in copy. CI validates the schema and checks that the two match. Check a change locally with:
