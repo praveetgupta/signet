@@ -45,6 +45,12 @@ const privacySummary = (capabilities: IpaCapabilityDeclarations): string => {
   if (!manifest.valid) return 'manifest=invalid'
   const parts = [
     manifest.tracking ? 'tracking' : undefined,
+    manifest.collectedData.some((entry) => entry.linked)
+      ? 'linked-data'
+      : undefined,
+    manifest.collectedData.some((entry) => entry.tracking)
+      ? 'tracking-data'
+      : undefined,
     list('domains', manifest.trackingDomains),
     list('collects', manifest.collectedDataTypes),
     list('apis', manifest.accessedApiTypes)

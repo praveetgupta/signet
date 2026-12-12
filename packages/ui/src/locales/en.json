@@ -1782,7 +1782,15 @@
       "insecureSome": "Declares network-security exceptions for unencrypted HTTP in the cases below.",
       "trackingDeclared": "Declares tracking as Apple defines it.",
       "debuggerAllowed": "Allows a debugger to attach. Some apps use this for JIT.",
-      "trackingDomainsDeclared": "Lists domains used for tracking."
+      "trackingDomainsDeclared": "Lists domains used for tracking.",
+      "linkedToUser": "Linked to you",
+      "notLinkedToUser": "Not linked to you",
+      "usedForTracking": "Used for tracking",
+      "purposes": "Purposes",
+      "reasons": "Reasons",
+      "noMainPrivacyManifest": "The main app has no privacy manifest.",
+      "nestedPrivacy": "Frameworks and extensions",
+      "emptyPrivacyManifest": "This manifest lists no tracking, collected data, or accessed APIs."
     }
   },
   "repair": {

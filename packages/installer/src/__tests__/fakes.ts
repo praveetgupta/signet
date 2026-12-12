@@ -641,7 +641,8 @@ const emptyCapabilities = {
   entitlementKeys: [],
   activeEntitlementKeys: [],
   fileSharingEnabled: false,
-  openingDocumentsInPlace: false
+  openingDocumentsInPlace: false,
+  nestedPrivacyManifests: []
 } as const
 
 const MAIN_IDS: Readonly<Record<string, string>> = {

@@ -146,7 +146,8 @@ const emptyCapabilities = {
   entitlementKeys: [],
   activeEntitlementKeys: [],
   fileSharingEnabled: false,
-  openingDocumentsInPlace: false
+  openingDocumentsInPlace: false,
+  nestedPrivacyManifests: []
 } as const
 
 const sideStoreCapabilities = {
@@ -200,9 +201,40 @@ const directFileCapabilities = {
     valid: true,
     tracking: false,
     trackingDomains: [],
-    collectedDataTypes: [],
-    accessedApiTypes: ['NSPrivacyAccessedAPICategoryFileTimestamp']
-  }
+    collectedDataTypes: ['NSPrivacyCollectedDataTypeUserID'],
+    accessedApiTypes: ['NSPrivacyAccessedAPICategoryFileTimestamp'],
+    collectedData: [
+      {
+        type: 'NSPrivacyCollectedDataTypeUserID',
+        linked: true,
+        tracking: false,
+        purposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality']
+      }
+    ],
+    accessedApis: [
+      {
+        type: 'NSPrivacyAccessedAPICategoryFileTimestamp',
+        reasons: ['C617.1']
+      }
+    ]
+  },
+  nestedPrivacyManifests: [
+    {
+      path: 'Frameworks/SQLite.framework',
+      valid: true,
+      tracking: false,
+      trackingDomains: [],
+      collectedDataTypes: [],
+      accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults'],
+      collectedData: [],
+      accessedApis: [
+        {
+          type: 'NSPrivacyAccessedAPICategoryUserDefaults',
+          reasons: ['CA92.1']
+        }
+      ]
+    }
+  ]
 }
 
 /** Enough realistic declarations for the browser host to demonstrate the pre-install access disclosure. */

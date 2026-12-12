@@ -1782,7 +1782,15 @@
       "insecureSome": "يعلن عن استثناءات أمان الشبكة لـ HTTP غير المشفر في الحالات أدناه.",
       "trackingDeclared": "تعلن عن التتبع كما تحدده Apple.",
       "debuggerAllowed": "يسمح بإرفاق مصحح الأخطاء. تستخدم بعض التطبيقات هذا لـ JIT.",
-      "trackingDomainsDeclared": "يسرد المجالات المستخدمة للتتبع."
+      "trackingDomainsDeclared": "يسرد المجالات المستخدمة للتتبع.",
+      "linkedToUser": "مرتبط بك",
+      "notLinkedToUser": "غير مرتبط بك",
+      "usedForTracking": "تستخدم للتتبع",
+      "purposes": "الأغراض",
+      "reasons": "الأسباب",
+      "noMainPrivacyManifest": "التطبيق الرئيسي ليس لديه بيان الخصوصية.",
+      "nestedPrivacy": "الأطر والإضافات",
+      "emptyPrivacyManifest": "لا يسرد هذا البيان أي تتبع أو بيانات تم جمعها أو واجهات برمجة التطبيقات التي تم الوصول إليها."
     }
   },
   "repair": {

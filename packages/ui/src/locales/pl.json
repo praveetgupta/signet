@@ -1782,7 +1782,15 @@
       "insecureSome": "Deklaruje wyjątki zabezpieczeń sieci dla niezaszyfrowanego protokołu HTTP w poniższych przypadkach.",
       "trackingDeclared": "Deklaruje śledzenie zgodnie z definicją Apple.",
       "debuggerAllowed": "Umożliwia dołączenie debugera. Niektóre aplikacje używają tego do JIT.",
-      "trackingDomainsDeclared": "Wyświetla listę domen używanych do śledzenia."
+      "trackingDomainsDeclared": "Wyświetla listę domen używanych do śledzenia.",
+      "linkedToUser": "Połączone z Tobą",
+      "notLinkedToUser": "Niepowiązane z Tobą",
+      "usedForTracking": "Używany do śledzenia",
+      "purposes": "Cele",
+      "reasons": "Powody",
+      "noMainPrivacyManifest": "Główna aplikacja nie zawiera manifestu dotyczącego prywatności.",
+      "nestedPrivacy": "Frameworki i rozszerzenia",
+      "emptyPrivacyManifest": "Ten manifest nie zawiera informacji o śledzeniu, zebranych danych ani interfejsach API, do których uzyskano dostęp."
     }
   },
   "repair": {

@@ -1782,7 +1782,15 @@
       "insecureSome": "Déclare des exceptions de sécurité réseau pour HTTP non chiffré dans les cas ci-dessous.",
       "trackingDeclared": "Déclare le suivi tel qu'Apple le définit.",
       "debuggerAllowed": "Permet à un débogueur de se connecter. Certaines applications l'utilisent pour JIT.",
-      "trackingDomainsDeclared": "Répertorie les domaines utilisés pour le suivi."
+      "trackingDomainsDeclared": "Répertorie les domaines utilisés pour le suivi.",
+      "linkedToUser": "Lié à vous",
+      "notLinkedToUser": "Pas lié à vous",
+      "usedForTracking": "Utilisé pour le suivi",
+      "purposes": "Objectifs",
+      "reasons": "Raisons",
+      "noMainPrivacyManifest": "L'application principale n'a pas de manifeste de confidentialité.",
+      "nestedPrivacy": "Frameworks et extensions",
+      "emptyPrivacyManifest": "Ce manifeste ne liste ni suivi, ni données collectées, ni API consultées."
     }
   },
   "repair": {

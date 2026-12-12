@@ -1782,7 +1782,15 @@
       "insecureSome": "V níže uvedených případech deklaruje výjimky zabezpečení sítě pro nešifrovaný HTTP.",
       "trackingDeclared": "Deklaruje sledování tak, jak jej definuje Apple.",
       "debuggerAllowed": "Umožňuje připojení ladicího programu. Některé aplikace to používají pro JIT.",
-      "trackingDomainsDeclared": "Uvádí domény používané pro sledování."
+      "trackingDomainsDeclared": "Uvádí domény používané pro sledování.",
+      "linkedToUser": "Propojeno s vámi",
+      "notLinkedToUser": "Nesouvisí s vámi",
+      "usedForTracking": "Používá se pro sledování",
+      "purposes": "Účely",
+      "reasons": "Důvody",
+      "noMainPrivacyManifest": "Hlavní aplikace nemá žádný manifest ochrany osobních údajů.",
+      "nestedPrivacy": "Rámce a rozšíření",
+      "emptyPrivacyManifest": "Tento manifest neuvádí žádná sledování, shromážděná data ani přístupová rozhraní API."
     }
   },
   "repair": {

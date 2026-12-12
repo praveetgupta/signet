@@ -1782,7 +1782,15 @@
       "insecureSome": "Mendeklarasikan pengecualian keamanan jaringan untuk HTTP yang tidak terenkripsi dalam kasus di bawah ini.",
       "trackingDeclared": "Menyatakan pelacakan sebagaimana Apple mendefinisikannya.",
       "debuggerAllowed": "Memungkinkan debugger untuk melampirkan. Beberapa aplikasi menggunakan ini untuk JIT.",
-      "trackingDomainsDeclared": "Mencantumkan domain yang digunakan untuk pelacakan."
+      "trackingDomainsDeclared": "Mencantumkan domain yang digunakan untuk pelacakan.",
+      "linkedToUser": "Tertaut ke Anda",
+      "notLinkedToUser": "Tidak terhubung dengan Anda",
+      "usedForTracking": "Digunakan untuk pelacakan",
+      "purposes": "Tujuan",
+      "reasons": "Alasan",
+      "noMainPrivacyManifest": "Aplikasi utama tidak memiliki manifes privasi.",
+      "nestedPrivacy": "Kerangka kerja dan ekstensi",
+      "emptyPrivacyManifest": "Manifes ini tidak mencantumkan pelacakan, data yang dikumpulkan, atau API yang diakses."
     }
   },
   "repair": {

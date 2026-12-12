@@ -1782,7 +1782,15 @@
       "insecureSome": "ประกาศข้อยกเว้นด้านความปลอดภัยเครือข่ายสำหรับ HTTP ที่ไม่ได้เข้ารหัสในกรณีด้านล่าง",
       "trackingDeclared": "ประกาศการติดตามตามที่ Apple กำหนด",
       "debuggerAllowed": "อนุญาตให้ดีบักเกอร์แนบ แอพบางตัวใช้สิ่งนี้สำหรับ JIT",
-      "trackingDomainsDeclared": "แสดงรายการโดเมนที่ใช้ในการติดตาม"
+      "trackingDomainsDeclared": "แสดงรายการโดเมนที่ใช้ในการติดตาม",
+      "linkedToUser": "เชื่อมโยงกับคุณ",
+      "notLinkedToUser": "ไม่ได้เชื่อมโยงกับคุณ",
+      "usedForTracking": "ใช้สำหรับการติดตาม",
+      "purposes": "วัตถุประสงค์",
+      "reasons": "เหตุผล",
+      "noMainPrivacyManifest": "แอปหลักไม่มีรายการความเป็นส่วนตัว",
+      "nestedPrivacy": "กรอบงานและส่วนขยาย",
+      "emptyPrivacyManifest": "ไฟล์ Manifest นี้ไม่แสดงรายการการติดตาม ข้อมูลที่รวบรวม หรือ API ที่เข้าถึง"
     }
   },
   "repair": {

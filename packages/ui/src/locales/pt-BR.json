@@ -1782,7 +1782,15 @@
       "insecureSome": "Declara exceções de segurança de rede para HTTP não criptografado nos casos abaixo.",
       "trackingDeclared": "Declara rastreamento conforme a Apple o define.",
       "debuggerAllowed": "Permite que um depurador seja anexado. Alguns aplicativos usam isso para JIT.",
-      "trackingDomainsDeclared": "Lista os domínios usados ​​para rastreamento."
+      "trackingDomainsDeclared": "Lista os domínios usados ​​para rastreamento.",
+      "linkedToUser": "Ligado a você",
+      "notLinkedToUser": "Não vinculado a você",
+      "usedForTracking": "Usado para rastreamento",
+      "purposes": "Finalidades",
+      "reasons": "Razões",
+      "noMainPrivacyManifest": "O aplicativo principal não possui manifesto de privacidade.",
+      "nestedPrivacy": "Estruturas e extensões",
+      "emptyPrivacyManifest": "Este manifesto não lista nenhum rastreamento, dados coletados ou APIs acessadas."
     }
   },
   "repair": {

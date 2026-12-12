@@ -32,7 +32,8 @@ const emptyCapabilities = {
   entitlementKeys: [],
   activeEntitlementKeys: [],
   fileSharingEnabled: false,
-  openingDocumentsInPlace: false
+  openingDocumentsInPlace: false,
+  nestedPrivacyManifests: []
 } as const
 
 const inspection = (app: Partial<InspectedApp> = {}): IpaInspection => ({

@@ -1782,7 +1782,15 @@
       "insecureSome": "Erklærer unntak for nettverkssikkerhet for ukryptert HTTP i tilfellene nedenfor.",
       "trackingDeclared": "Erklærer sporing slik Apple definerer det.",
       "debuggerAllowed": "Lar en debugger koble til. Noen apper bruker dette for JIT.",
-      "trackingDomainsDeclared": "Viser domener som brukes til sporing."
+      "trackingDomainsDeclared": "Viser domener som brukes til sporing.",
+      "linkedToUser": "Linket til deg",
+      "notLinkedToUser": "Ikke knyttet til deg",
+      "usedForTracking": "Brukes til sporing",
+      "purposes": "Formål",
+      "reasons": "Årsaker",
+      "noMainPrivacyManifest": "Hovedappen har ikke noe personvernmanifest.",
+      "nestedPrivacy": "Rammer og utvidelser",
+      "emptyPrivacyManifest": "Dette manifestet viser ingen sporing, innsamlede data eller tilgang til APIer."
     }
   },
   "repair": {

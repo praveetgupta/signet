@@ -28,7 +28,8 @@ const emptyCapabilities: CapabilityFacts = {
   entitlementKeys: [],
   activeEntitlementKeys: [],
   fileSharingEnabled: false,
-  openingDocumentsInPlace: false
+  openingDocumentsInPlace: false,
+  nestedPrivacyManifests: []
 }
 
 const capabilities: CapabilityFacts = {
@@ -70,7 +71,27 @@ const capabilities: CapabilityFacts = {
     tracking: false,
     trackingDomains: [],
     collectedDataTypes: ['NSPrivacyCollectedDataTypeUserID'],
-    accessedApiTypes: ['NSPrivacyAccessedAPICategoryFileTimestamp']
+    accessedApiTypes: ['NSPrivacyAccessedAPICategoryFileTimestamp'],
+    collectedData: [
+      {
+        type: 'NSPrivacyCollectedDataTypeUserID',
+        linked: true,
+        tracking: false,
+        purposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality']
+      },
+      {
+        type: 'NSPrivacyCollectedDataTypeName',
+        linked: false,
+        tracking: false,
+        purposes: []
+      }
+    ],
+    accessedApis: [
+      {
+        type: 'NSPrivacyAccessedAPICategoryFileTimestamp',
+        reasons: ['C617.1']
+      }
+    ]
   }
 }
 
@@ -104,6 +125,14 @@ describe('CapabilitiesDialog', () => {
     expect(screen.getByText('NSAllowsArbitraryLoadsInWebContent')).toBeDefined()
     expect(screen.getByText('example.test')).toBeDefined()
     expect(screen.getByText('NSPrivacyCollectedDataTypeUserID')).toBeDefined()
+    expect(screen.getByText(t('preload.access.linkedToUser'))).toBeDefined()
+    expect(screen.getByText(t('preload.access.notLinkedToUser'))).toBeDefined()
+    expect(screen.getByText(t('preload.access.purposes'))).toBeDefined()
+    expect(
+      screen.getByText('NSPrivacyCollectedDataTypePurposeAppFunctionality')
+    ).toBeDefined()
+    expect(screen.getByText(t('preload.access.reasons'))).toBeDefined()
+    expect(screen.getByText('C617.1')).toBeDefined()
     expect(
       screen.getByText('com.apple.developer.kernel.increased-memory-limit')
     ).toBeDefined()
@@ -126,6 +155,45 @@ describe('CapabilitiesDialog', () => {
     expect(screen.getByText(t('preload.access.noAtsExceptions'))).toBeDefined()
   })
 
+  it('shows nested framework privacy detail when the main app has no manifest', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={{
+          ...emptyCapabilities,
+          nestedPrivacyManifests: [
+            {
+              path: 'Frameworks/SQLite.framework',
+              valid: true,
+              tracking: false,
+              trackingDomains: [],
+              collectedDataTypes: [],
+              accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults'],
+              collectedData: [],
+              accessedApis: [
+                {
+                  type: 'NSPrivacyAccessedAPICategoryUserDefaults',
+                  reasons: ['CA92.1']
+                }
+              ]
+            }
+          ]
+        }}
+        onClose={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.access.noMainPrivacyManifest'))
+    ).toBeDefined()
+    expect(screen.getByText(t('preload.access.nestedPrivacy'))).toBeDefined()
+    expect(screen.getByText('Frameworks/SQLite.framework')).toBeDefined()
+    expect(
+      screen.getByText('NSPrivacyAccessedAPICategoryUserDefaults')
+    ).toBeDefined()
+    expect(screen.getByText('CA92.1')).toBeDefined()
+  })
+
   it('shows an unreadable privacy manifest as a warning', async () => {
     await renderInApp(
       <CapabilitiesDialog
@@ -137,7 +205,9 @@ describe('CapabilitiesDialog', () => {
             tracking: false,
             trackingDomains: [],
             collectedDataTypes: [],
-            accessedApiTypes: []
+            accessedApiTypes: [],
+            collectedData: [],
+            accessedApis: []
           }
         }}
         onClose={noop}
@@ -163,7 +233,9 @@ describe('CapabilitiesDialog', () => {
             tracking: true,
             trackingDomains: ['tracking.example'],
             collectedDataTypes: [],
-            accessedApiTypes: []
+            accessedApiTypes: [],
+            collectedData: [],
+            accessedApis: []
           }
         }}
         onClose={noop}
@@ -186,7 +258,9 @@ describe('CapabilitiesDialog', () => {
             tracking: false,
             trackingDomains: ['tracking.example'],
             collectedDataTypes: [],
-            accessedApiTypes: []
+            accessedApiTypes: [],
+            collectedData: [],
+            accessedApis: []
           }
         }}
         onClose={noop}
@@ -195,6 +269,53 @@ describe('CapabilitiesDialog', () => {
 
     expect(
       screen.getByText(t('preload.access.trackingDomainsDeclared'))
+    ).toBeDefined()
+  })
+
+  it('treats per-entry tracking as declared tracking and explains empty manifests', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={{
+          ...emptyCapabilities,
+          privacyManifest: {
+            valid: true,
+            tracking: false,
+            trackingDomains: [],
+            collectedDataTypes: ['NSPrivacyCollectedDataTypeUserID'],
+            accessedApiTypes: [],
+            collectedData: [
+              {
+                type: 'NSPrivacyCollectedDataTypeUserID',
+                linked: null,
+                tracking: true,
+                purposes: []
+              }
+            ],
+            accessedApis: []
+          },
+          nestedPrivacyManifests: [
+            {
+              path: 'Frameworks/Empty.framework',
+              valid: true,
+              tracking: false,
+              trackingDomains: [],
+              collectedDataTypes: [],
+              accessedApiTypes: [],
+              collectedData: [],
+              accessedApis: []
+            }
+          ]
+        }}
+        onClose={noop}
+      />
+    )
+
+    expect(screen.getByText(t('preload.access.trackingDeclared'))).toBeDefined()
+    expect(screen.getByText(t('preload.access.usedForTracking'))).toBeDefined()
+    expect(screen.queryByText(t('preload.access.notLinkedToUser'))).toBeNull()
+    expect(
+      screen.getByText(t('preload.access.emptyPrivacyManifest'))
     ).toBeDefined()
   })
 

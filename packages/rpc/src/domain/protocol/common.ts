@@ -9,7 +9,7 @@ import {
 } from '@signet/kernel'
 
 /** Bumped on any incompatible change; both sides ship together, so a mismatch is a bug, never negotiated. */
-export const PROTOCOL_VERSION = 4
+export const PROTOCOL_VERSION = 5
 
 export const versionSchema = z.literal(PROTOCOL_VERSION)
 

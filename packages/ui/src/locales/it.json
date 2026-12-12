@@ -1782,7 +1782,15 @@
       "insecureSome": "Dichiara eccezioni di sicurezza di rete per HTTP non crittografato nei casi seguenti.",
       "trackingDeclared": "Dichiara il tracciamento come lo definisce Apple.",
       "debuggerAllowed": "Consente a un debugger di collegarsi. Alcune app lo utilizzano per JIT.",
-      "trackingDomainsDeclared": "Elenca i domini utilizzati per il monitoraggio."
+      "trackingDomainsDeclared": "Elenca i domini utilizzati per il monitoraggio.",
+      "linkedToUser": "Collegato a te",
+      "notLinkedToUser": "Non collegato a te",
+      "usedForTracking": "Utilizzato per il monitoraggio",
+      "purposes": "Scopi",
+      "reasons": "Ragioni",
+      "noMainPrivacyManifest": "L'app principale non ha un manifest sulla privacy.",
+      "nestedPrivacy": "Framework ed estensioni",
+      "emptyPrivacyManifest": "Questo manifest non elenca alcun tracciamento, dati raccolti o API a cui si accede."
     }
   },
   "repair": {

@@ -1782,7 +1782,15 @@
       "insecureSome": "Verklaart netwerkbeveiligingsuitzonderingen voor niet-versleutelde HTTP in de onderstaande gevallen.",
       "trackingDeclared": "Verklaart tracking zoals Apple het definieert.",
       "debuggerAllowed": "Hiermee kan een debugger worden gekoppeld. Sommige apps gebruiken dit voor JIT.",
-      "trackingDomainsDeclared": "Geeft een overzicht van domeinen die worden gebruikt voor tracking."
+      "trackingDomainsDeclared": "Geeft een overzicht van domeinen die worden gebruikt voor tracking.",
+      "linkedToUser": "Gelinkt aan jou",
+      "notLinkedToUser": "Niet aan jou gekoppeld",
+      "usedForTracking": "Gebruikt voor tracking",
+      "purposes": "Doeleinden",
+      "reasons": "Redenen",
+      "noMainPrivacyManifest": "De hoofdapp heeft geen privacymanifest.",
+      "nestedPrivacy": "Kaders en uitbreidingen",
+      "emptyPrivacyManifest": "Dit manifest vermeldt geen tracking, verzamelde gegevens of geopende API's."
     }
   },
   "repair": {

@@ -1782,7 +1782,15 @@
       "insecureSome": "아래의 경우 암호화되지 않은 HTTP에 대한 네트워크 보안 예외를 선언합니다.",
       "trackingDeclared": "Apple이 정의한 대로 추적을 선언합니다.",
       "debuggerAllowed": "디버거 연결을 허용합니다. 일부 앱에서는 이를 JIT에 사용합니다.",
-      "trackingDomainsDeclared": "추적에 사용되는 도메인을 나열합니다."
+      "trackingDomainsDeclared": "추적에 사용되는 도메인을 나열합니다.",
+      "linkedToUser": "당신과 연결됨",
+      "notLinkedToUser": "귀하와 연결되지 않음",
+      "usedForTracking": "추적에 사용됨",
+      "purposes": "목적",
+      "reasons": "이유",
+      "noMainPrivacyManifest": "기본 앱에는 개인정보 보호 매니페스트가 없습니다.",
+      "nestedPrivacy": "프레임워크 및 확장",
+      "emptyPrivacyManifest": "이 매니페스트에는 추적, 수집된 데이터 또는 액세스된 API가 나열되지 않습니다."
     }
   },
   "repair": {

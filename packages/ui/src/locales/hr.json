@@ -1782,7 +1782,15 @@
       "insecureSome": "Proglašava iznimke mrežne sigurnosti za nekriptirani HTTP u slučajevima u nastavku.",
       "trackingDeclared": "Izjavljuje praćenje kako ga Apple definira.",
       "debuggerAllowed": "Omogućuje pričvršćivanje programa za ispravljanje pogrešaka. Neke aplikacije to koriste za JIT.",
-      "trackingDomainsDeclared": "Popisuje domene koje se koriste za praćenje."
+      "trackingDomainsDeclared": "Popisuje domene koje se koriste za praćenje.",
+      "linkedToUser": "Povezano s vama",
+      "notLinkedToUser": "Nije povezano s vama",
+      "usedForTracking": "Koristi se za praćenje",
+      "purposes": "Namjene",
+      "reasons": "Razlozi",
+      "noMainPrivacyManifest": "Glavna aplikacija nema manifest privatnosti.",
+      "nestedPrivacy": "Okviri i proširenja",
+      "emptyPrivacyManifest": "Ovaj manifest ne navodi praćenje, prikupljene podatke niti pristupane API-je."
     }
   },
   "repair": {

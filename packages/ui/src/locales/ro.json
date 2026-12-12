@@ -1782,7 +1782,15 @@
       "insecureSome": "Declara excepții de securitate de rețea pentru HTTP necriptat în cazurile de mai jos.",
       "trackingDeclared": "Declara urmărirea așa cum o definește Apple.",
       "debuggerAllowed": "Permite atașarea unui depanator. Unele aplicații folosesc acest lucru pentru JIT.",
-      "trackingDomainsDeclared": "Listează domeniile utilizate pentru urmărire."
+      "trackingDomainsDeclared": "Listează domeniile utilizate pentru urmărire.",
+      "linkedToUser": "Legat de tine",
+      "notLinkedToUser": "Nu este legat de tine",
+      "usedForTracking": "Folosit pentru urmărire",
+      "purposes": "Scopuri",
+      "reasons": "Motive",
+      "noMainPrivacyManifest": "Aplicația principală nu are niciun manifest de confidențialitate.",
+      "nestedPrivacy": "Cadre și extensii",
+      "emptyPrivacyManifest": "Acest manifest nu conține nicio urmărire, date colectate sau API-uri accesate."
     }
   },
   "repair": {

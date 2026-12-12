@@ -1782,7 +1782,15 @@
       "insecureSome": "מכריז על חריגים באבטחת רשת עבור HTTP לא מוצפן במקרים הבאים.",
       "trackingDeclared": "מכריזה על מעקב כפי שאפל מגדירה אותו.",
       "debuggerAllowed": "מאפשר לצרף מאתר באגים. אפליקציות מסוימות משתמשות בזה עבור JIT.",
-      "trackingDomainsDeclared": "מפרט דומיינים המשמשים למעקב."
+      "trackingDomainsDeclared": "מפרט דומיינים המשמשים למעקב.",
+      "linkedToUser": "מקושר אליך",
+      "notLinkedToUser": "לא מקושר אליך",
+      "usedForTracking": "משמש למעקב",
+      "purposes": "מטרות",
+      "reasons": "סיבות",
+      "noMainPrivacyManifest": "לאפליקציה הראשית אין מניפסט פרטיות.",
+      "nestedPrivacy": "מסגרות והרחבות",
+      "emptyPrivacyManifest": "מניפסט זה אינו מפרט מעקב, נתונים שנאספו או ממשקי API שניגשים אליהם."
     }
   },
   "repair": {

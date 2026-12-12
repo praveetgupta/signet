@@ -1782,7 +1782,15 @@
       "insecureSome": "在以下情况下声明未加密 HTTP 的网络安全例外。",
       "trackingDeclared": "按照 Apple 的定义声明跟踪。",
       "debuggerAllowed": "允许附加调试器。有些应用程序将其用于 JIT。",
-      "trackingDomainsDeclared": "列出用于跟踪的域。"
+      "trackingDomainsDeclared": "列出用于跟踪的域。",
+      "linkedToUser": "与您关联",
+      "notLinkedToUser": "未与您关联",
+      "usedForTracking": "用于跟踪",
+      "purposes": "目的",
+      "reasons": "原因",
+      "noMainPrivacyManifest": "主应用程序没有隐私清单。",
+      "nestedPrivacy": "框架和扩展",
+      "emptyPrivacyManifest": "此清单未列出跟踪、收集的数据或访问的 API 项目。"
     }
   },
   "repair": {

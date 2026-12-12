@@ -1782,7 +1782,15 @@
       "insecureSome": "Hálózatbiztonsági kivételeket deklarál a titkosítatlan HTTP esetén az alábbi esetekben.",
       "trackingDeclared": "A követést az Apple által meghatározott módon deklarálja.",
       "debuggerAllowed": "Lehetővé teszi a hibakereső csatolását. Egyes alkalmazások ezt használják a JIT-hez.",
-      "trackingDomainsDeclared": "Felsorolja a nyomon követéshez használt domaineket."
+      "trackingDomainsDeclared": "Felsorolja a nyomon követéshez használt domaineket.",
+      "linkedToUser": "Hozzád kapcsolva",
+      "notLinkedToUser": "Nincs hozzád kapcsolva",
+      "usedForTracking": "Nyomon követésre használják",
+      "purposes": "Célok",
+      "reasons": "Okok",
+      "noMainPrivacyManifest": "A fő alkalmazásnak nincs adatvédelmi jegyzéke.",
+      "nestedPrivacy": "Keretrendszerek és bővítmények",
+      "emptyPrivacyManifest": "Ez a jegyzék nem sorol fel nyomkövetést, gyűjtött adatokat vagy elért API-kat."
     }
   },
   "repair": {

@@ -1782,7 +1782,15 @@
       "insecureSome": "以下の場合、暗号化されていない HTTP に対するネットワーク セキュリティ例外を宣言します。",
       "trackingDeclared": "Apple の定義に従ってトラッキングを宣言します。",
       "debuggerAllowed": "デバッガーの接続を許可します。一部のアプリではこれを JIT に使用します。",
-      "trackingDomainsDeclared": "追跡に使用されるドメインをリストします。"
+      "trackingDomainsDeclared": "追跡に使用されるドメインをリストします。",
+      "linkedToUser": "あなたとリンクしています",
+      "notLinkedToUser": "あなたとはリンクされていません",
+      "usedForTracking": "追跡に使用されます",
+      "purposes": "目的",
+      "reasons": "理由",
+      "noMainPrivacyManifest": "メインアプリにはプライバシーマニフェストがありません。",
+      "nestedPrivacy": "フレームワークと拡張機能",
+      "emptyPrivacyManifest": "このマニフェストには、追跡、収集データ、アクセスAPIの項目はありません。"
     }
   },
   "repair": {

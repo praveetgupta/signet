@@ -1782,7 +1782,15 @@
       "insecureSome": "Deklariert Netzwerksicherheitsausnahmen für unverschlüsseltes HTTP in den folgenden Fällen.",
       "trackingDeclared": "Deklariert Tracking so, wie Apple es definiert.",
       "debuggerAllowed": "Ermöglicht das Anhängen eines Debuggers. Einige Apps nutzen dies für JIT.",
-      "trackingDomainsDeclared": "Listet die für die Nachverfolgung verwendeten Domänen auf."
+      "trackingDomainsDeclared": "Listet die für die Nachverfolgung verwendeten Domänen auf.",
+      "linkedToUser": "Mit Ihnen verknüpft",
+      "notLinkedToUser": "Nicht mit Ihnen verknüpft",
+      "usedForTracking": "Wird zur Nachverfolgung verwendet",
+      "purposes": "Zwecke",
+      "reasons": "Gründe",
+      "noMainPrivacyManifest": "Die Haupt-App verfügt über kein Datenschutzmanifest.",
+      "nestedPrivacy": "Frameworks und Erweiterungen",
+      "emptyPrivacyManifest": "In diesem Manifest sind kein Tracking, keine gesammelten Daten und keine aufgerufenen APIs aufgeführt."
     }
   },
   "repair": {

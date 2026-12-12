@@ -1782,7 +1782,15 @@
       "insecureSome": "Declara excepcions de seguretat de xarxa per a HTTP no xifrat en els casos següents.",
       "trackingDeclared": "Declara el seguiment tal com el defineix Apple.",
       "debuggerAllowed": "Permet adjuntar un depurador. Algunes aplicacions utilitzen això per a JIT.",
-      "trackingDomainsDeclared": "Llista els dominis utilitzats per al seguiment."
+      "trackingDomainsDeclared": "Llista els dominis utilitzats per al seguiment.",
+      "linkedToUser": "Enllaçat a tu",
+      "notLinkedToUser": "No està vinculat a tu",
+      "usedForTracking": "S'utilitza per al seguiment",
+      "purposes": "Propòsits",
+      "reasons": "Raons",
+      "noMainPrivacyManifest": "L'aplicació principal no té cap manifest de privadesa.",
+      "nestedPrivacy": "Marcs i extensions",
+      "emptyPrivacyManifest": "Aquest manifest no inclou cap seguiment, dades recollides ni API a les quals s'ha accedit."
     }
   },
   "repair": {

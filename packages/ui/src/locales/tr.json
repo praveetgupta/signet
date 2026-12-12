@@ -1782,7 +1782,15 @@
       "insecureSome": "Aşağıdaki durumlarda şifrelenmemiş HTTP için ağ güvenliği istisnalarını bildirir.",
       "trackingDeclared": "İzlemeyi Apple'ın tanımladığı şekilde bildirir.",
       "debuggerAllowed": "Bir hata ayıklayıcının eklenmesine izin verir. Bazı uygulamalar bunu JIT için kullanır.",
-      "trackingDomainsDeclared": "İzleme için kullanılan etki alanlarını listeler."
+      "trackingDomainsDeclared": "İzleme için kullanılan etki alanlarını listeler.",
+      "linkedToUser": "Sana bağlı",
+      "notLinkedToUser": "seninle bağlantılı değil",
+      "usedForTracking": "İzleme için kullanılır",
+      "purposes": "Amaçlar",
+      "reasons": "Sebepler",
+      "noMainPrivacyManifest": "Ana uygulamanın gizlilik bildirimi yoktur.",
+      "nestedPrivacy": "Çerçeveler ve uzantılar",
+      "emptyPrivacyManifest": "Bu manifestte hiçbir izleme, toplanan veri veya erişilen API listelenmez."
     }
   },
   "repair": {

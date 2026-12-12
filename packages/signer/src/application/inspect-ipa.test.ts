@@ -173,7 +173,8 @@ describe('inspectIpa', () => {
           'keychain-access-groups'
         ],
         fileSharingEnabled: false,
-        openingDocumentsInPlace: false
+        openingDocumentsInPlace: false,
+        nestedPrivacyManifests: []
       }
     })
 
@@ -240,12 +241,22 @@ describe('inspectIpa', () => {
                 [
                   'NSPrivacyCollectedDataType',
                   'NSPrivacyCollectedDataTypeUserID'
+                ],
+                ['NSPrivacyCollectedDataTypeLinked', true],
+                [
+                  'NSPrivacyCollectedDataTypePurposes',
+                  ['NSPrivacyCollectedDataTypePurposeAppFunctionality']
                 ]
               ]),
               createDict([
                 [
                   'NSPrivacyCollectedDataType',
                   'NSPrivacyCollectedDataTypeUserID'
+                ],
+                ['NSPrivacyCollectedDataTypeTracking', true],
+                [
+                  'NSPrivacyCollectedDataTypePurposes',
+                  ['NSPrivacyCollectedDataTypePurposeAnalytics']
                 ]
               ])
             ]
@@ -257,7 +268,15 @@ describe('inspectIpa', () => {
                 [
                   'NSPrivacyAccessedAPIType',
                   'NSPrivacyAccessedAPICategoryUserDefaults'
-                ]
+                ],
+                ['NSPrivacyAccessedAPITypeReasons', ['CA92.1']]
+              ]),
+              createDict([
+                [
+                  'NSPrivacyAccessedAPIType',
+                  'NSPrivacyAccessedAPICategoryUserDefaults'
+                ],
+                ['NSPrivacyAccessedAPITypeReasons', ['35C9.1']]
               ])
             ]
           ]
@@ -304,8 +323,26 @@ describe('inspectIpa', () => {
         tracking: true,
         trackingDomains: ['example.test'],
         collectedDataTypes: ['NSPrivacyCollectedDataTypeUserID'],
-        accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults']
-      }
+        accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults'],
+        collectedData: [
+          {
+            type: 'NSPrivacyCollectedDataTypeUserID',
+            linked: true,
+            tracking: true,
+            purposes: [
+              'NSPrivacyCollectedDataTypePurposeAnalytics',
+              'NSPrivacyCollectedDataTypePurposeAppFunctionality'
+            ]
+          }
+        ],
+        accessedApis: [
+          {
+            type: 'NSPrivacyAccessedAPICategoryUserDefaults',
+            reasons: ['35C9.1', 'CA92.1']
+          }
+        ]
+      },
+      nestedPrivacyManifests: []
     })
   })
 
@@ -408,6 +445,88 @@ describe('inspectIpa', () => {
     ).toBe(false)
   })
 
+  it('reports privacy manifests inside nested frameworks', async () => {
+    const tree = fixtureAppTree()
+    addBundle(tree, 'Frameworks/OpenSSL.framework', [
+      ['CFBundleIdentifier', 'org.openssl.framework']
+    ])
+    addBundle(tree, 'Frameworks/Evil\u202e.framework', [
+      ['CFBundleIdentifier', 'com.example.evil']
+    ])
+    setFile(
+      tree,
+      'Frameworks/Evil\u202e.framework/PrivacyInfo.xcprivacy',
+      serializeXmlPlist(createDict([]))
+    )
+    setFile(
+      tree,
+      'Frameworks/OpenSSL.framework/PrivacyInfo.xcprivacy',
+      serializeXmlPlist(
+        createDict([
+          [
+            'NSPrivacyAccessedAPITypes',
+            [
+              createDict([
+                [
+                  'NSPrivacyAccessedAPIType',
+                  'NSPrivacyAccessedAPICategoryFileTimestamp'
+                ],
+                ['NSPrivacyAccessedAPITypeReasons', ['C617.1']]
+              ])
+            ]
+          ]
+        ])
+      )
+    )
+
+    setFile(
+      tree,
+      'Frameworks/ResourceOnly.framework/PrivacyInfo.xcprivacy',
+      serializeXmlPlist(createDict([]))
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+
+    expect(inspection.capabilities.privacyManifest).toBeUndefined()
+    expect(inspection.capabilities.nestedPrivacyManifests).toEqual([
+      {
+        valid: true,
+        tracking: false,
+        trackingDomains: [],
+        collectedDataTypes: [],
+        accessedApiTypes: [],
+        collectedData: [],
+        accessedApis: [],
+        path: 'Frameworks/Evil.framework'
+      },
+      {
+        path: 'Frameworks/OpenSSL.framework',
+        valid: true,
+        tracking: false,
+        trackingDomains: [],
+        collectedDataTypes: [],
+        accessedApiTypes: ['NSPrivacyAccessedAPICategoryFileTimestamp'],
+        collectedData: [],
+        accessedApis: [
+          {
+            type: 'NSPrivacyAccessedAPICategoryFileTimestamp',
+            reasons: ['C617.1']
+          }
+        ]
+      },
+      {
+        valid: true,
+        tracking: false,
+        trackingDomains: [],
+        collectedDataTypes: [],
+        accessedApiTypes: [],
+        collectedData: [],
+        accessedApis: [],
+        path: 'Frameworks/ResourceOnly.framework'
+      }
+    ])
+  })
+
   it('bounds and sanitizes hostile capability fact values', async () => {
     const tree = fixtureAppTree()
     setInfoKey(
@@ -464,7 +583,8 @@ describe('inspectIpa', () => {
                 [
                   'NSPrivacyCollectedDataType',
                   'NSPrivacyCollectedDataTypeUserID\u202e'
-                ]
+                ],
+                ['NSPrivacyCollectedDataTypePurposes', ['purpose\u202e']]
               ])
             ]
           ],
@@ -475,7 +595,8 @@ describe('inspectIpa', () => {
                 [
                   'NSPrivacyAccessedAPIType',
                   'NSPrivacyAccessedAPICategoryFileTimestamp\u202e'
-                ]
+                ],
+                ['NSPrivacyAccessedAPITypeReasons', ['reason\u202e']]
               ])
             ]
           ]
@@ -520,6 +641,20 @@ describe('inspectIpa', () => {
     expect(capabilities.privacyManifest?.accessedApiTypes).toEqual([
       'NSPrivacyAccessedAPICategoryFileTimestamp'
     ])
+    expect(capabilities.privacyManifest?.collectedData).toEqual([
+      {
+        type: 'NSPrivacyCollectedDataTypeUserID',
+        linked: null,
+        tracking: false,
+        purposes: ['purpose']
+      }
+    ])
+    expect(capabilities.privacyManifest?.accessedApis).toEqual([
+      {
+        type: 'NSPrivacyAccessedAPICategoryFileTimestamp',
+        reasons: ['reason']
+      }
+    ])
     expect(capabilities.activeEntitlementKeys).toContain(
       'com.apple.developer.bad'
     )
@@ -541,7 +676,9 @@ describe('inspectIpa', () => {
       tracking: false,
       trackingDomains: [],
       collectedDataTypes: [],
-      accessedApiTypes: []
+      accessedApiTypes: [],
+      collectedData: [],
+      accessedApis: []
     })
   })
 

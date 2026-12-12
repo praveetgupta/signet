@@ -1782,7 +1782,15 @@
       "insecureSome": "Khai báo các ngoại lệ về bảo mật mạng đối với HTTP không được mã hóa trong các trường hợp bên dưới.",
       "trackingDeclared": "Tuyên bố theo dõi như Apple định nghĩa.",
       "debuggerAllowed": "Cho phép đính kèm trình gỡ lỗi. Một số ứng dụng sử dụng điều này cho JIT.",
-      "trackingDomainsDeclared": "Liệt kê các tên miền được sử dụng để theo dõi."
+      "trackingDomainsDeclared": "Liệt kê các tên miền được sử dụng để theo dõi.",
+      "linkedToUser": "Đã liên kết với bạn",
+      "notLinkedToUser": "Không liên kết với bạn",
+      "usedForTracking": "Dùng để theo dõi",
+      "purposes": "Mục đích",
+      "reasons": "Lý do",
+      "noMainPrivacyManifest": "Ứng dụng chính không có bảng kê khai quyền riêng tư.",
+      "nestedPrivacy": "Khung và phần mở rộng",
+      "emptyPrivacyManifest": "Tệp kê khai này không liệt kê dữ liệu theo dõi, dữ liệu được thu thập hoặc API được truy cập."
     }
   },
   "repair": {

@@ -1782,7 +1782,15 @@
       "insecureSome": "Ilmoittaa verkkoturvallisuuspoikkeukset salaamattomalle HTTP:lle alla olevissa tapauksissa.",
       "trackingDeclared": "Ilmoittaa seurannan Applen määrittelemällä tavalla.",
       "debuggerAllowed": "Mahdollistaa debuggerin liittämisen. Jotkut sovellukset käyttävät tätä JIT:lle.",
-      "trackingDomainsDeclared": "Luetteloi seurantaan käytetyt verkkotunnukset."
+      "trackingDomainsDeclared": "Luetteloi seurantaan käytetyt verkkotunnukset.",
+      "linkedToUser": "Linkitetty sinuun",
+      "notLinkedToUser": "Ei linkitetty sinuun",
+      "usedForTracking": "Käytetään seurantaan",
+      "purposes": "Tarkoitukset",
+      "reasons": "Syitä",
+      "noMainPrivacyManifest": "Pääsovelluksella ei ole tietosuojaluetteloa.",
+      "nestedPrivacy": "Kehykset ja laajennukset",
+      "emptyPrivacyManifest": "Tämä luettelo ei sisällä seurantaa, kerättyjä tietoja tai käytettyjä sovellusliittymiä."
     }
   },
   "repair": {

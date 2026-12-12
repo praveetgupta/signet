@@ -1,11 +1,15 @@
 // Permission and privacy facts an IPA declares, as exact Apple key names for maintainers and later UI disclosure.
 
+import { BUNDLE_SUFFIXES } from '@signer/domain/bundle/constants.ts'
 import { readFile } from '@signer/domain/bundle/tree.ts'
 import type { BundleTree, CodeBundle } from '@signer/domain/bundle/types.ts'
 import type { PlistLimits } from '@signer/domain/config.ts'
 import { stringsOf } from '@signer/domain/dict.ts'
 import type {
   IpaCapabilityDeclarations,
+  IpaNestedPrivacyManifest,
+  IpaPrivacyAccessedApi,
+  IpaPrivacyCollectedData,
   IpaPrivacyManifestSummary,
   IpaTransportSecurity,
   IpaUsageDescription
@@ -68,19 +72,82 @@ const boundedFacts = (values: readonly string[]): string[] =>
       .filter((value): value is string => value !== undefined)
   ).slice(0, MAX_FACT_VALUES)
 
-const stringsInDicts = (
-  value: PlistValue | undefined,
-  key: string
-): string[] =>
+const privacyDicts = (value: PlistValue | undefined): PlistDict[] =>
   Array.isArray(value)
-    ? value.flatMap((entry) => {
-        if (!isPlistDict(entry)) return []
-
-        const text = stringAt(entry, key)
-
-        return text ? [text] : []
-      })
+    ? value.filter((entry): entry is PlistDict => isPlistDict(entry))
     : []
+
+const privacyType = (entry: PlistDict, key: string): string | undefined => {
+  const raw = stringAt(entry, key)
+
+  return raw ? normalizeFactValue(raw) : undefined
+}
+
+/** Apple expects one entry per data type; malformed duplicates are merged conservatively so linkage/tracking is not hidden. */
+const collectedDataOf = (
+  value: PlistValue | undefined
+): IpaPrivacyCollectedData[] => {
+  const byType = new Map<
+    string,
+    { linked: boolean | null; tracking: boolean; purposes: string[] }
+  >()
+
+  for (const entry of privacyDicts(value)) {
+    const type = privacyType(entry, 'NSPrivacyCollectedDataType')
+    if (!type) continue
+
+    const current = byType.get(type) ?? {
+      linked: null,
+      tracking: false,
+      purposes: []
+    }
+    if (entry.NSPrivacyCollectedDataTypeLinked === true) current.linked = true
+    if (
+      entry.NSPrivacyCollectedDataTypeLinked === false &&
+      current.linked !== true
+    )
+      current.linked = false
+    current.tracking ||= entry.NSPrivacyCollectedDataTypeTracking === true
+    current.purposes.push(
+      ...stringsOf(entry.NSPrivacyCollectedDataTypePurposes)
+    )
+    byType.set(type, current)
+  }
+
+  return [...byType.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .slice(0, MAX_FACT_VALUES)
+    .map(([type, entry]) => ({
+      type,
+      linked: entry.linked,
+      tracking: entry.tracking,
+      purposes: boundedFacts(entry.purposes)
+    }))
+}
+
+/** Apple expects one entry per API type; malformed duplicates are merged conservatively so no declared reason is hidden. */
+const accessedApisOf = (
+  value: PlistValue | undefined
+): IpaPrivacyAccessedApi[] => {
+  const byType = new Map<string, { reasons: string[] }>()
+
+  for (const entry of privacyDicts(value)) {
+    const type = privacyType(entry, 'NSPrivacyAccessedAPIType')
+    if (!type) continue
+
+    const current = byType.get(type) ?? { reasons: [] }
+    current.reasons.push(...stringsOf(entry.NSPrivacyAccessedAPITypeReasons))
+    byType.set(type, current)
+  }
+
+  return [...byType.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .slice(0, MAX_FACT_VALUES)
+    .map(([type, entry]) => ({
+      type,
+      reasons: boundedFacts(entry.reasons)
+    }))
+}
 
 const requiredCapabilities = (value: PlistValue | undefined): string[] => {
   if (Array.isArray(value)) return boundedFacts(stringsOf(value))
@@ -137,35 +204,38 @@ const invalidPrivacyManifest = (): IpaPrivacyManifestSummary => ({
   tracking: false,
   trackingDomains: [],
   collectedDataTypes: [],
-  accessedApiTypes: []
+  accessedApiTypes: [],
+  collectedData: [],
+  accessedApis: []
 })
 
 const privacyManifest = (
   tree: BundleTree,
-  limits: PlistLimits
+  limits: PlistLimits,
+  bundlePath = ''
 ): IpaPrivacyManifestSummary | undefined => {
-  const bytes = readFile(tree, PRIVACY_MANIFEST)
+  const bytes = readFile(
+    tree,
+    bundlePath ? `${bundlePath}/${PRIVACY_MANIFEST}` : PRIVACY_MANIFEST
+  )
   if (!bytes) return undefined
   try {
     const value = parsePlist(bytes, limits)
     if (!isPlistDict(value)) return invalidPrivacyManifest()
+
+    const collectedData = collectedDataOf(value.NSPrivacyCollectedDataTypes)
+    const accessedApis = accessedApisOf(value.NSPrivacyAccessedAPITypes)
 
     return {
       valid: true,
       tracking: value.NSPrivacyTracking === true,
       trackingDomains: boundedFacts(stringsOf(value.NSPrivacyTrackingDomains)),
       collectedDataTypes: boundedFacts(
-        stringsInDicts(
-          value.NSPrivacyCollectedDataTypes,
-          'NSPrivacyCollectedDataType'
-        )
+        collectedData.map((entry) => entry.type)
       ),
-      accessedApiTypes: boundedFacts(
-        stringsInDicts(
-          value.NSPrivacyAccessedAPITypes,
-          'NSPrivacyAccessedAPIType'
-        )
-      )
+      accessedApiTypes: boundedFacts(accessedApis.map((entry) => entry.type)),
+      collectedData,
+      accessedApis
     }
   } catch {
     return invalidPrivacyManifest()
@@ -205,6 +275,31 @@ const explanationsOf = (value: PlistValue | undefined): string[] =>
         .filter((text): text is string => text !== undefined)
     )
   ].slice(0, MAX_EXPLANATIONS_PER_PERMISSION)
+
+/** Privacy manifests in nested bundle directories, including resource-only frameworks; paths are display-safe because IPA paths are hostile input too. */
+const nestedPrivacyManifests = (
+  tree: BundleTree,
+  limits: PlistLimits
+): IpaNestedPrivacyManifest[] => {
+  const byPath = new Map<string, IpaNestedPrivacyManifest>()
+  const suffix = `/${PRIVACY_MANIFEST}`
+
+  for (const filePath of tree.keys()) {
+    if (!filePath.endsWith(suffix)) continue
+    const bundlePath = filePath.slice(0, -suffix.length)
+    if (!BUNDLE_SUFFIXES.some(([ending]) => bundlePath.endsWith(ending)))
+      continue
+
+    const manifest = privacyManifest(tree, limits, bundlePath)
+    const path = normalizeFactValue(bundlePath)
+    if (!manifest || !path || byPath.has(path)) continue
+    byPath.set(path, { ...manifest, path })
+  }
+
+  return [...byPath.values()]
+    .sort((left, right) => left.path.localeCompare(right.path))
+    .slice(0, MAX_FACT_VALUES)
+}
 
 const USAGE_DESCRIPTION_KEY = /^NS[A-Za-z0-9]*UsageDescription[A-Za-z0-9]*$/
 const MAX_USAGE_DESCRIPTION_KEY_LENGTH = 128
@@ -279,6 +374,7 @@ export const capabilityDeclarations = (
     ),
     fileSharingEnabled: info.UIFileSharingEnabled === true,
     openingDocumentsInPlace: info.LSSupportsOpeningDocumentsInPlace === true,
-    ...(manifest ? { privacyManifest: manifest } : {})
+    ...(manifest ? { privacyManifest: manifest } : {}),
+    nestedPrivacyManifests: nestedPrivacyManifests(tree, limits)
   }
 }

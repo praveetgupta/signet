@@ -82,14 +82,38 @@ export type InspectedBundle = {
   readonly name: string
 }
 
+/** One collected-data entry from Apple's privacy manifest, merged by type when a malformed manifest repeats one. */
+export type IpaPrivacyCollectedData = {
+  readonly type: string
+  /** True/false when declared; null when the manifest omits linkage, so absence is not misreported as a privacy promise. */
+  readonly linked: boolean | null
+  readonly tracking: boolean
+  readonly purposes: readonly string[]
+}
+
+/** One required-reason API entry from Apple's privacy manifest, merged by type when a malformed manifest repeats one. */
+export type IpaPrivacyAccessedApi = {
+  readonly type: string
+  readonly reasons: readonly string[]
+}
+
 /** The meaningful facts of the app's own privacy manifest, without carrying its arbitrary XML forward. */
 export type IpaPrivacyManifestSummary = {
   /** False when the file exists but is not a readable plist dictionary. */
   readonly valid: boolean
   readonly tracking: boolean
   readonly trackingDomains: readonly string[]
+  /** Flat exact collected-data types, retained for compact summaries. */
   readonly collectedDataTypes: readonly string[]
+  /** Flat exact required-reason API types, retained for compact summaries. */
   readonly accessedApiTypes: readonly string[]
+  readonly collectedData: readonly IpaPrivacyCollectedData[]
+  readonly accessedApis: readonly IpaPrivacyAccessedApi[]
+}
+
+/** A privacy manifest inside a nested framework, extension, watch or test bundle, with its display-safe bundle path. */
+export type IpaNestedPrivacyManifest = IpaPrivacyManifestSummary & {
+  readonly path: string
 }
 
 /** The ways an app weakens or narrows App Transport Security. */
@@ -131,6 +155,8 @@ export type IpaCapabilityDeclarations = {
   readonly openingDocumentsInPlace: boolean
   /** The app bundle's own `PrivacyInfo.xcprivacy`; absent when the IPA has none. */
   readonly privacyManifest?: IpaPrivacyManifestSummary
+  /** Privacy manifests inside nested bundle directories, including frameworks. */
+  readonly nestedPrivacyManifests: readonly IpaNestedPrivacyManifest[]
 }
 
 export type IpaInspection = {

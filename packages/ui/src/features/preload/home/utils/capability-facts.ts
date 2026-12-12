@@ -74,16 +74,14 @@ export const securityFactGroups = (capabilities: CapabilityFacts) =>
     }
   ])
 
-/** The meaningful values of a valid root privacy manifest, without carrying arbitrary plist data forward. */
+/** Tracking-level values of a valid privacy manifest; collected data and accessed APIs need their richer per-entry display. */
 export const privacyFactGroups = (
   manifest: NonNullable<CapabilityFacts['privacyManifest']>
 ) =>
   factGroups([
     {
       label: plistLabel.tracking,
-      values: [manifest.tracking ? 'true' : 'false']
+      values: manifest.tracking ? ['true'] : []
     },
-    { label: plistLabel.trackingDomains, values: manifest.trackingDomains },
-    { label: plistLabel.collectedData, values: manifest.collectedDataTypes },
-    { label: plistLabel.accessedApis, values: manifest.accessedApiTypes }
+    { label: plistLabel.trackingDomains, values: manifest.trackingDomains }
   ])
