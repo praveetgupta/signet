@@ -81,11 +81,48 @@ const htmlText = async (
   return utf8Decode(body)
 }
 
-const releaseFragmentLocation = (
-  html: string,
+const expandedAssetsLocation = (
+  value: string,
   webOrigin: string
 ): readonly [string, string] => {
+  let url: URL
+  try {
+    url = new URL(decodeEntities(value), webOrigin)
+  } catch {
+    throw unavailable('GitHub release page named its assets incorrectly', {})
+  }
+  const parts = url.pathname.split('/')
+  const owner = parts[1]
+  const repo = parts[2]
+  const tag = parts[5]
+  if (
+    url.origin !== webOrigin ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash ||
+    parts.length !== 6 ||
+    !owner ||
+    !repo ||
+    parts[3] !== 'releases' ||
+    parts[4] !== 'expanded_assets' ||
+    !tag
+  )
+    throw unavailable('GitHub release page named its assets incorrectly', {})
+
+  return [
+    `${decodeUrlComponentOrSelf(owner)}/${decodeUrlComponentOrSelf(repo)}`,
+    decodeUrlComponentOrSelf(tag)
+  ]
+}
+
+/** Every release's expanded-assets location in the order GitHub's releases page shows them. */
+const releaseFragmentLocations = (
+  html: string,
+  webOrigin: string
+): readonly (readonly [string, string])[] => {
   const marker = '/releases/expanded_assets/'
+  const locations: (readonly [string, string])[] = []
   let position = 0
   for (;;) {
     const fragmentStart = html.indexOf('<include-fragment', position)
@@ -95,43 +132,69 @@ const releaseFragmentLocation = (
     const fragment = html.slice(fragmentStart, fragmentEnd)
     const src = /\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/.exec(fragment)
     const value = src?.[1] ?? src?.[2]
-    if (!value?.includes(marker)) {
-      position = fragmentEnd + 1
-      continue
-    }
+    if (value?.includes(marker))
+      locations.push(expandedAssetsLocation(value, webOrigin))
+    position = fragmentEnd + 1
+  }
+  if (locations.length === 0)
+    throw unavailable('GitHub release page did not name its assets', {})
 
-    let url: URL
-    try {
-      url = new URL(decodeEntities(value), webOrigin)
-    } catch {
-      throw unavailable('GitHub release page named its assets incorrectly', {})
-    }
-    const parts = url.pathname.split('/')
-    const owner = parts[1]
-    const repo = parts[2]
-    const tag = parts[5]
-    if (
-      url.origin !== webOrigin ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash ||
-      parts.length !== 6 ||
-      !owner ||
-      !repo ||
-      parts[3] !== 'releases' ||
-      parts[4] !== 'expanded_assets' ||
-      !tag
+  return locations
+}
+
+const oneReleaseRepository = (
+  locations: readonly (readonly [string, string])[]
+): string => {
+  const repo = locations[0]?.[0]
+  if (!repo)
+    throw unavailable('GitHub release page did not name its assets', {})
+  if (
+    locations.some(
+      ([candidate]) => candidate.toLowerCase() !== repo.toLowerCase()
     )
-      throw unavailable('GitHub release page named its assets incorrectly', {})
+  )
+    throw unavailable('GitHub release page named more than one repository', {})
 
-    return [
-      `${decodeUrlComponentOrSelf(owner)}/${decodeUrlComponentOrSelf(repo)}`,
-      decodeUrlComponentOrSelf(tag)
-    ]
+  return repo
+}
+
+const locateRelease = async (
+  deps: CatalogDeps,
+  query: GithubQuery,
+  web: string,
+  webOrigin: string,
+  signal: AbortSignal | undefined
+): Promise<readonly [string, string]> => {
+  if (query.tag) return [query.repo, query.tag]
+
+  const page = query.tagPattern
+    ? `${web}/${query.repo}/releases`
+    : `${web}/${query.repo}/releases/latest`
+  const locations = releaseFragmentLocations(
+    await htmlText(deps, page, signal),
+    webOrigin
+  )
+  oneReleaseRepository(locations)
+  if (!query.tagPattern) {
+    const first = locations[0]
+    if (!first)
+      throw unavailable('GitHub release page did not name its assets', {})
+
+    return first
   }
 
-  throw unavailable('GitHub release page did not name its assets', {})
+  const located = locations.find(([, tag]) =>
+    matchesAssetName(tag, query.tagPattern ?? '')
+  )
+  if (!located)
+    throw unavailable(
+      'GitHub releases page had no release with a matching tag',
+      {
+        tagPattern: query.tagPattern
+      }
+    )
+
+  return located
 }
 
 const stripTags = (value: string): string => {
@@ -307,16 +370,9 @@ export const findGithubAssetHtml = async (
 ): Promise<GithubLookup> => {
   const web = deps.config.githubWeb.replace(/\/$/, '')
   const webOrigin = new URL(web).origin
-  let repo = query.repo
-  let version = query.tag
-  if (!version) {
-    const located = releaseFragmentLocation(
-      await htmlText(deps, `${web}/${query.repo}/releases/latest`, signal),
-      webOrigin
-    )
-    repo = located[0]
-    version = located[1]
-  }
+  const located = await locateRelease(deps, query, web, webOrigin, signal)
+  let repo = located[0]
+  const version = located[1]
   const html = await htmlText(
     deps,
     `${web}/${repo}/releases/expanded_assets/${encodeURIComponent(version)}`,

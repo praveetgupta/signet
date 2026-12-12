@@ -6,9 +6,13 @@ import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import { findGithubAsset } from '@catalog/infrastructure/github.ts'
 import { type HttpRequest, type HttpResponse, utf8Encode } from '@signet/kernel'
 
-const respond = (status: number, body: string): HttpResponse => ({
+const respond = (
+  status: number,
+  body: string,
+  headers: Record<string, string> = {}
+): HttpResponse => ({
   status,
-  headers: {},
+  headers,
   body: new ReadableStream({
     start: (controller) => {
       controller.enqueue(utf8Encode(body))
@@ -152,6 +156,53 @@ describe('findGithubAsset tag patterns', () => {
     ).resolves.toMatchObject({ kind: 'found' })
     expect(requested).toEqual([
       'https://api.github.com/repos/bitwarden/ios/releases/tags/v2026.12.0-bwa'
+    ])
+  })
+
+  it('uses the public releases page as a strict fallback for a tag pattern', async () => {
+    const digest = 'a'.repeat(64)
+    const assetName = 'com.bitwarden.authenticator-2026.12.0.ipa.zip'
+    const assetUrl = `https://github.com/bitwarden/ios/releases/download/v2026.12.0-bwa/${assetName}`
+    const releasesHtml = [
+      '<include-fragment src="https://github.com/bitwarden/ios/releases/expanded_assets/v2026.12.0-bwpm">',
+      '<include-fragment src="https://github.com/bitwarden/ios/releases/expanded_assets/v2026.12.0-bwa">'
+    ].join('')
+    const assetsHtml = `<li><a href="/bitwarden/ios/releases/download/v2026.12.0-bwa/${assetName}"><span class="text-bold">${assetName}</span></a><span>sha256:${digest}</span></li>`
+    const requested: string[] = []
+    const deps = resolveCatalogDeps({
+      store: store(),
+      http: {
+        request: async (request: HttpRequest) => {
+          requested.push(`${request.method} ${request.url}`)
+          if (request.url.startsWith('https://api.github.com/'))
+            return respond(403, '{}', { 'x-ratelimit-remaining': '0' })
+          if (request.url.includes('/releases/expanded_assets/'))
+            return respond(200, assetsHtml)
+          if (request.url.endsWith('/releases'))
+            return respond(200, releasesHtml)
+          if (request.method === 'HEAD' && request.url === assetUrl)
+            return respond(200, '', { 'content-length': '100' })
+
+          return respond(404, 'not found')
+        }
+      }
+    })
+
+    await expect(findGithubAsset(deps, query)).resolves.toEqual({
+      kind: 'found',
+      asset: {
+        version: 'v2026.12.0-bwa',
+        url: assetUrl,
+        name: assetName,
+        size: 100,
+        sha256: digest
+      }
+    })
+    expect(requested).toEqual([
+      'GET https://api.github.com/repos/bitwarden/ios/releases?per_page=10',
+      'GET https://github.com/bitwarden/ios/releases',
+      'GET https://github.com/bitwarden/ios/releases/expanded_assets/v2026.12.0-bwa',
+      `HEAD ${assetUrl}`
     ])
   })
 

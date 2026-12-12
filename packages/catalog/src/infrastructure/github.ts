@@ -166,8 +166,7 @@ const releasePageFallback = async (
   error: unknown,
   signal: AbortSignal | undefined
 ): Promise<GithubLookup | undefined> => {
-  // A tag pattern first has to be resolved through the API's release list; guessing one from HTML would not be strict.
-  if (query.tagPattern || !canUseReleasePage(error, signal)) return undefined
+  if (!canUseReleasePage(error, signal)) return undefined
   try {
     const fallback = await findGithubAssetHtml(deps, query, signal)
     if (fallback.kind !== 'found') return undefined
