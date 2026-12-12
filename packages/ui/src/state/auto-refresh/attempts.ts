@@ -1,14 +1,28 @@
+import { sha256 } from '@noble/hashes/sha2.js'
+
+import { toHex, utf8Encode } from '@signet/kernel'
 import {
   AUTO_REFRESH_MAX_ATTEMPTS,
   AUTO_REFRESH_RETRY_DELAYS_MS
 } from '@ui/state/auto-refresh/constants.ts'
 import type { AutoRefreshAttempt } from '@ui/state/auto-refresh/types.ts'
 
-/** One app is tracked together with its current expiry: a successful refresh naturally gets a clean slate. */
+/**
+ * One app is tracked together with its current expiry: a successful refresh naturally gets a clean slate. The key
+ * is a digest because it is persisted and can otherwise expose the device, Apple ID and bundle identity together.
+ */
 export const autoRefreshAttemptKey = (
+  scope: string,
   bundleId: string,
   expiresAt: Date | undefined
-): string => `${bundleId}:${expiresAt?.getTime()}`
+): string =>
+  toHex(
+    sha256(
+      utf8Encode(
+        `signet:auto-refresh:v1:${scope.length}:${scope}:${bundleId.length}:${bundleId}:${expiresAt?.getTime()}`
+      )
+    )
+  )
 
 /** Whether this expiry may be tried now: never tried, or its bounded backoff has passed. */
 export const canAutoRefreshAttempt = (

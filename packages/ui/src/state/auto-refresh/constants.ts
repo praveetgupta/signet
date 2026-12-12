@@ -1,9 +1,10 @@
 import type { AutoRefreshSettings } from '@ui/state/auto-refresh/types.ts'
 
-/** Where the settings are kept between launches. */
+/** Where the settings and bounded retry state are kept between launches. */
 export const AutoRefreshKey = {
   isOn: 'apps.autoRefresh',
-  daysBefore: 'apps.autoRefreshDays'
+  daysBefore: 'apps.autoRefreshDays',
+  attempts: 'apps.autoRefreshAttempts'
 } as const
 
 /** On by default, two days before an app expires. */

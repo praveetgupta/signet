@@ -8,6 +8,7 @@ import type { AppView } from '@ui/features/apps/types.ts'
 import { automaticAttention } from '@ui/features/apps/utils/attention.ts'
 import { canRetryAutomatically } from '@ui/features/apps/utils/automatic-retry.ts'
 import { dueAt } from '@ui/features/apps/utils/expiry.ts'
+import { useAutoRefreshSettings } from '@ui/hooks/use-auto-refresh-settings.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 import { useWindowFocus } from '@ui/hooks/use-window-focus.ts'
@@ -16,17 +17,14 @@ import {
   autoRefreshAttemptKey,
   canAutoRefreshAttempt,
   isFinalAutoRefreshAttempt,
-  nextAutoRefreshRetryAt,
-  recordAutoRefreshAttempt,
-  stopAutoRefreshRetry
+  nextAutoRefreshRetryAt
 } from '@ui/state/auto-refresh/attempts.ts'
-import type { AutoRefreshAttempt } from '@ui/state/auto-refresh/types.ts'
 
 /** setTimeout's longest delay; a later wake-up is split. */
 const MAX_TIMER_MS = 2_147_483_647
 
 const keyOf = (view: AppView, scope: string) =>
-  autoRefreshAttemptKey(`${scope}:${view.app.bundleId}`, view.app.expiresAt)
+  autoRefreshAttemptKey(scope, view.app.bundleId, view.app.expiresAt)
 
 /** Team-less profiles still need one stable retry/attention bucket. */
 const automaticTeamKey = (teamId: string | undefined): string =>
@@ -46,10 +44,12 @@ type AutomaticRunAttempt = {
  * wakes it when the next app enters the window or a bounded retry becomes due, and new data (a device plugged
  * in, a run ended) wakes it too. A failure that can plausibly clear by itself is tried at most three times for one
  * expiry (immediately, after six hours, then after twelve); one that needs the user is shown at once instead of
- * retried silently. The final failure of a retryable one is shown too, instead of staying behind the tray.
+ * retried silently. The final failure of a retryable one is shown too, instead of staying behind the tray. Bounded
+ * backoff is kept with the UI preferences, so restarting Signet does not start it over.
  */
 export const useAutoRefresh = () => {
   const { device, account, settings, managed, due } = useApps()
+  const { getAttempt, recordAttempts, stopAttempts } = useAutoRefreshSettings()
   const { run } = useRun()
   const { refresh } = useAppActions()
   const { backgroundMode, logger, notifications } = useUiServices()
@@ -60,7 +60,6 @@ export const useAutoRefresh = () => {
   const questionBody = t('apps.auto.notifyQuestion.body')
   const failedTitle = t('apps.auto.notifyFailed.title')
   const failedBody = t('apps.auto.notifyFailed.body')
-  const tried = useRef(new Map<string, AutoRefreshAttempt>())
   const automaticRunAttempts = useRef(
     new WeakMap<object, AutomaticRunAttempt>()
   )
@@ -85,7 +84,7 @@ export const useAutoRefresh = () => {
       if (automaticFailureAttention.current.has(teamKey)) return
       automaticFailureAttention.current.add(teamKey)
       if (!retryable) {
-        for (const key of keys) tried.current.set(key, stopAutoRefreshRetry())
+        stopAttempts(keys)
         // Recompute the wake timer: no backoff remains for the apps this run cannot refresh.
         setWake((count) => count + 1)
       }
@@ -116,7 +115,8 @@ export const useAutoRefresh = () => {
       failedBody,
       notifications,
       backgroundMode,
-      logger
+      logger,
+      stopAttempts
     ]
   )
   const automaticRunAttempt =
@@ -150,8 +150,7 @@ export const useAutoRefresh = () => {
     const key = keyOf(view, scope)
 
     return (
-      !blockedKeys.has(key) &&
-      canAutoRefreshAttempt(tried.current.get(key), nowMs)
+      !blockedKeys.has(key) && canAutoRefreshAttempt(getAttempt(key), nowMs)
     )
   })
 
@@ -160,7 +159,7 @@ export const useAutoRefresh = () => {
     void refresh(fresh, {
       automatic: true,
       isFinalAttempt: (view) =>
-        isFinalAutoRefreshAttempt(tried.current.get(keyOf(view, scope))),
+        isFinalAutoRefreshAttempt(getAttempt(keyOf(view, scope))),
       onAttempt: (attempted, target) => {
         const startedAt = Date.now()
         let final = false
@@ -168,10 +167,9 @@ export const useAutoRefresh = () => {
         for (const view of attempted) {
           const key = keyOf(view, scope)
           keys.push(key)
-          const attempt = tried.current.get(key)
-          final = final || isFinalAutoRefreshAttempt(attempt)
-          tried.current.set(key, recordAutoRefreshAttempt(attempt, startedAt))
+          final = final || isFinalAutoRefreshAttempt(getAttempt(key))
         }
+        recordAttempts(keys, startedAt)
         const teamKey = automaticTeamKey(attempted[0]?.app.teamId)
         automaticRunAttempts.current.set(target, { teamKey, keys, final })
         automaticFailureAttention.current.delete(teamKey)
@@ -182,12 +180,11 @@ export const useAutoRefresh = () => {
         // The caller has already shown Signet so the coming run can explain the failure. Remember that attention
         // and spend the backoff here: the run's own failure must not notify again or retry silently.
         automaticFailureAttention.current.add(attempt.teamKey)
-        for (const key of attempt.keys)
-          tried.current.set(key, stopAutoRefreshRetry())
+        stopAttempts(attempt.keys)
         setWake((count) => count + 1)
       }
     })
-  }, [canRun, fresh, refresh, scope])
+  }, [canRun, fresh, refresh, scope, getAttempt, recordAttempts, stopAttempts])
 
   // An automatic run must never wait unseen: whatever question it reaches brings the window forward once.
   const waitingForAnswer =
@@ -250,7 +247,7 @@ export const useAutoRefresh = () => {
 
   const retry = due
     .map((view) =>
-      nextAutoRefreshRetryAt(tried.current.get(keyOf(view, scope)), nowMs)
+      nextAutoRefreshRetryAt(getAttempt(keyOf(view, scope)), nowMs)
     )
     .filter((at): at is number => at !== undefined)
     .sort((a, b) => a - b)[0]

@@ -24,6 +24,7 @@ That folder can contain:
 - `scratch/` — temporary signing and installation work.
 - `sigstore/` — public verification material used when checking Signet updates.
 - `background-mode.json` — whether you opted into keeping Signet running behind the macOS menu-bar or Windows system-tray icon. It contains no account or device data. If you also choose **Open at login**, that choice is registered with the operating system's login-item mechanism rather than stored here.
+- Chromium's `Local Storage` data — interface preferences such as theme, language, page selections, the setup guide, and automatic-refresh settings/retry backoff. Retry state uses a one-way digest of the selected device/account, app bundle identity, and expiry so the same transient failure is not retried too soon after a restart without storing those identifiers together in plain text. It never leaves the computer.
 
 Application logs are kept in memory for the log viewer and are redacted before display: passwords, tokens, private keys, Apple IDs, device identifiers, home-directory account names, cookies, and similar fields are masked. Diagnostics are not uploaded automatically. A GitHub issue is opened only when you choose it, and nothing is posted until you submit it there.
 

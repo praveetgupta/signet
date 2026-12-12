@@ -16,12 +16,17 @@ describe('automatic-refresh attempts', () => {
   it('keys an app by its current expiry, so a successful refresh starts cleanly', () => {
     const expiresAt = new Date(NOW + 1000)
 
-    expect(autoRefreshAttemptKey('app.one', expiresAt)).toBe(
-      `app.one:${expiresAt.getTime()}`
+    const key = autoRefreshAttemptKey('device:account', 'app.one', expiresAt)
+
+    expect(key).toBe(
+      'be80142345cc5fd7565fb9b91f66e83b656afe319636c28e01243850fc0abb6f'
     )
-    expect(autoRefreshAttemptKey('app.one', new Date(NOW + 2000))).not.toBe(
-      autoRefreshAttemptKey('app.one', expiresAt)
+    expect(autoRefreshAttemptKey('device:account', 'app.one', expiresAt)).toBe(
+      key
     )
+    expect(
+      autoRefreshAttemptKey('device:account', 'app.one', new Date(NOW + 2000))
+    ).not.toBe(key)
   })
 
   it('backs a failure off for six hours, then twelve, and stops after the third try', () => {

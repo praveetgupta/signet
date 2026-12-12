@@ -2,7 +2,7 @@ import { useContext, useSyncExternalStore } from 'react'
 
 import { AutoRefreshContext } from '@ui/state/auto-refresh/auto-refresh-context.ts'
 
-/** The automatic-refresh settings and how to change them. */
+/** The automatic-refresh settings, how to change them, and the persisted retry state. */
 export const useAutoRefreshSettings = () => {
   const store = useContext(AutoRefreshContext)
 
@@ -11,6 +11,9 @@ export const useAutoRefreshSettings = () => {
 
   return {
     settings: useSyncExternalStore(store.subscribe, store.getState),
-    set: store.set
+    set: store.set,
+    getAttempt: store.getAttempt,
+    recordAttempts: store.recordAttempts,
+    stopAttempts: store.stopAttempts
   }
 }

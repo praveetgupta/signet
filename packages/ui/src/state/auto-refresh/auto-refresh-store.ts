@@ -1,5 +1,13 @@
 import type { PreferencesStore } from '@ui/services/preferences/preferences-store.ts'
 import {
+  recordAutoRefreshAttempt,
+  stopAutoRefreshRetry
+} from '@ui/state/auto-refresh/attempts.ts'
+import {
+  readAutoRefreshAttempts,
+  writeAutoRefreshAttempts
+} from '@ui/state/auto-refresh/attempts-store.ts'
+import {
   AUTO_REFRESH_DAYS,
   AutoRefreshKey,
   DEFAULT_AUTO_REFRESH
@@ -17,7 +25,7 @@ const readDays = (saved: string | undefined): number => {
     : DEFAULT_AUTO_REFRESH.daysBefore
 }
 
-/** The automatic-refresh settings, saved with the other UI preferences. */
+/** The automatic-refresh settings and bounded retry state, saved with the other UI preferences. */
 export const createAutoRefreshStore = (
   preferences: PreferencesStore
 ): AutoRefreshStore => {
@@ -26,6 +34,8 @@ export const createAutoRefreshStore = (
     isOn: preferences.read(AutoRefreshKey.isOn) !== 'false',
     daysBefore: readDays(preferences.read(AutoRefreshKey.daysBefore))
   }
+  const attempts = readAutoRefreshAttempts(preferences)
+  const persistAttempts = () => writeAutoRefreshAttempts(preferences, attempts)
 
   return {
     getState: () => state,
@@ -41,6 +51,16 @@ export const createAutoRefreshStore = (
       preferences.write(AutoRefreshKey.isOn, String(state.isOn))
       preferences.write(AutoRefreshKey.daysBefore, String(state.daysBefore))
       for (const listener of [...listeners]) listener()
+    },
+    getAttempt: (key) => attempts.get(key),
+    recordAttempts: (keys, now) => {
+      for (const key of keys)
+        attempts.set(key, recordAutoRefreshAttempt(attempts.get(key), now))
+      persistAttempts()
+    },
+    stopAttempts: (keys) => {
+      for (const key of keys) attempts.set(key, stopAutoRefreshRetry())
+      persistAttempts()
     }
   }
 }

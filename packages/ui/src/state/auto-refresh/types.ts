@@ -14,4 +14,10 @@ export type AutoRefreshStore = {
   getState: () => AutoRefreshSettings
   subscribe: (listener: () => void) => () => void
   set: (settings: Partial<AutoRefreshSettings>) => void
+  /** The persisted backoff for one expiry, if that expiry has been tried before. */
+  getAttempt: (key: string) => AutoRefreshAttempt | undefined
+  /** Counts one try for each expiry and persists the following backoff in one write. */
+  recordAttempts: (keys: readonly string[], now: number) => void
+  /** Spends the remaining retry budget for expiries whose failure waiting cannot fix. */
+  stopAttempts: (keys: readonly string[]) => void
 }
