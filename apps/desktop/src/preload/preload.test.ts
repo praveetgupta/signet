@@ -4,6 +4,7 @@ import { forwardPorts } from '@desktop/preload/forward-port.ts'
 import {
   BACKGROUND_MODE_GET_CHANNEL,
   BACKGROUND_MODE_GLOBAL,
+  BACKGROUND_MODE_OPEN_LABEL_CHANNEL,
   BACKGROUND_MODE_REVEAL_CHANNEL,
   BACKGROUND_MODE_SET_CHANNEL,
   LOGIN_AT_LOGIN_GET_CHANNEL,
@@ -97,6 +98,7 @@ describe('the preload', () => {
       {
         isEnabled(): Promise<boolean>
         setEnabled(enabled: boolean): Promise<void>
+        setOpenLabel(label: string): Promise<void>
         reveal(): Promise<void>
         loginState(): Promise<LoginAtLoginState>
         setLoginEnabled(enabled: boolean): Promise<LoginAtLoginState>
@@ -129,6 +131,7 @@ describe('the preload', () => {
     expect(Object.keys(backgroundApi)).toEqual([
       'isEnabled',
       'setEnabled',
+      'setOpenLabel',
       'reveal',
       'loginState',
       'setLoginEnabled'
@@ -141,6 +144,11 @@ describe('the preload', () => {
     expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
       BACKGROUND_MODE_SET_CHANNEL,
       false
+    )
+    await backgroundApi.setOpenLabel('Signet öffnen')
+    expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(
+      BACKGROUND_MODE_OPEN_LABEL_CHANNEL,
+      'Signet öffnen'
     )
     await backgroundApi.reveal()
     expect(electron.ipcRenderer.invoke).toHaveBeenCalledWith(

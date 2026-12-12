@@ -1307,7 +1307,8 @@
       "loginToggle": "Girişte başlat",
       "loginApproval": "Signet’in girişte açılabilmesi için macOS onayı gerekir. Sistem Ayarları’nda Oturum Açma Öğeleri altında Signet’e izin verin.",
       "loginUnavailable": "Signet’in bu kopyası girişte açılamıyor. Signet’i yeniden yükleyip tekrar deneyin.",
-      "loginUnavailableMac": "macOS, Signet’in bu kopyasını girişte açamıyor. Uygulamalar klasöründe tutulan imzalı ve noter onaylı bir kopya gerekebilir."
+      "loginUnavailableMac": "macOS, Signet’in bu kopyasını girişte açamıyor. Uygulamalar klasöründe tutulan imzalı ve noter onaylı bir kopya gerekebilir.",
+      "trayOpen": "Signet’i aç"
     },
     "removeDialog": {
       "title": "{name} kaldırılsın mı?",

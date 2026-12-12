@@ -1307,7 +1307,8 @@
       "loginToggle": "लॉग इन पर शुरू करें",
       "loginApproval": "लॉग इन पर Signet खुलने से पहले macOS को अनुमति चाहिए। System Settings में Login Items के नीचे Signet को अनुमति दें।",
       "loginUnavailable": "Signet की यह प्रति लॉग इन पर नहीं खुल सकती। Signet को फिर से इंस्टॉल करें, फिर कोशिश करें।",
-      "loginUnavailableMac": "macOS लॉग इन पर Signet की यह प्रति नहीं खोल सकता। Applications में रखी हस्ताक्षरित और नोटराइज़्ड प्रति की आवश्यकता हो सकती है।"
+      "loginUnavailableMac": "macOS लॉग इन पर Signet की यह प्रति नहीं खोल सकता। Applications में रखी हस्ताक्षरित और नोटराइज़्ड प्रति की आवश्यकता हो सकती है।",
+      "trayOpen": "Signet खोलें"
     },
     "removeDialog": {
       "title": "{name} हटाएँ?",

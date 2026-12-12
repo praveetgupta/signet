@@ -1307,7 +1307,8 @@
       "loginToggle": "Inicia en iniciar la sessió",
       "loginApproval": "macOS necessita aprovació abans que el Signet es pugui obrir en iniciar la sessió. Permeteu el Signet a Configuració del Sistema, dins d’Ítems d’inici de sessió.",
       "loginUnavailable": "Aquesta còpia del Signet no es pot obrir en iniciar la sessió. Reinstal·leu el Signet i torneu-ho a provar.",
-      "loginUnavailableMac": "macOS no pot obrir aquesta còpia del Signet en iniciar la sessió. Pot ser necessari usar una còpia signada i notaritzada, desada a Aplicacions."
+      "loginUnavailableMac": "macOS no pot obrir aquesta còpia del Signet en iniciar la sessió. Pot ser necessari usar una còpia signada i notaritzada, desada a Aplicacions.",
+      "trayOpen": "Obre Signet"
     },
     "removeDialog": {
       "title": "Vols eliminar {name}?",

@@ -1307,7 +1307,8 @@
       "loginToggle": "Starten bij inloggen",
       "loginApproval": "macOS heeft goedkeuring nodig voordat Signet bij het inloggen kan openen. Sta Signet toe in Systeeminstellingen onder Inlogonderdelen.",
       "loginUnavailable": "Deze kopie van Signet kan niet bij het inloggen worden geopend. Installeer Signet opnieuw en probeer het opnieuw.",
-      "loginUnavailableMac": "macOS kan deze kopie van Signet niet bij het inloggen openen. Mogelijk is een ondertekende, genotariseerde kopie in Programma’s vereist."
+      "loginUnavailableMac": "macOS kan deze kopie van Signet niet bij het inloggen openen. Mogelijk is een ondertekende, genotariseerde kopie in Programma’s vereist.",
+      "trayOpen": "Signet openen"
     },
     "removeDialog": {
       "title": "{name} verwijderen?",

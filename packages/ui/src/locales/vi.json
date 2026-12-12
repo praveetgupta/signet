@@ -1307,7 +1307,8 @@
       "loginToggle": "Khởi động khi đăng nhập",
       "loginApproval": "macOS cần được phê duyệt trước khi Signet có thể mở khi đăng nhập. Hãy cho phép Signet trong Cài đặt Hệ thống ở mục Mục đăng nhập.",
       "loginUnavailable": "Bản Signet này không thể mở khi đăng nhập. Hãy cài đặt lại Signet rồi thử lại.",
-      "loginUnavailableMac": "macOS không thể mở bản sao Signet này khi đăng nhập. Có thể cần một bản sao đã ký và được chứng thực, được giữ trong Applications."
+      "loginUnavailableMac": "macOS không thể mở bản sao Signet này khi đăng nhập. Có thể cần một bản sao đã ký và được chứng thực, được giữ trong Applications.",
+      "trayOpen": "Mở Signet"
     },
     "removeDialog": {
       "title": "Gỡ {name}?",

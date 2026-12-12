@@ -1307,7 +1307,8 @@
       "loginToggle": "Uruchamiaj przy logowaniu",
       "loginApproval": "macOS wymaga zatwierdzenia, zanim Signet będzie mógł otwierać się przy logowaniu. Zezwól na Signet w Ustawieniach systemowych w sekcji Elementy logowania.",
       "loginUnavailable": "Ta kopia Signet nie może otwierać się przy logowaniu. Zainstaluj Signet ponownie i spróbuj jeszcze raz.",
-      "loginUnavailableMac": "macOS nie może otworzyć tej kopii Signet przy logowaniu. Może być wymagana podpisana i notarialnie poświadczona kopia przechowywana w Aplikacjach."
+      "loginUnavailableMac": "macOS nie może otworzyć tej kopii Signet przy logowaniu. Może być wymagana podpisana i notarialnie poświadczona kopia przechowywana w Aplikacjach.",
+      "trayOpen": "Otwórz Signet"
     },
     "removeDialog": {
       "title": "Usunąć {name}?",

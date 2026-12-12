@@ -1307,7 +1307,8 @@
       "loginToggle": "Start ved login",
       "loginApproval": "macOS kræver godkendelse, før Signet kan åbne ved login. Tillad Signet i Systemindstillinger under Loginemner.",
       "loginUnavailable": "Denne kopi af Signet kan ikke åbne ved login. Geninstaller Signet, og prøv igen.",
-      "loginUnavailableMac": "macOS kan ikke åbne denne kopi af Signet ved login. Det kan være nødvendigt med en signeret og notariseret kopi, som ligger i Programmer."
+      "loginUnavailableMac": "macOS kan ikke åbne denne kopi af Signet ved login. Det kan være nødvendigt med en signeret og notariseret kopi, som ligger i Programmer.",
+      "trayOpen": "Åbn Signet"
     },
     "removeDialog": {
       "title": "Fjern {name}?",

@@ -1307,7 +1307,8 @@
       "loginToggle": "ログイン時に起動",
       "loginApproval": "Signetをログイン時に開くには、macOSの承認が必要です。システム設定のログイン項目でSignetを許可してください。",
       "loginUnavailable": "このSignetはログイン時に開けません。Signetを再インストールしてからもう一度お試しください。",
-      "loginUnavailableMac": "macOSはログイン時にこのSignetのコピーを開けません。アプリケーションフォルダに置かれた署名・公証済みのコピーが必要な場合があります。"
+      "loginUnavailableMac": "macOSはログイン時にこのSignetのコピーを開けません。アプリケーションフォルダに置かれた署名・公証済みのコピーが必要な場合があります。",
+      "trayOpen": "Signetを開く"
     },
     "removeDialog": {
       "title": "{name}を削除しますか？",

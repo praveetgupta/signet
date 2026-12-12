@@ -13,6 +13,7 @@ import {
   receivePort
 } from '@desktop/renderer/engine-port.ts'
 import { hostServiceAddons } from '@desktop/renderer/host-bridges.ts'
+import { syncTrayOpenLabel } from '@desktop/renderer/tray-language.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
 import type { LogLevel } from '@signet/kernel'
 import { createEngineClient, createUpdateClient } from '@signet/rpc'
@@ -42,6 +43,7 @@ const mount = async () => {
   })
   // The language's messages load before the first render, so English never flashes.
   const language = await prepareLanguage(services)
+  syncTrayOpenLabel(services, language)
   // A build is loaded from file://, where only the hash can carry the route.
   createRoot(container).render(
     <StrictMode>

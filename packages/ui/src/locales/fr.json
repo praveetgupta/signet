@@ -1307,7 +1307,8 @@
       "loginToggle": "Démarrer à la connexion",
       "loginApproval": "macOS a besoin d’une autorisation pour que Signet puisse s’ouvrir à la connexion. Autorisez Signet dans Réglages Système, sous Éléments de connexion.",
       "loginUnavailable": "Cette copie de Signet ne peut pas s’ouvrir à la connexion. Réinstallez Signet, puis réessayez.",
-      "loginUnavailableMac": "macOS ne peut pas ouvrir cette copie de Signet à la connexion. Une copie signée et notariée, conservée dans Applications, peut être nécessaire."
+      "loginUnavailableMac": "macOS ne peut pas ouvrir cette copie de Signet à la connexion. Une copie signée et notariée, conservée dans Applications, peut être nécessaire.",
+      "trayOpen": "Ouvrir Signet"
     },
     "removeDialog": {
       "title": "Supprimer {name} ?",

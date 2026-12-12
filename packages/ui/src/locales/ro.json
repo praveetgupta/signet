@@ -1307,7 +1307,8 @@
       "loginToggle": "Pornește la autentificare",
       "loginApproval": "macOS are nevoie de aprobare pentru ca Signet să se poată deschide la autentificare. Permite Signet în Configurări de sistem sub Elemente de autentificare.",
       "loginUnavailable": "Această copie Signet nu se poate deschide la autentificare. Reinstalează Signet și încearcă din nou.",
-      "loginUnavailableMac": "macOS nu poate deschide această copie Signet la autentificare. Poate fi necesară o copie semnată și notarizată, păstrată în Aplicații."
+      "loginUnavailableMac": "macOS nu poate deschide această copie Signet la autentificare. Poate fi necesară o copie semnată și notarizată, păstrată în Aplicații.",
+      "trayOpen": "Deschide Signet"
     },
     "removeDialog": {
       "title": "Elimini {name}?",

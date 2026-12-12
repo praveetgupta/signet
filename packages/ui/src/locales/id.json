@@ -1307,7 +1307,8 @@
       "loginToggle": "Mulai saat masuk",
       "loginApproval": "macOS memerlukan persetujuan agar Signet dapat terbuka saat masuk. Izinkan Signet di Pengaturan Sistem pada bagian Item Masuk.",
       "loginUnavailable": "Salinan Signet ini tidak dapat terbuka saat masuk. Pasang ulang Signet, lalu coba lagi.",
-      "loginUnavailableMac": "macOS tidak dapat membuka salinan Signet ini saat masuk. Salinan yang ditandatangani, dinotarisasi, dan disimpan di Applications mungkin diperlukan."
+      "loginUnavailableMac": "macOS tidak dapat membuka salinan Signet ini saat masuk. Salinan yang ditandatangani, dinotarisasi, dan disimpan di Applications mungkin diperlukan.",
+      "trayOpen": "Buka Signet"
     },
     "removeDialog": {
       "title": "Hapus {name}?",

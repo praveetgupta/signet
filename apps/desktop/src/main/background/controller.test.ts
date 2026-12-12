@@ -146,6 +146,31 @@ describe('the background-mode controller', () => {
     expect(trays[0]?.destroy).toHaveBeenCalledOnce()
   })
 
+  it('rebuilds the tray menu with a bounded, plain localized Open label', () => {
+    const { controller, menuTemplate, trays } = setup()
+
+    controller.setEnabled(true)
+    controller.setOpenLabel('  Signet\u202e öffnen\n')
+
+    expect(menuTemplate.at(-3)).toMatchObject({ label: 'Signet öffnen' })
+    expect(trays[0]?.setContextMenu).toHaveBeenCalledTimes(2)
+
+    controller.setOpenLabel(42)
+    expect(menuTemplate.at(-3)).toMatchObject({ label: 'Open Signet' })
+
+    controller.setOpenLabel('x'.repeat(80))
+    expect((menuTemplate.at(-3) as { label: string }).label).toHaveLength(60)
+  })
+
+  it('uses a label received before the tray exists', () => {
+    const { controller, menuTemplate } = setup()
+
+    controller.setOpenLabel('Ouvrir Signet')
+    controller.setEnabled(true)
+
+    expect(menuTemplate[0]).toMatchObject({ label: 'Ouvrir Signet' })
+  })
+
   it('brings a window back before removing the tray when disabled', () => {
     const { controller, openWindow, trays } = setup()
 

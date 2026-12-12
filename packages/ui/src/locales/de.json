@@ -1307,7 +1307,8 @@
       "loginToggle": "Beim Anmelden starten",
       "loginApproval": "macOS benötigt eine Genehmigung, damit Signet beim Anmelden geöffnet werden kann. Erlaube Signet in den Systemeinstellungen unter „Anmeldeobjekte“.",
       "loginUnavailable": "Diese Kopie von Signet kann nicht beim Anmelden geöffnet werden. Installiere Signet neu und versuche es erneut.",
-      "loginUnavailableMac": "macOS kann diese Kopie von Signet nicht beim Anmelden öffnen. Möglicherweise ist eine signierte, notarisierte Kopie erforderlich, die im Programme-Ordner liegt."
+      "loginUnavailableMac": "macOS kann diese Kopie von Signet nicht beim Anmelden öffnen. Möglicherweise ist eine signierte, notarisierte Kopie erforderlich, die im Programme-Ordner liegt.",
+      "trayOpen": "Signet öffnen"
     },
     "removeDialog": {
       "title": "{name} entfernen?",

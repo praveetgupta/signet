@@ -1307,7 +1307,8 @@
       "loginToggle": "Start at login",
       "loginApproval": "macOS needs approval before Signet can open at login. Allow Signet in System Settings under Login Items.",
       "loginUnavailable": "This copy of Signet cannot open at login. Reinstall Signet, then try again.",
-      "loginUnavailableMac": "macOS cannot open this copy of Signet at login. A signed, notarized copy kept in Applications may be required."
+      "loginUnavailableMac": "macOS cannot open this copy of Signet at login. A signed, notarized copy kept in Applications may be required.",
+      "trayOpen": "Open Signet"
     },
     "removeDialog": {
       "title": "Remove {name}?",

@@ -1307,7 +1307,8 @@
       "loginToggle": "登录时启动",
       "loginApproval": "macOS 需要批准后，Signet 才能在登录时打开。请在系统设置的“登录项”中允许 Signet。",
       "loginUnavailable": "此 Signet 副本无法在登录时打开。请重新安装 Signet，然后重试。",
-      "loginUnavailableMac": "macOS 无法在登录时打开此 Signet 副本。可能需要使用保存在“应用程序”中的已签名且已公证副本。"
+      "loginUnavailableMac": "macOS 无法在登录时打开此 Signet 副本。可能需要使用保存在“应用程序”中的已签名且已公证副本。",
+      "trayOpen": "打开 Signet"
     },
     "removeDialog": {
       "title": "要移除 {name} 吗？",

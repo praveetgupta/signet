@@ -32,7 +32,7 @@ export type BackgroundModeBridgeDeps = {
     exposeInMainWorld(key: string, api: unknown): void
   }
   readonly ipcRenderer: {
-    invoke(channel: string, enabled?: boolean): Promise<unknown>
+    invoke(channel: string, value?: unknown): Promise<unknown>
   }
 }
 

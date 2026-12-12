@@ -1307,7 +1307,8 @@
       "loginToggle": "Avvia all’accesso",
       "loginApproval": "macOS richiede l’approvazione perché Signet possa aprirsi all’accesso. Consenti Signet in Impostazioni di Sistema alla voce Elementi di login.",
       "loginUnavailable": "Questa copia di Signet non può aprirsi all’accesso. Reinstalla Signet e riprova.",
-      "loginUnavailableMac": "macOS non può aprire questa copia di Signet all’accesso. Potrebbe essere necessaria una copia firmata e autenticata conservata in Applicazioni."
+      "loginUnavailableMac": "macOS non può aprire questa copia di Signet all’accesso. Potrebbe essere necessaria una copia firmata e autenticata conservata in Applicazioni.",
+      "trayOpen": "Apri Signet"
     },
     "removeDialog": {
       "title": "Rimuovere {name}?",

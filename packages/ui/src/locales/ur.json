@@ -1307,7 +1307,8 @@
       "loginToggle": "لاگ اِن پر شروع کریں",
       "loginApproval": "لاگ اِن پر Signet کھولنے کے لیے macOS کو اجازت درکار ہے۔ System Settings میں Login Items کے تحت Signet کی اجازت دیں۔",
       "loginUnavailable": "Signet کی یہ کاپی لاگ اِن پر نہیں کھل سکتی۔ Signet دوبارہ انسٹال کریں، پھر کوشش کریں۔",
-      "loginUnavailableMac": "macOS لاگ اِن پر Signet کی یہ نقل نہیں کھول سکتا۔ Applications میں رکھی گئی دستخط شدہ اور نوٹری شدہ نقل درکار ہو سکتی ہے۔"
+      "loginUnavailableMac": "macOS لاگ اِن پر Signet کی یہ نقل نہیں کھول سکتا۔ Applications میں رکھی گئی دستخط شدہ اور نوٹری شدہ نقل درکار ہو سکتی ہے۔",
+      "trayOpen": "Signet کھولیں"
     },
     "removeDialog": {
       "title": "{name} ہٹائیں؟",

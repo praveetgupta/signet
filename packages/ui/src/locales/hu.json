@@ -1307,7 +1307,8 @@
       "loginToggle": "Indítás bejelentkezéskor",
       "loginApproval": "A macOS jóváhagyást igényel ahhoz, hogy a Signet megnyílhasson bejelentkezéskor. Engedélyezze a Signetet a Rendszerbeállítások Bejelentkezési elemek részén.",
       "loginUnavailable": "A Signet ezen példánya nem tud megnyílni bejelentkezéskor. Telepítse újra a Signetet, majd próbálja újra.",
-      "loginUnavailableMac": "A macOS nem tudja megnyitni a Signet ezen példányát bejelentkezéskor. Előfordulhat, hogy az Alkalmazások mappában tartott aláírt és hitelesített példány szükséges."
+      "loginUnavailableMac": "A macOS nem tudja megnyitni a Signet ezen példányát bejelentkezéskor. Előfordulhat, hogy az Alkalmazások mappában tartott aláírt és hitelesített példány szükséges.",
+      "trayOpen": "Signet megnyitása"
     },
     "removeDialog": {
       "title": "Eltávolítod: {name}?",

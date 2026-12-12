@@ -1307,7 +1307,8 @@
       "loginToggle": "Spustiť pri prihlásení",
       "loginApproval": "macOS potrebuje schválenie, aby sa Signet mohol otvárať pri prihlásení. Povoľte Signet v Nastaveniach systému v časti Položky prihlásenia.",
       "loginUnavailable": "Táto kópia Signetu sa nemôže otvoriť pri prihlásení. Preinštalujte Signet a skúste to znova.",
-      "loginUnavailableMac": "macOS nemôže otvoriť túto kópiu Signetu pri prihlásení. Môže byť potrebná podpísaná a notarizovaná kópia uložená v Aplikáciách."
+      "loginUnavailableMac": "macOS nemôže otvoriť túto kópiu Signetu pri prihlásení. Môže byť potrebná podpísaná a notarizovaná kópia uložená v Aplikáciách.",
+      "trayOpen": "Otvoriť Signet"
     },
     "removeDialog": {
       "title": "Odstrániť {name}?",

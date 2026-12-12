@@ -1307,7 +1307,8 @@
       "loginToggle": "הפעלה בעת ההתחברות",
       "loginApproval": "macOS זקוק לאישור כדי ש‑Signet יוכל להיפתח בעת ההתחברות. אפשר את Signet בהגדרות המערכת תחת פריטי התחברות.",
       "loginUnavailable": "עותק זה של Signet לא יכול להיפתח בעת ההתחברות. התקן מחדש את Signet ונסה שוב.",
-      "loginUnavailableMac": "macOS לא יכול לפתוח את העתק Signet הזה בעת ההתחברות. ייתכן שצריך עותק חתום ומאושר השמור בתיקיית היישומים."
+      "loginUnavailableMac": "macOS לא יכול לפתוח את העתק Signet הזה בעת ההתחברות. ייתכן שצריך עותק חתום ומאושר השמור בתיקיית היישומים.",
+      "trayOpen": "פתיחת Signet"
     },
     "removeDialog": {
       "title": "להסיר את {name}?",

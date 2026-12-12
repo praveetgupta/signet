@@ -4,6 +4,7 @@ import type { BackgroundModeBridgeDeps } from '@desktop/preload/types.ts'
 import {
   BACKGROUND_MODE_GET_CHANNEL,
   BACKGROUND_MODE_GLOBAL,
+  BACKGROUND_MODE_OPEN_LABEL_CHANNEL,
   BACKGROUND_MODE_REVEAL_CHANNEL,
   BACKGROUND_MODE_SET_CHANNEL,
   LOGIN_AT_LOGIN_GET_CHANNEL,
@@ -32,6 +33,10 @@ export const exposeBackgroundMode = ({
     setEnabled: (enabled) =>
       ipcRenderer
         .invoke(BACKGROUND_MODE_SET_CHANNEL, enabled === true)
+        .then(() => undefined),
+    setOpenLabel: (label) =>
+      ipcRenderer
+        .invoke(BACKGROUND_MODE_OPEN_LABEL_CHANNEL, label)
         .then(() => undefined),
     reveal: () =>
       ipcRenderer.invoke(BACKGROUND_MODE_REVEAL_CHANNEL).then(() => undefined),

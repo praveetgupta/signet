@@ -10,6 +10,7 @@ describe('hostServiceAddons', () => {
     const backgroundMode = {
       isEnabled: vi.fn(async () => true),
       setEnabled: vi.fn(async () => undefined),
+      setOpenLabel: vi.fn(async () => undefined),
       reveal: vi.fn(async () => undefined),
       loginState: vi.fn(async () => 'on' as const),
       setLoginEnabled: vi.fn(async () => 'on' as const)

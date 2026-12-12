@@ -9,6 +9,23 @@ import { revealWindow } from '@desktop/main/window-reveal.ts'
 const supportsBackgroundMode = (platform: NodeJS.Platform) =>
   platform === 'darwin' || platform === 'win32'
 
+const DEFAULT_TRAY_OPEN_LABEL = 'Open Signet'
+const MAX_TRAY_OPEN_LABEL_CHARACTERS = 60
+
+/** A tray label is renderer-controlled text inside a native menu: plain, short, single-line Unicode only. */
+const normalizeTrayOpenLabel = (value: unknown): string => {
+  if (typeof value !== 'string') return DEFAULT_TRAY_OPEN_LABEL
+  const input = value.length > 240 ? value.slice(0, 240) : value
+  const cleaned = input
+    .normalize('NFC')
+    .replace(/[\p{Cc}\p{Cf}]/gu, '')
+    .replace(/\s+/gu, ' ')
+    .trim()
+  const bounded = [...cleaned].slice(0, MAX_TRAY_OPEN_LABEL_CHARACTERS).join('')
+
+  return bounded || DEFAULT_TRAY_OPEN_LABEL
+}
+
 /** Without a usable tray the last window closing ends the app off macOS; behind a tray the app is still open. */
 export const shouldQuitWhenAllWindowsClose = ({
   platform,
@@ -36,8 +53,16 @@ export const createBackgroundController = ({
 }: BackgroundControllerDeps): BackgroundController => {
   const supported = supportsBackgroundMode(platform)
   let tray: Tray | undefined
+  let trayOpenLabel = DEFAULT_TRAY_OPEN_LABEL
 
   const showWindow = () => revealWindow({ openWindow, allWindows })
+
+  const contextMenu = (label = trayOpenLabel) =>
+    Menu.buildFromTemplate([
+      { label, click: showWindow },
+      { type: 'separator' },
+      { role: 'quit' }
+    ])
 
   const destroyTray = () => {
     tray?.destroy()
@@ -57,13 +82,7 @@ export const createBackgroundController = ({
     tray = created
     try {
       created.setToolTip('Signet')
-      created.setContextMenu(
-        Menu.buildFromTemplate([
-          { label: 'Open Signet', click: showWindow },
-          { type: 'separator' },
-          { role: 'quit' }
-        ])
-      )
+      created.setContextMenu(contextMenu())
       // Windows trays conventionally open the app on a left click and the menu on a right click. On macOS the
       // menu-bar extra itself opens the menu, so a click listener there can fight the menu instead.
       if (platform === 'win32') created.on('click', showWindow)
@@ -112,6 +131,13 @@ export const createBackgroundController = ({
         showWindow()
         destroyTray()
       }
+    },
+    setOpenLabel: (label) => {
+      const next = normalizeTrayOpenLabel(label)
+      if (next === trayOpenLabel) return
+      // Keep the previous label if the native menu refuses the rebuild; a hidden app still has a working menu.
+      tray?.setContextMenu(contextMenu(next))
+      trayOpenLabel = next
     },
     shouldHideOnClose: () =>
       supported && preference.isEnabled() && tray !== undefined,

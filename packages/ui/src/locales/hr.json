@@ -1307,7 +1307,8 @@
       "loginToggle": "Pokreni pri prijavi",
       "loginApproval": "macOS treba odobrenje da bi se Signet mogao otvoriti pri prijavi. Dopustite Signet u Postavkama sustava pod Stavke prijave.",
       "loginUnavailable": "Ova kopija Signeta ne može se otvoriti pri prijavi. Ponovno instalirajte Signet i pokušajte ponovno.",
-      "loginUnavailableMac": "macOS ne može otvoriti ovu kopiju aplikacije Signet pri prijavi. Možda je potrebna potpisana i ovjerena kopija spremljena u Aplikacije."
+      "loginUnavailableMac": "macOS ne može otvoriti ovu kopiju aplikacije Signet pri prijavi. Možda je potrebna potpisana i ovjerena kopija spremljena u Aplikacije.",
+      "trayOpen": "Otvori Signet"
     },
     "removeDialog": {
       "title": "Ukloniti {name}?",

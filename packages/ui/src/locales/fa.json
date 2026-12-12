@@ -1307,7 +1307,8 @@
       "loginToggle": "شروع هنگام ورود",
       "loginApproval": "macOS برای باز شدن Signet هنگام ورود به تأیید نیاز دارد. در System Settings زیر Login Items به Signet اجازه دهید.",
       "loginUnavailable": "این نسخه از Signet نمی‌تواند هنگام ورود باز شود. Signet را دوباره نصب کنید و سپس تلاش کنید.",
-      "loginUnavailableMac": "macOS نمی‌تواند این نسخه از Signet را هنگام ورود باز کند. ممکن است نسخه‌ای امضاشده و تأییدشده که در Applications نگه‌داری می‌شود لازم باشد."
+      "loginUnavailableMac": "macOS نمی‌تواند این نسخه از Signet را هنگام ورود باز کند. ممکن است نسخه‌ای امضاشده و تأییدشده که در Applications نگه‌داری می‌شود لازم باشد.",
+      "trayOpen": "باز کردن Signet"
     },
     "removeDialog": {
       "title": "{name} حذف شود؟",

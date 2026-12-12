@@ -25,6 +25,8 @@ export type BackgroundControllerDeps = {
 export type BackgroundController = {
   isEnabled(): boolean
   setEnabled(enabled: boolean): void
+  /** Sets the tray menu's app-owned Open label. IPC input is untrusted, so this accepts and validates unknown data. */
+  setOpenLabel(label: unknown): void
   shouldHideOnClose(): boolean
   destroy(): void
 }

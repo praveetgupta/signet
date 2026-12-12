@@ -1307,7 +1307,8 @@
       "loginToggle": "Starta vid inloggning",
       "loginApproval": "macOS behöver godkännande innan Signet kan öppnas vid inloggning. Tillåt Signet i Systeminställningar under Inloggningsobjekt.",
       "loginUnavailable": "Den här kopian av Signet kan inte öppnas vid inloggning. Installera om Signet och försök igen.",
-      "loginUnavailableMac": "macOS kan inte öppna den här kopian av Signet vid inloggning. En signerad och notariserad kopia som ligger i Program kan behövas."
+      "loginUnavailableMac": "macOS kan inte öppna den här kopian av Signet vid inloggning. En signerad och notariserad kopia som ligger i Program kan behövas.",
+      "trayOpen": "Öppna Signet"
     },
     "removeDialog": {
       "title": "Ta bort {name}?",
