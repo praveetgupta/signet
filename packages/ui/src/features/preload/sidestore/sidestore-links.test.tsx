@@ -486,6 +486,31 @@ describe('SideStore links', () => {
     expect(within(tsumiru).queryByText(t('preload.catalog.tsumiru'))).toBeNull()
   })
 
+  it('shows iSH age, network and App ID disclosures', async () => {
+    const user = userEvent.setup()
+
+    await renderApp('/preload')
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.browse.details', { name: 'iSH' })
+      })
+    )
+
+    const ish = await screen.findByRole('dialog')
+
+    expect(
+      within(ish).getAllByText(/1\.3\.2 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(ish).getByText('4.2 MB')).toBeDefined()
+    expect(within(ish).getByText(/reviewed 1\.3\.2/)).toBeDefined()
+    expect(within(ish).getByText(/Alpine 3\.14/)).toBeDefined()
+    expect(within(ish).getByText(/two App IDs/)).toBeDefined()
+    expect(within(ish).getByText(/unencrypted HTTP/)).toBeDefined()
+    expect(within(ish).getByText(/captive\.apple\.com/)).toBeDefined()
+    expect(within(ish).getByText(/no Apple privacy manifest/)).toBeDefined()
+    expect(within(ish).queryByText(t('preload.catalog.ish'))).toBeNull()
+  })
+
   it('shows Andarium size, JIT, memory and network disclosures', async () => {
     const user = userEvent.setup()
 

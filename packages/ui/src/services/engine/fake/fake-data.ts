@@ -357,10 +357,11 @@ export const fakeCatalogApps: CatalogApp[] = [
     license: 'GPL-3.0 / GPL-2.0',
     minimumIos: '11.0',
     iconUrl:
-      'https://raw.githubusercontent.com/ish-app/ish/master/app/Assets.xcassets/AppIcon.appiconset/App%20Store.png',
+      'https://raw.githubusercontent.com/ish-app/ish/16d0e33278b6e8797154f3e4433a917f30053b5e/app/Assets.xcassets/AppIcon.appiconset/App%20Store.png',
+    tint: '#000000',
     channels: {
       stable: {
-        github: { repo: 'ish-app/ish', asset: 'iSH.ipa' }
+        github: { repo: 'ish-app/ish', tag: 'builds/494', asset: 'iSH.ipa' }
       }
     }
   },

@@ -318,7 +318,8 @@ export const DEFAULT_MANIFEST: Manifest = {
       kind: 'app',
       license: 'GPL-3.0 / GPL-2.0',
       iconUrl:
-        'https://raw.githubusercontent.com/ish-app/ish/master/app/Assets.xcassets/AppIcon.appiconset/App%20Store.png',
+        'https://raw.githubusercontent.com/ish-app/ish/16d0e33278b6e8797154f3e4433a917f30053b5e/app/Assets.xcassets/AppIcon.appiconset/App%20Store.png',
+      tint: '#000000',
       minimumIos: '11.0',
       channels: {
         stable: {

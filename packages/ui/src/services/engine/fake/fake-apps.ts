@@ -84,7 +84,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 0,
     isCatalog: true
   },
-  ish: { name: 'iSH', version: '1.3.2', extensions: 1, isCatalog: true },
+  ish: {
+    name: 'iSH',
+    version: '1.3.2',
+    extensions: 1,
+    isCatalog: true,
+    size: 4_232_682
+  },
   linuxrunner: {
     name: 'LinuxRunner',
     version: '1.1.3',

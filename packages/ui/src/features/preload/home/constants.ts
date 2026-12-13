@@ -42,6 +42,7 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   'bitwarden-authenticator': 'preload.catalogDetails.bitwardenAuthenticator',
   twindesk: 'preload.catalogDetails.twindesk',
   openscreensharing: 'preload.catalogDetails.openscreensharing',
+  ish: 'preload.catalogDetails.ish',
   linuxrunner: 'preload.catalogDetails.linuxrunner',
   andarium: 'preload.catalogDetails.andarium',
   retroarch: 'preload.catalogDetails.retroarch',
