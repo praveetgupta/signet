@@ -99,7 +99,9 @@ export const installAppsFlow = (
     pipeline: pipeline<InstallState>(INSTALL_APPS, [
       devicePreflightStep(runtime),
       ...input.apps.flatMap((source, index) =>
-        prepareAppSteps(runtime, source, index)
+        prepareAppSteps(runtime, source, index, {
+          certificateSharing: !saved.has(index)
+        })
       ),
       ...accountSteps(runtime),
       ...input.apps.flatMap((_source, index) =>

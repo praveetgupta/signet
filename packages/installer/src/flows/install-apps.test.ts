@@ -585,6 +585,28 @@ describe('installApps', () => {
     expect(sharesCertificate(h.signer.calls.signed[0])).toBe(true)
   })
 
+  it('does not ask to share the certificate when an imported store is only saved', async () => {
+    const h = createHarness({
+      signerIds: { 'altstore.ipa': 'com.rileytestut.AltStore' }
+    })
+    const prompts = scripted()
+    const result = await h.engine.installApps(
+      {
+        ...install([file('altstore.ipa')]),
+        save: { folder: '/Users/me/Signed', apps: [0] }
+      },
+      { onPrompt: prompts }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(prompts.asked).toEqual([])
+    expect(sharesCertificate(h.signer.calls.signed[0])).toBe(false)
+    expect(h.saved.map(({ folder, name }) => ({ folder, name }))).toEqual([
+      { folder: '/Users/me/Signed', name: 'App.ipa' }
+    ])
+    expect(h.devices.calls.installs).toEqual([])
+  })
+
   it('does not ask when an imported IPA only claims a SideStore bundle ID without holding SideStore', async () => {
     // LiveContainer without the SideStore framework has nowhere to put the certificate.
     const h = createHarness({

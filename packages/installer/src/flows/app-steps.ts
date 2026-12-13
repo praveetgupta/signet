@@ -22,14 +22,16 @@ import { signInStep } from '@installer/steps/sign-in.ts'
 import { teamStep } from '@installer/steps/team.ts'
 
 /**
- * Catalog apps are resolved and downloaded; a user's file asks before it may receive the certificate. An app
- * refreshed from its kept IPA keeps the trust it had, so it's only checked again.
+ * Catalog apps are resolved and downloaded; a user's file asks before it may receive the certificate when it goes
+ * on the device. An app refreshed from its kept IPA keeps the trust it had, so it's only checked again.
  */
 export const prepareAppSteps = (
   runtime: FlowRuntime,
   source: AppSource,
-  index: number
+  index: number,
+  options?: { readonly certificateSharing?: boolean }
 ): Step<InstallState>[] => {
+  const certificateSharing = options?.certificateSharing !== false
   if (source.kind === 'catalog')
     return [
       resolveReleaseStep(runtime, index),
@@ -41,10 +43,13 @@ export const prepareAppSteps = (
     return [
       downloadDirectStep(runtime, index),
       inspectStep(runtime, index),
-      certificateSharingStep(runtime, index)
+      ...(certificateSharing ? [certificateSharingStep(runtime, index)] : [])
     ]
 
-  return [inspectStep(runtime, index), certificateSharingStep(runtime, index)]
+  return [
+    inspectStep(runtime, index),
+    ...(certificateSharing ? [certificateSharingStep(runtime, index)] : [])
+  ]
 }
 
 /** Sign in, pick the team, register the device, get the certificate and check the App ID budget. */
