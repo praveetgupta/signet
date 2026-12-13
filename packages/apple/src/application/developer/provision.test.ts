@@ -5,7 +5,7 @@ import { provisionApp } from '@apple/application/developer/provision.ts'
 import type { ProvisionProgress } from '@apple/application/developer/types.ts'
 import type { AppId, Team } from '@apple/domain/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { createDict, type PlistDict } from '@signet/kernel'
+import { createDict, type PlistDict, type PlistValue } from '@signet/kernel'
 
 const team: Team = { id: 'TEAM1', name: 'Personal Team', isFree: true }
 const device = { udid: 'udid-1', name: 'iPhone' }
@@ -14,13 +14,15 @@ const mainIdentifier = 'com.example.app.TEAM1'
 const appIdEntry = (
   identifier: string,
   id = `id-${identifier}`,
-  features: PlistDict = createDict()
+  features: PlistDict = createDict(),
+  enabledFeatures?: readonly string[]
 ): PlistDict =>
   createDict([
     ['appIdId', id],
     ['identifier', identifier],
     ['name', 'Example'],
-    ['features', features]
+    ['features', features],
+    ...(enabledFeatures ? [['enabledFeatures', enabledFeatures] as const] : [])
   ])
 
 const profileResponse = (appId: AppId): PlistDict =>
@@ -38,11 +40,37 @@ const profileResponse = (appId: AppId): PlistDict =>
     ]
   ])
 
+const updatedAppIdResponse = (
+  appIds: readonly AppId[],
+  fields: readonly (readonly [string, PlistValue])[]
+): PlistDict => {
+  const id = String(fields.find(([key]) => key === 'appIdId')?.[1])
+  const appId = appIds.find((entry) => entry.id === id)
+  if (!appId) throw new Error(`unknown App ID ${id}`)
+  const enabled = new Set(appId.enabledFeatures ?? [])
+  const features = new Map(Object.entries(appId.features))
+  for (const [key, value] of fields.slice(1)) {
+    features.set(key, value)
+    enabled.add(key)
+  }
+
+  return createDict([
+    [
+      'appId',
+      appIdEntry(appId.identifier, appId.id, createDict([...features]), [
+        ...enabled
+      ])
+    ]
+  ])
+}
+
 type Fixture = {
   readonly ctx: DeveloperContext
   readonly actions: readonly string[]
   readonly enabled: readonly string[]
   readonly featureUpdates: readonly (readonly (readonly [string, unknown])[])[]
+  readonly capabilityCreates: readonly (readonly [string, string])[]
+  readonly capabilitySettings: readonly (readonly unknown[] | undefined)[]
   readonly warnings: readonly unknown[]
 }
 
@@ -55,6 +83,8 @@ const fixture = ({
   const actions: string[] = []
   const enabled: string[] = []
   const featureUpdates: (readonly (readonly [string, unknown])[])[] = []
+  const capabilityCreates: [string, string][] = []
+  const capabilitySettings: (readonly unknown[] | undefined)[] = []
   const warnings: unknown[] = []
   const createdAppIds: AppId[] = []
   const deps = {
@@ -87,7 +117,12 @@ const fixture = ({
           [
             'appIds',
             existing.map((appId) =>
-              appIdEntry(appId.identifier, appId.id, appId.features)
+              appIdEntry(
+                appId.identifier,
+                appId.id,
+                appId.features,
+                appId.enabledFeatures
+              )
             )
           ],
           ['maxQuantity', 10],
@@ -107,10 +142,26 @@ const fixture = ({
 
         return createDict([['appId', appIdEntry(identifier, created.id)]])
       }
+      if (action === 'listApplicationGroups')
+        return createDict([['applicationGroupList', []]])
+      if (action === 'addApplicationGroup')
+        return createDict([
+          [
+            'applicationGroup',
+            createDict([
+              ['applicationGroup', 'group-1'],
+              [
+                'identifier',
+                String(fields.find(([key]) => key === 'identifier')?.[1])
+              ],
+              ['name', 'Group']
+            ])
+          ]
+        ])
       if (action === 'updateAppId') {
         featureUpdates.push(fields)
         if (failFeatureUpdate) throw new Error('feature refused')
-        return createDict()
+        return updatedAppIdResponse([...existing, ...createdAppIds], fields)
       }
       if (action === 'downloadTeamProvisioningProfile') {
         const id = String(fields.find(([key]) => key === 'appIdId')?.[1])
@@ -128,11 +179,25 @@ const fixture = ({
       enabled.push(appId.identifier)
       if (failCapability) throw new Error('refused')
     },
+    enableBundleIdCapability: async (appId, capabilityId, settings) => {
+      actions.push(`enable-capability:${capabilityId}:${appId.identifier}`)
+      capabilityCreates.push([appId.identifier, capabilityId])
+      capabilitySettings.push(settings)
+      if (failCapability) throw new Error('refused')
+    },
     uncancelledRequest: async () => createDict(),
     uncancelledTeamRequest: async () => createDict()
   }
 
-  return { ctx, actions, enabled, featureUpdates, warnings }
+  return {
+    ctx,
+    actions,
+    enabled,
+    featureUpdates,
+    capabilityCreates,
+    capabilitySettings,
+    warnings
+  }
 }
 
 const provision = async (fixtureValue: Fixture, increasedMemoryLimit = true) =>
@@ -200,7 +265,7 @@ describe('provisionApp increased memory capability', () => {
     expect(h.enabled).toEqual([])
   })
 
-  it('enables declared free-team capabilities before memory and profile download', async () => {
+  it('enables legacy capabilities before memory and profile download', async () => {
     const h = fixture()
     await provisionApp(h.ctx, {
       team,
@@ -236,10 +301,153 @@ describe('provisionApp increased memory capability', () => {
       'addDevice',
       'listAppIds',
       'addAppId',
-      `enable-memory:${mainIdentifier}`,
       'updateAppId',
+      `enable-memory:${mainIdentifier}`,
       'downloadTeamProvisioningProfile'
     ])
+  })
+
+  it('does not request paid-team capabilities for a free team', async () => {
+    const h = fixture()
+    await provisionApp(h.ctx, {
+      team,
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          increasedMemoryLimit: false,
+          capabilities: [
+            { kind: 'healthkit' },
+            { kind: 'push-notifications' },
+            { kind: 'associated-domains' },
+            { kind: 'siri' }
+          ]
+        }
+      ]
+    })
+
+    expect(h.featureUpdates).toEqual([
+      [
+        ['appIdId', 'created-1'],
+        ['HK421J6T7P', true]
+      ]
+    ])
+    expect(h.capabilityCreates).toEqual([])
+  })
+
+  it('requests declared paid-team capabilities for a paid team', async () => {
+    const h = fixture()
+    await provisionApp(h.ctx, {
+      team: { ...team, isFree: false, type: 'Individual' },
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          increasedMemoryLimit: false,
+          capabilities: [
+            { kind: 'healthkit' },
+            { kind: 'push-notifications' },
+            { kind: 'associated-domains' },
+            { kind: 'siri' },
+            { kind: 'multipath' },
+            { kind: 'nfc-tag-reading' },
+            { kind: 'hotspot' },
+            { kind: 'access-wifi-information' },
+            { kind: 'autofill-credential-provider' },
+            { kind: 'game-center' },
+            { kind: 'network-extensions' },
+            { kind: 'personal-vpn' },
+            { kind: 'classkit' },
+            { kind: 'sign-in-with-apple' }
+          ]
+        }
+      ]
+    })
+
+    expect(h.featureUpdates).toEqual([
+      [
+        ['appIdId', 'created-1'],
+        ['HK421J6T7P', true]
+      ]
+    ])
+    expect(h.capabilityCreates).toEqual([
+      [mainIdentifier, 'PUSH_NOTIFICATIONS'],
+      [mainIdentifier, 'ASSOCIATED_DOMAINS'],
+      [mainIdentifier, 'SIRIKIT'],
+      [mainIdentifier, 'MULTIPATH'],
+      [mainIdentifier, 'NFC_TAG_READING'],
+      [mainIdentifier, 'HOT_SPOT'],
+      [mainIdentifier, 'ACCESS_WIFI_INFORMATION'],
+      [mainIdentifier, 'AUTOFILL_CREDENTIAL_PROVIDER'],
+      [mainIdentifier, 'GAME_CENTER'],
+      [mainIdentifier, 'NETWORK_EXTENSIONS'],
+      [mainIdentifier, 'PERSONAL_VPN'],
+      [mainIdentifier, 'CLASSKIT'],
+      [mainIdentifier, 'APPLE_ID_AUTH']
+    ])
+    expect(h.capabilitySettings.at(-1)).toEqual([
+      {
+        key: 'APPLE_ID_AUTH_APP_CONSENT',
+        options: [{ key: 'PRIMARY_APP_CONSENT' }]
+      }
+    ])
+  })
+
+  it('keeps provisioning when paid-team capability writes are refused', async () => {
+    const h = fixture({ failCapability: true })
+    await provisionApp(h.ctx, {
+      team: { ...team, isFree: false, type: 'Individual' },
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          increasedMemoryLimit: false,
+          capabilities: [{ kind: 'push-notifications' }, { kind: 'siri' }]
+        }
+      ]
+    })
+
+    expect(h.capabilityCreates).toEqual([
+      [mainIdentifier, 'PUSH_NOTIFICATIONS'],
+      [mainIdentifier, 'SIRIKIT']
+    ])
+    expect(h.warnings).toHaveLength(2)
+    expect(h.actions.at(-1)).toBe('downloadTeamProvisioningProfile')
+  })
+
+  it('skips paid-team capabilities already present on a reused App ID', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict(),
+          enabledFeatures: ['push', 'ASSOCIATED_DOMAINS']
+        }
+      ]
+    })
+    await provisionApp(h.ctx, {
+      team: { ...team, isFree: false, type: 'Individual' },
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          increasedMemoryLimit: false,
+          capabilities: [
+            { kind: 'push-notifications' },
+            { kind: 'associated-domains' },
+            { kind: 'siri' }
+          ]
+        }
+      ]
+    })
+
+    expect(h.capabilityCreates).toEqual([[mainIdentifier, 'SIRIKIT']])
   })
 
   it('skips legacy capability updates already present on a reused App ID', async () => {
@@ -277,6 +485,69 @@ describe('provisionApp increased memory capability', () => {
       'addDevice',
       'listAppIds',
       'downloadTeamProvisioningProfile'
+    ])
+  })
+
+  it('preserves existing legacy feature state while omitting the v1 memory feature', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict([
+            ['push', true],
+            ['increasedMemoryLimit', true]
+          ]),
+          enabledFeatures: ['push', 'increasedMemoryLimit']
+        }
+      ]
+    })
+    await provisionApp(h.ctx, {
+      team,
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          capabilities: [{ kind: 'healthkit' }]
+        }
+      ]
+    })
+
+    expect(h.featureUpdates).toEqual([
+      [
+        ['appIdId', 'existing-1'],
+        ['push', true],
+        ['HK421J6T7P', true]
+      ]
+    ])
+  })
+
+  it('keeps newly enabled legacy features in the later app-group update', async () => {
+    const h = fixture()
+    await provisionApp(h.ctx, {
+      team,
+      device,
+      appGroup: 'group.com.example',
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          capabilities: [{ kind: 'healthkit' }]
+        }
+      ]
+    })
+
+    expect(h.featureUpdates).toHaveLength(2)
+    expect(h.featureUpdates[0]).toEqual([
+      ['appIdId', 'created-1'],
+      ['HK421J6T7P', true]
+    ])
+    expect(h.featureUpdates[1]).toEqual([
+      ['appIdId', 'created-1'],
+      ['HK421J6T7P', true],
+      ['APG3427HIY', true]
     ])
   })
 
@@ -319,6 +590,33 @@ describe('provisionApp increased memory capability', () => {
       { task: 'app-ids', done: 2, total: 2, fraction: 4 / 5 }
     ])
     expect(progress.at(-1)?.fraction).toBe(1)
+  })
+
+  it('counts free and paid capability groups as separate writes', async () => {
+    const h = fixture()
+    const progress: ProvisionProgress[] = []
+    await provisionApp(h.ctx, {
+      team: { ...team, isFree: false, type: 'Individual' },
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          capabilities: [{ kind: 'healthkit' }, { kind: 'push-notifications' }]
+        }
+      ],
+      onProgress: (event) => progress.push(event)
+    })
+
+    expect(
+      progress
+        .filter((event) => event.task === 'app-ids')
+        .map(({ done, total }) => [done, total])
+    ).toEqual([
+      [1, 3],
+      [2, 3],
+      [3, 3]
+    ])
   })
 
   it('counts capability writes as App ID provisioning requests', async () => {

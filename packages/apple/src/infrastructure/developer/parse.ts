@@ -64,6 +64,7 @@ const appIdSchema = z.looseObject({
   identifier: text,
   name: text,
   features: dict.optional(),
+  enabledFeatures: z.array(z.string()).optional(),
   expirationDate: date.optional()
 })
 
@@ -176,6 +177,7 @@ const toAppId = (entry: z.infer<typeof appIdSchema>): AppId =>
     identifier: entry.identifier,
     name: entry.name,
     features: entry.features ?? ({} as PlistDict),
+    enabledFeatures: entry.enabledFeatures,
     expiresAt: entry.expirationDate
   })
 

@@ -4,6 +4,7 @@ import { resolveAppleDeps } from '@apple/deps.ts'
 import type { AnisetteData, AppId, Team } from '@apple/domain/types.ts'
 import {
   developerApiUrl,
+  enableBundleIdCapability,
   enableIncreasedMemoryLimit
 } from '@apple/infrastructure/developer/capabilities.ts'
 import { ErrorCode, type HttpRequest } from '@signet/kernel'
@@ -128,6 +129,51 @@ describe('developer services v1 capabilities', () => {
                 }
               }
             ]
+          }
+        }
+      }
+    })
+  })
+
+  it('creates one capability with the Xcode-shaped v1 POST', async () => {
+    const { deps, options, sent } = recordingDeps({
+      data: { type: 'bundleIdCapabilities', id: 'CAP1' }
+    })
+    await enableBundleIdCapability(deps, options, appId, 'APPLE_ID_AUTH', [
+      {
+        key: 'APPLE_ID_AUTH_APP_CONSENT',
+        options: [{ key: 'PRIMARY_APP_CONSENT' }]
+      }
+    ])
+    const request = sent[0] as HttpRequest
+
+    expect(request.method).toBe('POST')
+    expect(request.url).toBe(
+      'https://developerservices2.apple.com/services/v1/bundleIdCapabilities'
+    )
+    expect(request.headers).toMatchObject({
+      'Content-Type': 'application/vnd.api+json',
+      Accept: 'application/vnd.api+json',
+      'X-Apple-GS-Token': 'gs-token',
+      'X-Apple-I-Identity-Id': 'adsid-1',
+      'X-Mme-Client-Info': '<client>'
+    })
+    expect(JSON.parse(String(request.body))).toEqual({
+      data: {
+        type: 'bundleIdCapabilities',
+        attributes: {
+          capabilityType: 'APPLE_ID_AUTH',
+          settings: [
+            {
+              key: 'APPLE_ID_AUTH_APP_CONSENT',
+              options: [{ key: 'PRIMARY_APP_CONSENT' }]
+            }
+          ]
+        },
+        relationships: {
+          bundleId: { data: { id: 'ABC123', type: 'bundleIds' } },
+          capability: {
+            data: { id: 'APPLE_ID_AUTH', type: 'capabilities' }
           }
         }
       }

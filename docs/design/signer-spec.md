@@ -763,7 +763,7 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   - `get-task-allow = true`
   - `keychain-access-groups = ["TEAMID.*"]`
   - `com.apple.security.application-groups = [...]`, only if a group was assigned to that App ID
-  - other capabilities the account enabled (e.g. increased-memory-limit)
+  - other capabilities the account enabled (e.g. increased-memory-limit or, for paid teams, push)
 - **Increased Memory Limit**: when the original executable actively declares
   `com.apple.developer.kernel.increased-memory-limit`, Signet enables `INCREASED_MEMORY_LIMIT` on the
   corresponding App ID with a developer-services v1 JSON:API `PATCH bundleIds/<id>` before downloading
@@ -771,11 +771,21 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   that refusal and continues, because the profile remains the authoritative entitlement source and a
   reduced-memory install is valid. Extended Virtual Addressing and Increased Debugging Memory Limit are
   not separately requested until their free-team behavior is established.
-- **Free-team legacy capabilities**: when the original executable validly declares HealthKit (including
-  HealthKit access/background delivery), HomeKit, Inter-App Audio, Wireless Accessory Configuration or
-  Data Protection, Signet enables the corresponding legacy `updateAppId.action` feature before
-  downloading profiles. These are the capabilities Apple documents as available to free personal teams.
-  Refusal is logged and the downloaded profile remains authoritative.
+- **Array-valued authority**: for Network Extensions, NFC tag-reading formats, Sign in with Apple and Associated
+  Domains, Signet signs the intersection of the original executable's requested strings and the downloaded profile's
+  granted strings, where a profile `*` grants any requested string. Extra values granted because the App ID was reused
+  are not given to an executable that did not request them; if none of the requested values are granted, the key is omitted.
+- **Legacy capabilities**: when the original executable validly declares HealthKit (including HealthKit
+  access/background delivery), HomeKit, Inter-App Audio, Wireless Accessory Configuration or Data
+  Protection, Signet enables the corresponding legacy `updateAppId.action` feature before downloading
+  profiles. These are the capabilities [Apple's supported-capabilities table](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) marks available to free
+  personal teams. For paid teams it also requests validly declared push notifications, associated
+  domains, Siri, multipath networking, NFC tag reading, hotspot configuration, Access WiFi Information,
+  AutoFill Credential Provider, Game Center, Network Extensions, Personal VPN, ClassKit and Sign in with Apple. Those paid-team
+  capabilities are created individually with the developer-services v1
+  [`bundleIdCapabilities`](https://developer.apple.com/documentation/appstoreconnectapi/enable-a-capability) endpoint,
+  using the documented capability identifiers; Sign in with Apple uses the primary-app-consent setting. One refusal
+  cannot discard the others. Any refusal is logged and the downloaded profile remains authoritative.
 - **HealthKit background delivery**: `com.apple.developer.healthkit.background-delivery` has no separate
   portal capability in the xtool evidence Signet follows. Signet preserves exactly boolean `true` for that
   one key only when the downloaded profile grants `com.apple.developer.healthkit`; it is not a general

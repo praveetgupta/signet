@@ -44,6 +44,19 @@ export type ProvisioningCapability =
   | { readonly kind: 'homekit' }
   | { readonly kind: 'inter-app-audio' }
   | { readonly kind: 'wireless-accessory-configuration' }
+  | { readonly kind: 'push-notifications' }
+  | { readonly kind: 'associated-domains' }
+  | { readonly kind: 'siri' }
+  | { readonly kind: 'multipath' }
+  | { readonly kind: 'nfc-tag-reading' }
+  | { readonly kind: 'hotspot' }
+  | { readonly kind: 'access-wifi-information' }
+  | { readonly kind: 'autofill-credential-provider' }
+  | { readonly kind: 'game-center' }
+  | { readonly kind: 'network-extensions' }
+  | { readonly kind: 'personal-vpn' }
+  | { readonly kind: 'classkit' }
+  | { readonly kind: 'sign-in-with-apple' }
   | {
       readonly kind: 'data-protection'
       readonly level: 'complete' | 'unless-open' | 'until-first-auth'

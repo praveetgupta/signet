@@ -27,7 +27,7 @@ export type BundleRequest = {
   readonly name: string
   /** The original executable actively declares `com.apple.developer.kernel.increased-memory-limit`. */
   readonly increasedMemoryLimit?: boolean
-  /** Free-team-compatible portal capabilities the original executable validly declares. */
+  /** Portal capabilities the original executable validly declares; paid-team-only requests are skipped for free teams. */
   readonly capabilities?: readonly CapabilityRequest[]
 }
 

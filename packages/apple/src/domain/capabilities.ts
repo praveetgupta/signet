@@ -1,7 +1,12 @@
-// Legacy App ID feature keys for capabilities Apple documents as available to free personal teams. The opaque keys
-// are the same Xcode/developer-services keys used by AltSign, fastlane and Dadoum's apple-crates.
+// Legacy App ID feature keys for capabilities with evidence-backed Xcode/developer-services behavior. The opaque
+// keys are the same keys used by fastlane, Plume/OneDuo and AltSign; Apple's supported-capabilities table determines
+// free-team eligibility. Paid-team-only capabilities use the developer-services v1 capability identifiers documented
+// by the App Store Connect API and exercised by xtool.
 
-import type { CapabilityRequest } from '@apple/domain/types.ts'
+import type {
+  CapabilityRequest,
+  CapabilityV1Update
+} from '@apple/domain/types.ts'
 import type { PlistValue } from '@signet/kernel'
 
 export type AppIdFeatureUpdate = {
@@ -9,14 +14,45 @@ export type AppIdFeatureUpdate = {
   readonly value: PlistValue
 }
 
-const BOOLEAN_FEATURES: Record<
+const CAPABILITY_FEATURES: Record<
   Exclude<CapabilityRequest['kind'], 'data-protection'>,
-  string
+  { readonly key: string; readonly free: boolean }
 > = {
-  healthkit: 'HK421J6T7P',
-  homekit: 'homeKit',
-  'inter-app-audio': 'IAD53UNK2F',
-  'wireless-accessory-configuration': 'WC421J6T7P'
+  healthkit: { key: 'HK421J6T7P', free: true },
+  homekit: { key: 'homeKit', free: true },
+  'inter-app-audio': { key: 'IAD53UNK2F', free: true },
+  'wireless-accessory-configuration': { key: 'WC421J6T7P', free: true },
+  'push-notifications': { key: 'push', free: false },
+  'associated-domains': { key: 'SKC3T5S89Y', free: false },
+  siri: { key: 'SI015DKUHP', free: false },
+  multipath: { key: 'MP49FN762P', free: false },
+  'nfc-tag-reading': { key: 'NFCTRMAY17', free: false },
+  hotspot: { key: 'HSC639VEI8', free: false },
+  'access-wifi-information': { key: 'AWEQ28MY3E', free: false },
+  'autofill-credential-provider': { key: 'CPEQ28MX4E', free: false },
+  'game-center': { key: 'gameCenter', free: false },
+  'network-extensions': { key: 'NWEXT04537', free: false },
+  'personal-vpn': { key: 'V66P55NK2I', free: false },
+  classkit: { key: 'PKTJAN2017', free: false },
+  'sign-in-with-apple': { key: 'APPLE_ID_AUTH', free: false }
+}
+
+const V1_CAPABILITY_IDS: Partial<
+  Record<Exclude<CapabilityRequest['kind'], 'data-protection'>, string>
+> = {
+  'push-notifications': 'PUSH_NOTIFICATIONS',
+  'associated-domains': 'ASSOCIATED_DOMAINS',
+  siri: 'SIRIKIT',
+  multipath: 'MULTIPATH',
+  'nfc-tag-reading': 'NFC_TAG_READING',
+  hotspot: 'HOT_SPOT',
+  'access-wifi-information': 'ACCESS_WIFI_INFORMATION',
+  'autofill-credential-provider': 'AUTOFILL_CREDENTIAL_PROVIDER',
+  'game-center': 'GAME_CENTER',
+  'network-extensions': 'NETWORK_EXTENSIONS',
+  'personal-vpn': 'PERSONAL_VPN',
+  classkit: 'CLASSKIT',
+  'sign-in-with-apple': 'APPLE_ID_AUTH'
 }
 
 const DATA_PROTECTION_VALUES = {
@@ -25,7 +61,7 @@ const DATA_PROTECTION_VALUES = {
   'until-first-auth': 'untilfirstauth'
 } as const
 
-/** Legacy `updateAppId` feature fields for the capabilities an executable declares, deduplicated by feature. */
+/** Legacy `updateAppId` feature fields for declared free-team-compatible capabilities, deduplicated by feature. */
 export const capabilityFeatureUpdates = (
   capabilities: readonly CapabilityRequest[] | undefined
 ): AppIdFeatureUpdate[] => {
@@ -36,11 +72,43 @@ export const capabilityFeatureUpdates = (
       updates.set('dataProtection', DATA_PROTECTION_VALUES[capability.level])
       continue
     }
-    const feature = BOOLEAN_FEATURES[capability.kind]
-    if (feature) updates.set(feature, true)
+    const feature = CAPABILITY_FEATURES[capability.kind]
+    if (feature.free) updates.set(feature.key, true)
   }
 
   return [...updates].map(([key, value]) => ({ key, value }))
+}
+
+/** Developer-services v1 capability writes for declared paid-team capabilities, deduplicated by capability. */
+export const v1CapabilityUpdates = (
+  capabilities: readonly CapabilityRequest[] | undefined,
+  includePaid: boolean
+): CapabilityV1Update[] => {
+  if (!includePaid) return []
+  const updates = new Map<string, CapabilityV1Update>()
+
+  for (const capability of capabilities ?? []) {
+    if (capability.kind === 'data-protection') continue
+    const feature = CAPABILITY_FEATURES[capability.kind]
+    const capabilityId = V1_CAPABILITY_IDS[capability.kind]
+    if (!feature.free && capabilityId)
+      updates.set(capabilityId, {
+        featureKey: feature.key,
+        capabilityId,
+        ...(capabilityId === 'APPLE_ID_AUTH'
+          ? {
+              settings: [
+                {
+                  key: 'APPLE_ID_AUTH_APP_CONSENT',
+                  options: [{ key: 'PRIMARY_APP_CONSENT' }]
+                }
+              ]
+            }
+          : {})
+      })
+  }
+
+  return [...updates.values()]
 }
 
 /** Apple's plist responses sometimes spell booleans as strings or numbers; compare without rewriting them. */

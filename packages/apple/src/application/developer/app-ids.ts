@@ -1,8 +1,10 @@
 // App IDs, app groups and the provisioning profile of an App ID.
 
 import type { DeveloperContext } from '@apple/application/developer/context.ts'
+import { featureValueMatches } from '@apple/domain/capabilities.ts'
 import {
   APP_GROUPS_FEATURE,
+  INCREASED_MEMORY_LIMIT_FEATURE,
   normalizeAppIdName,
   planAppIds
 } from '@apple/domain/developer.ts'
@@ -52,17 +54,29 @@ export const deleteAppId = async (
   await ctx.teamRequest(team, 'deleteAppId', [['appIdId', appId.id]])
 }
 
-/** Enables legacy App ID feature keys in one update; Apple's response is only needed for detecting protocol errors. */
+/** Enables legacy App ID feature keys in one update and returns Apple's resulting App ID state. */
 export const updateAppIdFeatures = async (
   ctx: DeveloperContext,
   team: Team,
   appId: AppId,
   features: readonly (readonly [string, PlistValue])[]
-): Promise<void> => {
-  await ctx.teamRequest(team, 'updateAppId', [
-    ['appIdId', appId.id],
-    ...features
-  ])
+): Promise<AppId> => {
+  // Xcode-style clients send enabled legacy features back as a whole: partial updates must not read as disabling
+  // them. The memory capability is deliberately omitted because the legacy endpoint cannot write it.
+  const merged = new Map<string, PlistValue>()
+  for (const key of appId.enabledFeatures ?? []) {
+    const value = appId.features[key]
+    if (key === INCREASED_MEMORY_LIMIT_FEATURE || value === undefined) continue
+    merged.set(key, value)
+  }
+  for (const [key, value] of features) merged.set(key, value)
+
+  return toCreatedAppId(
+    await ctx.teamRequest(team, 'updateAppId', [
+      ['appIdId', appId.id],
+      ...merged
+    ])
+  )
 }
 
 /** Plans App IDs for `identifiers` without changing anything. */
@@ -109,12 +123,11 @@ export const assignAppGroup = async (
   appId: AppId,
   group: AppGroup
 ): Promise<void> => {
-  if (appId.features[APP_GROUPS_FEATURE] !== true) {
-    await ctx.teamRequest(team, 'updateAppId', [
-      ['appIdId', appId.id],
-      [APP_GROUPS_FEATURE, true]
-    ])
-  }
+  const appGroupsEnabled =
+    featureValueMatches(appId.features[APP_GROUPS_FEATURE], true) ||
+    appId.enabledFeatures?.includes(APP_GROUPS_FEATURE) === true
+  if (!appGroupsEnabled)
+    await updateAppIdFeatures(ctx, team, appId, [[APP_GROUPS_FEATURE, true]])
   await ctx.teamRequest(team, 'assignApplicationGroupToAppId', [
     ['appIdId', appId.id],
     ['applicationGroups', group.id]

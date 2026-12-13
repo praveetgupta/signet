@@ -253,6 +253,53 @@ describe('inspectIpa', () => {
     ).toEqual(inspection.app.capabilities)
   })
 
+  it('normalizes evidence-backed paid-team capabilities declared by executable entitlements', async () => {
+    const tree = fixtureAppTree()
+    const entitlements = createDict([
+      ['com.apple.developer.siri', true],
+      ['com.apple.developer.networking.multipath', true],
+      ['com.apple.developer.networking.HotspotConfiguration', true],
+      ['com.apple.developer.networking.wifi-info', true],
+      [
+        'com.apple.developer.authentication-services.autofill-credential-provider',
+        true
+      ],
+      ['com.apple.developer.associated-domains', ['applinks:example.com']],
+      ['com.apple.developer.nfc.readersession.formats', ['NDEF']],
+      ['com.apple.developer.game-center', true],
+      [
+        'com.apple.developer.networking.networkextension',
+        ['packet-tunnel-provider']
+      ],
+      ['com.apple.developer.networking.vpn.api', ['allow-vpn']],
+      ['com.apple.developer.applesignin', ['Default']],
+      ['aps-environment', 'development'],
+      ['com.apple.developer.ClassKit-environment', 'development']
+    ])
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(fileAt(tree, 'Test'), entitlements),
+      0o755
+    )
+
+    expect((await inspectIpa(await ipaOf(tree))).app.capabilities).toEqual([
+      { kind: 'siri' },
+      { kind: 'multipath' },
+      { kind: 'hotspot' },
+      { kind: 'access-wifi-information' },
+      { kind: 'autofill-credential-provider' },
+      { kind: 'game-center' },
+      { kind: 'associated-domains' },
+      { kind: 'nfc-tag-reading' },
+      { kind: 'network-extensions' },
+      { kind: 'personal-vpn' },
+      { kind: 'sign-in-with-apple' },
+      { kind: 'push-notifications' },
+      { kind: 'classkit' }
+    ])
+  })
+
   it('requests HealthKit when only background delivery is declared', async () => {
     const tree = fixtureAppTree()
     const entitlements = createDict([
@@ -275,6 +322,14 @@ describe('inspectIpa', () => {
     const entitlements = createDict([
       ['com.apple.developer.healthkit', 'yes'],
       ['com.apple.developer.homekit', false],
+      ['com.apple.developer.siri', 'true'],
+      ['com.apple.developer.associated-domains', ['not-a-service-domain']],
+      ['com.apple.developer.nfc.readersession.formats', [42]],
+      ['aps-environment', 'enterprise'],
+      ['com.apple.developer.ClassKit-environment', 'enterprise'],
+      ['com.apple.developer.game-center', 'true'],
+      ['com.apple.developer.networking.networkextension', []],
+      ['com.apple.developer.applesignin', ['wrong']],
       [
         'com.apple.developer.default-data-protection',
         'NSFileProtectionCompleteUnlessOpenExtra'

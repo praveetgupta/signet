@@ -145,10 +145,33 @@ export type CapabilityRequest =
   | { readonly kind: 'homekit' }
   | { readonly kind: 'inter-app-audio' }
   | { readonly kind: 'wireless-accessory-configuration' }
+  | { readonly kind: 'push-notifications' }
+  | { readonly kind: 'associated-domains' }
+  | { readonly kind: 'siri' }
+  | { readonly kind: 'multipath' }
+  | { readonly kind: 'nfc-tag-reading' }
+  | { readonly kind: 'hotspot' }
+  | { readonly kind: 'access-wifi-information' }
+  | { readonly kind: 'autofill-credential-provider' }
+  | { readonly kind: 'game-center' }
+  | { readonly kind: 'network-extensions' }
+  | { readonly kind: 'personal-vpn' }
+  | { readonly kind: 'classkit' }
+  | { readonly kind: 'sign-in-with-apple' }
   | {
       readonly kind: 'data-protection'
       readonly level: 'complete' | 'unless-open' | 'until-first-auth'
     }
+
+/** A developer-services v1 capability write and the legacy feature field used to recognize it as already enabled. */
+export type CapabilityV1Update = {
+  readonly featureKey: string
+  readonly capabilityId: string
+  readonly settings?: readonly {
+    readonly key: string
+    readonly options: readonly { readonly key: string }[]
+  }[]
+}
 
 export type AppId = {
   readonly id: string
@@ -156,6 +179,8 @@ export type AppId = {
   readonly identifier: string
   readonly name: string
   readonly features: PlistDict
+  /** Legacy feature keys Apple lists as enabled, when it sends that summary list. */
+  readonly enabledFeatures?: readonly string[]
   /** Free accounts: when this App ID stops counting against the quota. */
   readonly expiresAt?: Date
 }

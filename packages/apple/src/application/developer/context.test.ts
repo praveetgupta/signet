@@ -100,4 +100,54 @@ describe('createDeveloperContext memory capability writes', () => {
     finish(jsonResponse({ data: { id: appId.id, type: 'bundleIds' } }))
     await expect(pending).resolves.toBeUndefined()
   })
+
+  it('does not start a capability create after cancellation', async () => {
+    let started = false
+    const deps = {
+      http: {
+        request: () => {
+          started = true
+          return Promise.resolve(jsonResponse({ data: {} }))
+        }
+      },
+      webSocket: undefined,
+      secrets: undefined,
+      logger: silentLogger,
+      clock: { now: () => new Date('2026-12-13T00:00:00Z') },
+      sleep: async () => {},
+      random: () => 0,
+      randomBytes: (length: number) => new Uint8Array(length),
+      config: DEFAULT_APPLE_CONFIG
+    } as unknown as AppleDeps
+    const anisette = {
+      servers: async () => [{ name: 'test', address: 'https://ani.example' }],
+      get: async () => ({
+        headers: {},
+        identity: { clientInfo: '<client>', userAgent: 'agent' },
+        server: 'test',
+        serverAddress: 'https://ani.example'
+      })
+    } as unknown as AnisetteService
+    const tokens = {
+      appToken: async () => ({
+        app: DEFAULT_APPLE_CONFIG.xcode.appInfo,
+        token: 'gs-token',
+        expiresAt: new Date('2027-01-01T00:00:00Z')
+      })
+    }
+    const controller = new AbortController()
+    const ctx = createDeveloperContext(
+      deps,
+      anisette,
+      tokens,
+      session,
+      controller.signal
+    )
+    controller.abort()
+
+    await expect(
+      ctx.enableBundleIdCapability(appId, 'PUSH_NOTIFICATIONS')
+    ).rejects.toThrow()
+    expect(started).toBe(false)
+  })
 })

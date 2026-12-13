@@ -268,6 +268,76 @@ describe('profile-granted capabilities', () => {
       ]
     ).toBe(true)
   })
+
+  it('omits network authority the executable did not request', async () => {
+    const result = await reconcileForSideload(
+      fixtureAppTree(),
+      await options([
+        [
+          'com.apple.developer.networking.networkextension',
+          ['packet-tunnel-provider']
+        ]
+      ]),
+      silentLogger
+    )
+
+    expect(
+      result.provisioning.get('')?.entitlements.dict[
+        'com.apple.developer.networking.networkextension'
+      ]
+    ).toBeUndefined()
+  })
+
+  it('uses capability entitlement values from the downloaded profile', async () => {
+    const tree = fixtureAppTree()
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(
+        fileAt(tree, 'Test'),
+        createDict([
+          [
+            'com.apple.developer.networking.networkextension',
+            ['packet-tunnel-provider']
+          ],
+          ['com.apple.developer.nfc.readersession.formats', ['NDEF']],
+          [
+            'com.apple.developer.associated-domains',
+            ['applinks:example.com', 'webcredentials:example.com']
+          ]
+        ])
+      ),
+      0o755
+    )
+    const result = await reconcileForSideload(
+      tree,
+      await options([
+        ['aps-environment', 'development'],
+        ['com.apple.developer.associated-domains', '*'],
+        ['com.apple.developer.siri', true],
+        [
+          'com.apple.developer.networking.networkextension',
+          ['packet-tunnel-provider', 'app-proxy-provider']
+        ],
+        ['com.apple.developer.nfc.readersession.formats', ['TAG']]
+      ]),
+      silentLogger
+    )
+    const entitlements = result.provisioning.get('')?.entitlements.dict ?? {}
+
+    expect(entitlements['aps-environment']).toBe('development')
+    expect(entitlements['com.apple.developer.associated-domains']).toEqual([
+      'applinks:example.com',
+      'webcredentials:example.com'
+    ])
+    expect(entitlements['com.apple.developer.siri']).toBe(true)
+    expect(
+      entitlements['com.apple.developer.networking.networkextension']
+    ).toEqual(['packet-tunnel-provider'])
+    expect(
+      entitlements['com.apple.developer.nfc.readersession.formats']
+    ).toBeUndefined()
+  })
 })
 
 describe('keychain access groups', () => {

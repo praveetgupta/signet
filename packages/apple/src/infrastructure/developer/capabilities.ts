@@ -1,7 +1,7 @@
-// Apple's JSON:API developer-services write for capabilities the legacy XML API cannot enable. The shape mirrors
-// Xcode/AltSign/GetMoreRam: a PATCH of the App ID whose `bundleIdCapabilities` relationship carries the capability.
+// Apple's JSON:API developer-services capability writes. Increased Memory Limit follows the Xcode/AltSign/GetMoreRam
+// PATCH shape; ordinary portal capabilities use individual create requests because one capability must not block another.
 
-import type { AppId, Team } from '@apple/domain/types.ts'
+import type { AppId, CapabilityV1Update, Team } from '@apple/domain/types.ts'
 import type { DeveloperRequestOptions } from '@apple/infrastructure/developer/types.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
 import type { AppleDeps } from '@apple/types.ts'
@@ -44,6 +44,25 @@ const requestBody = (team: Team, appId: AppId): string =>
     }
   })
 
+const createCapabilityBody = (
+  appId: AppId,
+  capabilityId: string,
+  settings: CapabilityV1Update['settings'] = []
+): string =>
+  JSON.stringify({
+    data: {
+      type: 'bundleIdCapabilities',
+      attributes: {
+        capabilityType: capabilityId,
+        settings
+      },
+      relationships: {
+        bundleId: { data: { id: appId.id, type: 'bundleIds' } },
+        capability: { data: { id: capabilityId, type: 'capabilities' } }
+      }
+    }
+  })
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
@@ -54,12 +73,12 @@ const assertBundleIdResponse = (body: Uint8Array): void => {
     value = JSON.parse(utf8Decode(body))
   } catch {
     throw new SignetError(ErrorCode.AppleProtocolError, {
-      message: 'bundleIds PATCH: not JSON'
+      message: 'capability write: not JSON'
     })
   }
   if (!isRecord(value) || !isRecord(value.data))
     throw new SignetError(ErrorCode.AppleProtocolError, {
-      message: 'bundleIds PATCH: no data resource'
+      message: 'capability write: no data resource'
     })
 }
 
@@ -99,6 +118,48 @@ export const enableIncreasedMemoryLimit = async (
         'X-Apple-I-Locale': deps.config.locale
       },
       body: requestBody(team, appId),
+      maxBodyBytes: MAX_RESPONSE_BYTES
+    }
+  )
+  assertBundleIdResponse(response.body)
+}
+
+/**
+ * Enables one ordinary capability with the developer-services v1 create endpoint. Creating each capability separately
+ * keeps one refusal from discarding the other declared capabilities.
+ */
+export const enableBundleIdCapability = async (
+  deps: AppleDeps,
+  options: DeveloperRequestOptions,
+  appId: AppId,
+  capabilityId: string,
+  settings: CapabilityV1Update['settings'] = []
+): Promise<void> => {
+  const [anisette, auth] = await Promise.all([
+    options.anisette(),
+    options.auth()
+  ])
+  // A write that has not started yet must not start after cancellation; once started, it is allowed to finish.
+  options.signal?.throwIfAborted()
+  const response = await fetchApple(
+    deps,
+    developerApiUrl(deps, 'bundleIdCapabilities'),
+    {
+      method: 'POST',
+      headers: {
+        ...anisette.headers,
+        'Content-Type': JSON_API_CONTENT_TYPE,
+        Accept: JSON_API_CONTENT_TYPE,
+        'Accept-Language': 'en-us',
+        'User-Agent': deps.config.developer.apiUserAgent,
+        'X-Mme-Client-Info': anisette.identity.clientInfo,
+        'X-Apple-App-Info': deps.config.xcode.appInfo,
+        'X-Xcode-Version': deps.config.xcode.xcodeVersion,
+        'X-Apple-I-Identity-Id': auth.adsid,
+        'X-Apple-GS-Token': auth.token,
+        'X-Apple-I-Locale': deps.config.locale
+      },
+      body: createCapabilityBody(appId, capabilityId, settings),
       maxBodyBytes: MAX_RESPONSE_BYTES
     }
   )

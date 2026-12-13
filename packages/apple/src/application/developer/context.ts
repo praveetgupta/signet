@@ -7,10 +7,14 @@ import type { AnisetteService } from '@apple/application/types.ts'
 import type {
   AppId,
   AppleSession,
+  CapabilityV1Update,
   DevicePlatform,
   Team
 } from '@apple/domain/types.ts'
-import { enableIncreasedMemoryLimit as enableIncreasedMemoryLimitRequest } from '@apple/infrastructure/developer/capabilities.ts'
+import {
+  enableBundleIdCapability as enableBundleIdCapabilityRequest,
+  enableIncreasedMemoryLimit as enableIncreasedMemoryLimitRequest
+} from '@apple/infrastructure/developer/capabilities.ts'
 import { developerRequest } from '@apple/infrastructure/developer/client.ts'
 import type {
   DeveloperFields,
@@ -40,6 +44,12 @@ export type DeveloperContext = {
   readonly enableIncreasedMemoryLimit: (
     team: Team,
     appId: AppId
+  ) => Promise<void>
+  /** Creates one developer-services v1 capability on one App ID; the request itself is atomic once started. */
+  readonly enableBundleIdCapability: (
+    appId: AppId,
+    capabilityId: string,
+    settings?: CapabilityV1Update['settings']
   ) => Promise<void>
   /** Same requests without caller cancellation, for finishing a server-side write that has already started. */
   readonly uncancelledRequest: DeveloperContext['request']
@@ -85,7 +95,15 @@ export const createDeveloperContext = (
     teamRequest: (team, action, fields = [], platform = 'ios') =>
       request(action, platform, [['teamId', team.id], ...fields]),
     enableIncreasedMemoryLimit: (team, appId) =>
-      enableIncreasedMemoryLimitRequest(deps, uncancelledOptions, team, appId),
+      enableIncreasedMemoryLimitRequest(deps, options, team, appId),
+    enableBundleIdCapability: (appId, capabilityId, settings) =>
+      enableBundleIdCapabilityRequest(
+        deps,
+        options,
+        appId,
+        capabilityId,
+        settings
+      ),
     uncancelledRequest,
     uncancelledTeamRequest: (team, action, fields = [], platform = 'ios') =>
       uncancelledRequest(action, platform, [['teamId', team.id], ...fields]),

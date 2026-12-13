@@ -20,7 +20,8 @@ import type {
 } from '@apple/application/developer/types.ts'
 import {
   capabilityFeatureUpdates,
-  featureValueMatches
+  featureValueMatches,
+  v1CapabilityUpdates
 } from '@apple/domain/capabilities.ts'
 import {
   INCREASED_MEMORY_LIMIT_FEATURE,
@@ -68,16 +69,34 @@ const featureEnabled = (value: unknown): boolean =>
 const hasIncreasedMemoryLimit = (appId: AppId): boolean =>
   featureEnabled(appId.features[INCREASED_MEMORY_LIMIT_FEATURE])
 
-/** Legacy feature fields still missing on this App ID. */
+const capabilityEnabled = (appId: AppId | undefined, key: string): boolean =>
+  featureValueMatches(appId?.features[key], true) ||
+  appId?.enabledFeatures?.includes(key) === true
+
+/** Legacy free-team feature fields still missing on this App ID. */
 const missingCapabilityFeatures = (
   bundle: BundleRequest,
   appId: AppId | undefined
 ) =>
-  capabilityFeatureUpdates(bundle.capabilities).filter(
-    ({ key, value }) => !featureValueMatches(appId?.features[key], value)
+  capabilityFeatureUpdates(bundle.capabilities).filter(({ key, value }) =>
+    value === true
+      ? !capabilityEnabled(appId, key)
+      : !featureValueMatches(appId?.features[key], value)
   )
 
-/** `updateAppId` writes needed for declared free-team capabilities. */
+/** Developer-services v1 capabilities still missing on this App ID. */
+const missingV1Capabilities = (
+  bundle: BundleRequest,
+  appId: AppId | undefined,
+  includePaid: boolean
+) =>
+  v1CapabilityUpdates(bundle.capabilities, includePaid).filter(
+    ({ featureKey, capabilityId }) =>
+      !capabilityEnabled(appId, featureKey) &&
+      !capabilityEnabled(appId, capabilityId)
+  )
+
+/** `updateAppId` writes needed for declared free-team-compatible capabilities. */
 const legacyCapabilityRequests = (
   bundles: readonly BundleRequest[],
   plan: AppIdPlan
@@ -89,6 +108,23 @@ const legacyCapabilityRequests = (
       missingCapabilityFeatures(bundle, reused.get(bundle.identifier)).length >
       0
   ).length
+}
+
+/** Individual developer-services v1 writes needed for declared paid-team capabilities. */
+const v1CapabilityRequests = (
+  bundles: readonly BundleRequest[],
+  plan: AppIdPlan,
+  includePaid: boolean
+): number => {
+  const reused = new Map(plan.reuse.map((appId) => [appId.identifier, appId]))
+
+  return bundles.reduce(
+    (count, bundle) =>
+      count +
+      missingV1Capabilities(bundle, reused.get(bundle.identifier), includePaid)
+        .length,
+    0
+  )
 }
 
 /** PATCHes needed for requested memory capabilities (existing App IDs already known enabled are skipped). */
@@ -149,7 +185,7 @@ const enableLegacyCapabilities = async (
   ctx: DeveloperContext,
   team: Team,
   bundles: readonly BundleRequest[],
-  appIds: ReadonlyMap<string, AppId>,
+  appIds: Map<string, AppId>,
   counter: Counter,
   doneCount: number,
   taskTotal: number
@@ -162,11 +198,14 @@ const enableLegacyCapabilities = async (
     const missing = missingCapabilityFeatures(bundle, appId)
     if (missing.length === 0) continue
     try {
-      await updateAppIdFeatures(
-        ctx,
-        team,
-        appId,
-        missing.map(({ key, value }) => [key, value] as const)
+      appIds.set(
+        bundle.identifier,
+        await updateAppIdFeatures(
+          ctx,
+          team,
+          appId,
+          missing.map(({ key, value }) => [key, value] as const)
+        )
       )
     } catch (error) {
       // The downloaded profile remains authoritative: if Apple refuses a capability, the app is signed without it.
@@ -180,6 +219,47 @@ const enableLegacyCapabilities = async (
     }
     done += 1
     counter.done('app-ids', done, taskTotal)
+  }
+}
+
+const enableV1Capabilities = async (
+  ctx: DeveloperContext,
+  bundles: readonly BundleRequest[],
+  appIds: ReadonlyMap<string, AppId>,
+  includePaid: boolean,
+  counter: Counter,
+  doneCount: number,
+  taskTotal: number
+): Promise<void> => {
+  let done = doneCount
+
+  for (const bundle of bundles) {
+    const appId = appIds.get(bundle.identifier)
+    if (!appId) continue
+    for (const capability of missingV1Capabilities(
+      bundle,
+      appId,
+      includePaid
+    )) {
+      try {
+        await ctx.enableBundleIdCapability(
+          appId,
+          capability.capabilityId,
+          capability.settings
+        )
+      } catch (error) {
+        // Each capability is an independent write: one refusal does not discard the app's other capabilities.
+        ctx.deps.logger.warn('app capability was not enabled', {
+          request: 'developer',
+          action: 'createBundleIdCapability',
+          identifier: bundle.identifier,
+          capability: capability.capabilityId,
+          cause: error
+        })
+      }
+      done += 1
+      counter.done('app-ids', done, taskTotal)
+    }
   }
 }
 
@@ -277,7 +357,9 @@ export const provisionApp = async (
   assertEnoughAppIds(plan, request.tryAnyway ?? false)
   const legacyRequests = legacyCapabilityRequests(bundles, plan)
   const memoryRequests = increasedMemoryRequests(bundles, plan)
-  const appIdTaskTotal = plan.create.length + legacyRequests + memoryRequests
+  const capabilityRequests = v1CapabilityRequests(bundles, plan, !team.isFree)
+  const appIdTaskTotal =
+    plan.create.length + legacyRequests + memoryRequests + capabilityRequests
   // Every request from here: App IDs to make or update, the app group and its assignments, and one profile per bundle.
   counter.expect(
     TEAM_REQUESTS +
@@ -294,24 +376,16 @@ export const provisionApp = async (
     counter,
     appIdTaskTotal
   )
-  // The memory PATCH uses the newer capability relationship API. Run it first, then the partial legacy update,
-  // because the legacy endpoint is the one other Xcode-style clients use for these feature keys.
-  await enableIncreasedMemoryLimits(
-    ctx,
-    team,
-    bundles,
-    byIdentifier,
-    counter,
-    plan.create.length,
-    appIdTaskTotal
-  )
+  // Legacy `updateAppId` writes are whole-feature-state writes in Xcode-style clients, so they all finish before
+  // any developer-services v1 capability write. Successful legacy writes update the local App ID state before the
+  // app-group legacy write can run.
   await enableLegacyCapabilities(
     ctx,
     team,
     bundles,
     byIdentifier,
     counter,
-    plan.create.length + memoryRequests,
+    plan.create.length,
     appIdTaskTotal
   )
 
@@ -323,6 +397,25 @@ export const provisionApp = async (
       [...byIdentifier.values()],
       counter
     )
+
+  await enableIncreasedMemoryLimits(
+    ctx,
+    team,
+    bundles,
+    byIdentifier,
+    counter,
+    plan.create.length + legacyRequests,
+    appIdTaskTotal
+  )
+  await enableV1Capabilities(
+    ctx,
+    bundles,
+    byIdentifier,
+    !team.isFree,
+    counter,
+    plan.create.length + legacyRequests + memoryRequests,
+    appIdTaskTotal
+  )
 
   const profiles = await downloadProfiles(
     ctx,

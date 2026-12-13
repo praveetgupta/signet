@@ -1,6 +1,6 @@
 // The entitlements a sideloaded executable is signed with: its own profile's, made concrete (signer-spec §8.2).
 
-import { assignKey } from '@signer/domain/dict.ts'
+import { assignKey, stringsOf } from '@signer/domain/dict.ts'
 import { concreteKeychainGroups } from '@signer/domain/entitlements/keychain-groups.ts'
 import {
   APPLICATION_IDENTIFIER,
@@ -8,11 +8,26 @@ import {
 } from '@signer/domain/entitlements/names.ts'
 import { isWildcard } from '@signer/domain/entitlements/pattern.ts'
 import type { ProvisioningProfile } from '@signer/infrastructure/profile/profile.ts'
-import { createDict, type Logger, type PlistDict } from '@signet/kernel'
+import {
+  createDict,
+  type Logger,
+  type PlistDict,
+  type PlistValue
+} from '@signet/kernel'
 
 const HEALTHKIT = 'com.apple.developer.healthkit'
 const HEALTHKIT_BACKGROUND_DELIVERY =
   'com.apple.developer.healthkit.background-delivery'
+const NETWORK_EXTENSIONS = 'com.apple.developer.networking.networkextension'
+const NFC_FORMATS = 'com.apple.developer.nfc.readersession.formats'
+const APPLE_SIGN_IN = 'com.apple.developer.applesignin'
+const ASSOCIATED_DOMAINS = 'com.apple.developer.associated-domains'
+const INTERSECTED_ARRAY_ENTITLEMENTS = [
+  NETWORK_EXTENSIONS,
+  NFC_FORMATS,
+  APPLE_SIGN_IN,
+  ASSOCIATED_DOMAINS
+]
 
 type EntitlementsContext = {
   readonly bundleId: string
@@ -55,6 +70,36 @@ const withConcreteKeychainGroups = (
   return assignKey(granted, KEYCHAIN_ACCESS_GROUPS, [...keychain.groups])
 }
 
+/** A copy without `key`; object entries are already immutable-by-convention, so omit it by rebuilding. */
+const deleteKey = (dict: PlistDict, key: string): PlistDict =>
+  key in dict
+    ? createDict(Object.entries(dict).filter(([name]) => name !== key))
+    : dict
+
+const grantedStrings = (value: PlistValue | undefined): string[] =>
+  typeof value === 'string' ? [value] : stringsOf(value)
+
+/** Array authority is least-privilege: keep only requested values the profile grants, where `*` grants any value. */
+const withIntersectedArrayEntitlements = (
+  granted: PlistDict,
+  original: PlistDict | undefined
+): PlistDict => {
+  let entitlements = granted
+  for (const key of INTERSECTED_ARRAY_ENTITLEMENTS) {
+    if (!(key in entitlements)) continue
+    const requested = [...new Set(stringsOf(original?.[key]))]
+    const allowed = new Set(grantedStrings(entitlements[key]))
+    const values = requested.filter(
+      (value) => allowed.has(value) || allowed.has('*')
+    )
+    entitlements =
+      values.length > 0
+        ? assignKey(entitlements, key, values)
+        : deleteKey(entitlements, key)
+  }
+  return entitlements
+}
+
 /** HealthKit background delivery has no separate portal capability. Preserve exactly boolean true only when the profile grants HealthKit itself. */
 const withHealthKitBackgroundDelivery = (
   granted: PlistDict,
@@ -89,7 +134,10 @@ export const sideloadEntitlements = (
 ): PlistDict => {
   const granted = profileEntitlements(profile, context.bundleId)
   const entitlements = withHealthKitBackgroundDelivery(
-    withConcreteKeychainGroups(granted, original, profile.teamId, context),
+    withIntersectedArrayEntitlements(
+      withConcreteKeychainGroups(granted, original, profile.teamId, context),
+      original
+    ),
     original
   )
   warnDroppedEntitlements(original, entitlements, context)
