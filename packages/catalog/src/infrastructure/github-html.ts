@@ -57,6 +57,10 @@ const decodeUrlComponentOrSelf = (value: string): string =>
 const unavailable = (message: string, data: Record<string, unknown>) =>
   new SignetError(ErrorCode.CatalogUnavailable, { message, data })
 
+const cancel = async (response: HttpResponse): Promise<void> => {
+  await response.body.cancel().catch(() => {})
+}
+
 const htmlText = async (
   deps: CatalogDeps,
   url: string,
@@ -72,11 +76,13 @@ const htmlText = async (
     },
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout
   })
-  const body = await readBody(response, MAX_HTML_BYTES)
-  if (response.status !== 200)
+  if (response.status !== 200) {
+    await cancel(response)
     throw unavailable(`GitHub release page answered HTTP ${response.status}`, {
       status: response.status
     })
+  }
+  const body = await readBody(response, MAX_HTML_BYTES)
 
   return utf8Decode(body)
 }
@@ -258,6 +264,8 @@ const releaseDownload = (
     url.origin !== webOrigin ||
     url.username ||
     url.password ||
+    url.search ||
+    url.hash ||
     parts.length !== 7 ||
     !owner ||
     !repo ||
@@ -330,10 +338,6 @@ const parseAssets = (
   }
 
   return assets
-}
-
-const cancel = async (response: HttpResponse): Promise<void> => {
-  await response.body.cancel().catch(() => {})
 }
 
 /** Exact bytes are not in the HTML (only a rounded display size), so ask the asset URL with HEAD when it answers. */

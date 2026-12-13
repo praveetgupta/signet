@@ -907,6 +907,37 @@ describe('release resolution', () => {
     })
   })
 
+  it('does not trust a release-page asset link carrying query ambiguity', async () => {
+    const http = fakeHttp({
+      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+        respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
+      'github.com/SideStore/SideStore/releases/latest': () =>
+        respond(
+          200,
+          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0">'
+        ),
+      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0': () =>
+        respond(
+          200,
+          `<li><a href="/SideStore/SideStore/releases/download/0.7.0/SideStore.ipa?download=1" rel="nofollow">
+            <span class="text-bold">SideStore.ipa</span>
+          </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
+        )
+    })
+    const catalog = createCatalog({
+      http: http.client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.resolve('sidestore', 'stable')).rejects.toMatchObject({
+      code: ErrorCode.GithubRateLimited
+    })
+    expect(
+      http.requested.some((url) => url.includes('/releases/download/'))
+    ).toBe(false)
+  })
+
   it('tries an exactly pinned mirror when the primary source cannot answer', async () => {
     const app: CatalogApp = {
       id: 'x',
