@@ -64,6 +64,28 @@ if (
 )
   problems.push('verification guide is missing Sigstore or provenance commands')
 
+// The download section must work without JavaScript or a spare unauthenticated GitHub API request. Its direct
+// fallback links therefore name the same release as the visible fallback version; app.js may replace them with a newer one.
+const releaseVersion = html.match(/data-release-version>([^<]+)</)?.[1]
+if (!releaseVersion) {
+  problems.push('home page is missing its fallback release version')
+} else {
+  const releaseBase = `https://github.com/praveetgupta/signet/releases/download/v${releaseVersion}`
+  for (const suffix of [
+    '-win-x64.exe',
+    '-mac-arm64.dmg',
+    '-mac-x64.dmg',
+    '-linux-x86_64.AppImage'
+  ]) {
+    const direct = `href="${releaseBase}/Signet-${releaseVersion}${suffix}" data-asset-suffix="${suffix}"`
+    if (!html.includes(direct))
+      problems.push(`download fallback for ${suffix} is not ${releaseVersion}`)
+  }
+  const checksums = `href="${releaseBase}/SHA256SUMS.txt" data-checksums-link`
+  if (!html.includes(checksums))
+    problems.push(`checksum fallback is not ${releaseVersion}`)
+}
+
 // Release-reviewed supplemental artwork is not in catalog/sources.json: putting it there would make older clients
 // reject the whole remote manifest. Read the same constant so the demo and website cannot drift from production.
 const supplementaryArtwork = read(
