@@ -67,9 +67,21 @@ if (
 // The download section must work without JavaScript or a spare unauthenticated GitHub API request. Its direct
 // fallback links therefore name the same release as the visible fallback version; app.js may replace them with a newer one.
 const releaseVersion = html.match(/data-release-version>([^<]+)</)?.[1]
+const desktopVersion = (
+  JSON.parse(read('apps/desktop/package.json')) as {
+    readonly version?: unknown
+  }
+).version
+if (typeof desktopVersion !== 'string')
+  problems.push('desktop package is missing its version')
 if (!releaseVersion) {
   problems.push('home page is missing its fallback release version')
 } else {
+  if (releaseVersion !== desktopVersion) {
+    problems.push(
+      `download fallback is ${releaseVersion}, not desktop package ${String(desktopVersion)}`
+    )
+  }
   const releaseBase = `https://github.com/praveetgupta/signet/releases/download/v${releaseVersion}`
   for (const suffix of [
     '-win-x64.exe',
