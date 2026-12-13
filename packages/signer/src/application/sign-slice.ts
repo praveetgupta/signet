@@ -35,6 +35,7 @@ import {
 } from '@signer/domain/blobs/index.ts'
 import {
   estimateSignatureSize,
+  preparedImageLength,
   prepareImage
 } from '@signer/domain/macho/allocate.ts'
 import { isEncryptedSlice } from '@signer/domain/macho/encryption.ts'
@@ -139,13 +140,12 @@ const signaturePieces = (plan: SlicePlan): Uint8Array[] =>
     ? [plan.requirements, plan.entitlements.xml, plan.entitlements.der]
     : [plan.requirements]
 
-/** Sizes the signature exactly as codesign does and makes room for it in the slice. */
-const reserveSignature = (
+const signatureDatasize = (
   slice: Slice,
   plan: SlicePlan,
   cmsReservation: number
-): PreparedImage => {
-  const datasize = estimateSignatureSize(slice, {
+): number =>
+  estimateSignatureSize(slice, {
     pieces: signaturePieces(plan),
     codeDirectories: plan.algorithms.map((algorithm) => ({
       identifierLength: utf8Encode(plan.identifier).byteLength,
@@ -157,8 +157,33 @@ const reserveSignature = (
     cmsReservation
   })
 
-  return prepareImage(slice, datasize)
+/** Plan a slice's signature and measure its final size without copying its bytes. */
+export const planSliceSignature = (
+  slice: Slice,
+  content: SignatureContent,
+  algorithms: readonly HashAlgorithm[],
+  policy: SigningPolicy
+) => {
+  assertDecrypted(slice, content.identifier)
+  const plan = planSlice(slice, content, algorithms, policy)
+
+  return {
+    plan,
+    byteLength: preparedImageLength(
+      slice,
+      signatureDatasize(slice, plan, policy.cmsReservation)
+    )
+  }
 }
+
+/** Sizes the signature exactly as codesign does and makes room for it in the slice. */
+const reserveSignature = (
+  slice: Slice,
+  plan: SlicePlan,
+  cmsReservation: number,
+  target?: Uint8Array
+): PreparedImage =>
+  prepareImage(slice, signatureDatasize(slice, plan, cmsReservation), target)
 
 /** The __TEXT exec segment, present only when the slice has a platform load command. */
 const execSegmentOf = (
@@ -258,19 +283,25 @@ const embedSignature = (
   prepared.image.set(superBlob, prepared.codeLimit)
 }
 
-/** Signs one slice with every algorithm in `algorithms` (the first is the primary CodeDirectory). */
-export const signSlice = async (
+/** Signs one already planned slice, optionally directly into its final bytes. */
+export const signPlannedSlice = async (
   slice: Slice,
   content: SignatureContent,
   settings: {
     readonly algorithms: readonly HashAlgorithm[]
     readonly policy: SigningPolicy
   },
-  deps: SigningDeps
+  deps: SigningDeps,
+  plan: SlicePlan,
+  target?: Uint8Array
 ): Promise<SignedSlice> => {
   assertDecrypted(slice, content.identifier)
-  const plan = planSlice(slice, content, settings.algorithms, settings.policy)
-  const prepared = reserveSignature(slice, plan, settings.policy.cmsReservation)
+  const prepared = reserveSignature(
+    slice,
+    plan,
+    settings.policy.cmsReservation,
+    target
+  )
   const codeDirectories = await buildCodeDirectories(
     slice,
     plan,

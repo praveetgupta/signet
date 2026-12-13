@@ -1,12 +1,15 @@
 import { hashAlgorithmsFor } from '@signer/application/policy.ts'
-import { signSlice } from '@signer/application/sign-slice.ts'
+import {
+  planSliceSignature,
+  signPlannedSlice
+} from '@signer/application/sign-slice.ts'
 import type {
   SignBinaryOptions,
   SignedBinary,
   SignedSlice
 } from '@signer/application/types.ts'
 import { resolveLimits, resolvePolicy } from '@signer/domain/config.ts'
-import { assembleFat } from '@signer/domain/macho/fat.ts'
+import { createFatImage } from '@signer/domain/macho/fat.ts'
 import { parseMachO } from '@signer/domain/macho/parse.ts'
 import type { SigningDeps } from '@signer/types.ts'
 
@@ -21,18 +24,32 @@ export const signBinary = async (
   const file = parseMachO(bytes, resolveLimits(options.limits).machO)
   const policy = resolvePolicy(options.policy)
   const algorithms = hashAlgorithmsFor(file.slices, policy.hashAlgorithms)
+  const planned = file.slices.map((slice) =>
+    planSliceSignature(slice, options, algorithms, policy)
+  )
+  const fat = file.fat
+    ? createFatImage(
+        file.fat,
+        planned.map((slice) => slice.byteLength)
+      )
+    : undefined
 
   const signed: SignedSlice[] = []
-  for (const slice of file.slices) {
+  for (const [i, slice] of file.slices.entries()) {
     options.signal?.throwIfAborted()
-    signed.push(await signSlice(slice, options, { algorithms, policy }, deps))
-  }
-  const output = file.fat
-    ? assembleFat(
-        file.fat,
-        signed.map((s) => s.bytes)
+    const plan = planned[i] as (typeof planned)[number]
+    signed.push(
+      await signPlannedSlice(
+        slice,
+        options,
+        { algorithms, policy },
+        deps,
+        plan.plan,
+        fat?.slices[i]
       )
-    : (signed[0]?.bytes ?? bytes)
+    )
+  }
+  const output = fat ? fat.image : (signed[0]?.bytes ?? bytes)
 
   deps.logger.info('signed binary', {
     identifier: options.identifier,

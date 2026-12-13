@@ -163,26 +163,53 @@ const growLinkedit = (
   }
 }
 
-/**
- * Reserve `datasize` bytes of signature in a slice, adding LC_CODE_SIGNATURE if needed and
- * growing __LINKEDIT, following codesign_allocate. Bytes after the future SuperBlob keep the
- * input's bytes (stale signature data on re-sign), as Apple does.
- */
-export const prepareImage = (slice: Slice, datasize: number): PreparedImage => {
+const preparedLayout = (slice: Slice, datasize: number) => {
   const linkedit = linkeditOf(slice)
   const existing = slice.codeSignature
   const linkeditEnd = Number(linkedit.fileoff + linkedit.filesize)
   const commandOffset = signatureCommandOffset(slice, existing, linkeditEnd)
-
   const dataoff = alignUp(existing ? existing.dataoff : linkeditEnd, 16)
-  const total = dataoff + datasize
-  const image = new Uint8Array(total)
+
+  return {
+    linkedit,
+    existing,
+    linkeditEnd,
+    commandOffset,
+    dataoff,
+    total: dataoff + datasize
+  }
+}
+
+/** The final byte length `prepareImage` will produce, without copying the slice. */
+export const preparedImageLength = (slice: Slice, datasize: number): number =>
+  preparedLayout(slice, datasize).total
+
+/**
+ * Reserve `datasize` bytes of signature in a slice, adding LC_CODE_SIGNATURE if needed and
+ * growing __LINKEDIT, following codesign_allocate. Bytes after the future SuperBlob keep the
+ * input's bytes (stale signature data on re-sign), as Apple does. A caller may provide the
+ * exact target bytes, letting a universal binary be signed directly into its final location.
+ */
+export const prepareImage = (
+  slice: Slice,
+  datasize: number,
+  target?: Uint8Array
+): PreparedImage => {
+  const { linkedit, existing, linkeditEnd, commandOffset, dataoff, total } =
+    preparedLayout(slice, datasize)
+  if (target && target.byteLength !== total) {
+    throw new SignetError(ErrorCode.Unexpected, {
+      message: 'prepared-image target has the wrong length',
+      data: { target: target.byteLength, needed: total }
+    })
+  }
+  const image = target ?? new Uint8Array(total)
   image.set(slice.bytes.subarray(0, Math.min(total, slice.bytes.byteLength)))
   // the region the CodeDirectory hashes ends at dataoff: zero anything the input had between its
   // content and the (16-aligned) signature start
   image.fill(0, Math.min(linkeditEnd, dataoff), dataoff)
 
-  const view = new DataView(image.buffer)
+  const view = new DataView(image.buffer, image.byteOffset, image.byteLength)
   writeSignatureCommand(view, slice, {
     offset: commandOffset,
     isNew: !existing,

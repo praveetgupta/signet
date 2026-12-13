@@ -22,9 +22,10 @@ An iPhone only runs code that carries a valid signature from a certificate Apple
 Large archive members are not all held in memory: ordinary resources stay archive-backed and stream into the
 signed IPA, while large Mach-O executables are materialized one at a time because signing must rewrite them.
 On the desktop, signed executables over 4 MiB move into the private scratch store until the output archive
-consumes them; their resource hashes stay cached so outer bundles can still be sealed. A universal binary can
-still need several copies of the slice currently being signed, so very large executables remain the memory
-ceiling rather than the IPA's total uncompressed size.
+consumes them; their resource hashes stay cached so outer bundles can still be sealed. Universal-binary slices
+are signed directly into their final positions rather than copied again during reassembly, but a very large
+executable still needs its input and output images at once, so it remains the memory ceiling rather than the
+IPA's total uncompressed size.
 
 ## Using it
 
