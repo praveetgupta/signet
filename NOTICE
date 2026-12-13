@@ -25,6 +25,15 @@ trademark policy requires written permission, or its icon is not available in
 clearly licensed upstream artwork, Signet uses a neutral letter tile instead.
 Currently that applies to Bitwarden Authenticator, Code and Provenance.
 
+The dolphin silhouette inside the pinned DolphiniOS beta icon derives from the
+pre-2024 Dolphin logo. Dolphin team member and logo author MayImilae released
+that logo under Creative Commons CC0 1.0 Universal:
+https://commons.wikimedia.org/wiki/File:Dolphin-logo.svg
+https://creativecommons.org/publicdomain/zero/1.0/
+CC0 does not require attribution; this note records provenance. The beta ribbon
+and app-icon composition remain upstream DolphiniOS artwork and are used only
+to identify the official DolphiniOS release.
+
 The RetroArch branding artwork in libretro/retroarch-assets is licensed under
 Creative Commons Attribution 4.0 International:
 https://creativecommons.org/licenses/by/4.0/
