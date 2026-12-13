@@ -4,7 +4,7 @@
 
 Signet is translated by pull request. The app's strings live in this repository as plain JSON files, so a translation is a change like any other.
 
-**To help translate,** copy a language's file, translate the values, and open a pull request. Keep the keys, the `{placeholders}` and the ICU syntax as they are in English.
+**To help translate,** copy a language's file, translate the values, and open a pull request. Keep the keys, the `{placeholders}` and the ICU syntax as they are in English. Match the file's established voice; German addresses the user informally as `du`, not formally as `Sie`.
 
 ## What is translated
 

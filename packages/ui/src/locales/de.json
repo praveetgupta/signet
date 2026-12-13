@@ -680,7 +680,7 @@
       },
       "app_source_exists": {
         "title": "Diese Quelle ist schon hinzugefügt",
-        "body": "Ihre Apps findest du bereits unter „Apps durchsuchen“."
+        "body": "Die Apps dieser Quelle findest du bereits unter „Apps durchsuchen“."
       }
     },
     "plist": {
@@ -738,7 +738,7 @@
       },
       "invalid_bundle": {
         "title": "Das App-Archiv ist ungültig",
-        "body": "Die Datei enthält keine gültige App. Wenn es sich um einen gezippten Xcode-Export handelt, muss er genau eine .ipa-Datei enthalten. Wählen Sie ein anderes Archiv."
+        "body": "Die Datei enthält keine gültige App. Wenn es sich um einen gezippten Xcode-Export handelt, muss er genau eine .ipa-Datei enthalten. Wähle ein anderes Archiv."
       },
       "invalid_profile": {
         "title": "Das Bereitstellungsprofil ist ungültig",
@@ -808,7 +808,7 @@
       },
       "duplicate_bundle_ids": {
         "title": "Zwei Apps würden dieselbe Identität verwenden",
-        "body": "Bundle-IDs müssen in einem Lauf für jede App und Erweiterung eindeutig sein. Ändern Sie eine benutzerdefinierte Kennung oder entfernen Sie eine App und versuchen Sie es dann erneut."
+        "body": "Bundle-IDs müssen in einem Lauf für jede App und Erweiterung eindeutig sein. Ändere eine benutzerdefinierte Kennung oder entferne eine App und versuche es dann erneut."
       }
     },
     "rpc": {
@@ -915,11 +915,11 @@
         "button": "Eine .ipa wählen…"
       },
       "importIpa": {
-        "how": "Wählen Sie die .ipa-Datei, die diese Installation benötigt, auf diesem Computer. Die Installation beginnt damit erneut.",
+        "how": "Wähle die .ipa-Datei, die diese Installation benötigt, auf diesem Computer. Die Installation beginnt damit erneut.",
         "button": ".ipa importieren…"
       },
       "updateSignet": {
-        "how": "Suchen Sie nach einer neueren Signet-Version und installieren Sie sie. Kehren Sie dann zu dieser Installation zurück."
+        "how": "Suche nach einer neueren Signet-Version und installiere sie. Kehre dann zu dieser Installation zurück."
       },
       "verifyEmail": {
         "how": "Bestätige die E-Mail-Adresse dieser Apple-ID auf der Website von Apple:"
@@ -972,12 +972,12 @@
         "how": "Öffne Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk, aktiviere Signet und versuche es erneut. Oder schließe das Gerät per Kabel an."
       },
       "editApps": {
-        "how": "Ändern Sie beim Zurückladen eine benutzerdefinierte Bundle-ID oder entfernen Sie eine App und beginnen Sie dann erneut."
+        "how": "Ändere unter „Vorladen“ eine benutzerdefinierte Bundle-ID oder entferne eine App und beginne dann erneut."
       }
     },
     "reportHint": "Öffnet ein neues GitHub-Issue mit der Diagnose. Nichts wird gesendet, bevor du es abschickst.",
     "allow-local-network": "Zugriff auf das lokale Netzwerk erlauben",
-    "edit-apps": "Bearbeiten Sie die App-Liste"
+    "edit-apps": "App-Liste bearbeiten"
   },
   "devices": {
     "engine": {
@@ -1216,7 +1216,7 @@
       "action": "Abmelden",
       "title": "Von {appleId} abmelden?",
       "forgets": "Signet vergisst diese Apple-ID, ihre Sitzung und ihr gespeichertes Passwort.",
-      "keeps": "Ihre Signaturzertifikate bleiben auf diesem Computer, sodass eine erneute Anmeldung sie wiederverwendet. Bereits installierte Apps laufen weiter, bis sie ablaufen.",
+      "keeps": "Die Signaturzertifikate bleiben auf diesem Computer, sodass eine erneute Anmeldung sie wiederverwendet. Bereits installierte Apps laufen weiter, bis sie ablaufen.",
       "confirm": "Abmelden"
     }
   },
@@ -1257,7 +1257,7 @@
     },
     "expired": {
       "title": "{count, plural, one {# App ist abgelaufen} other {# Apps sind abgelaufen}}",
-      "body": "Sie öffnen sich erst wieder, wenn sie erneuert wurden. Ihre Daten bleiben erhalten.",
+      "body": "Sie öffnen sich erst wieder, wenn sie erneuert wurden. Die Daten bleiben erhalten.",
       "refresh": "{count, plural, one {Jetzt erneuern} other {Jetzt alle erneuern}}"
     },
     "facts": {
@@ -1474,7 +1474,7 @@
       "sources": "Quellen"
     },
     "add": {
-      "drop": "Legen Sie .ipa- oder gezippte .ipa-Dateien hier ab",
+      "drop": "Lege .ipa- oder gezippte .ipa-Dateien hier ab",
       "or": "oder",
       "choose": "Dateien auswählen…",
       "link": "Über einen Link hinzufügen…"
@@ -1488,12 +1488,12 @@
       "stikdebug": "Aktiviert JIT für Apps, die es brauchen, auf dem Gerät.",
       "feather": "Signiert und installiert Apps auf dem Gerät mit deinem Zertifikat.",
       "ish": "Führe eine kleine Alpine-Linux-Shell vollständig auf deinem Gerät aus.",
-      "linuxrunner": "Führen Sie ARM64-Linux-Apps und -Desktops auf Ihrem Gerät aus.",
+      "linuxrunner": "Führe ARM64-Linux-Apps und -Desktops auf deinem Gerät aus.",
       "retroarch": "Viele Emulator- und Game-Engine-Cores in einer App ausführen.",
-      "scummvm": "Spielen Sie klassische Point-and-Click-Adventures und RPGs.",
+      "scummvm": "Spiele klassische Point-and-Click-Adventures und RPGs.",
       "provenance": "Retrospiele von 50+ Systemen in einer Bibliothek.",
       "dolphinios": "GameCube- und Wii-Spiele in einem kleinen Emulator.",
-      "vcmi": "Spielen Sie Heroes III mit Ihren Spieldaten.",
+      "vcmi": "Spiele Heroes III mit deinen Spieldaten.",
       "utm": "Schnellere VMs; aktiviere JIT mit StikDebug oder ähnlichen Apps.",
       "livecontainer": "Führt mehrere Apps in einem bereits installierten Container aus.",
       "delta": "Spiele klassische Konsolenspiele mit Speicherständen und Controller-Unterstützung.",
@@ -1511,15 +1511,15 @@
     },
     "catalogDetails": {
       "itorrent": "iTorrent lädt Torrents herunter und verwaltet sie mit Dateiintegration und Hintergrundübertragungen. Das iTorrent-Projekt gibt an, dass es Firebase Analytics und Crashlytics für Nutzungsanalysen und Absturzberichte umfasst.",
-      "bitwardenAuthenticator": "Bitwarden Authenticator ist die kostenlose Open-Source-App von Bitwarden für zeitbasierte Zwei-Faktor-Authentifizierungscodes. Es kann Codes auf dem Gerät behalten oder sie mit dem von Ihnen gewählten Bitwarden-Konto synchronisieren; Laut Bitwarden sind die Tresorinhalte Ende-zu-Ende-verschlüsselt und können daher nicht gelesen werden. Sie können Codes importieren oder exportieren, QR-Codes mit der Kamera scannen und den Tresor mit biometrischen Daten schützen.\n\nDer offizielle Download ist ein gezippter Xcode-Export, etwa 61 MB, bevor Signet das darin enthaltene 40 MB große IPA liest. Es unterstützt iOS 15 oder höher auf iPhone und iPad und verfügt über keine App-Erweiterungen, sodass nur eine App-ID verwendet wird. Die Kamera wird aufgefordert, QR-Codes und Face ID zu scannen, wenn Sie die biometrische Entsperrung aktivieren. Es deklariert Remote-Benachrichtigungs-Hintergrundarbeit und App-/Schlüsselbundgruppen für die Bitwarden-Datenfreigabe. Es schwächt weder die Transportsicherheit noch die gemeinsame Nutzung von Dateien. Die App selbst verfügt über kein Apple-Datenschutzmanifest. Die gebündelten Firebase-Datenschutzmanifeste deklarieren Absturz- und Diagnosedaten für die App-Funktionalität oder -Analyse, sind nicht mit der Identität verknüpft und werden nicht zur Nachverfolgung verwendet.\n\nDer Passwort-Manager von Bitwarden ist ein separat geprüfter Kandidat und nicht im Katalog von Signet: Seine sechs verschachtelten Apps/Erweiterungen würden sieben App-IDs auf einer kostenlosen Apple-ID verbrauchen, und die kostenlose Bereitstellung kann keine Schlüsselfunktionen wie die Berechtigung des AutoFill-Anmeldeinformationsanbieters gewähren, sodass wichtige Integrationen teilweise unterbrochen würden. Für Bitwarden Authenticator fallen diese Kosten nicht an. Die iOS-Apps von Bitwarden sind GPLv3; Signet verlinkt auf die offizielle Veröffentlichung von Bitwarden, anstatt sie erneut zu hosten.",
-      "twindesk": "Nutzen Sie Ihr iPhone oder iPad mit Ihren Mac-, Windows- oder Linux-Computern als einen Schreibtisch, mit Bildschirmfreigabe, Dateiübertragung, Synchronisierung der Zwischenablage, Benachrichtigungen, Kamera, Mikrofon und Fernbedienung über WLAN, USB oder Bluetooth.\n\nTwinDesk ist für den lokalen Betrieb konzipiert. Das TwinDesk-Projekt gibt an, über kein Konto, keinen Cloud-Dienst, keine Analyse oder Telemetrie zu verfügen. Es kann lokale Netzwerke, Bluetooth, Fotos, Kamera und Mikrofon sowie optionale Hintergrundmodi für grobe Standortbestimmung und Audio nutzen; iOS fragt nach, bevor der Zugriff gewährt wird.",
+      "bitwardenAuthenticator": "Bitwarden Authenticator ist die kostenlose Open-Source-App von Bitwarden für zeitbasierte Zwei-Faktor-Authentifizierungscodes. Es kann Codes auf dem Gerät behalten oder sie mit dem von dir gewählten Bitwarden-Konto synchronisieren; Laut Bitwarden sind die Tresorinhalte Ende-zu-Ende-verschlüsselt und können daher nicht gelesen werden. Du kannst Codes importieren oder exportieren, QR-Codes mit der Kamera scannen und den Tresor mit biometrischen Daten schützen.\n\nDer offizielle Download ist ein gezippter Xcode-Export, etwa 61 MB, bevor Signet das darin enthaltene 40 MB große IPA liest. Es unterstützt iOS 15 oder höher auf iPhone und iPad und verfügt über keine App-Erweiterungen, sodass nur eine App-ID verwendet wird. Die Kamera wird aufgefordert, QR-Codes und Face ID zu scannen, wenn du die biometrische Entsperrung aktivierst. Es deklariert Remote-Benachrichtigungs-Hintergrundarbeit und App-/Schlüsselbundgruppen für die Bitwarden-Datenfreigabe. Es schwächt weder die Transportsicherheit noch die gemeinsame Nutzung von Dateien. Die App selbst verfügt über kein Apple-Datenschutzmanifest. Die gebündelten Firebase-Datenschutzmanifeste deklarieren Absturz- und Diagnosedaten für die App-Funktionalität oder -Analyse, sind nicht mit der Identität verknüpft und werden nicht zur Nachverfolgung verwendet.\n\nDer Passwort-Manager von Bitwarden ist ein separat geprüfter Kandidat und nicht im Katalog von Signet: Seine sechs verschachtelten Apps/Erweiterungen würden sieben App-IDs auf einer kostenlosen Apple-ID verbrauchen, und die kostenlose Bereitstellung kann keine Schlüsselfunktionen wie die Berechtigung des AutoFill-Anmeldeinformationsanbieters gewähren, sodass wichtige Integrationen teilweise unterbrochen würden. Für Bitwarden Authenticator fallen diese Kosten nicht an. Die iOS-Apps von Bitwarden sind GPLv3; Signet verlinkt auf die offizielle Veröffentlichung von Bitwarden, anstatt sie erneut zu hosten.",
+      "twindesk": "Nutze dein iPhone oder iPad mit deinen Mac-, Windows- oder Linux-Computern als einen Schreibtisch, mit Bildschirmfreigabe, Dateiübertragung, Synchronisierung der Zwischenablage, Benachrichtigungen, Kamera, Mikrofon und Fernbedienung über WLAN, USB oder Bluetooth.\n\nTwinDesk ist für den lokalen Betrieb konzipiert. Das TwinDesk-Projekt gibt an, über kein Konto, keinen Cloud-Dienst, keine Analyse oder Telemetrie zu verfügen. Es kann lokale Netzwerke, Bluetooth, Fotos, Kamera und Mikrofon sowie optionale Hintergrundmodi für grobe Standortbestimmung und Audio nutzen; iOS fragt nach, bevor der Zugriff gewährt wird.",
       "openscreensharing": "Open Screen Sharing stellt über macOS Screen Sharing, VNC und RDP eine Verbindung zu Computern her. Es kann das lokale Netzwerk verwenden, um Computer zu finden und eine Verbindung zu ihnen herzustellen, und es kann während einer Verbindung Mikrofon und Hintergrundaudio für Sprache verwenden.\n\nIm Apple-Datenschutzmanifest des Projekts heißt es, dass die App den Benutzer nicht verfolgt und keine Daten sammelt.",
-      "linuxrunner": "LinuxRunner führt ARM64-Linux-Programme und optionale Desktop-Umgebungen auf iPhone und iPad ohne Jailbreak aus; JIT ist optional. Linux-Systeme und -Modi sind separate Downloads innerhalb der App und können viele Gigabyte Speicherplatz erfordern. Mit optionalen Modi können SSH, RDP und selbst gehostete Dienste in Ihrem Netzwerk erreichbar sein.\n\nDie App deklariert den Zugriff auf das lokale Netzwerk, serielle Bluetooth-Geräte, die Kamera, den Standort und den Hintergrundstandort. iOS fragt nach, bevor der Zugriff gewährt wird. Das Upstream-Projekt gibt an, dass Modi erst aktiv sind, wenn Sie sie installieren und starten. Standortdaten würden nur für Linux-Programme oder zum Aufrechterhalten des Linux-Betriebs verwendet und von LinuxRunner weder gespeichert noch gesendet. Die App kann GitHub einmal täglich auf Updates prüfen, sofern sie nicht deaktiviert ist. Die Überprüfung von Signet ergab keine bekannten Analyse- oder Absturzmelde-SDKs, aber die Veröffentlichung enthält kein Apple-Datenschutzmanifest. iOS 15 ist ein beabsichtigtes Ziel, das nicht allgemein überprüft wurde; Das Upstream-Projekt empfiehlt neuere Geräte und Versionen.",
+      "linuxrunner": "LinuxRunner führt ARM64-Linux-Programme und optionale Desktop-Umgebungen auf iPhone und iPad ohne Jailbreak aus; JIT ist optional. Linux-Systeme und -Modi sind separate Downloads innerhalb der App und können viele Gigabyte Speicherplatz erfordern. Mit optionalen Modi können SSH, RDP und selbst gehostete Dienste in deinem Netzwerk erreichbar sein.\n\nDie App deklariert den Zugriff auf das lokale Netzwerk, serielle Bluetooth-Geräte, die Kamera, den Standort und den Hintergrundstandort. iOS fragt nach, bevor der Zugriff gewährt wird. Das Upstream-Projekt gibt an, dass Modi erst aktiv sind, wenn du sie installierst und startest. Standortdaten würden nur für Linux-Programme oder zum Aufrechterhalten des Linux-Betriebs verwendet und von LinuxRunner weder gespeichert noch gesendet. Die App kann GitHub einmal täglich auf Updates prüfen, sofern sie nicht deaktiviert ist. Die Überprüfung von Signet ergab keine bekannten Analyse- oder Absturzmelde-SDKs, aber die Veröffentlichung enthält kein Apple-Datenschutzmanifest. iOS 15 ist ein beabsichtigtes Ziel, das nicht allgemein überprüft wurde; Das Upstream-Projekt empfiehlt neuere Geräte und Versionen.",
       "retroarch": "RetroArch ist eine kostenlose Open-Source-Oberfläche für viele Emulator- und Game-Engine-Cores. Die Sideload-Version kann JIT nutzen, um manche Cores zu beschleunigen oder zusätzliche Cores zu aktivieren; aktiviere JIT mit StikDebug oder einem ähnlichen Werkzeug. RetroArch ist auch im App Store erhältlich, aber diese Version enthält weniger Cores und kann JIT nicht nutzen.\n\nDer Download der stabilen Version 1.22.2 ist mit etwa 460 MB groß, weil er viele Cores enthält. RetroArch kann das lokale Netzwerk für Netplay sowie Bluetooth-Controller, Kamera, Mikrofon und den Standort verwenden, wenn ein Core sie anfragt; iOS fragt vor dem Zugriff nach. Das App-Store-Datenschutzlabel gibt an, dass der Entwickler keine Daten sammelt, aber diese Sideload-Version enthält kein Apple-Datenschutzmanifest. Emulator-Cores haben eigene Lizenzen, und du musst Spiele bereitstellen, die du nutzen darfst.",
-      "scummvm": "ScummVM ist eine kostenlose Open-Source-Engine für klassische Grafik-Adventures, Text-Adventures und RPGs. Es ersetzt die ursprünglichen ausführbaren Dateien des Spiels. Sie müssen Spieldaten angeben, zu deren Nutzung Sie berechtigt sind. Viele Freeware- und kommerzielle Spiele können über Dateien in die App kopiert werden.\n\nDer stabile Download von 2026.4.0 ist mit etwa 148 MB groß, da er viele Spiel-Engines bündelt. Es unterstützt iOS 9 oder höher auf iPhone und iPad. ScummVM gibt keine besonderen Berechtigungen oder Hintergrundmodi an, verwendet strenge Transportsicherheit und in seinem Apple-Datenschutzmanifest heißt es, dass es Sie nicht verfolgt oder Daten sammelt. Das Manifest listet nur die Verwendung von Dateizeitstempeln, Systemstartzeit und Benutzerstandards aus erforderlichen Gründen auf. Optionale Cloud- und lokale Netzwerkübertragungsfunktionen stellen nur dann eine Verbindung her, wenn Sie sie konfigurieren.\n\nScummVM ist GPLv3. Seine Spiel-Engines und gebündelten Datendateien können zusätzliche Hinweise enthalten und das ScummVM-Team verwaltet den offiziellen Download.",
+      "scummvm": "ScummVM ist eine kostenlose Open-Source-Engine für klassische Grafik-Adventures, Text-Adventures und RPGs. Es ersetzt die ursprünglichen ausführbaren Dateien des Spiels. Du musst Spieldaten angeben, zu deren Nutzung du berechtigt bist. Viele Freeware- und kommerzielle Spiele können über Dateien in die App kopiert werden.\n\nDer stabile Download von 2026.4.0 ist mit etwa 148 MB groß, da er viele Spiel-Engines bündelt. Es unterstützt iOS 9 oder höher auf iPhone und iPad. ScummVM gibt keine besonderen Berechtigungen oder Hintergrundmodi an, verwendet strenge Transportsicherheit und in seinem Apple-Datenschutzmanifest heißt es, dass es dich nicht verfolgt oder Daten sammelt. Das Manifest listet nur die Verwendung von Dateizeitstempeln, Systemstartzeit und Benutzerstandards aus erforderlichen Gründen auf. Optionale Cloud- und lokale Netzwerkübertragungsfunktionen stellen nur dann eine Verbindung her, wenn du sie konfigurierst.\n\nScummVM ist GPLv3. Seine Spiel-Engines und gebündelten Datendateien können zusätzliche Hinweise enthalten und das ScummVM-Team verwaltet den offiziellen Download.",
       "provenance": "Provenance ist eine kostenlose Open-Source-Oberfläche für mehr als 50 Retro-Spielsysteme. Die per Sideloading installierte Version kann JIT für anspruchsvolle Systeme nutzen; aktiviere es mit StikDebug oder einem ähnlichen Werkzeug. Sie ist auch im App Store erhältlich, aber einige Systeme und Funktionen unterscheiden sich dort.\n\nDer Download der stabilen Version 3.3.0 ist mit etwa 1,1 GB sehr groß und enthält drei optionale Erweiterungen. Mit einer kostenlosen Apple-ID kannst du in den erweiterten Installationsoptionen „Optionale Erweiterungen entfernen“ wählen, um App-IDs zu sparen. Provenance kann Bluetooth, Kamera, Mikrofon, Fotos, Bewegung, Standort und das lokale Netzwerk verwenden; iOS fragt zuerst nach. Es deklariert Hintergrundabruf/Remote-Benachrichtigungen, Ausnahmen für unverschlüsseltes HTTP für Artwork-, Projekt- und lokale Endpunkte sowie iCloud-Berechtigungen. Die optionale iCloud-Synchronisierung ist eine Provenance-Plus-Funktion und kann von einer kostenlosen Apple-ID möglicherweise nicht bereitgestellt werden.\n\nDiese App-Store-artige Version konfiguriert Sentry-Absturz- und Leistungsberichte beim Start und enthält Firebase-Komponenten. Ihre Datenschutzmanifeste deklarieren Absturz-, Diagnose-, Leistungs- und Kaufverlaufsdaten für App-Funktionen/Analysen, nicht mit der Identität verknüpft und nicht für Tracking. Das Upstream-Projekt gibt an, dass Analysen anonym sind, aber Gerätemodelle und iOS-Versionen aufzeichnen können. Emulator-Cores haben eigene Lizenzen; stelle nur Spiele bereit, die du nutzen darfst. Die Provenance-Lizenz erlaubt Weiterverbreitung, beschränkt aber die kommerzielle Nutzung von Name und Logo; Signet verlinkt auf die offizielle Version, statt sie erneut zu hosten.",
-      "dolphinios": "DolphiniOS ist ein kostenloser Open-Source-Emulator für GameCube und Wii für iPhone und iPad. Diese offizielle Beta ist viel kleiner als All-in-One-Emulatoren, aber es ist immer noch eine Beta: Upstream sagt, dass die alte stabile Version veraltet ist und empfiehlt Beta-Builds. JIT ist praktisch für eine spielbare Geschwindigkeit erforderlich; aktivieren Sie es mit StikDebug oder einem ähnlichen Tool. In der Beta-Version gibt es einen langsameren Modus ohne JIT.\n\nDer Download von 5.0.0b6 ist klein, etwa 18 MB groß, und enthält keine eingebetteten App-Erweiterungen. DolphiniOS kann das lokale Netzwerk nutzen, um AltServer zu finden und mit ihm zu kommunizieren, erlaubt unverschlüsselte HTTP-Verbindungen und teilt Spieldateien über „Dateien“; iOS fragt vor dem Zugriff auf das lokale Netzwerk nach. Es deklariert eine Debugger-Berechtigung und ein erhöhtes Speicherlimit. Es unterstützt iOS 14 auf Geräten mit A9 oder neueren Prozessoren, obwohl Upstream mindestens 4 GB RAM für eine bessere Leistung empfiehlt.\n\nDie App fragt, ob Analysen und Absturzberichte aktiviert werden sollen, und die Erfassung bleibt deaktiviert, bis Sie sich entscheiden. Wenn Sie zustimmen, kann die App Firebase Analytics/Crashlytics und den eigenen Analysedienst von Dolphin verwenden, um die App-Version, das Betriebssystem, die Hardware, die Einstellungen, die Leistung, Informationen zur Kompatibilität und Kennungen für die gespielten Spiele zu melden. Die Version enthält kein Apple-Datenschutzmanifest. Stellen Sie nur Spiele bereit, zu deren Nutzung Sie berechtigt sind; das Online-Wii-Spiel kann einen NAND-Dump von einer echten Wii erfordern und nutzt Dienste von Drittanbietern wie Wiimmfi. DolphiniOS steht in keiner Verbindung zu Nintendo.",
-      "vcmi": "VCMI ist eine kostenlose Open-Source-Engine für Heroes of Might and Magic III. Es stellt das Spiel mit höheren Auflösungen, Mods und optionalem Multiplayer nach; Sie müssen die Heroes III-Datendateien bereitstellen, zu deren Nutzung Sie berechtigt sind. Auf dem iPhone und iPad können die von Ihnen ausgewählten Windows GOG-Installationsdateien extrahiert werden, oder Sie können die Ordner „Daten“, „Karten“ und optional „MP3“ über „Dateien“ kopieren.\n\nDer Download der stabilen Version 1.7.5 ist etwa 28 MB groß, unterstützt iOS 12 oder höher und enthält keine App-Erweiterungen. VCMI gibt keine besonderen Berechtigungen, Hintergrundmodi oder Berechtigungen an. Es unterstützt die Dateifreigabe über Dateien und ermöglicht unverschlüsselte HTTP-Verbindungen. In der vorgelagerten Datenschutzdokumentation heißt es, dass das Team keine App-Daten sammelt. Der Mehrspielermodus ist Peer-gehostet: Der von Ihnen gewählte Host empfängt Benutzernamen, Nachrichten und Spielaktivitäten. Die IPA verfügt über kein Apple-Datenschutzmanifest.\n\nVCMI ist GPLv2 oder höher. Das Upstream-Projekt veröffentlicht dieses IPA und dokumentiert explizit das Sideloading durch AltStore, SideStore, Sideloadly und ähnliche Tools."
+      "dolphinios": "DolphiniOS ist ein kostenloser Open-Source-Emulator für GameCube und Wii für iPhone und iPad. Diese offizielle Beta ist viel kleiner als All-in-One-Emulatoren, aber es ist immer noch eine Beta: Upstream sagt, dass die alte stabile Version veraltet ist und empfiehlt Beta-Builds. JIT ist praktisch für eine spielbare Geschwindigkeit erforderlich; aktiviere es mit StikDebug oder einem ähnlichen Tool. In der Beta-Version gibt es einen langsameren Modus ohne JIT.\n\nDer Download von 5.0.0b6 ist klein, etwa 18 MB groß, und enthält keine eingebetteten App-Erweiterungen. DolphiniOS kann das lokale Netzwerk nutzen, um AltServer zu finden und mit ihm zu kommunizieren, erlaubt unverschlüsselte HTTP-Verbindungen und teilt Spieldateien über „Dateien“; iOS fragt vor dem Zugriff auf das lokale Netzwerk nach. Es deklariert eine Debugger-Berechtigung und ein erhöhtes Speicherlimit. Es unterstützt iOS 14 auf Geräten mit A9 oder neueren Prozessoren, obwohl Upstream mindestens 4 GB RAM für eine bessere Leistung empfiehlt.\n\nDie App fragt, ob Analysen und Absturzberichte aktiviert werden sollen, und die Erfassung bleibt deaktiviert, bis du dich entscheidest. Wenn du zustimmst, kann die App Firebase Analytics/Crashlytics und den eigenen Analysedienst von Dolphin verwenden, um die App-Version, das Betriebssystem, die Hardware, die Einstellungen, die Leistung, Informationen zur Kompatibilität und Kennungen für die gespielten Spiele zu melden. Die Version enthält kein Apple-Datenschutzmanifest. Stelle nur Spiele bereit, zu deren Nutzung du berechtigt bist; das Online-Wii-Spiel kann einen NAND-Dump von einer echten Wii erfordern und nutzt Dienste von Drittanbietern wie Wiimmfi. DolphiniOS steht in keiner Verbindung zu Nintendo.",
+      "vcmi": "VCMI ist eine kostenlose Open-Source-Engine für Heroes of Might and Magic III. Es stellt das Spiel mit höheren Auflösungen, Mods und optionalem Multiplayer nach; du musst die Heroes III-Datendateien bereitstellen, zu deren Nutzung du berechtigt bist. Auf dem iPhone und iPad können die von dir ausgewählten Windows GOG-Installationsdateien extrahiert werden, oder du kannst die Ordner „Daten“, „Karten“ und optional „MP3“ über „Dateien“ kopieren.\n\nDer Download der stabilen Version 1.7.5 ist etwa 28 MB groß, unterstützt iOS 12 oder höher und enthält keine App-Erweiterungen. VCMI gibt keine besonderen Berechtigungen, Hintergrundmodi oder Berechtigungen an. Es unterstützt die Dateifreigabe über Dateien und ermöglicht unverschlüsselte HTTP-Verbindungen. In der vorgelagerten Datenschutzdokumentation heißt es, dass das Team keine App-Daten sammelt. Der Mehrspielermodus ist Peer-gehostet: Der von dir gewählte Host empfängt Benutzernamen, Nachrichten und Spielaktivitäten. Die IPA verfügt über kein Apple-Datenschutzmanifest.\n\nVCMI ist GPLv2 oder höher. Das Upstream-Projekt veröffentlicht dieses IPA und dokumentiert explizit das Sideloading durch AltStore, SideStore, Sideloadly und ähnliche Tools."
     },
     "browse": {
       "title": "Apps durchsuchen",
@@ -1596,7 +1596,7 @@
       "notHttps": "Verwende einen https://-Link: Signet liest Quellen nur über eine sichere Verbindung.",
       "previewTitle": "Diese Quelle hinzufügen?",
       "includes": "{count, plural, one {# App, darunter:} other {# Apps, darunter:}}",
-      "skipped": "{count, plural, one {# weitere ausgelassen: Der Download ist kein .ipa oder gezipptes .ipa.} other {# weitere ausgelassen: Ihr Download ist kein .ipa oder gezipptes .ipa.}}",
+      "skipped": "{count, plural, one {# weitere ausgelassen: Der Download ist kein .ipa oder gezipptes .ipa.} other {# weitere ausgelassen: Der jeweilige Download ist kein .ipa oder gezipptes .ipa.}}",
       "warningTitle": "Füge nur Quellen hinzu, denen du vertraust",
       "warningBody": "Signet prüft die Apps in Quellen, die du hinzufügst, nicht. Jede App wird trotzdem vor der Installation geprüft.",
       "back": "Zurück",
@@ -1605,13 +1605,13 @@
     },
     "removeSource": {
       "title": "{name} entfernen?",
-      "body": "Ihre Apps verschwinden aus „Apps durchsuchen“. Daraus installierte Apps bleiben auf dem Gerät, und Apps in der Liste „Zu installieren“ bleiben ebenfalls dort.",
+      "body": "Die Apps der Quelle verschwinden aus „Apps durchsuchen“. Daraus installierte Apps bleiben auf dem Gerät, und Apps in der Liste „Zu installieren“ bleiben ebenfalls dort.",
       "confirm": "Entfernen"
     },
     "list": {
       "title": "Zu installieren",
       "count": "{count, plural, one {# App} other {# Apps}}",
-      "empty": "Noch keine Apps. Legen Sie .ipa- oder gezippte .ipa-Dateien hier ab, wählen Sie sie aus, fügen Sie einen Link hinzu oder wählen Sie unter „Apps durchsuchen“ eine aus."
+      "empty": "Noch keine Apps. Lege .ipa- oder gezippte .ipa-Dateien hier ab, wähle sie aus, füge einen Link hinzu oder wähle unter „Apps durchsuchen“ eine aus."
     },
     "row": {
       "waiting": "Wartet auf Gerät und Apple-ID",
@@ -1711,16 +1711,16 @@
     "installAndSave": "{install} zum Installieren · {save} als signierte .ipa",
     "customize": {
       "button": "Anpassen",
-      "title": "Passen Sie {name} an",
-      "body": "Verwenden Sie die sicheren Standardeinstellungen von Signet, es sei denn, Sie benötigen diese erweiterten Optionen. Ihre Auswahl wird beim Signieren in die App geschrieben.",
+      "title": "{name} anpassen",
+      "body": "Verwende die sicheren Standardeinstellungen von Signet, es sei denn, du benötigst diese erweiterten Optionen. Deine Auswahl wird beim Signieren in die App geschrieben.",
       "nameLabel": "App-Name",
       "nameHint": "Wird auf dem Startbildschirm angezeigt.",
       "bundleLabel": "Bundle-ID",
       "bundleHint": "Der vollständige Bezeichner, kein Suffix.",
       "bundlePending": "ausgewählt, nachdem die App überprüft wurde",
       "warning": "Eine andere Bundle-ID verleiht dieser Installation eigene App-IDs. Eine Installation, die eine andere Kennung verwendet hat, wird nicht umbenannt oder ersetzt.",
-      "invalidName": "Verwenden Sie bis zu 100 Zeichen ohne Zeilenumbrüche.",
-      "invalidBundle": "Verwenden Sie das Reverse-DNS-Format mit Buchstaben, Zahlen, Bindestrichen und Punkten (z. B. dev.example.MyApp).",
+      "invalidName": "Verwende bis zu 100 Zeichen ohne Zeilenumbrüche.",
+      "invalidBundle": "Verwende das Reverse-DNS-Format mit Buchstaben, Zahlen, Bindestrichen und Punkten (z. B. dev.example.MyApp).",
       "duplicateBundle": "Eine andere App in dieser Liste verwendet diese Kennung bereits.",
       "reset": "Zurücksetzen",
       "save": "Optionen speichern",
@@ -1729,7 +1729,7 @@
       "stripHint": "Verwendet weniger App-IDs. Optionale Erweiterungen wie Widgets, Freigabeaktionen und Benachrichtigungshandler werden nicht installiert. Watch-Apps bleiben erhalten.",
       "stripped": "Erweiterungen entfernt",
       "copyName": "{name} Kopie",
-      "copyBody": "Geben Sie dieser Kopie eine eigene Bundle-ID. Der vorgeschlagene Name und die vorgeschlagene Kennung können vor dem Speichern bearbeitet werden.",
+      "copyBody": "Gib dieser Kopie eine eigene Bundle-ID. Der vorgeschlagene Name und die vorgeschlagene Kennung können vor dem Speichern bearbeitet werden.",
       "copyNeedsBundle": "Eine Kopie benötigt eine eigene Bundle-ID."
     },
     "duplicate": {
@@ -1757,7 +1757,7 @@
         "bluetoothPeripheral": "Bluetooth-Zubehör",
         "calendars": "Kalender",
         "calendarsFull": "Vollständiger Kalenderzugriff",
-        "calendarsWriteOnly": "Fügen Sie Kalenderereignisse hinzu",
+        "calendarsWriteOnly": "Kalenderereignisse hinzufügen",
         "camera": "Kamera",
         "contacts": "Kontakte",
         "faceId": "Face ID",
@@ -1780,7 +1780,7 @@
         "nearbyInteraction": "Interaktion in der Nähe",
         "nearbyInteractionOnce": "Einmal Interaktion in der Nähe",
         "photoLibrary": "Fotobibliothek",
-        "photoLibraryAdd": "Fügen Sie Fotos hinzu",
+        "photoLibraryAdd": "Fotos hinzufügen",
         "reminders": "Erinnerungen",
         "remindersFull": "Vollständiger Zugriff auf Erinnerungen",
         "sensorData": "Sensordaten",
@@ -1795,8 +1795,8 @@
       "trackingDeclared": "Deklariert Tracking so, wie Apple es definiert.",
       "debuggerAllowed": "Ermöglicht das Anhängen eines Debuggers. Einige Apps nutzen dies für JIT.",
       "trackingDomainsDeclared": "Listet die für die Nachverfolgung verwendeten Domänen auf.",
-      "linkedToUser": "Mit Ihnen verknüpft",
-      "notLinkedToUser": "Nicht mit Ihnen verknüpft",
+      "linkedToUser": "Mit dir verknüpft",
+      "notLinkedToUser": "Nicht mit dir verknüpft",
       "usedForTracking": "Wird zur Nachverfolgung verwendet",
       "purposes": "Zwecke",
       "reasons": "Gründe",
@@ -2219,7 +2219,7 @@
       "body": "Eine .p12 von einem anderen Computer oder aus SideStore. Signet prüft, ob Apple sie für dieses Team noch führt, und signiert dann hier damit: kein neues Zertifikat, kein Platz verbraucht.",
       "noFile": "Keine Datei gewählt",
       "choose": "Auswählen…",
-      "password": "Ihr Passwort",
+      "password": "Passwort",
       "import": "Importieren"
     }
   },
@@ -2290,7 +2290,7 @@
     "appleid": {
       "title": "Deine Apple-ID",
       "lead": "Apple signiert die Apps, die du installierst, mit deiner Apple-ID. Dein Passwort geht nur an Apple und bleibt im Schlüsselbund dieses Computers.",
-      "freeNote": "Eine kostenlose Apple-ID reicht: Ihre Apps laufen 7 Tage, und Signet kann sie erneuern. Ein bezahlter Entwickler-Account hält ein Jahr.",
+      "freeNote": "Eine kostenlose Apple-ID reicht: Apps laufen 7 Tage, und Signet kann sie erneuern. Ein bezahlter Entwickler-Account hält ein Jahr.",
       "signIn": "Mit Apple-ID anmelden",
       "signedIn": "Angemeldet.",
       "team": "Team, das die Apps signiert",
@@ -2324,7 +2324,7 @@
       },
       "preload": {
         "title": "Vorladen",
-        "text": "Fügen Sie Ihre eigenen Apps hinzu: .ipa-Dateien, gezippte .ipa-Archive, Links, Quellen. Oder speichern Sie sie als signierte .ipa-Dateien.",
+        "text": "Füge deine eigenen Apps hinzu: .ipa-Dateien, gezippte .ipa-Archive, Links, Quellen. Oder speichere sie als signierte .ipa-Dateien.",
         "where": "Seitenleiste › Vorladen"
       },
       "repair": {
@@ -2361,7 +2361,7 @@
     },
     "preload": {
       "title": "Vorladen",
-      "text": "Fügen Sie Ihre eigenen Apps hinzu: .ipa-Dateien, gezippte .ipa-Archive, Links oder Apps aus Quellen. Markieren Sie eines, um es stattdessen als signiertes .ipa zu speichern."
+      "text": "Füge deine eigenen Apps hinzu: .ipa-Dateien, gezippte .ipa-Archive, Links oder Apps aus Quellen. Markiere eines, um es stattdessen als signiertes .ipa zu speichern."
     },
     "apps": {
       "title": "Apps",
@@ -2405,7 +2405,7 @@
       "find": "1 Finden",
       "code": "2 Code"
     },
-    "intro": "Sie haben kein Kabel, deshalb werden sie über WLAN mit einem Code gekoppelt. Verbinde das Gerät mit demselben WLAN wie diesen Computer, öffne dann seinen Kopplungsbildschirm und lass ihn offen:",
+    "intro": "Ohne Kabel werden sie über WLAN mit einem Code gekoppelt. Verbinde das Gerät mit demselben WLAN wie diesen Computer, öffne dann seinen Kopplungsbildschirm und lass ihn offen:",
     "where": {
       "tv": "Apple TV",
       "vision": "Apple Vision Pro",

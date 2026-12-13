@@ -2299,7 +2299,7 @@
     },
     "banner": {
       "label": "Setup guide",
-      "text": "Finish setting up Signet: {done} of {total} steps done.",
+      "text": "Finish setting up Signet: {done} of {total} steps completed.",
       "continue": "Continue the guide",
       "notNow": "Not now"
     },

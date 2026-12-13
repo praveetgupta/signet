@@ -26,7 +26,7 @@ type BrowseCardProps = {
 
 /**
  * An app in Browse apps, in the same order on every card: the icon beside its name and developer (and Recommended),
- * what it's for in two lines (the details have the rest), then a footer with its version and size and the source it
+ * what it's for in three lines (the details have the rest), then a footer with its version and size and the source it
  * comes from (amber for a source the user added; "+1" when others have it too, named on hover), beside Add. A source
  * app's name opens its details.
  */
@@ -97,7 +97,7 @@ export const BrowseCard = ({
           </span>
         </div>
       </div>
-      <p className="line-clamp-2 min-h-[2lh] text-muted text-sm">
+      <p className="line-clamp-3 min-h-[3lh] text-muted text-sm">
         {description}
       </p>
       {unmetMinimum && deviceIosVersion ? (
