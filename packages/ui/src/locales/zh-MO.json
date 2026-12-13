@@ -1746,6 +1746,8 @@
       "body": "IPA 內聲明的事實。它們展示了它可能的用途； iOS 在敏感訪問之前仍然會詢問。",
       "permissions": "權限提示",
       "background": "後台活動",
+      "requirements": "裝置要求",
+      "requirementsBody": "此應用程式聲明需要這些硬體或系統功能。",
       "network": "網路、文件和連結",
       "privacy": "隱私清單",
       "security": "網路安全",

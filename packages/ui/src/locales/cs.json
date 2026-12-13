@@ -1746,6 +1746,8 @@
       "body": "Fakta deklarovaná uvnitř IPA. Ukazují, k čemu může sloužit; iOS se stále ptá před citlivým přístupem.",
       "permissions": "Výzvy k povolení",
       "background": "Aktivita na pozadí",
+      "requirements": "Požadavky zařízení",
+      "requirementsBody": "Aplikace deklaruje tyto požadované hardwarové nebo systémové funkce.",
       "network": "Síť, soubory a odkazy",
       "privacy": "Manifest ochrany osobních údajů",
       "security": "Zabezpečení sítě",

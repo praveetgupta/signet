@@ -1746,6 +1746,8 @@
       "body": "IPA'da beyan edilen gerçekler. Ne işe yarayabileceğini gösteriyorlar; iOS hala hassas erişimden önce soruyor.",
       "permissions": "İzin istemleri",
       "background": "Arka plan etkinliği",
+      "requirements": "Cihaz gereksinimleri",
+      "requirementsBody": "Uygulama gereken bu donanım veya sistem özelliklerini bildirir.",
       "network": "Ağ, dosyalar ve bağlantılar",
       "privacy": "Gizlilik bildirimi",
       "security": "Ağ güvenliği",

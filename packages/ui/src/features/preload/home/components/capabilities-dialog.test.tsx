@@ -45,6 +45,7 @@ const capabilities: CapabilityFacts = {
     }
   ],
   backgroundModes: ['audio', 'fetch'],
+  requiredDeviceCapabilities: ['arm64', 'metal'],
   bonjourServices: ['_example._tcp'],
   applicationQuerySchemes: ['other-app'],
   urlSchemes: ['example'],
@@ -117,6 +118,11 @@ describe('CapabilitiesDialog', () => {
     expect(screen.getByText('NSCameraUsageDescription')).toBeDefined()
     expect(screen.getByText('Scan example documents')).toBeDefined()
     expect(screen.getByText('audio')).toBeDefined()
+    expect(screen.getByText(t('preload.access.requirements'))).toBeDefined()
+    expect(screen.getByText(t('preload.access.requirementsBody'))).toBeDefined()
+    expect(screen.getByText('UIRequiredDeviceCapabilities')).toBeDefined()
+    expect(screen.getByText('arm64')).toBeDefined()
+    expect(screen.getByText('metal')).toBeDefined()
     expect(screen.getByText('_example._tcp')).toBeDefined()
     expect(screen.getByText('other-app')).toBeDefined()
     expect(screen.getByText('example')).toBeDefined()
@@ -149,6 +155,7 @@ describe('CapabilitiesDialog', () => {
     )
 
     expect(screen.getByText(t('preload.access.none'))).toBeDefined()
+    expect(screen.queryByText(t('preload.access.requirements'))).toBeNull()
     expect(
       screen.getByText(t('preload.access.noPrivacyManifest'))
     ).toBeDefined()

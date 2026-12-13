@@ -1746,6 +1746,8 @@
       "body": "Fets declarats dins de l'IPA. Mostren què pot utilitzar; iOS encara demana abans de l'accés sensible.",
       "permissions": "Sol·licituds de permís",
       "background": "Activitat de fons",
+      "requirements": "Requisits del dispositiu",
+      "requirementsBody": "L’app declara aquestes funcions de maquinari o del sistema requerides.",
       "network": "Xarxa, fitxers i enllaços",
       "privacy": "Manifest de privadesa",
       "security": "Seguretat de la xarxa",

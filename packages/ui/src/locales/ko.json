@@ -1746,6 +1746,8 @@
       "body": "IPA 내부에 선언된 사실. 무엇을 사용할 수 있는지 보여줍니다. iOS는 민감한 액세스 이전에 여전히 묻습니다.",
       "permissions": "권한 프롬프트",
       "background": "백그라운드 활동",
+      "requirements": "기기 요구 사항",
+      "requirementsBody": "앱이 필요한 하드웨어 또는 시스템 기능을 선언합니다.",
       "network": "네트워크, 파일 및 링크",
       "privacy": "개인정보 보호 매니페스트",
       "security": "네트워크 보안",

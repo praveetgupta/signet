@@ -1746,6 +1746,8 @@
       "body": "Fakty zadeklarowane wewnątrz IPA. Pokazują, do czego może się przydać; iOS nadal pyta przed wrażliwym dostępem.",
       "permissions": "Monity o pozwolenie",
       "background": "Aktywność w tle",
+      "requirements": "Wymagania urządzenia",
+      "requirementsBody": "Aplikacja deklaruje te wymagane funkcje sprzętowe lub systemowe.",
       "network": "Sieć, pliki i łącza",
       "privacy": "Manifest prywatności",
       "security": "Bezpieczeństwo sieci",

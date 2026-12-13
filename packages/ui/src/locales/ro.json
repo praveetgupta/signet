@@ -1746,6 +1746,8 @@
       "body": "Fapte declarate în cadrul IPA. Ele arată ce poate folosi; iOS încă întreabă înainte de accesul sensibil.",
       "permissions": "Solicitări de permisiune",
       "background": "Activitate de fundal",
+      "requirements": "Cerințe ale dispozitivului",
+      "requirementsBody": "Aplicația declară aceste funcții hardware sau de sistem necesare.",
       "network": "Rețea, fișiere și link-uri",
       "privacy": "Manifest de confidențialitate",
       "security": "Securitatea rețelei",

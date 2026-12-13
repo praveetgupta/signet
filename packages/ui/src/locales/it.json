@@ -1746,6 +1746,8 @@
       "body": "Fatti dichiarati all'interno dell'IPA. Mostrano ciò che può servire; iOS chiede ancora prima dell'accesso sensibile.",
       "permissions": "Richieste di autorizzazione",
       "background": "Attività di fondo",
+      "requirements": "Requisiti del dispositivo",
+      "requirementsBody": "L’app dichiara queste funzioni hardware o di sistema richieste.",
       "network": "Rete, file e collegamenti",
       "privacy": "Manifesto della privacy",
       "security": "Sicurezza della rete",

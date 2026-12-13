@@ -5,6 +5,7 @@ import { CapabilityEntitlementSection } from '@ui/features/preload/home/componen
 import { CapabilityNetworkSection } from '@ui/features/preload/home/components/capability-network-section.tsx'
 import { CapabilityPermissionSection } from '@ui/features/preload/home/components/capability-permission-section.tsx'
 import { CapabilityPrivacySection } from '@ui/features/preload/home/components/capability-privacy-section.tsx'
+import { CapabilityRequirementsSection } from '@ui/features/preload/home/components/capability-requirements-section.tsx'
 import { CapabilitySecuritySection } from '@ui/features/preload/home/components/capability-security-section.tsx'
 import type { CapabilityFacts } from '@ui/features/preload/home/utils/capability-facts.ts'
 
@@ -38,6 +39,7 @@ export const CapabilitiesDialog = ({
           >
             <p className="text-muted text-sm">{t('preload.access.body')}</p>
             <CapabilityPermissionSection capabilities={capabilities} />
+            <CapabilityRequirementsSection capabilities={capabilities} />
             <CapabilityNetworkSection capabilities={capabilities} />
             <CapabilityPrivacySection capabilities={capabilities} />
             <CapabilitySecuritySection capabilities={capabilities} />

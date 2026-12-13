@@ -1746,6 +1746,8 @@
       "body": "Fakta yang diisytiharkan dalam IPA. Mereka menunjukkan apa yang boleh digunakan; iOS masih bertanya sebelum akses sensitif.",
       "permissions": "Gesaan kebenaran",
       "background": "Aktiviti latar belakang",
+      "requirements": "Keperluan peranti",
+      "requirementsBody": "App mengisytiharkan ciri perkakasan atau sistem yang diperlukan ini.",
       "network": "Rangkaian, fail dan pautan",
       "privacy": "Manifes privasi",
       "security": "Keselamatan rangkaian",

@@ -1746,6 +1746,8 @@
       "body": "Az IPA-n belül bejelentett tények. Megmutatják, mire használható; Az iOS továbbra is rákérdez az érzékeny hozzáférés előtt.",
       "permissions": "Engedélykérések",
       "background": "Háttér tevékenység",
+      "requirements": "Eszközkövetelmények",
+      "requirementsBody": "Az app az alábbi szükséges hardver- vagy rendszerfunkciókat jelöli meg.",
       "network": "Hálózat, fájlok és hivatkozások",
       "privacy": "Adatvédelmi jegyzék",
       "security": "Hálózati biztonság",

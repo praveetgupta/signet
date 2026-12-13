@@ -1746,6 +1746,8 @@
       "body": "Činjenice navedene unutar IPA-e. Oni pokazuju što može koristiti; iOS i dalje pita prije osjetljivog pristupa.",
       "permissions": "Traže dopuštenja",
       "background": "Aktivnost u pozadini",
+      "requirements": "Zahtjevi uređaja",
+      "requirementsBody": "Aplikacija deklarira ove potrebne hardverske ili sistemske značajke.",
       "network": "Mreža, datoteke i veze",
       "privacy": "Manifest privatnosti",
       "security": "Sigurnost mreže",

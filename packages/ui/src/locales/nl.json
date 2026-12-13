@@ -1746,6 +1746,8 @@
       "body": "Feiten verklaard binnen de IPA. Ze laten zien wat het kan gebruiken; iOS vraagt ​​nog steeds vóór gevoelige toegang.",
       "permissions": "Toestemmingsprompts",
       "background": "Achtergrondactiviteit",
+      "requirements": "Apparaatvereisten",
+      "requirementsBody": "De app declareert deze vereiste hardware- of systeemfuncties.",
       "network": "Netwerk, bestanden en links",
       "privacy": "Privacymanifest",
       "security": "Netwerkbeveiliging",

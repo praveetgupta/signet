@@ -1746,6 +1746,8 @@
       "body": "Sự kiện được tuyên bố bên trong IPA. Họ cho thấy những gì nó có thể sử dụng; iOS vẫn hỏi trước khi truy cập nhạy cảm.",
       "permissions": "Lời nhắc cấp phép",
       "background": "Hoạt động nền",
+      "requirements": "Yêu cầu thiết bị",
+      "requirementsBody": "Ứng dụng khai báo các tính năng phần cứng hoặc hệ thống bắt buộc này.",
       "network": "Mạng, tập tin và liên kết",
       "privacy": "Bản kê khai quyền riêng tư",
       "security": "An ninh mạng",

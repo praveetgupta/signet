@@ -8,6 +8,7 @@ export const CAPABILITY_LIST_LIMIT = 12
 export const plistLabel = {
   info: 'Info.plist',
   background: 'UIBackgroundModes',
+  requirements: 'UIRequiredDeviceCapabilities',
   bonjour: 'NSBonjourServices',
   accessory: 'UISupportedExternalAccessoryProtocols',
   queries: 'LSApplicationQueriesSchemes',

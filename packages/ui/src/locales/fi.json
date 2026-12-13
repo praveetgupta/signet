@@ -1746,6 +1746,8 @@
       "body": "IPA:ssa ilmoitetut tosiasiat. Ne osoittavat, mitä se voi käyttää; iOS kysyy edelleen ennen arkaluonteista pääsyä.",
       "permissions": "Lupakehotteet",
       "background": "Taustatoimintaa",
+      "requirements": "Laitevaatimukset",
+      "requirementsBody": "Sovellus ilmoittaa nämä vaaditut laitteisto- tai järjestelmäominaisuudet.",
       "network": "Verkko, tiedostot ja linkit",
       "privacy": "Yksityisyyden manifesti",
       "security": "Verkkoturvallisuus",

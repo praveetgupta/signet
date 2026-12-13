@@ -1746,6 +1746,8 @@
       "body": "Fakta erklært i IPA. De viser hva den kan bruke; iOS spør fortsatt før sensitiv tilgang.",
       "permissions": "ber om tillatelse",
       "background": "Bakgrunnsaktivitet",
+      "requirements": "Enhetskrav",
+      "requirementsBody": "Appen erklærer disse nødvendige maskinvare- eller systemfunksjonene.",
       "network": "Nettverk, filer og lenker",
       "privacy": "Personvernmanifest",
       "security": "Nettverkssikkerhet",

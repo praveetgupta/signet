@@ -1746,6 +1746,8 @@
       "body": "Fakta deklarerade inom IPA. De visar vad den kan använda; iOS frågar fortfarande före känslig åtkomst.",
       "permissions": "Tillståndsmeddelanden",
       "background": "Bakgrundsaktivitet",
+      "requirements": "Enhetskrav",
+      "requirementsBody": "Appen deklarerar dessa nödvändiga maskinvaru- eller systemfunktioner.",
       "network": "Nätverk, filer och länkar",
       "privacy": "Sekretessmanifest",
       "security": "Nätverkssäkerhet",
