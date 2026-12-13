@@ -26,6 +26,18 @@ describe('validateServerUrl', () => {
     )
   })
 
+  it('rejects a query or fragment that would corrupt endpoint paths', () => {
+    expect(validateServerUrl('https://ani.own-server.net/?v=3').ok).toBe(false)
+    expect(validateServerUrl('https://ani.own-server.net/#v3').ok).toBe(false)
+  })
+
+  it('keeps an explicit local plain-HTTP server valid', () => {
+    expect(validateServerUrl('http://127.0.0.1:6969')).toEqual({
+      ok: true,
+      url: 'http://127.0.0.1:6969'
+    })
+  })
+
   it('handles a long run of slashes inside the path quickly', () => {
     const path = `${'/'.repeat(100_000)}x`
     const result = validateServerUrl(`https://ani.sidestore.io${path}`)

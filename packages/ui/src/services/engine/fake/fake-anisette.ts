@@ -77,8 +77,12 @@ export const createFakeAnisette = (
   ): AnisetteServerEntry => {
     const name = input.name.trim()
     const address = trimmed(input.address.trim())
-    if (!(name && URL.canParse(address) && address.startsWith('http')))
-      throw new SignetError(ErrorCode.AnisetteServerInvalid)
+    const url = URL.canParse(address) ? new URL(address) : undefined
+    const valid =
+      url !== undefined &&
+      (url.protocol === 'https:' || url.protocol === 'http:') &&
+      !(url.username || url.password || url.search || url.hash)
+    if (!(name && valid)) throw new SignetError(ErrorCode.AnisetteServerInvalid)
     const taken = overview().servers.some(
       (server) =>
         key(server.address) === key(address) &&

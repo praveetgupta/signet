@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createRemoteServerList } from '@apple/application/anisette/server-list.ts'
 import { resolveAppleDeps } from '@apple/deps.ts'
 import type { AnisetteServer } from '@apple/domain/types.ts'
-import type { HttpClient, SecretStore } from '@signet/kernel'
+import { type HttpClient, type SecretStore, utf8Encode } from '@signet/kernel'
 
 const HOUR = 60 * 60 * 1000
 const MINUTE = 60 * 1000
@@ -145,6 +145,47 @@ describe('remote anisette server list', () => {
     controller.abort(reason)
 
     await expect(pending).rejects.toBe(reason)
+  })
+
+  it('accepts only safe public HTTPS base URLs from the untrusted remote list', async () => {
+    const remote = setup()
+    remote.answer([
+      { name: 'Safe path', address: 'HTTPS://SAFE.EXAMPLE/ani///' },
+      { name: 'Loopback', address: 'https://127.0.0.1' },
+      { name: 'IPv6 local', address: 'https://[fd00::1]' },
+      { name: 'Local name', address: 'https://nas.local' },
+      { name: 'Intranet', address: 'https://intranet' },
+      { name: 'Credentials', address: 'https://user:secret@safe.example' },
+      { name: 'Port', address: 'https://safe.example:8443' },
+      { name: 'Query', address: 'https://safe.example/?v=3' },
+      { name: 'Fragment', address: 'https://safe.example/#v3' },
+      { name: 'Plain HTTP', address: 'http://public.example' }
+    ])
+
+    expect(await remote.list.current()).toEqual([
+      { name: 'Safe path', address: 'https://safe.example/ani' }
+    ])
+    expect((await remote.list.snapshot())?.skipped).toEqual(['Plain HTTP'])
+  })
+
+  it('filters unsafe servers saved by an older copy or corrupted state', async () => {
+    const secrets = memorySecrets()
+    await secrets.set(
+      'anisette/server-list',
+      utf8Encode(
+        JSON.stringify({
+          fetchedAt: 0,
+          servers: [
+            ONE,
+            { name: 'Loopback', address: 'https://127.0.0.1' },
+            { name: 'Query', address: 'https://two.example/?v=3' }
+          ]
+        })
+      )
+    )
+    const remote = setup(secrets)
+
+    expect(await remote.list.current()).toEqual([ONE])
   })
 
   it('is empty when nothing was ever fetched', async () => {

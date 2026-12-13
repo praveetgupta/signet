@@ -12,7 +12,13 @@ import type {
 import type { AnisetteServer } from '@apple/domain/types.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { compact, isAbortError, utf8Decode, utf8Encode } from '@signet/kernel'
+import {
+  compact,
+  isAbortError,
+  isPublicHttpsUrl,
+  utf8Decode,
+  utf8Encode
+} from '@signet/kernel'
 
 const serverListSchema = z.looseObject({
   servers: z.array(z.looseObject({ name: z.string().min(1), address: z.url() }))
@@ -43,31 +49,63 @@ export const dedupe = (
   })
 }
 
+/** A remote-list server as a canonical public HTTPS base URL; undefined for a local or identity-carrying endpoint. */
+const safeRemoteAddress = (address: string): string | undefined => {
+  try {
+    const url = new URL(address)
+    if (!(isPublicHttpsUrl(address) && !url.search && !url.hash))
+      return undefined
+
+    return withoutTrailingSlashes(url.toString())
+  } catch {
+    return undefined
+  }
+}
+
+const protocolOf = (address: string): string | undefined => {
+  try {
+    return new URL(address).protocol
+  } catch {
+    return undefined
+  }
+}
+
 /**
  * The remote list is untrusted input: an anisette server sees this machine's identity and relays its
- * provisioning, so only HTTPS servers are accepted from it. Plain HTTP is allowed only for a server the
- * user configured explicitly (e.g. a local sidecar).
+ * provisioning, so only safe public HTTPS servers are accepted from it. Plain HTTP, local addresses and
+ * non-default ports are allowed only for a server the user configured explicitly (e.g. a local sidecar).
  */
-const httpsOnly = (
+const safeRemoteServers = (
   deps: AppleDeps,
   servers: readonly AnisetteServer[]
 ): { servers: AnisetteServer[]; skipped: string[] } => {
-  const secure = servers.filter((server) =>
-    server.address.startsWith('https://')
-  )
-  const skipped = servers
-    .filter((server) => !secure.includes(server))
-    .map((server) => server.name)
-  if (skipped.length > 0)
+  const secure: AnisetteServer[] = []
+  const insecure: string[] = []
+  const unsafe: string[] = []
+  for (const server of servers) {
+    const address = safeRemoteAddress(server.address)
+    if (protocolOf(server.address) !== 'https:') {
+      insecure.push(server.name)
+    } else if (address === undefined) {
+      unsafe.push(server.name)
+    } else {
+      secure.push({ ...server, address })
+    }
+  }
+  if (insecure.length > 0)
     deps.logger.warn(
       'ignoring non-HTTPS anisette servers from the remote list',
-      { servers: skipped }
+      { servers: insecure }
     )
+  if (unsafe.length > 0)
+    deps.logger.warn('ignoring unsafe anisette servers from the remote list', {
+      servers: unsafe
+    })
 
-  return { servers: secure, skipped }
+  return { servers: secure, skipped: insecure }
 }
 
-/** The remote list's HTTPS servers and the names left out, or undefined when it cannot be fetched. */
+/** The remote list's safe public HTTPS servers and the plain-HTTP names left out, or undefined when it cannot be fetched. */
 const fetchRemoteServers = async (
   deps: AppleDeps,
   signal?: AbortSignal
@@ -79,7 +117,7 @@ const fetchRemoteServers = async (
       ...compact({ signal })
     })
 
-    return httpsOnly(
+    return safeRemoteServers(
       deps,
       serverListSchema.parse(JSON.parse(utf8Decode(response.body))).servers
     )
@@ -117,9 +155,14 @@ const loadStoredList = async (
 
     if (!parsed.success) return undefined
 
+    const filtered = safeRemoteServers(
+      deps,
+      parsed.data.servers.map((server) => compact(server))
+    )
+
     return {
       fetchedAt: parsed.data.fetchedAt,
-      servers: parsed.data.servers.map((server) => compact(server)),
+      servers: filtered.servers,
       skipped: parsed.data.skipped ?? []
     }
   } catch (error) {

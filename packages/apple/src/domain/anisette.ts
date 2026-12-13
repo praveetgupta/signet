@@ -47,6 +47,9 @@ export const validateServerUrl = (
   // A user name or password in the address would be saved and logged with it.
   if (url.username || url.password)
     return { ok: false, reason: 'no user name or password in the address' }
+  // The endpoints are built by appending paths to this base URL; a query or fragment would corrupt them.
+  if (url.search || url.hash)
+    return { ok: false, reason: 'no query or fragment in the address' }
   if (PLACEHOLDER_HOSTS.test(url.hostname)) {
     return {
       ok: false,
