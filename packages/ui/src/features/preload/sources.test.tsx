@@ -94,7 +94,7 @@ describe('Browse apps', () => {
     expect(cards()).toEqual(['StikDebug', 'UTM'])
     await user.clear(search)
     await user.type(search, 'manga')
-    expect(cards()).toEqual(['Aidoku'])
+    expect(cards()).toEqual(['Aidoku', 'Tsumiru'])
     await user.clear(search)
     await user.type(search, 'zzz')
     expect(

@@ -11,6 +11,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     armsx2: 'preload.catalog.armsx2',
     manicemu: 'preload.catalog.manicemu',
     aidoku: 'preload.catalog.aidoku',
+    tsumiru: 'preload.catalog.tsumiru',
     itorrent: 'preload.catalog.itorrent',
     code: 'preload.catalog.code',
     'bitwarden-authenticator': 'preload.catalog.bitwardenAuthenticator',
@@ -35,6 +36,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
 /** Fuller catalog-app details, by catalog id; sensitive permissions and upstream telemetry belong here, not cramped into the card. */
 export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   armsx2: 'preload.catalogDetails.armsx2',
+  tsumiru: 'preload.catalogDetails.tsumiru',
   itorrent: 'preload.catalogDetails.itorrent',
   'bitwarden-authenticator': 'preload.catalogDetails.bitwardenAuthenticator',
   twindesk: 'preload.catalogDetails.twindesk',

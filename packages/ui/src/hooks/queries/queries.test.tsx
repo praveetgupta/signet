@@ -60,6 +60,7 @@ describe('query hooks over the fake Engine', () => {
       'armsx2',
       'manicemu',
       'aidoku',
+      'tsumiru',
       'itorrent',
       'code',
       'bitwarden-authenticator',

@@ -154,6 +154,24 @@
       }
     },
     {
+      "id": "tsumiru",
+      "name": "Tsumiru",
+      "bundleId": "com.suwayomi.tachideskSorayomi",
+      "kind": "app",
+      "license": "MPL-2.0",
+      "iconUrl": "https://raw.githubusercontent.com/Suwayomi/Suwayomi-Tsumiru/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024%401x.png",
+      "tint": "#477CD8",
+      "minimumIos": "15.0",
+      "channels": {
+        "stable": {
+          "github": {
+            "repo": "Suwayomi/Suwayomi-Tsumiru",
+            "asset": "tsumiru-*-ios.ipa"
+          }
+        }
+      }
+    },
+    {
       "id": "itorrent",
       "name": "iTorrent",
       "bundleId": "com.xitrix.iTorrent2",

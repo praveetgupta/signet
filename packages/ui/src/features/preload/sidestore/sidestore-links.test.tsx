@@ -452,6 +452,38 @@ describe('SideStore links', () => {
     ).toBeDefined()
     expect(within(armsx2).getByText(/no Apple privacy manifest/)).toBeDefined()
     expect(within(armsx2).queryByText(t('preload.catalog.armsx2'))).toBeNull()
+
+    await user.click(
+      within(armsx2).getByRole('button', {
+        name: t('preload.detail.close')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'Tsumiru' })
+      })
+    )
+
+    const tsumiru = await screen.findByRole('dialog')
+
+    expect(
+      within(tsumiru).getAllByText(/v1\.7\.0 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(tsumiru).getByText('17.5 MB')).toBeDefined()
+    expect(within(tsumiru).getByText(/server you run or trust/)).toBeDefined()
+    expect(
+      within(tsumiru).getByText(/checks GitHub for Tsumiru updates on launch/)
+    ).toBeDefined()
+    expect(
+      within(tsumiru).getByText(/Suggestions are shown by default/)
+    ).toBeDefined()
+    expect(
+      within(tsumiru).getByText(
+        /Eighteen bundled Flutter\/plugin privacy manifests/
+      )
+    ).toBeDefined()
+    expect(within(tsumiru).queryByText(t('preload.catalog.tsumiru'))).toBeNull()
   })
 
   it('adds a catalog app on the channel picked in its details', async () => {
