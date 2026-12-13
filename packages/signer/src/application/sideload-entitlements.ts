@@ -22,11 +22,15 @@ const NETWORK_EXTENSIONS = 'com.apple.developer.networking.networkextension'
 const NFC_FORMATS = 'com.apple.developer.nfc.readersession.formats'
 const APPLE_SIGN_IN = 'com.apple.developer.applesignin'
 const ASSOCIATED_DOMAINS = 'com.apple.developer.associated-domains'
+const WIFI_AWARE = 'com.apple.developer.wifi-aware'
+// Apple documents exactly these WiFi Aware operation strings.
+const WIFI_AWARE_VALUES = new Set(['Publish', 'Subscribe'])
 const INTERSECTED_ARRAY_ENTITLEMENTS = [
   NETWORK_EXTENSIONS,
   NFC_FORMATS,
   APPLE_SIGN_IN,
-  ASSOCIATED_DOMAINS
+  ASSOCIATED_DOMAINS,
+  WIFI_AWARE
 ]
 
 type EntitlementsContext = {
@@ -87,7 +91,9 @@ const withIntersectedArrayEntitlements = (
   let entitlements = granted
   for (const key of INTERSECTED_ARRAY_ENTITLEMENTS) {
     if (!(key in entitlements)) continue
-    const requested = [...new Set(stringsOf(original?.[key]))]
+    const requested = [...new Set(stringsOf(original?.[key]))].filter(
+      (value) => key !== WIFI_AWARE || WIFI_AWARE_VALUES.has(value)
+    )
     const allowed = new Set(grantedStrings(entitlements[key]))
     const values = requested.filter(
       (value) => allowed.has(value) || allowed.has('*')

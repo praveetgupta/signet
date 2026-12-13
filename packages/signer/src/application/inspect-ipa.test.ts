@@ -272,6 +272,7 @@ describe('inspectIpa', () => {
         ['packet-tunnel-provider']
       ],
       ['com.apple.developer.networking.vpn.api', ['allow-vpn']],
+      ['com.apple.developer.wifi-aware', ['Publish', 'Subscribe']],
       ['com.apple.developer.applesignin', ['Default']],
       ['aps-environment', 'development'],
       ['com.apple.developer.ClassKit-environment', 'development']
@@ -294,6 +295,7 @@ describe('inspectIpa', () => {
       { kind: 'nfc-tag-reading' },
       { kind: 'network-extensions' },
       { kind: 'personal-vpn' },
+      { kind: 'wifi-aware' },
       { kind: 'sign-in-with-apple' },
       { kind: 'push-notifications' },
       { kind: 'classkit' }
@@ -329,6 +331,7 @@ describe('inspectIpa', () => {
       ['com.apple.developer.ClassKit-environment', 'enterprise'],
       ['com.apple.developer.game-center', 'true'],
       ['com.apple.developer.networking.networkextension', []],
+      ['com.apple.developer.wifi-aware', ['publish']],
       ['com.apple.developer.applesignin', ['wrong']],
       [
         'com.apple.developer.default-data-protection',

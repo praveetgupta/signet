@@ -158,6 +158,7 @@ export type CapabilityRequest =
   | { readonly kind: 'personal-vpn' }
   | { readonly kind: 'classkit' }
   | { readonly kind: 'sign-in-with-apple' }
+  | { readonly kind: 'wifi-aware' }
   | {
       readonly kind: 'data-protection'
       readonly level: 'complete' | 'unless-open' | 'until-first-auth'

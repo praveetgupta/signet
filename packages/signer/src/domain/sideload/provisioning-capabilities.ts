@@ -32,8 +32,12 @@ const ARRAY_CAPABILITIES = new Map<
   ['com.apple.developer.associated-domains', 'associated-domains'],
   ['com.apple.developer.nfc.readersession.formats', 'nfc-tag-reading'],
   ['com.apple.developer.networking.networkextension', 'network-extensions'],
-  ['com.apple.developer.networking.vpn.api', 'personal-vpn']
+  ['com.apple.developer.networking.vpn.api', 'personal-vpn'],
+  ['com.apple.developer.wifi-aware', 'wifi-aware']
 ])
+
+// Apple documents exactly these WiFi Aware operation strings; the entitlement must contain at least one.
+const WIFI_AWARE_VALUES = new Set(['Publish', 'Subscribe'])
 
 const ASSOCIATED_DOMAIN =
   /^(?:webcredentials|applinks|activitycontinuation|appclips):(?:\*\.)?(?:[A-Za-z0-9-]+\.)+[A-Za-z0-9-]+(?:\?mode=(?:developer|managed|developer\+managed))?$/
@@ -76,9 +80,11 @@ const arrayCapabilities = (
         (value) => value.length > 0
       )
 
-      return kind === 'associated-domains'
-        ? strings.some((value) => ASSOCIATED_DOMAIN.test(value))
-        : strings.length > 0
+      if (kind === 'associated-domains')
+        return strings.some((value) => ASSOCIATED_DOMAIN.test(value))
+      if (kind === 'wifi-aware')
+        return strings.some((value) => WIFI_AWARE_VALUES.has(value))
+      return strings.length > 0
     })
     .map(([, kind]) => ({ kind }))
 

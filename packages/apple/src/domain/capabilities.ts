@@ -1,7 +1,7 @@
 // Legacy App ID feature keys for capabilities with evidence-backed Xcode/developer-services behavior. The opaque
 // keys are the same keys used by fastlane, Plume/OneDuo and AltSign; Apple's supported-capabilities table determines
-// free-team eligibility. Paid-team-only capabilities use the developer-services v1 capability identifiers documented
-// by the App Store Connect API and exercised by xtool.
+// free-team eligibility. Paid-team-only capabilities use developer-services v1 capability identifiers documented
+// by the App Store Connect API where Apple exposes them; WiFi Aware uses xtool's raw private `WIFI_AWARE` type.
 
 import type {
   CapabilityRequest,
@@ -34,7 +34,8 @@ const CAPABILITY_FEATURES: Record<
   'network-extensions': { key: 'NWEXT04537', free: false },
   'personal-vpn': { key: 'V66P55NK2I', free: false },
   classkit: { key: 'PKTJAN2017', free: false },
-  'sign-in-with-apple': { key: 'APPLE_ID_AUTH', free: false }
+  'sign-in-with-apple': { key: 'APPLE_ID_AUTH', free: false },
+  'wifi-aware': { key: 'WIFI_AWARE', free: false }
 }
 
 const V1_CAPABILITY_IDS: Partial<
@@ -52,7 +53,8 @@ const V1_CAPABILITY_IDS: Partial<
   'network-extensions': 'NETWORK_EXTENSIONS',
   'personal-vpn': 'PERSONAL_VPN',
   classkit: 'CLASSKIT',
-  'sign-in-with-apple': 'APPLE_ID_AUTH'
+  'sign-in-with-apple': 'APPLE_ID_AUTH',
+  'wifi-aware': 'WIFI_AWARE'
 }
 
 const DATA_PROTECTION_VALUES = {

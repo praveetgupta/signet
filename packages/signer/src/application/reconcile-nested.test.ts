@@ -304,6 +304,10 @@ describe('profile-granted capabilities', () => {
           [
             'com.apple.developer.associated-domains',
             ['applinks:example.com', 'webcredentials:example.com']
+          ],
+          [
+            'com.apple.developer.wifi-aware',
+            ['Publish', 'Subscribe', 'publish']
           ]
         ])
       ),
@@ -319,7 +323,8 @@ describe('profile-granted capabilities', () => {
           'com.apple.developer.networking.networkextension',
           ['packet-tunnel-provider', 'app-proxy-provider']
         ],
-        ['com.apple.developer.nfc.readersession.formats', ['TAG']]
+        ['com.apple.developer.nfc.readersession.formats', ['TAG']],
+        ['com.apple.developer.wifi-aware', ['*']]
       ]),
       silentLogger
     )
@@ -337,6 +342,10 @@ describe('profile-granted capabilities', () => {
     expect(
       entitlements['com.apple.developer.nfc.readersession.formats']
     ).toBeUndefined()
+    expect(entitlements['com.apple.developer.wifi-aware']).toEqual([
+      'Publish',
+      'Subscribe'
+    ])
   })
 })
 

@@ -437,7 +437,8 @@ describe('provisionApp increased memory capability', () => {
             { kind: 'healthkit' },
             { kind: 'push-notifications' },
             { kind: 'associated-domains' },
-            { kind: 'siri' }
+            { kind: 'siri' },
+            { kind: 'wifi-aware' }
           ]
         }
       ]
@@ -476,7 +477,8 @@ describe('provisionApp increased memory capability', () => {
             { kind: 'network-extensions' },
             { kind: 'personal-vpn' },
             { kind: 'classkit' },
-            { kind: 'sign-in-with-apple' }
+            { kind: 'sign-in-with-apple' },
+            { kind: 'wifi-aware' }
           ]
         }
       ]
@@ -501,9 +503,10 @@ describe('provisionApp increased memory capability', () => {
       [mainIdentifier, 'NETWORK_EXTENSIONS'],
       [mainIdentifier, 'PERSONAL_VPN'],
       [mainIdentifier, 'CLASSKIT'],
-      [mainIdentifier, 'APPLE_ID_AUTH']
+      [mainIdentifier, 'APPLE_ID_AUTH'],
+      [mainIdentifier, 'WIFI_AWARE']
     ])
-    expect(h.capabilitySettings.at(-1)).toEqual([
+    expect(h.capabilitySettings.at(-2)).toEqual([
       {
         key: 'APPLE_ID_AUTH_APP_CONSENT',
         options: [{ key: 'PRIMARY_APP_CONSENT' }]

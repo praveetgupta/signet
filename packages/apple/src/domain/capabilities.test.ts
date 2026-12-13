@@ -22,7 +22,8 @@ const declaredCapabilities = [
   { kind: 'network-extensions' },
   { kind: 'personal-vpn' },
   { kind: 'classkit' },
-  { kind: 'sign-in-with-apple' }
+  { kind: 'sign-in-with-apple' },
+  { kind: 'wifi-aware' }
 ] as const
 
 describe('capabilityFeatureUpdates', () => {
@@ -80,7 +81,8 @@ describe('v1CapabilityUpdates', () => {
             options: [{ key: 'PRIMARY_APP_CONSENT' }]
           }
         ]
-      }
+      },
+      { featureKey: 'WIFI_AWARE', capabilityId: 'WIFI_AWARE' }
     ])
   })
 
