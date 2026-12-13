@@ -47,9 +47,14 @@ describe('validateRemoteManifest', () => {
     const app = remote.apps.find((candidate) => candidate.id === 'sidestore')
     if (!app) throw new Error('missing icon test app')
 
+    app.iconUrl = `https://raw.githubusercontent.com/SideStore/SideStore/${'0'.repeat(40)}/moved/icon.png`
+    expect(validateRemoteManifest(remote)).toBeDefined()
+
     app.iconUrl =
       'https://raw.githubusercontent.com/SideStore/SideStore/main/moved/icon.png'
-    expect(validateRemoteManifest(remote)).toBeDefined()
+    expect(() => validateRemoteManifest(remote)).toThrow(
+      'mutable icon reference'
+    )
 
     app.iconUrl =
       'https://github.com/SideStore/SideStore/releases/download/v0.7.0/icon.png'

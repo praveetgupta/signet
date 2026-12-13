@@ -143,6 +143,13 @@ const checkIcon = (app: CatalogApp, trusted: TrustedApp): void => {
   const iconRepo = icon ? githubIconRepo(icon) : undefined
   if (!iconRepo || !trusted.githubRepos.has(iconRepo))
     throw new Error(`remote catalog uses an untrusted icon host for ${app.id}`)
+  if (icon?.hostname.toLowerCase() === 'raw.githubusercontent.com') {
+    const ref = icon.pathname.split('/').filter(Boolean)[2] ?? ''
+    if (!/^[0-9a-f]{40}$/.test(ref))
+      throw new Error(
+        `remote catalog uses a mutable icon reference for ${app.id}`
+      )
+  }
 }
 
 const checkIdentity = (app: CatalogApp, trusted: TrustedApp): void => {
