@@ -784,8 +784,11 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   AutoFill Credential Provider, Game Center, Network Extensions, Personal VPN, ClassKit and Sign in with Apple. Those paid-team
   capabilities are created individually with the developer-services v1
   [`bundleIdCapabilities`](https://developer.apple.com/documentation/appstoreconnectapi/enable-a-capability) endpoint,
-  using the documented capability identifiers; Sign in with Apple uses the primary-app-consent setting. One refusal
-  cannot discard the others. Any refusal is logged and the downloaded profile remains authoritative.
+  using the documented capability identifiers; Sign in with Apple uses the primary-app-consent setting. On a reused App ID,
+  Signet first reads the v1 relationship set: a matching capability is not created again, wrong settings are updated in place,
+  and unrelated capabilities are never deleted. Because the Increased Memory Limit PATCH names a relationship set, successful
+  state reads are echoed into that PATCH before the memory capability is added; if the state read fails Signet falls back to
+  the Xcode/AltSign memory-only shape. One refusal cannot discard the others. Any refusal is logged and the downloaded profile remains authoritative.
 - **HealthKit background delivery**: `com.apple.developer.healthkit.background-delivery` has no separate
   portal capability in the xtool evidence Signet follows. Signet preserves exactly boolean `true` for that
   one key only when the downloaded profile grants `com.apple.developer.healthkit`; it is not a general

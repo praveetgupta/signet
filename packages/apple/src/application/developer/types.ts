@@ -1,6 +1,7 @@
 import type {
   AppId,
   AppIdPlan,
+  AppIdV1Capability,
   CapabilityRequest,
   DevelopmentCertificate,
   DevicePlatform,
@@ -30,6 +31,11 @@ export type BundleRequest = {
   /** Portal capabilities the original executable validly declares; paid-team-only requests are skipped for free teams. */
   readonly capabilities?: readonly CapabilityRequest[]
 }
+
+/** Reads existing v1 capability state for one App ID; `undefined` means Apple could not be read and callers use legacy state only. */
+export type V1CapabilityLookup = (
+  appId: AppId
+) => Promise<readonly AppIdV1Capability[] | undefined>
 
 export type ProvisionRequest = {
   readonly team: Team

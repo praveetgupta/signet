@@ -173,6 +173,14 @@ export type CapabilityV1Update = {
   }[]
 }
 
+/** One existing developer-services v1 capability relationship. Settings are kept opaque so they can be echoed unchanged. */
+export type AppIdV1Capability = {
+  /** Server resource id of this bundle-ID capability relationship, not the capability type. */
+  readonly id: string
+  readonly capabilityType: string
+  readonly settings: readonly unknown[]
+}
+
 export type AppId = {
   readonly id: string
   /** Bundle identifier, e.g. `com.SideStore.SideStore.ABCDE12345`. */

@@ -1,8 +1,17 @@
 // Apple's JSON:API developer-services capability writes. Increased Memory Limit follows the Xcode/AltSign/GetMoreRam
 // PATCH shape; ordinary portal capabilities use individual create requests because one capability must not block another.
 
-import type { AppId, CapabilityV1Update, Team } from '@apple/domain/types.ts'
-import type { DeveloperRequestOptions } from '@apple/infrastructure/developer/types.ts'
+import type {
+  AnisetteData,
+  AppId,
+  AppIdV1Capability,
+  CapabilityV1Update,
+  Team
+} from '@apple/domain/types.ts'
+import type {
+  DeveloperAuth,
+  DeveloperRequestOptions
+} from '@apple/infrastructure/developer/types.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
 import type { AppleDeps } from '@apple/types.ts'
 import { ErrorCode, SignetError, utf8Decode } from '@signet/kernel'
@@ -10,21 +19,56 @@ import { ErrorCode, SignetError, utf8Decode } from '@signet/kernel'
 const JSON_API_CONTENT_TYPE = 'application/vnd.api+json'
 const INCREASED_MEMORY_LIMIT_CAPABILITY = 'INCREASED_MEMORY_LIMIT'
 const MAX_RESPONSE_BYTES = 1024 * 1024
+const MAX_LISTED_CAPABILITIES = 200
 
 /** One v1 developer-services resource URL, from the configured base (whose path already ends in `/`). */
 export const developerApiUrl = (deps: AppleDeps, path: string): string =>
   new URL(path, deps.config.developer.apiBaseUrl).toString()
 
-const capability = (id: string) => ({
+const jsonApiHeaders = (
+  deps: AppleDeps,
+  anisette: AnisetteData,
+  auth: DeveloperAuth,
+  methodOverride?: 'GET'
+): Record<string, string> => ({
+  ...anisette.headers,
+  'Content-Type': JSON_API_CONTENT_TYPE,
+  Accept: JSON_API_CONTENT_TYPE,
+  'Accept-Language': 'en-us',
+  'User-Agent': deps.config.developer.apiUserAgent,
+  'X-Mme-Client-Info': anisette.identity.clientInfo,
+  'X-Apple-App-Info': deps.config.xcode.appInfo,
+  'X-Xcode-Version': deps.config.xcode.xcodeVersion,
+  'X-Apple-I-Identity-Id': auth.adsid,
+  'X-Apple-GS-Token': auth.token,
+  'X-Apple-I-Locale': deps.config.locale,
+  ...(methodOverride ? { 'X-HTTP-Method-Override': methodOverride } : {})
+})
+
+const capability = (id: string, settings: readonly unknown[] = []) => ({
   type: 'bundleIdCapabilities',
-  attributes: { enabled: true, settings: [] },
+  attributes: { enabled: true, settings },
   relationships: {
     capability: { data: { id, type: 'capabilities' } }
   }
 })
 
-const requestBody = (team: Team, appId: AppId): string =>
-  JSON.stringify({
+/** The memory PATCH names a relationship set, so echo existing capabilities before adding memory to it. */
+const requestBody = (
+  team: Team,
+  appId: AppId,
+  preservedCapabilities: readonly AppIdV1Capability[]
+): string => {
+  const desired = new Map<string, readonly unknown[]>()
+  for (const capabilityState of preservedCapabilities)
+    if (
+      capabilityState.capabilityType !== INCREASED_MEMORY_LIMIT_CAPABILITY &&
+      !desired.has(capabilityState.capabilityType)
+    )
+      desired.set(capabilityState.capabilityType, capabilityState.settings)
+  desired.set(INCREASED_MEMORY_LIMIT_CAPABILITY, [])
+
+  return JSON.stringify({
     data: {
       id: appId.id,
       type: 'bundleIds',
@@ -38,11 +82,12 @@ const requestBody = (team: Team, appId: AppId): string =>
       },
       relationships: {
         bundleIdCapabilities: {
-          data: [capability(INCREASED_MEMORY_LIMIT_CAPABILITY)]
+          data: [...desired].map(([id, settings]) => capability(id, settings))
         }
       }
     }
   })
+}
 
 const createCapabilityBody = (
   team: Team,
@@ -66,40 +111,126 @@ const createCapabilityBody = (
     }
   })
 
+const updateCapabilityBody = (
+  team: Team,
+  capabilityState: AppIdV1Capability,
+  settings: CapabilityV1Update['settings'] = []
+): string =>
+  JSON.stringify({
+    data: {
+      type: 'bundleIdCapabilities',
+      id: capabilityState.id,
+      attributes: {
+        capabilityType: capabilityState.capabilityType,
+        settings,
+        teamId: team.id
+      }
+    }
+  })
+
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
+const parseJson = (body: Uint8Array, message: string): unknown => {
+  try {
+    return JSON.parse(utf8Decode(body))
+  } catch {
+    throw new SignetError(ErrorCode.AppleProtocolError, { message })
+  }
+}
+
 /** Parses the success envelope enough to know Apple returned the changed resource. */
 const assertBundleIdResponse = (body: Uint8Array): void => {
-  let value: unknown
-  try {
-    value = JSON.parse(utf8Decode(body))
-  } catch {
-    throw new SignetError(ErrorCode.AppleProtocolError, {
-      message: 'capability write: not JSON'
-    })
-  }
+  const value = parseJson(body, 'capability write: not JSON')
   if (!isRecord(value) || !isRecord(value.data))
     throw new SignetError(ErrorCode.AppleProtocolError, {
       message: 'capability write: no data resource'
     })
 }
 
+const malformedCapabilityList = (): SignetError =>
+  new SignetError(ErrorCode.AppleProtocolError, {
+    message: 'capability list: malformed resource'
+  })
+
+const parseCapabilityResource = (entry: unknown): AppIdV1Capability => {
+  if (!isRecord(entry) || !isRecord(entry.attributes))
+    throw malformedCapabilityList()
+  const { id, type } = entry
+  const { capabilityType, settings } = entry.attributes
+  if (
+    type !== 'bundleIdCapabilities' ||
+    typeof id !== 'string' ||
+    id.length === 0 ||
+    typeof capabilityType !== 'string' ||
+    capabilityType.length === 0
+  )
+    throw malformedCapabilityList()
+
+  return {
+    id,
+    capabilityType,
+    settings: Array.isArray(settings) ? [...settings] : []
+  }
+}
+
+const parseCapabilityList = (body: Uint8Array): AppIdV1Capability[] => {
+  const value = parseJson(body, 'capability list: not JSON')
+  if (!isRecord(value) || !Array.isArray(value.data))
+    throw new SignetError(ErrorCode.AppleProtocolError, {
+      message: 'capability list: no data resources'
+    })
+
+  if (value.data.length > MAX_LISTED_CAPABILITIES)
+    throw malformedCapabilityList()
+  return value.data.map(parseCapabilityResource)
+}
+
+const v1Auth = async (options: DeveloperRequestOptions) =>
+  Promise.all([options.anisette(), options.auth()])
+
 /**
- * Enables Increased Memory Limit on `appId`. This is a write, so the production context gives it the uncancelled
- * request options used for Apple mutations. Callers decide whether a refusal is fatal; free teams may refuse future
- * capabilities while an app can still run without them.
+ * Lists the capability relationships of one App ID. Xcode's private v1 API tunnels reads as POSTs with
+ * `X-HTTP-Method-Override` and carries the ordinary query in `urlEncodedQueryParams`; this is a read and remains cancellable.
+ */
+export const listBundleIdCapabilities = async (
+  deps: AppleDeps,
+  options: DeveloperRequestOptions,
+  team: Team,
+  appId: AppId
+): Promise<readonly AppIdV1Capability[]> => {
+  const [anisette, auth] = await v1Auth(options)
+  const query = new URLSearchParams({ teamId: team.id }).toString()
+  const response = await fetchApple(
+    deps,
+    developerApiUrl(
+      deps,
+      `bundleIds/${encodeURIComponent(appId.id)}/bundleIdCapabilities`
+    ),
+    {
+      method: 'POST',
+      headers: jsonApiHeaders(deps, anisette, auth, 'GET'),
+      body: JSON.stringify({ urlEncodedQueryParams: query }),
+      maxBodyBytes: MAX_RESPONSE_BYTES,
+      ...(options.signal ? { signal: options.signal } : {})
+    }
+  )
+
+  return parseCapabilityList(response.body)
+}
+
+/**
+ * Enables Increased Memory Limit on `appId`. This is a write, so it is allowed to finish once started.
+ * Callers decide whether a refusal is fatal; free teams may refuse future capabilities while an app can still run without them.
  */
 export const enableIncreasedMemoryLimit = async (
   deps: AppleDeps,
   options: DeveloperRequestOptions,
   team: Team,
-  appId: AppId
+  appId: AppId,
+  preservedCapabilities: readonly AppIdV1Capability[] = []
 ): Promise<void> => {
-  const [anisette, auth] = await Promise.all([
-    options.anisette(),
-    options.auth()
-  ])
+  const [anisette, auth] = await v1Auth(options)
   // A write that has not started yet must not start after cancellation; once started, it is allowed to finish.
   options.signal?.throwIfAborted()
   const response = await fetchApple(
@@ -107,20 +238,8 @@ export const enableIncreasedMemoryLimit = async (
     developerApiUrl(deps, `bundleIds/${encodeURIComponent(appId.id)}`),
     {
       method: 'PATCH',
-      headers: {
-        ...anisette.headers,
-        'Content-Type': JSON_API_CONTENT_TYPE,
-        Accept: JSON_API_CONTENT_TYPE,
-        'Accept-Language': 'en-us',
-        'User-Agent': deps.config.developer.apiUserAgent,
-        'X-Mme-Client-Info': anisette.identity.clientInfo,
-        'X-Apple-App-Info': deps.config.xcode.appInfo,
-        'X-Xcode-Version': deps.config.xcode.xcodeVersion,
-        'X-Apple-I-Identity-Id': auth.adsid,
-        'X-Apple-GS-Token': auth.token,
-        'X-Apple-I-Locale': deps.config.locale
-      },
-      body: requestBody(team, appId),
+      headers: jsonApiHeaders(deps, anisette, auth),
+      body: requestBody(team, appId, preservedCapabilities),
       maxBodyBytes: MAX_RESPONSE_BYTES
     }
   )
@@ -139,10 +258,7 @@ export const enableBundleIdCapability = async (
   capabilityId: string,
   settings: CapabilityV1Update['settings'] = []
 ): Promise<void> => {
-  const [anisette, auth] = await Promise.all([
-    options.anisette(),
-    options.auth()
-  ])
+  const [anisette, auth] = await v1Auth(options)
   // A write that has not started yet must not start after cancellation; once started, it is allowed to finish.
   options.signal?.throwIfAborted()
   const response = await fetchApple(
@@ -150,20 +266,35 @@ export const enableBundleIdCapability = async (
     developerApiUrl(deps, 'bundleIdCapabilities'),
     {
       method: 'POST',
-      headers: {
-        ...anisette.headers,
-        'Content-Type': JSON_API_CONTENT_TYPE,
-        Accept: JSON_API_CONTENT_TYPE,
-        'Accept-Language': 'en-us',
-        'User-Agent': deps.config.developer.apiUserAgent,
-        'X-Mme-Client-Info': anisette.identity.clientInfo,
-        'X-Apple-App-Info': deps.config.xcode.appInfo,
-        'X-Xcode-Version': deps.config.xcode.xcodeVersion,
-        'X-Apple-I-Identity-Id': auth.adsid,
-        'X-Apple-GS-Token': auth.token,
-        'X-Apple-I-Locale': deps.config.locale
-      },
+      headers: jsonApiHeaders(deps, anisette, auth),
       body: createCapabilityBody(team, appId, capabilityId, settings),
+      maxBodyBytes: MAX_RESPONSE_BYTES
+    }
+  )
+  assertBundleIdResponse(response.body)
+}
+
+/** Updates the settings of one existing capability relationship; the write is atomic once started. */
+export const updateBundleIdCapability = async (
+  deps: AppleDeps,
+  options: DeveloperRequestOptions,
+  team: Team,
+  capabilityState: AppIdV1Capability,
+  settings: CapabilityV1Update['settings'] = []
+): Promise<void> => {
+  const [anisette, auth] = await v1Auth(options)
+  // A write that has not started yet must not start after cancellation; once started, it is allowed to finish.
+  options.signal?.throwIfAborted()
+  const response = await fetchApple(
+    deps,
+    developerApiUrl(
+      deps,
+      `bundleIdCapabilities/${encodeURIComponent(capabilityState.id)}`
+    ),
+    {
+      method: 'PATCH',
+      headers: jsonApiHeaders(deps, anisette, auth),
+      body: updateCapabilityBody(team, capabilityState, settings),
       maxBodyBytes: MAX_RESPONSE_BYTES
     }
   )

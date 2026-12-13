@@ -16,7 +16,8 @@ import type {
   ProvisionProgress,
   ProvisionRequest,
   ProvisionResult,
-  ProvisionTask
+  ProvisionTask,
+  V1CapabilityLookup
 } from '@apple/application/developer/types.ts'
 import {
   capabilityFeatureUpdates,
@@ -30,10 +31,11 @@ import {
 import type {
   AppId,
   AppIdPlan,
+  AppIdV1Capability,
   DevicePlatform,
   Team
 } from '@apple/domain/types.ts'
-import { compact, ErrorCode, SignetError } from '@signet/kernel'
+import { compact, ErrorCode, isAbortError, SignetError } from '@signet/kernel'
 
 /** Counts the requests to Apple and reports each one done, within its task and overall. */
 const progressCounter = (
@@ -91,9 +93,11 @@ const missingV1Capabilities = (
   includePaid: boolean
 ) =>
   v1CapabilityUpdates(bundle.capabilities, includePaid).filter(
-    ({ featureKey, capabilityId }) =>
-      !capabilityEnabled(appId, featureKey) &&
-      !capabilityEnabled(appId, capabilityId)
+    ({ featureKey, capabilityId, settings }) =>
+      !(
+        capabilityEnabled(appId, featureKey) ||
+        capabilityEnabled(appId, capabilityId)
+      ) || (settings?.length ?? 0) > 0
   )
 
 /** `updateAppId` writes needed for declared free-team-compatible capabilities. */
@@ -222,12 +226,109 @@ const enableLegacyCapabilities = async (
   }
 }
 
+/** Reads each reused App ID's v1 capability state once; new App IDs cannot have any yet. */
+const isCancellationError = (error: unknown): boolean =>
+  isAbortError(error) ||
+  (error instanceof SignetError && error.code === ErrorCode.Aborted)
+
+const createV1CapabilityLookup = (
+  ctx: DeveloperContext,
+  team: Team,
+  createdIdentifiers: ReadonlySet<string>
+): V1CapabilityLookup => {
+  const cache = new Map<string, readonly AppIdV1Capability[] | undefined>()
+
+  return async (appId) => {
+    if (createdIdentifiers.has(appId.identifier)) return []
+    if (cache.has(appId.identifier)) return cache.get(appId.identifier)
+    try {
+      const capabilities = await ctx.listBundleIdCapabilities(team, appId)
+      cache.set(appId.identifier, capabilities)
+      return capabilities
+    } catch (error) {
+      if (isCancellationError(error)) throw error
+      // State reconciliation is an optimization and a safety improvement, not a requirement for provisioning.
+      ctx.deps.logger.warn('app capability state was not read', {
+        request: 'developer',
+        action: 'listBundleIdCapabilities',
+        identifier: appId.identifier,
+        cause: error
+      })
+      cache.set(appId.identifier, undefined)
+      return undefined
+    }
+  }
+}
+
+const canonicalJson = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(canonicalJson)
+  if (typeof value !== 'object' || value === null) return value
+
+  return Object.fromEntries(
+    Object.entries(value)
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([key, entry]) => [key, canonicalJson(entry)])
+  )
+}
+
+const sameCapabilitySettings = (
+  actual: readonly unknown[],
+  desired: unknown
+): boolean =>
+  JSON.stringify(canonicalJson(actual)) ===
+  JSON.stringify(canonicalJson(desired ?? []))
+
+const writeMissingV1Capability = async (
+  ctx: DeveloperContext,
+  team: Team,
+  appId: AppId,
+  bundle: BundleRequest,
+  capability: ReturnType<typeof v1CapabilityUpdates>[number],
+  existingCapabilities: readonly AppIdV1Capability[] | undefined
+): Promise<void> => {
+  const existing = existingCapabilities?.find(
+    (entry) => entry.capabilityType === capability.capabilityId
+  )
+  if (
+    existing &&
+    sameCapabilitySettings(existing.settings, capability.settings)
+  )
+    return
+
+  const action = existing
+    ? 'updateBundleIdCapability'
+    : 'createBundleIdCapability'
+  try {
+    if (existing)
+      await ctx.updateBundleIdCapability(team, existing, capability.settings)
+    else
+      await ctx.enableBundleIdCapability(
+        team,
+        appId,
+        capability.capabilityId,
+        capability.settings
+      )
+  } catch (error) {
+    // Cancellation before the write starts is not a capability refusal: stop the provisioning run.
+    if (isCancellationError(error)) throw error
+    // Each capability is an independent write: one refusal does not discard the app's other capabilities.
+    ctx.deps.logger.warn('app capability was not enabled', {
+      request: 'developer',
+      action,
+      identifier: bundle.identifier,
+      capability: capability.capabilityId,
+      cause: error
+    })
+  }
+}
+
 const enableV1Capabilities = async (
   ctx: DeveloperContext,
   team: Team,
   bundles: readonly BundleRequest[],
   appIds: ReadonlyMap<string, AppId>,
   includePaid: boolean,
+  lookup: V1CapabilityLookup,
   counter: Counter,
   doneCount: number,
   taskTotal: number
@@ -237,28 +338,19 @@ const enableV1Capabilities = async (
   for (const bundle of bundles) {
     const appId = appIds.get(bundle.identifier)
     if (!appId) continue
-    for (const capability of missingV1Capabilities(
-      bundle,
-      appId,
-      includePaid
-    )) {
-      try {
-        await ctx.enableBundleIdCapability(
-          team,
-          appId,
-          capability.capabilityId,
-          capability.settings
-        )
-      } catch (error) {
-        // Each capability is an independent write: one refusal does not discard the app's other capabilities.
-        ctx.deps.logger.warn('app capability was not enabled', {
-          request: 'developer',
-          action: 'createBundleIdCapability',
-          identifier: bundle.identifier,
-          capability: capability.capabilityId,
-          cause: error
-        })
-      }
+    const missing = missingV1Capabilities(bundle, appId, includePaid)
+    if (missing.length === 0) continue
+    const existingCapabilities = await lookup(appId)
+
+    for (const capability of missing) {
+      await writeMissingV1Capability(
+        ctx,
+        team,
+        appId,
+        bundle,
+        capability,
+        existingCapabilities
+      )
       done += 1
       counter.done('app-ids', done, taskTotal)
     }
@@ -270,6 +362,7 @@ const enableIncreasedMemoryLimits = async (
   team: Team,
   bundles: readonly BundleRequest[],
   appIds: ReadonlyMap<string, AppId>,
+  lookup: V1CapabilityLookup,
   counter: Counter,
   createdCount: number,
   taskTotal: number
@@ -280,9 +373,16 @@ const enableIncreasedMemoryLimits = async (
     if (bundle.increasedMemoryLimit !== true) continue
     const appId = appIds.get(bundle.identifier)
     if (!appId || hasIncreasedMemoryLimit(appId)) continue
+    const existingCapabilities = await lookup(appId)
+    const alreadyEnabled = existingCapabilities?.some(
+      (capability) => capability.capabilityType === 'INCREASED_MEMORY_LIMIT'
+    )
     try {
-      await ctx.enableIncreasedMemoryLimit(team, appId)
+      if (!alreadyEnabled)
+        await ctx.enableIncreasedMemoryLimit(team, appId, existingCapabilities)
     } catch (error) {
+      // Cancellation before the write starts is not a capability refusal: stop the provisioning run.
+      if (isCancellationError(error)) throw error
       // An app can still install with the reduced memory limit it would have had before this capability existed.
       // The signer uses whatever the downloaded profile grants, so a refusal is degraded operation, not a bad signature.
       ctx.deps.logger.warn('increased memory limit was not enabled', {
@@ -378,6 +478,11 @@ export const provisionApp = async (
     counter,
     appIdTaskTotal
   )
+  const lookupV1Capabilities = createV1CapabilityLookup(
+    ctx,
+    team,
+    new Set(plan.create)
+  )
   // Legacy `updateAppId` writes are whole-feature-state writes in Xcode-style clients, so they all finish before
   // any developer-services v1 capability write. Successful legacy writes update the local App ID state before the
   // app-group legacy write can run.
@@ -405,6 +510,7 @@ export const provisionApp = async (
     team,
     bundles,
     byIdentifier,
+    lookupV1Capabilities,
     counter,
     plan.create.length + legacyRequests,
     appIdTaskTotal
@@ -415,6 +521,7 @@ export const provisionApp = async (
     bundles,
     byIdentifier,
     !team.isFree,
+    lookupV1Capabilities,
     counter,
     plan.create.length + legacyRequests + memoryRequests,
     appIdTaskTotal

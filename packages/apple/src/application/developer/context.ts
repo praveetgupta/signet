@@ -6,6 +6,7 @@ import { anisetteForSession } from '@apple/application/session-anisette.ts'
 import type { AnisetteService } from '@apple/application/types.ts'
 import type {
   AppId,
+  AppIdV1Capability,
   AppleSession,
   CapabilityV1Update,
   DevicePlatform,
@@ -13,7 +14,9 @@ import type {
 } from '@apple/domain/types.ts'
 import {
   enableBundleIdCapability as enableBundleIdCapabilityRequest,
-  enableIncreasedMemoryLimit as enableIncreasedMemoryLimitRequest
+  enableIncreasedMemoryLimit as enableIncreasedMemoryLimitRequest,
+  listBundleIdCapabilities as listBundleIdCapabilitiesRequest,
+  updateBundleIdCapability as updateBundleIdCapabilityRequest
 } from '@apple/infrastructure/developer/capabilities.ts'
 import { developerRequest } from '@apple/infrastructure/developer/client.ts'
 import type {
@@ -43,13 +46,25 @@ export type DeveloperContext = {
   /** Enables the memory capability on one App ID; the request itself is atomic once started. */
   readonly enableIncreasedMemoryLimit: (
     team: Team,
-    appId: AppId
+    appId: AppId,
+    preservedCapabilities?: readonly AppIdV1Capability[]
   ) => Promise<void>
   /** Creates one developer-services v1 capability on one App ID; the request itself is atomic once started. */
   readonly enableBundleIdCapability: (
     team: Team,
     appId: AppId,
     capabilityId: string,
+    settings?: CapabilityV1Update['settings']
+  ) => Promise<void>
+  /** Lists existing developer-services v1 capability relationships; this read is cancellable. */
+  readonly listBundleIdCapabilities: (
+    team: Team,
+    appId: AppId
+  ) => Promise<readonly AppIdV1Capability[]>
+  /** Updates one existing developer-services v1 capability relationship; the write is atomic once started. */
+  readonly updateBundleIdCapability: (
+    team: Team,
+    capability: AppIdV1Capability,
     settings?: CapabilityV1Update['settings']
   ) => Promise<void>
   /** Same requests without caller cancellation, for finishing a server-side write that has already started. */
@@ -95,8 +110,14 @@ export const createDeveloperContext = (
     request,
     teamRequest: (team, action, fields = [], platform = 'ios') =>
       request(action, platform, [['teamId', team.id], ...fields]),
-    enableIncreasedMemoryLimit: (team, appId) =>
-      enableIncreasedMemoryLimitRequest(deps, options, team, appId),
+    enableIncreasedMemoryLimit: (team, appId, preservedCapabilities) =>
+      enableIncreasedMemoryLimitRequest(
+        deps,
+        options,
+        team,
+        appId,
+        preservedCapabilities
+      ),
     enableBundleIdCapability: (team, appId, capabilityId, settings) =>
       enableBundleIdCapabilityRequest(
         deps,
@@ -104,6 +125,16 @@ export const createDeveloperContext = (
         team,
         appId,
         capabilityId,
+        settings
+      ),
+    listBundleIdCapabilities: (team, appId) =>
+      listBundleIdCapabilitiesRequest(deps, options, team, appId),
+    updateBundleIdCapability: (team, capability, settings) =>
+      updateBundleIdCapabilityRequest(
+        deps,
+        options,
+        team,
+        capability,
         settings
       ),
     uncancelledRequest,

@@ -5,7 +5,9 @@ import type { AnisetteData, AppId, Team } from '@apple/domain/types.ts'
 import {
   developerApiUrl,
   enableBundleIdCapability,
-  enableIncreasedMemoryLimit
+  enableIncreasedMemoryLimit,
+  listBundleIdCapabilities,
+  updateBundleIdCapability
 } from '@apple/infrastructure/developer/capabilities.ts'
 import { ErrorCode, type HttpRequest } from '@signet/kernel'
 
@@ -186,6 +188,140 @@ describe('developer services v1 capabilities', () => {
         }
       }
     })
+  })
+
+  it('lists capability relationships through the tunneled private GET', async () => {
+    const settings = [
+      {
+        key: 'APPLE_ID_AUTH_APP_CONSENT',
+        options: [{ key: 'PRIMARY_APP_CONSENT' }]
+      }
+    ]
+    const { deps, options, sent } = recordingDeps({
+      data: [
+        {
+          type: 'bundleIdCapabilities',
+          id: 'CAP1',
+          attributes: { capabilityType: 'APPLE_ID_AUTH', settings }
+        }
+      ]
+    })
+
+    const controller = new AbortController()
+    await expect(
+      listBundleIdCapabilities(
+        deps,
+        { ...options, signal: controller.signal },
+        team,
+        appId
+      )
+    ).resolves.toEqual([
+      { id: 'CAP1', capabilityType: 'APPLE_ID_AUTH', settings }
+    ])
+    const request = sent[0] as HttpRequest
+    expect(request.method).toBe('POST')
+    expect(request.url).toBe(
+      'https://developerservices2.apple.com/services/v1/bundleIds/ABC123/bundleIdCapabilities'
+    )
+    expect(request.headers?.['X-HTTP-Method-Override']).toBe('GET')
+    expect(request.signal).toBeDefined()
+    expect(JSON.parse(String(request.body))).toEqual({
+      urlEncodedQueryParams: 'teamId=TEAM1'
+    })
+  })
+
+  it('preserves existing capabilities in the memory relationship PATCH', async () => {
+    const { deps, options, sent } = recordingDeps()
+    await enableIncreasedMemoryLimit(deps, options, team, appId, [
+      {
+        id: 'CAP1',
+        capabilityType: 'APPLE_ID_AUTH',
+        settings: [
+          {
+            key: 'APPLE_ID_AUTH_APP_CONSENT',
+            options: [{ key: 'PRIMARY_APP_CONSENT' }]
+          }
+        ]
+      }
+    ])
+
+    const body = JSON.parse(String(sent[0]?.body))
+    expect(body.data.relationships.bundleIdCapabilities.data).toEqual([
+      {
+        type: 'bundleIdCapabilities',
+        attributes: {
+          enabled: true,
+          settings: [
+            {
+              key: 'APPLE_ID_AUTH_APP_CONSENT',
+              options: [{ key: 'PRIMARY_APP_CONSENT' }]
+            }
+          ]
+        },
+        relationships: {
+          capability: {
+            data: { id: 'APPLE_ID_AUTH', type: 'capabilities' }
+          }
+        }
+      },
+      {
+        type: 'bundleIdCapabilities',
+        attributes: { enabled: true, settings: [] },
+        relationships: {
+          capability: {
+            data: { id: 'INCREASED_MEMORY_LIMIT', type: 'capabilities' }
+          }
+        }
+      }
+    ])
+  })
+
+  it('updates one existing capability relationship with team identity', async () => {
+    const capabilityState = {
+      id: 'CAP1',
+      capabilityType: 'APPLE_ID_AUTH',
+      settings: []
+    }
+    const settings = [
+      {
+        key: 'APPLE_ID_AUTH_APP_CONSENT',
+        options: [{ key: 'PRIMARY_APP_CONSENT' }]
+      }
+    ]
+    const { deps, options, sent } = recordingDeps({
+      data: { type: 'bundleIdCapabilities', id: 'CAP1' }
+    })
+    await updateBundleIdCapability(
+      deps,
+      options,
+      team,
+      capabilityState,
+      settings
+    )
+    const request = sent[0] as HttpRequest
+
+    expect(request.method).toBe('PATCH')
+    expect(request.url).toBe(
+      'https://developerservices2.apple.com/services/v1/bundleIdCapabilities/CAP1'
+    )
+    expect(JSON.parse(String(request.body))).toEqual({
+      data: {
+        type: 'bundleIdCapabilities',
+        id: 'CAP1',
+        attributes: {
+          capabilityType: 'APPLE_ID_AUTH',
+          settings,
+          teamId: 'TEAM1'
+        }
+      }
+    })
+  })
+
+  it('refuses malformed capability list resources', async () => {
+    const { deps, options } = recordingDeps({ data: [{ type: 'other' }] })
+    await expect(
+      listBundleIdCapabilities(deps, options, team, appId)
+    ).rejects.toMatchObject({ code: ErrorCode.AppleProtocolError })
   })
 
   it('honors the configured v1 endpoint and user agent', async () => {

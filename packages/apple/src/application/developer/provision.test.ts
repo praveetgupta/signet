@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { DeveloperContext } from '@apple/application/developer/context.ts'
 import { provisionApp } from '@apple/application/developer/provision.ts'
 import type { ProvisionProgress } from '@apple/application/developer/types.ts'
-import type { AppId, Team } from '@apple/domain/types.ts'
+import type { AppId, AppIdV1Capability, Team } from '@apple/domain/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
 import { createDict, type PlistDict, type PlistValue } from '@signet/kernel'
 
@@ -71,20 +71,31 @@ type Fixture = {
   readonly featureUpdates: readonly (readonly (readonly [string, unknown])[])[]
   readonly capabilityCreates: readonly (readonly [string, string])[]
   readonly capabilitySettings: readonly (readonly unknown[] | undefined)[]
+  readonly capabilityUpdates: readonly (readonly [
+    string,
+    readonly unknown[] | undefined
+  ])[]
+  readonly memoryWrites: readonly (readonly AppIdV1Capability[] | undefined)[]
   readonly warnings: readonly unknown[]
 }
 
 /** A developer context that speaks just enough plist for `provisionApp`, recording the write order. */
 const fixture = ({
   existing = [] as readonly AppId[],
+  v1Capabilities = {} as Readonly<Record<string, readonly AppIdV1Capability[]>>,
   failCapability = false,
-  failFeatureUpdate = false
+  failFeatureUpdate = false,
+  failV1CapabilityState = false,
+  capabilityError = new Error('refused'),
+  v1CapabilityStateError = new Error('state unavailable')
 } = {}): Fixture => {
   const actions: string[] = []
   const enabled: string[] = []
   const featureUpdates: (readonly (readonly [string, unknown])[])[] = []
   const capabilityCreates: [string, string][] = []
   const capabilitySettings: (readonly unknown[] | undefined)[] = []
+  const capabilityUpdates: [string, readonly unknown[] | undefined][] = []
+  const memoryWrites: (readonly AppIdV1Capability[] | undefined)[] = []
   const warnings: unknown[] = []
   const createdAppIds: AppId[] = []
   const deps = {
@@ -174,16 +185,27 @@ const fixture = ({
       return createDict()
     },
     skip: () => () => {},
-    enableIncreasedMemoryLimit: async (_team, appId) => {
+    enableIncreasedMemoryLimit: async (_team, appId, preserved) => {
       actions.push(`enable-memory:${appId.identifier}`)
       enabled.push(appId.identifier)
-      if (failCapability) throw new Error('refused')
+      memoryWrites.push(preserved)
+      if (failCapability) throw capabilityError
     },
     enableBundleIdCapability: async (_team, appId, capabilityId, settings) => {
       actions.push(`enable-capability:${capabilityId}:${appId.identifier}`)
       capabilityCreates.push([appId.identifier, capabilityId])
       capabilitySettings.push(settings)
-      if (failCapability) throw new Error('refused')
+      if (failCapability) throw capabilityError
+    },
+    listBundleIdCapabilities: async (_team, appId) => {
+      actions.push(`list-capabilities:${appId.identifier}`)
+      if (failV1CapabilityState) throw v1CapabilityStateError
+      return v1Capabilities[appId.identifier] ?? []
+    },
+    updateBundleIdCapability: async (_team, capability, settings) => {
+      actions.push(`update-capability:${capability.capabilityType}`)
+      capabilityUpdates.push([capability.capabilityType, settings])
+      if (failCapability) throw capabilityError
     },
     uncancelledRequest: async () => createDict(),
     uncancelledTeamRequest: async () => createDict()
@@ -196,6 +218,8 @@ const fixture = ({
     featureUpdates,
     capabilityCreates,
     capabilitySettings,
+    capabilityUpdates,
+    memoryWrites,
     warnings
   }
 }
@@ -250,12 +274,104 @@ describe('provisionApp increased memory capability', () => {
     ])
   })
 
+  it('skips the PATCH when the v1 relationship already has the memory capability', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict()
+        }
+      ],
+      v1Capabilities: {
+        [mainIdentifier]: [
+          {
+            id: 'cap-memory',
+            capabilityType: 'INCREASED_MEMORY_LIMIT',
+            settings: []
+          }
+        ]
+      }
+    })
+    await provision(h)
+
+    expect(h.enabled).toEqual([])
+    expect(h.actions).toEqual([
+      'listDevices',
+      'addDevice',
+      'listAppIds',
+      `list-capabilities:${mainIdentifier}`,
+      'downloadTeamProvisioningProfile'
+    ])
+  })
+
+  it('echoes existing v1 capabilities in the memory relationship PATCH', async () => {
+    const preserved = [
+      {
+        id: 'cap-signin',
+        capabilityType: 'APPLE_ID_AUTH',
+        settings: [
+          {
+            key: 'APPLE_ID_AUTH_APP_CONSENT',
+            options: [{ key: 'PRIMARY_APP_CONSENT' }]
+          }
+        ]
+      }
+    ]
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict()
+        }
+      ],
+      v1Capabilities: { [mainIdentifier]: preserved }
+    })
+    await provision(h)
+
+    expect(h.enabled).toEqual([mainIdentifier])
+    expect(h.memoryWrites).toEqual([preserved])
+    expect(h.actions).toContain(`list-capabilities:${mainIdentifier}`)
+  })
+
   it('continues to profiles when Apple refuses the capability', async () => {
     const h = fixture({ failCapability: true })
     const result = await provision(h)
 
     expect(result.profiles.has(mainIdentifier)).toBe(true)
     expect(h.warnings).toHaveLength(1)
+  })
+
+  it('stops provisioning when cancellation interrupts the capability-state read', async () => {
+    const cancellation = Object.assign(new Error('cancelled'), {
+      name: 'AbortError'
+    })
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict()
+        }
+      ],
+      failV1CapabilityState: true,
+      v1CapabilityStateError: cancellation
+    })
+
+    await expect(provision(h)).rejects.toBe(cancellation)
+  })
+
+  it('stops provisioning when cancellation happens before the memory write', async () => {
+    const cancellation = Object.assign(new Error('cancelled'), {
+      name: 'AbortError'
+    })
+    const h = fixture({ failCapability: true, capabilityError: cancellation })
+
+    await expect(provision(h)).rejects.toBe(cancellation)
   })
 
   it('does not request the capability for an app that did not declare it', async () => {
@@ -395,6 +511,28 @@ describe('provisionApp increased memory capability', () => {
     ])
   })
 
+  it('stops provisioning when cancellation happens before a capability write', async () => {
+    const cancellation = Object.assign(new Error('cancelled'), {
+      name: 'AbortError'
+    })
+    const h = fixture({ failCapability: true, capabilityError: cancellation })
+
+    await expect(
+      provisionApp(h.ctx, {
+        team: { ...team, isFree: false, type: 'Individual' },
+        device,
+        bundles: [
+          {
+            identifier: mainIdentifier,
+            name: 'Example',
+            increasedMemoryLimit: false,
+            capabilities: [{ kind: 'push-notifications' }]
+          }
+        ]
+      })
+    ).rejects.toBe(cancellation)
+  })
+
   it('keeps provisioning when paid-team capability writes are refused', async () => {
     const h = fixture({ failCapability: true })
     await provisionApp(h.ctx, {
@@ -448,6 +586,120 @@ describe('provisionApp increased memory capability', () => {
     })
 
     expect(h.capabilityCreates).toEqual([[mainIdentifier, 'SIRIKIT']])
+  })
+
+  it('skips a v1 capability whose existing settings already match', async () => {
+    const settings = [
+      {
+        key: 'APPLE_ID_AUTH_APP_CONSENT',
+        options: [{ key: 'PRIMARY_APP_CONSENT' }]
+      }
+    ]
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict()
+        }
+      ],
+      v1Capabilities: {
+        [mainIdentifier]: [
+          { id: 'cap-signin', capabilityType: 'APPLE_ID_AUTH', settings }
+        ]
+      }
+    })
+    await provisionApp(h.ctx, {
+      team: { ...team, isFree: false, type: 'Individual' },
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          increasedMemoryLimit: false,
+          capabilities: [{ kind: 'sign-in-with-apple' }]
+        }
+      ]
+    })
+
+    expect(h.capabilityCreates).toEqual([])
+    expect(h.capabilityUpdates).toEqual([])
+  })
+
+  it('updates a v1 capability whose existing settings do not match', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict(),
+          enabledFeatures: ['APPLE_ID_AUTH']
+        }
+      ],
+      v1Capabilities: {
+        [mainIdentifier]: [
+          { id: 'cap-signin', capabilityType: 'APPLE_ID_AUTH', settings: [] }
+        ]
+      }
+    })
+    await provisionApp(h.ctx, {
+      team: { ...team, isFree: false, type: 'Individual' },
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          increasedMemoryLimit: false,
+          capabilities: [{ kind: 'sign-in-with-apple' }]
+        }
+      ]
+    })
+
+    expect(h.capabilityCreates).toEqual([])
+    expect(h.capabilityUpdates).toEqual([
+      [
+        'APPLE_ID_AUTH',
+        [
+          {
+            key: 'APPLE_ID_AUTH_APP_CONSENT',
+            options: [{ key: 'PRIMARY_APP_CONSENT' }]
+          }
+        ]
+      ]
+    ])
+  })
+
+  it('falls back to a create when v1 capability state cannot be read', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict()
+        }
+      ],
+      failV1CapabilityState: true
+    })
+    await provisionApp(h.ctx, {
+      team: { ...team, isFree: false, type: 'Individual' },
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          increasedMemoryLimit: false,
+          capabilities: [{ kind: 'push-notifications' }]
+        }
+      ]
+    })
+
+    expect(h.capabilityCreates).toEqual([
+      [mainIdentifier, 'PUSH_NOTIFICATIONS']
+    ])
+    expect(h.warnings).toHaveLength(1)
   })
 
   it('skips legacy capability updates already present on a reused App ID', async () => {
