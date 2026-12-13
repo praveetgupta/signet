@@ -15,7 +15,8 @@ import {
   altAppGroupsOf,
   rewriteInfoPlist,
   rewriteNestedId,
-  withAltAppGroups
+  withAltAppGroups,
+  withAltDeviceId
 } from '@signer/domain/bundle/info-plist.ts'
 import { INFO_PLIST } from '@signer/domain/bundle/layout.ts'
 import {
@@ -124,12 +125,12 @@ const validateProfile = (
 /** The bundle's Info.plist with its identity rewritten; nested bundles also list the app's groups. */
 const reconciledInfoPlist = (
   bundle: CodeBundle,
-  target: ReconcileTarget
+  target: ReconcileTarget,
+  deviceUdid: string | undefined
 ): PlistDict => {
-  const info = rewriteInfoPlist(
-    bundle.infoPlist,
-    target.bundleId,
-    target.rewrite
+  const info = withAltDeviceId(
+    rewriteInfoPlist(bundle.infoPlist, target.bundleId, target.rewrite),
+    deviceUdid
   )
 
   return bundle.path === '' ? info : withAltAppGroups(info, target.altAppGroups)
@@ -160,7 +161,9 @@ const reconcileBundle = async (
   writeFile(
     tree,
     joinPath(bundle.path, INFO_PLIST),
-    serializeXmlPlist(reconciledInfoPlist(bundle, target))
+    serializeXmlPlist(
+      reconciledInfoPlist(bundle, target, context.options.deviceUdid)
+    )
   )
   return {
     entitlements: {

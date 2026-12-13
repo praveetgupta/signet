@@ -747,6 +747,9 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
 - **Signet**: `inspectIpa` applies the prefix rule to every `.appex` (`PlugIns/`, `Extensions/`,
   `Watch/*.app/PlugIns/`) and watch app before any Apple call; `planSideloadIdentity` derives
   `<orig>.<TEAMID>`, the nested IDs and `group.<newMainBundleID>` from the inspection.
+- **AltKit device ID**: when a bundle's Info.plist already has `ALTDeviceID`, Signet replaces it with
+  the target device's UDID, matching AltServer's install-time rewrite. Apps without the key do not gain
+  it. Signet does not invent `ALTServerID`, because it is not an AltServer instance.
 
 ### 8.2 Entitlements
 

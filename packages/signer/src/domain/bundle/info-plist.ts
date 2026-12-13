@@ -1,5 +1,6 @@
 import {
   ALT_APP_GROUPS,
+  ALT_DEVICE_ID,
   BG_TASK_SCHEDULER_PERMITTED_IDENTIFIERS,
   CF_BUNDLE_IDENTIFIER,
   NS_EXTENSION,
@@ -114,6 +115,15 @@ export const rewriteInfoPlist = (
 /** The app groups an Info.plist lists in `ALTAppGroups`. */
 export const altAppGroupsOf = (info: PlistDict): string[] =>
   stringsOf(info[ALT_APP_GROUPS])
+
+/** Replaces an existing AltKit target-device value; apps without the convention's key do not gain one. */
+export const withAltDeviceId = (
+  info: PlistDict,
+  deviceUdid: string | undefined
+): PlistDict =>
+  deviceUdid && ALT_DEVICE_ID in info
+    ? assignKey(info, ALT_DEVICE_ID, deviceUdid)
+    : info
 
 /** Lists the app's `ALTAppGroups` in an extension's Info.plist too (none listed: unchanged). */
 export const withAltAppGroups = (

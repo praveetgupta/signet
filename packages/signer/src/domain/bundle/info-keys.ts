@@ -19,3 +19,5 @@ export const BG_TASK_SCHEDULER_PERMITTED_IDENTIFIERS =
   'BGTaskSchedulerPermittedIdentifiers'
 /** App groups assigned to a sideloaded app, listed in the app and every extension for runtime lookup. */
 export const ALT_APP_GROUPS = 'ALTAppGroups'
+/** AltKit's target-device UDID key; installers replace an existing value with the device being installed to. */
+export const ALT_DEVICE_ID = 'ALTDeviceID'

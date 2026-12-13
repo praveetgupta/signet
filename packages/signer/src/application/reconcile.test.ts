@@ -36,6 +36,7 @@ import {
   fixedClock,
   type PlistDict,
   parsePlist,
+  serializeXmlPlist,
   silentLogger,
   toHex,
   utf8Encode
@@ -106,6 +107,12 @@ const infoOf = (tree: BundleTree, path: string): PlistDict => {
   return parsePlist(requireResidentFileData(entry.data)) as PlistDict
 }
 
+const writeInfo = (tree: BundleTree, path: string, info: PlistDict): void => {
+  const entry = tree.get(path)
+  if (entry?.kind !== 'file') throw new Error(`missing ${path}`)
+  tree.set(path, { ...entry, data: serializeXmlPlist(info) })
+}
+
 describe('provisioning profiles', () => {
   it("parses Apple's CMS envelope", async () => {
     const profile = parseProvisioningProfile(await profileFor(NEW_MAIN))
@@ -171,6 +178,7 @@ describe('reconcileForSideload', () => {
     const app = infoOf(tree, 'Info.plist')
     expect(app.CFBundleIdentifier).toBe(NEW_MAIN)
     expect(app.ALTAppGroups).toEqual([`group.com.ipaforge.fixture.app.${TEAM}`])
+    expect(app.ALTDeviceID).toBeUndefined()
     expect(app.BGTaskSchedulerPermittedIdentifiers).toEqual([
       `${NEW_MAIN}.refresh`
     ])
@@ -194,6 +202,23 @@ describe('reconcileForSideload', () => {
         'application-identifier'
       ]
     ).toBe(`${TEAM}.${NEW_MAIN}.ext`)
+  })
+
+  it('replaces existing AltKit device IDs with the target device UDID', async () => {
+    const tree = loadTree()
+    for (const path of ['Info.plist', 'PlugIns/Ext.appex/Info.plist']) {
+      writeInfo(tree, path, {
+        ...infoOf(tree, path),
+        ALTDeviceID: '00000000-SHIPPED-PLACEHOLDER'
+      })
+    }
+
+    await reconcileForSideload(tree, await baseOptions(), silentLogger)
+
+    expect(infoOf(tree, 'Info.plist').ALTDeviceID).toBe(DEVICE)
+    expect(infoOf(tree, 'PlugIns/Ext.appex/Info.plist').ALTDeviceID).toBe(
+      DEVICE
+    )
   })
 
   it('makes wildcard application-identifiers concrete', async () => {
