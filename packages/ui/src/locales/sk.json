@@ -1168,7 +1168,8 @@
         "sidestore": "Obnovuje a inštaluje aplikácie cez Wi-Fi",
         "livecontainer": "Spúšťa aplikácie v sebe s JIT",
         "stikdebug": "Zapína JIT pre iné aplikácie",
-        "stikstore": "Inštaluje aplikácie z vlastných zdrojov"
+        "stikstore": "Inštaluje aplikácie z vlastných zdrojov",
+        "playport": "Umožňuje JIT pre hry so vstavaným pomocníkom"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Súbory párovania",
       "title": "Súbory párovania",
-      "hint": "Súbor párovania umožňuje aplikácii sama sa dostať k tvojmu zariadeniu, aby obnovovala a inštalovala aplikácie. Kto ho má, môže zariadenie používať, preto ho dávaj vlastným aplikáciám len vtedy, keď si ho vyžiadajú ich pokyny.",
+      "hint": "Párovací súbor umožňuje aplikácii dostať sa do vášho zariadenia samostatne, napríklad na obnovenie, inštaláciu alebo ladenie aplikácií. Ktokoľvek ho drží, môže zariadenie používať, takže ho poskytnite svojim vlastným aplikáciám, iba ak si to vyžadujú pokyny.",
       "reading": "Čítam súbory párovania…",
       "empty": "V tomto zariadení nie sú žiadne aplikácie s párovaním ani aplikácie nainštalované Signet.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Odstrániť súbor párovania aplikácie {name}?",
       "removeBody": "Nebude sa môcť sama dostať k tvojmu zariadeniu (obnovovanie, inštalácia), kým sa súbor párovania znova neuloží.",
       "newRemoteTitle": "Vytvoriť nové vzdialené párovanie?",
-      "newRemoteBody": "Signet vytvorí nové vzdialené párovanie s tvojím zariadením a uloží ho do SideStore. Zariadenie sa ťa môže opýtať, či dôveruješ tomuto počítaču. Staré vzdialené párovanie prestane fungovať.",
+      "newRemoteBody": "S vaším zariadením sa vytvorí nové vzdialené párovanie a umiestni sa do každej aplikácie, ktorá ho načíta. Zariadenie vás môže požiadať, aby ste tomuto počítaču dôverovali. Staré diaľkové párovanie prestane fungovať.",
       "newRemoteConfirm": "Vytvoriť nové",
       "newRemoteWaiting": "Ak sa zariadenie opýta, ťukni na Dôverovať a zadaj jeho prístupový kód.",
       "tag": "Bez súboru párovania",

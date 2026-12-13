@@ -33,7 +33,11 @@ export const PairingRow = ({
   const { t } = useTranslation()
   const format = useFormat()
   const detail = pairingDetail(t, format, app)
-  const hasFile = app.classic !== 'missing'
+  const hasFile =
+    (app.classic !== undefined && app.classic !== 'missing') ||
+    app.remote === 'accepted' ||
+    app.remote === 'rejected' ||
+    app.remote === 'other-computer'
   const placeKeys = pairingPlaceKeys[placeKind(app)]
   const onPlacePress = () => onPlace(app)
   const onRemovePress = () => onRemove(app)

@@ -1168,7 +1168,8 @@
         "sidestore": "Erneuert und installiert Apps per WLAN",
         "livecontainer": "Führt die Apps darin mit JIT aus",
         "stikdebug": "Aktiviert JIT für andere Apps",
-        "stikstore": "Installiert Apps aus eigenen Quellen"
+        "stikstore": "Installiert Apps aus eigenen Quellen",
+        "playport": "Aktiviert JIT für Spiele mit seinem integrierten Helfer"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Kopplungsdateien",
       "title": "Kopplungsdateien",
-      "hint": "Mit einer Kopplungsdatei erreicht eine App dein Gerät selbst, um Apps zu aktualisieren und zu installieren. Wer sie hat, kann das Gerät nutzen: Gib sie deinen eigenen Apps nur, wenn deren Anleitung danach fragt.",
+      "hint": "Mithilfe einer Kopplungsdatei kann eine App dein Gerät selbstständig erreichen, beispielsweise um Apps zu aktualisieren, zu installieren oder zu debuggen. Wer sie besitzt, kann das Gerät verwenden. Füge sie daher nur dann in deine eigenen Apps ein, wenn deren Anleitung dies verlangt.",
       "reading": "Kopplungsdateien werden gelesen…",
       "empty": "Auf diesem Gerät gibt es keine Kopplungs-Apps und keine von Signet installierten Apps.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Kopplungsdatei von {name} entfernen?",
       "removeBody": "Die App erreicht dein Gerät dann nicht mehr selbst (Aktualisieren, Installieren), bis wieder eine Kopplungsdatei abgelegt wird.",
       "newRemoteTitle": "Neue Remote-Kopplung erstellen?",
-      "newRemoteBody": "Signet erstellt eine neue Remote-Kopplung mit deinem Gerät und legt sie in SideStore ab. Das Gerät fragt eventuell, ob du diesem Computer vertraust. Die alte Remote-Kopplung funktioniert danach nicht mehr.",
+      "newRemoteBody": "Mit deinem Gerät wird eine neue Remote-Kopplung erstellt und in jede App abgelegt, die eine solche liest. Das Gerät fordert dich möglicherweise auf, diesem Computer zu vertrauen. Die alte Remote-Kopplung funktioniert dann nicht mehr.",
       "newRemoteConfirm": "Neue erstellen",
       "newRemoteWaiting": "Wenn dein Gerät fragt, tippe auf Vertrauen und gib den Code ein.",
       "tag": "Keine Kopplungsdatei",

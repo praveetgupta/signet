@@ -803,18 +803,44 @@ describe('automatic pairing placement', () => {
     const rig = await createRig()
     const sidestore = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
     const stik = addApp(rig.device, 'com.stik.stikdebug')
+    const playport = addApp(rig.device, 'dev.playport.app.ABCDE12345')
     addApp(rig.device, 'com.example.unrelated')
     addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345.Widget') // an extension is not an app match
     const impostor = addApp(rig.device, 'com.SideStore.SideStore.EVILTEAM00') // another team's copy
     const handle = await rig.manager.open(rig.device.udid)
     const targets = await handle.pairingTargets(['ABCDE12345'])
     expect(new Set(targets.map((t) => t.appName))).toEqual(
-      new Set(['SideStore', 'StikDebug'])
+      new Set(['SideStore', 'StikDebug', 'Playport'])
     )
+    expect(targets).toContainEqual({
+      bundleId: 'dev.playport.app.ABCDE12345',
+      path: 'Documents/StikJIT/pairingFile.plist',
+      format: 'remote',
+      mode: 'container',
+      appName: 'Playport'
+    })
     const { classic: placed, remote } = await handle.placePairingFile(targets)
     expect(impostor.container.files.size).toBe(0)
-    // The fake device offers no remote pairing service: the classic files are placed all the same.
-    expect(remote).toEqual([])
+    expect(
+      new Set(remote.map((target) => `${target.bundleId}:${target.path}`))
+    ).toEqual(
+      new Set([
+        'com.SideStore.SideStore.ABCDE12345:Documents/PairingFile_RemoteRP.plist',
+        'dev.playport.app.ABCDE12345:Documents/StikJIT/pairingFile.plist'
+      ])
+    )
+    const playportPairing = parsePlist(
+      playport.container.files.get(
+        'Documents/StikJIT/pairingFile.plist'
+      ) as Uint8Array
+    ) as Record<string, unknown>
+    expect(Object.keys(playportPairing).sort()).toEqual([
+      'alt_irk',
+      'identifier',
+      'private_key',
+      'public_key'
+    ])
+    expect(playportPairing.HostID).toBeUndefined()
     expect(placed.map((t) => `${t.bundleId}:${t.path}`).sort()).toEqual([
       'com.SideStore.SideStore.ABCDE12345:Documents/ALTPairingFile.mobiledevicepairing',
       'com.SideStore.SideStore.ABCDE12345:Documents/PairingFile_Lockdown.plist',
@@ -825,8 +851,9 @@ describe('automatic pairing placement', () => {
         'com.apple.mobile.wireless_lockdown/EnableWifiDebugging'
       )
     ).toBe(true)
-    expect(sidestore.container.files.size).toBe(2)
+    expect(sidestore.container.files.size).toBe(3)
     expect(stik.container.files.size).toBe(1)
+    expect(playport.container.files.size).toBe(1)
     const status = await handle.appFileStatus(placed)
     expect(status.every((s) => s.exists && (s.size ?? 0) > 0)).toBe(true)
     await handle.close()
@@ -1020,6 +1047,47 @@ describe('automatic pairing placement', () => {
     expect(await codeOf(handle.placePairingFile(targets))).toBe(
       ErrorCode.PasscodeRequired
     )
+    await handle.close()
+  })
+
+  it('does not enable Wi-Fi debugging or need a passcode for a remote-only pairing target', async () => {
+    const rig = await createRig({ hasPasscode: false })
+    const playport = addApp(rig.device, 'dev.playport.app.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+    const targets = await handle.pairingTargets(['ABCDE12345'])
+    expect(targets).toHaveLength(1)
+
+    const placed = await handle.placePairingFile(targets, {
+      remotePairing: false
+    })
+
+    expect(placed.classic).toEqual([])
+    expect(placed.remote).toEqual([
+      {
+        bundleId: playport.bundleId,
+        path: 'Documents/StikJIT/pairingFile.plist',
+        mode: 'container'
+      }
+    ])
+    expect(
+      rig.device.values.get(
+        'com.apple.mobile.wireless_lockdown/EnableWifiDebugging'
+      )
+    ).toBeUndefined()
+    expect(rig.device.requests).toContain('house_arrest:VendContainer')
+    expect(rig.device.requests).not.toContain('house_arrest:VendDocuments')
+    const written = parsePlist(
+      playport.container.files.get(
+        'Documents/StikJIT/pairingFile.plist'
+      ) as Uint8Array
+    ) as Record<string, unknown>
+    expect(Object.keys(written).sort()).toEqual([
+      'alt_irk',
+      'identifier',
+      'private_key',
+      'public_key'
+    ])
+    expect(written.HostID).toBeUndefined()
     await handle.close()
   })
 })

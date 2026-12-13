@@ -1,5 +1,6 @@
 // Pairing files for the fake Engine: SideStore with this computer's files, StikDebug with another computer's,
-// LiveContainer with none (its row says so), and two apps of the user's own, one with a pairing file placed.
+// LiveContainer with none (its row says so), Playport remote-only with none, and two apps of the user's own, one
+// with a pairing file placed.
 import { ErrorCode, SignetError } from '@signet/kernel'
 import type { Engine } from '@signet/rpc'
 import { isPairingPath } from '@ui/features/apps/utils/is-pairing-path.ts'
@@ -38,6 +39,12 @@ const seed = (): AppPairing[] => [
     classic: 'other-computer'
   },
   {
+    bundleId: `dev.playport.app.${TEAM}`,
+    name: 'Playport',
+    kind: 'known',
+    remote: 'missing'
+  },
+  {
     bundleId: `app.signet.demo.cometplayer.${TEAM}`,
     name: 'CometPlayer',
     kind: 'own',
@@ -73,8 +80,12 @@ export const createFakePairing = (
       await wait()
       update(bundleId, (app) => ({
         ...app,
-        classic: 'this-computer',
-        placedAt: new Date(),
+        ...(app.classic === undefined
+          ? {}
+          : {
+              classic: 'this-computer' as const,
+              placedAt: new Date()
+            }),
         ...(app.remote === undefined ? {} : { remote: 'accepted' as const }),
         ...(app.kind === 'own'
           ? { path: path ?? app.path ?? 'Documents/pairingFile.plist' }
@@ -85,7 +96,7 @@ export const createFakePairing = (
       await wait()
       update(bundleId, ({ placedAt: _, path: __, ...app }) => ({
         ...app,
-        classic: 'missing',
+        ...(app.classic === undefined ? {} : { classic: 'missing' as const }),
         ...(app.remote === undefined ? {} : { remote: 'missing' as const })
       }))
     },

@@ -19,6 +19,11 @@ export type AppFileTarget = {
   readonly mode?: ContainerMode
 }
 
+export type PairingFileTarget = AppFileTarget & {
+  /** The pairing format this exact path expects; absent means the classic lockdown pairing. */
+  readonly format?: 'classic' | 'remote'
+}
+
 export type AppFileStatus = {
   readonly target: AppFileTarget
   readonly exists: boolean
@@ -94,7 +99,7 @@ export type StoredPairRecord = {
 }
 
 /** A pairing-file location, with the app it belongs to (for the confirmation shown to the user). */
-export type PairingTarget = AppFileTarget & {
+export type PairingTarget = PairingFileTarget & {
   readonly appName: string
 }
 
@@ -105,8 +110,8 @@ export type PlacePairingOptions = {
    */
   readonly enableWifiDebugging?: boolean
   /**
-   * Also give SideStore its remote pairing on iOS 17.4 and later (default true): made or reused, then written to
-   * the app's remote pairing file next to the classic one.
+   * Also write remote-pairing targets on iOS 17.4 and later (default true): made or reused, then written either
+   * beside a classic target or directly when the target itself is marked `format: "remote"`.
    */
   readonly remotePairing?: boolean
   /** Making the remote pairing shows the Trust prompt and waits for the user. */

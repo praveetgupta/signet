@@ -90,15 +90,15 @@ Not yet: devices that give only an IPv6 link-local address (Signet searches and 
 | Install (with progress: bytes sent while uploading, then installd's percent and phase), upgrade, uninstall, list apps | AFC upload to `PublicStaging` + `installation_proxy` |
 | List, install and remove provisioning profiles; remove expired ones and ones for apps that are gone | `misagent` |
 | Read and write files in an app's container or Documents folder | `house_arrest` + AFC |
-| Place the pairing file into SideStore, LiveContainer + SideStore, StikDebug, StikStore | `house_arrest` + AFC, after enabling Wi-Fi debugging |
+| Place the pairing file into SideStore, LiveContainer + SideStore, StikDebug, StikStore, or Playport | `house_arrest` + AFC; Wi-Fi debugging first for a classic pairing |
 
 ### Pairing files
 
 On-device tools such as SideStore and StikDebug use a copy of this computer's pairing to talk to the device over Wi-Fi/VPN. Signet:
-1. turns on Wi-Fi debugging (this needs a **passcode** on the device);
-2. finds the pairing apps installed by **your own** Apple IDs. App names and file locations are data in `packages/device/src/domain/pairing-apps.ts`;
+1. turns on Wi-Fi debugging when an app receives the classic pairing (this needs a **passcode** on the device; a remote-only pairing does not use it);
+2. finds the pairing apps installed by **your own** Apple IDs. App names, file locations and whether each file is classic or remote are data in `packages/device/src/domain/pairing-apps.ts`;
 3. shows the targets for confirmation. The file grants access to the device, so it is never written anywhere implicitly;
-4. writes every file name each app reads, then checks the size that landed.
+4. writes every file name each app reads, in the format that path expects, then checks the size that landed.
 
 Each quick read, service answer and write in this sequence is bounded (15 seconds by default); so is reading, checking, writing or removing one of these small pairing/control files elsewhere in Signet. A device that stays silent fails with `device.timeout` instead of leaving the install or pairing state spinning; the session's lockdown and service connections are dropped because a late answer could otherwise be mistaken for the next request, and an idempotent retry opens a fresh session. Making remote pairing may intentionally wait for the device's Trust prompt, but cancelling stops even that wait.
 
@@ -109,15 +109,15 @@ The pairing file is the whole pair record plus the device UDID, including the ro
 iOS 17.4 added a second kind of pairing, remote pairing, which newer SideStore builds can use instead of the classic one. On iOS 17.4 and later, placing the pairing file also gives SideStore its remote pairing:
 - **Made over USB once per device**, through the lockdown service `com.apple.dt.remotepairingdeviced.lockdown` that the classic pairing opens (messages are JSON framed with `RPPairing` and a 2-byte big-endian length). Pair-setup is SRP-6a (3072-bit group, SHA-512) with the fixed USB PIN, then this computer's and the device's Ed25519 identities are exchanged under ChaCha20-Poly1305. The device's signature is checked. The device may show the Trust prompt.
 - **Kept per device**, encrypted with the other secrets (`remote-pairing/<udid>`): this computer's Ed25519 key pair and identifier, the device's identifier and public key, and its identity resolving key. Before it's reused, a pair-verify (X25519, both sides signing) checks the device still accepts it. A device that refuses it (its Trust was reset) gets a new one.
-- **Its own file:** `PairingFile_RemoteRP.plist` in SideStore's `Documents` (also for the SideStore inside LiveContainer), holding only `public_key`, `private_key`, `identifier` and `alt_irk`. SideStore treats a file with both the classic and the remote keys as ambiguous, so the classic pairing stays in its own files.
+- **Its own file:** `PairingFile_RemoteRP.plist` in SideStore's `Documents` (also for the SideStore inside LiveContainer), holding only `public_key`, `private_key`, `identifier` and `alt_irk`. SideStore treats a file with both the classic and the remote keys as ambiguous, so the classic pairing stays in its own files. Playport is remote-only: its built-in JIT helper reads the same remote-pairing format at `Documents/StikJIT/pairingFile.plist`, and Signet never writes a classic lockdown pairing there. Playport does not share its Documents folder, so Signet opens its development-signed app container (`VendContainer`) for exactly that file.
 - **Optional by design:** if making it fails, the classic pairing is still placed (SideStore works with it alone), and a warning is logged. SideStore builds from September 20, 2026 onwards read the remote file; older ones ignore it. Those newer builds also ask, once, which protocol to prefer (Settings → Advanced → Pairing File Management), because a file placed from outside doesn't set that choice inside SideStore.
 
 ### Pairing files per app
 
-**Apps › Pairing files** shows every pairing app and every other app Signet installed on the device, with whose pairing files each holds (`engine.pairingFiles`): this computer's (the file's `HostID` is this computer's), another computer's, or none, and, on iOS 17.4 and later, whether SideStore's remote file is this computer's and still accepted.
-- **Place** writes this computer's files into one app (`engine.placeAppPairing`): a known app at the paths it reads (SideStore's remote file too), an app of your own at the path you give. That path must be under the app's `Documents/` or `Library/`, end in `.plist` or `.mobiledevicepairing`, and contain no `..`; it is remembered per device and app (`pairing-paths/<udid>`), and the old file is removed when the path changes. Apps other tools installed are never offered.
+**Apps › Pairing files** shows every pairing app and every other app Signet installed on the device, with whose pairing files each holds (`engine.pairingFiles`): this computer's (the file's `HostID` is this computer's), another computer's, or none, and, on iOS 17.4 and later, whether a remote-capable app's remote file is this computer's and still accepted. Apps such as Playport that use only remote pairing have no classic state.
+- **Place** writes this computer's files into one app (`engine.placeAppPairing`): a known app at the paths and in the format it reads (SideStore's remote file too, Playport's remote-only file), an app of your own at the path you give. That path must be under the app's `Documents/` or `Library/`, end in `.plist` or `.mobiledevicepairing`, and contain no `..`; it is remembered per device and app (`pairing-paths/<udid>`), and the old file is removed when the path changes. Apps other tools installed are never offered.
 - **Remove** deletes an app's files (`engine.removeAppPairing`; `handle.removeAppFile`): the app can't reach the device by itself until a file is placed again.
-- **New remote pairing** makes a new one even when the saved one is still accepted (`newRemotePairing: true` on `placePairingFile`), and places it, with the classic file, in every app that reads one. The old one stops working.
+- **New remote pairing** makes a new one even when the saved one is still accepted (`newRemotePairing: true` on `placePairingFile`), and places it in every app that reads one, beside the classic file where the app uses both. The old one stops working.
 - **Save pairing file…** on the Devices page saves this computer's file (`handle.pairingFileData`, `engine.devicePairingFile`) as `<UDID>.mobiledevicepairing`, for another tool that asks for one.
 
 ## Errors you may see

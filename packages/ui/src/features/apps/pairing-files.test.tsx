@@ -71,6 +71,41 @@ describe('pairing files', () => {
     )
   })
 
+  it('shows a remote-only pairing app without inventing a classic file, and places the remote one', async () => {
+    const user = await openApps()
+
+    await user.click(
+      screen.getByRole('button', { name: t('apps.pairing.open') })
+    )
+    const missing = await pairingRow('Playport')
+    expect(missing.textContent).not.toContain(t('apps.pairing.classic.missing'))
+    expect(missing.textContent).toContain(t('apps.pairing.remote.missing'))
+    expect(
+      within(missing).getByRole('button', {
+        name: t('apps.pairing.placeOne', { name: 'Playport' })
+      })
+    ).toBeTruthy()
+
+    await user.click(
+      within(missing).getByRole('button', {
+        name: t('apps.pairing.placeOne', { name: 'Playport' })
+      })
+    )
+
+    await waitFor(async () => {
+      const row = await pairingRow('Playport')
+      expect(row.textContent).toContain(t('apps.pairing.remote.accepted'))
+      expect(row.textContent).not.toContain(
+        t('apps.pairing.classic.thisComputer')
+      )
+      expect(
+        within(row).getByRole('button', {
+          name: t('apps.pairing.placeAgainOne', { name: 'Playport' })
+        })
+      ).toBeTruthy()
+    })
+  })
+
   it('asks where in your own app the file goes, and refuses a path outside Documents and Library', async () => {
     const user = await openApps()
 

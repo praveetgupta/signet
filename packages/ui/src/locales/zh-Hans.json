@@ -1168,7 +1168,8 @@
         "sidestore": "通过 Wi-Fi 更新并安装 App",
         "livecontainer": "以 JIT 运行其中的 App",
         "stikdebug": "为其他 App 激活 JIT",
-        "stikstore": "从自己的来源安装 App"
+        "stikstore": "从自己的来源安装 App",
+        "playport": "通过其内置帮助程序为游戏启用 JIT"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "配对文件",
       "title": "配对文件",
-      "hint": "配对文件可让 App 自行连上您的设备，以更新与安装 App。持有它的人都能使用该设备，因此只有在 App 的说明要求时，才提供给您自己的 App。",
+      "hint": "配对文件可让应用程序自行访问您的设备，例如刷新、安装或调试应用程序。任何持有它的人都可以使用该设备，因此仅当您自己的应用程序的指令要求时才将其提供给您自己的应用程序。",
       "reading": "正在读取配对文件…",
       "empty": "此设备上没有需要配对的 App，也没有由 Signet 安装的 App。",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "要移除 {name} 的配对文件吗？",
       "removeBody": "在再次放置配对文件之前，它无法自行连上您的设备（更新、安装）。",
       "newRemoteTitle": "要创建新的远程配对吗？",
-      "newRemoteBody": "Signet 会与您的设备创建新的远程配对，并放入 SideStore。设备可能会询问您是否信任此电脑。旧的远程配对将失效。",
+      "newRemoteBody": "与您的设备进行新的远程配对，并将其放置在每个读取该设备的应用程序中。该设备可能会要求您信任这台计算机。旧的远程配对停止工作。",
       "newRemoteConfirm": "创建新的",
       "newRemoteWaiting": "若您的设备询问，请点一下「信任」并输入其密码。",
       "tag": "没有配对文件",

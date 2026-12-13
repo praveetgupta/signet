@@ -1168,7 +1168,8 @@
         "sidestore": "Obnovuje a instaluje aplikace přes Wi-Fi",
         "livecontainer": "Spouští aplikace uvnitř sebe s JIT",
         "stikdebug": "Zapíná JIT pro jiné aplikace",
-        "stikstore": "Instaluje aplikace z vlastních zdrojů"
+        "stikstore": "Instaluje aplikace z vlastních zdrojů",
+        "playport": "Umožňuje JIT pro hry s vestavěným pomocníkem"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Párovací soubory",
       "title": "Párovací soubory",
-      "hint": "Párovací soubor umožňuje aplikaci sama se připojit k tvému zařízení, aby obnovovala a instalovala aplikace. Kdo ho má, může zařízení používat, proto ho dávej vlastním aplikacím, jen když to jejich návod žádá.",
+      "hint": "Párovací soubor umožňuje aplikaci, aby se sama dostala k vašemu zařízení, například za účelem aktualizace, instalace nebo ladění aplikací. Ten, kdo jej drží, může zařízení používat, takže jej dejte svým vlastním aplikacím, pouze když o to budou vyžadovat pokyny.",
       "reading": "Čtu párovací soubory…",
       "empty": "Na tomto zařízení nejsou žádné párovací aplikace ani aplikace nainstalované Signet.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Odebrat párovací soubor aplikace {name}?",
       "removeBody": "Aplikace se pak už nemůže sama připojit k tvému zařízení (obnovování, instalace), dokud se párovací soubor znovu neumístí.",
       "newRemoteTitle": "Vytvořit nové vzdálené párování?",
-      "newRemoteBody": "Signet vytvoří s tvým zařízením nové vzdálené párování a umístí ho do SideStore. Zařízení se může zeptat, zda tomuto počítači důvěřovat. Staré vzdálené párování přestane fungovat.",
+      "newRemoteBody": "S vaším zařízením se vytvoří nové vzdálené párování a umístí se do každé aplikace, která ho přečte. Zařízení vás může požádat, abyste tomuto počítači důvěřovali. Staré dálkové párování přestane fungovat.",
       "newRemoteConfirm": "Vytvořit nové",
       "newRemoteWaiting": "Pokud se zařízení zeptá, klepni na Důvěřovat a zadej jeho přístupový kód.",
       "tag": "Žádný párovací soubor",

@@ -26,6 +26,7 @@ import type {
   DeviceProfile,
   InstalledApp,
   InstallIpaOptions,
+  PairingFileTarget,
   PairingTarget,
   RemotePairingState
 } from '@signet/device'
@@ -156,15 +157,30 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
     uninstalled: [] as string[],
     removedProfiles: [] as string[],
     installedProfiles: [] as Uint8Array[],
-    placed: [] as AppFileTarget[][],
+    placed: [] as PairingFileTarget[][],
     placedOptions: [] as unknown[],
     removedFiles: [] as AppFileTarget[],
     revealed: 0
   }
   const files = options.files ?? new Map<string, Uint8Array>()
   const fileKey = (target: AppFileTarget) => `${target.bundleId}/${target.path}`
-  // What placing writes: this computer's pairing file, by its host id.
+  // What placing writes: this computer's pairing files, by its host id / remote identifier.
   const pairingPlist = serializeXmlPlist(createDict([['HostID', HOST_ID]]))
+  const remoteIdentifier = 'REMOTE-THIS-COMPUTER'
+  const remotePairingPlist = serializeXmlPlist(
+    createDict([['identifier', remoteIdentifier]])
+  )
+  let savedRemotePairing: RemotePairingState = options.savedRemotePairing ?? {
+    state: 'missing'
+  }
+  const locationOf = (target: PairingFileTarget): AppFileTarget => ({
+    bundleId: target.bundleId,
+    path: target.path,
+    ...(target.mode ? { mode: target.mode } : {})
+  })
+  const uniqueTargets = (targets: readonly AppFileTarget[]) => [
+    ...new Map(targets.map((target) => [fileKey(target), target])).values()
+  ]
   const handle = {
     pairRecord: { hostId: HOST_ID },
     device: {
@@ -226,21 +242,36 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
         [...installed].filter(([bundleId]) => bundleIds.includes(bundleId))
       ),
     pairingTargets: async () => options.pairingTargets ?? [],
-    // On iOS 17.4 and later (`remotePairing`), SideStore also gets its remote pairing file.
+    // On iOS 17.4 and later (`remotePairing`), SideStore also gets its remote pairing file; remote-only targets
+    // get that file directly and never the classic lockdown pairing.
     placePairingFile: async (
-      targets: readonly AppFileTarget[],
+      targets: readonly PairingFileTarget[],
       placeOptions?: unknown
     ) => {
       calls.placed.push([...targets])
       calls.placedOptions.push(placeOptions)
       const error = placePairingErrors.shift()
       if (error) throw error
-      for (const target of targets) files.set(fileKey(target), pairingPlist)
-      const remote = options.remotePairing ? remotePairingTargets(targets) : []
+      const classic = targets
+        .filter((target) => target.format !== 'remote')
+        .map(locationOf)
+      const directRemote = targets
+        .filter((target) => target.format === 'remote')
+        .map(locationOf)
+      for (const target of classic) files.set(fileKey(target), pairingPlist)
+      const remote =
+        options.remotePairing || directRemote.length > 0
+          ? uniqueTargets([...directRemote, ...remotePairingTargets(classic)])
+          : []
+      if (remote.length > 0) {
+        for (const target of remote)
+          files.set(fileKey(target), remotePairingPlist)
+        savedRemotePairing = { state: 'accepted', identifier: remoteIdentifier }
+      }
 
       return remote.length > 0
-        ? { classic: targets, remote, remoteHow: 'created' as const }
-        : { classic: targets, remote }
+        ? { classic, remote, remoteHow: 'created' as const }
+        : { classic, remote }
     },
     appFileStatus: async (targets: readonly AppFileTarget[]) =>
       targets.map((target) => ({
@@ -255,8 +286,7 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
     session: {
       info: async () => ({ productVersion: options.productVersion ?? '18.0' })
     },
-    checkRemotePairing: async () =>
-      options.savedRemotePairing ?? { state: 'missing' as const },
+    checkRemotePairing: async () => savedRemotePairing,
     readAppFile: async (target: AppFileTarget) => {
       const data = files.get(fileKey(target))
 
@@ -617,7 +647,8 @@ export const fakeCatalog = () => {
         sidestore: 'com.SideStore.SideStore',
         'livecontainer-sidestore': 'com.kdt.livecontainer',
         livecontainer: 'com.kdt.livecontainer',
-        ppsspp: 'org.ppsspp.ppsspp'
+        ppsspp: 'org.ppsspp.ppsspp',
+        playport: 'dev.playport.app'
       }
 
       return {
@@ -724,7 +755,8 @@ const emptyCapabilities = {
 const MAIN_IDS: Readonly<Record<string, string>> = {
   'sidestore.ipa': 'com.SideStore.SideStore',
   'livecontainer-sidestore.ipa': 'com.kdt.livecontainer',
-  'ppsspp.ipa': 'org.ppsspp.ppsspp'
+  'ppsspp.ipa': 'org.ppsspp.ppsspp',
+  'playport.ipa': 'dev.playport.app'
 }
 
 export const inspectionFor = (

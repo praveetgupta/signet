@@ -1168,7 +1168,8 @@
         "sidestore": "Fornyer og installerer apper over Wi-Fi",
         "livecontainer": "Kjører appene inni seg med JIT",
         "stikdebug": "Slår på JIT for andre apper",
-        "stikstore": "Installerer apper fra egne kilder"
+        "stikstore": "Installerer apper fra egne kilder",
+        "playport": "Aktiverer JIT for spill med den innebygde hjelperen"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Paringsfiler",
       "title": "Paringsfiler",
-      "hint": "En paringsfil lar en app nå enheten din av seg selv, for å fornye og installere apper. Den som har den, kan bruke enheten, så gi den bare til dine egne apper når instruksjonene deres ber om det.",
+      "hint": "En sammenkoblingsfil lar en app nå enheten din av seg selv, for eksempel for å oppdatere, installere eller feilsøke apper. Den som holder den kan bruke enheten, så gi en til dine egne apper bare når instruksjonene ber om det.",
       "reading": "Leser paringsfilene…",
       "empty": "Det finnes ingen paringsapper eller apper installert av Signet på denne enheten.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Fjerne paringsfilen til {name}?",
       "removeBody": "Den kan ikke lenger nå enheten din av seg selv (fornyelse, installasjon) før en paringsfil plasseres igjen.",
       "newRemoteTitle": "Lage en ny ekstern paring?",
-      "newRemoteBody": "Signet lager en ny ekstern paring med enheten din og plasserer den i SideStore. Enheten kan be deg om å stole på denne datamaskinen. Den gamle eksterne paringen slutter å virke.",
+      "newRemoteBody": "En ny ekstern sammenkobling lages med enheten din og plasseres i hver app som leser en. Enheten kan be deg om å stole på denne datamaskinen. Den gamle fjerntilkoblingen slutter å fungere.",
       "newRemoteConfirm": "Lag en ny",
       "newRemoteWaiting": "Hvis enheten spør, trykk på Stol på og skriv inn tilgangskoden.",
       "tag": "Ingen paringsfil",

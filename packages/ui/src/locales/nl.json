@@ -1168,7 +1168,8 @@
         "sidestore": "Vernieuwt en installeert apps via Wi-Fi",
         "livecontainer": "Draait de apps erin met JIT",
         "stikdebug": "Schakelt JIT in voor andere apps",
-        "stikstore": "Installeert apps uit zijn eigen bronnen"
+        "stikstore": "Installeert apps uit zijn eigen bronnen",
+        "playport": "Maakt JIT voor games mogelijk met de ingebouwde helper"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Koppelbestanden",
       "title": "Koppelbestanden",
-      "hint": "Met een koppelbestand kan een app je apparaat zelf bereiken, om apps te vernieuwen en te installeren. Wie het bezit, kan het apparaat gebruiken, dus geef er alleen een aan je eigen apps als hun instructies erom vragen.",
+      "hint": "Met een koppelingsbestand kan een app uw apparaat zelf bereiken, bijvoorbeeld om apps te vernieuwen, te installeren of fouten op te sporen. Degene die het vasthoudt, kan het apparaat gebruiken, dus geef er alleen een aan je eigen apps als hun instructies daarom vragen.",
       "reading": "De koppelbestanden worden gelezen…",
       "empty": "Er staan geen koppel-apps of door Signet geïnstalleerde apps op dit apparaat.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Het koppelbestand van {name} verwijderen?",
       "removeBody": "De app kan je apparaat niet meer zelf bereiken (vernieuwen, installeren) totdat er opnieuw een koppelbestand is geplaatst.",
       "newRemoteTitle": "Een nieuwe externe koppeling maken?",
-      "newRemoteBody": "Signet maakt een nieuwe externe koppeling met je apparaat en plaatst die in SideStore. Het apparaat vraagt je misschien deze computer te vertrouwen. De oude externe koppeling werkt dan niet meer.",
+      "newRemoteBody": "Er wordt een nieuwe koppeling op afstand gemaakt met uw apparaat en geplaatst in elke app die er een leest. Het apparaat kan u vragen deze computer te vertrouwen. De oude koppeling op afstand werkt niet meer.",
       "newRemoteConfirm": "Een nieuwe maken",
       "newRemoteWaiting": "Tik op Vertrouw en voer de toegangscode in als je apparaat erom vraagt.",
       "tag": "Geen koppelbestand",

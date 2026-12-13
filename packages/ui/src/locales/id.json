@@ -1168,7 +1168,8 @@
         "sidestore": "Memperbarui dan memasang aplikasi lewat Wi-Fi",
         "livecontainer": "Menjalankan aplikasi di dalamnya dengan JIT",
         "stikdebug": "Mengaktifkan JIT untuk aplikasi lain",
-        "stikstore": "Memasang aplikasi dari sumbernya sendiri"
+        "stikstore": "Memasang aplikasi dari sumbernya sendiri",
+        "playport": "Mengaktifkan JIT untuk game dengan pembantu bawaannya"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "File pairing",
       "title": "File pairing",
-      "hint": "File pairing memungkinkan aplikasi menjangkau perangkatmu sendiri, untuk me-refresh dan memasang aplikasi. Siapa pun yang memegangnya bisa memakai perangkat, jadi berikan ke aplikasimu sendiri hanya jika petunjuknya memintanya.",
+      "hint": "File penyandingan memungkinkan aplikasi menjangkau perangkat Anda sendiri, misalnya untuk menyegarkan, menginstal, atau men-debug aplikasi. Siapa pun yang memegangnya dapat menggunakan perangkat tersebut, jadi berikan satu ke aplikasi Anda hanya jika instruksi mereka memintanya.",
       "reading": "Membaca file pairing…",
       "empty": "Tidak ada aplikasi pairing atau aplikasi yang dipasang Signet di perangkat ini.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Hapus file pairing milik {name}?",
       "removeBody": "Aplikasi tidak bisa menjangkau perangkatmu sendiri lagi (me-refresh, memasang) sampai file pairing ditempatkan lagi.",
       "newRemoteTitle": "Buat pairing jarak jauh baru?",
-      "newRemoteBody": "Signet membuat pairing jarak jauh baru dengan perangkatmu dan menempatkannya di SideStore. Perangkat mungkin meminta kamu mempercayai komputer ini. Pairing jarak jauh yang lama berhenti berfungsi.",
+      "newRemoteBody": "Pemasangan jarak jauh baru dibuat dengan perangkat Anda dan ditempatkan di setiap aplikasi yang membacanya. Perangkat mungkin meminta Anda untuk mempercayai komputer ini. Pemasangan jarak jauh yang lama berhenti berfungsi.",
       "newRemoteConfirm": "Buat yang baru",
       "newRemoteWaiting": "Jika perangkat bertanya, ketuk Percayai dan masukkan kode sandinya.",
       "tag": "Tanpa file pairing",

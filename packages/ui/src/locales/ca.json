@@ -1168,7 +1168,8 @@
         "sidestore": "Renova i instal·la apps per Wi-Fi",
         "livecontainer": "Executa les apps de dins amb JIT",
         "stikdebug": "Activa JIT per a altres apps",
-        "stikstore": "Instal·la apps de les seves pròpies fonts"
+        "stikstore": "Instal·la apps de les seves pròpies fonts",
+        "playport": "Habilita JIT per a jocs amb el seu ajudant integrat"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Fitxers d’aparellament",
       "title": "Fitxers d’aparellament",
-      "hint": "Un fitxer d’aparellament permet que una app accedeixi al teu dispositiu pel seu compte, per renovar i instal·lar apps. Qui el té pot fer servir el dispositiu, així que dona’n un només a les teves pròpies apps quan les seves instruccions ho demanin.",
+      "hint": "Un fitxer de vinculació permet que una aplicació arribi al vostre dispositiu per si mateixa, per exemple, per actualitzar, instal·lar o depurar aplicacions. Qui el tingui pot utilitzar el dispositiu, així que doneu-ne un a les vostres aplicacions només quan les seves instruccions ho demanin.",
       "reading": "Llegint els fitxers d’aparellament…",
       "empty": "En aquest dispositiu no hi ha apps d’aparellament ni apps instal·lades per Signet.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Vols eliminar el fitxer d’aparellament de {name}?",
       "removeBody": "Ja no podrà accedir al teu dispositiu pel seu compte (renovar, instal·lar) fins que es torni a col·locar un fitxer d’aparellament.",
       "newRemoteTitle": "Vols crear un aparellament remot nou?",
-      "newRemoteBody": "Signet crea un aparellament remot nou amb el teu dispositiu i el col·loca a SideStore. És possible que el dispositiu et demani que confiïs en aquest ordinador. L’aparellament remot antic deixa de funcionar.",
+      "newRemoteBody": "Es realitza una nova vinculació remota amb el vostre dispositiu i es col·loca a cada aplicació que en llegeixi una. És possible que el dispositiu us demani que confieu en aquest ordinador. L'antic emparellament remot deixa de funcionar.",
       "newRemoteConfirm": "Crea’n un de nou",
       "newRemoteWaiting": "Si el dispositiu t’ho demana, toca Confia i introdueix-ne el codi.",
       "tag": "Sense fitxer d’aparellament",

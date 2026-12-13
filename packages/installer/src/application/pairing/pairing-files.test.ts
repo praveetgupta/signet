@@ -15,6 +15,7 @@ import { createDict, ErrorCode, serializeXmlPlist } from '@signet/kernel'
 
 const SIDESTORE = `com.SideStore.SideStore.${FREE_TEAM.id}`
 const STIK = `com.stik.stikdebug.${FREE_TEAM.id}`
+const PLAYPORT = `dev.playport.app.${FREE_TEAM.id}`
 const GAME = `com.example.game.${FREE_TEAM.id}`
 const OTHER = `com.example.other.${FREE_TEAM.id}`
 const EXPIRES = new Date('2099-01-01T00:00:00Z')
@@ -37,19 +38,22 @@ const marked = (bundleId: string, name: string) => ({
 
 const harnessWith = (
   productVersion = '18.0',
-  files = new Map<string, Uint8Array>()
+  files = new Map<string, Uint8Array>(),
+  remotePairing = false
 ) =>
   createHarness({
     device: {
       productVersion,
+      remotePairing,
       files,
       installed: new Map([
         [SIDESTORE, installedApp(SIDESTORE, 'SideStore')],
         [STIK, installedApp(STIK, 'StikDebug')],
+        [PLAYPORT, installedApp(PLAYPORT, 'Playport')],
         [GAME, marked(GAME, 'Game')],
         [OTHER, installedApp(OTHER, 'Another tool’s app')]
       ]),
-      profiles: [SIDESTORE, STIK, GAME, OTHER].map((id, index) => ({
+      profiles: [SIDESTORE, STIK, PLAYPORT, GAME, OTHER].map((id, index) => ({
         ...profile(`p${index}`, FREE_TEAM.id, id),
         expirationDate: EXPIRES
       }))
@@ -88,6 +92,12 @@ describe('pairing files per app', () => {
         classic: 'other-computer',
         remote: undefined
       },
+      {
+        bundleId: PLAYPORT,
+        kind: 'known',
+        classic: undefined,
+        remote: 'missing'
+      },
       { bundleId: GAME, kind: 'own', classic: 'missing', remote: undefined }
     ])
   })
@@ -112,6 +122,26 @@ describe('pairing files per app', () => {
     expect(h.devices.calls.placedOptions.at(-1)).toBeUndefined()
     const [sideStore] = await h.engine.pairingFiles(QUERY)
     expect(sideStore?.classic).toBe('this-computer')
+  })
+
+  it('places a remote-only pairing file without inventing a classic one', async () => {
+    const h = harnessWith('26.0', new Map(), true)
+
+    await h.engine.placeAppPairing({ ...QUERY, bundleId: PLAYPORT })
+
+    expect(h.devices.calls.placed.at(-1)).toEqual([
+      {
+        bundleId: PLAYPORT,
+        path: 'Documents/StikJIT/pairingFile.plist',
+        format: 'remote',
+        mode: 'container'
+      }
+    ])
+    const playport = (await h.engine.pairingFiles(QUERY)).find(
+      (app) => app.bundleId === PLAYPORT
+    )
+    expect(playport?.classic).toBeUndefined()
+    expect(playport?.remote).toBe('accepted')
   })
 
   it('places one in an app of your own at the path given, remembers it and moves it when the path changes', async () => {
@@ -181,6 +211,13 @@ describe('pairing files per app', () => {
       'Documents/PairingFile_RemoteRP.plist'
     ])
 
+    await h.engine.removeAppPairing({ ...QUERY, bundleId: PLAYPORT })
+    expect(h.devices.calls.removedFiles.at(-1)).toEqual({
+      bundleId: PLAYPORT,
+      path: 'Documents/StikJIT/pairingFile.plist',
+      mode: 'container'
+    })
+
     await h.engine.placeAppPairing({ ...QUERY, bundleId: GAME })
     await h.engine.removeAppPairing({ ...QUERY, bundleId: GAME })
     const game = (await h.engine.pairingFiles(QUERY)).find(
@@ -195,7 +232,17 @@ describe('pairing files per app', () => {
 
     await h.engine.newRemotePairing(QUERY)
 
-    expect(h.devices.calls.placed.at(-1)?.[0]?.bundleId).toBe(SIDESTORE)
+    expect(h.devices.calls.placed.at(-1)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ bundleId: SIDESTORE }),
+        {
+          bundleId: PLAYPORT,
+          path: 'Documents/StikJIT/pairingFile.plist',
+          format: 'remote',
+          mode: 'container'
+        }
+      ])
+    )
     expect(h.devices.calls.placedOptions.at(-1)).toEqual({
       newRemotePairing: true
     })

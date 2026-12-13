@@ -1168,7 +1168,8 @@
         "sidestore": "Förnyar och installerar appar över Wi-Fi",
         "livecontainer": "Kör apparna inuti den med JIT",
         "stikdebug": "Aktiverar JIT för andra appar",
-        "stikstore": "Installerar appar från sina egna källor"
+        "stikstore": "Installerar appar från sina egna källor",
+        "playport": "Aktiverar JIT för spel med dess inbyggda hjälpare"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Ihopparningsfiler",
       "title": "Ihopparningsfiler",
-      "hint": "En ihopparningsfil låter en app nå din enhet själv, för att förnya och installera appar. Den som har den kan använda enheten, så ge en till dina egna appar bara när deras instruktioner ber om det.",
+      "hint": "En parningsfil låter en app nå din enhet av sig själv, till exempel för att uppdatera, installera eller felsöka appar. Den som håller den kan använda enheten, så ge en till dina egna appar endast när deras instruktioner ber om det.",
       "reading": "Läser ihopparningsfilerna…",
       "empty": "Det finns inga ihopparningsappar eller appar installerade av Signet på den här enheten.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Ta bort ihopparningsfilen för {name}?",
       "removeBody": "Den kan inte nå din enhet själv längre (förnya, installera) förrän en ihopparningsfil läggs ut igen.",
       "newRemoteTitle": "Skapa en ny fjärrihopparning?",
-      "newRemoteBody": "Signet skapar en ny fjärrihopparning med din enhet och lägger ut den i SideStore. Enheten kan be dig lita på den här datorn. Den gamla fjärrihopparningen slutar fungera.",
+      "newRemoteBody": "En ny fjärrparning görs med din enhet och placeras i varje app som läser en. Enheten kan be dig lita på den här datorn. Den gamla fjärranslutningen slutar fungera.",
       "newRemoteConfirm": "Skapa en ny",
       "newRemoteWaiting": "Om din enhet frågar, tryck på Lita på och ange dess lösenkod.",
       "tag": "Ingen ihopparningsfil",

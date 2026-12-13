@@ -1168,7 +1168,8 @@
         "sidestore": "Wi-Fi-n frissíti és telepíti az alkalmazásokat",
         "livecontainer": "JIT-tel futtatja a benne lévő alkalmazásokat",
         "stikdebug": "JIT-et engedélyez más alkalmazásoknak",
-        "stikstore": "Saját forrásaiból telepít alkalmazásokat"
+        "stikstore": "Saját forrásaiból telepít alkalmazásokat",
+        "playport": "Engedélyezi a JIT-t a játékokhoz a beépített segítőjével"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Párosítási fájlok",
       "title": "Párosítási fájlok",
-      "hint": "A párosítási fájl lehetővé teszi, hogy egy alkalmazás magától elérje az eszközödet az alkalmazások megújításához és telepítéséhez. Aki birtokolja, használhatja az eszközt, ezért csak akkor adj ilyet a saját alkalmazásaidnak, ha az útmutatójuk kéri.",
+      "hint": "A párosítási fájl lehetővé teszi, hogy egy alkalmazás magától elérje az eszközt, például alkalmazások frissítéséhez, telepítéséhez vagy hibakereséséhez. Akinél van, használhatja az eszközt, ezért csak akkor adjon egyet a saját alkalmazásainak, ha az utasításaik kérik.",
       "reading": "Párosítási fájlok beolvasása…",
       "empty": "Az eszközön nincs párosítást használó vagy az Signet által telepített alkalmazás.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Eltávolítod {name} párosítási fájlját?",
       "removeBody": "Nem éri el magától az eszközödet (megújítás, telepítés), amíg újra nem helyezel el párosítási fájlt.",
       "newRemoteTitle": "Új távoli párosítást készítesz?",
-      "newRemoteBody": "Az Signet új távoli párosítást készít az eszközöddel, és elhelyezi a SideStore-ban. Az eszköz kérheti, hogy bízz meg ebben a számítógépben. A régi távoli párosítás megszűnik működni.",
+      "newRemoteBody": "Új távoli párosítás jön létre az eszközzel, és minden olyan alkalmazásba kerül, amely olvassa azt. Az eszköz kérheti, hogy bízzon ebben a számítógépben. A régi távoli párosítás nem működik.",
       "newRemoteConfirm": "Új készítése",
       "newRemoteWaiting": "Ha az eszköz kéri, koppints a Megbízom gombra, és add meg a jelkódját.",
       "tag": "Nincs párosítási fájl",

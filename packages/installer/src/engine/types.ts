@@ -332,7 +332,8 @@ export type AppPairing = {
   readonly name: string
   /** A pairing app Signet knows (its paths are known), or another app Signet installed (a path the user gives). */
   readonly kind: 'known' | 'own'
-  readonly classic: ClassicPairingState
+  /** Absent for a known app that reads only a remote pairing. */
+  readonly classic?: ClassicPairingState
   /** When the classic file was written, when the device says. */
   readonly placedAt?: Date
   /** Known apps that read a remote pairing file, on iOS 17.4 and later. */

@@ -1168,7 +1168,8 @@
         "sidestore": "Làm mới và cài đặt ứng dụng qua Wi-Fi",
         "livecontainer": "Chạy các ứng dụng bên trong nó bằng JIT",
         "stikdebug": "Bật JIT cho các ứng dụng khác",
-        "stikstore": "Cài đặt ứng dụng từ các nguồn riêng của nó"
+        "stikstore": "Cài đặt ứng dụng từ các nguồn riêng của nó",
+        "playport": "Kích hoạt JIT cho trò chơi với trình trợ giúp tích hợp sẵn"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Tệp ghép nối",
       "title": "Tệp ghép nối",
-      "hint": "Tệp ghép nối cho phép một ứng dụng tự truy cập thiết bị của bạn để làm mới và cài ứng dụng. Ai giữ nó đều có thể dùng thiết bị, nên chỉ đưa cho ứng dụng của bạn khi hướng dẫn của chúng yêu cầu.",
+      "hint": "Tệp ghép nối cho phép ứng dụng tự tiếp cận thiết bị của bạn, chẳng hạn như để làm mới, cài đặt hoặc gỡ lỗi ứng dụng. Bất cứ ai giữ nó đều có thể sử dụng thiết bị, vì vậy chỉ đưa một thiết bị cho ứng dụng của riêng bạn khi có hướng dẫn của họ yêu cầu.",
       "reading": "Đang đọc các tệp ghép nối…",
       "empty": "Thiết bị này không có ứng dụng ghép nối hay ứng dụng do Signet cài.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Gỡ tệp ghép nối của {name}?",
       "removeBody": "Nó sẽ không thể tự truy cập thiết bị của bạn (làm mới, cài đặt) cho đến khi tệp ghép nối được đặt lại.",
       "newRemoteTitle": "Tạo ghép nối từ xa mới?",
-      "newRemoteBody": "Signet tạo ghép nối từ xa mới với thiết bị của bạn và đặt nó vào SideStore. Thiết bị có thể yêu cầu bạn tin cậy máy tính này. Ghép nối từ xa cũ sẽ ngừng hoạt động.",
+      "newRemoteBody": "Một ghép nối từ xa mới được thực hiện với thiết bị của bạn và được đặt trong mọi ứng dụng đọc kết nối đó. Thiết bị có thể yêu cầu bạn tin cậy máy tính này. Ghép nối từ xa cũ ngừng hoạt động.",
       "newRemoteConfirm": "Tạo cái mới",
       "newRemoteWaiting": "Nếu thiết bị hỏi, hãy chạm vào Tin cậy và nhập mật mã.",
       "tag": "Không có tệp ghép nối",

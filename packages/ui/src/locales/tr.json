@@ -1168,7 +1168,8 @@
         "sidestore": "Uygulamaları Wi-Fi üzerinden yeniler ve yükler",
         "livecontainer": "İçindeki uygulamaları JIT ile çalıştırır",
         "stikdebug": "Diğer uygulamalar için JIT’i etkinleştirir",
-        "stikstore": "Uygulamaları kendi kaynaklarından yükler"
+        "stikstore": "Uygulamaları kendi kaynaklarından yükler",
+        "playport": "Yerleşik yardımcısıyla oyunlar için JIT'i etkinleştirir"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Eşleştirme dosyaları",
       "title": "Eşleştirme dosyaları",
-      "hint": "Eşleştirme dosyası, bir uygulamanın uygulamaları yenilemek ve yüklemek için cihazınıza kendi kendine ulaşmasını sağlar. Ona sahip olan cihazı kullanabilir; bu yüzden kendi uygulamalarınıza yalnızca talimatları istediğinde verin.",
+      "hint": "Eşleştirme dosyası, bir uygulamanın, örneğin uygulamaları yenilemek, yüklemek veya hata ayıklamak için cihazınıza kendi başına erişmesine olanak tanır. Onu tutan kişi cihazı kullanabilir; bu nedenle, yalnızca talimatları gerektirdiğinde kendi uygulamalarınıza bir tane verin.",
       "reading": "Eşleştirme dosyaları okunuyor…",
       "empty": "Bu cihazda eşleştirme uygulaması ya da Signet ile yüklenmiş uygulama yok.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "{name} uygulamasının eşleştirme dosyası kaldırılsın mı?",
       "removeBody": "Eşleştirme dosyası yeniden yerleştirilene kadar cihazınıza kendi kendine ulaşamaz (yenileme, yükleme).",
       "newRemoteTitle": "Yeni bir uzak eşleştirme yapılsın mı?",
-      "newRemoteBody": "Signet cihazınızla yeni bir uzak eşleştirme yapar ve SideStore içine yerleştirir. Cihaz bu bilgisayara güvenmenizi isteyebilir. Eski uzak eşleştirme çalışmayı bırakır.",
+      "newRemoteBody": "Cihazınızla yeni bir uzaktan eşleştirme yapılır ve onu okuyan her uygulamaya yerleştirilir. Cihaz sizden bu bilgisayara güvenmenizi isteyebilir. Eski uzaktan eşleştirme çalışmayı durdurur.",
       "newRemoteConfirm": "Yenisini yap",
       "newRemoteWaiting": "Cihazınız isterse Güven’e dokunun ve parolasını girin.",
       "tag": "Eşleştirme dosyası yok",

@@ -1168,7 +1168,8 @@
         "sidestore": "Fornyer og installerer apps via Wi-Fi",
         "livecontainer": "Kører apps indeni med JIT",
         "stikdebug": "Aktiverer JIT for andre apps",
-        "stikstore": "Installerer apps fra sine egne kilder"
+        "stikstore": "Installerer apps fra sine egne kilder",
+        "playport": "Aktiverer JIT til spil med dens indbyggede hjælper"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Parringsfiler",
       "title": "Parringsfiler",
-      "hint": "En parringsfil lader en app nå din enhed af sig selv for at forny og installere apps. Den, der har den, kan bruge enheden, så giv kun dine egne apps en, når deres vejledning beder om det.",
+      "hint": "En parringsfil lader en app nå din enhed af sig selv, for eksempel for at opdatere, installere eller fejlfinde apps. Den, der holder den, kan bruge enheden, så giv kun en til dine egne apps, når deres instruktioner beder om det.",
       "reading": "Læser parringsfilerne…",
       "empty": "Der er ingen parringsapps eller apps installeret af Signet på denne enhed.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Fjern {name}s parringsfil?",
       "removeBody": "Den kan ikke længere nå din enhed af sig selv (forny, installere), før en parringsfil placeres igen.",
       "newRemoteTitle": "Lav en ny fjernparring?",
-      "newRemoteBody": "Signet laver en ny fjernparring med din enhed og placerer den i SideStore. Enheden kan bede dig om at stole på denne computer. Den gamle fjernparring holder op med at virke.",
+      "newRemoteBody": "En ny fjernparring laves med din enhed og placeres i hver app, der læser en. Enheden beder dig muligvis om at stole på denne computer. Den gamle fjernparring holder op med at virke.",
       "newRemoteConfirm": "Lav en ny",
       "newRemoteWaiting": "Hvis din enhed spørger, så tryk på Tillid, og indtast dens kode.",
       "tag": "Ingen parringsfil",

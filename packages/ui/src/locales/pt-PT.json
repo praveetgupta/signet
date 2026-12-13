@@ -1168,7 +1168,8 @@
         "sidestore": "Renova e instala apps por Wi-Fi",
         "livecontainer": "Executa as apps que tem dentro com JIT",
         "stikdebug": "Ativa o JIT para outras apps",
-        "stikstore": "Instala apps a partir das suas próprias fontes"
+        "stikstore": "Instala apps a partir das suas próprias fontes",
+        "playport": "Habilita o JIT para jogos com o seu auxiliar integrado"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Ficheiros de emparelhamento",
       "title": "Ficheiros de emparelhamento",
-      "hint": "Um ficheiro de emparelhamento permite que uma app aceda ao teu dispositivo sozinha, para renovar e instalar apps. Quem o tiver pode usar o dispositivo, por isso dá um às tuas próprias apps apenas quando as instruções delas o pedirem.",
+      "hint": "Um ficheiro de emparelhamento permite que uma aplicação aceda ao seu dispositivo sozinha, por exemplo, para atualizar, instalar ou depurar aplicações. Quem o possui pode utilizar o dispositivo, por isso, forneça um para as suas próprias aplicações apenas quando as instruções o solicitarem.",
       "reading": "A ler os ficheiros de emparelhamento…",
       "empty": "Não há apps de emparelhamento nem apps instaladas pelo Signet neste dispositivo.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Remover o ficheiro de emparelhamento de {name}?",
       "removeBody": "Deixa de poder aceder ao teu dispositivo sozinha (renovar, instalar) até um ficheiro de emparelhamento ser colocado novamente.",
       "newRemoteTitle": "Criar um novo emparelhamento remoto?",
-      "newRemoteBody": "O Signet cria um novo emparelhamento remoto com o teu dispositivo e coloca-o no SideStore. O dispositivo pode pedir-te que confies neste computador. O emparelhamento remoto antigo deixa de funcionar.",
+      "newRemoteBody": "Um novo emparelhamento remoto é feito com o seu dispositivo e colocado em cada aplicação que lê um. O dispositivo pode solicitar que confie neste computador. O antigo emparelhamento remoto deixa de funcionar.",
       "newRemoteConfirm": "Criar um novo",
       "newRemoteWaiting": "Se o teu dispositivo perguntar, toca em Confiar e introduz o código.",
       "tag": "Sem ficheiro de emparelhamento",

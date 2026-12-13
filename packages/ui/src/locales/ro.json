@@ -1168,7 +1168,8 @@
         "sidestore": "Reîmprospătează și instalează aplicații prin Wi-Fi",
         "livecontainer": "Rulează aplicațiile din el cu JIT",
         "stikdebug": "Activează JIT pentru alte aplicații",
-        "stikstore": "Instalează aplicații din propriile surse"
+        "stikstore": "Instalează aplicații din propriile surse",
+        "playport": "Activează JIT pentru jocuri cu ajutorul său încorporat"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Fișiere de asociere",
       "title": "Fișiere de asociere",
-      "hint": "Un fișier de asociere permite unei aplicații să ajungă singură la dispozitiv, ca să reîmprospăteze și să instaleze aplicații. Cine îl are poate folosi dispozitivul, așa că dă-l aplicațiilor tale doar când instrucțiunile lor îl cer.",
+      "hint": "Un fișier de asociere permite unei aplicații să ajungă la dispozitivul dvs. singură, de exemplu pentru a reîmprospăta, instala sau depana aplicații. Oricine îl deține poate folosi dispozitivul, așa că oferiți unul propriilor aplicații numai atunci când instrucțiunile le solicită.",
       "reading": "Se citesc fișierele de asociere…",
       "empty": "Pe acest dispozitiv nu sunt aplicații de asociere sau aplicații instalate de Signet.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Elimini fișierul de asociere al lui {name}?",
       "removeBody": "Nu mai poate ajunge singură la dispozitiv (reîmprospătare, instalare) până nu se pune din nou un fișier de asociere.",
       "newRemoteTitle": "Faci o asociere nouă la distanță?",
-      "newRemoteBody": "Signet face o asociere nouă la distanță cu dispozitivul și o pune în SideStore. Dispozitivul poate cere să ai încredere în acest computer. Vechea asociere la distanță nu mai funcționează.",
+      "newRemoteBody": "O nouă asociere de la distanță este realizată cu dispozitivul dvs. și plasată în fiecare aplicație care citește una. Este posibil ca dispozitivul să vă solicite să aveți încredere în acest computer. Vechea asociere la distanță nu mai funcționează.",
       "newRemoteConfirm": "Fă una nouă",
       "newRemoteWaiting": "Dacă dispozitivul întreabă, apasă Am încredere și introdu codul.",
       "tag": "Fără fișier de asociere",

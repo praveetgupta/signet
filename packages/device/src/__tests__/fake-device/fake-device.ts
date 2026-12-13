@@ -8,7 +8,7 @@ import {
   serveAfc
 } from '@device/__tests__/fake-device/fake-afc.ts'
 import { createPipe } from '@device/__tests__/fake-device/pipe.ts'
-import type { createFakeRemoteDevice } from '@device/__tests__/fake-remote-device.ts'
+import { createFakeRemoteDevice } from '@device/__tests__/fake-remote-device.ts'
 import {
   type FakeTunnel,
   type FakeTunnelOptions,
@@ -34,6 +34,7 @@ import type {
   TlsCredentials
 } from '@device/domain/ports/types.ts'
 import { summarizeProfile } from '@device/domain/profiles.ts'
+import { REMOTE_PAIRING_SERVICE as LOCKDOWN_REMOTE_PAIRING_SERVICE } from '@device/domain/remote-pairing/constants.ts'
 import { createLink, type Link } from '@device/infrastructure/framing/link.ts'
 import {
   type FrameLimits,
@@ -154,6 +155,8 @@ export type FakeDevice = {
   readonly tunnels: FakeTunnel[]
   /** How the next tunnels behave (TCP peer, refused check-ins…). */
   tunnelOptions: Partial<FakeTunnelOptions>
+  /** The device's persistent remote-pairing identity and trusted hosts. */
+  readonly remotePairingDevice: ReturnType<typeof createFakeRemoteDevice>
 }
 
 export type FakeUsbmuxdOptions = {
@@ -269,7 +272,10 @@ export const createFakeDevice = async (
   silentLockdownRequests: new Set(),
   plainSession: false,
   tunnels: [],
-  tunnelOptions: {}
+  tunnelOptions: {},
+  remotePairingDevice: createFakeRemoteDevice({
+    udid: options.udid ?? '00008110-001A2B3C4D5E6F70'
+  })
 })
 
 export const addApp = (
@@ -421,11 +427,15 @@ const startSession: LockdownHandler = async ({
   ])
 }
 
-const isService = (service: string, device: FakeDevice): boolean =>
-  service === CORE_DEVICE_PROXY_SERVICE
-    ? device.tunnel
-    : Object.values(Service).includes(service as never) &&
-      !device.refusedServices.has(service)
+const isService = (service: string, device: FakeDevice): boolean => {
+  if (service === CORE_DEVICE_PROXY_SERVICE) return device.tunnel
+  if (service === LOCKDOWN_REMOTE_PAIRING_SERVICE) return device.tunnel
+
+  return (
+    Object.values(Service).includes(service as never) &&
+    !device.refusedServices.has(service)
+  )
+}
 
 const startService: LockdownHandler = async ({
   message,
@@ -739,6 +749,8 @@ const serveService = (
       return serveHouseArrest(link, device)
     case Service.Amfi:
       return serveAmfi(link, device)
+    case LOCKDOWN_REMOTE_PAIRING_SERVICE:
+      return serveRemotePairing(link, device.remotePairingDevice)
     default:
       return Promise.resolve()
   }

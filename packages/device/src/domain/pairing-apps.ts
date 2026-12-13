@@ -44,6 +44,17 @@ export const PAIRING_APPS: readonly PairingApp[] = [
     name: 'StikStore',
     bundleId: 'app.stik.store',
     files: ['Documents/pairingFile.plist']
+  },
+  {
+    id: 'playport',
+    name: 'Playport',
+    bundleId: 'dev.playport.app',
+    // Playport's built-in JIT helper imports only the RP pairing into its Keychain; a classic lockdown pairing
+    // must never be written at this path.
+    files: [],
+    remoteFiles: ['Documents/StikJIT/pairingFile.plist'],
+    // Playport does not share its Documents folder, but a development-signed copy can be accessed by container.
+    container: true
   }
 ]
 
@@ -79,6 +90,32 @@ export const remotePairingTargets = <
       })
   }
   return [...found.values()]
+}
+
+/**
+ * The write targets `placePairingFile` needs for `app`: its classic files when it reads one, or its remote files
+ * marked as remote when it is remote-only. An app with both gets only its classic files here because
+ * `placePairingFile` derives and writes the remote files beside them.
+ */
+export const pairingWriteTargets = (
+  app: PairingApp,
+  bundleId: string
+): readonly {
+  readonly bundleId: string
+  readonly path: string
+  readonly format?: 'remote'
+  readonly mode?: 'container'
+}[] => {
+  const mode = app.container ? { mode: 'container' as const } : {}
+  if (app.files.length > 0)
+    return app.files.map((path) => ({ bundleId, path, ...mode }))
+
+  return (app.remoteFiles ?? []).map((path) => ({
+    bundleId,
+    path,
+    format: 'remote' as const,
+    ...mode
+  }))
 }
 
 /** True when `installed` is `original`, or `original.<TEAMID>` for one of `teamIds` (the user's own teams). */

@@ -343,9 +343,11 @@ describe('Wi-Fi on iOS 17 and later', () => {
     const before = startServices(rig)
 
     const handle = await manager.open(rig.device.udid)
-    // The fake device has no remote pairing service: the attempt is made, and only logged.
     expect(startServices(rig)).toBeGreaterThan(before)
-    expect(logs).toContain('remote pairing for Wi-Fi skipped')
+    expect(logs).not.toContain('remote pairing for Wi-Fi skipped')
+    expect(
+      rig.secrets.values.has(remotePairingSecretKey(rig.device.udid))
+    ).toBe(true)
     await handle.close()
   })
 

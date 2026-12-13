@@ -47,13 +47,22 @@ export type PairingApp = {
   readonly name: string
   /** Original bundle ID (before sideloading appends `.<TEAMID>`). */
   readonly bundleId: string
-  /** Paths inside the app container. Every name the app (current or legacy builds) reads is written. */
+  /**
+   * Classic pairing paths inside the app container. Every name the app (current or legacy builds) reads is written.
+   * Empty when the app reads only a remote pairing.
+   */
   readonly files: readonly string[]
   /**
    * Where the app reads a remote pairing (iOS 17.4 and later), in its own file: a file with both the classic and
-   * the remote keys is ambiguous to it. Absent: the app uses the classic pairing only.
+   * the remote keys is ambiguous to it. Absent: the app uses the classic pairing only. An app with no classic
+   * `files` is remote-only and its remote paths are written directly.
    */
   readonly remoteFiles?: readonly string[]
+  /**
+   * True when house_arrest must vend the whole app container because the app does not share its Documents folder.
+   * Sideloaded development-signed apps permit this; App Store apps may not.
+   */
+  readonly container?: boolean
 }
 
 export type PairingAppMatch = {

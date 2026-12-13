@@ -1168,7 +1168,8 @@
         "sidestore": "Renova e instala apps por Wi-Fi",
         "livecontainer": "Executa os apps dentro dele com JIT",
         "stikdebug": "Ativa o JIT para outros apps",
-        "stikstore": "Instala apps de suas próprias fontes"
+        "stikstore": "Instala apps de suas próprias fontes",
+        "playport": "Habilita JIT para jogos com seu auxiliar integrado"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Arquivos de pareamento",
       "title": "Arquivos de pareamento",
-      "hint": "Um arquivo de pareamento permite que um app acesse seu dispositivo sozinho, para renovar e instalar apps. Quem o tiver pode usar o dispositivo, então dê um só aos seus próprios apps quando as instruções deles pedirem.",
+      "hint": "Um arquivo de emparelhamento permite que um aplicativo acesse seu dispositivo sozinho, por exemplo, para atualizar, instalar ou depurar aplicativos. Quem o possui pode usar o dispositivo, portanto, forneça um para seus próprios aplicativos somente quando as instruções solicitarem.",
       "reading": "Lendo os arquivos de pareamento…",
       "empty": "Não há apps de pareamento nem apps instalados pelo Signet neste dispositivo.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Remover o arquivo de pareamento de {name}?",
       "removeBody": "Ele não poderá mais acessar seu dispositivo sozinho (renovar, instalar) até um arquivo de pareamento ser colocado de novo.",
       "newRemoteTitle": "Criar um novo pareamento remoto?",
-      "newRemoteBody": "O Signet cria um novo pareamento remoto com seu dispositivo e o coloca no SideStore. O dispositivo pode pedir que você confie neste computador. O pareamento remoto antigo deixa de funcionar.",
+      "newRemoteBody": "Um novo emparelhamento remoto é feito com o seu dispositivo e colocado em cada aplicativo que lê um. O dispositivo pode solicitar que você confie neste computador. O antigo emparelhamento remoto para de funcionar.",
       "newRemoteConfirm": "Criar um novo",
       "newRemoteWaiting": "Se o seu dispositivo perguntar, toque em Confiar e digite o código.",
       "tag": "Sem arquivo de pareamento",

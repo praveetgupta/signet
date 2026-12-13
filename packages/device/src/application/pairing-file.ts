@@ -12,6 +12,7 @@ import {
 import type {
   AppFileTarget,
   DeviceSession,
+  PairingFileTarget,
   PairingTarget,
   PlacedPairing,
   PlacePairingOptions
@@ -22,6 +23,7 @@ import { pairingFile } from '@device/domain/pairing/pair-record.ts'
 import type { PairRecord } from '@device/domain/pairing/types.ts'
 import {
   findPairingApps,
+  pairingWriteTargets,
   remotePairingTargets,
   supportsRemotePairing
 } from '@device/domain/pairing-apps.ts'
@@ -36,7 +38,10 @@ export const pairingTargets = async (
 ): Promise<PairingTarget[]> =>
   findPairingApps(await installedBundleIds(ctx, session), { teamIds }).flatMap(
     ({ app, bundleId }) =>
-      app.files.map((path) => ({ bundleId, path, appName: app.name }))
+      pairingWriteTargets(app, bundleId).map((target) => ({
+        ...target,
+        appName: app.name
+      }))
   )
 
 /** The session's pair record with its Wi-Fi MAC address, read from the device when the record lacks it. */
@@ -93,7 +98,7 @@ const placeRemotePairing = async (
     )
     if (!made) {
       ctx.deps.logger.warn(
-        'remote pairing not placed: the device did not answer; SideStore keeps the classic pairing'
+        'remote pairing not placed: the device did not answer'
       )
       return { remote: [] }
     }
@@ -110,10 +115,7 @@ const placeRemotePairing = async (
       (error instanceof SignetError && error.code === ErrorCode.Aborted)
     )
       throw error
-    ctx.deps.logger.warn(
-      'remote pairing not placed; SideStore keeps the classic pairing',
-      { error }
-    )
+    ctx.deps.logger.warn('remote pairing not placed', { error })
     return { remote: [] }
   }
 }
@@ -124,39 +126,68 @@ export const pairingFileData = async (
 ): Promise<Uint8Array> =>
   pairingFile(await withWifiMacAddress(session), session.device.udid)
 
+const locationOf = ({
+  bundleId,
+  path,
+  mode
+}: PairingFileTarget): AppFileTarget => compact({ bundleId, path, mode })
+
+const uniqueTargets = (
+  targets: readonly AppFileTarget[]
+): readonly AppFileTarget[] => [
+  ...new Map(
+    targets.map((target) => [`${target.bundleId}\0${target.path}`, target])
+  ).values()
+]
+
 /**
- * Places this host's pairing file (pair record + UDID) at each target, verifying every write, and on iOS 17.4 and
- * later SideStore's remote pairing next to it.
+ * Places this host's classic pairing file (pair record + UDID) at each classic target, verifying every write, and
+ * on iOS 17.4 and later the remote pairing beside it. A target marked `format: "remote"` receives only the remote
+ * pairing: remote-only apps must never get a file in the other format.
  */
 export const placePairingFile = async (
   ctx: DeviceContext,
   session: DeviceSession,
-  targets: readonly AppFileTarget[],
+  targets: readonly PairingFileTarget[],
   options: PlacePairingOptions = {}
 ): Promise<PlacedPairing> => {
-  if (options.enableWifiDebugging ?? true)
-    await withinQuickOperation(
+  const classicTargets = targets
+    .filter((target) => target.format !== 'remote')
+    .map(locationOf)
+  const directRemoteTargets = targets
+    .filter((target) => target.format === 'remote')
+    .map(locationOf)
+
+  if (classicTargets.length > 0) {
+    if (options.enableWifiDebugging ?? true)
+      await withinQuickOperation(
+        ctx,
+        session.enableWifiDebugging(),
+        'enabling Wi-Fi debugging',
+        options.signal
+      )
+    const data = await withinQuickOperation(
       ctx,
-      session.enableWifiDebugging(),
-      'enabling Wi-Fi debugging',
+      pairingFileData(session),
+      'preparing the pairing file',
       options.signal
     )
-  const data = await withinQuickOperation(
-    ctx,
-    pairingFileData(session),
-    'preparing the pairing file',
-    options.signal
-  )
-  for (const target of targets)
-    await writeAppFile(ctx, session, target, data, options.signal)
+    for (const target of classicTargets)
+      await writeAppFile(ctx, session, target, data, options.signal)
+  }
 
   return {
-    classic: targets,
+    classic: classicTargets,
     ...(await placeRemotePairing(
       ctx,
       session,
-      remotePairingTargets(targets),
-      options
+      uniqueTargets([
+        ...directRemoteTargets,
+        ...remotePairingTargets(classicTargets)
+      ]),
+      directRemoteTargets.length > 0
+        ? { ...options, remotePairing: true }
+        : options
     ))
   }
 }

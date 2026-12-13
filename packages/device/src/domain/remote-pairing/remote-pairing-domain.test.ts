@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  PAIRING_APPS,
+  pairingWriteTargets,
   remotePairingTargets,
   supportsRemotePairing
 } from '@device/domain/pairing-apps.ts'
@@ -48,6 +50,30 @@ describe('remote pairing for SideStore', () => {
       {
         bundleId: 'lc',
         path: 'Documents/SideStore/Documents/PairingFile_RemoteRP.plist'
+      }
+    ])
+  })
+
+  it('marks Playport’s helper pairing remote-only, while classic apps keep their classic targets', () => {
+    const playport = PAIRING_APPS.find((app) => app.id === 'playport')
+    const stikdebug = PAIRING_APPS.find((app) => app.id === 'stikdebug')
+
+    expect(
+      playport && pairingWriteTargets(playport, 'dev.playport.app.TEAM')
+    ).toEqual([
+      {
+        bundleId: 'dev.playport.app.TEAM',
+        path: 'Documents/StikJIT/pairingFile.plist',
+        format: 'remote',
+        mode: 'container'
+      }
+    ])
+    expect(
+      stikdebug && pairingWriteTargets(stikdebug, 'com.stik.stikdebug.TEAM')
+    ).toEqual([
+      {
+        bundleId: 'com.stik.stikdebug.TEAM',
+        path: 'Documents/pairingFile.plist'
       }
     ])
   })

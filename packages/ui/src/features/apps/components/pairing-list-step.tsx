@@ -19,7 +19,7 @@ type PairingListStepProps = {
   onClose: () => void
 }
 
-/** The apps with their pairing files, what a pairing file is for, and a new remote pairing when an app reads one. */
+/** The apps with their pairing files, what a pairing file is for, and a new remote pairing when apps read one. */
 export const PairingListStep = ({
   files,
   focus,

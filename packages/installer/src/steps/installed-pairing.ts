@@ -11,19 +11,17 @@ import type { InstallState } from '@installer/domain/types.ts'
 import type { Step } from '@installer/pipeline/types.ts'
 import { appStepId, jobAt, required } from '@installer/steps/app-job.ts'
 import { resetDeviceAfterConnectionFailure } from '@installer/steps/device-reset.ts'
-import { type AppFileTarget, PAIRING_APPS } from '@signet/device'
+import { PAIRING_APPS, pairingWriteTargets } from '@signet/device'
 import { ErrorCode, SignetError } from '@signet/kernel'
 
-const pairingTargetsFor = (
-  appId: string,
-  bundleId: string
-): AppFileTarget[] => {
+const pairingTargetsFor = (appId: string, bundleId: string) => {
   const app = PAIRING_APPS.find((candidate) => candidate.id === appId)
   if (!app)
     throw new SignetError(ErrorCode.Unexpected, {
       message: `unknown pairing app ${appId}`
     })
-  return app.files.map((path) => ({ bundleId, path }))
+
+  return pairingWriteTargets(app, bundleId)
 }
 
 /**

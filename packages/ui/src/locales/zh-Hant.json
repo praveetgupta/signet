@@ -1168,7 +1168,8 @@
         "sidestore": "透過 Wi-Fi 更新並安裝 App",
         "livecontainer": "以 JIT 執行其中的 App",
         "stikdebug": "為其他 App 啟用 JIT",
-        "stikstore": "從自己的來源安裝 App"
+        "stikstore": "從自己的來源安裝 App",
+        "playport": "透過其內建幫助程序為遊戲啟用 JIT"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "配對檔案",
       "title": "配對檔案",
-      "hint": "配對檔案可讓 App 自行連上您的裝置，以更新與安裝 App。持有它的人都能使用該裝置，因此只有在 App 的說明要求時，才提供給您自己的 App。",
+      "hint": "配對檔案可讓應用程式自行存取您的設備，例如刷新、安裝或偵錯應用程式。任何持有它的人都可以使用該設備，因此僅當您自己的應用程式的指令要求時才提供給您自己的應用程式。",
       "reading": "正在讀取配對檔案…",
       "empty": "此裝置上沒有需要配對的 App，也沒有由 Signet 安裝的 App。",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "要移除 {name} 的配對檔案嗎？",
       "removeBody": "在再次放置配對檔案之前，它無法自行連上您的裝置（更新、安裝）。",
       "newRemoteTitle": "要建立新的遠端配對嗎？",
-      "newRemoteBody": "Signet 會與您的裝置建立新的遠端配對，並放入 SideStore。裝置可能會詢問您是否信任此電腦。舊的遠端配對將失效。",
+      "newRemoteBody": "與您的裝置進行新的遠端配對，並將其放置在每個讀取該裝置的應用程式中。該裝置可能會要求您信任這台電腦。舊的遠端配對停止工作。",
       "newRemoteConfirm": "建立新的",
       "newRemoteWaiting": "若您的裝置詢問，請點一下「信任」並輸入其密碼。",
       "tag": "沒有配對檔案",

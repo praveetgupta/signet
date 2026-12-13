@@ -1168,7 +1168,8 @@
         "sidestore": "Refreshes and installs apps over Wi-Fi",
         "livecontainer": "Runs the apps inside it with JIT",
         "stikdebug": "Enables JIT for other apps",
-        "stikstore": "Installs apps from its own sources"
+        "stikstore": "Installs apps from its own sources",
+        "playport": "Enables JIT for games with its built-in helper"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Pairing files",
       "title": "Pairing files",
-      "hint": "A pairing file lets an app reach your device by itself, to refresh and install apps. Whoever holds it can use the device, so give one to your own apps only when their instructions ask for it.",
+      "hint": "A pairing file lets an app reach your device by itself, for example to refresh, install or debug apps. Whoever holds it can use the device, so give one to your own apps only when their instructions ask for it.",
       "reading": "Reading the pairing files…",
       "empty": "There are no pairing apps or apps installed by Signet on this device.",
       "classic": {
@@ -1356,7 +1357,7 @@
       "removeTitle": "Remove {name}’s pairing file?",
       "removeBody": "It can’t reach your device by itself any more (refreshing, installing) until a pairing file is placed again.",
       "newRemoteTitle": "Make a new remote pairing?",
-      "newRemoteBody": "Signet makes a new remote pairing with your device and places it in SideStore. The device may ask you to trust this computer. The old remote pairing stops working.",
+      "newRemoteBody": "A new remote pairing is made with your device and placed in every app that reads one. The device may ask you to trust this computer. The old remote pairing stops working.",
       "newRemoteConfirm": "Make a new one",
       "newRemoteWaiting": "If your device asks, tap Trust and enter its passcode.",
       "tag": "No pairing file",

@@ -1168,7 +1168,8 @@
         "sidestore": "Uudistaa ja asentaa sovelluksia Wi-Fillä",
         "livecontainer": "Ajaa sen sisällä olevia sovelluksia JIT:llä",
         "stikdebug": "Ottaa JIT:n käyttöön muille sovelluksille",
-        "stikstore": "Asentaa sovelluksia omista lähteistään"
+        "stikstore": "Asentaa sovelluksia omista lähteistään",
+        "playport": "Mahdollistaa JIT:n peleille sisäänrakennetun apuohjelman avulla"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Pariliitostiedostot",
       "title": "Pariliitostiedostot",
-      "hint": "Pariliitostiedoston avulla sovellus tavoittaa laitteesi itse sovellusten uudistamista ja asentamista varten. Sen haltija voi käyttää laitetta, joten anna sellainen omille sovelluksillesi vain, kun niiden ohjeet sitä pyytävät.",
+      "hint": "Pariliitostiedoston avulla sovellus pääsee laitteellesi itsestään esimerkiksi päivittämään, asentamaan tai virheenkorjaamaan sovelluksia. Laitetta voi käyttää kuka tahansa, joten anna se omille sovelluksille vain, kun heidän ohjeensa sitä pyytävät.",
       "reading": "Luetaan pariliitostiedostoja…",
       "empty": "Tällä laitteella ei ole pariliitossovelluksia eikä Signetn asentamia sovelluksia.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Poistetaanko sovelluksen {name} pariliitostiedosto?",
       "removeBody": "Se ei voi enää tavoittaa laitettasi itse (uudistaminen, asentaminen), ennen kuin pariliitostiedosto sijoitetaan uudelleen.",
       "newRemoteTitle": "Tehdäänkö uusi etäpariliitos?",
-      "newRemoteBody": "Signet tekee uuden etäpariliitoksen laitteesi kanssa ja sijoittaa sen SideStoreen. Laite voi pyytää sinua luottamaan tähän tietokoneeseen. Vanha etäpariliitos lakkaa toimimasta.",
+      "newRemoteBody": "Laitteeseesi luodaan uusi etäpariliitos, joka sijoitetaan jokaiseen sitä lukevaan sovellukseen. Laite saattaa pyytää sinua luottamaan tähän tietokoneeseen. Vanha etäpariliitos lakkaa toimimasta.",
       "newRemoteConfirm": "Tee uusi",
       "newRemoteWaiting": "Jos laitteesi kysyy, napauta Luota ja syötä sen pääsykoodi.",
       "tag": "Ei pariliitostiedostoa",

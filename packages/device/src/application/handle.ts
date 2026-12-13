@@ -31,6 +31,7 @@ import type {
   DeviceCheck,
   DeviceSession,
   InstallIpaOptions,
+  PairingFileTarget,
   PairingTarget,
   PlacedPairing,
   PlacePairingOptions,
@@ -76,7 +77,7 @@ export type DeviceHandle = {
    * targets are always explicit. Returns what was written.
    */
   placePairingFile(
-    targets: readonly AppFileTarget[],
+    targets: readonly PairingFileTarget[],
     options?: PlacePairingOptions
   ): Promise<PlacedPairing>
   appFileStatus(targets: readonly AppFileTarget[]): Promise<AppFileStatus[]>

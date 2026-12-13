@@ -2,7 +2,7 @@
 
 # Validation
 
-Last updated: 12 December 2026
+Last updated: 13 December 2026
 
 Signet separates automated verification from real-hardware validation. Passing unit tests or a simulated install is not treated as proof that a physical iPhone or iPad accepted an install.
 
@@ -29,6 +29,7 @@ The minimum matrix before a stable release is:
 | Wi-Fi | Cable pairing first, then install/refresh over the same network without a cable |
 | Apple account | Free Apple ID sign-in with trusted-device 2FA, expired session recovery, wrong-password handling, account sign-out, and an app using Increased Memory Limit (confirm whether Apple grants the capability and whether the signed profile/installed app receives it, including the reduced-memory fallback if Apple refuses) |
 | iOS versions | Oldest supported iOS for the chosen app, a current stable iOS/iPadOS, and an iOS 17.4+ device for remote-pairing/tunnel paths |
+| Remote-only pairing | Playport pairing placement on iOS 26+: house_arrest accepts whole-container access, the RP file lands at `Documents/StikJIT/pairingFile.plist` without classic pairing keys, and Playport's setup check accepts/imports it |
 | Expiry/refresh | App expiry display, manual refresh, automatic refresh where enabled, and behavior after the free-app/App ID quota is reached |
 | Failure recovery | Locked device, disconnected cable, wrong 2FA code, device not trusted, missing Developer Mode, full disk/network interruption |
 | Updates | Alpha-to-alpha automatic update on macOS `.zip`, Windows `.exe`, and Linux AppImage; update signature refusal for an altered file where practical |

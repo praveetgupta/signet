@@ -1168,7 +1168,8 @@
         "sidestore": "Rinnova e installa le app via Wi-Fi",
         "livecontainer": "Esegue le app al suo interno con JIT",
         "stikdebug": "Abilita il JIT per le altre app",
-        "stikstore": "Installa app dalle proprie fonti"
+        "stikstore": "Installa app dalle proprie fonti",
+        "playport": "Abilita JIT per i giochi con il suo helper integrato"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "File di associazione",
       "title": "File di associazione",
-      "hint": "Un file di associazione permette a un'app di raggiungere da sola il tuo dispositivo, per rinnovare e installare app. Chi lo possiede può usare il dispositivo, quindi dallo alle tue app solo quando le loro istruzioni lo richiedono.",
+      "hint": "Un file di associazione consente a un'app di raggiungere il tuo dispositivo da sola, ad esempio per aggiornare, installare o eseguire il debug delle app. Chi lo possiede può utilizzare il dispositivo, quindi datene uno alle vostre app solo quando le sue istruzioni lo richiedono.",
       "reading": "Lettura dei file di associazione…",
       "empty": "Su questo dispositivo non ci sono app di associazione né app installate da Signet.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Rimuovere il file di associazione di {name}?",
       "removeBody": "Non potrà più raggiungere da sola il tuo dispositivo (per rinnovare e installare) finché non viene inserito di nuovo un file di associazione.",
       "newRemoteTitle": "Creare una nuova associazione remota?",
-      "newRemoteBody": "Signet crea una nuova associazione remota con il tuo dispositivo e la inserisce in SideStore. Il dispositivo potrebbe chiederti di considerare attendibile questo computer. La vecchia associazione remota smette di funzionare.",
+      "newRemoteBody": "Viene effettuato un nuovo abbinamento remoto con il tuo dispositivo e inserito in ogni app che ne legge uno. Il dispositivo potrebbe chiederti di autorizzare questo computer. Il vecchio accoppiamento remoto smette di funzionare.",
       "newRemoteConfirm": "Creane una nuova",
       "newRemoteWaiting": "Se il dispositivo lo chiede, tocca Autorizza e inserisci il suo codice.",
       "tag": "Nessun file di associazione",

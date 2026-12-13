@@ -1168,7 +1168,8 @@
         "sidestore": "Actualise et installe des apps en Wi-Fi",
         "livecontainer": "Exécute les apps qu’elle contient avec JIT",
         "stikdebug": "Active JIT pour d’autres apps",
-        "stikstore": "Installe des apps depuis ses propres sources"
+        "stikstore": "Installe des apps depuis ses propres sources",
+        "playport": "Active JIT pour les jeux avec son assistant intégré"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Fichiers d’association",
       "title": "Fichiers d’association",
-      "hint": "Un fichier d’association permet à une app d’accéder toute seule à ton appareil, pour actualiser et installer des apps. Quiconque le détient peut utiliser l’appareil : n’en donne un à tes propres apps que si leurs instructions le demandent.",
+      "hint": "Un fichier de couplage permet à une application d'atteindre votre appareil par elle-même, par exemple pour actualiser, installer ou déboguer des applications. Celui qui le détient peut utiliser l'appareil, alors donnez-en un à vos propres applications uniquement lorsque leurs instructions le demandent.",
       "reading": "Lecture des fichiers d’association…",
       "empty": "Il n’y a sur cet appareil ni app d’association ni app installée par Signet.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Supprimer le fichier d’association de {name} ?",
       "removeBody": "Elle ne pourra plus accéder toute seule à ton appareil (actualisation, installation) tant qu’un fichier d’association n’est pas placé à nouveau.",
       "newRemoteTitle": "Créer une nouvelle association à distance ?",
-      "newRemoteBody": "Signet crée une nouvelle association à distance avec ton appareil et la place dans SideStore. L’appareil peut te demander de faire confiance à cet ordinateur. L’ancienne association à distance cesse de fonctionner.",
+      "newRemoteBody": "Un nouveau couplage à distance est effectué avec votre appareil et placé dans chaque application qui en lit un. L'appareil peut vous demander de faire confiance à cet ordinateur. L'ancien appairage à distance ne fonctionne plus.",
       "newRemoteConfirm": "En créer une nouvelle",
       "newRemoteWaiting": "Si ton appareil le demande, touche Se fier et saisis son code.",
       "tag": "Pas de fichier d’association",

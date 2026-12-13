@@ -1168,7 +1168,8 @@
         "sidestore": "Osvježava i instalira aplikacije putem Wi-Fi-ja",
         "livecontainer": "Pokreće aplikacije unutar sebe s JIT-om",
         "stikdebug": "Omogućuje JIT za druge aplikacije",
-        "stikstore": "Instalira aplikacije iz vlastitih izvora"
+        "stikstore": "Instalira aplikacije iz vlastitih izvora",
+        "playport": "Omogućuje JIT za igre sa svojim ugrađenim pomagačem"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Datoteke za uparivanje",
       "title": "Datoteke za uparivanje",
-      "hint": "Datoteka za uparivanje omogućuje aplikaciji da sama dođe do tvog uređaja kako bi osvježavala i instalirala aplikacije. Tko je ima, može koristiti uređaj pa je svojim aplikacijama daj samo kad njihove upute to traže.",
+      "hint": "Datoteka za uparivanje omogućuje aplikaciji da sama dođe do vašeg uređaja, na primjer za osvježavanje, instaliranje ili uklanjanje pogrešaka u aplikacijama. Svatko tko ga drži može koristiti uređaj, stoga ga dajte svojim aplikacijama samo kada njihove upute to traže.",
       "reading": "Čitanje datoteka za uparivanje…",
       "empty": "Na ovom uređaju nema aplikacija za uparivanje ni aplikacija koje je instalirao Signet.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Ukloniti datoteku za uparivanje aplikacije {name}?",
       "removeBody": "Aplikacija više neće sama moći doći do tvog uređaja (osvježavanje, instalacija) dok se datoteka za uparivanje ponovno ne postavi.",
       "newRemoteTitle": "Napraviti novo udaljeno uparivanje?",
-      "newRemoteBody": "Signet izrađuje novo udaljeno uparivanje s tvojim uređajem i postavlja ga u SideStore. Uređaj će možda tražiti da vjeruješ ovom računalu. Staro udaljeno uparivanje prestaje raditi.",
+      "newRemoteBody": "Novo daljinsko uparivanje se vrši s vašim uređajem i postavlja u svaku aplikaciju koja ga čita. Uređaj može od vas tražiti da vjerujete ovom računalu. Staro daljinsko uparivanje prestaje raditi.",
       "newRemoteConfirm": "Napravi novo",
       "newRemoteWaiting": "Ako uređaj pita, dodirni Vjeruj i unesi njegovu šifru.",
       "tag": "Nema datoteke za uparivanje",

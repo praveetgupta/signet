@@ -9,6 +9,7 @@ export const pairingDetail = (
   format: Formatters,
   app: AppPairing
 ): string | undefined => {
+  if (app.classic === undefined) return undefined
   if (app.kind === 'own' && app.classic === 'missing')
     return t('apps.pairing.detail.ownNone')
   if (app.classic === 'missing') return t('apps.pairing.detail.needed')

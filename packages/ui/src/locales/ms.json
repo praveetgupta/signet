@@ -1168,7 +1168,8 @@
         "sidestore": "Menyegar semula dan memasang apl melalui Wi-Fi",
         "livecontainer": "Menjalankan apl di dalamnya dengan JIT",
         "stikdebug": "Mendayakan JIT untuk apl lain",
-        "stikstore": "Memasang apl daripada sumbernya sendiri"
+        "stikstore": "Memasang apl daripada sumbernya sendiri",
+        "playport": "Mendayakan JIT untuk permainan dengan pembantu terbina dalamnya"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Fail pemasangan",
       "title": "Fail pemasangan",
-      "hint": "Fail pemasangan membolehkan apl mencapai peranti anda dengan sendirinya, untuk menyegar semula dan memasang apl. Sesiapa yang memegangnya boleh menggunakan peranti, jadi berikan satu kepada apl anda sendiri hanya apabila arahannya memintanya.",
+      "hint": "Fail berpasangan membolehkan apl mencapai peranti anda dengan sendirinya, contohnya untuk memuat semula, memasang atau nyahpepijat apl. Sesiapa yang memegangnya boleh menggunakan peranti itu, jadi berikan satu kepada apl anda sendiri hanya apabila arahan mereka memintanya.",
       "reading": "Membaca fail pemasangan…",
       "empty": "Tiada apl pemasangan atau apl yang dipasang oleh Signet pada peranti ini.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Buang fail pemasangan {name}?",
       "removeBody": "Ia tidak lagi dapat mencapai peranti anda dengan sendirinya (menyegar semula, memasang) sehingga fail pemasangan diletakkan semula.",
       "newRemoteTitle": "Buat pemasangan jauh baharu?",
-      "newRemoteBody": "Signet membuat pemasangan jauh baharu dengan peranti anda dan meletakkannya dalam SideStore. Peranti mungkin meminta anda mempercayai komputer ini. Pemasangan jauh yang lama berhenti berfungsi.",
+      "newRemoteBody": "Gandingan jauh baharu dibuat dengan peranti anda dan diletakkan dalam setiap apl yang membacanya. Peranti mungkin meminta anda mempercayai komputer ini. Gandingan jauh lama berhenti berfungsi.",
       "newRemoteConfirm": "Buat yang baharu",
       "newRemoteWaiting": "Jika peranti anda bertanya, ketik Percayai dan masukkan kod laluannya.",
       "tag": "Tiada fail pemasangan",

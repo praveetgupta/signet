@@ -1168,7 +1168,8 @@
         "sidestore": "Odświeża i instaluje aplikacje przez Wi-Fi",
         "livecontainer": "Uruchamia aplikacje wewnątrz siebie z JIT",
         "stikdebug": "Włącza JIT dla innych aplikacji",
-        "stikstore": "Instaluje aplikacje z własnych źródeł"
+        "stikstore": "Instaluje aplikacje z własnych źródeł",
+        "playport": "Włącza JIT dla gier z wbudowanym pomocnikiem"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Pliki parowania",
       "title": "Pliki parowania",
-      "hint": "Plik parowania pozwala aplikacji samodzielnie połączyć się z urządzeniem, aby odświeżać i instalować aplikacje. Kto go ma, może używać urządzenia, więc dawaj go tylko własnym aplikacjom i tylko wtedy, gdy ich instrukcja o to prosi.",
+      "hint": "Plik parowania pozwala aplikacji samodzielnie dotrzeć do Twojego urządzenia, na przykład w celu odświeżenia, zainstalowania lub debugowania aplikacji. Osoba, która go trzyma, może korzystać z urządzenia, więc daj go swoim aplikacjom tylko wtedy, gdy poproszą o to instrukcje.",
       "reading": "Odczytywanie plików parowania…",
       "empty": "Na tym urządzeniu nie ma aplikacji do parowania ani aplikacji zainstalowanych przez Signet.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "Usunąć plik parowania aplikacji {name}?",
       "removeBody": "Nie będzie mogła samodzielnie połączyć się z Twoim urządzeniem (odświeżanie, instalowanie), dopóki plik parowania nie zostanie umieszczony ponownie.",
       "newRemoteTitle": "Utworzyć nowe parowanie zdalne?",
-      "newRemoteBody": "Signet tworzy nowe parowanie zdalne z Twoim urządzeniem i umieszcza je w SideStore. Urządzenie może poprosić o zaufanie temu komputerowi. Stare parowanie zdalne przestaje działać.",
+      "newRemoteBody": "Z Twoim urządzeniem zostanie wykonane nowe zdalne parowanie i umieszczone w każdej aplikacji, która je odczytuje. Urządzenie może poprosić Cię o zaufanie temu komputerowi. Stare zdalne parowanie przestaje działać.",
       "newRemoteConfirm": "Utwórz nowe",
       "newRemoteWaiting": "Jeśli urządzenie zapyta, dotknij Ufaj i wpisz jego kod.",
       "tag": "Brak pliku parowania",

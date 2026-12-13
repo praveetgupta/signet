@@ -103,13 +103,18 @@ const placeStep = (runtime: FlowRuntime): Step<PairingState> => ({
         await resetDeviceAfterConnectionFailure(runtime, error)
         throw error
       })
+    const allPlaced = [...classic, ...remote]
     context.detail(
       remote.length > 0
-        ? { kind: 'pairing', apps: placedApps(targets, classic), remote: true }
-        : { kind: 'pairing', apps: placedApps(targets, classic) }
+        ? {
+            kind: 'pairing',
+            apps: placedApps(targets, allPlaced),
+            remote: true
+          }
+        : { kind: 'pairing', apps: placedApps(targets, allPlaced) }
     )
 
-    return { placed: [...classic, ...remote] }
+    return { placed: allPlaced }
   }
 })
 

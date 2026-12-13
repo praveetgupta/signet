@@ -19,6 +19,7 @@ export type {
   InstallIpaProgress,
   InstallStage,
   OpenSessionOptions,
+  PairingFileTarget,
   PairingProgress,
   PairingTarget,
   PairMethod,
@@ -60,6 +61,7 @@ export {
   findPairingApps,
   matchesBundleId,
   PAIRING_APPS,
+  pairingWriteTargets,
   remotePairingTargets,
   supportsRemotePairing
 } from '@device/domain/pairing-apps.ts'

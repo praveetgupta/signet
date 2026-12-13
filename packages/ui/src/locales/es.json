@@ -1168,7 +1168,8 @@
         "sidestore": "Renueva e instala apps por Wi-Fi",
         "livecontainer": "Ejecuta con JIT las apps que lleva dentro",
         "stikdebug": "Activa JIT para otras apps",
-        "stikstore": "Instala apps desde sus propias fuentes"
+        "stikstore": "Instala apps desde sus propias fuentes",
+        "playport": "Habilita JIT para juegos con su ayuda incorporada"
       }
     }
   },
@@ -1317,7 +1318,7 @@
     "pairing": {
       "open": "Archivos de emparejamiento",
       "title": "Archivos de emparejamiento",
-      "hint": "Un archivo de emparejamiento permite que una app acceda a tu dispositivo por sí sola, para renovar e instalar apps. Quien lo tenga puede usar el dispositivo, así que dáselo solo a tus propias apps cuando sus instrucciones lo pidan.",
+      "hint": "Un archivo de emparejamiento permite que una aplicación llegue a su dispositivo por sí sola, por ejemplo, para actualizar, instalar o depurar aplicaciones. Quien lo tenga puede utilizar el dispositivo, así que dale uno a tus propias aplicaciones sólo cuando sus instrucciones lo soliciten.",
       "reading": "Leyendo los archivos de emparejamiento…",
       "empty": "No hay apps de emparejamiento ni apps instaladas por Signet en este dispositivo.",
       "classic": {
@@ -1355,7 +1356,7 @@
       "removeTitle": "¿Quitar el archivo de emparejamiento de {name}?",
       "removeBody": "Ya no podrá acceder a tu dispositivo por sí sola (renovar, instalar) hasta que se vuelva a colocar un archivo de emparejamiento.",
       "newRemoteTitle": "¿Crear un nuevo emparejamiento remoto?",
-      "newRemoteBody": "Signet crea un nuevo emparejamiento remoto con tu dispositivo y lo coloca en SideStore. Puede que el dispositivo te pida confiar en este ordenador. El emparejamiento remoto anterior deja de funcionar.",
+      "newRemoteBody": "Se realiza un nuevo emparejamiento remoto con su dispositivo y se coloca en cada aplicación que lee uno. Es posible que el dispositivo le solicite que confíe en esta computadora. El antiguo emparejamiento remoto deja de funcionar.",
       "newRemoteConfirm": "Crear uno nuevo",
       "newRemoteWaiting": "Si tu dispositivo lo pide, toca Confiar e introduce su código.",
       "tag": "Sin archivo de emparejamiento",

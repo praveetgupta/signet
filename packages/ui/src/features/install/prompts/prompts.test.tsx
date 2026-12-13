@@ -17,6 +17,7 @@ const actions = () => ({
 const PAIRING_APPS = [
   { bundleId: 'com.SideStore.SideStore', appName: 'SideStore' },
   { bundleId: 'com.kdt.livecontainer', appName: 'LiveContainer' },
+  { bundleId: 'dev.playport.app.TEAM000001', appName: 'Playport' },
   { bundleId: 'org.example.other', appName: 'Other' }
 ]
 
@@ -93,17 +94,21 @@ describe('the run’s questions', () => {
     expect(
       within(dialog).getByText(t('prompts.pairing.purpose.sidestore'))
     ).toBeDefined()
+    expect(
+      within(dialog).getByText(t('prompts.pairing.purpose.playport'))
+    ).toBeDefined()
     expect(within(dialog).getByText('org.example.other')).toBeDefined()
 
     await user.click(within(dialog).getByRole('checkbox', { name: /Other/ }))
     await user.click(
       within(dialog).getByRole('button', {
-        name: t('prompts.pairing.place', { count: 2 })
+        name: t('prompts.pairing.place', { count: 3 })
       })
     )
     expect(props.onAnswer).toHaveBeenCalledWith([
       'com.SideStore.SideStore',
-      'com.kdt.livecontainer'
+      'com.kdt.livecontainer',
+      'dev.playport.app.TEAM000001'
     ])
   })
 

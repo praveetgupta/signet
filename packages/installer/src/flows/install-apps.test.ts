@@ -457,6 +457,26 @@ describe('installApps', () => {
     ])
   })
 
+  it('gives Playport only its remote-only pairing target', async () => {
+    const h = createHarness({ device: { remotePairing: true } })
+    const result = await h.engine.installApps(
+      install([{ kind: 'catalog', appId: 'playport' }]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(h.devices.calls.placed).toEqual([
+      [
+        {
+          bundleId: `dev.playport.app.${FREE_TEAM.id}`,
+          path: 'Documents/StikJIT/pairingFile.plist',
+          format: 'remote',
+          mode: 'container'
+        }
+      ]
+    ])
+  })
+
   it('places no pairing file when no app needs one', async () => {
     const h = createHarness()
     const handle = h.engine.installApps(install([file('one.ipa')]), {

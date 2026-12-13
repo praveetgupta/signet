@@ -24,7 +24,8 @@ import {
   type AppFileTarget,
   type DeviceHandle,
   findPairingApps,
-  type PairingApp
+  type PairingApp,
+  pairingWriteTargets
 } from '@signet/device'
 import {
   compact,
@@ -96,8 +97,18 @@ const pairingAppsOn = async (
   }
 }
 
-const targetsOf = (bundleId: string, paths: readonly string[]) =>
-  paths.map((path): AppFileTarget => ({ bundleId, path }))
+const targetsOf = (
+  bundleId: string,
+  paths: readonly string[],
+  container = false
+) =>
+  paths.map(
+    (path): AppFileTarget => ({
+      bundleId,
+      path,
+      ...(container ? { mode: 'container' as const } : {})
+    })
+  )
 
 const withHandle = async <T>(
   deps: InstallerDeps,
@@ -128,7 +139,7 @@ export const pairingFiles = async (
     for (const { app, installed } of known) {
       const classic = await classicPairingOf(
         handle,
-        targetsOf(installed.bundleId, app.files)
+        targetsOf(installed.bundleId, app.files, app.container)
       )
       const remoteFiles = app.remoteFiles ?? []
       knownRows.push(
@@ -136,13 +147,13 @@ export const pairingFiles = async (
           bundleId: installed.bundleId,
           name: installed.name,
           kind: 'known' as const,
-          classic: classic.state,
-          placedAt: classic.placedAt,
+          classic: app.files.length > 0 ? classic.state : undefined,
+          placedAt: app.files.length > 0 ? classic.placedAt : undefined,
           remote:
             remoteOn && remoteFiles.length > 0
               ? await remotePairingOf(
                   handle,
-                  targetsOf(installed.bundleId, remoteFiles)
+                  targetsOf(installed.bundleId, remoteFiles, app.container)
                 )
               : undefined
         })
@@ -215,7 +226,7 @@ export const placeAppPairing = async (
   const place = await placesFor(deps, input, input.path)
   if (place.kind === 'known') {
     await withHandle(deps, input.udid, (handle) =>
-      handle.placePairingFile(targetsOf(input.bundleId, place.app.files))
+      handle.placePairingFile(pairingWriteTargets(place.app, input.bundleId))
     )
     return
   }
@@ -245,8 +256,9 @@ export const removeAppPairing = async (
     place.kind === 'known'
       ? [...place.app.files, ...(place.app.remoteFiles ?? [])]
       : [place.path]
+  const container = place.kind === 'known' ? place.app.container : false
   await withHandle(deps, query.udid, async (handle) => {
-    for (const target of targetsOf(query.bundleId, paths))
+    for (const target of targetsOf(query.bundleId, paths, container))
       await handle.removeAppFile(target)
   })
   if (place.kind === 'own') {
@@ -276,7 +288,7 @@ export const newRemotePairing = async (
   await withHandle(deps, query.udid, (handle) =>
     handle.placePairingFile(
       readers.flatMap(({ app, installed }) =>
-        targetsOf(installed.bundleId, app.files)
+        pairingWriteTargets(app, installed.bundleId)
       ),
       { newRemotePairing: true }
     )
