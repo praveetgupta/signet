@@ -63,6 +63,52 @@ describe('the Preload page', () => {
     )
   })
 
+  it('asks before sharing the certificate with a manually imported store', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addLink(user, 'https://example.com/AltStore.ipa')
+    await row('AltStore')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+
+    await user.click(installButton())
+    const dialog = await screen.findByRole('dialog')
+
+    expect(
+      within(dialog).getByText(t('prompts.share.title', { app: 'AltStore' }))
+    ).toBeDefined()
+    expect(within(dialog).getByText(t('prompts.share.body'))).toBeDefined()
+    expect(
+      within(dialog).getByText(/server or companion service/)
+    ).toBeDefined()
+
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: new RegExp(t('prompts.share.no'))
+      })
+    )
+
+    expect(
+      await screen.findByText(t('install.run.report.notShared'), undefined, {
+        timeout: 10_000
+      })
+    ).toBeDefined()
+    expect(
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: t('preload.run.title.completed', {
+            count: 1,
+            app: 'AltStore'
+          })
+        },
+        { timeout: 10_000 }
+      )
+    ).toBeDefined()
+  }, 20_000)
+
   it('adds apps from the catalog, the file dialog and a link, each read by the Engine', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

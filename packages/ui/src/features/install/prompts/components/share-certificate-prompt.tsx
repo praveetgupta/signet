@@ -5,7 +5,7 @@ import type { PromptProps } from '@ui/components/prompts/prompt-props.ts'
 import { PromptShell } from '@ui/components/prompts/prompt-shell.tsx'
 import { useChosenAnswer } from '@ui/features/install/prompts/hooks/use-chosen-answer.ts'
 
-/** An imported IPA looks like SideStore: whether it gets the signing certificate, so it can refresh apps itself. */
+/** An imported IPA looks like a supported certificate-refresh store: whether it gets the signing certificate. */
 export const ShareCertificatePrompt = ({
   data,
   onAnswer,

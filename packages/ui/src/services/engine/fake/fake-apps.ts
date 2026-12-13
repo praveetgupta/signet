@@ -204,6 +204,7 @@ export const fakeAppFor = (source: FakeAppSource): FakeApp => {
     extensions: name.includes('Widget') ? 1 : 0,
     isCatalog: false,
     isDirect: source.kind === 'url',
+    isInstalled: source.kind === 'installed',
     checksumVerified: source.kind === 'url' && source.sha256 !== undefined,
     needsIos: name.includes('Future') ? '27.0' : undefined
   }

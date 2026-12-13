@@ -138,6 +138,8 @@ export type FakeApp = {
   readonly size?: number | undefined
   /** A direct link: downloaded in the run like the real Engine. */
   readonly isDirect?: boolean | undefined
+  /** An app already on the device: its kept certificate trust is reused without asking again. */
+  readonly isInstalled?: boolean | undefined
   /** Whether its download carried a SHA-256 (catalog apps leave this undefined: always verified). */
   readonly checksumVerified?: boolean | undefined
   /** On the device already, in this version. */

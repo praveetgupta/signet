@@ -1,8 +1,9 @@
 // The fake installApps: the Engine's steps for a list of apps, with their real ids (`inspect-0`, `install-1`):
 // each app found and checked, the Apple account once, then each app provisioned, signed and installed, and
-// SideStore given the pairing file when it is in the list. The fake refreshApps adds the apps that only get new
-// profiles after them (`profiles-2`), and skips the certificate and App IDs when nothing is signed again.
-import { StepLabel } from '@signet/rpc'
+// SideStore given the pairing file when it is in the list. A manually added store asks before certificate sharing.
+// The fake refreshApps adds the apps that only get new profiles after them (`profiles-2`), and skips the
+// certificate and App IDs when nothing is signed again.
+import { PromptKind, StepLabel } from '@signet/rpc'
 import {
   certificate,
   checkDevice,
@@ -21,8 +22,28 @@ import type { FakeWorld } from '@ui/services/engine/fake/fake-world.ts'
 import type {
   FakeApp,
   FakeInstallState,
-  ScriptedStep
+  ScriptedStep,
+  StepBody
 } from '@ui/services/engine/fake/types.ts'
+
+const certificateSharing =
+  (app: FakeApp): StepBody =>
+  async (_state, context) => {
+    const bundleId = app.name.includes('AltStore')
+      ? 'com.rileytestut.AltStore'
+      : 'com.SideStore.SideStore'
+    const approved = await context.prompt<boolean>({
+      kind: PromptKind.ShareCertificate,
+      data: { appName: app.name, bundleId }
+    })
+    context.detail({ kind: 'certificate-shared', isShared: approved })
+    return undefined
+  }
+
+const isManualCertificateStore = (app: FakeApp) =>
+  !app.isCatalog &&
+  !app.isInstalled &&
+  (app.name.includes('AltStore') || app.name.includes('SideStore'))
 
 const prepareSteps = (
   world: FakeWorld,
@@ -66,7 +87,18 @@ const prepareSteps = (
       version: app.version,
       extensions: app.extensions
     })
-  )
+  ),
+  ...(isManualCertificateStore(app)
+    ? [
+        step(
+          world,
+          `certificate-sharing-${index}`,
+          StepLabel.certificateSharing,
+          1,
+          certificateSharing(app)
+        )
+      ]
+    : [])
 ]
 
 const installSteps = (
