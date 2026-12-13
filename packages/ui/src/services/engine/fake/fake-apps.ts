@@ -111,6 +111,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true,
     size: 28_187_923
   },
+  xenios: {
+    name: 'XeniOS',
+    version: '2.3.5',
+    extensions: 0,
+    isCatalog: true,
+    size: 41_096_850
+  },
   utm: { name: 'UTM', version: '5.0.9', extensions: 1, isCatalog: true },
   'utm-se': {
     name: 'UTM SE',

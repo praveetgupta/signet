@@ -17,6 +17,10 @@ export const RETROARCH_APP_ICON_URL =
 export const SCUMMVM_APP_ICON_URL =
   'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dc/09/99/dc0999e9-f4fb-66ec-5b8a-08d63efecd81/AppIcon-0-1x_U007epad-0-11-0-85-220-0.png/512x512bb.jpg'
 
+/** XeniOS's explicitly CC-licensed repository artwork, pinned to the reviewed commit because its release is a pinned direct download. */
+export const XENIOS_APP_ICON_URL =
+  'https://raw.githubusercontent.com/xenios-jp/XeniOS/0761cac73829cbb7dc2b85ba4060fe01e6d4bb27/assets/icon/256.png'
+
 const entries = [
   {
     id: 'code',
@@ -35,6 +39,12 @@ const entries = [
     bundleId: 'org.scummvm.scummvm',
     iconUrl: SCUMMVM_APP_ICON_URL,
     tint: '#CC6600'
+  },
+  {
+    id: 'xenios',
+    bundleId: 'com.xenios.jp',
+    iconUrl: XENIOS_APP_ICON_URL,
+    tint: '#EAB308'
   }
 ] as const
 

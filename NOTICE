@@ -16,5 +16,12 @@ Catalog application icons are used only to identify the corresponding upstream
 apps. They remain the copyrights and trademarks of their respective projects;
 inclusion does not imply endorsement by those projects. The small website copies
 in website/assets/catalog-icons are resized from the upstream artwork referenced
-by catalog/sources.json or, for Code, RetroArch and ScummVM, the official App Store
-artwork for the same app.
+by catalog/sources.json or the release-reviewed supplementary artwork recorded in
+packages/catalog/src/domain/supplementary-artwork.ts.
+
+The XeniOS icon artwork in the XeniOS repository is licensed under Creative
+Commons Attribution-ShareAlike 4.0 International:
+https://creativecommons.org/licenses/by-sa/4.0/
+The resized XeniOS website copy is shared under that same license, with
+attribution to the XeniOS project (https://github.com/xenios-jp/XeniOS) and
+the upstream Xenia project (https://github.com/xenia-project/xenia).

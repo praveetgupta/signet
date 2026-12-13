@@ -24,6 +24,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     provenance: 'preload.catalog.provenance',
     dolphinios: 'preload.catalog.dolphinios',
     vcmi: 'preload.catalog.vcmi',
+    xenios: 'preload.catalog.xenios',
     utm: 'preload.catalog.utm',
     'utm-se': 'preload.catalog.utmSe',
     stikdebug: 'preload.catalog.stikdebug',
@@ -41,7 +42,8 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   scummvm: 'preload.catalogDetails.scummvm',
   provenance: 'preload.catalogDetails.provenance',
   dolphinios: 'preload.catalogDetails.dolphinios',
-  vcmi: 'preload.catalogDetails.vcmi'
+  vcmi: 'preload.catalogDetails.vcmi',
+  xenios: 'preload.catalogDetails.xenios'
 }
 
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */

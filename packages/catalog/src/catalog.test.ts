@@ -20,7 +20,8 @@ import {
   CODE_APP_ICON_URL,
   RETROARCH_APP_ICON_URL,
   SCUMMVM_APP_ICON_URL,
-  withSupplementaryArtwork
+  withSupplementaryArtwork,
+  XENIOS_APP_ICON_URL
 } from '@catalog/domain/supplementary-artwork.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
 import { createMemorySourceStore } from '@catalog/infrastructure/memory-source-store.ts'
@@ -235,6 +236,10 @@ describe('manifest', () => {
       (app) => app.id === 'scummvm'
     )
     expect(undecoratedScummVM).not.toHaveProperty('iconUrl')
+    const undecoratedXeniOS = DEFAULT_MANIFEST.apps.find(
+      (app) => app.id === 'xenios'
+    )
+    expect(undecoratedXeniOS).not.toHaveProperty('iconUrl')
 
     const code = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
       (app) => app.id === 'code'
@@ -259,6 +264,14 @@ describe('manifest', () => {
       bundleId: 'org.scummvm.scummvm',
       iconUrl: SCUMMVM_APP_ICON_URL,
       tint: '#CC6600'
+    })
+    const xenios = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
+      (app) => app.id === 'xenios'
+    )
+    expect(xenios).toMatchObject({
+      bundleId: 'com.xenios.jp',
+      iconUrl: XENIOS_APP_ICON_URL,
+      tint: '#EAB308'
     })
     expect(
       withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(

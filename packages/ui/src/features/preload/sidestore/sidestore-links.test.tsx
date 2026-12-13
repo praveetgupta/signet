@@ -390,6 +390,38 @@ describe('SideStore links', () => {
     expect(
       within(dolphinios).queryByText(t('preload.catalog.dolphinios'))
     ).toBeNull()
+
+    await user.click(
+      within(dolphinios).getByRole('button', {
+        name: t('preload.detail.close')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'XeniOS' })
+      })
+    )
+
+    const xenios = await screen.findByRole('dialog')
+
+    expect(
+      within(xenios).getAllByText(/2\.3\.5 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(xenios).getByText('41.1 MB')).toBeDefined()
+    expect(within(xenios).getByText(/requires iOS\/iPadOS 26/)).toBeDefined()
+    expect(within(xenios).getByText(/universal\.js/)).toBeDefined()
+    expect(
+      within(xenios).getByText(/optional crash\/performance diagnostics/)
+    ).toBeDefined()
+    expect(
+      within(xenios).getByText(/device IP address and a profile ID/)
+    ).toBeDefined()
+    expect(
+      within(xenios).getByText(/Compatibility reports are public/)
+    ).toBeDefined()
+    expect(within(xenios).getByText(/no Apple privacy manifest/)).toBeDefined()
+    expect(within(xenios).queryByText(t('preload.catalog.xenios'))).toBeNull()
   })
 
   it('adds a catalog app on the channel picked in its details', async () => {

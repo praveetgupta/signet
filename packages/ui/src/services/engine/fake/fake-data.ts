@@ -440,6 +440,26 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'xenios',
+    name: 'XeniOS',
+    bundleId: 'com.xenios.jp',
+    kind: 'app',
+    license: 'BSD-3-Clause / LGPL-2.1',
+    minimumIos: '26.0',
+    iconUrl:
+      'https://raw.githubusercontent.com/xenios-jp/XeniOS/0761cac73829cbb7dc2b85ba4060fe01e6d4bb27/assets/icon/256.png',
+    tint: '#EAB308',
+    channels: {
+      stable: {
+        url: 'https://github.com/xenios-jp/XeniOS/releases/download/release-v2.3.5-build-12326/xenios_ios_iphone_ipad.ipa',
+        sha256:
+          'd5f30d9cf8d78748fd0ad767f3570744ac98551bcae0ace586cc89d318646fad',
+        size: 41_096_850,
+        version: '2.3.5'
+      }
+    }
+  },
+  {
     id: 'utm',
     name: 'UTM',
     bundleId: 'com.utmapp.UTM',
