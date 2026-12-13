@@ -211,6 +211,48 @@ describe('reconcileForSideload with Extensions/ and Watch/', () => {
 })
 
 describe('profile-granted capabilities', () => {
+  it('preserves HealthKit background delivery only when the profile grants HealthKit', async () => {
+    const original = createDict([
+      ['com.apple.developer.healthkit.background-delivery', true]
+    ])
+    const tree = fixtureAppTree()
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(fileAt(tree, 'Test'), original),
+      0o755
+    )
+
+    const granted = await reconcileForSideload(
+      tree,
+      await options([['com.apple.developer.healthkit', true]]),
+      silentLogger
+    )
+    expect(
+      granted.provisioning.get('')?.entitlements.dict[
+        'com.apple.developer.healthkit.background-delivery'
+      ]
+    ).toBe(true)
+
+    const refusedTree = fixtureAppTree()
+    setFile(
+      refusedTree,
+      'Test',
+      await withEntitlements(fileAt(refusedTree, 'Test'), original),
+      0o755
+    )
+    const refused = await reconcileForSideload(
+      refusedTree,
+      await options(),
+      silentLogger
+    )
+    expect(
+      refused.provisioning.get('')?.entitlements.dict[
+        'com.apple.developer.healthkit.background-delivery'
+      ]
+    ).toBeUndefined()
+  })
+
   it('signs with Increased Memory Limit when the bundle profile grants it', async () => {
     const result = await reconcileForSideload(
       fixtureAppTree(),

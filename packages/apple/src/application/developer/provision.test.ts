@@ -42,16 +42,19 @@ type Fixture = {
   readonly ctx: DeveloperContext
   readonly actions: readonly string[]
   readonly enabled: readonly string[]
+  readonly featureUpdates: readonly (readonly (readonly [string, unknown])[])[]
   readonly warnings: readonly unknown[]
 }
 
 /** A developer context that speaks just enough plist for `provisionApp`, recording the write order. */
 const fixture = ({
   existing = [] as readonly AppId[],
-  failCapability = false
+  failCapability = false,
+  failFeatureUpdate = false
 } = {}): Fixture => {
   const actions: string[] = []
   const enabled: string[] = []
+  const featureUpdates: (readonly (readonly [string, unknown])[])[] = []
   const warnings: unknown[] = []
   const createdAppIds: AppId[] = []
   const deps = {
@@ -104,6 +107,11 @@ const fixture = ({
 
         return createDict([['appId', appIdEntry(identifier, created.id)]])
       }
+      if (action === 'updateAppId') {
+        featureUpdates.push(fields)
+        if (failFeatureUpdate) throw new Error('feature refused')
+        return createDict()
+      }
       if (action === 'downloadTeamProvisioningProfile') {
         const id = String(fields.find(([key]) => key === 'appIdId')?.[1])
         const appId = [...existing, ...createdAppIds].find(
@@ -124,7 +132,7 @@ const fixture = ({
     uncancelledTeamRequest: async () => createDict()
   }
 
-  return { ctx, actions, enabled, warnings }
+  return { ctx, actions, enabled, featureUpdates, warnings }
 }
 
 const provision = async (fixtureValue: Fixture, increasedMemoryLimit = true) =>
@@ -190,6 +198,127 @@ describe('provisionApp increased memory capability', () => {
     await provision(h, false)
 
     expect(h.enabled).toEqual([])
+  })
+
+  it('enables declared free-team capabilities before memory and profile download', async () => {
+    const h = fixture()
+    await provisionApp(h.ctx, {
+      team,
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          increasedMemoryLimit: true,
+          capabilities: [
+            { kind: 'healthkit' },
+            { kind: 'homekit' },
+            { kind: 'inter-app-audio' },
+            { kind: 'wireless-accessory-configuration' },
+            { kind: 'data-protection', level: 'unless-open' }
+          ]
+        }
+      ]
+    })
+
+    expect(h.featureUpdates).toEqual([
+      [
+        ['appIdId', 'created-1'],
+        ['HK421J6T7P', true],
+        ['homeKit', true],
+        ['IAD53UNK2F', true],
+        ['WC421J6T7P', true],
+        ['dataProtection', 'unlessopen']
+      ]
+    ])
+    expect(h.actions).toEqual([
+      'listDevices',
+      'addDevice',
+      'listAppIds',
+      'addAppId',
+      `enable-memory:${mainIdentifier}`,
+      'updateAppId',
+      'downloadTeamProvisioningProfile'
+    ])
+  })
+
+  it('skips legacy capability updates already present on a reused App ID', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict([
+            ['HK421J6T7P', true],
+            ['dataProtection', 'complete']
+          ])
+        }
+      ]
+    })
+    await provisionApp(h.ctx, {
+      team,
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          capabilities: [
+            { kind: 'healthkit' },
+            { kind: 'data-protection', level: 'complete' }
+          ]
+        }
+      ]
+    })
+
+    expect(h.featureUpdates).toEqual([])
+    expect(h.actions).toEqual([
+      'listDevices',
+      'addDevice',
+      'listAppIds',
+      'downloadTeamProvisioningProfile'
+    ])
+  })
+
+  it('continues to profiles when Apple refuses a legacy capability update', async () => {
+    const h = fixture({ failFeatureUpdate: true })
+    const result = await provisionApp(h.ctx, {
+      team,
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          capabilities: [{ kind: 'healthkit' }]
+        }
+      ]
+    })
+
+    expect(result.profiles.has(mainIdentifier)).toBe(true)
+    expect(h.warnings).toHaveLength(1)
+  })
+
+  it('counts legacy feature updates as App ID provisioning requests', async () => {
+    const h = fixture()
+    const progress: ProvisionProgress[] = []
+    await provisionApp(h.ctx, {
+      team,
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          capabilities: [{ kind: 'healthkit' }]
+        }
+      ],
+      onProgress: (event) => progress.push(event)
+    })
+
+    expect(progress.filter((event) => event.task === 'app-ids')).toEqual([
+      { task: 'app-ids', done: 1, total: 2, fraction: 3 / 5 },
+      { task: 'app-ids', done: 2, total: 2, fraction: 4 / 5 }
+    ])
+    expect(progress.at(-1)?.fraction).toBe(1)
   })
 
   it('counts capability writes as App ID provisioning requests', async () => {

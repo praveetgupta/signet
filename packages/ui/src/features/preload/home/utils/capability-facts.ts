@@ -31,18 +31,29 @@ export const notableEntitlements = (
       key !== 'com.apple.developer.team-identifier' &&
       (key.startsWith('com.apple.developer.') ||
         key === 'get-task-allow' ||
-        key === 'aps-environment')
+        key === 'aps-environment' ||
+        key === 'inter-app-audio' ||
+        key === 'com.apple.external-accessory.wireless-configuration')
   )
 
-const INCREASED_MEMORY_LIMIT =
-  'com.apple.developer.kernel.increased-memory-limit'
+const PROVISIONED_ENTITLEMENTS = new Set([
+  'get-task-allow',
+  'com.apple.developer.kernel.increased-memory-limit',
+  'com.apple.developer.healthkit',
+  'com.apple.developer.healthkit.access',
+  'com.apple.developer.healthkit.background-delivery',
+  'com.apple.developer.homekit',
+  'inter-app-audio',
+  'com.apple.external-accessory.wireless-configuration',
+  'com.apple.developer.default-data-protection'
+])
 
-/** Debugger support and increased memory have explicit provisioning handling; other active capabilities may not survive provisioning. */
+/** Capabilities with explicit provisioning handling are granted or dropped by Apple's profile; other active capabilities are not requested yet. */
 export const capabilityProvisioningMayDrop = (
   capabilities: CapabilityFacts
 ): boolean =>
   notableEntitlements(capabilities).some(
-    (key) => key !== 'get-task-allow' && key !== INCREASED_MEMORY_LIMIT
+    (key) => !PROVISIONED_ENTITLEMENTS.has(key)
   )
 
 const factGroups = (

@@ -36,13 +36,15 @@ export const planSideloadIdentity = (
     compact({
       identifier: newMainBundleId,
       name: inspection.app.name,
-      increasedMemoryLimit: memoryOf(inspection.app.activeEntitlementKeys)
+      increasedMemoryLimit: memoryOf(inspection.app.activeEntitlementKeys),
+      capabilities: inspection.app.capabilities
     }),
     ...inspection.nested.map((bundle) =>
       compact({
         identifier: rewriteNestedId(bundle.identifier, rewrite),
         name: bundle.name,
-        increasedMemoryLimit: memoryOf(bundle.activeEntitlementKeys)
+        increasedMemoryLimit: memoryOf(bundle.activeEntitlementKeys),
+        capabilities: bundle.capabilities
       })
     )
   ]

@@ -84,6 +84,7 @@ export type {
   IpaPrivacyManifestSummary,
   IpaUsageDescription,
   NestedBundleKind,
+  ProvisioningCapability,
   SideloadIdentityPlan,
   TargetDevice
 } from '@signer/domain/sideload/types.ts'

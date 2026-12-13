@@ -22,6 +22,7 @@ import {
   toCreatedAppId,
   toProfile
 } from '@apple/infrastructure/developer/parse.ts'
+import type { PlistValue } from '@signet/kernel'
 
 export const listAppIds = async (
   ctx: DeveloperContext,
@@ -49,6 +50,19 @@ export const deleteAppId = async (
   appId: AppId
 ): Promise<void> => {
   await ctx.teamRequest(team, 'deleteAppId', [['appIdId', appId.id]])
+}
+
+/** Enables legacy App ID feature keys in one update; Apple's response is only needed for detecting protocol errors. */
+export const updateAppIdFeatures = async (
+  ctx: DeveloperContext,
+  team: Team,
+  appId: AppId,
+  features: readonly (readonly [string, PlistValue])[]
+): Promise<void> => {
+  await ctx.teamRequest(team, 'updateAppId', [
+    ['appIdId', appId.id],
+    ...features
+  ])
 }
 
 /** Plans App IDs for `identifiers` without changing anything. */

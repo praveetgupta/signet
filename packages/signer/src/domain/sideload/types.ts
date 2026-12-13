@@ -38,12 +38,25 @@ export type Rule = (
   device: TargetDevice
 ) => CompatibilityProblem | undefined
 
+/** A capability the developer portal can provision for the executable. */
+export type ProvisioningCapability =
+  | { readonly kind: 'healthkit' }
+  | { readonly kind: 'homekit' }
+  | { readonly kind: 'inter-app-audio' }
+  | { readonly kind: 'wireless-accessory-configuration' }
+  | {
+      readonly kind: 'data-protection'
+      readonly level: 'complete' | 'unless-open' | 'until-first-auth'
+    }
+
 /** One App ID to register: the new bundle identifier and a display name. */
 export type BundleIdentity = {
   readonly identifier: string
   readonly name: string
   /** Its original executable actively declares the kernel increased-memory entitlement. */
   readonly increasedMemoryLimit?: boolean
+  /** Portal capabilities the original executable declares and the account may be able to grant. */
+  readonly capabilities?: readonly ProvisioningCapability[]
 }
 
 export type SideloadIdentityPlan = {
@@ -75,6 +88,8 @@ export type InspectedApp = {
   readonly architectures: readonly string[]
   /** Entitlement names in the main executable whose value is not boolean false, when they were readable. */
   readonly activeEntitlementKeys?: readonly string[]
+  /** Portal capabilities the main executable validly declares. */
+  readonly capabilities?: readonly ProvisioningCapability[]
 }
 
 /** An extension or watch app: it needs its own App ID and profile. */
@@ -87,6 +102,8 @@ export type InspectedBundle = {
   readonly name: string
   /** Entitlement names in this executable whose value is not boolean false, when they were readable. */
   readonly activeEntitlementKeys?: readonly string[]
+  /** Portal capabilities this executable validly declares. */
+  readonly capabilities?: readonly ProvisioningCapability[]
 }
 
 /** One collected-data entry from Apple's privacy manifest, merged by type when a malformed manifest repeats one. */

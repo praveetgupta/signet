@@ -768,6 +768,16 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   that refusal and continues, because the profile remains the authoritative entitlement source and a
   reduced-memory install is valid. Extended Virtual Addressing and Increased Debugging Memory Limit are
   not separately requested until their free-team behavior is established.
+- **Free-team legacy capabilities**: when the original executable validly declares HealthKit (including
+  HealthKit access/background delivery), HomeKit, Inter-App Audio, Wireless Accessory Configuration or
+  Data Protection, Signet enables the corresponding legacy `updateAppId.action` feature before
+  downloading profiles. These are the capabilities Apple documents as available to free personal teams.
+  Refusal is logged and the downloaded profile remains authoritative.
+- **HealthKit background delivery**: `com.apple.developer.healthkit.background-delivery` has no separate
+  portal capability in the xtool evidence Signet follows. Signet preserves exactly boolean `true` for that
+  one key only when the downloaded profile grants `com.apple.developer.healthkit`; it is not a general
+  binary-only entitlement merge and requires real-device validation. Every other key the profile lacks is
+  dropped.
 - **If you merge the app's original entitlements instead**, every key must be permitted by the
   profile:
   - `application-identifier` must equal the profile's value exactly.

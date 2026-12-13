@@ -221,6 +221,77 @@ describe('inspectIpa', () => {
     expect(plan.appGroup).toBe(`group.${MAIN}.${TEAM}`)
   })
 
+  it('normalizes the free-team capabilities declared by executable entitlements', async () => {
+    const tree = fixtureAppTree()
+    const entitlements = createDict([
+      ['com.apple.developer.healthkit', true],
+      ['com.apple.developer.homekit', true],
+      ['inter-app-audio', true],
+      ['com.apple.external-accessory.wireless-configuration', true],
+      [
+        'com.apple.developer.default-data-protection',
+        'NSFileProtectionCompleteUnlessOpen'
+      ]
+    ])
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(fileAt(tree, 'Test'), entitlements),
+      0o755
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+    expect(inspection.app.capabilities).toEqual([
+      { kind: 'healthkit' },
+      { kind: 'homekit' },
+      { kind: 'inter-app-audio' },
+      { kind: 'wireless-accessory-configuration' },
+      { kind: 'data-protection', level: 'unless-open' }
+    ])
+    expect(
+      planSideloadIdentity(inspection, TEAM).bundles[0]?.capabilities
+    ).toEqual(inspection.app.capabilities)
+  })
+
+  it('requests HealthKit when only background delivery is declared', async () => {
+    const tree = fixtureAppTree()
+    const entitlements = createDict([
+      ['com.apple.developer.healthkit.background-delivery', true]
+    ])
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(fileAt(tree, 'Test'), entitlements),
+      0o755
+    )
+
+    expect((await inspectIpa(await ipaOf(tree))).app.capabilities).toEqual([
+      { kind: 'healthkit' }
+    ])
+  })
+
+  it('ignores malformed or inactive capability entitlement values', async () => {
+    const tree = fixtureAppTree()
+    const entitlements = createDict([
+      ['com.apple.developer.healthkit', 'yes'],
+      ['com.apple.developer.homekit', false],
+      [
+        'com.apple.developer.default-data-protection',
+        'NSFileProtectionCompleteUnlessOpenExtra'
+      ]
+    ])
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(fileAt(tree, 'Test'), entitlements),
+      0o755
+    )
+
+    expect(
+      (await inspectIpa(await ipaOf(tree))).app.capabilities
+    ).toBeUndefined()
+  })
+
   it("uses the executable's deployment target when the plist omits MinimumOSVersion", async () => {
     const tree = fixtureAppTree()
     const info = { ...infoAt(tree, '') }

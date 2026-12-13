@@ -1,6 +1,7 @@
 import type {
   AppId,
   AppIdPlan,
+  CapabilityRequest,
   DevelopmentCertificate,
   DevicePlatform,
   Team
@@ -26,6 +27,8 @@ export type BundleRequest = {
   readonly name: string
   /** The original executable actively declares `com.apple.developer.kernel.increased-memory-limit`. */
   readonly increasedMemoryLimit?: boolean
+  /** Free-team-compatible portal capabilities the original executable validly declares. */
+  readonly capabilities?: readonly CapabilityRequest[]
 }
 
 export type ProvisionRequest = {

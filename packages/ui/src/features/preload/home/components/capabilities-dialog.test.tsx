@@ -148,6 +148,26 @@ describe('CapabilitiesDialog', () => {
     ).toBeNull()
   })
 
+  it('does not warn for capabilities Signet now provisions', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={{
+          ...capabilities,
+          activeEntitlementKeys: [
+            'com.apple.developer.healthkit',
+            'com.apple.developer.default-data-protection'
+          ]
+        }}
+        onClose={noop}
+      />
+    )
+
+    expect(
+      screen.queryByText(t('preload.access.provisioningCapabilityLoss'))
+    ).toBeNull()
+  })
+
   it('warns that provisioning can drop declared capabilities', async () => {
     await renderInApp(
       <CapabilitiesDialog

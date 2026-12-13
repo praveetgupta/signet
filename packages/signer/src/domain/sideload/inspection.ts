@@ -16,6 +16,7 @@ import {
 } from '@signer/domain/entitlements/names.ts'
 import { isVersionAtLeast } from '@signer/domain/macho/version.ts'
 import { deviceFamiliesOf } from '@signer/domain/sideload/device-families.ts'
+import { provisioningCapabilities } from '@signer/domain/sideload/provisioning-capabilities.ts'
 import type {
   InspectedApp,
   InspectedBundle,
@@ -72,7 +73,8 @@ export const inspectedApp = (
     minimumOSVersion: higherVersion(plistMinimum, deploymentTarget),
     deviceFamilies: deviceFamiliesOf(bundle.infoPlist),
     architectures,
-    activeEntitlementKeys: activeEntitlementKeys(entitlements)
+    activeEntitlementKeys: activeEntitlementKeys(entitlements),
+    capabilities: provisioningCapabilities(entitlements)
   })
 }
 
@@ -85,7 +87,8 @@ export const inspectedBundle = (
     kind: bundle.kind,
     identifier: bundle.identifier,
     name: bundleName(bundle),
-    activeEntitlementKeys: activeEntitlementKeys(entitlements)
+    activeEntitlementKeys: activeEntitlementKeys(entitlements),
+    capabilities: provisioningCapabilities(entitlements)
   })
 
 /** The groups the main app declares, in its entitlements and its Info.plist. */

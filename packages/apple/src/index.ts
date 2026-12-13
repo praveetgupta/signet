@@ -75,6 +75,7 @@ export type {
   AppleConfigOverrides,
   AppleSession,
   AppToken,
+  CapabilityRequest,
   ClientIdentity,
   DevelopmentCertificate,
   DevicePlatform,

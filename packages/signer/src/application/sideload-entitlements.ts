@@ -10,6 +10,10 @@ import { isWildcard } from '@signer/domain/entitlements/pattern.ts'
 import type { ProvisioningProfile } from '@signer/infrastructure/profile/profile.ts'
 import { createDict, type Logger, type PlistDict } from '@signet/kernel'
 
+const HEALTHKIT = 'com.apple.developer.healthkit'
+const HEALTHKIT_BACKGROUND_DELIVERY =
+  'com.apple.developer.healthkit.background-delivery'
+
 type EntitlementsContext = {
   readonly bundleId: string
   readonly logger: Logger
@@ -51,6 +55,16 @@ const withConcreteKeychainGroups = (
   return assignKey(granted, KEYCHAIN_ACCESS_GROUPS, [...keychain.groups])
 }
 
+/** HealthKit background delivery has no separate portal capability. Preserve exactly boolean true only when the profile grants HealthKit itself. */
+const withHealthKitBackgroundDelivery = (
+  granted: PlistDict,
+  original: PlistDict | undefined
+): PlistDict =>
+  original?.[HEALTHKIT_BACKGROUND_DELIVERY] === true &&
+  granted[HEALTHKIT] === true
+    ? assignKey(granted, HEALTHKIT_BACKGROUND_DELIVERY, true)
+    : granted
+
 /** Entitlements the executable had that the profile does not grant are dropped; say so. */
 const warnDroppedEntitlements = (
   original: PlistDict | undefined,
@@ -74,11 +88,9 @@ export const sideloadEntitlements = (
   context: EntitlementsContext
 ): PlistDict => {
   const granted = profileEntitlements(profile, context.bundleId)
-  const entitlements = withConcreteKeychainGroups(
-    granted,
-    original,
-    profile.teamId,
-    context
+  const entitlements = withHealthKitBackgroundDelivery(
+    withConcreteKeychainGroups(granted, original, profile.teamId, context),
+    original
   )
   warnDroppedEntitlements(original, entitlements, context)
   return entitlements

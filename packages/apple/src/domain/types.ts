@@ -139,6 +139,17 @@ export type DevelopmentCertificate = {
   readonly expiresAt?: Date
 }
 
+/** A portal capability requested by an executable, structurally matching the signer's normalized plan. */
+export type CapabilityRequest =
+  | { readonly kind: 'healthkit' }
+  | { readonly kind: 'homekit' }
+  | { readonly kind: 'inter-app-audio' }
+  | { readonly kind: 'wireless-accessory-configuration' }
+  | {
+      readonly kind: 'data-protection'
+      readonly level: 'complete' | 'unless-open' | 'until-first-auth'
+    }
+
 export type AppId = {
   readonly id: string
   /** Bundle identifier, e.g. `com.SideStore.SideStore.ABCDE12345`. */
