@@ -35,7 +35,12 @@ import {
 } from '@desktop/main/adapters/file-download-store.ts'
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import type { DownloadCacheEviction } from '@desktop/main/adapters/types.ts'
-import { loadAppleClientConfig } from '@desktop/main/apple-config/load.ts'
+import { APPLE_CONFIG_REFRESH_INTERVAL_MS } from '@desktop/main/apple-config/constants.ts'
+import {
+  loadAppleClientConfig,
+  refreshAppleClientConfig
+} from '@desktop/main/apple-config/load.ts'
+import type { AppleConfigResult } from '@desktop/main/apple-config/types.ts'
 import {
   createBackgroundController,
   shouldQuitWhenAllWindowsClose
@@ -110,24 +115,55 @@ const createEngineConnector = async ({ logger, logs }: MainLogging) => {
     onEvictionError: (error) =>
       logger.warn('could not evict old cached downloads', { error })
   })
-  const appleConfig = await loadAppleClientConfig({
-    http: createNodeHttpClient({ publicOnly: true }),
-    cachePath: join(dataDir, 'apple-client-config.json'),
-    tufCachePath: join(dataDir, 'sigstore-apple-config'),
-    logger
-  }).catch((error: unknown) => {
-    logger.warn('could not load the signed Apple client configuration', {
-      error
-    })
-    return { source: 'default' as const, overrides: undefined }
-  })
   const engine = createDesktopEngine({
     secrets,
     dataDir,
     downloadStore,
-    ...(appleConfig.overrides ? { appleConfig: appleConfig.overrides } : {}),
     logger
   })
+  let appliedAppleConfigVersion: number | undefined
+  const applyRemoteAppleConfig = (result: AppleConfigResult): void => {
+    if (result.version === undefined || !result.overrides) return
+    if (result.version === appliedAppleConfigVersion) return
+    if (
+      appliedAppleConfigVersion !== undefined &&
+      result.version < appliedAppleConfigVersion
+    )
+      return
+    engine.updateAppleConfig(result.overrides)
+    appliedAppleConfigVersion = result.version
+    logger.info(
+      'applied signed Apple client configuration without restarting',
+      {
+        version: result.version
+      }
+    )
+  }
+  const appleConfigDeps = {
+    http: createNodeHttpClient({ publicOnly: true }),
+    cachePath: join(dataDir, 'apple-client-config.json'),
+    tufCachePath: join(dataDir, 'sigstore-apple-config'),
+    logger,
+    onRemote: applyRemoteAppleConfig
+  }
+  const appleConfig = await loadAppleClientConfig(appleConfigDeps).catch(
+    (error: unknown) => {
+      logger.warn('could not load the signed Apple client configuration', {
+        error
+      })
+      return { source: 'default' as const }
+    }
+  )
+  applyRemoteAppleConfig(appleConfig)
+  let appleConfigRefreshInFlight = false
+  const appleConfigRefreshTimer = setInterval(() => {
+    if (appleConfigRefreshInFlight) return
+    appleConfigRefreshInFlight = true
+    void refreshAppleClientConfig(appleConfigDeps).finally(() => {
+      appleConfigRefreshInFlight = false
+    })
+  }, APPLE_CONFIG_REFRESH_INTERVAL_MS)
+  appleConfigRefreshTimer.unref()
   void cleanupInterruptedDownloads(downloadsDir)
     .then(async (removed) => {
       if (removed > 0)

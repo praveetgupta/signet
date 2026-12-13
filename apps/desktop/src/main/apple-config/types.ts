@@ -23,6 +23,8 @@ export type AppleConfigDeps = {
   readonly logger: Logger
   readonly now?: () => number
   readonly startupBudgetMs?: number
+  /** Every successful signed refresh, including one that finishes after startup's small foreground budget. */
+  readonly onRemote?: (result: AppleConfigResult) => void
   /** sigstore-js's `verify`; replaced in tests. */
   readonly verifyBundle?: typeof import('sigstore').verify
 }

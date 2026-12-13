@@ -14,7 +14,10 @@ import {
   APPLE_CONFIG_URL,
   APPLE_CONFIG_WORKFLOW
 } from '@desktop/main/apple-config/constants.ts'
-import { loadAppleClientConfig } from '@desktop/main/apple-config/load.ts'
+import {
+  loadAppleClientConfig,
+  refreshAppleClientConfig
+} from '@desktop/main/apple-config/load.ts'
 import { fetchSignedAppleConfig } from '@desktop/main/apple-config/remote.ts'
 import type {
   AppleConfigCache,
@@ -65,6 +68,7 @@ type RemoteBehavior = {
   readonly bundleText?: string
   readonly configStatus?: number
   readonly delayMs?: number
+  readonly onConfigRequest?: () => Promise<void>
 }
 
 const setup = async (
@@ -83,11 +87,13 @@ const setup = async (
         requested.push(request.url)
         if (behavior.delayMs)
           await new Promise((resolve) => setTimeout(resolve, behavior.delayMs))
-        if (request.url === APPLE_CONFIG_URL)
+        if (request.url === APPLE_CONFIG_URL) {
+          await behavior.onConfigRequest?.()
           return response(
             behavior.configText ?? configText(2),
             behavior.configStatus ?? 200
           )
+        }
         if (request.url === APPLE_CONFIG_BUNDLE_URL)
           return response(behavior.bundleText ?? JSON.stringify(BUNDLE))
         throw new Error(`unexpected URL ${request.url}`)
@@ -260,14 +266,68 @@ describe('loadAppleClientConfig', () => {
     }
   })
 
-  it('opens within the startup budget while a slow refresh finishes for the next launch', async () => {
+  it('does not overwrite a newer cache written while the remote answer was in flight', async () => {
+    const verifyBundle = vi.fn(async () => ({}))
+    let depsForWrite: AppleConfigDeps | undefined
+    const { deps, cleanup } = await setup(
+      {
+        configText: configText(4),
+        onConfigRequest: async () => {
+          if (!depsForWrite) throw new Error('missing deps')
+          await writeAppleConfigCache(depsForWrite.cachePath, cacheFor(5, NOW))
+        }
+      },
+      { verifyBundle }
+    )
+    depsForWrite = deps
+    try {
+      await writeAppleConfigCache(deps.cachePath, cacheFor(4, 0))
+
+      await expect(refreshAppleClientConfig(deps)).resolves.toBeUndefined()
+      expect((await readAppleConfigCache(deps.cachePath))?.config.version).toBe(
+        5
+      )
+    } finally {
+      await cleanup()
+    }
+  })
+
+  it('refreshes a fresh cache when a running copy asks for newer configuration', async () => {
+    const verifyBundle = vi.fn(async () => ({}))
+    const overrides = { xcode: { xcodeVersion: '27.2 (27C2)' } }
+    const { deps, requested, cleanup } = await setup(
+      { configText: configText(5, overrides) },
+      { verifyBundle }
+    )
+    try {
+      await writeAppleConfigCache(deps.cachePath, cacheFor(4, NOW - 1000))
+
+      await expect(refreshAppleClientConfig(deps)).resolves.toEqual({
+        source: 'remote',
+        version: 5,
+        overrides
+      })
+      expect(requested).toEqual(
+        expect.arrayContaining([APPLE_CONFIG_URL, APPLE_CONFIG_BUNDLE_URL])
+      )
+    } finally {
+      await cleanup()
+    }
+  })
+
+  it('opens within the startup budget while notifying a slow refresh when it finishes', async () => {
     const verifyBundle = vi.fn(async () => ({}))
     const { deps, cleanup } = await setup(
       { configText: configText(6), delayMs: 30 },
       { verifyBundle, startupBudgetMs: 1 }
     )
     try {
-      await expect(loadAppleClientConfig(deps)).resolves.toEqual({
+      const remoteResults: unknown[] = []
+      const observing = {
+        ...deps,
+        onRemote: (result: unknown) => remoteResults.push(result)
+      }
+      await expect(loadAppleClientConfig(observing)).resolves.toEqual({
         source: 'default'
       })
       await vi.waitFor(async () => {
@@ -275,6 +335,9 @@ describe('loadAppleClientConfig', () => {
           (await readAppleConfigCache(deps.cachePath))?.config.version
         ).toBe(6)
       })
+      expect(remoteResults).toEqual([
+        { source: 'remote', version: 6, overrides: {} }
+      ])
     } finally {
       await cleanup()
     }

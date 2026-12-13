@@ -33,7 +33,7 @@ Uninstalling the application does not necessarily remove this application-data f
 
 ## What Signet contacts
 
-Signet contacts network services only for the feature being used:
+Signet contacts network services for the feature being used, plus the signed update and compatibility checks described here:
 
 | Service | Why | What is sent |
 |---|---|---|
@@ -47,7 +47,7 @@ Signet contacts network services only for the feature being used:
 | `buildbot.libretro.com` | Downloads the official RetroArch IPA when you choose it | A normal HTTPS file request; no account data |
 | `downloads.scummvm.org` | Downloads the official ScummVM IPA when you choose it | A normal HTTPS file request; no account data |
 | `api.github.com`, `github.com` and GitHub release hosts | Resolves and downloads catalog apps, checks installed catalog apps for updates, and resolves Signet updates | Release/file requests; no Apple account data |
-| `praveetgupta.github.io/signet` | Reads the signed emergency Apple client configuration when Signet starts and its cached copy is stale | A normal HTTPS request; no account data |
+| `praveetgupta.github.io/signet` | Reads the signed emergency Apple client configuration when Signet starts and its cached copy is stale, then re-checks it hourly while Signet runs | A normal HTTPS request; no account data |
 | Sigstore public infrastructure | Verifies that a Signet update came from this repository's release workflow and that the Apple client configuration came from its Pages workflow | Public transparency-log verification requests and update/configuration proof material |
 | `apps.sidestore.io` | Reads the built-in SideStore app source | A normal HTTPS request; no account data |
 | Hosts named by app sources' `iconURL` metadata | Reads decorative source app icons | A normal HTTPS image request; the icon host can see its normal request metadata |

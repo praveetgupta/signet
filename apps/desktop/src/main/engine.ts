@@ -10,10 +10,11 @@ import { createFileSignedIpaFolder } from '@desktop/main/adapters/file-signed-ip
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import { createNodeUsbmuxTransport } from '@desktop/main/adapters/usbmux-transport.ts'
 import { createWebSocketFactory } from '@desktop/main/adapters/web-socket.ts'
+import type { DesktopEngine } from '@desktop/main/types.ts'
 import { type AppleConfigOverrides, createAppleAccounts } from '@signet/apple'
 import { createCatalog, type DownloadStore } from '@signet/catalog'
 import { createDeviceManager } from '@signet/device'
-import { createEngine, type Engine } from '@signet/installer'
+import { createEngine } from '@signet/installer'
 import { type Logger, type SecretStore, silentLogger } from '@signet/kernel'
 
 export type DesktopEngineOptions = {
@@ -35,7 +36,7 @@ export const createDesktopEngine = ({
   downloadStore,
   appleConfig,
   logger = silentLogger
-}: DesktopEngineOptions): Engine => {
+}: DesktopEngineOptions): DesktopEngine => {
   // Apple/anisette use the public-IP DNS filter for public-looking hosts, but explicit local anisette servers
   // (IP literals, `.local` or intranet names) remain reachable.
   const http = createNodeHttpClient({ publicOnly: 'public-hosts' })
@@ -44,19 +45,21 @@ export const createDesktopEngine = ({
   const store =
     downloadStore ?? createFileDownloadStore(join(dataDir, 'downloads'))
 
-  return createEngine({
+  const apple = createAppleAccounts({
+    http,
+    webSocket: createWebSocketFactory(),
+    secrets,
+    ...(appleConfig ? { config: appleConfig } : {}),
+    logger
+  })
+
+  const engine = createEngine({
     devices: createDeviceManager({
       transport: createNodeUsbmuxTransport(),
       secrets,
       logger
     }),
-    apple: createAppleAccounts({
-      http,
-      webSocket: createWebSocketFactory(),
-      secrets,
-      ...(appleConfig ? { config: appleConfig } : {}),
-      logger
-    }),
+    apple,
     catalog: createCatalog({
       http: publicHttp,
       store,
@@ -73,5 +76,10 @@ export const createDesktopEngine = ({
     signedIpaFolder: createFileSignedIpaFolder(),
     directDownloads: createDirectDownloader({ http: publicHttp, store }),
     logger
+  }) as DesktopEngine
+  Object.defineProperty(engine, 'updateAppleConfig', {
+    value: apple.updateConfig
   })
+
+  return engine
 }

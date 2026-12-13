@@ -172,7 +172,7 @@ const loadStoredList = async (
 }
 
 export const createRemoteServerList = (deps: AppleDeps): RemoteServerList => {
-  const { config, clock } = deps
+  const { clock } = deps
   let known: FetchedList | undefined
   let loaded = false
   let failedAt: number | undefined
@@ -180,10 +180,11 @@ export const createRemoteServerList = (deps: AppleDeps): RemoteServerList => {
 
   const isFresh = (now: number): boolean =>
     known !== undefined &&
-    now - known.fetchedAt < config.anisetteServerListMaxAgeMs
+    now - known.fetchedAt < deps.config.anisetteServerListMaxAgeMs
 
   const isRetryDue = (now: number): boolean =>
-    failedAt === undefined || now - failedAt >= config.anisetteServerListRetryMs
+    failedAt === undefined ||
+    now - failedAt >= deps.config.anisetteServerListRetryMs
 
   const loadOnce = async () => {
     if (loaded) return

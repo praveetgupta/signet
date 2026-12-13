@@ -20,7 +20,7 @@
 - Apple-facing endpoints and client identities ship as reviewed release defaults. The release-independent `apple/config.json` may override only a strict subset: Apple endpoints, URL-bag/default client identity, Xcode identity and developer-service identity. Unknown keys, oversized/control-character text and malformed values are refused before use.
 - Remote endpoint overrides are constrained to HTTPS `apple.com` hosts with no credentials, non-default port, query string or fragment. Anisette servers and their list are never accepted through this channel.
 - The Pages workflow signs the exact JSON with Sigstore keyless signing. The desktop client verifies the bundle against the pinned GitHub issuer and the exact `.github/workflows/pages.yml@refs/heads/main` identity before applying it, using the same Sigstore trust machinery as release verification.
-- A verified configuration is cached atomically and reused offline for up to six hours. A stale cache is refreshed with a small startup budget; slow refreshes finish in the background for the next launch. Older remote versions and same-version byte mutations are refused in favor of the verified cache, and fetch size/time are bounded.
+- A verified configuration is cached atomically and reused offline for up to six hours. A stale cache is refreshed with a small startup budget; slow refreshes are applied when they finish instead of waiting for the next launch. Running copies also force a small signed re-check hourly and apply only a newer verified version without restarting. Older remote versions and same-version byte mutations are refused in favor of the verified cache, and fetch size/time are bounded.
 
 ### Credentials, certificates and pairing material
 

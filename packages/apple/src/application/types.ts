@@ -9,6 +9,7 @@ import type { DeveloperServices } from '@apple/application/developer.ts'
 import type {
   AnisetteData,
   AnisetteServer,
+  AppleConfigOverrides,
   AppleSession,
   AppToken,
   SecondFactorKind,
@@ -133,6 +134,8 @@ export type AppleAccounts = {
    * saved password (usually without 2FA, since this machine is already known), otherwise asks for the password.
    */
   resume(id: string, options?: ResumeOptions): Promise<ResumeResult>
+  /** Replaces Apple-facing configuration for future work without recreating accounts or dropping saved state. */
+  updateConfig(overrides: AppleConfigOverrides): void
   /** Developer services (teams, certificates, App IDs, profiles) for a signed-in session. */
   developer(
     session: AppleSession,

@@ -1,4 +1,5 @@
 import { resolveAppleConfig } from '@apple/domain/config.ts'
+import type { AppleConfigOverrides } from '@apple/domain/types.ts'
 import type { AppleDeps, AppleDepsInput, Sleep } from '@apple/types.ts'
 import { silentLogger, systemClock } from '@signet/kernel'
 
@@ -33,3 +34,11 @@ export const resolveAppleDeps = (input: AppleDepsInput): AppleDeps => ({
   randomBytes: input.randomBytes ?? secureRandomBytes,
   config: resolveAppleConfig(input.config)
 })
+
+/** Atomically replaces the configuration object future requests read; in-flight retries can pick it up naturally. */
+export const replaceAppleDepsConfig = (
+  deps: AppleDeps,
+  overrides: AppleConfigOverrides
+): void => {
+  deps.config = resolveAppleConfig(overrides)
+}

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { encryptAppToken } from '@apple/__tests__/crypto.ts'
 import { createAppTokenService } from '@apple/application/app-token.ts'
 import type { AnisetteService } from '@apple/application/types.ts'
-import { resolveAppleDeps } from '@apple/deps.ts'
+import { replaceAppleDepsConfig, resolveAppleDeps } from '@apple/deps.ts'
 import type { AnisetteData, AppleSession } from '@apple/domain/types.ts'
 import {
   createDict,
@@ -129,6 +129,7 @@ const setup = () => {
   } as AnisetteService
 
   return {
+    deps,
     requestedApps,
     service: createAppTokenService(deps, anisette)
   }
@@ -143,6 +144,19 @@ describe('app token configuration', () => {
       token: `token-for-${CUSTOM_APP}`
     })
     expect(requestedApps).toEqual([CUSTOM_APP])
+  })
+
+  it('uses a replacement configuration for future token requests', async () => {
+    const { deps, requestedApps, service } = setup()
+
+    await service.appToken(session)
+    replaceAppleDepsConfig(deps, {
+      retryAttempts: 1,
+      xcode: { appInfo: 'com.example.replacement' }
+    })
+    await service.appToken(session)
+
+    expect(requestedApps).toEqual([CUSTOM_APP, 'com.example.replacement'])
   })
 
   it('keeps an explicitly named app ahead of the configured default', async () => {

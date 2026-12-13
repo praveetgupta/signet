@@ -20,3 +20,10 @@ export type FetchResult = {
   /** Server clock minus local clock, when the server sent a `Date` header. */
   readonly clockSkewMs?: number
 }
+
+export type UrlBag = Readonly<Record<string, string>>
+
+export type UrlBagCache = {
+  inFlight: Promise<UrlBag> | undefined
+  resolved: UrlBag | undefined
+}

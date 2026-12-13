@@ -35,7 +35,7 @@ export const createAnisetteService = (
   deps: AppleDeps,
   options: { custom?: AnisetteServer } = {}
 ): AnisetteService => {
-  const { logger, config } = deps
+  const { logger } = deps
   const states = createAnisetteStateStore(deps.secrets)
   const settings = createAnisetteSettingsStore(deps.secrets, logger)
   const catalog: ServerCatalog = {
@@ -81,12 +81,12 @@ export const createAnisetteService = (
     try {
       // One request each: a health check reports what the server says, without retrying.
       if (server.protocol === 'v1')
-        await fetchV1(deps, server, config.timeouts.healthCheckMs, false)
+        await fetchV1(deps, server, deps.config.timeouts.healthCheckMs, false)
       else
         await fetchClientInfo(
           deps,
           server,
-          config.timeouts.healthCheckMs,
+          deps.config.timeouts.healthCheckMs,
           false
         )
       return {

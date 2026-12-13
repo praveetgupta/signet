@@ -10,7 +10,7 @@ The file is **not** trusted merely because it is hosted online. The Pages workfl
 - endpoint overrides stay on HTTPS `apple.com` hosts without credentials, non-default ports, query strings or fragments;
 - the monotonic `version` is newer than the verified cache, or the bytes are identical for the same version.
 
-Anisette servers and the anisette server list are deliberately **not** controlled by this file. A verified cache is reused offline. A slow refresh has a small startup budget and may finish in the background for the next launch. Configuration is applied when Signet starts; a copy left running for days does not hot-reload it.
+Anisette servers and the anisette server list are deliberately **not** controlled by this file. A verified cache is reused offline. A slow refresh has a small startup budget and may finish in the background; once verified it is applied without waiting for the next launch. Running copies also re-check hourly. Future requests and natural retries use the replacement; an operation already past request construction may finish with the values it started with.
 
 ## Publishing an override
 

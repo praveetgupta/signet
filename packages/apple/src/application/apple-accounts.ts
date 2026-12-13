@@ -15,7 +15,7 @@ import type {
   ResumeServices,
   SavedAccount
 } from '@apple/application/types.ts'
-import { resolveAppleDeps } from '@apple/deps.ts'
+import { replaceAppleDepsConfig, resolveAppleDeps } from '@apple/deps.ts'
 import type { AppleSession } from '@apple/domain/types.ts'
 import type { AppleDepsInput } from '@apple/types.ts'
 import { compact, ErrorCode, SignetError } from '@signet/kernel'
@@ -124,6 +124,7 @@ export const createAppleAccounts = (
     preflight: () => runPreflight(deps, anisette),
     signIn: (signInInput) => signInService.signIn(signInInput),
     appToken: (session, app, signal) => tokens.appToken(session, app, signal),
+    updateConfig: (overrides) => replaceAppleDepsConfig(deps, overrides),
     resume: (id, resumeOptions) =>
       resumeAccount(resumeServices, id, resumeOptions),
     developer: (session, developerOptions) =>

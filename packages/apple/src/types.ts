@@ -16,7 +16,8 @@ export type AppleDeps = {
   readonly random: () => number
   /** Cryptographically secure bytes (SRP secrets, anisette identifiers). */
   readonly randomBytes: (length: number) => Uint8Array
-  readonly config: AppleConfig
+  /** The current immutable snapshot; replace the object atomically, never edit its nested values. */
+  config: AppleConfig
 }
 
 export type AppleDepsInput = Pick<AppleDeps, 'http' | 'webSocket' | 'secrets'> &

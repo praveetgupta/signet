@@ -1,5 +1,5 @@
 // Startup policy: use a fresh verified cache without touching the network; otherwise give the signed refresh a
-// small foreground budget, then open with the cache/defaults while the refresh can still finish for the next launch.
+// small foreground budget, then open with the cache/defaults; when the refresh finishes it applies to this copy too.
 import {
   readAppleConfigCache,
   writeAppleConfigCache
@@ -44,7 +44,8 @@ const refresh = async (
   cached: AppleConfigCache | undefined
 ): Promise<AppleConfigResult> => {
   const remote = await fetchSignedAppleConfig(deps)
-  assertRemoteAccepted(remote, cached)
+  const latest = (await readAppleConfigCache(deps.cachePath)) ?? cached
+  assertRemoteAccepted(remote, latest)
   try {
     await writeAppleConfigCache(deps.cachePath, remote)
   } catch (error) {
@@ -52,8 +53,52 @@ const refresh = async (
       error
     })
   }
+  const result = cacheResult(remote, 'remote')
+  try {
+    deps.onRemote?.(result)
+  } catch (error) {
+    deps.logger.warn('could not apply the signed Apple client configuration', {
+      error
+    })
+  }
 
-  return cacheResult(remote, 'remote')
+  return result
+}
+
+const refreshes = new Map<string, Promise<unknown>>()
+
+/** Only one refresh per cache in this process, so an older slow answer cannot overwrite a newer one. */
+const serializedRefresh = async (
+  deps: AppleConfigDeps,
+  cached: AppleConfigCache | undefined
+): Promise<AppleConfigResult> => {
+  const previous = refreshes.get(deps.cachePath) ?? Promise.resolve()
+  const run = previous.catch(() => {}).then(() => refresh(deps, cached))
+  refreshes.set(deps.cachePath, run)
+  try {
+    return await run
+  } finally {
+    if (refreshes.get(deps.cachePath) === run) refreshes.delete(deps.cachePath)
+  }
+}
+
+/** Fetches and verifies the signed configuration now, regardless of cache freshness. */
+export const refreshAppleClientConfig = async (
+  deps: AppleConfigDeps
+): Promise<AppleConfigResult | undefined> => {
+  try {
+    const cached = await readAppleConfigCache(deps.cachePath)
+    const result = await serializedRefresh(deps, cached)
+    deps.logger.info('using signed remote Apple client configuration', {
+      version: result.version
+    })
+
+    return result
+  } catch (error) {
+    deps.logger.warn('signed Apple client configuration unavailable', { error })
+
+    return undefined
+  }
 }
 
 const timeout = (
@@ -86,7 +131,7 @@ export const loadAppleClientConfig = async (
   )
     return cacheResult(cached, 'cache')
 
-  const attempted = refresh(deps, cached).catch((error: unknown) => {
+  const attempted = serializedRefresh(deps, cached).catch((error: unknown) => {
     deps.logger.warn('signed Apple client configuration unavailable', { error })
     return undefined
   })

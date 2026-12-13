@@ -1,18 +1,34 @@
 // Apple's URL bag (GsService2/lookup) names the endpoints Apple wants clients to use (`gsService`,
 // `trustedDeviceSecondaryAuth`, `validateCode`, `midStartProvisioning`, …). Using it instead of fixed URLs means
-// an endpoint move on Apple's side needs no release. Fetched once per AppleDeps with a fixed macOS identity
-// (other identities can be handed a different bag); the config URLs are the fallback.
+// an endpoint move on Apple's side needs no release. Fetched once per immutable configuration snapshot with a fixed
+// macOS identity (other identities can be handed a different bag); the config URLs are the fallback.
 
+import type { AppleConfig } from '@apple/domain/types.ts'
 import { PLIST_CONTENT_TYPE } from '@apple/infrastructure/apple-headers.ts'
 import { fetchApple } from '@apple/infrastructure/http.ts'
 import { parseApplePlist } from '@apple/infrastructure/plist-diagnostics.ts'
+import type { UrlBag, UrlBagCache } from '@apple/infrastructure/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
 import { compact, ErrorCode, isPlistDict, SignetError } from '@signet/kernel'
 
-export type UrlBag = Readonly<Record<string, string>>
+// The key includes the immutable configuration snapshot: replacing it must not reuse a bag fetched with the old identity.
+const bags = new WeakMap<AppleDeps, WeakMap<AppleConfig, UrlBagCache>>()
 
-const bags = new WeakMap<AppleDeps, Promise<UrlBag>>()
-const resolvedBags = new WeakMap<AppleDeps, UrlBag>()
+const cacheFor = (deps: AppleDeps): UrlBagCache => {
+  const config = deps.config
+  let perDeps = bags.get(deps)
+  if (!perDeps) {
+    perDeps = new WeakMap()
+    bags.set(deps, perDeps)
+  }
+  let cache = perDeps.get(config)
+  if (!cache) {
+    cache = { inFlight: undefined, resolved: undefined }
+    perDeps.set(config, cache)
+  }
+
+  return cache
+}
 
 const fetchBag = async (
   deps: AppleDeps,
@@ -40,17 +56,18 @@ const fetchBag = async (
 }
 
 export const urlBag = (deps: AppleDeps): Promise<UrlBag> => {
-  const resolved = resolvedBags.get(deps)
-  if (resolved) return Promise.resolve(resolved)
-  let bag = bags.get(deps)
-  if (!bag) {
-    bag = fetchBag(deps).then((urls) => {
-      resolvedBags.set(deps, urls)
-      return urls
-    })
-    bags.set(deps, bag)
-    bag.catch(() => bags.delete(deps))
-  }
+  const cache = cacheFor(deps)
+  if (cache.resolved) return Promise.resolve(cache.resolved)
+  if (cache.inFlight) return cache.inFlight
+  const bag = fetchBag(deps).then((urls) => {
+    cache.resolved = urls
+    return urls
+  })
+  cache.inFlight = bag
+  bag.catch(() => {
+    if (cache.inFlight === bag) cache.inFlight = undefined
+  })
+
   return bag
 }
 
@@ -64,10 +81,11 @@ export const bagUrl = async (
   try {
     // A cancelled lookup cannot share the global in-flight cache: cancelling it would also cancel every other
     // caller. A resolved bag is only data, though, and the first caller-scoped answer joins that cache.
-    let urls = resolvedBags.get(deps)
+    const cache = cacheFor(deps)
+    let urls = cache.resolved
     if (!urls && signal) {
       urls = await fetchBag(deps, signal)
-      resolvedBags.set(deps, urls)
+      cache.resolved = urls
     }
     urls ??= await urlBag(deps)
     const url = urls[key]
