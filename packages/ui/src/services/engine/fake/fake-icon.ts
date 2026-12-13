@@ -1,7 +1,8 @@
-// The fake Engine normally stays offline and answers every icon with one flat raster tile. Website screenshot
-// generation is the one exception: it fetches the catalog's official upstream icons so the public pictures show
-// what a real install shows. Ordinary tests never take that branch.
+// The fake Engine normally answers every icon with one flat raster tile. Website screenshot generation fetches
+// the catalog's official upstream icons so the public pictures show what a real install shows, while the production
+// browser demo reads the small optimized copies bundled with it. Ordinary tests never take either branch.
 import { toBase64 } from '@signet/kernel'
+import { fakeCatalogApps } from '@ui/services/engine/fake/fake-data.ts'
 
 const PLACEHOLDER_ICON =
   'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNsaGj4DwAFhAJ/2e5MiAAAAABJRU5ErkJggg=='
@@ -36,10 +37,43 @@ const fetchUpstreamIcon = async (url: string): Promise<string | undefined> => {
   }
 }
 
-/** The fake icon answer; only the website-screenshot run is allowed to touch the network. */
+const fetchBundledFile = async (id: string): Promise<string | undefined> => {
+  try {
+    const response = await fetch(`./catalog-icons/${id}.webp`, {
+      signal: AbortSignal.timeout(10_000)
+    })
+    if (!response.ok) return undefined
+    const bytes = new Uint8Array(await response.arrayBuffer())
+
+    return mimeType(bytes) === 'image/webp'
+      ? `data:image/webp;base64,${toBase64(bytes)}`
+      : undefined
+  } catch {
+    return undefined
+  }
+}
+
+const fetchBundledIcon = async (url: string): Promise<string | undefined> => {
+  const apps = fakeCatalogApps.filter((candidate) => candidate.iconUrl === url)
+
+  for (const app of apps) {
+    const icon = await fetchBundledFile(app.id)
+    if (icon) return icon
+  }
+
+  return undefined
+}
+
+/** The fake icon answer; only the website-screenshot run is allowed to touch upstream icon hosts. */
 export const fakeAppIcon = async (url: string): Promise<string | undefined> => {
   if (import.meta.env.VITE_WEBSITE_SCREENSHOTS === '1')
     return fetchUpstreamIcon(url)
+
+  // The production browser build is the website demo: use its small bundled artwork, never the large upstream files.
+  if (import.meta.env.PROD) {
+    const bundled = await fetchBundledIcon(url)
+    if (bundled) return bundled
+  }
 
   return PLACEHOLDER_ICON
 }

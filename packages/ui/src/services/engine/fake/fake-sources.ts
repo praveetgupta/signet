@@ -18,7 +18,8 @@ const app = (
   subtitle: string,
   versions: readonly [string, number][],
   /** The app's colour, as real sources give it. */
-  tint: string
+  tint: string,
+  iconUrl?: string
 ): SourceApp => ({
   bundleId,
   name,
@@ -26,7 +27,7 @@ const app = (
   subtitle,
   description: `${name}: ${subtitle}`,
   tint,
-  iconUrl: `https://icons.example.com/${bundleId}.png`,
+  iconUrl: iconUrl ?? `https://icons.example.com/${bundleId}.png`,
   versions: versions.map(([version, size]) => ({
     version,
     date: '2026-10-01',
@@ -55,7 +56,8 @@ const SIDESTORE_APPS = [
     'khanhduytran0',
     'Run iOS apps without actually installing them! More info: https://github.com/khanhduytran0/LiveContainer/releases/latest',
     [['2.1.2', 91_750_400]],
-    '#0b6e8a'
+    '#0b6e8a',
+    'https://raw.githubusercontent.com/LiveContainer/LiveContainer/main/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png'
   )
 ]
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try Signet in your browser — Signet</title>
+  <meta name="description" content="Explore Signet's polished app-installation interface in a safe interactive browser demo before downloading it for Windows, macOS, or Linux.">
+  <meta name="theme-color" content="#0a84ff">
+  <meta property="og:title" content="Try Signet in your browser">
+  <meta property="og:description" content="Explore Signet's polished app-installation interface in a safe interactive browser demo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://praveetgupta.github.io/signet/demo/">
+  <meta property="og:image" content="https://praveetgupta.github.io/signet/assets/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://praveetgupta.github.io/signet/demo/">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Signet home">
+        <img src="../assets/icon.svg" alt="" width="34" height="34">
+        <span>Signet</span>
+      </a>
+      <div class="nav-links">
+        <a href="../#apps">Apps</a>
+        <a href="./" aria-current="page">Demo</a>
+        <a href="../#trust">Trust</a>
+        <a href="../#download">Download</a>
+        <a href="../guide/">Guide</a>
+        <a href="../verify/">Verify</a>
+        <a href="../#faq">FAQ</a>
+      </div>
+      <a class="nav-action" href="https://github.com/praveetgupta/signet">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="doc-main" id="main">
+    <section class="doc-hero demo-intro">
+      <p class="eyebrow">Interactive demo</p>
+      <h1>Try Signet in your browser.</h1>
+      <p class="doc-lede">Explore the real interface with a scripted demo device, Apple ID and app catalog. Nothing is installed, no Apple or device is contacted, and nothing you type leaves this browser.</p>
+      <div class="hero-actions">
+        <a class="button primary demo-fullscreen" href="app/" target="_blank" rel="noopener">Open full screen</a>
+        <a class="button secondary" href="../#download">Download the alpha</a>
+      </div>
+    </section>
+
+    <section class="demo-stage" aria-label="Interactive Signet demo">
+      <div class="window-frame demo-frame">
+        <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+        <iframe src="app/" loading="lazy" title="Interactive Signet demo with a simulated device and Apple ID"></iframe>
+      </div>
+      <figure class="window-frame demo-mobile-preview">
+        <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src="../assets/app-catalog.png" alt="Signet's Preload apps screen with its curated app catalog" width="1280" height="800" loading="lazy" decoding="async">
+      </figure>
+      <p class="demo-note demo-desktop-note">A guided simulation: installs, refreshes, certificates, recovery and app privacy details are representative, not operations on a real iPhone.</p>
+      <p class="demo-note demo-mobile-note">A preview of the desktop app. Open this page on a desktop computer to use the live interactive demo.</p>
+    </section>
+
+    <section class="section demo-details">
+      <div class="feature-grid demo-grid">
+        <article class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Safe to explore</h3>
+          <p>The demo engine is scripted inside the page. It never asks for a real Apple ID, password, device or pairing file.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>The actual product UI</h3>
+          <p>Browse the curated catalog, inspect app access details, open Devices, Accounts, Logs, Settings and the setup guide.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Ready when you are</h3>
+          <p>Download Signet for Windows, macOS or Linux to connect your own iPhone or iPad and install real apps.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <img src="../assets/icon.svg" alt="" width="28" height="28">
+      <strong>Signet</strong>
+    </div>
+    <p>Open source under AGPL-3.0-or-later. Derived from IPAForge with attribution. Not affiliated with Apple.</p>
+    <nav aria-label="Footer navigation">
+      <a href="../">Home</a>
+      <a href="../guide/">Guide</a>
+      <a href="../verify/">Verify</a>
+      <a href="https://github.com/praveetgupta/signet">GitHub</a>
+      <a href="https://github.com/praveetgupta/signet/blob/main/docs/privacy.md">Privacy</a>
+    </nav>
+  </footer>
+</body>
+</html>

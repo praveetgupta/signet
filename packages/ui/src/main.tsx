@@ -5,6 +5,7 @@
 // with nothing to update and no host background mode.
 import '@ui/styles.css'
 
+import { createBrowserHistory, createHashHistory } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
@@ -22,6 +23,10 @@ const ROOT_ELEMENT_ID = 'root'
 const LOG_LEVEL: LogLevel = import.meta.env.DEV ? 'debug' : 'info'
 const APP_VERSION: string = import.meta.env.VITE_APP_VERSION ?? 'dev'
 
+// Static hosting needs hash routes, but development keeps ordinary deep links such as `/preload?scenario=retry`.
+const history = import.meta.env.PROD
+  ? createHashHistory()
+  : createBrowserHistory()
 const container = document.getElementById(ROOT_ELEMENT_ID)
 if (!container) throw new Error(`missing #${ROOT_ELEMENT_ID} in index.html`)
 
@@ -42,11 +47,12 @@ const services = createBrowserServices(window, {
   ...(devBackgroundMode ? { backgroundMode: devBackgroundMode } : {})
 })
 
-// The language's messages load before the first render, so English never flashes.
+// The language's messages load before the first render, so English never flashes. Hash routes work from any
+// static subdirectory, which the production website demo needs.
 void prepareLanguage(services).then((language) =>
   createRoot(container).render(
     <StrictMode>
-      <App services={services} language={language} />
+      <App services={services} language={language} history={history} />
     </StrictMode>
   )
 )

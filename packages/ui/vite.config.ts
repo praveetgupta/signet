@@ -11,6 +11,10 @@ const DEV_PORT = 5180
 
 export default defineConfig({
   root: import.meta.dirname,
+  // Relative assets let the production browser build run from a subdirectory as the website's interactive demo.
+  base: './',
+  // The static demo reuses the website's optimized catalog artwork instead of downloading large upstream icons.
+  publicDir: '../../website/assets',
   plugins: [react(), tailwindcss()],
   resolve: { alias: workspaceAliases },
   // A fixed port of its own, so it never lands on another project's dev server; it fails rather than move.
