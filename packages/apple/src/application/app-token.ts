@@ -1,5 +1,5 @@
-// App tokens: short-lived tokens for Apple services (e.g. `com.apple.gs.xcode.auth` for developer services),
-// requested with the signed-in session and decrypted with its session key.
+// App tokens: short-lived tokens for Apple services, requested with the signed-in session and decrypted with
+// its session key. Developer services use the configured Xcode app identity by default.
 
 import { anisetteForSession } from '@apple/application/session-anisette.ts'
 import type { AnisetteService } from '@apple/application/types.ts'
@@ -26,8 +26,6 @@ import {
   toSignetError,
   utf8Encode
 } from '@signet/kernel'
-
-export const XCODE_APP = 'com.apple.gs.xcode.auth'
 
 /** Renew a cached token this long before it expires. */
 const EXPIRY_MARGIN_MS = 60_000
@@ -116,7 +114,7 @@ export const createAppTokenService = (
     token.expiresAt.getTime() - EXPIRY_MARGIN_MS > nowMs()
 
   return {
-    appToken: async (session, app = XCODE_APP, signal) => {
+    appToken: async (session, app = deps.config.xcode.appInfo, signal) => {
       const key = `${session.adsid}/${app}`
       const cached = cache.get(key)
       if (cached && isFresh(cached)) return cached

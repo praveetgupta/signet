@@ -2,10 +2,7 @@
 
 import { createAccountStore } from '@apple/application/accounts.ts'
 import { createAnisetteService } from '@apple/application/anisette.ts'
-import {
-  createAppTokenService,
-  XCODE_APP
-} from '@apple/application/app-token.ts'
+import { createAppTokenService } from '@apple/application/app-token.ts'
 import { createDeveloperServices } from '@apple/application/developer.ts'
 import { runPreflight } from '@apple/application/preflight.ts'
 import { createSignInService } from '@apple/application/sign-in.ts'
@@ -44,7 +41,7 @@ const reuseSession = async (
     return undefined
   }
   try {
-    await services.tokens.appToken(session, XCODE_APP, signal)
+    await services.tokens.appToken(session, undefined, signal)
     await services.accounts.update(id, {
       health: { lastSuccessAt: services.deps.clock.now().toISOString() }
     })

@@ -8,7 +8,7 @@ export type DeveloperPlatform = DevicePlatform | 'any'
 export type DeveloperFields = readonly (readonly [string, PlistValue])[]
 
 export type DeveloperAuth = {
-  /** `com.apple.gs.xcode.auth` app token. */
+  /** Token for the configured Xcode app identity. */
   readonly token: string
   readonly adsid: string
 }

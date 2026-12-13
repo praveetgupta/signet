@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { XCODE_APP } from '@apple/application/app-token.ts'
 import { resumeAccount } from '@apple/application/apple-accounts.ts'
 import type { AccountStore, ResumeServices } from '@apple/application/types.ts'
 import type { AppleSession } from '@apple/domain/types.ts'
@@ -152,7 +151,7 @@ describe('resumeAccount', () => {
 
     await resumeAccount(services, ID, { signal: controller.signal })
 
-    expect(appToken).toHaveBeenCalledWith(session, XCODE_APP, controller.signal)
+    expect(appToken).toHaveBeenCalledWith(session, undefined, controller.signal)
     expect(signIn).toHaveBeenCalledWith({
       appleId: ID,
       password: PASSWORD,

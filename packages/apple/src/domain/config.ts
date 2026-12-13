@@ -1,6 +1,6 @@
-// Every Apple-facing value Signet uses, as data. Apple changes what it accepts (client identities were blocked
-// twice in 2026), so none of this is hard-coded in logic: defaults ship here, and the app can override them from a
-// remote config without a release.
+// Apple-facing endpoints and client identities Signet uses, as data. Apple changes what it accepts (client
+// identities were blocked twice in 2026), so these are not hard-coded in request logic: defaults ship here, and
+// composition roots can override them. A signed remote config is the intended no-release update path.
 import type { AppleConfig, AppleConfigOverrides } from '@apple/domain/types.ts'
 
 export const DEFAULT_APPLE_CONFIG: AppleConfig = {
@@ -26,6 +26,11 @@ export const DEFAULT_APPLE_CONFIG: AppleConfig = {
   xcode: {
     appInfo: 'com.apple.gs.xcode.auth',
     xcodeVersion: '27.0 (27A5218g)'
+  },
+  developer: {
+    baseUrl: 'https://developerservices2.apple.com/services/QH65B2/',
+    clientId: 'XABBG36SBA',
+    protocolVersion: 'QH65B2'
   },
   anisetteServerListUrl: 'https://servers.sidestore.io/servers.json',
   anisetteServerListMaxAgeMs: 60 * 60 * 1000,
@@ -54,5 +59,6 @@ export const resolveAppleConfig = (
     ...overrides.defaultIdentity
   },
   xcode: { ...DEFAULT_APPLE_CONFIG.xcode, ...overrides.xcode },
+  developer: { ...DEFAULT_APPLE_CONFIG.developer, ...overrides.developer },
   timeouts: { ...DEFAULT_APPLE_CONFIG.timeouts, ...overrides.timeouts }
 })

@@ -7,7 +7,6 @@ export type {
   AnisetteServerSource,
   AnisetteServerTest
 } from '@apple/application/anisette/types.ts'
-export { XCODE_APP } from '@apple/application/app-token.ts'
 export { createAppleAccounts } from '@apple/application/apple-accounts.ts'
 export type {
   BundleRequest,

@@ -45,6 +45,14 @@ export type AppleTimeouts = {
   readonly healthCheckMs: number
 }
 
+/** Apple's developer-services endpoint identity: where requests go and which Xcode client/protocol they use. */
+export type DeveloperApi = {
+  /** Base URL ending in `/`, including the service protocol path. */
+  readonly baseUrl: string
+  readonly clientId: string
+  readonly protocolVersion: string
+}
+
 export type AppleConfig = {
   readonly endpoints: AppleEndpoints
   /** Client info sent only when fetching the URL bag (another identity can yield a different bag). */
@@ -54,6 +62,7 @@ export type AppleConfig = {
   /** Used when the anisette server does not provide a client identity. */
   readonly defaultIdentity: ClientIdentity
   readonly xcode: XcodeHeaders
+  readonly developer: DeveloperApi
   /** Remote, community-maintained anisette server list (`{ servers: [{ name, address }] }`). */
   readonly anisetteServerListUrl: string
   /** How long a fetched list is used before it is fetched again (on the next anisette request, never polled). */

@@ -2,7 +2,7 @@ import * as pkijs from 'pkijs'
 import { describe, expect, it } from 'vitest'
 
 import { resolveAppleDeps } from '@apple/deps.ts'
-import type { AnisetteData } from '@apple/domain/types.ts'
+import type { AnisetteData, AppleConfigOverrides } from '@apple/domain/types.ts'
 import {
   developerRequest,
   developerUrl
@@ -37,7 +37,11 @@ const anisette: AnisetteData = {
 }
 
 /** A fake HttpClient answering every request with `answer` and recording what was sent. */
-const recordingDeps = (answer: PlistDict, status = 200) => {
+const recordingDeps = (
+  answer: PlistDict,
+  status = 200,
+  config: AppleConfigOverrides = {}
+) => {
   const sent: HttpRequest[] = []
   const deps = resolveAppleDeps({
     http: {
@@ -64,7 +68,8 @@ const recordingDeps = (answer: PlistDict, status = 200) => {
       get: async () => undefined,
       set: async () => {},
       delete: async () => {}
-    }
+    },
+    config
   })
   const options = {
     anisette: async () => anisette,
@@ -76,15 +81,39 @@ const recordingDeps = (answer: PlistDict, status = 200) => {
 
 describe('developer client', () => {
   it('builds the URL per platform', () => {
-    expect(developerUrl('listTeams', 'any')).toBe(
+    const { deps } = recordingDeps(createDict())
+    expect(developerUrl(deps, 'listTeams', 'any')).toBe(
       'https://developerservices2.apple.com/services/QH65B2/listTeams.action?clientId=XABBG36SBA'
     )
-    expect(developerUrl('listAppIds', 'ios')).toContain(
+    expect(developerUrl(deps, 'listAppIds', 'ios')).toContain(
       '/QH65B2/ios/listAppIds.action'
     )
-    expect(developerUrl('addDevice', 'tvos')).toContain(
+    expect(developerUrl(deps, 'addDevice', 'tvos')).toContain(
       '/QH65B2/tvos/addDevice.action'
     )
+  })
+
+  it('uses the configured developer endpoint identity', async () => {
+    const { deps, options, sent } = recordingDeps(
+      createDict([['resultCode', 0]]),
+      200,
+      {
+        developer: {
+          baseUrl: 'https://developer.example/services/TEST/',
+          clientId: 'CLIENT1',
+          protocolVersion: 'TEST'
+        }
+      }
+    )
+
+    await developerRequest(deps, options, 'listDevices', 'ios')
+
+    expect(sent[0]?.url).toBe(
+      'https://developer.example/services/TEST/ios/listDevices.action?clientId=CLIENT1'
+    )
+    const body = parsePlist(sent[0]?.body as Uint8Array)
+    expect(isPlistDict(body) && body.clientId).toBe('CLIENT1')
+    expect(isPlistDict(body) && body.protocolVersion).toBe('TEST')
   })
 
   it('sends the envelope, token, adsid and only the cpd anisette headers', async () => {

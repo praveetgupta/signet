@@ -31,11 +31,6 @@ import {
   stringAt
 } from '@signet/kernel'
 
-export const DEVELOPER_BASE =
-  'https://developerservices2.apple.com/services/QH65B2/'
-export const DEVELOPER_CLIENT_ID = 'XABBG36SBA'
-export const DEVELOPER_PROTOCOL = 'QH65B2'
-
 const HTTP_UNAUTHORIZED = 401
 const HTTP_FORBIDDEN = 403
 
@@ -44,10 +39,11 @@ const platformPath = (platform: DeveloperPlatform): string =>
   platform === 'any' ? '' : `${platform}/`
 
 export const developerUrl = (
+  deps: AppleDeps,
   action: string,
   platform: DeveloperPlatform
 ): string =>
-  `${DEVELOPER_BASE}${platformPath(platform)}${action}.action?clientId=${DEVELOPER_CLIENT_ID}`
+  `${deps.config.developer.baseUrl}${platformPath(platform)}${action}.action?clientId=${deps.config.developer.clientId}`
 
 const requestHeaders = (
   deps: AppleDeps,
@@ -63,8 +59,8 @@ const requestHeaders = (
 
 const requestBody = (deps: AppleDeps, fields: DeveloperFields): PlistDict =>
   createDict([
-    ['clientId', DEVELOPER_CLIENT_ID],
-    ['protocolVersion', DEVELOPER_PROTOCOL],
+    ['clientId', deps.config.developer.clientId],
+    ['protocolVersion', deps.config.developer.protocolVersion],
     ['requestId', globalThis.crypto.randomUUID().toUpperCase()],
     ['userLocale', [deps.config.locale]],
     ...fields
@@ -132,15 +128,19 @@ export const developerRequest = async (
   })
   // A write that has not started yet must not start after cancellation; once started, it is allowed to finish.
   options.signal?.throwIfAborted()
-  const response = await fetchApple(deps, developerUrl(action, platform), {
-    method: 'POST',
-    headers: requestHeaders(deps, anisette, auth),
-    body: serializeXmlPlist(body),
-    acceptStatus: successOr(HTTP_UNAUTHORIZED, HTTP_FORBIDDEN),
-    ...compact({
-      signal: isReadAction(action) ? options.signal : undefined
-    })
-  })
+  const response = await fetchApple(
+    deps,
+    developerUrl(deps, action, platform),
+    {
+      method: 'POST',
+      headers: requestHeaders(deps, anisette, auth),
+      body: serializeXmlPlist(body),
+      acceptStatus: successOr(HTTP_UNAUTHORIZED, HTTP_FORBIDDEN),
+      ...compact({
+        signal: isReadAction(action) ? options.signal : undefined
+      })
+    }
+  )
   if (response.status === HTTP_UNAUTHORIZED)
     deps.logger.info('developer services refused the app token', {
       request: 'developer',
