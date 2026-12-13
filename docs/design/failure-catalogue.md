@@ -46,6 +46,7 @@
 | -22979 / -22981, hsc 409 without `au`, HTTP 412 with an active challenge | A code was already sent | Go to code entry |
 | hsc 409 with `au = trustedDeviceSecondaryAuth` | A trusted-device code is needed, and Apple sends none until asked (Oct 2026: treating it as "already sent" left users with no code) | Ask for the push (`/auth/verify/trusteddevice`), go to code entry; **Send a new code** asks again |
 | -45061 | Anisette/ADI not provisioned | Re-provision automatically |
+| -29003 at `finishMachineProvisioning` | Apple rejects fresh provisioning from the Android-compatibility ADI libraries used by current Linux/Docker anisette images ("possible environment mismatch"; verified in December 2026, sometimes surfacing only as HTTP 401) | Do not treat those local servers as a dependable self-hosting path; prefer working macOS-identity servers and automatic failover |
 | hsc 434 | Anisette resync required | Resync with `X-Apple-I-MD-DATA`, retry |
 | HTTP 503 / 429 | Edge block / rate limit | Backoff with jitter; status banner |
 | `fsaChallenge` / `keyNames` | Security-key 2FA | Unsupported; explain |

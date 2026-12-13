@@ -23,6 +23,12 @@ Apple adds steps from time to time. Signet handles the ones known today:
 - **"code already sent"** (`hsc 409` on its own); with `au = trustedDeviceSecondaryAuth` the same 409 does not mean a code went out: Apple sends nothing until asked, so Signet asks (seen October 2026; isideload does the same);
 - session data without a plist wrapper.
 
+## Self-hosted anisette servers
+
+**Settings → Anisette servers → Add server** accepts a server you operate, but self-hosting is an expert option rather than the recommended setup today. In December 2026, Apple rejected fresh machine provisioning from the Android-compatibility ADI libraries used by the current Linux/Docker anisette images Signet validated (`ec -29003`, "possible environment mismatch"; one image reached `finishMachineProvisioning` before Apple returned HTTP 401). Such a server can answer `/v3/client_info` and look healthy while still being unable to provision a new machine. The tested server also rejected provisioning state produced by another server as not provisioned, so copying state is not a dependable workaround.
+
+Signet therefore cannot offer a trustworthy one-command self-hosting recipe today, and it does not bundle Apple's proprietary platform components or recommend extracting them onto another operating system. If you already operate a server that works with current Apple services, add it in Settings; custom servers are tried before SideStore's list even in **Automatic**. Plain `http://` is appropriate only when the server is on this computer or another trusted local host. Do not expose an unauthenticated server to the LAN or internet: anyone who can reach it can use its Apple machine identity. An anisette server does not receive your Apple ID, password or two-factor code, but its operator can see provisioning/client metadata.
+
 ## Two-factor authentication
 
 | Your account verifies with | Status |
