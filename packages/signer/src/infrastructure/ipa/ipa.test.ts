@@ -194,6 +194,42 @@ describe('IPA round trip', () => {
     expect(released).toBe(1)
   })
 
+  it('releases spooled file data when its output entry fails mid-write', async () => {
+    let released = 0
+    const bytes = utf8Encode('spooled')
+    const ipa: Ipa = {
+      appName: 'Test.app',
+      app: new Map([
+        [
+          'data.bin',
+          {
+            kind: 'file',
+            mode: 0o644,
+            data: {
+              kind: 'archive-file',
+              byteLength: bytes.byteLength,
+              machO: false,
+              open: () =>
+                new ReadableStream<Uint8Array>({
+                  start: (controller) => {
+                    controller.enqueue(bytes)
+                    controller.error(new Error('spool read failed'))
+                  }
+                }),
+              release: async () => {
+                released++
+              }
+            }
+          }
+        ]
+      ]),
+      extras: new Map()
+    }
+
+    await expect(collect(writeIpa(ipa, { logger }))).rejects.toThrow()
+    expect(released).toBe(1)
+  })
+
   it('keeps large Mach-O executables archive-backed without losing their type', async () => {
     const executable = readFileSync(join(FIXTURES_DIR, 'inputs/Test.app/Test'))
     const padded = new Uint8Array(1024 * 1024 + executable.length)

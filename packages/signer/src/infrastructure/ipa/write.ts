@@ -14,7 +14,7 @@ import {
   S_IFREG,
   SYMLINK_ARCHIVE_PERMISSIONS
 } from '@signer/domain/bundle/layout.ts'
-import type { TreeEntry } from '@signer/domain/bundle/types.ts'
+import type { ArchiveFileData, TreeEntry } from '@signer/domain/bundle/types.ts'
 import {
   DEFAULT_DEFLATE_LEVEL,
   DEFAULT_ENTRY_DATE,
@@ -63,6 +63,7 @@ const addEntry = async (
     readonly stored: RegExp
     readonly level: number
     readonly logger: Logger
+    readonly pendingReleases: Set<ArchiveFileData>
   }
 ): Promise<number> => {
   const { lastModDate } = settings
@@ -74,13 +75,16 @@ const addEntry = async (
     })
     return 0
   }
+  const archiveData = isArchiveFileData(entry.data) ? entry.data : undefined
+  if (archiveData?.release) settings.pendingReleases.add(archiveData)
   await writer.add(path, streamFileData(entry.data), {
     unixMode: S_IFREG | (entry.mode & PERMISSION_BITS),
     level: settings.stored.test(path) ? 0 : settings.level,
     lastModDate
   })
-  if (isArchiveFileData(entry.data) && entry.data.release) {
-    await entry.data.release().catch((error: unknown) => {
+  if (archiveData?.release) {
+    settings.pendingReleases.delete(archiveData)
+    await archiveData.release().catch((error: unknown) => {
       settings.logger.warn('spooled signing file cleanup failed', { error })
     })
   }
@@ -102,34 +106,45 @@ export const writeIpa = (
       useWebWorkers: false,
       extendedTimestamp: false
     })
+    const pendingReleases = new Set<ArchiveFileData>()
     const settings = {
       lastModDate: options.entryDate ?? DEFAULT_ENTRY_DATE,
       stored: options.storedExtensions ?? DEFAULT_STORED_EXTENSIONS,
       level: options.level ?? DEFAULT_DEFLATE_LEVEL,
-      logger: options.logger
+      logger: options.logger,
+      pendingReleases
     }
-    for (const dir of parentDirectories(files.keys())) {
-      await writer.add(dir, undefined, {
-        directory: true,
-        unixMode: S_IFDIR | DIRECTORY_MODE,
-        lastModDate: settings.lastModDate
+    try {
+      for (const dir of parentDirectories(files.keys())) {
+        await writer.add(dir, undefined, {
+          directory: true,
+          unixMode: S_IFDIR | DIRECTORY_MODE,
+          lastModDate: settings.lastModDate
+        })
+      }
+      let bytes = 0
+      for (const path of [...files.keys()].sort()) {
+        bytes += await addEntry(
+          writer,
+          path,
+          files.get(path) as TreeEntry,
+          settings
+        )
+      }
+      await writer.close()
+      options.logger.debug('ipa written', {
+        entries: files.size,
+        bytes,
+        ms: Date.now() - started
       })
+    } finally {
+      for (const data of [...pendingReleases]) {
+        pendingReleases.delete(data)
+        await data.release?.().catch((error: unknown) => {
+          options.logger.warn('spooled signing file cleanup failed', { error })
+        })
+      }
     }
-    let bytes = 0
-    for (const path of [...files.keys()].sort()) {
-      bytes += await addEntry(
-        writer,
-        path,
-        files.get(path) as TreeEntry,
-        settings
-      )
-    }
-    await writer.close()
-    options.logger.debug('ipa written', {
-      entries: files.size,
-      bytes,
-      ms: Date.now() - started
-    })
   }
 
   write().catch(async (error: unknown) => {
