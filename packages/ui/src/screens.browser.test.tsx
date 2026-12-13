@@ -99,4 +99,12 @@ describe('accessibility', () => {
 
     expect(await accessibilityViolations()).toEqual([])
   })
+
+  it('isolates the Latin version in right-to-left chrome', async () => {
+    await screens.preload({ language: 'ar' })
+    const version = document.querySelector('bdi')
+
+    expect(version).not.toBeNull()
+    expect(getComputedStyle(version as HTMLElement).unicodeBidi).toBe('isolate')
+  })
 })
