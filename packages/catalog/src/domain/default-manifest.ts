@@ -223,9 +223,6 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.bitwarden.authenticator',
       kind: 'app',
       license: 'GPL-3.0',
-      iconUrl:
-        'https://raw.githubusercontent.com/bitwarden/ios/main/Authenticator/Application/Support/Assets.xcassets/AppIcon.appiconset/AppIcon.png',
-      tint: '#020F66',
       minimumIos: '15.0',
       channels: {
         stable: {
