@@ -41,6 +41,43 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.9',
+    date: '2026-12-13',
+    lead: 'A bundled catalog, capability, pairing, memory and legal-hardening alpha.',
+    items: [
+      {
+        kind: 'new',
+        title: 'Four more curated apps',
+        text: 'XeniOS, ARMSX2, Tsumiru and Andarium bring the reviewed open-app catalog to twenty-nine apps.'
+      },
+      {
+        kind: 'new',
+        title: 'Clearer device requirements',
+        text: 'Access separates required hardware and system features from optional permissions, and increased-memory apps can request the matching Apple capability.'
+      },
+      {
+        kind: 'new',
+        title: 'Remote-only pairing files',
+        text: 'Newer pairing files can be placed without pretending they contain older USB pairing keys.'
+      },
+      {
+        kind: 'changed',
+        title: 'Very large IPAs use less memory',
+        text: 'Large archive members stream instead of loading together, while signed executables use private scratch storage.'
+      },
+      {
+        kind: 'changed',
+        title: 'Compatibility fixes without a release',
+        text: 'A signed Apple configuration can refresh hourly and apply endpoint fixes while Signet stays running.'
+      },
+      {
+        kind: 'fixed',
+        title: 'Conservative catalog artwork',
+        text: 'Apps without clearly usable artwork now use neutral letter tiles, while RetroArch and ScummVM use openly licensed branding with attribution.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.8',
     date: '2026-12-12',
     lead: 'A bundled catalog, compatibility, reliability and release-hardening alpha.',
