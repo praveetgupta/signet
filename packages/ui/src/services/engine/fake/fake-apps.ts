@@ -11,6 +11,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 1,
     isCatalog: true
   },
+  'altstore-classic': {
+    name: 'AltStore Classic',
+    version: '2.3.4',
+    extensions: 1,
+    isCatalog: true,
+    size: 40_617_151
+  },
   'livecontainer-sidestore': {
     name: 'LiveContainer + SideStore',
     version: '3.8.0',
@@ -259,6 +266,108 @@ const sideStoreCapabilities = {
   openingDocumentsInPlace: true
 }
 
+const altStoreCapabilities = {
+  ...emptyCapabilities,
+  usageDescriptions: [
+    {
+      key: 'NSLocalNetworkUsageDescription',
+      explanations: [
+        'AltStore uses the local network to find and communicate with AltServer.'
+      ]
+    }
+  ],
+  backgroundModes: ['fetch', 'processing', 'remote-notification'],
+  requiredDeviceCapabilities: ['arm64'],
+  bonjourServices: ['_altserver._tcp', '_remotepairing-pairable-host._tcp'],
+  applicationQuerySchemes: [
+    'altstore-com.rileytestut.AltStore',
+    'altstore-com.rileytestut.AltStore.Beta',
+    'altstore-com.rileytestut.Clip',
+    'altstore-com.rileytestut.Clip.Beta',
+    'altstore-com.rileytestut.Delta',
+    'altstore-com.rileytestut.Delta.Beta',
+    'altstore-com.rileytestut.Delta.Lite',
+    'altstore-com.rileytestut.Delta.Lite.Beta',
+    'stikjit'
+  ],
+  urlSchemes: ['altstore', 'altstore-classic'],
+  entitlementKeys: [
+    'application-identifier',
+    'aps-environment',
+    'com.apple.developer.siri',
+    'com.apple.developer.team-identifier',
+    'com.apple.security.application-groups',
+    'get-task-allow'
+  ],
+  activeEntitlementKeys: [
+    'application-identifier',
+    'aps-environment',
+    'com.apple.developer.siri',
+    'com.apple.developer.team-identifier',
+    'com.apple.security.application-groups'
+  ],
+  privacyManifest: {
+    valid: true,
+    tracking: false,
+    trackingDomains: [],
+    collectedDataTypes: [],
+    accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults'],
+    collectedData: [],
+    accessedApis: [
+      {
+        type: 'NSPrivacyAccessedAPICategoryUserDefaults',
+        reasons: ['1C8F.1', 'CA92.1']
+      }
+    ]
+  },
+  nestedPrivacyManifests: [
+    {
+      path: 'Frameworks/OpenSSL.framework',
+      valid: true,
+      tracking: false,
+      trackingDomains: [],
+      collectedDataTypes: [],
+      accessedApiTypes: [],
+      collectedData: [],
+      accessedApis: []
+    },
+    ...[
+      'TelemetryDeck_TelemetryClient.bundle',
+      'TelemetryDeck_TelemetryDeck.bundle'
+    ].map((path) => ({
+      path,
+      valid: true,
+      tracking: false,
+      trackingDomains: [],
+      collectedDataTypes: [
+        'NSPrivacyCollectedDataTypeDeviceID',
+        'NSPrivacyCollectedDataTypeProductInteraction'
+      ],
+      accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults'],
+      collectedData: [
+        {
+          type: 'NSPrivacyCollectedDataTypeDeviceID',
+          linked: false,
+          tracking: false,
+          purposes: ['NSPrivacyCollectedDataTypePurposeAnalytics']
+        },
+        {
+          type: 'NSPrivacyCollectedDataTypeProductInteraction',
+          linked: false,
+          tracking: false,
+          purposes: ['NSPrivacyCollectedDataTypePurposeAnalytics']
+        }
+      ],
+      accessedApis: [
+        {
+          type: 'NSPrivacyAccessedAPICategoryUserDefaults',
+          reasons: ['CA92.1']
+        }
+      ]
+    }))
+  ]
+}
+
 const armsx2Capabilities = {
   ...emptyCapabilities,
   usageDescriptions: [
@@ -338,6 +447,7 @@ const directFileCapabilities = {
 /** Enough realistic declarations for the browser host to demonstrate the pre-install access disclosure. */
 const capabilitiesFor = (app: FakeApp) => {
   if (app.name === 'SideStore') return sideStoreCapabilities
+  if (app.name === 'AltStore Classic') return altStoreCapabilities
   if (app.name === 'ARMSX2') return armsx2Capabilities
   if (app.isCatalog) return emptyCapabilities
 
@@ -422,6 +532,7 @@ export const fakePlanFor = (
     },
     freeSlots: { occupied: [{ bundleId: 'com.example.other' }], limit: 3 },
     certificate: { stored: true, reusable: true, onTeam: 1 },
-    sharesCertificate: app.name.includes('SideStore')
+    sharesCertificate:
+      app.name.includes('SideStore') || app.name === 'AltStore Classic'
   }
 }

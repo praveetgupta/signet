@@ -1,6 +1,6 @@
-// A manually imported IPA that would receive the signing certificate (it is SideStore, or LiveContainer with
-// SideStore inside) gets it only after the user agrees. The bundle ID proves nothing: any IPA can claim it. If the
-// user declines, the app is installed without the certificate.
+// A manually imported IPA that would receive the signing certificate (a supported certificate-refresh store)
+// gets it only after the user agrees. The bundle ID proves nothing: any IPA can claim it. If the user declines,
+// the app is installed without the certificate.
 import { ask } from '@installer/application/ask.ts'
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import { StepLabel } from '@installer/domain/labels.ts'

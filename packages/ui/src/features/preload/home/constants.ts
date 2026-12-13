@@ -4,6 +4,7 @@ import type { TranslationKey } from '@ui/i18n/setup/types.ts'
 export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
   {
     sidestore: 'preload.catalog.sidestore',
+    'altstore-classic': 'preload.catalog.altstoreClassic',
     'livecontainer-sidestore': 'preload.catalog.livecontainerSidestore',
     livecontainer: 'preload.catalog.livecontainer',
     delta: 'preload.catalog.delta',
@@ -36,6 +37,7 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
 
 /** Fuller catalog-app details, by catalog id; sensitive permissions and upstream telemetry belong here, not cramped into the card. */
 export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
+  'altstore-classic': 'preload.catalogDetails.altstoreClassic',
   armsx2: 'preload.catalogDetails.armsx2',
   tsumiru: 'preload.catalogDetails.tsumiru',
   itorrent: 'preload.catalogDetails.itorrent',

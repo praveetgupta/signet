@@ -567,6 +567,24 @@ describe('installApps', () => {
     expect(sharesCertificate(h.signer.calls.signed[0])).toBe(true)
   })
 
+  it('shares the certificate with a checksum-verified catalog AltStore Classic without asking again', async () => {
+    const h = createHarness({
+      signerIds: { 'altstore-classic.ipa': 'com.rileytestut.AltStore' }
+    })
+    const prompts = scripted()
+    const result = await h.engine.installApps(
+      install([{ kind: 'catalog', appId: 'altstore-classic' }]),
+      { onPrompt: prompts }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(prompts.asked).toEqual([])
+    expect(
+      result.status === 'completed' && result.state.apps[0]?.trust
+    ).toMatchObject({ kind: 'catalog', appId: 'altstore-classic' })
+    expect(sharesCertificate(h.signer.calls.signed[0])).toBe(true)
+  })
+
   it('does not ask when an imported IPA only claims a SideStore bundle ID without holding SideStore', async () => {
     // LiveContainer without the SideStore framework has nowhere to put the certificate.
     const h = createHarness({

@@ -1150,9 +1150,9 @@
     },
     "share": {
       "title": "要与「{app}」共享您的签名证书吗？",
-      "body": "通过您的证书，此应用程序可以自行刷新设备上的应用程序。仅与您信任的应用程序共享。",
+      "body": "有了你的证书，这个应用程序就可以刷新你的应用程序而无需Signet。它可能仍然需要自己的服务器或配套服务。仅与您信任的应用程序共享。",
       "yes": "共享证书",
-      "yesHint": "它会自行更新您设备上的 App",
+      "yesHint": "它可以刷新您的应用程序，无需 Signet",
       "no": "不共享",
       "noHint": "安装时不附带您的证书"
     },
@@ -1485,6 +1485,7 @@
       "added": "已添加",
       "add": "添加",
       "sidestore": "自行在设备上更新并安装 App。",
+      "altstoreClassic": "使用 AltServer 在设备上安装和刷新应用程序。",
       "livecontainerSidestore": "内含 SideStore 的 LiveContainer。",
       "stikdebug": "在设备上为需要 JIT 的 App 打开 JIT。",
       "feather": "以您的证书在设备上签名并安装 App。",
@@ -1515,6 +1516,7 @@
       "xenios": "在实验模拟器中玩 Xbox 360 游戏。"
     },
     "catalogDetails": {
+      "altstoreClassic": "AltStore Classic 是适用于 iPhone 的原创免费、开源替代应用程序商店。它通过计算机上的 Apple ID 或 Remote AltServer 来签署、安装和刷新应用程序。 SideStore 仍然是 Signet 推荐的默认值，因为它可以刷新设备上的应用程序，而无需单独的 AltServer； AltStore Classic 是许多用户已经知道的维护替代方案。仅使用您信任且有权使用的应用程序和来源。\n\n固定的 2.3.4 下载约为 40 MB，需要 iOS 17.4 或更高版本，并且是为 iPhone 制作的； iPad 在兼容模式下运行仅限 iPhone 的应用程序。它包括一个可选的小部件扩展，因此完整的安装使用两个应用程序 ID。在高级安装选项中选择“剥离可选扩展”即可使用其中一个。 Signet 将目标设备 UDID 写入 AltStore 现有的 AltKit 密钥，并且对于此校验和验证的目录构建，嵌入签名证书和私钥的加密副本；手动导入的 AltStore IPA 在共享之前先询问。 AltStore 声明本地网络访问以查找 AltServer、Bonjour 远程配对服务以及后台获取/处理/远程通知。其App Group可以配置，但推送通知和Siri不适用于自由个人团队，因此在自由团队签约后通知触发的刷新和Siri集成可能会缺失。交通安全依然严格。\n\n根据您使用的功能，AltStore 可以联系 AltServer 或 Remote AltServer、Apple 服务、AltStore 的源和服务主机、Patreon 以及您添加的应用源。主要隐私清单声明不跟踪或收集数据，仅出于必要原因进行用户默认访问。捆绑的 TelemetryDeck 隐私清单声明非链接的设备 ID 和产品交互分析类型，而不是跟踪。 Upstream 的源仅在市场构建中配置 TelemetryDeck 应用 ID，但 Signet 尚未验证设备上的运行时网络行为。 AltStore 是 AGPLv3。 Signet使用其名称和官方图标仅用于识别上游应用程序，并不意味着认可。",
       "tsumiru": "Tsumiru 是一款免费的开源漫画和网络漫画阅读器，适用于您运行或信任的 Suwayomi 服务器。它不包括漫画或来源本身。服务器所有者选择并管理扩展和源；仅使用您有权访问的来源和内容。在应用程序可用之前，您需要一个正在运行的 Suwayomi 服务器。服务器保存着图书馆、阅读进度、服务器端下载和扩展配置，章节也可以下载到设备上进行离线阅读。\n\n服务器凭据保存在设备的安全存储中。读取跟踪器 SyncYomi 和 KOReader Sync 是通过服务器进行配置的，该服务器会联系您启用的服务。默认显示建议：打开漫画可以将其标题、链接的跟踪器 ID 或源链接直接发送到 AniList、MyAnimeList、MangaUpdates、Comick、SimilarManga 和 MangaDex，并且封面可以从这些服务的图像主机加载。关闭“外观”设置中的“显示推荐”以停止这些请求。封面搜索使用时可联系AniList、MyAnimeList、Kitsu或MangaUpdates。\n\n该应用程序默认在启动时检查 GitHub 上的 Tsumiru 更新；可以在“关于”设置中禁用。它还会联系您配置的 Suwayomi 服务器以及服务器的扩展、源、跟踪器或更新功能联系的任何服务。该版本没有主要的苹果隐私清单。十八个捆绑的 Flutter/插件隐私清单声明不跟踪或收集数据；仅出现用户默认值、文件时间戳和系统启动时间的必要原因使用。 Signet 的审查发现没有分析或崩溃报告 SDK。 Tsumiru 是 MPL-2.0，不是漫画提供商。",
       "armsx2": "ARMSX2 是一款适用于 iPhone 和 iPad 的免费开源 PlayStation 2 模拟器，由带有本机 ARM64 JIT 重新编译器的 PCSX2 构建。您必须提供从您拥有的 PS2 转储的 BIOS 以及您有权使用的游戏文件；两者都不包括在内。它需要 iOS/iPadOS 17.4 或更高版本。如果没有 JIT，它会退回到解释器而不是拒绝启动，但大多数游戏都太慢而无法享受；使用 StikDebug 或兼容的设置启用 JIT。兼容性和性能因设备和游戏而异。\n\n经过审核的稳定版2.6.1下载大小约为41 MB，故意未签名以进行外部签名，并且没有应用程序扩展，因此它使用一个App ID。游戏文件、BIOS 文件、保存和纹理包可以通过文件复制进和出。 ARMSX2可以通过DEV9插座使用本地网络进行PS2在线游戏以及用于陀螺仪摄像头控制的设备运动； iOS 首先询问。它声明没有后台模式，不会削弱传输安全性，并且该版本没有苹果隐私清单。\n\nARMSX2 可以自动下载新导入游戏的封面艺术，并检查或下载匹配的社区控制器皮肤，这可以向在线服务透露游戏序列号或使用情况。可选功能可以从项目和社区服务下载着色器、补丁、作弊、纹理和控制器皮肤目录或文件。 RetroAchievements 登录是可选的，默认情况下处于关闭状态；使用它发送该服务所需的登录凭据和游戏活动。本地网络游戏会将网络流量暴露给您选择的玩家或服务器。用户发起的“报告问题”表会构建本地 zip 或摘要，直到用户选择共享位置后才会发送；它会删除文件夹路径、配对文件和 RetroAchievements 帐户名称/令牌，但共享照片、暂停帧、日志或崩溃文件仍然可能是敏感的。 Signet 的审查发现没有分析或崩溃报告 SDK。 ARMSX2 是 GPLv3 或更高版本，不隶属于 Sony 或 PCSX2。",
       "itorrent": "iTorrent 通过文件集成和后台传输来下载和管理种子。 iTorrent 项目声称它包括用于使用分析和崩溃报告的 Firebase Analytics 和 Crashlytics。",
@@ -1630,6 +1632,7 @@
       "updates": "升级 {from} → {to} · 保留其数据",
       "new": "设备上的新 App",
       "pairing": "会取得配对文件与证书",
+      "certificate": "获取签名证书",
       "fromCatalog": "来自目录 · {channel}",
       "remove": "移除 {name}",
       "cannot": "无法安装。",

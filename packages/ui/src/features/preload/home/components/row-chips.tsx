@@ -62,7 +62,15 @@ export const RowChips = ({ row }: RowChipsProps) => {
       {item.save ? (
         <RowChip tone="accent">{t('preload.row.savedOnComputer')}</RowChip>
       ) : (
-        <InstallChips plan={plan} isPairingApp={isPairingApp} />
+        <InstallChips
+          plan={plan}
+          isPairingApp={isPairingApp}
+          getsCertificate={
+            item.source?.kind === 'catalog' &&
+            plan.sharesCertificate &&
+            !isPairingApp
+          }
+        />
       )}
     </>
   )

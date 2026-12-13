@@ -28,8 +28,8 @@ const requireMachineId = (input: SideStoreCertificate): string => {
 }
 
 /**
- * Additions that give SideStore (or the SideStore inside LiveContainer) the signing certificate, so it can
- * refresh apps by itself: `ALTCertificate.p12` at the target bundle's root and `ALTCertificateID` in its
+ * Additions that give a supported store the signing certificate it uses for on-device signing and refresh:
+ * `ALTCertificate.p12` at the target bundle's root and `ALTCertificateID` in its
  * Info.plist. Any other app gets no additions.
  *
  * This hands the private key to the app, so `trust` must say why the IPA is genuine (see CertificateTrust).

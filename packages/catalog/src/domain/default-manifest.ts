@@ -30,6 +30,23 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'altstore-classic',
+      name: 'AltStore Classic',
+      bundleId: 'com.rileytestut.AltStore',
+      kind: 'app',
+      license: 'AGPL-3.0',
+      minimumIos: '17.4',
+      channels: {
+        stable: {
+          url: 'https://cdn.altstore.io/file/altstore/apps/altstore/2_3_4.ipa',
+          sha256:
+            '7ca9d0a62155dea2d5c34a6713483a70c50438a6406a05cff1981146c11151ac',
+          size: 40_617_151,
+          version: '2.3.4'
+        }
+      }
+    },
+    {
       id: 'livecontainer-sidestore',
       name: 'LiveContainer + SideStore',
       bundleId: 'com.kdt.livecontainer',

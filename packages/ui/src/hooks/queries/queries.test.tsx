@@ -53,6 +53,7 @@ describe('query hooks over the fake Engine', () => {
     ])
     expect((await settled(useCatalogApps)).data?.map((a) => a.id)).toEqual([
       'sidestore',
+      'altstore-classic',
       'livecontainer-sidestore',
       'livecontainer',
       'delta',

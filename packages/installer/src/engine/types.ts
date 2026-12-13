@@ -98,7 +98,7 @@ export type InstallPlan = {
     readonly limit: number
   }
   readonly certificate: CertificateStatus
-  /** The app holds a SideStore that would receive the signing certificate (after the user agrees, for a file). */
+  /** The app holds a supported store that would receive the signing certificate (after the user agrees, for a file). */
   readonly sharesCertificate: boolean
 }
 

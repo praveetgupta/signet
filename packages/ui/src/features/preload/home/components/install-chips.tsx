@@ -6,10 +6,15 @@ import type { InstallPlan } from '@ui/services/engine/types.ts'
 type InstallChipsProps = {
   plan: InstallPlan
   isPairingApp: boolean
+  getsCertificate: boolean
 }
 
-/** What installing an app does on the device: new or an update, and the pairing file for a pairing app. */
-export const InstallChips = ({ plan, isPairingApp }: InstallChipsProps) => {
+/** What installing an app does on the device: new or an update, and the pairing file or certificate for a store. */
+export const InstallChips = ({
+  plan,
+  isPairingApp,
+  getsCertificate
+}: InstallChipsProps) => {
   const { t } = useTranslation()
 
   return (
@@ -26,6 +31,9 @@ export const InstallChips = ({ plan, isPairingApp }: InstallChipsProps) => {
       )}
       {isPairingApp ? (
         <RowChip tone="accent">{t('preload.row.pairing')}</RowChip>
+      ) : null}
+      {getsCertificate ? (
+        <RowChip tone="accent">{t('preload.row.certificate')}</RowChip>
       ) : null}
     </>
   )

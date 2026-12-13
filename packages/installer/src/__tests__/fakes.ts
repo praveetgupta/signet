@@ -645,6 +645,7 @@ export const fakeCatalog = () => {
       calls.appSignals.push(signal)
       const bundleIds: Record<string, string> = {
         sidestore: 'com.SideStore.SideStore',
+        'altstore-classic': 'com.rileytestut.AltStore',
         'livecontainer-sidestore': 'com.kdt.livecontainer',
         livecontainer: 'com.kdt.livecontainer',
         ppsspp: 'org.ppsspp.ppsspp',

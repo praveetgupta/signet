@@ -17,6 +17,7 @@ import {
 } from '@catalog/domain/manifest.ts'
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import {
+  ALTSTORE_CLASSIC_APP_ICON_URL,
   ARMSX2_APP_ICON_URL,
   RETROARCH_APP_ICON_URL,
   SCUMMVM_APP_ICON_URL,
@@ -228,6 +229,10 @@ describe('manifest', () => {
   it('keeps supplemental artwork release-reviewed without putting it in the remote manifest', () => {
     const undecorated = DEFAULT_MANIFEST.apps.find((app) => app.id === 'code')
     expect(undecorated).not.toHaveProperty('iconUrl')
+    const undecoratedAltStore = DEFAULT_MANIFEST.apps.find(
+      (app) => app.id === 'altstore-classic'
+    )
+    expect(undecoratedAltStore).not.toHaveProperty('iconUrl')
     const undecoratedRetroArch = DEFAULT_MANIFEST.apps.find(
       (app) => app.id === 'retroarch'
     )
@@ -249,6 +254,14 @@ describe('manifest', () => {
       (app) => app.id === 'code'
     )
     expect(code).not.toHaveProperty('iconUrl')
+    const altstore = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
+      (app) => app.id === 'altstore-classic'
+    )
+    expect(altstore).toMatchObject({
+      bundleId: 'com.rileytestut.AltStore',
+      iconUrl: ALTSTORE_CLASSIC_APP_ICON_URL,
+      tint: '#76CBB5'
+    })
     const retroArch = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
       (app) => app.id === 'retroarch'
     )

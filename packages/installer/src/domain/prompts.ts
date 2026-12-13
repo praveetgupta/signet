@@ -13,7 +13,7 @@ export const PromptKind = {
   RevokeCertificate: 'apple.revoke_certificate',
   /** Installing would exceed the free-app limit. Answer: the bundle ID to remove. */
   ChooseAppToRemove: 'device.choose_app_to_remove',
-  /** A manually imported IPA looks like SideStore. Answer: true to share the signing certificate with it. */
+  /** A manually imported IPA looks like a supported certificate-refresh store. Answer: true to share the signing certificate with it. */
   ShareCertificate: 'installer.share_certificate',
   /** Answer: the bundle IDs to place the pairing file into. */
   ChoosePairingApps: 'device.choose_pairing_apps',

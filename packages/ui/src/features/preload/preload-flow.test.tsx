@@ -50,6 +50,19 @@ const installButton = () =>
   screen.getByRole('button', { name: /^Install( \d+ apps?)?$/ })
 
 describe('the Preload page', () => {
+  it('shows when a checksum-verified catalog store receives the certificate', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+
+    await addFromCatalog(user, 'AltStore Classic')
+
+    await waitFor(async () =>
+      expect((await row('AltStore Classic')).textContent).toContain(
+        t('preload.row.certificate')
+      )
+    )
+  })
+
   it('adds apps from the catalog, the file dialog and a link, each read by the Engine', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

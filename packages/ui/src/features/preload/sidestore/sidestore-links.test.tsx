@@ -486,6 +486,39 @@ describe('SideStore links', () => {
     expect(within(tsumiru).queryByText(t('preload.catalog.tsumiru'))).toBeNull()
   })
 
+  it('shows AltStore Classic server, App ID and privacy disclosures', async () => {
+    const user = userEvent.setup()
+
+    await renderApp('/preload')
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.browse.details', { name: 'AltStore Classic' })
+      })
+    )
+
+    const altstore = await screen.findByRole('dialog')
+
+    expect(
+      within(altstore).getAllByText(/2\.3\.4 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(altstore).getByText('40.6 MB')).toBeDefined()
+    expect(within(altstore).getByText(/separate AltServer/)).toBeDefined()
+    expect(within(altstore).getByText(/two App IDs/)).toBeDefined()
+    expect(
+      within(altstore).getByText(/encrypted copy of the signing certificate/)
+    ).toBeDefined()
+    expect(
+      within(altstore).getByText(/push notifications and Siri/)
+    ).toBeDefined()
+    expect(within(altstore).getByText(/TelemetryDeck/)).toBeDefined()
+    expect(
+      within(altstore).getByText(/does not imply endorsement/)
+    ).toBeDefined()
+    expect(
+      within(altstore).queryByText(t('preload.catalog.altstoreClassic'))
+    ).toBeNull()
+  })
+
   it('shows iSH age, network and App ID disclosures', async () => {
     const user = userEvent.setup()
 

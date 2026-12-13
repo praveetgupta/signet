@@ -5,6 +5,10 @@
 import { normaliseIconUrl } from '@catalog/domain/icon.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
 
+/** AltStore Classic's official artwork, pinned to the reviewed upstream commit because its release is a pinned direct download. */
+export const ALTSTORE_CLASSIC_APP_ICON_URL =
+  'https://raw.githubusercontent.com/altstoreio/AltStore/56854e66fef2eac32dad88dcbad1dc131d430e60/AltStore/Resources/Icons.xcassets/Modern/Turquoise.appiconset/AltStore-2.0.png'
+
 /** RetroArch's explicitly CC-licensed branding artwork, pinned to the reviewed retroarch-assets commit because its release is a pinned direct download. */
 export const RETROARCH_APP_ICON_URL =
   'https://raw.githubusercontent.com/libretro/retroarch-assets/00f77b6f60ba6143b57997eb9b1f28b62ce314e9/branding/logo.png'
@@ -22,6 +26,12 @@ export const ARMSX2_APP_ICON_URL =
   'https://raw.githubusercontent.com/ARMSX2/Armsx2-Repo/ba3bccc005729aad57a9f038b4f96f6068b5358c/assets/icon.png'
 
 const entries = [
+  {
+    id: 'altstore-classic',
+    bundleId: 'com.rileytestut.AltStore',
+    iconUrl: ALTSTORE_CLASSIC_APP_ICON_URL,
+    tint: '#76CBB5'
+  },
   {
     id: 'retroarch',
     bundleId: 'com.libretro.RetroArchiOS11',
