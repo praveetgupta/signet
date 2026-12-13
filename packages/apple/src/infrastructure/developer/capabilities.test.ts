@@ -139,12 +139,19 @@ describe('developer services v1 capabilities', () => {
     const { deps, options, sent } = recordingDeps({
       data: { type: 'bundleIdCapabilities', id: 'CAP1' }
     })
-    await enableBundleIdCapability(deps, options, appId, 'APPLE_ID_AUTH', [
-      {
-        key: 'APPLE_ID_AUTH_APP_CONSENT',
-        options: [{ key: 'PRIMARY_APP_CONSENT' }]
-      }
-    ])
+    await enableBundleIdCapability(
+      deps,
+      options,
+      team,
+      appId,
+      'APPLE_ID_AUTH',
+      [
+        {
+          key: 'APPLE_ID_AUTH_APP_CONSENT',
+          options: [{ key: 'PRIMARY_APP_CONSENT' }]
+        }
+      ]
+    )
     const request = sent[0] as HttpRequest
 
     expect(request.method).toBe('POST')
@@ -168,7 +175,8 @@ describe('developer services v1 capabilities', () => {
               key: 'APPLE_ID_AUTH_APP_CONSENT',
               options: [{ key: 'PRIMARY_APP_CONSENT' }]
             }
-          ]
+          ],
+          teamId: 'TEAM1'
         },
         relationships: {
           bundleId: { data: { id: 'ABC123', type: 'bundleIds' } },

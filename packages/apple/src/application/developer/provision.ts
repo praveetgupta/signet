@@ -224,6 +224,7 @@ const enableLegacyCapabilities = async (
 
 const enableV1Capabilities = async (
   ctx: DeveloperContext,
+  team: Team,
   bundles: readonly BundleRequest[],
   appIds: ReadonlyMap<string, AppId>,
   includePaid: boolean,
@@ -243,6 +244,7 @@ const enableV1Capabilities = async (
     )) {
       try {
         await ctx.enableBundleIdCapability(
+          team,
           appId,
           capability.capabilityId,
           capability.settings
@@ -409,6 +411,7 @@ export const provisionApp = async (
   )
   await enableV1Capabilities(
     ctx,
+    team,
     bundles,
     byIdentifier,
     !team.isFree,

@@ -179,7 +179,7 @@ const fixture = ({
       enabled.push(appId.identifier)
       if (failCapability) throw new Error('refused')
     },
-    enableBundleIdCapability: async (appId, capabilityId, settings) => {
+    enableBundleIdCapability: async (_team, appId, capabilityId, settings) => {
       actions.push(`enable-capability:${capabilityId}:${appId.identifier}`)
       capabilityCreates.push([appId.identifier, capabilityId])
       capabilitySettings.push(settings)

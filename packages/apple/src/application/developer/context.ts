@@ -47,6 +47,7 @@ export type DeveloperContext = {
   ) => Promise<void>
   /** Creates one developer-services v1 capability on one App ID; the request itself is atomic once started. */
   readonly enableBundleIdCapability: (
+    team: Team,
     appId: AppId,
     capabilityId: string,
     settings?: CapabilityV1Update['settings']
@@ -96,10 +97,11 @@ export const createDeveloperContext = (
       request(action, platform, [['teamId', team.id], ...fields]),
     enableIncreasedMemoryLimit: (team, appId) =>
       enableIncreasedMemoryLimitRequest(deps, options, team, appId),
-    enableBundleIdCapability: (appId, capabilityId, settings) =>
+    enableBundleIdCapability: (team, appId, capabilityId, settings) =>
       enableBundleIdCapabilityRequest(
         deps,
         options,
+        team,
         appId,
         capabilityId,
         settings

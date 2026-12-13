@@ -45,6 +45,7 @@ const requestBody = (team: Team, appId: AppId): string =>
   })
 
 const createCapabilityBody = (
+  team: Team,
   appId: AppId,
   capabilityId: string,
   settings: CapabilityV1Update['settings'] = []
@@ -54,7 +55,9 @@ const createCapabilityBody = (
       type: 'bundleIdCapabilities',
       attributes: {
         capabilityType: capabilityId,
-        settings
+        settings,
+        // xtool's private-services middleware injects the team into every v1 write; send it explicitly.
+        teamId: team.id
       },
       relationships: {
         bundleId: { data: { id: appId.id, type: 'bundleIds' } },
@@ -131,6 +134,7 @@ export const enableIncreasedMemoryLimit = async (
 export const enableBundleIdCapability = async (
   deps: AppleDeps,
   options: DeveloperRequestOptions,
+  team: Team,
   appId: AppId,
   capabilityId: string,
   settings: CapabilityV1Update['settings'] = []
@@ -159,7 +163,7 @@ export const enableBundleIdCapability = async (
         'X-Apple-GS-Token': auth.token,
         'X-Apple-I-Locale': deps.config.locale
       },
-      body: createCapabilityBody(appId, capabilityId, settings),
+      body: createCapabilityBody(team, appId, capabilityId, settings),
       maxBodyBytes: MAX_RESPONSE_BYTES
     }
   )

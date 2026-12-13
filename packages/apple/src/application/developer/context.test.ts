@@ -146,7 +146,7 @@ describe('createDeveloperContext memory capability writes', () => {
     controller.abort()
 
     await expect(
-      ctx.enableBundleIdCapability(appId, 'PUSH_NOTIFICATIONS')
+      ctx.enableBundleIdCapability(team, appId, 'PUSH_NOTIFICATIONS')
     ).rejects.toThrow()
     expect(started).toBe(false)
   })
