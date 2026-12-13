@@ -25,6 +25,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   delta: { name: 'Delta', version: '1.6', extensions: 0, isCatalog: true },
   ppsspp: { name: 'PPSSPP', version: '2.0', extensions: 0, isCatalog: true },
+  armsx2: {
+    name: 'ARMSX2',
+    version: 'iOSv2.6.1',
+    extensions: 0,
+    isCatalog: true,
+    size: 41_420_239
+  },
   manicemu: {
     name: 'Manic EMU',
     version: '2.0.2',
@@ -232,6 +239,29 @@ const sideStoreCapabilities = {
   openingDocumentsInPlace: true
 }
 
+const armsx2Capabilities = {
+  ...emptyCapabilities,
+  usageDescriptions: [
+    {
+      key: 'NSLocalNetworkUsageDescription',
+      explanations: [
+        'ARMSX2 uses local network access for PS2 online play through DEV9 sockets.'
+      ]
+    },
+    {
+      key: 'NSMotionUsageDescription',
+      explanations: [
+        'ARMSX2 uses device motion to control the emulated right analog stick when Gyroscope Camera is enabled.'
+      ]
+    }
+  ],
+  requiredDeviceCapabilities: ['arm64'],
+  applicationQuerySchemes: ['stikdebug', 'stikjit'],
+  urlSchemes: ['armsx2', 'armsx2-ios', 'armsx2ios'],
+  fileSharingEnabled: true,
+  openingDocumentsInPlace: true
+}
+
 const directFileCapabilities = {
   ...emptyCapabilities,
   usageDescriptions: [
@@ -288,6 +318,7 @@ const directFileCapabilities = {
 /** Enough realistic declarations for the browser host to demonstrate the pre-install access disclosure. */
 const capabilitiesFor = (app: FakeApp) => {
   if (app.name === 'SideStore') return sideStoreCapabilities
+  if (app.name === 'ARMSX2') return armsx2Capabilities
   if (app.isCatalog) return emptyCapabilities
 
   return directFileCapabilities

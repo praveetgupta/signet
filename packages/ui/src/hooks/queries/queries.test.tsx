@@ -57,6 +57,7 @@ describe('query hooks over the fake Engine', () => {
       'livecontainer',
       'delta',
       'ppsspp',
+      'armsx2',
       'manicemu',
       'aidoku',
       'itorrent',

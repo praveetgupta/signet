@@ -47,8 +47,16 @@ const githubReleaseListSchema = z.array(githubReleaseSchema)
 const releaseUrl = (deps: CatalogDeps, { repo, tag }: GithubQuery): string =>
   `${deps.config.githubApi}/repos/${repo}/${releasePath(tag)}`
 
-const releaseListUrl = (deps: CatalogDeps, repo: string): string =>
-  `${deps.config.githubApi}/repos/${repo}/releases?per_page=10`
+// A tag pattern must look past parallel product lines and frequent nightlies, but one catalog lookup stays bounded.
+const RELEASES_PER_PAGE = 30
+const RELEASE_LIST_PAGE_LIMIT = 4
+
+const releaseListUrl = (
+  deps: CatalogDeps,
+  repo: string,
+  page: number
+): string =>
+  `${deps.config.githubApi}/repos/${repo}/releases?per_page=${RELEASES_PER_PAGE}&page=${page}`
 
 const header = (response: HttpResponse, name: string): string | undefined =>
   Object.entries(response.headers).find(
@@ -155,19 +163,26 @@ const fetchRelease = async (
       : undefined
   }
 
-  const body = await githubBody(
-    deps,
-    releaseListUrl(deps, query.repo),
-    query.repo,
-    signal
-  )
-  if (!body) return undefined
+  for (let page = 1; page <= RELEASE_LIST_PAGE_LIMIT; page++) {
+    const body = await githubBody(
+      deps,
+      releaseListUrl(deps, query.repo, page),
+      query.repo,
+      signal
+    )
+    if (!body) return undefined
 
-  return parseGithubBody(body, query.repo, (json) =>
-    githubReleaseListSchema.parse(json)
-  ).find((release) =>
-    matchesAssetName(release.tag_name, query.tagPattern ?? '')
-  )
+    const releases = parseGithubBody(body, query.repo, (json) =>
+      githubReleaseListSchema.parse(json)
+    )
+    const matching = releases.find((release) =>
+      matchesAssetName(release.tag_name, query.tagPattern ?? '')
+    )
+    if (matching) return matching
+    if (releases.length < RELEASES_PER_PAGE) return undefined
+  }
+
+  return undefined
 }
 
 const sha256Of = (digest: string | null | undefined): string | undefined =>

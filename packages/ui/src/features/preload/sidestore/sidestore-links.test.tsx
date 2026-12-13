@@ -422,6 +422,36 @@ describe('SideStore links', () => {
     ).toBeDefined()
     expect(within(xenios).getByText(/no Apple privacy manifest/)).toBeDefined()
     expect(within(xenios).queryByText(t('preload.catalog.xenios'))).toBeNull()
+
+    await user.click(
+      within(xenios).getByRole('button', {
+        name: t('preload.detail.close')
+      })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await user.click(
+      screen.getByRole('button', {
+        name: t('preload.browse.details', { name: 'ARMSX2' })
+      })
+    )
+
+    const armsx2 = await screen.findByRole('dialog')
+
+    expect(
+      within(armsx2).getAllByText(/iOSv2\.6\.1 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(armsx2).getByText('41.4 MB')).toBeDefined()
+    expect(within(armsx2).getByText(/iOS\/iPadOS 17\.4/)).toBeDefined()
+    expect(within(armsx2).getByText(/BIOS dumped from a PS2/)).toBeDefined()
+    expect(within(armsx2).getByText(/too slow to enjoy/)).toBeDefined()
+    expect(
+      within(armsx2).getByText(/automatically download cover art/)
+    ).toBeDefined()
+    expect(
+      within(armsx2).getByText(/RetroAchievements sign-in is optional/)
+    ).toBeDefined()
+    expect(within(armsx2).getByText(/no Apple privacy manifest/)).toBeDefined()
+    expect(within(armsx2).queryByText(t('preload.catalog.armsx2'))).toBeNull()
   })
 
   it('adds a catalog app on the channel picked in its details', async () => {

@@ -163,6 +163,26 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'armsx2',
+    name: 'ARMSX2',
+    bundleId: 'com.armsx2.ios',
+    kind: 'app',
+    license: 'GPL-3.0+',
+    minimumIos: '17.4',
+    iconUrl:
+      'https://raw.githubusercontent.com/ARMSX2/Armsx2-Repo/ba3bccc005729aad57a9f038b4f96f6068b5358c/assets/icon.png',
+    tint: '#1A7BB7',
+    channels: {
+      stable: {
+        github: {
+          repo: 'ARMSX2/ARMSX2',
+          tagPattern: 'iOSv*',
+          asset: 'ARMSX2-iOS-*.ipa'
+        }
+      }
+    }
+  },
+  {
     id: 'manicemu',
     name: 'Manic EMU',
     bundleId: 'com.aoshuang.manicemu',

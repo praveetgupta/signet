@@ -132,8 +132,72 @@ describe('findGithubAsset tag patterns', () => {
       }
     })
     expect(requested).toEqual([
-      'https://api.github.com/repos/bitwarden/ios/releases?per_page=10'
+      'https://api.github.com/repos/bitwarden/ios/releases?per_page=30&page=1'
     ])
+  })
+
+  it('pages a busy release list until it finds the matching product line', async () => {
+    const digest = 'a'.repeat(64)
+    const assetName = 'com.bitwarden.authenticator-2026.12.0.ipa.zip'
+    const busy = Array.from({ length: 30 }, (_, index) =>
+      release(
+        `nightly-${index}`,
+        [asset(`nightly-${index}`, 'other.ipa')],
+        '2026-12-10T00:00:00Z'
+      )
+    )
+    const requested: string[] = []
+    const deps = resolveCatalogDeps({
+      store: store(),
+      http: {
+        request: async (request: HttpRequest) => {
+          requested.push(request.url)
+          return request.url.endsWith('page=1')
+            ? respond(200, releaseList(busy))
+            : respond(
+                200,
+                releaseList([authenticatorRelease(assetName, digest)])
+              )
+        }
+      }
+    })
+
+    await expect(findGithubAsset(deps, query)).resolves.toMatchObject({
+      kind: 'found',
+      asset: { version: 'v2026.12.0-bwa', sha256: digest }
+    })
+    expect(requested).toEqual([
+      'https://api.github.com/repos/bitwarden/ios/releases?per_page=30&page=1',
+      'https://api.github.com/repos/bitwarden/ios/releases?per_page=30&page=2'
+    ])
+  })
+
+  it('bounds the release-list search instead of paging a busy repository forever', async () => {
+    const busy = Array.from({ length: 30 }, (_, index) =>
+      release(
+        `nightly-${index}`,
+        [asset(`nightly-${index}`, 'other.ipa')],
+        '2026-12-10T00:00:00Z'
+      )
+    )
+    const requested: string[] = []
+    const deps = resolveCatalogDeps({
+      store: store(),
+      http: {
+        request: async (request: HttpRequest) => {
+          requested.push(request.url)
+          return respond(200, releaseList(busy))
+        }
+      }
+    })
+
+    await expect(findGithubAsset(deps, query)).resolves.toEqual({
+      kind: 'gone'
+    })
+    expect(requested).toHaveLength(4)
+    expect(requested[3]).toBe(
+      'https://api.github.com/repos/bitwarden/ios/releases?per_page=30&page=4'
+    )
   })
 
   it('does not fall back to an older matching release when its newest tag lacks the asset', async () => {
@@ -217,7 +281,7 @@ describe('findGithubAsset tag patterns', () => {
       }
     })
     expect(requested).toEqual([
-      'GET https://api.github.com/repos/bitwarden/ios/releases?per_page=10',
+      'GET https://api.github.com/repos/bitwarden/ios/releases?per_page=30&page=1',
       'GET https://github.com/bitwarden/ios/releases',
       'GET https://github.com/bitwarden/ios/releases/expanded_assets/v2026.12.0-bwa',
       `HEAD ${assetUrl}`

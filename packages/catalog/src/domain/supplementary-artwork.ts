@@ -21,6 +21,10 @@ export const SCUMMVM_APP_ICON_URL =
 export const XENIOS_APP_ICON_URL =
   'https://raw.githubusercontent.com/xenios-jp/XeniOS/0761cac73829cbb7dc2b85ba4060fe01e6d4bb27/assets/icon/256.png'
 
+/** ARMSX2's official iOS source artwork, pinned to the reviewed install-source commit because the release repository does not publish the raster asset. */
+export const ARMSX2_APP_ICON_URL =
+  'https://raw.githubusercontent.com/ARMSX2/Armsx2-Repo/ba3bccc005729aad57a9f038b4f96f6068b5358c/assets/icon.png'
+
 const entries = [
   {
     id: 'code',
@@ -45,6 +49,12 @@ const entries = [
     bundleId: 'com.xenios.jp',
     iconUrl: XENIOS_APP_ICON_URL,
     tint: '#EAB308'
+  },
+  {
+    id: 'armsx2',
+    bundleId: 'com.armsx2.ios',
+    iconUrl: ARMSX2_APP_ICON_URL,
+    tint: '#1A7BB7'
   }
 ] as const
 

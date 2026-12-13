@@ -9,7 +9,7 @@ const sha256 = z
   .string()
   .regex(/^[0-9a-f]{64}$/i, 'SHA-256 as 64 hex characters')
 
-/** A GitHub release asset. `tag` pins one release; `tagPattern` follows the newest release whose tag fits it; neither means the latest release. */
+/** A GitHub release asset. `tag` pins one release; `tagPattern` follows the newest release whose tag fits it, paging up to four release-list pages; neither means the latest release. */
 const githubSchema = z
   .object({
     repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'owner/name'),

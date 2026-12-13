@@ -112,6 +112,23 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'armsx2',
+      name: 'ARMSX2',
+      bundleId: 'com.armsx2.ios',
+      kind: 'app',
+      license: 'GPL-3.0+',
+      minimumIos: '17.4',
+      channels: {
+        stable: {
+          github: {
+            repo: 'ARMSX2/ARMSX2',
+            tagPattern: 'iOSv*',
+            asset: 'ARMSX2-iOS-*.ipa'
+          }
+        }
+      }
+    },
+    {
       id: 'manicemu',
       name: 'Manic EMU',
       bundleId: 'com.aoshuang.manicemu',

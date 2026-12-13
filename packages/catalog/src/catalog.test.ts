@@ -17,6 +17,7 @@ import {
 } from '@catalog/domain/manifest.ts'
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import {
+  ARMSX2_APP_ICON_URL,
   CODE_APP_ICON_URL,
   RETROARCH_APP_ICON_URL,
   SCUMMVM_APP_ICON_URL,
@@ -240,6 +241,10 @@ describe('manifest', () => {
       (app) => app.id === 'xenios'
     )
     expect(undecoratedXeniOS).not.toHaveProperty('iconUrl')
+    const undecoratedArmsx2 = DEFAULT_MANIFEST.apps.find(
+      (app) => app.id === 'armsx2'
+    )
+    expect(undecoratedArmsx2).not.toHaveProperty('iconUrl')
 
     const code = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
       (app) => app.id === 'code'
@@ -272,6 +277,14 @@ describe('manifest', () => {
       bundleId: 'com.xenios.jp',
       iconUrl: XENIOS_APP_ICON_URL,
       tint: '#EAB308'
+    })
+    const armsx2 = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
+      (app) => app.id === 'armsx2'
+    )
+    expect(armsx2).toMatchObject({
+      bundleId: 'com.armsx2.ios',
+      iconUrl: ARMSX2_APP_ICON_URL,
+      tint: '#1A7BB7'
     })
     expect(
       withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(

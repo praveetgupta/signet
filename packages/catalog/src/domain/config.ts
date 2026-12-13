@@ -38,7 +38,7 @@ export const DEFAULT_CATALOG_CONFIG: CatalogConfig = {
   releaseTtlMs: 5 * 60 * 1000,
   releaseFallbackTtlMs: 24 * 60 * 60 * 1000,
   maxSourceBytes: 8 * 1024 * 1024,
-  maxIconBytes: 512 * 1024,
+  maxIconBytes: 768 * 1024,
   iconTimeoutMs: 10_000,
   iconCacheTtlMs: 7 * 24 * 60 * 60 * 1000,
   sourceTtlMs: 60 * 60 * 1000
