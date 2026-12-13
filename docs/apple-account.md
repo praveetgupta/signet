@@ -103,13 +103,14 @@ The **Developer Portal** page shows what the team holds: its certificates (who m
 ```bash
 pnpm --filter @signet/desktop apple-probe preflight   # Apple reachable, clock, anisette health
 pnpm --filter @signet/desktop apple-probe anisette    # which server works (header names only)
+pnpm --filter @signet/desktop apple-config-probe      # fetch/verify the live signed client configuration
 pnpm --filter @signet/desktop apple-probe signin      # sign in (2FA); the session is saved (macOS Keychain)
 pnpm --filter @signet/desktop apple-probe developer   # READ-ONLY: teams, devices, certificates, App IDs + quota
 pnpm --filter @signet/desktop apple-probe accounts    # check saved sessions
 pnpm --filter @signet/desktop apple-probe forget      # delete saved accounts
 ```
 
-- Everything Apple-facing is in `packages/apple/src/domain/config.ts` and can be overridden: endpoints, client identity, the URL-bag identity, the `cpd` header list, the Xcode version and the anisette server list. When Apple changes something, the fix is usually there.
+- Everything Apple-facing is in `packages/apple/src/domain/config.ts` and a composition root can override it: endpoints, client identity, the URL-bag identity, the `cpd` header list, the Xcode version and the anisette server list. A strict subset (Apple endpoints, URL-bag/default client identity, Xcode identity and developer-service identity) can also be corrected without an app release through the signed `apple/config.json`; anisette servers and their list are deliberately never remote-controlled there.
 - `LOG_LEVEL=debug` logs the shape of every GrandSlam request and the status Apple returns, never secrets.
 - What Apple requires today, and what changed and why, is recorded in `docs/design/failure-catalogue.md`.
 

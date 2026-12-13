@@ -35,6 +35,7 @@ import {
 } from '@desktop/main/adapters/file-download-store.ts'
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import type { DownloadCacheEviction } from '@desktop/main/adapters/types.ts'
+import { loadAppleClientConfig } from '@desktop/main/apple-config/load.ts'
 import {
   createBackgroundController,
   shouldQuitWhenAllWindowsClose
@@ -86,7 +87,7 @@ import type { Logger } from '@signet/kernel'
 const DOWNLOAD_CACHE_MAX_BYTES = 4 * 1024 * 1024 * 1024
 
 /** Wires the Engine (needs the app to be ready: safeStorage) and returns how a window connects to it. */
-const createEngineConnector = ({ logger, logs }: MainLogging) => {
+const createEngineConnector = async ({ logger, logs }: MainLogging) => {
   const dataDir = app.getPath('userData')
   const downloadsDir = join(dataDir, 'downloads')
   const logEviction = (result: DownloadCacheEviction): void => {
@@ -109,10 +110,22 @@ const createEngineConnector = ({ logger, logs }: MainLogging) => {
     onEvictionError: (error) =>
       logger.warn('could not evict old cached downloads', { error })
   })
+  const appleConfig = await loadAppleClientConfig({
+    http: createNodeHttpClient({ publicOnly: true }),
+    cachePath: join(dataDir, 'apple-client-config.json'),
+    tufCachePath: join(dataDir, 'sigstore-apple-config'),
+    logger
+  }).catch((error: unknown) => {
+    logger.warn('could not load the signed Apple client configuration', {
+      error
+    })
+    return { source: 'default' as const, overrides: undefined }
+  })
   const engine = createDesktopEngine({
     secrets,
     dataDir,
     downloadStore,
+    ...(appleConfig.overrides ? { appleConfig: appleConfig.overrides } : {}),
     logger
   })
   void cleanupInterruptedDownloads(downloadsDir)
@@ -251,7 +264,7 @@ const start = (logging: MainLogging): void => {
   })
   app
     .whenReady()
-    .then(() => {
+    .then(async () => {
       restrictPermissions(session.defaultSession, logger)
       if (process.platform === 'win32')
         registerWindowsNotificationIdentity(app, logger)
@@ -259,7 +272,7 @@ const start = (logging: MainLogging): void => {
         electron: process.versions.electron,
         platform: process.platform
       })
-      const engineConnector = createEngineConnector(logging)
+      const engineConnector = await createEngineConnector(logging)
       serveIpaFileRegistration(ipcMain, engineConnector.ipaFiles)
       const updates = createUpdates(logger)
       // The window shows the update screen until the check is done, and the update if there is one.

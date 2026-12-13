@@ -2,7 +2,7 @@
 
 # Privacy
 
-Last updated: 12 December 2026
+Last updated: 13 December 2026
 
 Signet is a desktop application, not an account service. It has **no analytics, tracking, advertising, crash-reporting service, or Signet account**. The project does not receive your Apple ID, password, verification codes, device identifier, installed-app list, or files unless you deliberately include them in a GitHub issue or another support message.
 
@@ -22,7 +22,8 @@ That folder can contain:
 - `installed.json` and `kept/` — installation metadata and original app files kept so installed apps can be refreshed.
 - `downloads/` — verified catalog and URL downloads, validated catalog/source icons, plus hidden interrupted-download data that lets a failed download resume. Completed downloads are kept within a 4 GiB least-recently-used soft cap; active or recently used entries can take it above that size. **Settings → General → Download cache** shows its size and can clear it.
 - `scratch/` — temporary signing and installation work.
-- `sigstore/` — public verification material used when checking Signet updates.
+- `sigstore/` and `sigstore-apple-config/` — public verification material used when checking Signet updates and the signed Apple client configuration.
+- `apple-client-config.json` — the last verified public Apple client/endpoints configuration and its signature bundle. It contains no account, device or personal data and is reused offline.
 - `background-mode.json` — whether you opted into keeping Signet running behind the macOS menu-bar or Windows system-tray icon. It contains no account or device data. If you also choose **Open at login**, that choice is registered with the operating system's login-item mechanism rather than stored here.
 - Chromium's `Local Storage` data — interface preferences such as theme, language, page selections, the setup guide, and automatic-refresh settings/retry backoff. Retry state uses a one-way digest of the selected device/account, app bundle identity, and expiry so the same transient failure is not retried too soon after a restart without storing those identifiers together in plain text. It never leaves the computer.
 
@@ -46,7 +47,8 @@ Signet contacts network services only for the feature being used:
 | `buildbot.libretro.com` | Downloads the official RetroArch IPA when you choose it | A normal HTTPS file request; no account data |
 | `downloads.scummvm.org` | Downloads the official ScummVM IPA when you choose it | A normal HTTPS file request; no account data |
 | `api.github.com`, `github.com` and GitHub release hosts | Resolves and downloads catalog apps, checks installed catalog apps for updates, and resolves Signet updates | Release/file requests; no Apple account data |
-| Sigstore public infrastructure | Verifies that a Signet update came from this repository's release workflow | Public transparency-log verification requests and update-file proof material |
+| `praveetgupta.github.io/signet` | Reads the signed emergency Apple client configuration when Signet starts and its cached copy is stale | A normal HTTPS request; no account data |
+| Sigstore public infrastructure | Verifies that a Signet update came from this repository's release workflow and that the Apple client configuration came from its Pages workflow | Public transparency-log verification requests and update/configuration proof material |
 | `apps.sidestore.io` | Reads the built-in SideStore app source | A normal HTTPS request; no account data |
 | Hosts named by app sources' `iconURL` metadata | Reads decorative source app icons | A normal HTTPS image request; the icon host can see its normal request metadata |
 | User-added app sources and direct `.ipa` links | Reads and downloads apps you explicitly choose | Whatever HTTPS request is needed for that source or file; the source operator can see its normal request metadata |

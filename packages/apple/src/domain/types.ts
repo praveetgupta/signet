@@ -87,6 +87,17 @@ export type AppleConfigOverrides = {
       : AppleConfig[K]
 }
 
+export type RemoteAppleConfig = {
+  readonly schemaVersion: 1
+  /** Monotonic across every publication, including removals of earlier overrides. */
+  readonly version: number
+  readonly overrides: AppleConfigOverrides
+}
+
+export type RemoteAppleConfigValidation =
+  | { readonly ok: true; readonly config: RemoteAppleConfig }
+  | { readonly ok: false; readonly reason: string }
+
 export type Team = {
   readonly id: string
   readonly name: string

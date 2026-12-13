@@ -1,6 +1,6 @@
 // Apple-facing endpoints and client identities Signet uses, as data. Apple changes what it accepts (client
 // identities were blocked twice in 2026), so these are not hard-coded in request logic: defaults ship here, and
-// composition roots can override them. A signed remote config is the intended no-release update path.
+// composition roots can override them. The signed remote config is the no-release update path.
 import type { AppleConfig, AppleConfigOverrides } from '@apple/domain/types.ts'
 
 export const DEFAULT_APPLE_CONFIG: AppleConfig = {

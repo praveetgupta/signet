@@ -10,7 +10,7 @@ import { createFileSignedIpaFolder } from '@desktop/main/adapters/file-signed-ip
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import { createNodeUsbmuxTransport } from '@desktop/main/adapters/usbmux-transport.ts'
 import { createWebSocketFactory } from '@desktop/main/adapters/web-socket.ts'
-import { createAppleAccounts } from '@signet/apple'
+import { type AppleConfigOverrides, createAppleAccounts } from '@signet/apple'
 import { createCatalog, type DownloadStore } from '@signet/catalog'
 import { createDeviceManager } from '@signet/device'
 import { createEngine, type Engine } from '@signet/installer'
@@ -24,6 +24,8 @@ export type DesktopEngineOptions = {
   readonly dataDir: string
   /** Shared with direct URL downloads when the desktop composition root bounds the cache. */
   readonly downloadStore?: DownloadStore
+  /** Signed remote Apple client configuration, when a verified copy is available. */
+  readonly appleConfig?: AppleConfigOverrides
   readonly logger?: Logger
 }
 
@@ -31,6 +33,7 @@ export const createDesktopEngine = ({
   secrets,
   dataDir,
   downloadStore,
+  appleConfig,
   logger = silentLogger
 }: DesktopEngineOptions): Engine => {
   // Apple/anisette use the public-IP DNS filter for public-looking hosts, but explicit local anisette servers
@@ -51,6 +54,7 @@ export const createDesktopEngine = ({
       http,
       webSocket: createWebSocketFactory(),
       secrets,
+      ...(appleConfig ? { config: appleConfig } : {}),
       logger
     }),
     catalog: createCatalog({

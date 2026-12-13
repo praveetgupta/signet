@@ -9,7 +9,7 @@
 | Cluster | Share of reports | Cause | Signet handling | Phase |
 |---|---|---|---|---|
 | Anisette server failures (502/400, EOF, TLS errors, timeouts, placeholder custom URLs) | ~22 % | Third-party servers down, misconfigured or rate-limited; CA path, clock skew | Remote server list + health check + automatic failover; validate custom URLs; OS trust store; clock-skew check; per-server state with reset | 3 |
-| GSA `-80045`, HTTP 503/429 at the first login request | ~10 % | Apple rejects the client identity (`X-Mme-Client-Info`) or rate-limits | Apple-facing headers come from the anisette server's `/v3/client_info` or a signed remote config, never constants; backoff with jitter, fresh connections; status banner during Apple-wide incidents | 3 |
+| GSA `-80045`, HTTP 503/429 at the first login request | ~10 % | Apple rejects the client identity (`X-Mme-Client-Info`) or rate-limits | Apple-facing headers come from the anisette server's `/v3/client_info` or configurable defaults corrected by a signed remote config, never constants hidden in request logic; backoff with jitter, fresh connections; status banner during Apple-wide incidents | 3 |
 | Wrong password, locked account, `-22406`, `-22411` | ~4 % | User, account state, email casing | Trim and lowercase emails, allow phone logins; never auto-retry a wrong password; specific screens | 3 |
 | 2FA (SMS 412, legacy 4-digit, security keys, `-28248`, `-21669`) | ~3 % | Incomplete 2FA flows | Full 2FA state machine (see §3) | 3 |
 | Credential storage (keyring missing, size limits) | ~2 % | OS keychains have size limits and gaps | Only a master key in the OS keychain; large secrets in an encrypted file store; missing entries are normal | 3, 9 |

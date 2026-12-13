@@ -58,6 +58,11 @@ export type {
   WebSocketFactory,
   WebSocketLike
 } from '@apple/domain/ports/types.ts'
+export {
+  REMOTE_APPLE_CONFIG_MAX_BYTES,
+  REMOTE_APPLE_CONFIG_SCHEMA,
+  validateRemoteAppleConfig
+} from '@apple/domain/remote-config.ts'
 export { normalizeAppleId } from '@apple/domain/session.ts'
 export type {
   AnisetteData,
@@ -75,6 +80,8 @@ export type {
   DevicePlatform,
   ProvisioningProfile,
   RegisteredDevice,
+  RemoteAppleConfig,
+  RemoteAppleConfigValidation,
   Team
 } from '@apple/domain/types.ts'
 export type { AppleDeps, AppleDepsInput } from '@apple/types.ts'
