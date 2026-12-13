@@ -87,6 +87,29 @@ describe('catalogUpdate', () => {
     expect(catalogUpdate(app, release('v2.0', 'a'.repeat(64)))).toBeUndefined()
   })
 
+  it('does not treat a mutated or older stable asset as an update when the release version is recorded', () => {
+    const app = installed(
+      '20000.0.0',
+      { releaseVersion: 'v2.0', releaseSha256: 'a'.repeat(64) },
+      'a'.repeat(64)
+    )
+
+    expect(catalogUpdate(app, release('v2.0', 'b'.repeat(64)))).toBeUndefined()
+    expect(catalogUpdate(app, release('v1.9', 'c'.repeat(64)))).toBeUndefined()
+  })
+
+  it('still treats a changed nightly checksum as an update because its version may not move', () => {
+    const app = installed(
+      '1.0',
+      { releaseVersion: 'nightly', releaseSha256: 'a'.repeat(64) },
+      'a'.repeat(64)
+    )
+
+    expect(
+      catalogUpdate(app, release('nightly', 'b'.repeat(64), 'nightly'))?.version
+    ).toBe('nightly')
+  })
+
   it('uses this computer’s verified download checksum for marks made before release checksums', () => {
     const app = installed('1.0', {}, 'a'.repeat(64))
 

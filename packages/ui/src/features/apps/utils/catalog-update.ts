@@ -15,9 +15,10 @@ const installedSha256Of = (app: InstalledApp): string | undefined => {
 }
 
 /**
- * A catalog app's update, compared by the checksum of the exact asset installed. The checksum covers Stable apps whose
- * bundle numbering does not match their release tag (PPSSPP) and moving Nightly tags; older marks without one fall
- * back to the release version they recorded, then to the bundle's own version.
+ * A catalog app's update. Stable uses the release version recorded at install time as its ordering boundary, so a
+ * bundle's own numbering scheme (PPSSPP's, for example) cannot hide updates and a same-version or older asset cannot
+ * masquerade as one. Moving Nightly tags and older marks without a release version still compare the exact asset's
+ * checksum; without either, the bundle's own version is the last fallback.
  */
 export const catalogUpdate = (
   app: InstalledApp,
@@ -30,10 +31,20 @@ export const catalogUpdate = (
   if (!(origin?.kind === 'catalog' && release && replaces)) return undefined
 
   const installedSha256 = installedSha256Of(app)
-  const newer = installedSha256
-    ? release.sha256 !== installedSha256
-    : installed !== undefined &&
-      isNewerVersion(release.version, origin.releaseVersion ?? installed)
+  // A nightly moves without its version changing, and marks from before release versions need their checksum.
+  // On Stable, though, a recorded version is the ordering boundary: an older build or a mutated asset with the
+  // same version is not an update, even when its checksum differs.
+  const currentVersion = origin.releaseVersion ?? installed
+  const versionNewer =
+    currentVersion !== undefined &&
+    isNewerVersion(release.version, currentVersion)
+  const checksumCounts =
+    release.channel === 'nightly' || origin.releaseVersion === undefined
+  const checksumNewer =
+    checksumCounts &&
+    installedSha256 !== undefined &&
+    release.sha256 !== installedSha256
+  const newer = checksumNewer || versionNewer
 
   if (!newer) return undefined
 
