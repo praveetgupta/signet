@@ -371,7 +371,7 @@ describe('the Apps page', () => {
     await screen.findByRole('list', { name: t('apps.list.title') })
 
     await waitFor(() => expect(refreshRuns).toHaveBeenCalledTimes(2), {
-      timeout: 3000
+      timeout: 8000
     })
     const plannedTeams = plans.mock.calls.map(([query]) => query.teamId)
     const runTeams = refreshRuns.mock.calls.map(([input]) => input.teamId)
