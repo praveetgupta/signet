@@ -410,9 +410,6 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'org.provenance-emu.provenance',
       kind: 'app',
       license: 'BSD-like / core licenses',
-      iconUrl:
-        'https://raw.githubusercontent.com/Provenance-Emu/Provenance/develop/Provenance/Resources/Assets.xcassets/AppIcon.appiconset/iTunesArtwork%402x.png',
-      tint: '#8A2BE2',
       minimumIos: '16.0',
       channels: {
         stable: {

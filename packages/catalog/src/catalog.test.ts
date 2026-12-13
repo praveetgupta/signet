@@ -18,7 +18,6 @@ import {
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import {
   ARMSX2_APP_ICON_URL,
-  CODE_APP_ICON_URL,
   RETROARCH_APP_ICON_URL,
   SCUMMVM_APP_ICON_URL,
   withSupplementaryArtwork,
@@ -249,11 +248,7 @@ describe('manifest', () => {
     const code = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
       (app) => app.id === 'code'
     )
-    expect(code).toMatchObject({
-      bundleId: 'thebaselab.VS-Code',
-      iconUrl: CODE_APP_ICON_URL,
-      tint: '#262626'
-    })
+    expect(code).not.toHaveProperty('iconUrl')
     const retroArch = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
       (app) => app.id === 'retroarch'
     )
@@ -291,6 +286,19 @@ describe('manifest', () => {
         (app) => app.id === 'sidestore'
       )
     ).toEqual(DEFAULT_MANIFEST.apps.find((app) => app.id === 'sidestore'))
+  })
+
+  it('keeps restricted or unclear artwork out of the catalog presentation', () => {
+    const apps = withSupplementaryArtwork(DEFAULT_MANIFEST.apps)
+
+    for (const id of ['code', 'bitwarden-authenticator', 'provenance']) {
+      const app = apps.find((candidate) => candidate.id === id)
+      expect(app).not.toHaveProperty('iconUrl')
+      expect(app).not.toHaveProperty('tint')
+    }
+    expect(apps.some((app) => app.iconUrl?.includes('mzstatic.com'))).toBe(
+      false
+    )
   })
 
   it('resolves a versioned direct catalog release without asking GitHub', async () => {

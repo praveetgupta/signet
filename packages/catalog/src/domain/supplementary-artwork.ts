@@ -5,17 +5,13 @@
 import { normaliseIconUrl } from '@catalog/domain/icon.ts'
 import type { CatalogApp } from '@catalog/domain/types.ts'
 
-/** The official App Store artwork for `thebaselab.VS-Code`, hosted on Apple's static image CDN. */
-export const CODE_APP_ICON_URL =
-  'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/18/6d/da186d91-c827-6fbc-ddd0-c2a87f3c5602/Iconv2-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg'
-
-/** RetroArch's official App Store artwork, hosted on Apple's static image CDN and matched to the sideload bundle by app review. */
+/** RetroArch's explicitly CC-licensed branding artwork, pinned to the reviewed retroarch-assets commit because its release is a pinned direct download. */
 export const RETROARCH_APP_ICON_URL =
-  'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3a/fe/54/3afe5483-a53a-150d-7524-cd1dc40cb915/Default-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg'
+  'https://raw.githubusercontent.com/libretro/retroarch-assets/00f77b6f60ba6143b57997eb9b1f28b62ce314e9/branding/logo.png'
 
-/** ScummVM's official App Store artwork, hosted on Apple's static image CDN and matched to the sideload bundle by app review. */
+/** ScummVM's explicitly CC-licensed branding artwork, pinned to the reviewed scummvm-media commit because its release is a pinned direct download. */
 export const SCUMMVM_APP_ICON_URL =
-  'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dc/09/99/dc0999e9-f4fb-66ec-5b8a-08d63efecd81/AppIcon-0-1x_U007epad-0-11-0-85-220-0.png/512x512bb.jpg'
+  'https://raw.githubusercontent.com/scummvm/scummvm-media/3685fcd62e09277e114eb0ef99091a9c55335f00/scummvm_icon_256.png'
 
 /** XeniOS's explicitly CC-licensed repository artwork, pinned to the reviewed commit because its release is a pinned direct download. */
 export const XENIOS_APP_ICON_URL =
@@ -26,12 +22,6 @@ export const ARMSX2_APP_ICON_URL =
   'https://raw.githubusercontent.com/ARMSX2/Armsx2-Repo/ba3bccc005729aad57a9f038b4f96f6068b5358c/assets/icon.png'
 
 const entries = [
-  {
-    id: 'code',
-    bundleId: 'thebaselab.VS-Code',
-    iconUrl: CODE_APP_ICON_URL,
-    tint: '#262626'
-  },
   {
     id: 'retroarch',
     bundleId: 'com.libretro.RetroArchiOS11',

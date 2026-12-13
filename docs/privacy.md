@@ -43,7 +43,6 @@ Signet contacts network services for the feature being used, plus the signed upd
 | `servers.sidestore.io` | Discovers public anisette servers | A normal HTTPS request; no Apple credentials |
 | `raw.githubusercontent.com/praveetgupta/signet` | Reads Signet's catalog manifest | A normal HTTPS request; no account data |
 | `raw.githubusercontent.com` upstream app repositories, or their GitHub release assets | Reads official raster icons for catalog apps | A normal HTTPS image request; no account data |
-| Apple's static image CDN (`mzstatic.com`) | Reads release-reviewed App Store artwork when the catalog cannot safely use upstream raster-icon metadata | A normal HTTPS image request; no account data |
 | `buildbot.libretro.com` | Downloads the official RetroArch IPA when you choose it | A normal HTTPS file request; no account data |
 | `downloads.scummvm.org` | Downloads the official ScummVM IPA when you choose it | A normal HTTPS file request; no account data |
 | `api.github.com`, `github.com` and GitHub release hosts | Resolves and downloads catalog apps, checks installed catalog apps for updates, and resolves Signet updates | Release/file requests; no Apple account data |

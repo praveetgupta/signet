@@ -7,7 +7,7 @@ import {
 } from '@catalog/application/icon.ts'
 import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
 import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
-import { CODE_APP_ICON_URL } from '@catalog/domain/supplementary-artwork.ts'
+import { RETROARCH_APP_ICON_URL } from '@catalog/domain/supplementary-artwork.ts'
 import type {
   Clock,
   FileSource,
@@ -189,10 +189,10 @@ describe('source app icons', () => {
       respond(200, JPEG_HEADER_BYTES)
     )
 
-    await expect(catalog.icon(CODE_APP_ICON_URL)).resolves.toBe(
+    await expect(catalog.icon(RETROARCH_APP_ICON_URL)).resolves.toBe(
       `data:image/jpeg;base64,${toBase64(JPEG_HEADER_BYTES)}`
     )
-    expect(requested.at(-1)).toBe(CODE_APP_ICON_URL)
+    expect(requested.at(-1)).toBe(RETROARCH_APP_ICON_URL)
   })
 
   it('accepts an icon carried by a fetched AltStore source app', async () => {

@@ -256,9 +256,6 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'MIT',
     minimumIos: '16.0',
-    iconUrl:
-      'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/18/6d/da186d91-c827-6fbc-ddd0-c2a87f3c5602/Iconv2-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg',
-    tint: '#262626',
     channels: {
       stable: {
         github: { repo: 'thebaselab/codeapp', asset: 'Code.ipa' }
@@ -406,7 +403,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     license: 'GPL-3.0 / core licenses',
     minimumIos: '12.0',
     iconUrl:
-      'https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3a/fe/54/3afe5483-a53a-150d-7524-cd1dc40cb915/Default-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg',
+      'https://raw.githubusercontent.com/libretro/retroarch-assets/00f77b6f60ba6143b57997eb9b1f28b62ce314e9/branding/logo.png',
     tint: '#333333',
     channels: {
       stable: {
@@ -426,7 +423,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     license: 'GPL-3.0',
     minimumIos: '9.0',
     iconUrl:
-      'https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/dc/09/99/dc0999e9-f4fb-66ec-5b8a-08d63efecd81/AppIcon-0-1x_U007epad-0-11-0-85-220-0.png/512x512bb.jpg',
+      'https://raw.githubusercontent.com/scummvm/scummvm-media/3685fcd62e09277e114eb0ef99091a9c55335f00/scummvm_icon_256.png',
     tint: '#CC6600',
     channels: {
       stable: {
@@ -445,9 +442,6 @@ export const fakeCatalogApps: CatalogApp[] = [
     kind: 'app',
     license: 'BSD-like / core licenses',
     minimumIos: '16.0',
-    iconUrl:
-      'https://raw.githubusercontent.com/Provenance-Emu/Provenance/develop/Provenance/Resources/Assets.xcassets/AppIcon.appiconset/iTunesArtwork%402x.png',
-    tint: '#8A2BE2',
     channels: {
       stable: {
         github: {

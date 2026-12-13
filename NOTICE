@@ -19,6 +19,25 @@ in website/assets/catalog-icons are resized from the upstream artwork referenced
 by catalog/sources.json or the release-reviewed supplementary artwork recorded in
 packages/catalog/src/domain/supplementary-artwork.ts.
 
+Catalog icons are nominative identifiers, not brand licenses: an open-source
+copyright license normally does not grant trademark rights. Where a project's
+trademark policy requires written permission, or its icon is not available in
+clearly licensed upstream artwork, Signet uses a neutral letter tile instead.
+Currently that applies to Bitwarden Authenticator, Code and Provenance.
+
+The RetroArch branding artwork in libretro/retroarch-assets is licensed under
+Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/
+The resized RetroArch website copy, composed on a black tile, is shared under
+that same license, with attribution to the Libretro/RetroArch project
+(https://github.com/libretro).
+
+The ScummVM branding artwork in scummvm/scummvm-media is licensed under
+Creative Commons Attribution-ShareAlike 3.0:
+https://creativecommons.org/licenses/by-sa/3.0/
+The resized ScummVM website copy is shared under that same license, with
+attribution to the ScummVM project (https://github.com/scummvm/scummvm).
+
 The XeniOS icon artwork in the XeniOS repository is licensed under Creative
 Commons Attribution-ShareAlike 4.0 International:
 https://creativecommons.org/licenses/by-sa/4.0/
