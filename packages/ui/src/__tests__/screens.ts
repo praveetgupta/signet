@@ -20,6 +20,7 @@ export type ScreenOptions = {
   readonly language?: LanguageId
   readonly mode?: 'light' | 'dark'
   readonly scenario?: FakeScenarioId
+  readonly appVersion?: string
 }
 
 const [LATEST, PREVIOUS] = RELEASE_NOTES
@@ -29,12 +30,13 @@ const all = (selector: string) => document.querySelectorAll(selector)
 /** The app at `path`, in `language` and `mode`, once the top bar has read the device and the Apple ID. */
 export const renderScreen = async (
   path: string,
-  { language = 'en', mode = 'light', scenario }: ScreenOptions = {}
+  { language = 'en', mode = 'light', scenario, appVersion }: ScreenOptions = {}
 ) => {
   const rendered = await renderApp(
     path,
     compact({
       scenario,
+      appVersion,
       preferences: { language, 'theme.mode': mode }
     })
   )

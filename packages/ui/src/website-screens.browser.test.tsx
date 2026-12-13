@@ -4,7 +4,9 @@
 import { describe, expect, it } from 'vitest'
 import { page } from 'vitest/browser'
 
+import { compact } from '@signet/kernel'
 import { screens } from '@ui/__tests__/screen-table.ts'
+import { RELEASE_NOTES } from '@ui/features/whats-new/constants.ts'
 
 const WEBSITE_SCREENS = [
   'install-home',
@@ -18,6 +20,7 @@ const WEBSITE_SCREENS = [
 ] as const satisfies readonly (keyof typeof screens)[]
 
 const MODES = ['light', 'dark'] as const
+const APP_VERSION = RELEASE_NOTES[0]?.version
 const ICONS_EXPECTED: Partial<
   Record<(typeof WEBSITE_SCREENS)[number], number>
 > = {
@@ -37,7 +40,7 @@ describe.runIf(import.meta.env.VITE_WEBSITE_SCREENSHOTS === '1')(
     )
 
     it.each(cases)('%s in %s mode', async (screen, mode) => {
-      await screens[screen]({ mode })
+      await screens[screen](compact({ mode, appVersion: APP_VERSION }))
       const icons = ICONS_EXPECTED[screen]
       if (icons)
         await expect
