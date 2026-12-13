@@ -486,6 +486,36 @@ describe('SideStore links', () => {
     expect(within(tsumiru).queryByText(t('preload.catalog.tsumiru'))).toBeNull()
   })
 
+  it('shows Andarium size, JIT, memory and network disclosures', async () => {
+    const user = userEvent.setup()
+
+    await renderApp('/preload')
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.browse.details', { name: 'Andarium' })
+      })
+    )
+
+    const andarium = await screen.findByRole('dialog')
+
+    expect(
+      within(andarium).getAllByText(/andarium-1\.2 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(andarium).getByText('1,269.2 MB')).toBeDefined()
+    expect(within(andarium).getByText(/requires iOS\/iPadOS 26/)).toBeDefined()
+    expect(within(andarium).getByText(/JIT is optional/)).toBeDefined()
+    expect(
+      within(andarium).getByText(/without Increased Memory Limit/)
+    ).toBeDefined()
+    expect(within(andarium).getByText(/TCP 5555/)).toBeDefined()
+    expect(
+      within(andarium).getByText(/privacy manifests declare no tracking/)
+    ).toBeDefined()
+    expect(
+      within(andarium).queryByText(t('preload.catalog.andarium'))
+    ).toBeNull()
+  })
+
   it('adds a catalog app on the channel picked in its details', async () => {
     const user = userEvent.setup()
 

@@ -96,6 +96,9 @@ describe('Browse apps', () => {
     await user.type(search, 'manga')
     expect(cards()).toEqual(['Aidoku', 'Tsumiru'])
     await user.clear(search)
+    await user.type(search, 'android')
+    expect(cards()).toEqual(['Andarium'])
+    await user.clear(search)
     await user.type(search, 'zzz')
     expect(
       screen.getByText(t('preload.browse.noMatch', { query: 'zzz' }))

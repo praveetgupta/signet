@@ -352,6 +352,26 @@ export const DEFAULT_MANIFEST: Manifest = {
       }
     },
     {
+      id: 'andarium',
+      name: 'Andarium',
+      bundleId: 'com.imxieyi.andarium',
+      kind: 'app',
+      license: 'GPL-2.0+ / Apache-2.0',
+      iconUrl:
+        'https://raw.githubusercontent.com/imxieyi/Kernarium/main/sideload/andarium.png',
+      tint: '#071211',
+      minimumIos: '26.0',
+      channels: {
+        stable: {
+          github: {
+            repo: 'imxieyi/Kernarium',
+            tagPattern: 'andarium-*',
+            asset: 'Andarium-*.ipa'
+          }
+        }
+      }
+    },
+    {
       id: 'retroarch',
       name: 'RetroArch',
       bundleId: 'com.libretro.RetroArchiOS11',

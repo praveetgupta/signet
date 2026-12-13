@@ -91,6 +91,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 1,
     isCatalog: true
   },
+  andarium: {
+    name: 'Andarium',
+    version: 'andarium-1.2',
+    extensions: 0,
+    isCatalog: true,
+    size: 1_269_242_800
+  },
   retroarch: {
     name: 'RetroArch',
     version: '1.22.2',

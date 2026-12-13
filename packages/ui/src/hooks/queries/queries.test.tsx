@@ -70,6 +70,7 @@ describe('query hooks over the fake Engine', () => {
       'fladder',
       'ish',
       'linuxrunner',
+      'andarium',
       'retroarch',
       'scummvm',
       'provenance',
