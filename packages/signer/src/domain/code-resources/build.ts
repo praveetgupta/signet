@@ -1,3 +1,4 @@
+import { digestFileData } from '@signer/domain/bundle/file-data.ts'
 import {
   CODE_RESOURCES,
   CODE_SIGNATURE_DIR,
@@ -38,7 +39,7 @@ const sealV1 = async (
   hasher: Hasher
 ): Promise<PlistValue | undefined> => {
   if (entry.kind !== 'file' || !rule || rule.omit) return undefined
-  const sha1 = await hasher.digest('sha1', entry.data)
+  const sha1 = await digestFileData(entry.data, 'sha1', hasher)
   if (!rule.optional) return sha1
   return createDict([
     ['hash', sha1],
@@ -58,8 +59,8 @@ const sealV2 = async (
     sealed.push(['symlink', entry.target])
   } else {
     if (hashMode === 'dual')
-      sealed.push(['hash', await hasher.digest('sha1', entry.data)])
-    sealed.push(['hash2', await hasher.digest('sha256', entry.data)])
+      sealed.push(['hash', await digestFileData(entry.data, 'sha1', hasher)])
+    sealed.push(['hash2', await digestFileData(entry.data, 'sha256', hasher)])
   }
   if (rule.optional) sealed.push(['optional', true])
   return createDict(sealed)

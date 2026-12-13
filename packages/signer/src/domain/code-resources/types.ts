@@ -1,6 +1,8 @@
+import type { FileData } from '@signer/domain/bundle/types.ts'
+
 /** A file or symlink in a bundle, path relative to the bundle root with '/' separators. */
 export type ResourceEntry =
-  | { readonly path: string; readonly kind: 'file'; readonly data: Uint8Array }
+  | { readonly path: string; readonly kind: 'file'; readonly data: FileData }
   | { readonly path: string; readonly kind: 'symlink'; readonly target: string }
 
 export type CodeResourcesOptions = {

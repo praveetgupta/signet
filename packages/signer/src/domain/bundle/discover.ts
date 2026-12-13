@@ -4,6 +4,10 @@ import {
   SIGNABLE_FILETYPES
 } from '@signer/domain/bundle/constants.ts'
 import {
+  isArchiveFileData,
+  readFileData
+} from '@signer/domain/bundle/file-data.ts'
+import {
   CF_BUNDLE_EXECUTABLE,
   CF_BUNDLE_IDENTIFIER
 } from '@signer/domain/bundle/info-keys.ts'
@@ -89,7 +93,7 @@ const describeBundle = (
   const identifier = infoPlist && stringAt(infoPlist, CF_BUNDLE_IDENTIFIER)
   if (!infoPlist || !executableName || !identifier) return undefined // resource-only bundle
   const executable = joinPath(path, executableName)
-  if (!readFile(tree, executable)) return undefined
+  if (tree.get(executable)?.kind !== 'file') return undefined
   return {
     path,
     kind,
@@ -149,18 +153,21 @@ const isSignableMachO = (data: Uint8Array, limits: SignerLimits): boolean => {
  * Mach-O executables/dylibs/bundles that are not a bundle's main executable (e.g. Frameworks/*.dylib,
  * helper tools). Detected by magic and filetype, never by extension.
  */
-export const discoverLooseBinaries = (
+export const discoverLooseBinaries = async (
   tree: BundleTree,
   bundles: readonly CodeBundle[],
   limits: SignerLimits = DEFAULT_SIGNER_LIMITS
-): LooseBinary[] => {
+): Promise<LooseBinary[]> => {
   const executables = new Set(bundles.map((bundle) => bundle.executable))
   const loose: LooseBinary[] = []
   for (const [path, entry] of tree) {
-    if (entry.kind !== 'file' || executables.has(path) || !isMachO(entry.data))
-      continue
+    if (entry.kind !== 'file' || executables.has(path)) continue
     if (path.split('/').includes(CODE_SIGNATURE_DIR)) continue
-    if (!isSignableMachO(entry.data, limits)) continue
+    if (isArchiveFileData(entry.data) && !entry.data.machO) continue
+    const data = isArchiveFileData(entry.data)
+      ? await readFileData(entry.data)
+      : entry.data
+    if (!isMachO(data) || !isSignableMachO(data, limits)) continue
     loose.push({ path, bundle: owningBundle(bundles, path)?.path ?? '' })
   }
   // deepest first, so a dylib inside a framework is signed before the framework is sealed

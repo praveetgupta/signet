@@ -7,6 +7,11 @@ import { Uint8ArrayReader, Uint8ArrayWriter, ZipWriter } from '@zip.js/zip.js'
 import { afterAll, describe, expect, it } from 'vitest'
 
 import { FIXTURES_DIR, readTree } from '@signer/__tests__/fixtures.ts'
+import {
+  isArchiveFileData,
+  readFileData,
+  requireResidentFileData
+} from '@signer/domain/bundle/file-data.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import {
   assertSafePath,
@@ -139,15 +144,114 @@ describe('IPA round trip', () => {
         expect({
           path,
           mode: read?.mode,
-          hex: read?.kind === 'file' ? toHex(read.data) : ''
+          hex:
+            read?.kind === 'file'
+              ? toHex(requireResidentFileData(read.data))
+              : ''
         }).toEqual({
           path,
           mode: entry.mode,
-          hex: toHex(entry.data)
+          hex: toHex(requireResidentFileData(entry.data))
         })
     }
     expect(back.app.get('Test')?.mode).toBe(0o755)
     expect([...back.extras.keys()]).toEqual(['SwiftSupport/x.txt'])
+  })
+
+  it('releases spooled file data after the output archive consumes it', async () => {
+    let released = 0
+    const bytes = utf8Encode('spooled')
+    const ipa: Ipa = {
+      appName: 'Test.app',
+      app: new Map([
+        [
+          'data.bin',
+          {
+            kind: 'file',
+            mode: 0o644,
+            data: {
+              kind: 'archive-file',
+              byteLength: bytes.byteLength,
+              machO: false,
+              open: () =>
+                new ReadableStream<Uint8Array>({
+                  start: (controller) => {
+                    controller.enqueue(bytes)
+                    controller.close()
+                  }
+                }),
+              release: async () => {
+                released++
+              }
+            }
+          }
+        ]
+      ]),
+      extras: new Map()
+    }
+
+    await collect(writeIpa(ipa, { logger }))
+    expect(released).toBe(1)
+  })
+
+  it('keeps large Mach-O executables archive-backed without losing their type', async () => {
+    const executable = readFileSync(join(FIXTURES_DIR, 'inputs/Test.app/Test'))
+    const padded = new Uint8Array(1024 * 1024 + executable.length)
+    padded.set(executable)
+    const source = await zipOf([
+      [
+        'Payload/Big.app/Info.plist',
+        readFileSync(join(FIXTURES_DIR, 'inputs/Test.app/Info.plist'))
+      ],
+      ['Payload/Big.app/Test', padded]
+    ])
+
+    const ipa = await readIpa(bytesFileSource('Big.ipa', source), { logger })
+    const entry = ipa.app.get('Test')
+    expect(entry?.kind).toBe('file')
+    if (entry?.kind !== 'file' || !isArchiveFileData(entry.data)) {
+      throw new Error('large executable was not archive-backed')
+    }
+    expect(entry.data.machO).toBe(true)
+    expect(entry.data.byteLength).toBe(padded.byteLength)
+    const copy = await readFileData(entry.data)
+    expect(copy.subarray(0, executable.length)).toEqual(
+      new Uint8Array(executable)
+    )
+  })
+
+  it('round-trips large resources without making them resident', async () => {
+    const large = new Uint8Array(2 * 1024 * 1024 + 123)
+    for (let index = 0; index < large.byteLength; index++)
+      large[index] = (index * 31 + 17) & 0xff
+    const source = await zipOf([
+      ['Payload/Big.app/Info.plist', utf8Encode('info')],
+      ['Payload/Big.app/big.bin', large]
+    ])
+
+    const ipa = await readIpa(bytesFileSource('Big.ipa', source), { logger })
+    const entry = ipa.app.get('big.bin')
+    expect(entry?.kind).toBe('file')
+    if (entry?.kind !== 'file') throw new Error('missing big.bin')
+    expect(isArchiveFileData(entry.data)).toBe(true)
+    expect(await readFileData(entry.data)).toSatisfy(
+      (bytes: Uint8Array) =>
+        bytes.length === large.length &&
+        bytes.every((byte: number, index: number) => byte === large[index])
+    )
+
+    const rewritten = await collect(writeIpa(ipa, { logger }))
+    const back = await readIpa(bytesFileSource('Big.ipa', rewritten), {
+      logger
+    })
+    const copy = back.app.get('big.bin')
+    if (copy?.kind !== 'file') throw new Error('missing rewritten big.bin')
+    expect(isArchiveFileData(copy.data)).toBe(true)
+    expect(await readFileData(copy.data)).toSatisfy(
+      (bytes: Uint8Array) =>
+        bytes.length === large.length &&
+        bytes.every((byte: number, index: number) => byte === large[index])
+    )
   })
 
   it('is deterministic', async () => {

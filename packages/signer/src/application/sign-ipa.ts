@@ -15,7 +15,7 @@ import type {
 } from '@signer/application/types.ts'
 import { resolveDeps } from '@signer/deps.ts'
 import { discoverBundles } from '@signer/domain/bundle/discover.ts'
-import { readFile } from '@signer/domain/bundle/tree.ts'
+import { readFileBytes } from '@signer/domain/bundle/tree.ts'
 import type { BundleTree, CodeBundle } from '@signer/domain/bundle/types.ts'
 import { resolveLimits } from '@signer/domain/config.ts'
 import type { SignerLimits } from '@signer/domain/types.ts'
@@ -28,14 +28,14 @@ import { compact, type FileSource, toSignetError } from '@signet/kernel'
 const DEFAULT_COMPRESSION_LEVEL = 0
 
 /** Without sideload changes, keep what each executable was signed with before. */
-const preservedEntitlements = (
+const preservedEntitlements = async (
   app: BundleTree,
   limits: SignerLimits
-): Map<string, EntitlementsInput> => {
+): Promise<Map<string, EntitlementsInput>> => {
   const preserved = new Map<string, EntitlementsInput>()
   for (const bundle of discoverBundles(app, limits)) {
     const entitlements = embeddedEntitlements(
-      readFile(app, bundle.executable),
+      await readFileBytes(app, bundle.executable),
       limits
     )
     if (entitlements) preserved.set(bundle.path, entitlements)
@@ -70,7 +70,8 @@ export const signIpa = async (
   const signingDeps: SigningDeps = {
     hasher: deps.hasher ?? createHasher(),
     logger,
-    clock
+    clock,
+    ...(deps.spool ? { spool: deps.spool } : {})
   }
   const started = Date.now()
   logger.info('signing ipa', {
@@ -90,14 +91,17 @@ export const signIpa = async (
         logger,
         limits: limits.ipa,
         droppedMembers: archive.droppedMembers,
-        signal: options.signal
+        signal: options.signal,
+        ...(signingDeps.hasher.create
+          ? { createHash: signingDeps.hasher.create.bind(signingDeps.hasher) }
+          : {})
       })
     )
 
     let reconciled: ReconcileResult | undefined
     if (options.sideload) {
       options.onProgress?.({ stage: 'reconciling' })
-      reconciled = reconcileForSideload(
+      reconciled = await reconcileForSideload(
         ipa.app,
         { limits, ...options.sideload, now: clock.now() },
         logger
@@ -110,7 +114,7 @@ export const signIpa = async (
     )
     const preserved = reconciled
       ? new Map<string, EntitlementsInput>()
-      : preservedEntitlements(ipa.app, limits)
+      : await preservedEntitlements(ipa.app, limits)
 
     const signed = await signBundle(
       ipa.app,

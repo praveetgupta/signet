@@ -10,6 +10,11 @@ export type ArchiveLimits = {
   readonly maxEntries: number
   /** Total uncompressed bytes an archive may expand to. */
   readonly maxUncompressedBytes: number
+  /**
+   * Largest non-code file kept resident while reading. Larger resources remain archive-backed;
+   * Mach-O executables are still read fully because signing must rewrite them.
+   */
+  readonly maxInlineFileBytes?: number
 }
 
 /** Resource limits protecting against hostile inputs. */

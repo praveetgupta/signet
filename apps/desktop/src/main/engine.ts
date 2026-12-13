@@ -8,13 +8,14 @@ import { createFileScratchStore } from '@desktop/main/adapters/file-scratch-stor
 import { createFileSecretStore } from '@desktop/main/adapters/file-secret-store.ts'
 import { createFileSignedIpaFolder } from '@desktop/main/adapters/file-signed-ipa-folder.ts'
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
+import { createNodeHasher } from '@desktop/main/adapters/node-hasher.ts'
 import { createNodeUsbmuxTransport } from '@desktop/main/adapters/usbmux-transport.ts'
 import { createWebSocketFactory } from '@desktop/main/adapters/web-socket.ts'
 import type { DesktopEngine } from '@desktop/main/types.ts'
 import { type AppleConfigOverrides, createAppleAccounts } from '@signet/apple'
 import { createCatalog, type DownloadStore } from '@signet/catalog'
 import { createDeviceManager } from '@signet/device'
-import { createEngine } from '@signet/installer'
+import { createDefaultSigner, createEngine } from '@signet/installer'
 import { type Logger, type SecretStore, silentLogger } from '@signet/kernel'
 
 export type DesktopEngineOptions = {
@@ -44,6 +45,7 @@ export const createDesktopEngine = ({
   const publicHttp = createNodeHttpClient({ publicOnly: true })
   const store =
     downloadStore ?? createFileDownloadStore(join(dataDir, 'downloads'))
+  const scratch = createFileScratchStore(join(dataDir, 'scratch'))
 
   const apple = createAppleAccounts({
     http,
@@ -68,13 +70,14 @@ export const createDesktopEngine = ({
       logger
     }),
     secrets,
-    scratch: createFileScratchStore(join(dataDir, 'scratch')),
+    scratch,
     // What was installed on each device (not secret), and each app's original IPA, for Refresh.
     installed: createFileSecretStore(join(dataDir, 'installed.json')),
     kept: createFileKeptIpaStore(join(dataDir, 'kept')),
     // Save signed .ipa instead: into the folder the user picked in the dialog.
     signedIpaFolder: createFileSignedIpaFolder(),
     directDownloads: createDirectDownloader({ http: publicHttp, store }),
+    signer: createDefaultSigner(logger, createNodeHasher(), scratch),
     logger
   }) as DesktopEngine
   Object.defineProperty(engine, 'updateAppleConfig', {

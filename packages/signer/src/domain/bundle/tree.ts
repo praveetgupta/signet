@@ -1,5 +1,9 @@
+import {
+  isArchiveFileData,
+  readFileData
+} from '@signer/domain/bundle/file-data.ts'
 import { DEFAULT_FILE_MODE } from '@signer/domain/bundle/layout.ts'
-import type { BundleTree } from '@signer/domain/bundle/types.ts'
+import type { BundleTree, FileData } from '@signer/domain/bundle/types.ts'
 
 export const joinPath = (...parts: readonly string[]): string =>
   parts.filter((part) => part.length > 0).join('/')
@@ -24,13 +28,29 @@ export const readFile = (
 ): Uint8Array | undefined => {
   const entry = tree.get(path)
 
-  return entry?.kind === 'file' ? entry.data : undefined
+  if (entry?.kind !== 'file') return undefined
+  if (isArchiveFileData(entry.data)) {
+    throw new Error(`file ${path} is archive-backed and needs streaming access`)
+  }
+
+  return entry.data
+}
+
+/** Reads a file even when large bytes are still archive-backed. Prefer streaming/hash helpers for resources. */
+export const readFileBytes = async (
+  tree: BundleTree,
+  path: string
+): Promise<Uint8Array | undefined> => {
+  const entry = tree.get(path)
+  if (entry?.kind !== 'file') return undefined
+
+  return readFileData(entry.data)
 }
 
 export const writeFile = (
   tree: BundleTree,
   path: string,
-  data: Uint8Array,
+  data: FileData,
   mode?: number
 ): void => {
   const existing = tree.get(path)

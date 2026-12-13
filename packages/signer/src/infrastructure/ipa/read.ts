@@ -1,3 +1,5 @@
+import { sha1 } from '@noble/hashes/legacy.js'
+import { sha256 } from '@noble/hashes/sha2.js'
 import {
   type Entry,
   type FileEntry,
@@ -14,8 +16,15 @@ import {
   S_IFMT,
   SYMLINK_MODE
 } from '@signer/domain/bundle/layout.ts'
-import type { BundleTree, TreeEntry } from '@signer/domain/bundle/types.ts'
+import type {
+  ArchiveFileData,
+  BundleTree,
+  FileData,
+  TreeEntry
+} from '@signer/domain/bundle/types.ts'
 import { DEFAULT_SIGNER_LIMITS } from '@signer/domain/config.ts'
+import { isMachO } from '@signer/domain/macho/parse.ts'
+import type { IncrementalHash } from '@signer/domain/ports/types.ts'
 import type { ArchiveLimits } from '@signer/domain/types.ts'
 import {
   DEFAULT_DROPPED_MEMBERS,
@@ -37,6 +46,10 @@ export type ReadIpaOptions = {
   readonly limits?: ArchiveLimits
   /** Members to skip (default: DEFAULT_DROPPED_MEMBERS). */
   readonly droppedMembers?: readonly RegExp[]
+  /** Cache SHA-1/SHA-256 for archive-backed resources while reading (default true). */
+  readonly cacheDigests?: boolean
+  /** Host streaming-hash factory; the pure-JS fallback is used when absent. */
+  readonly createHash?: (algorithm: 'sha1' | 'sha256') => IncrementalHash
 }
 
 /** Checks every name for path escapes and returns the single `Payload/<name>.app`, when one exists. */
@@ -57,14 +70,107 @@ const findAppName = (entries: readonly Entry[]): string | undefined => {
 }
 
 /** A file or symlink, keeping Unix permission bits (executables matter on iOS). */
-const toTreeEntry = (entry: FileEntry, data: Uint8Array): TreeEntry => {
+const toTreeEntry = (entry: FileEntry, data: FileData): TreeEntry => {
   const unixMode =
     entry.unixMode ?? (entry.executable ? EXECUTABLE_MODE : DEFAULT_FILE_MODE)
   const isSymlink = entry.symlink || (unixMode & S_IFMT) === S_IFLNK
 
   return isSymlink
-    ? { kind: 'symlink', target: utf8Decode(data), mode: SYMLINK_MODE }
+    ? {
+        kind: 'symlink',
+        target: utf8Decode(data as Uint8Array),
+        mode: SYMLINK_MODE
+      }
     : { kind: 'file', data, mode: unixMode & PERMISSION_BITS }
+}
+
+const DEFAULT_INLINE_FILE_BYTES = 1024 * 1024
+
+/** Stream one entry once, optionally hashing it and keeping resident only what signing must rewrite. */
+const readEntryStreaming = async (
+  entry: FileEntry,
+  maxInlineFileBytes: number,
+  cacheDigests: boolean,
+  createHash?: (algorithm: 'sha1' | 'sha256') => IncrementalHash
+): Promise<{ readonly data: FileData }> => {
+  const unixMode =
+    entry.unixMode ?? (entry.executable ? EXECUTABLE_MODE : DEFAULT_FILE_MODE)
+  const isSymlink = entry.symlink || (unixMode & S_IFMT) === S_IFLNK
+  const resident = isSymlink || entry.uncompressedSize <= maxInlineFileBytes
+  let sha1State = cacheDigests
+    ? (createHash?.('sha1') ?? sha1.create())
+    : undefined
+  let sha256State = cacheDigests
+    ? (createHash?.('sha256') ?? sha256.create())
+    : undefined
+  const magic = new Uint8Array(4)
+  let magicLength = 0
+  let machO = false
+  let bytes = resident ? new Uint8Array(entry.uncompressedSize) : undefined
+  let total = 0
+
+  const sink = new WritableStream<Uint8Array>({
+    write: (chunk) => {
+      const offset = total
+      total += chunk.byteLength
+
+      if (magicLength < magic.byteLength) {
+        const needed = magic.byteLength - magicLength
+        magic.set(chunk.subarray(0, needed), magicLength)
+        magicLength += Math.min(needed, chunk.byteLength)
+        if (magicLength === magic.byteLength) machO = isMachO(magic)
+      }
+      if (machO) {
+        sha1State = undefined
+        sha256State = undefined
+      } else {
+        sha1State?.update(chunk)
+        sha256State?.update(chunk)
+      }
+      if (!resident) return
+      if (!bytes) {
+        bytes = new Uint8Array(entry.uncompressedSize)
+        bytes.set(magic.subarray(0, magicLength), 0)
+      }
+      bytes.set(chunk, offset)
+    }
+  })
+  await entry.getData(sink).catch((error: unknown) => {
+    throw zipError(error, entry.filename)
+  })
+
+  if (resident) return { data: bytes ?? new Uint8Array() }
+
+  const data: ArchiveFileData = {
+    kind: 'archive-file',
+    byteLength: entry.uncompressedSize,
+    ...(sha1State ? { sha1: sha1State.digest() } : {}),
+    ...(sha256State ? { sha256: sha256State.digest() } : {}),
+    machO,
+    open: () => openEntryData(entry)
+  }
+
+  return { data }
+}
+
+/** Reopen an archive entry with backpressure and without making its bytes resident. */
+const openEntryData = (entry: FileEntry): ReadableStream<Uint8Array> => {
+  const stream = new TransformStream<Uint8Array, Uint8Array>()
+  const writer = stream.writable.getWriter()
+  const sink = new WritableStream<Uint8Array>({
+    write: (chunk) => writer.write(chunk)
+  })
+
+  void (async () => {
+    try {
+      await entry.getData(sink, { preventClose: true })
+      await writer.close()
+    } catch (error) {
+      await writer.abort(zipError(error, entry.filename)).catch(() => {})
+    }
+  })()
+
+  return stream.readable
 }
 
 const readEntryData = (entry: FileEntry): Promise<Uint8Array> =>
@@ -140,7 +246,17 @@ const readContents = async (
     if (total > limits.maxUncompressedBytes)
       throw invalidArchive('archive expands beyond the size limit', { total })
 
-    const value = toTreeEntry(entry, await readEntryData(entry))
+    const value = toTreeEntry(
+      entry,
+      (
+        await readEntryStreaming(
+          entry,
+          limits.maxInlineFileBytes ?? DEFAULT_INLINE_FILE_BYTES,
+          options.cacheDigests ?? true,
+          options.createHash
+        )
+      ).data
+    )
     if (entry.filename.startsWith(appPrefix))
       app.set(entry.filename.slice(appPrefix.length), value)
     else extras.set(entry.filename, value)

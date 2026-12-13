@@ -21,7 +21,7 @@ import { INFO_PLIST } from '@signer/domain/bundle/layout.ts'
 import {
   isWithin,
   joinPath,
-  readFile,
+  readFileBytes,
   removePath,
   writeFile
 } from '@signer/domain/bundle/tree.ts'
@@ -136,12 +136,12 @@ const reconciledInfoPlist = (
 }
 
 /** Validates the bundle's profile, rewrites its Info.plist and returns what it must be signed with. */
-const reconcileBundle = (
+const reconcileBundle = async (
   tree: BundleTree,
   bundle: CodeBundle,
   target: ReconcileTarget,
   context: ReconcileContext
-): BundleProvisioning => {
+): Promise<BundleProvisioning> => {
   const { bundleId } = target
   const profile = parseProvisioningProfile(
     target.rawProfile,
@@ -149,7 +149,7 @@ const reconcileBundle = (
   )
   validateProfile(profile, bundleId, context.options)
   const original = embeddedEntitlements(
-    readFile(tree, bundle.executable),
+    await readFileBytes(tree, bundle.executable),
     context.limits
   )?.dict
   const entitlements = sideloadEntitlements(profile, original, {
@@ -196,11 +196,11 @@ const pruneUnprovisioned = (
  * Prepares an app for sideloading in place: new bundle IDs, rewritten Info.plists, and the
  * entitlements + profile each executable must be signed with (signer-spec §8).
  */
-export const reconcileForSideload = (
+export const reconcileForSideload = async (
   tree: BundleTree,
   options: ReconcileOptions,
   logger: Logger
-): ReconcileResult => {
+): Promise<ReconcileResult> => {
   const limits = resolveLimits(options.limits)
   const context: ReconcileContext = { options, limits, logger }
   const stripped: string[] = []
@@ -239,7 +239,7 @@ export const reconcileForSideload = (
       continue
     }
 
-    const reconciled = reconcileBundle(
+    const reconciled = await reconcileBundle(
       tree,
       bundle,
       { bundleId: newId, rawProfile: raw, rewrite, altAppGroups },

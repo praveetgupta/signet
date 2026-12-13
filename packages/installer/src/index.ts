@@ -112,6 +112,7 @@ export type {
   SignInFlowInput,
   SignInState
 } from '@installer/flows/types.ts'
+export { createDefaultSigner } from '@installer/infrastructure/signer.ts'
 export { isTransient } from '@installer/pipeline/errors.ts'
 export { type Pipeline, pipeline } from '@installer/pipeline/pipeline.ts'
 export type {

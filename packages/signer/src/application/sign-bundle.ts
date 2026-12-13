@@ -25,13 +25,14 @@ import {
 import {
   baseName,
   joinPath,
-  readFile,
+  readFileBytes,
   removePath,
   writeFile
 } from '@signer/domain/bundle/tree.ts'
 import type {
   BundleTree,
   CodeBundle,
+  FileData,
   LooseBinary
 } from '@signer/domain/bundle/types.ts'
 import {
@@ -80,6 +81,49 @@ const signingOrder = (
     { type: 'bundle', bundle }
   ])
 
+const SPOOL_EXECUTABLE_BYTES = 4 * 1024 * 1024
+
+/** Open a spooled file without capturing the large in-memory bytes this module is replacing. */
+const openStoredSource = (source: {
+  stream(): ReadableStream<Uint8Array>
+}): (() => ReadableStream<Uint8Array>) => {
+  const open = () => source.stream()
+
+  return open
+}
+
+/** Move a large signed executable out of memory, keeping the digests needed when an outer bundle seals it. */
+const spoolSignedData = async (
+  run: BundleRun,
+  bytes: Uint8Array
+): Promise<FileData> => {
+  const spool = run.deps.spool
+  if (!spool || bytes.byteLength < SPOOL_EXECUTABLE_BYTES) return bytes
+
+  const [sha1, sha256] = await Promise.all([
+    run.deps.hasher.digest('sha1', bytes),
+    run.deps.hasher.digest('sha256', bytes)
+  ])
+  const stored = await spool.put(
+    new ReadableStream<Uint8Array>({
+      start: (controller) => {
+        controller.enqueue(bytes)
+        controller.close()
+      }
+    })
+  )
+
+  return {
+    kind: 'archive-file',
+    byteLength: bytes.byteLength,
+    sha1,
+    sha256,
+    machO: true,
+    open: openStoredSource(stored.source),
+    release: stored.release
+  }
+}
+
 const progressOf = (
   item: WorkItem,
   index: number,
@@ -100,7 +144,7 @@ const signLooseBinary = async (
   binary: LooseBinary
 ): Promise<void> => {
   const config = run.configs.get(binary.bundle)
-  const data = readFile(run.tree, binary.path)
+  const data = await readFileBytes(run.tree, binary.path)
   if (!config || !data) return
   const result = await signBinary(
     data,
@@ -111,7 +155,7 @@ const signLooseBinary = async (
     },
     run.deps
   )
-  writeFile(run.tree, binary.path, result.bytes)
+  writeFile(run.tree, binary.path, await spoolSignedData(run, result.bytes))
 }
 
 /** Builds and writes `_CodeSignature/CodeResources`; agile (SHA-1 + SHA-256) executables get dual hashes. */
@@ -156,7 +200,10 @@ const sealBundle = async (
     )
   }
 
-  const executable = readFile(run.tree, bundle.executable) as Uint8Array
+  const executable = (await readFileBytes(
+    run.tree,
+    bundle.executable
+  )) as Uint8Array
   const resources = await writeCodeResources(run, bundle, executable)
   const result = await signBinary(
     executable,
@@ -165,13 +212,20 @@ const sealBundle = async (
       signing: config.signing,
       entitlements:
         bundle.kind === 'framework' ? undefined : config.entitlements,
-      infoPlist: readFile(run.tree, joinPath(bundle.path, INFO_PLIST)),
+      infoPlist: await readFileBytes(
+        run.tree,
+        joinPath(bundle.path, INFO_PLIST)
+      ),
       codeResources: resources.bytes,
       ...run.shared
     }),
     run.deps
   )
-  writeFile(run.tree, bundle.executable, result.bytes)
+  writeFile(
+    run.tree,
+    bundle.executable,
+    await spoolSignedData(run, result.bytes)
+  )
   run.logger.info('sealed bundle', {
     path: bundle.path || '.',
     identifier: bundle.identifier,
@@ -200,7 +254,7 @@ export const signBundle = async (
   const limits = resolveLimits(options.limits)
   const policy = resolvePolicy(options.policy)
   const bundles = discoverBundles(tree, limits)
-  const loose = discoverLooseBinaries(tree, bundles, limits)
+  const loose = await discoverLooseBinaries(tree, bundles, limits)
   const run: BundleRun = {
     tree,
     configs: new Map(

@@ -3,9 +3,13 @@
 import { embeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
 import { resolveDeps } from '@signer/deps.ts'
 import { discoverBundles } from '@signer/domain/bundle/discover.ts'
+import {
+  isArchiveFileData,
+  readFileData
+} from '@signer/domain/bundle/file-data.ts'
 import { assertNestedId } from '@signer/domain/bundle/info-plist.ts'
 import { IPA_PAYLOAD_DIR } from '@signer/domain/bundle/layout.ts'
-import { joinPath, readFile } from '@signer/domain/bundle/tree.ts'
+import { joinPath, readFileBytes } from '@signer/domain/bundle/tree.ts'
 import type { BundleTree, CodeBundle } from '@signer/domain/bundle/types.ts'
 import { resolveLimits } from '@signer/domain/config.ts'
 import {
@@ -30,6 +34,7 @@ import {
   compact,
   ErrorCode,
   type FileSource,
+  type PlistDict,
   SignetError,
   toSignetError
 } from '@signet/kernel'
@@ -66,15 +71,19 @@ const parseExecutable = (
 }
 
 /** FairPlay-encrypted code cannot be re-signed; refuse the whole app up front. */
-const assertDecrypted = (
+const assertDecrypted = async (
   tree: BundleTree,
   limits: SignerLimits,
   signal: AbortSignal | undefined
-): void => {
+): Promise<void> => {
   for (const [path, entry] of tree) {
     signal?.throwIfAborted()
-    if (entry.kind !== 'file' || !isMachO(entry.data)) continue
-    if (!isEncryptedMachO(entry.data, limits)) continue
+    if (entry.kind !== 'file') continue
+    if (isArchiveFileData(entry.data) && !entry.data.machO) continue
+    const data = isArchiveFileData(entry.data)
+      ? await readFileData(entry.data)
+      : entry.data
+    if (!isMachO(data) || !isEncryptedMachO(data, limits)) continue
     throw new SignetError(ErrorCode.EncryptedBinary, {
       message:
         'binary is FairPlay-encrypted (App Store build); a decrypted IPA is required',
@@ -98,23 +107,32 @@ export const inspectIpa = async (
     const limits = resolveLimits(options.limits)
     const ipa = await readIpa(
       source,
-      compact({ logger, limits: limits.ipa, signal: options.signal })
+      compact({
+        logger,
+        limits: limits.ipa,
+        signal: options.signal,
+        cacheDigests: false
+      })
     )
     const bundles = discoverBundles(ipa.app, limits)
     const main = bundles.at(-1) as CodeBundle
     const nested = bundles.filter(isNestedProvisioned).sort(byPath)
     for (const bundle of nested)
       assertNestedId(bundle.identifier, main.identifier)
-    assertDecrypted(ipa.app, limits, options.signal)
+    await assertDecrypted(ipa.app, limits, options.signal)
 
-    const executable = readFile(ipa.app, main.executable)
-    const entitlementDicts = [main, ...nested].map(
-      (bundle) =>
+    const executable = await readFileBytes(ipa.app, main.executable)
+    const entitlementDicts: (PlistDict | undefined)[] = []
+    for (const bundle of [main, ...nested]) {
+      entitlementDicts.push(
         embeddedEntitlements(
-          bundle === main ? executable : readFile(ipa.app, bundle.executable),
+          bundle === main
+            ? executable
+            : await readFileBytes(ipa.app, bundle.executable),
           limits
         )?.dict
-    )
+      )
+    }
     const entitlements = entitlementDicts[0]
     const macho = parseExecutable(executable, limits)
     const architectures =

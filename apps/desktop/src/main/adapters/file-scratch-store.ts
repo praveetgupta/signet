@@ -4,7 +4,8 @@
 import { createWriteStream } from 'node:fs'
 import { access, mkdir, rm } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { Writable } from 'node:stream'
+import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
 
 import { nodeFileSource } from '@desktop/main/adapters/file-source.ts'
 import type { ScratchStore } from '@signet/installer'
@@ -32,7 +33,10 @@ const writePrivate = async (
 ): Promise<void> => {
   const file = createWriteStream(path, { mode: PRIVATE_FILE_MODE })
   try {
-    await stream.pipeTo(Writable.toWeb(file) as WritableStream<Uint8Array>)
+    await pipeline(
+      Readable.fromWeb(stream as import('node:stream/web').ReadableStream),
+      file
+    )
   } catch (error) {
     await rm(path, { force: true })
     throw error

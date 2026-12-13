@@ -26,9 +26,15 @@ import type {
   SignBundleProgress,
   SigningMode
 } from '@signer/application/types.ts'
+import {
+  isArchiveFileData,
+  readFileData,
+  requireResidentFileData
+} from '@signer/domain/bundle/file-data.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import { createHasher } from '@signer/infrastructure/hashing/index.ts'
 import {
+  bytesFileSource,
   fixedClock,
   isPlistDict,
   parseXmlPlist,
@@ -83,7 +89,10 @@ const writeTree = (tree: BundleTree, root: string): void => {
     const target = join(root, path)
     mkdirSync(dirname(target), { recursive: true })
     if (entry.kind === 'symlink') symlinkSync(entry.target, target)
-    else writeFileSync(target, entry.data, { mode: entry.mode })
+    else
+      writeFileSync(target, requireResidentFileData(entry.data), {
+        mode: entry.mode
+      })
   }
 }
 
@@ -116,8 +125,11 @@ describe('signBundle (ad-hoc) on Test.app', () => {
       else
         expect({
           path,
-          hex: ours?.kind === 'file' ? toHex(ours.data) : ''
-        }).toEqual({ path, hex: toHex(entry.data) })
+          hex:
+            ours?.kind === 'file'
+              ? toHex(requireResidentFileData(ours.data))
+              : ''
+        }).toEqual({ path, hex: toHex(requireResidentFileData(entry.data)) })
     }
 
     // order: framework, appex (deepest/alphabetical), then the main app's loose dylib, then the app
@@ -133,6 +145,66 @@ describe('signBundle (ad-hoc) on Test.app', () => {
       'com.ipaforge.fixture.app'
     ])
     expect(summary.looseBinaries).toBe(1)
+  })
+
+  it('spools large signed executables with the digests outer bundles need', async () => {
+    const tree = loadTree('inputs/Test.app')
+    const releases: string[] = []
+    const spool = {
+      put: async (stream: ReadableStream<Uint8Array>) => {
+        const chunks: Uint8Array[] = []
+        let total = 0
+        await stream.pipeTo(
+          new WritableStream<Uint8Array>({
+            write: (chunk) => {
+              chunks.push(chunk)
+              total += chunk.byteLength
+            }
+          })
+        )
+        const bytes = new Uint8Array(total)
+        let offset = 0
+        for (const chunk of chunks) {
+          bytes.set(chunk, offset)
+          offset += chunk.byteLength
+        }
+        const name = `signed-${releases.length}.bin`
+
+        return {
+          source: bytesFileSource(name, bytes),
+          release: async () => {
+            releases.push(name)
+          }
+        }
+      }
+    }
+
+    await signBundle(
+      tree,
+      {
+        configFor: () => ({ signing: { kind: 'adhoc' } }),
+        policy: { cmsReservation: 5 * 1024 * 1024 }
+      },
+      { ...deps, spool }
+    )
+
+    const executable = tree.get('Test')
+    expect(executable?.kind).toBe('file')
+    if (executable?.kind !== 'file' || !isArchiveFileData(executable.data)) {
+      throw new Error('large signed executable was not spooled')
+    }
+    expect(executable.data.machO).toBe(true)
+    expect(executable.data.byteLength).toBeGreaterThan(5 * 1024 * 1024)
+    const bytes = await readFileData(executable.data)
+    expect(bytes.byteLength).toBe(executable.data.byteLength)
+    expect(bytes.subarray(0, 4)).toEqual(
+      new Uint8Array([0xcf, 0xfa, 0xed, 0xfe])
+    )
+    expect(executable.data.sha1).toEqual(await hasher.digest('sha1', bytes))
+    expect(executable.data.sha256).toEqual(await hasher.digest('sha256', bytes))
+    expect(releases).toEqual([])
+    await executable.data.release?.()
+    expect(releases).toHaveLength(1)
   })
 
   it('removes stale signatures before re-signing an already signed bundle', async () => {

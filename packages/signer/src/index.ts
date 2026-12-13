@@ -52,7 +52,12 @@ export {
   resolveLimits,
   resolvePolicy
 } from '@signer/domain/config.ts'
-export type { HashAlgorithm, Hasher } from '@signer/domain/ports/types.ts'
+export type {
+  HashAlgorithm,
+  Hasher,
+  IncrementalHash,
+  SigningSpool
+} from '@signer/domain/ports/types.ts'
 export {
   assertCompatible,
   checkCompatibility

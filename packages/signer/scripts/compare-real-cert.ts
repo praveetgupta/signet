@@ -27,6 +27,7 @@ import {
   CSSLOT_SIGNATURESLOT,
   parseSuperBlob
 } from '@signer/domain/blobs/index.ts'
+import { requireResidentFileData } from '@signer/domain/bundle/file-data.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import { parseMachO } from '@signer/domain/macho/parse.ts'
 import {
@@ -508,7 +509,7 @@ try {
   for (const [path, entry] of tree) {
     if (entry.kind !== 'file') continue
     mkdirSync(dirname(join(oursApp, path)), { recursive: true })
-    writeFileSync(join(oursApp, path), entry.data)
+    writeFileSync(join(oursApp, path), requireResidentFileData(entry.data))
   }
   const verify = spawnSync(
     'codesign',

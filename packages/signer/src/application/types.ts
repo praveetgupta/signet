@@ -8,7 +8,11 @@ import type {
   IdentityRewrite,
   LooseBinary
 } from '@signer/domain/bundle/types.ts'
-import type { HashAlgorithm, Hasher } from '@signer/domain/ports/types.ts'
+import type {
+  HashAlgorithm,
+  Hasher,
+  SigningSpool
+} from '@signer/domain/ports/types.ts'
 import type {
   Overrides,
   SignerLimits,
@@ -215,6 +219,7 @@ export type SignIpaDeps = {
   readonly logger?: Logger
   readonly clock?: Clock
   readonly hasher?: Hasher
+  readonly spool?: SigningSpool
 }
 
 export type SignIpaSummary = {

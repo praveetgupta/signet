@@ -24,6 +24,7 @@ import {
 import { reconcileForSideload } from '@signer/application/reconcile.ts'
 import { signBundle } from '@signer/application/sign-bundle.ts'
 import type { ReconcileOptions } from '@signer/application/types.ts'
+import { requireResidentFileData } from '@signer/domain/bundle/file-data.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import { createHasher } from '@signer/infrastructure/hashing/index.ts'
 import {
@@ -102,7 +103,7 @@ const baseOptions = async (
 const infoOf = (tree: BundleTree, path: string): PlistDict => {
   const entry = tree.get(path)
   if (entry?.kind !== 'file') throw new Error(`missing ${path}`)
-  return parsePlist(entry.data) as PlistDict
+  return parsePlist(requireResidentFileData(entry.data)) as PlistDict
 }
 
 describe('provisioning profiles', () => {
@@ -161,7 +162,11 @@ describe('reconcileForSideload', () => {
   it("rewrites bundle IDs and identity keys, and takes entitlements from each bundle's own profile", async () => {
     const tree = loadTree()
     const frameworkInfoBefore = tree.get('Frameworks/Lib.framework/Info.plist')
-    const result = reconcileForSideload(tree, await baseOptions(), silentLogger)
+    const result = await reconcileForSideload(
+      tree,
+      await baseOptions(),
+      silentLogger
+    )
 
     const app = infoOf(tree, 'Info.plist')
     expect(app.CFBundleIdentifier).toBe(NEW_MAIN)
@@ -198,7 +203,7 @@ describe('reconcileForSideload', () => {
         [`${NEW_MAIN}.ext`, await profileFor('*')]
       ])
     })
-    const result = reconcileForSideload(loadTree(), options, silentLogger)
+    const result = await reconcileForSideload(loadTree(), options, silentLogger)
     expect(
       result.provisioning.get('PlugIns/Ext.appex')?.entitlements.dict[
         'application-identifier'
@@ -258,7 +263,7 @@ describe('reconcileForSideload', () => {
     ).toBe(ErrorCode.ProfileMismatch)
 
     const tree = loadTree()
-    const result = reconcileForSideload(
+    const result = await reconcileForSideload(
       tree,
       { ...onlyMain, pruneUnprovisioned: true },
       silentLogger
@@ -296,7 +301,7 @@ describe('reconcile + signBundle end to end', () => {
     "yields an app Apple verifies, with each bundle's profile and entitlements",
     async () => {
       const tree = loadTree()
-      const { provisioning } = reconcileForSideload(
+      const { provisioning } = await reconcileForSideload(
         tree,
         await baseOptions(),
         silentLogger
@@ -337,7 +342,10 @@ describe('reconcile + signBundle end to end', () => {
         const target = join(root, path)
         mkdirSync(dirname(target), { recursive: true })
         if (entry.kind === 'symlink') symlinkSync(entry.target, target)
-        else writeFileSync(target, entry.data, { mode: entry.mode })
+        else
+          writeFileSync(target, requireResidentFileData(entry.data), {
+            mode: entry.mode
+          })
       }
       execFileSync('codesign', ['--verify', '--deep', '--strict', root], {
         stdio: ['ignore', 'pipe', 'pipe']

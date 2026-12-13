@@ -1,6 +1,11 @@
 import { Uint8ArrayReader, ZipWriter } from '@zip.js/zip.js'
 
 import {
+  fileDataSize,
+  isArchiveFileData,
+  streamFileData
+} from '@signer/domain/bundle/file-data.ts'
+import {
   DIRECTORY_MODE,
   IPA_PAYLOAD_DIR,
   PERMISSION_BITS,
@@ -57,6 +62,7 @@ const addEntry = async (
     readonly lastModDate: Date
     readonly stored: RegExp
     readonly level: number
+    readonly logger: Logger
   }
 ): Promise<number> => {
   const { lastModDate } = settings
@@ -68,12 +74,17 @@ const addEntry = async (
     })
     return 0
   }
-  await writer.add(path, new Uint8ArrayReader(entry.data), {
+  await writer.add(path, streamFileData(entry.data), {
     unixMode: S_IFREG | (entry.mode & PERMISSION_BITS),
     level: settings.stored.test(path) ? 0 : settings.level,
     lastModDate
   })
-  return entry.data.byteLength
+  if (isArchiveFileData(entry.data) && entry.data.release) {
+    await entry.data.release().catch((error: unknown) => {
+      settings.logger.warn('spooled signing file cleanup failed', { error })
+    })
+  }
+  return fileDataSize(entry.data)
 }
 
 /** Writes an .ipa as a stream; directories, unix modes and symlinks are preserved. */
@@ -94,7 +105,8 @@ export const writeIpa = (
     const settings = {
       lastModDate: options.entryDate ?? DEFAULT_ENTRY_DATE,
       stored: options.storedExtensions ?? DEFAULT_STORED_EXTENSIONS,
-      level: options.level ?? DEFAULT_DEFLATE_LEVEL
+      level: options.level ?? DEFAULT_DEFLATE_LEVEL,
+      logger: options.logger
     }
     for (const dir of parentDirectories(files.keys())) {
       await writer.add(dir, undefined, {

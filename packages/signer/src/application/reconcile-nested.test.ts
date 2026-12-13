@@ -103,7 +103,11 @@ const options = async (
 describe('reconcileForSideload with Extensions/ and Watch/', () => {
   it('gives every nested bundle its new ID and rewrites the watch keys', async () => {
     const tree = nestedTree()
-    const result = reconcileForSideload(tree, await options(), silentLogger)
+    const result = await reconcileForSideload(
+      tree,
+      await options(),
+      silentLogger
+    )
 
     expect([...result.provisioning.keys()].sort()).toEqual(
       ['', ...NESTED].sort()
@@ -131,7 +135,7 @@ describe('reconcileForSideload with Extensions/ and Watch/', () => {
 
   it("lists the app's ALTAppGroups in every nested bundle", async () => {
     const tree = nestedTree()
-    reconcileForSideload(tree, await options(), silentLogger)
+    await reconcileForSideload(tree, await options(), silentLogger)
     expect(infoAt(tree, '').ALTAppGroups).toEqual([GROUP])
     for (const path of NESTED)
       expect(infoAt(tree, path).ALTAppGroups).toEqual([GROUP])
@@ -145,8 +149,9 @@ describe('reconcileForSideload with Extensions/ and Watch/', () => {
     addBundle(tree, WATCH_EXT, [
       ['CFBundleIdentifier', 'com.elsewhere.watch.ext']
     ])
-    await expect(async () =>
-      reconcileForSideload(tree, await options(), silentLogger)
+    await expect(
+      async () =>
+        await reconcileForSideload(tree, await options(), silentLogger)
     ).rejects.toMatchObject({
       code: ErrorCode.ExtensionPrefix
     })
@@ -164,7 +169,7 @@ describe('reconcileForSideload with Extensions/ and Watch/', () => {
       [],
       [NEW, `${NEW}.watchkitapp`, `${NEW}.watchkitapp.ext`]
     )
-    const result = reconcileForSideload(
+    const result = await reconcileForSideload(
       tree,
       { ...withoutPhoneExtensions, stripExtensions: true },
       silentLogger
@@ -193,7 +198,7 @@ describe('reconcileForSideload with Extensions/ and Watch/', () => {
   it('prunes a whole watch app, including its extension, when it has no profile', async () => {
     const tree = nestedTree()
     const onlyPhone = await options([], [NEW, `${NEW}.ext`, `${NEW}.kit`])
-    const result = reconcileForSideload(
+    const result = await reconcileForSideload(
       tree,
       { ...onlyPhone, pruneUnprovisioned: true },
       silentLogger
@@ -207,7 +212,7 @@ describe('reconcileForSideload with Extensions/ and Watch/', () => {
 
 describe('profile-granted capabilities', () => {
   it('signs with Increased Memory Limit when the bundle profile grants it', async () => {
-    const result = reconcileForSideload(
+    const result = await reconcileForSideload(
       fixtureAppTree(),
       await options([
         ['com.apple.developer.kernel.increased-memory-limit', true]
@@ -253,13 +258,13 @@ describe('keychain access groups', () => {
     return tree
   }
   const keychainOf = (
-    result: ReturnType<typeof reconcileForSideload>,
+    result: Awaited<ReturnType<typeof reconcileForSideload>>,
     path: string
   ) =>
     result.provisioning.get(path)?.entitlements.dict['keychain-access-groups']
 
   it('signs the main app and its extension with the concrete groups under the new team', async () => {
-    const result = reconcileForSideload(
+    const result = await reconcileForSideload(
       await signedTree(),
       await options([], [NEW, `${NEW}.ext`]),
       silentLogger
@@ -280,7 +285,11 @@ describe('keychain access groups', () => {
       [['keychain-access-groups', [`${TEAM}.${SHARED}.1*`]]],
       [NEW, `${NEW}.ext`]
     )
-    const result = reconcileForSideload(await signedTree(), narrow, logger)
+    const result = await reconcileForSideload(
+      await signedTree(),
+      narrow,
+      logger
+    )
     expect(keychainOf(result, '')).toEqual([`${TEAM}.${SHARED}.1`])
     expect(warnings).toContainEqual([
       'keychain access groups not allowed by the profile were dropped',
@@ -298,12 +307,12 @@ describe('keychain access groups', () => {
     )
     expect(
       keychainOf(
-        reconcileForSideload(await signedTree(), exact, silentLogger),
+        await reconcileForSideload(await signedTree(), exact, silentLogger),
         ''
       )
     ).toEqual([`${TEAM}.${SHARED}`])
 
-    const unsigned = reconcileForSideload(
+    const unsigned = await reconcileForSideload(
       fixtureAppTree(),
       await options([], [NEW, `${NEW}.ext`]),
       silentLogger

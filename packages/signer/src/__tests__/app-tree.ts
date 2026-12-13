@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 import { FIXTURES_DIR, readTree } from '@signer/__tests__/fixtures.ts'
 import { signBinary } from '@signer/application/sign-binary.ts'
+import { requireResidentFileData } from '@signer/domain/bundle/file-data.ts'
 import { joinPath } from '@signer/domain/bundle/tree.ts'
 import type { BundleTree } from '@signer/domain/bundle/types.ts'
 import { parseMachO } from '@signer/domain/macho/parse.ts'
@@ -37,7 +38,7 @@ export const fixtureAppTree = (): BundleTree =>
 export const fileAt = (tree: BundleTree, path: string): Uint8Array => {
   const entry = tree.get(path)
   if (entry?.kind !== 'file') throw new Error(`missing ${path}`)
-  return entry.data
+  return requireResidentFileData(entry.data)
 }
 
 export const infoAt = (tree: BundleTree, bundlePath: string): PlistDict =>
