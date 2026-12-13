@@ -84,7 +84,7 @@ const toTreeEntry = (entry: FileEntry, data: FileData): TreeEntry => {
     : { kind: 'file', data, mode: unixMode & PERMISSION_BITS }
 }
 
-const DEFAULT_INLINE_FILE_BYTES = 1024 * 1024
+const DEFAULT_INLINE_FILE_BYTES = 256 * 1024
 
 /** Stream one entry once, optionally hashing it and keeping resident only what signing must rewrite. */
 const readEntryStreaming = async (
@@ -96,7 +96,14 @@ const readEntryStreaming = async (
   const unixMode =
     entry.unixMode ?? (entry.executable ? EXECUTABLE_MODE : DEFAULT_FILE_MODE)
   const isSymlink = entry.symlink || (unixMode & S_IFMT) === S_IFLNK
-  const resident = isSymlink || entry.uncompressedSize <= maxInlineFileBytes
+  // Plists are read synchronously while bundles are discovered and inspected. Keep them resident at the
+  // historical size even when the general resource cutoff is lower.
+  const metadata =
+    entry.filename.endsWith('.plist') || entry.filename.endsWith('.xcprivacy')
+  const inlineBytes = metadata
+    ? Math.max(maxInlineFileBytes, 1024 * 1024)
+    : maxInlineFileBytes
+  const resident = isSymlink || entry.uncompressedSize <= inlineBytes
   let sha1State = cacheDigests
     ? (createHash?.('sha1') ?? sha1.create())
     : undefined

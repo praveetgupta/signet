@@ -19,8 +19,9 @@ An iPhone only runs code that carries a valid signature from a certificate Apple
  app tree ──write (streamed, modes + symlinks kept)──▶ signed .ipa
 ```
 
-Large archive members are not all held in memory: ordinary resources stay archive-backed and stream into the
-signed IPA, while large Mach-O executables are materialized one at a time because signing must rewrite them.
+Large archive members are not all held in memory: ordinary resources over 256 KiB stay archive-backed and
+stream into the signed IPA, while large Mach-O executables are materialized one at a time because signing must
+rewrite them.
 On the desktop, signed executables over 256 KiB move into the private scratch store until the output archive
 consumes them; their resource hashes stay cached so outer bundles can still be sealed. That uses extra scratch
 I/O for medium-sized executables, but keeps bundles with many small cores from accumulating hundreds of

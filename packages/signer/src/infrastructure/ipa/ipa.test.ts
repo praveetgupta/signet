@@ -256,6 +256,32 @@ describe('IPA round trip', () => {
     )
   })
 
+  it('keeps medium resources archive-backed without losing their bytes', async () => {
+    const medium = new Uint8Array(300 * 1024)
+    for (let index = 0; index < medium.byteLength; index++)
+      medium[index] = (index * 17 + 11) & 0xff
+    const source = await zipOf([
+      ['Payload/Big.app/Info.plist', utf8Encode('info')],
+      ['Payload/Big.app/medium.bin', medium],
+      ['Payload/Big.app/medium.plist', medium]
+    ])
+
+    const ipa = await readIpa(bytesFileSource('Big.ipa', source), { logger })
+    const entry = ipa.app.get('medium.bin')
+    expect(entry?.kind).toBe('file')
+    if (entry?.kind !== 'file' || !isArchiveFileData(entry.data)) {
+      throw new Error('medium resource was not archive-backed')
+    }
+    expect(entry.data.byteLength).toBe(medium.byteLength)
+    expect(await readFileData(entry.data)).toEqual(medium)
+    const plist = ipa.app.get('medium.plist')
+    expect(plist?.kind).toBe('file')
+    if (plist?.kind !== 'file' || isArchiveFileData(plist.data)) {
+      throw new Error('medium plist was not kept resident')
+    }
+    expect(plist.data).toEqual(medium)
+  })
+
   it('round-trips large resources without making them resident', async () => {
     const large = new Uint8Array(2 * 1024 * 1024 + 123)
     for (let index = 0; index < large.byteLength; index++)
