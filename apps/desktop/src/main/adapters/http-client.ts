@@ -13,6 +13,7 @@ import {
   shouldFollow
 } from '@desktop/main/adapters/http/redirects.ts'
 import { send, toHeaders } from '@desktop/main/adapters/http/send.ts'
+import type { PublicOnlyMode } from '@desktop/main/adapters/types.ts'
 import type { HttpClient, HttpRequest, HttpResponse } from '@signet/kernel'
 import { compact, ErrorCode, SignetError } from '@signet/kernel'
 
@@ -91,7 +92,7 @@ const offlineOnDrop = (
 export const createNodeHttpClient = ({
   publicOnly = false
 }: {
-  publicOnly?: boolean
+  publicOnly?: PublicOnlyMode
 } = {}): HttpClient => ({
   request: async (request): Promise<HttpResponse> => {
     let hop = firstHop(request)

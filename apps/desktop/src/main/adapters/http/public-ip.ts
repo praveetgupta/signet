@@ -41,6 +41,21 @@ export const urlIpLiteral = (hostname: string): string | undefined => {
   return isIP(value) === 0 ? undefined : value
 }
 
+const LOCAL_HOST =
+  /^(?:localhost|.*\.localhost|.*\.local|.*\.internal|.*\.lan|.*\.home\.arpa)\.?$/i
+
+/**
+ * Whether a host is public-looking enough to guard against DNS rebinding. Explicit local names, single-label
+ * intranet names and non-public IP literals stay unfiltered so a user-hosted anisette server keeps working.
+ */
+export const isPublicNetworkHost = (hostname: string): boolean => {
+  const literal = urlIpLiteral(hostname)
+  if (literal !== undefined) return isPublicIp(literal)
+  const name = hostname.toLowerCase()
+
+  return name.includes('.') && !LOCAL_HOST.test(name)
+}
+
 type LookupAll = (
   hostname: string,
   options: LookupAllOptions

@@ -58,3 +58,6 @@ export type DirectBodyAnswer = {
   readonly offset: number
   readonly metadata: DirectDownloadMetadata | undefined
 }
+
+/** `true` filters every host; `public-hosts` filters public-looking hosts while explicit local endpoints stay reachable. */
+export type PublicOnlyMode = boolean | 'public-hosts'

@@ -33,9 +33,10 @@ export const createDesktopEngine = ({
   downloadStore,
   logger = silentLogger
 }: DesktopEngineOptions): Engine => {
-  const http = createNodeHttpClient()
-  // Catalog and renderer-supplied download links are public-only even after DNS resolution; Apple/anisette keep the
-  // general client because anisette can intentionally be self-hosted on a local network.
+  // Apple/anisette use the public-IP DNS filter for public-looking hosts, but explicit local anisette servers
+  // (IP literals, `.local` or intranet names) remain reachable.
+  const http = createNodeHttpClient({ publicOnly: 'public-hosts' })
+  // Catalog and renderer-supplied download links are public-only even after DNS resolution.
   const publicHttp = createNodeHttpClient({ publicOnly: true })
   const store =
     downloadStore ?? createFileDownloadStore(join(dataDir, 'downloads'))

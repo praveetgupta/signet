@@ -37,7 +37,8 @@ const DESKTOP_RUNTIME_DEV_DEPENDENCIES = [
   'electron',
   'electron-updater',
   'ipaddr.js',
-  'sigstore'
+  'sigstore',
+  'undici'
 ] as const
 
 // Licenses accepted in the distributed runtime closure. Dual-licensed packages are acceptable when one side is

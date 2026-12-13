@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import {
   createPublicLookup,
   isPublicIp,
+  isPublicNetworkHost,
   publicLookup,
   urlIpLiteral
 } from '@desktop/main/adapters/http/public-ip.ts'
@@ -53,6 +54,31 @@ describe('public IP filtering', () => {
     expect(urlIpLiteral('127.0.0.1')).toBe('127.0.0.1')
     expect(urlIpLiteral('[::1]')).toBe('::1')
     expect(urlIpLiteral('example.com')).toBeUndefined()
+  })
+
+  it.each([
+    'ani.sidestore.io',
+    'ani.example.com.',
+    '8.8.8.8',
+    '[2607:f8b0::1]'
+  ])('treats public-looking host %s as public-filtered', (host) => {
+    expect(isPublicNetworkHost(host)).toBe(true)
+  })
+
+  it.each([
+    'localhost',
+    'SIDECAR.LOCAL',
+    'sidecar.local',
+    'nas.internal',
+    'router.lan',
+    'gateway.home.arpa',
+    'intranet',
+    '127.0.0.1',
+    '192.168.1.20',
+    '[::1]',
+    '[fd00::1]'
+  ])('keeps explicit local host %s unfiltered', (host) => {
+    expect(isPublicNetworkHost(host)).toBe(false)
   })
 
   it('keeps only public answers in resolver order', async () => {

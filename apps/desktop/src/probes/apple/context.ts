@@ -18,7 +18,7 @@ export type AppleProbe = {
 export const createAppleProbe = (): AppleProbe => {
   const { secrets, persistent, secretsFile } = createProbeSecrets()
   const apple = createAppleAccounts({
-    http: createNodeHttpClient(),
+    http: createNodeHttpClient({ publicOnly: 'public-hosts' }),
     webSocket: createWebSocketFactory(),
     secrets,
     logger: createProbeLogger('  ')
