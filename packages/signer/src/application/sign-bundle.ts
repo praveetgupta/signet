@@ -81,7 +81,7 @@ const signingOrder = (
     { type: 'bundle', bundle }
   ])
 
-const SPOOL_EXECUTABLE_BYTES = 4 * 1024 * 1024
+const SPOOL_EXECUTABLE_BYTES = 256 * 1024
 
 /** Open a spooled file without capturing the large in-memory bytes this module is replacing. */
 const openStoredSource = (source: {
@@ -92,30 +92,37 @@ const openStoredSource = (source: {
   return open
 }
 
-/** Move a large signed executable out of memory, keeping the digests needed when an outer bundle seals it. */
+/** A one-shot stream that drops its own reference to the payload as soon as the chunk is queued. */
+const oneShotStream = (bytes: Uint8Array): ReadableStream<Uint8Array> => {
+  const holder: { bytes: Uint8Array | undefined } = { bytes }
+
+  return new ReadableStream<Uint8Array>({
+    start: (controller) => {
+      if (holder.bytes) controller.enqueue(holder.bytes)
+      holder.bytes = undefined
+      controller.close()
+    }
+  })
+}
+
+/** Move a signed executable out of memory, keeping the digests needed when an outer bundle seals it. */
 const spoolSignedData = async (
   run: BundleRun,
   bytes: Uint8Array
 ): Promise<FileData> => {
   const spool = run.deps.spool
-  if (!spool || bytes.byteLength < SPOOL_EXECUTABLE_BYTES) return bytes
+  const byteLength = bytes.byteLength
+  if (!spool || byteLength < SPOOL_EXECUTABLE_BYTES) return bytes
 
   const [sha1, sha256] = await Promise.all([
     run.deps.hasher.digest('sha1', bytes),
     run.deps.hasher.digest('sha256', bytes)
   ])
-  const stored = await spool.put(
-    new ReadableStream<Uint8Array>({
-      start: (controller) => {
-        controller.enqueue(bytes)
-        controller.close()
-      }
-    })
-  )
+  const stored = await spool.put(oneShotStream(bytes))
 
   return {
     kind: 'archive-file',
-    byteLength: bytes.byteLength,
+    byteLength,
     sha1,
     sha256,
     machO: true,

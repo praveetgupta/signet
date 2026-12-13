@@ -147,7 +147,7 @@ describe('signBundle (ad-hoc) on Test.app', () => {
     expect(summary.looseBinaries).toBe(1)
   })
 
-  it('spools large signed executables with the digests outer bundles need', async () => {
+  it('spools medium signed executables with the digests outer bundles need', async () => {
     const tree = loadTree('inputs/Test.app')
     const releases: string[] = []
     const spool = {
@@ -183,7 +183,7 @@ describe('signBundle (ad-hoc) on Test.app', () => {
       tree,
       {
         configFor: () => ({ signing: { kind: 'adhoc' } }),
-        policy: { cmsReservation: 5 * 1024 * 1024 }
+        policy: { cmsReservation: 300 * 1024 }
       },
       { ...deps, spool }
     )
@@ -191,10 +191,10 @@ describe('signBundle (ad-hoc) on Test.app', () => {
     const executable = tree.get('Test')
     expect(executable?.kind).toBe('file')
     if (executable?.kind !== 'file' || !isArchiveFileData(executable.data)) {
-      throw new Error('large signed executable was not spooled')
+      throw new Error('medium signed executable was not spooled')
     }
     expect(executable.data.machO).toBe(true)
-    expect(executable.data.byteLength).toBeGreaterThan(5 * 1024 * 1024)
+    expect(executable.data.byteLength).toBeGreaterThan(256 * 1024)
     const bytes = await readFileData(executable.data)
     expect(bytes.byteLength).toBe(executable.data.byteLength)
     expect(bytes.subarray(0, 4)).toEqual(

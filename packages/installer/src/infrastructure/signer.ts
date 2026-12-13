@@ -7,7 +7,7 @@ import {
   KEY_ALGORITHM,
   SIGN_PROGRESS
 } from '@installer/infrastructure/constants.ts'
-import { compact, type Logger } from '@signet/kernel'
+import { compact, type FileSource, type Logger } from '@signet/kernel'
 import {
   discoverBundles,
   type Hasher,
@@ -22,13 +22,23 @@ import {
   signIpa
 } from '@signet/signer'
 
+/** Create the release closure away from the upload stream, so it cannot keep large bytes alive. */
+const spooledFile = (
+  scratch: ScratchStore,
+  key: string,
+  source: FileSource
+): Awaited<ReturnType<SigningSpool['put']>> => ({
+  source,
+  release: () => scratch.delete(key)
+})
+
 /** Intermediate executable spool backed by the same private scratch store as the final IPA. */
 const scratchSpool = (scratch: ScratchStore): SigningSpool => ({
   put: async (stream) => {
     const key = `signing/${globalThis.crypto.randomUUID()}.bin`
     const source = await scratch.put(key, stream)
 
-    return { source, release: () => scratch.delete(key) }
+    return spooledFile(scratch, key, source)
   }
 })
 
