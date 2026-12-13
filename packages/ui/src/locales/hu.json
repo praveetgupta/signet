@@ -1806,6 +1806,7 @@
       "insecureSome": "Hálózatbiztonsági kivételeket deklarál a titkosítatlan HTTP esetén az alábbi esetekben.",
       "trackingDeclared": "A követést az Apple által meghatározott módon deklarálja.",
       "debuggerAllowed": "Lehetővé teszi a hibakereső csatolását. Egyes alkalmazások ezt használják a JIT-hez.",
+      "provisioningCapabilityLoss": "Az ingyenes Apple ID nem biztosíthat minden deklarált képességet, és a Signet még nem tud minden képességet biztosítani. Ha egy képességet nem adnak meg, a Signet e képesség nélkül írja alá az alkalmazást. Előfordulhat, hogy az azt igénylő funkció nem működik.",
       "trackingDomainsDeclared": "Felsorolja a nyomon követéshez használt domaineket.",
       "linkedToUser": "Hozzád kapcsolva",
       "notLinkedToUser": "Nincs hozzád kapcsolva",

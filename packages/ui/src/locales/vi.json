@@ -1806,6 +1806,7 @@
       "insecureSome": "Khai báo các ngoại lệ về bảo mật mạng đối với HTTP không được mã hóa trong các trường hợp bên dưới.",
       "trackingDeclared": "Tuyên bố theo dõi như Apple định nghĩa.",
       "debuggerAllowed": "Cho phép đính kèm trình gỡ lỗi. Một số ứng dụng sử dụng điều này cho JIT.",
+      "provisioningCapabilityLoss": "Apple ID miễn phí không thể cấp mọi khả năng đã khai báo và Signet chưa thể cung cấp mọi khả năng. Nếu một khả năng không được cấp, Signet sẽ ký ứng dụng mà không có khả năng đó. Tính năng cần nó có thể không hoạt động.",
       "trackingDomainsDeclared": "Liệt kê các tên miền được sử dụng để theo dõi.",
       "linkedToUser": "Đã liên kết với bạn",
       "notLinkedToUser": "Không liên kết với bạn",

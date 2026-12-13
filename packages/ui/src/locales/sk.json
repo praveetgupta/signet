@@ -1806,6 +1806,7 @@
       "insecureSome": "Deklaruje výnimky zabezpečenia siete pre nešifrovaný HTTP v prípadoch nižšie.",
       "trackingDeclared": "Deklaruje sledovanie tak, ako ho definuje Apple.",
       "debuggerAllowed": "Umožňuje pripojiť ladiaci program. Niektoré aplikácie to používajú na JIT.",
+      "provisioningCapabilityLoss": "Bezplatný Apple ID nemôže poskytnúť každú deklarovanú schopnosť a Signet ešte nemôže poskytnúť každú schopnosť. Ak schopnosť nie je udelená, Signet podpíše aplikáciu bez tejto schopnosti. Funkcia, ktorá to potrebuje, nemusí fungovať.",
       "trackingDomainsDeclared": "Uvádza zoznam domén používaných na sledovanie.",
       "linkedToUser": "Prepojené s vami",
       "notLinkedToUser": "Nespojené s vami",

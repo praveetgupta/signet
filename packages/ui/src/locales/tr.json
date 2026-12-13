@@ -1806,6 +1806,7 @@
       "insecureSome": "Aşağıdaki durumlarda şifrelenmemiş HTTP için ağ güvenliği istisnalarını bildirir.",
       "trackingDeclared": "İzlemeyi Apple'ın tanımladığı şekilde bildirir.",
       "debuggerAllowed": "Bir hata ayıklayıcının eklenmesine izin verir. Bazı uygulamalar bunu JIT için kullanır.",
+      "provisioningCapabilityLoss": "Ücretsiz bir Apple ID, bildirilen her yeteneği sağlayamaz ve Signet henüz her yeteneği sağlayamaz. Bir yetenek verilmemişse Signet, uygulamayı bu yetenek olmadan imzalar. İhtiyaç duyan özellik çalışmayabilir.",
       "trackingDomainsDeclared": "İzleme için kullanılan etki alanlarını listeler.",
       "linkedToUser": "Sana bağlı",
       "notLinkedToUser": "seninle bağlantılı değil",

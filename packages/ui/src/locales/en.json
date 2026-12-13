@@ -1806,6 +1806,7 @@
       "insecureSome": "Declares network-security exceptions for unencrypted HTTP in the cases below.",
       "trackingDeclared": "Declares tracking as Apple defines it.",
       "debuggerAllowed": "Allows a debugger to attach. Some apps use this for JIT.",
+      "provisioningCapabilityLoss": "A free Apple ID cannot grant every declared capability, and Signet cannot provision every capability yet. If a capability is not granted, Signet signs the app without that capability. The feature that needs it may not work.",
       "trackingDomainsDeclared": "Lists domains used for tracking.",
       "linkedToUser": "Linked to you",
       "notLinkedToUser": "Not linked to you",

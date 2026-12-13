@@ -1806,6 +1806,7 @@
       "insecureSome": "Mengisytiharkan pengecualian keselamatan rangkaian untuk HTTP tidak disulitkan dalam kes di bawah.",
       "trackingDeclared": "Mengisytiharkan penjejakan seperti yang ditakrifkan oleh Apple.",
       "debuggerAllowed": "Membenarkan penyahpepijat untuk dilampirkan. Sesetengah apl menggunakan ini untuk JIT.",
+      "provisioningCapabilityLoss": "Apple ID percuma tidak boleh memberikan setiap keupayaan yang diisytiharkan dan Signet tidak boleh menyediakan setiap keupayaan lagi. Jika keupayaan tidak diberikan, Signet menandatangani apl tanpa keupayaan itu. Ciri yang memerlukannya mungkin tidak berfungsi.",
       "trackingDomainsDeclared": "Menyenaraikan domain yang digunakan untuk penjejakan.",
       "linkedToUser": "Dipautkan kepada anda",
       "notLinkedToUser": "Tidak dipautkan kepada anda",

@@ -34,6 +34,17 @@ export const notableEntitlements = (
         key === 'aps-environment')
   )
 
+const INCREASED_MEMORY_LIMIT =
+  'com.apple.developer.kernel.increased-memory-limit'
+
+/** Debugger support and increased memory have explicit provisioning handling; other active capabilities may not survive provisioning. */
+export const capabilityProvisioningMayDrop = (
+  capabilities: CapabilityFacts
+): boolean =>
+  notableEntitlements(capabilities).some(
+    (key) => key !== 'get-task-allow' && key !== INCREASED_MEMORY_LIMIT
+  )
+
 const factGroups = (
   groups: readonly { label: string; values: readonly string[] }[]
 ) => groups.filter((group) => group.values.length > 0)

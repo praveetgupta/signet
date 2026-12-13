@@ -1806,6 +1806,7 @@
       "insecureSome": "在以下情況下聲明未加密 HTTP 的網路安全例外。",
       "trackingDeclared": "按照 Apple 的定義聲明追蹤。",
       "debuggerAllowed": "允許偵錯工具附加。部分應用程式會使用此功能進行 JIT。",
+      "provisioningCapabilityLoss": "免費的 Apple ID 無法授予所有聲明的能力，而 Signet 還無法提供所有能力。 如果未授予某項能力，Signet 會對沒有該能力的應用程式進行簽署。 需要它的功能可能無法運作。",
       "trackingDomainsDeclared": "列出用於追蹤的網域。",
       "linkedToUser": "與您關聯",
       "notLinkedToUser": "未與您關聯",

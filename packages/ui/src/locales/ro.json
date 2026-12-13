@@ -1806,6 +1806,7 @@
       "insecureSome": "Declara excepții de securitate de rețea pentru HTTP necriptat în cazurile de mai jos.",
       "trackingDeclared": "Declara urmărirea așa cum o definește Apple.",
       "debuggerAllowed": "Permite atașarea unui depanator. Unele aplicații folosesc acest lucru pentru JIT.",
+      "provisioningCapabilityLoss": "Un Apple ID gratuit nu poate acorda fiecare capacitate declarată, iar Signet nu poate furniza încă fiecare capacitate. Dacă o capacitate nu este acordată, Signet semnează aplicația fără această capacitate. Este posibil ca funcția care are nevoie de ea să nu funcționeze.",
       "trackingDomainsDeclared": "Listează domeniile utilizate pentru urmărire.",
       "linkedToUser": "Legat de tine",
       "notLinkedToUser": "Nu este legat de tine",

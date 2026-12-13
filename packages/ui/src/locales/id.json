@@ -1806,6 +1806,7 @@
       "insecureSome": "Mendeklarasikan pengecualian keamanan jaringan untuk HTTP yang tidak terenkripsi dalam kasus di bawah ini.",
       "trackingDeclared": "Menyatakan pelacakan sebagaimana Apple mendefinisikannya.",
       "debuggerAllowed": "Memungkinkan debugger untuk melampirkan. Beberapa aplikasi menggunakan ini untuk JIT.",
+      "provisioningCapabilityLoss": "Apple ID gratis tidak dapat memberikan setiap kemampuan yang dinyatakan, dan Signet belum dapat menyediakan setiap kemampuan. Jika kemampuan tidak diberikan, Signet menandatangani aplikasi tanpa kemampuan tersebut. Fitur yang memerlukannya mungkin tidak berfungsi.",
       "trackingDomainsDeclared": "Mencantumkan domain yang digunakan untuk pelacakan.",
       "linkedToUser": "Tertaut ke Anda",
       "notLinkedToUser": "Tidak terhubung dengan Anda",

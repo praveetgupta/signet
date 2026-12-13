@@ -1806,6 +1806,7 @@
       "insecureSome": "以下の場合、暗号化されていない HTTP に対するネットワーク セキュリティ例外を宣言します。",
       "trackingDeclared": "Apple の定義に従ってトラッキングを宣言します。",
       "debuggerAllowed": "デバッガーの接続を許可します。一部のアプリではこれを JIT に使用します。",
+      "provisioningCapabilityLoss": "無料の Apple ID は宣言されたすべての機能を付与することはできず、Signet はまだすべての機能をプロビジョニングすることはできません。 機能が付与されていない場合、Signet はその機能なしでアプリに署名します。 必要な機能が動作しない可能性があります。",
       "trackingDomainsDeclared": "追跡に使用されるドメインをリストします。",
       "linkedToUser": "あなたとリンクしています",
       "notLinkedToUser": "あなたとはリンクされていません",

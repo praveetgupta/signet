@@ -143,6 +143,29 @@ describe('CapabilitiesDialog', () => {
       screen.getByText('com.apple.developer.kernel.increased-memory-limit')
     ).toBeDefined()
     expect(screen.queryByText('get-task-allow')).toBeNull()
+    expect(
+      screen.queryByText(t('preload.access.provisioningCapabilityLoss'))
+    ).toBeNull()
+  })
+
+  it('warns that provisioning can drop declared capabilities', async () => {
+    await renderInApp(
+      <CapabilitiesDialog
+        name="Test app"
+        capabilities={{
+          ...capabilities,
+          activeEntitlementKeys: [
+            'aps-environment',
+            'com.apple.developer.kernel.increased-memory-limit'
+          ]
+        }}
+        onClose={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.access.provisioningCapabilityLoss'))
+    ).toBeDefined()
   })
 
   it('says plainly when no permission or network-security exception is declared', async () => {

@@ -1806,6 +1806,7 @@
       "insecureSome": "Declara exceções de segurança de rede para HTTP não encriptado nos casos abaixo.",
       "trackingDeclared": "Declara o rastreio conforme a Apple o define.",
       "debuggerAllowed": "Permite que um depurador seja anexado. Algumas aplicações usam isso para JIT.",
+      "provisioningCapabilityLoss": "Um Apple ID gratuito não pode conceder todos os recursos declarados e o Signet ainda não pode provisionar todos os recursos. Se uma capacidade não for concedida, Signet assina o aplicativo sem essa capacidade. O recurso necessário pode não funcionar.",
       "trackingDomainsDeclared": "Lista os domínios utilizados para rastreamento.",
       "linkedToUser": "Ligado a si",
       "notLinkedToUser": "Não vinculado a si",

@@ -1806,6 +1806,7 @@
       "insecureSome": "Deklaruje wyjątki zabezpieczeń sieci dla niezaszyfrowanego protokołu HTTP w poniższych przypadkach.",
       "trackingDeclared": "Deklaruje śledzenie zgodnie z definicją Apple.",
       "debuggerAllowed": "Umożliwia dołączenie debugera. Niektóre aplikacje używają tego do JIT.",
+      "provisioningCapabilityLoss": "Bezpłatna aplikacja Apple ID nie może zapewnić wszystkich zadeklarowanych możliwości, a Signet nie może jeszcze zapewnić wszystkich możliwości. Jeżeli taka możliwość nie zostanie przyznana, Signet podpisuje aplikację bez tej możliwości. Funkcja, która tego wymaga, może nie działać.",
       "trackingDomainsDeclared": "Wyświetla listę domen używanych do śledzenia.",
       "linkedToUser": "Połączone z Tobą",
       "notLinkedToUser": "Niepowiązane z Tobą",

@@ -1806,6 +1806,7 @@
       "insecureSome": "Ilmoittaa verkkoturvallisuuspoikkeukset salaamattomalle HTTP:lle alla olevissa tapauksissa.",
       "trackingDeclared": "Ilmoittaa seurannan Applen määrittelemällä tavalla.",
       "debuggerAllowed": "Mahdollistaa debuggerin liittämisen. Jotkut sovellukset käyttävät tätä JIT:lle.",
+      "provisioningCapabilityLoss": "Ilmainen Apple ID ei voi myöntää kaikkia ilmoitettuja ominaisuuksia, eikä Signet voi vielä tarjota kaikkia ominaisuuksia. Jos ominaisuutta ei myönnetä, Signet allekirjoittaa sovelluksen ilman tätä ominaisuutta. Sitä tarvitseva ominaisuus ei välttämättä toimi.",
       "trackingDomainsDeclared": "Luetteloi seurantaan käytetyt verkkotunnukset.",
       "linkedToUser": "Linkitetty sinuun",
       "notLinkedToUser": "Ei linkitetty sinuun",

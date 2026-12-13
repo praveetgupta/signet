@@ -5,6 +5,7 @@ import { CapabilitySection } from '@ui/features/preload/home/components/capabili
 import { CapabilityValueList } from '@ui/features/preload/home/components/capability-value-list.tsx'
 import {
   type CapabilityFacts,
+  capabilityProvisioningMayDrop,
   notableEntitlements,
   plistLabel
 } from '@ui/features/preload/home/utils/capability-facts.ts'
@@ -29,6 +30,12 @@ export const CapabilityEntitlementSection = ({
         <p className="flex items-center gap-2 rounded-xl bg-accent-soft px-3 py-2 text-accent-soft-foreground text-sm">
           <Info aria-hidden="true" className="size-4 shrink-0" />
           {t('preload.access.debuggerAllowed')}
+        </p>
+      ) : null}
+      {capabilityProvisioningMayDrop(capabilities) ? (
+        <p className="flex items-center gap-2 rounded-xl bg-warning-soft px-3 py-2 text-sm text-warning-soft-foreground">
+          <Info aria-hidden="true" className="size-4 shrink-0" />
+          {t('preload.access.provisioningCapabilityLoss')}
         </p>
       ) : null}
       <CapabilityValueList

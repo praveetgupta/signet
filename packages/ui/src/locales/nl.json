@@ -1806,6 +1806,7 @@
       "insecureSome": "Verklaart netwerkbeveiligingsuitzonderingen voor niet-versleutelde HTTP in de onderstaande gevallen.",
       "trackingDeclared": "Verklaart tracking zoals Apple het definieert.",
       "debuggerAllowed": "Hiermee kan een debugger worden gekoppeld. Sommige apps gebruiken dit voor JIT.",
+      "provisioningCapabilityLoss": "Een gratis Apple ID kan niet alle aangegeven mogelijkheden verlenen, en Signet kan nog niet alle mogelijkheden bieden. Als een mogelijkheid niet wordt verleend, ondertekent Signet de app zonder die mogelijkheid. De functie waarvoor dit nodig is, werkt mogelijk niet.",
       "trackingDomainsDeclared": "Geeft een overzicht van domeinen die worden gebruikt voor tracking.",
       "linkedToUser": "Gelinkt aan jou",
       "notLinkedToUser": "Niet aan jou gekoppeld",

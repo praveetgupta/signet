@@ -1806,6 +1806,7 @@
       "insecureSome": "在以下情况下声明未加密 HTTP 的网络安全例外。",
       "trackingDeclared": "按照 Apple 的定义声明跟踪。",
       "debuggerAllowed": "允许附加调试器。有些应用程序将其用于 JIT。",
+      "provisioningCapabilityLoss": "免费的 Apple ID 无法授予所有声明的能力，而 Signet 还无法提供所有能力。 如果未授予某项能力，Signet 会对没有该能力的应用程序进行签名。 需要它的功能可能无法工作。",
       "trackingDomainsDeclared": "列出用于跟踪的域。",
       "linkedToUser": "与您关联",
       "notLinkedToUser": "未与您关联",

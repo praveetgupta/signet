@@ -1806,6 +1806,7 @@
       "insecureSome": "Erklærer unntak for nettverkssikkerhet for ukryptert HTTP i tilfellene nedenfor.",
       "trackingDeclared": "Erklærer sporing slik Apple definerer det.",
       "debuggerAllowed": "Lar en debugger koble til. Noen apper bruker dette for JIT.",
+      "provisioningCapabilityLoss": "Et gratis Apple ID kan ikke gi alle deklarerte kapasiteter, og Signet kan ikke levere alle muligheter ennå. Hvis en funksjon ikke er gitt, signerer Signet appen uten den muligheten. Funksjonen som trenger det fungerer kanskje ikke.",
       "trackingDomainsDeclared": "Viser domener som brukes til sporing.",
       "linkedToUser": "Linket til deg",
       "notLinkedToUser": "Ikke knyttet til deg",
