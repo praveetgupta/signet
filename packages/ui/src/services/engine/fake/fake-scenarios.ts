@@ -99,3 +99,10 @@ export const scenarioFromSearch = (search: string): FakeScenarioId => {
 
   return isFakeScenarioId(value) ? value : 'happy'
 }
+
+/** The website demo exposes only polished paths, although development can reach every test scenario. */
+export const demoScenarioFromSearch = (search: string): FakeScenarioId => {
+  const scenario = scenarioFromSearch(search)
+
+  return scenario === 'two-factor' || scenario === 'retry' ? scenario : 'happy'
+}

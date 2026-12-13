@@ -752,6 +752,55 @@ h1 span {
   margin: 0 auto;
 }
 
+.demo-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 0.9rem;
+  padding: 0.34rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  gap: 0.2rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.demo-scenario-label {
+  padding: 0 0.6rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 760;
+  letter-spacing: 0.01em;
+}
+
+.demo-scenarios a {
+  padding: 0.46rem 0.78rem;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 720;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.demo-scenarios a:hover {
+  background: var(--soft);
+  text-decoration: none;
+}
+
+.demo-scenarios a.active {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
 .demo-frame {
   transform: none;
 }
@@ -834,7 +883,8 @@ h1 span {
      composed preview rather than squeezing the live app into a layout the product never uses. */
   .demo-frame,
   .demo-desktop-note,
-  .demo-fullscreen {
+  .demo-fullscreen,
+  .demo-scenarios {
     display: none;
   }
 

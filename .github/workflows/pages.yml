@@ -60,6 +60,7 @@ jobs:
           test -s public/guide/index.html
           test -s public/verify/index.html
           test -s public/demo/index.html
+          test -s public/demo/demo.js
           test -s public/demo/app/index.html
           test -n "$(find public/demo/app/assets -type f -print -quit)"
           test -n "$(find public/demo/app/catalog-icons -type f -print -quit)"

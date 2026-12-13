@@ -1,8 +1,8 @@
 // Browser entry (`pnpm --filter @signet/ui dev` and `build`): browser services with the fake Engine over the
 // rpc memory transport, then the language, then <App/>. In development `?scenario=<id>` picks what the fake
 // Engine plays (fake-scenarios.ts), `?update=<phase>` shows the update screen (fake-updates.ts), and
-// `?background=1` demonstrates the desktop background-mode card; a production build always plays the happy path,
-// with nothing to update and no host background mode.
+// `?background=1` demonstrates the desktop background-mode card. The production website demo accepts only its
+// curated scenarios, with nothing to update and no host background mode.
 import '@ui/styles.css'
 
 import { createBrowserHistory, createHashHistory } from '@tanstack/react-router'
@@ -14,7 +14,10 @@ import { App } from '@ui/App.tsx'
 import { prepareLanguage } from '@ui/i18n/setup/prepare-language.ts'
 import { createBrowserServices } from '@ui/services/browser-services.ts'
 import { createFakeEngineClient } from '@ui/services/engine/fake/fake-engine-client.ts'
-import { scenarioFromSearch } from '@ui/services/engine/fake/fake-scenarios.ts'
+import {
+  demoScenarioFromSearch,
+  scenarioFromSearch
+} from '@ui/services/engine/fake/fake-scenarios.ts'
 import { fakeBackgroundModeFromSearch } from '@ui/services/system/fake-background-mode.ts'
 import { updatesFromSearch } from '@ui/services/updates/fake-updates.ts'
 
@@ -32,7 +35,7 @@ if (!container) throw new Error(`missing #${ROOT_ELEMENT_ID} in index.html`)
 
 const scenario = import.meta.env.DEV
   ? scenarioFromSearch(window.location.search)
-  : 'happy'
+  : demoScenarioFromSearch(window.location.search)
 
 const devBackgroundMode = import.meta.env.DEV
   ? fakeBackgroundModeFromSearch(window.location.search)
