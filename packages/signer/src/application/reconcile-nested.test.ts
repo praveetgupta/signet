@@ -205,6 +205,24 @@ describe('reconcileForSideload with Extensions/ and Watch/', () => {
   })
 })
 
+describe('profile-granted capabilities', () => {
+  it('signs with Increased Memory Limit when the bundle profile grants it', async () => {
+    const result = reconcileForSideload(
+      fixtureAppTree(),
+      await options([
+        ['com.apple.developer.kernel.increased-memory-limit', true]
+      ]),
+      silentLogger
+    )
+
+    expect(
+      result.provisioning.get('')?.entitlements.dict[
+        'com.apple.developer.kernel.increased-memory-limit'
+      ]
+    ).toBe(true)
+  })
+})
+
 describe('keychain access groups', () => {
   const declared = [
     `${OLD_TEAM}.${SHARED}`,

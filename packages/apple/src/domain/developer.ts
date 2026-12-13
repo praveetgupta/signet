@@ -16,6 +16,9 @@ import { compact, ErrorCode } from '@signet/kernel'
 /** Feature flag that enables App Groups on an App ID. */
 export const APP_GROUPS_FEATURE = 'APG3427HIY'
 
+/** Legacy App ID feature key for the memory capability; unlike app groups, enabling it needs the JSON:API PATCH. */
+export const INCREASED_MEMORY_LIMIT_FEATURE = 'increasedMemoryLimit'
+
 /** Apple accepts only ASCII letters and digits in App ID and group names, and never an empty name. */
 export const normalizeAppIdName = (name: string): string => {
   const normalized = [...name]

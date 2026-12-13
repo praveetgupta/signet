@@ -24,6 +24,8 @@ const valid = {
     },
     developer: {
       baseUrl: 'https://developerservices2.apple.com/services/QH65B2/',
+      apiBaseUrl: 'https://developerservices2.apple.com/services/v1/',
+      apiUserAgent: 'Xcode',
       clientId: 'XABBG36SBA',
       protocolVersion: 'QH65B2'
     }
@@ -147,5 +149,19 @@ describe('validateRemoteAppleConfig', () => {
         }
       })
     ).toContain('ending in /')
+    expect(
+      rejection({
+        ...valid,
+        overrides: {
+          developer: { apiBaseUrl: 'https://developer.example/services/v1/' }
+        }
+      })
+    ).toContain('apple.com')
+    expect(
+      rejection({
+        ...valid,
+        overrides: { developer: { apiUserAgent: 'bad\nagent' } }
+      })
+    ).toContain('printable')
   })
 })

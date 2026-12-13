@@ -27,7 +27,7 @@ The minimum matrix before a stable release is:
 | Windows recovery | Windows without Apple Devices or with Apple Mobile Device Service stopped; the setup guide must explain the fix accurately |
 | macOS USB | Apple silicon and Intel where possible; first pairing, catalog install, refresh, keychain persistence, local-network permission flow |
 | Wi-Fi | Cable pairing first, then install/refresh over the same network without a cable |
-| Apple account | Free Apple ID sign-in with trusted-device 2FA, expired session recovery, wrong-password handling, and account sign-out |
+| Apple account | Free Apple ID sign-in with trusted-device 2FA, expired session recovery, wrong-password handling, account sign-out, and an app using Increased Memory Limit (confirm whether Apple grants the capability and whether the signed profile/installed app receives it, including the reduced-memory fallback if Apple refuses) |
 | iOS versions | Oldest supported iOS for the chosen app, a current stable iOS/iPadOS, and an iOS 17.4+ device for remote-pairing/tunnel paths |
 | Expiry/refresh | App expiry display, manual refresh, automatic refresh where enabled, and behavior after the free-app/App ID quota is reached |
 | Failure recovery | Locked device, disconnected cable, wrong 2FA code, device not trusted, missing Developer Mode, full disk/network interruption |

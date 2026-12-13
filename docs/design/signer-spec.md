@@ -761,6 +761,13 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   - `keychain-access-groups = ["TEAMID.*"]`
   - `com.apple.security.application-groups = [...]`, only if a group was assigned to that App ID
   - other capabilities the account enabled (e.g. increased-memory-limit)
+- **Increased Memory Limit**: when the original executable actively declares
+  `com.apple.developer.kernel.increased-memory-limit`, Signet enables `INCREASED_MEMORY_LIMIT` on the
+  corresponding App ID with a developer-services v1 JSON:API `PATCH bundleIds/<id>` before downloading
+  profiles. The legacy `updateAppId.action` feature API cannot enable it. Apple may refuse; Signet logs
+  that refusal and continues, because the profile remains the authoritative entitlement source and a
+  reduced-memory install is valid. Extended Virtual Addressing and Increased Debugging Memory Limit are
+  not separately requested until their free-team behavior is established.
 - **If you merge the app's original entitlements instead**, every key must be permitted by the
   profile:
   - `application-identifier` must equal the profile's value exactly.

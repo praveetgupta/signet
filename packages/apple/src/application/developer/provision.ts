@@ -17,7 +17,10 @@ import type {
   ProvisionResult,
   ProvisionTask
 } from '@apple/application/developer/types.ts'
-import { planAppIds } from '@apple/domain/developer.ts'
+import {
+  INCREASED_MEMORY_LIMIT_FEATURE,
+  planAppIds
+} from '@apple/domain/developer.ts'
 import type {
   AppId,
   AppIdPlan,
@@ -54,6 +57,27 @@ type Counter = ReturnType<typeof progressCounter>
 
 const TEAM_REQUESTS = 2
 
+const featureEnabled = (value: unknown): boolean =>
+  value === true || value === 'true' || value === 1
+
+const hasIncreasedMemoryLimit = (appId: AppId): boolean =>
+  featureEnabled(appId.features[INCREASED_MEMORY_LIMIT_FEATURE])
+
+/** PATCHes needed for requested memory capabilities (existing App IDs already known enabled are skipped). */
+const increasedMemoryRequests = (
+  bundles: readonly BundleRequest[],
+  plan: AppIdPlan
+): number => {
+  const reused = new Map(plan.reuse.map((appId) => [appId.identifier, appId]))
+
+  return bundles.filter((bundle) => {
+    if (bundle.increasedMemoryLimit !== true) return false
+    const existing = reused.get(bundle.identifier)
+
+    return !existing || !hasIncreasedMemoryLimit(existing)
+  }).length
+}
+
 const assertEnoughAppIds = (plan: AppIdPlan, tryAnyway: boolean): void => {
   // Apple's count was negative and the user asked to try: Apple says itself whether it creates them.
   if (plan.enough || (tryAnyway && plan.isUnreliable)) return
@@ -73,7 +97,8 @@ const resolveAppIds = async (
   team: Team,
   bundles: readonly BundleRequest[],
   plan: AppIdPlan,
-  counter: Counter
+  counter: Counter,
+  taskTotal: number
 ): Promise<Map<string, AppId>> => {
   const byIdentifier = new Map(
     plan.reuse.map((appId) => [appId.identifier, appId])
@@ -87,9 +112,41 @@ const resolveAppIds = async (
       await createAppId(ctx, team, bundle.identifier, bundle.name)
     )
     created += 1
-    counter.done('app-ids', created, plan.create.length)
+    counter.done('app-ids', created, taskTotal)
   }
   return byIdentifier
+}
+
+const enableIncreasedMemoryLimits = async (
+  ctx: DeveloperContext,
+  team: Team,
+  bundles: readonly BundleRequest[],
+  appIds: ReadonlyMap<string, AppId>,
+  counter: Counter,
+  createdCount: number,
+  taskTotal: number
+): Promise<void> => {
+  let done = createdCount
+
+  for (const bundle of bundles) {
+    if (bundle.increasedMemoryLimit !== true) continue
+    const appId = appIds.get(bundle.identifier)
+    if (!appId || hasIncreasedMemoryLimit(appId)) continue
+    try {
+      await ctx.enableIncreasedMemoryLimit(team, appId)
+    } catch (error) {
+      // An app can still install with the reduced memory limit it would have had before this capability existed.
+      // The signer uses whatever the downloaded profile grants, so a refusal is degraded operation, not a bad signature.
+      ctx.deps.logger.warn('increased memory limit was not enabled', {
+        request: 'developer',
+        action: 'bundleIdCapabilities',
+        identifier: bundle.identifier,
+        cause: error
+      })
+    }
+    done += 1
+    counter.done('app-ids', done, taskTotal)
+  }
 }
 
 const assignGroupToAll = async (
@@ -152,15 +209,33 @@ export const provisionApp = async (
   )
 
   assertEnoughAppIds(plan, request.tryAnyway ?? false)
-  // Every request from here: App IDs to make, the app group and its assignments, and one profile per bundle.
+  const memoryRequests = increasedMemoryRequests(bundles, plan)
+  const appIdTaskTotal = plan.create.length + memoryRequests
+  // Every request from here: App IDs to make or update, the app group and its assignments, and one profile per bundle.
   counter.expect(
     TEAM_REQUESTS +
-      plan.create.length +
+      appIdTaskTotal +
       (request.appGroup ? bundles.length + 1 : 0) +
       bundles.length
   )
 
-  const byIdentifier = await resolveAppIds(ctx, team, bundles, plan, counter)
+  const byIdentifier = await resolveAppIds(
+    ctx,
+    team,
+    bundles,
+    plan,
+    counter,
+    appIdTaskTotal
+  )
+  await enableIncreasedMemoryLimits(
+    ctx,
+    team,
+    bundles,
+    byIdentifier,
+    counter,
+    plan.create.length,
+    appIdTaskTotal
+  )
 
   if (request.appGroup)
     await assignGroupToAll(

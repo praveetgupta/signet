@@ -2,7 +2,10 @@
 
 import { rewriteNestedId } from '@signer/domain/bundle/info-plist.ts'
 import type { IdentityRewrite } from '@signer/domain/bundle/types.ts'
-import { APP_GROUP_PREFIX } from '@signer/domain/entitlements/names.ts'
+import {
+  APP_GROUP_PREFIX,
+  INCREASED_MEMORY_LIMIT
+} from '@signer/domain/entitlements/names.ts'
 import type {
   BundleIdentity,
   IpaInspection,
@@ -27,12 +30,21 @@ export const planSideloadIdentity = (
     newMainId: newMainBundleId,
     appGroups: new Map()
   }
+  const memoryOf = (keys: readonly string[] | undefined): true | undefined =>
+    keys?.includes(INCREASED_MEMORY_LIMIT) === true ? true : undefined
   const bundles: BundleIdentity[] = [
-    { identifier: newMainBundleId, name: inspection.app.name },
-    ...inspection.nested.map((bundle) => ({
-      identifier: rewriteNestedId(bundle.identifier, rewrite),
-      name: bundle.name
-    }))
+    compact({
+      identifier: newMainBundleId,
+      name: inspection.app.name,
+      increasedMemoryLimit: memoryOf(inspection.app.activeEntitlementKeys)
+    }),
+    ...inspection.nested.map((bundle) =>
+      compact({
+        identifier: rewriteNestedId(bundle.identifier, rewrite),
+        name: bundle.name,
+        increasedMemoryLimit: memoryOf(bundle.activeEntitlementKeys)
+      })
+    )
   ]
   const counts = new Map<string, number>()
   for (const bundle of bundles)

@@ -29,6 +29,8 @@ export const DEFAULT_APPLE_CONFIG: AppleConfig = {
   },
   developer: {
     baseUrl: 'https://developerservices2.apple.com/services/QH65B2/',
+    apiBaseUrl: 'https://developerservices2.apple.com/services/v1/',
+    apiUserAgent: 'Xcode',
     clientId: 'XABBG36SBA',
     protocolVersion: 'QH65B2'
   },

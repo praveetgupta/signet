@@ -139,7 +139,12 @@ describe('inspectIpa', () => {
         version: '1.0',
         minimumOSVersion: '14.0',
         deviceFamilies: [1],
-        architectures: ['arm64']
+        architectures: ['arm64'],
+        activeEntitlementKeys: [
+          'com.apple.developer.kernel.increased-memory-limit',
+          'com.apple.security.application-groups',
+          'keychain-access-groups'
+        ]
       },
       nested: [
         {
@@ -211,6 +216,8 @@ describe('inspectIpa', () => {
       `${MAIN}.${TEAM}.watchkitapp`,
       `${MAIN}.${TEAM}.watchkitapp.ext`
     ])
+    expect(plan.bundles[0]?.increasedMemoryLimit).toBe(true)
+    expect(plan.bundles[1]?.increasedMemoryLimit).toBeUndefined()
     expect(plan.appGroup).toBe(`group.${MAIN}.${TEAM}`)
   })
 

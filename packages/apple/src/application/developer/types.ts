@@ -24,6 +24,8 @@ export type BundleRequest = {
   /** Bundle identifier after sideload renaming, e.g. `com.SideStore.SideStore.ABCDE12345`. */
   readonly identifier: string
   readonly name: string
+  /** The original executable actively declares `com.apple.developer.kernel.increased-memory-limit`. */
+  readonly increasedMemoryLimit?: boolean
 }
 
 export type ProvisionRequest = {

@@ -126,9 +126,12 @@ export const inspectIpa = async (
         main,
         joinPath(IPA_PAYLOAD_DIR, ipa.appName),
         architectures,
-        macho ? iosDeploymentTargetOf(macho) : undefined
+        macho ? iosDeploymentTargetOf(macho) : undefined,
+        entitlements
       ),
-      nested: nested.map(inspectedBundle),
+      nested: nested.map((bundle, index) =>
+        inspectedBundle(bundle, entitlementDicts[index + 1])
+      ),
       ...declaredGroups(main, entitlements),
       capabilities: capabilityDeclarations(
         main,

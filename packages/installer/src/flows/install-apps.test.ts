@@ -55,6 +55,32 @@ const withExtension = async (h: ReturnType<typeof createHarness>) => {
 }
 
 describe('installApps', () => {
+  it('asks provisioning for increased memory only when the original executable declares it', async () => {
+    const h = createHarness()
+    const inspect = h.signer.signer.inspect.bind(h.signer.signer)
+    h.signer.signer.inspect = async (ipa, signal) => {
+      const inspection = await inspect(ipa, signal)
+
+      return {
+        ...inspection,
+        app: {
+          ...inspection.app,
+          activeEntitlementKeys: [
+            'com.apple.developer.kernel.increased-memory-limit'
+          ]
+        }
+      }
+    }
+    const result = await h.engine.installApps(install([file('memory.ipa')]), {
+      onPrompt: scripted()
+    }).result
+
+    expect(result.status).toBe('completed')
+    expect(h.apple.calls.provisioned[0]?.bundles[0]).toMatchObject({
+      increasedMemoryLimit: true
+    })
+  })
+
   it('installs catalog apps and files in sequence with one sign-in and one certificate', async () => {
     const h = createHarness({
       signerIds: {

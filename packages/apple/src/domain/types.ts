@@ -47,8 +47,12 @@ export type AppleTimeouts = {
 
 /** Apple's developer-services endpoint identity: where requests go and which Xcode client/protocol they use. */
 export type DeveloperApi = {
-  /** Base URL ending in `/`, including the service protocol path. */
+  /** Legacy XML-plist base URL ending in `/`, including the service protocol path. */
   readonly baseUrl: string
+  /** JSON:API developer-services base URL ending in `/` (`services/v1/`). */
+  readonly apiBaseUrl: string
+  /** `User-Agent` the JSON:API developer-services endpoint expects. */
+  readonly apiUserAgent: string
   readonly clientId: string
   readonly protocolVersion: string
 }

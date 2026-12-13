@@ -78,6 +78,49 @@ describe('planSideloadIdentity', () => {
     ])
   })
 
+  it('carries increased memory only for executables that actively declare it', () => {
+    const plan = planSideloadIdentity(
+      inspection({
+        app: {
+          path: 'Payload/Example.app',
+          identifier: MAIN,
+          name: 'Example',
+          deviceFamilies: [1],
+          architectures: ['arm64'],
+          activeEntitlementKeys: [
+            'com.apple.developer.kernel.increased-memory-limit',
+            'get-task-allow'
+          ]
+        },
+        nested: [
+          {
+            path: 'Extensions/Kit.appex',
+            kind: 'appex',
+            identifier: `${MAIN}.kit`,
+            name: 'Kit',
+            activeEntitlementKeys: []
+          },
+          {
+            path: 'PlugIns/Widget.appex',
+            kind: 'appex',
+            identifier: `${MAIN}.widget`,
+            name: 'Widget',
+            activeEntitlementKeys: [
+              'com.apple.developer.kernel.increased-memory-limit'
+            ]
+          }
+        ]
+      }),
+      TEAM
+    )
+
+    expect(plan.bundles.map((bundle) => bundle.increasedMemoryLimit)).toEqual([
+      true,
+      undefined,
+      true
+    ])
+  })
+
   it('uses a replacement main bundle ID for the app, nested bundles and app group', () => {
     const custom = 'dev.signet.custom'
     const plan = planSideloadIdentity(

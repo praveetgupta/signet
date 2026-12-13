@@ -72,9 +72,9 @@ After sign-in, Signet uses the same developer API Xcode uses, through `apple.dev
 | **Device** | Registers your iPhone, iPad, Apple TV or Vision Pro on the team if it isn't registered yet. |
 | **Certificate** | Reuses the certificate Signet saved earlier while Apple still lists it, and creates one (RSA-2048) only when needed. At Apple's limit you get a picker that shows **which tool made each certificate** and when it expires. Revoking one stops every app signed with it, on every device. |
 | **App IDs** | Free accounts get 10 every 7 days. Signet **budgets before creating anything**: it reuses existing App IDs, counts only new ones, and tells you when the next slot frees up. (LiveContainer + SideStore needs 5.) Names are cleaned to ASCII letters and digits. |
-| **App groups, profiles** | Registers and assigns the app group, then downloads one profile per app and extension. |
+| **App groups, capabilities, profiles** | Registers and assigns the app group, then downloads one profile per app and extension. When an executable's original entitlements actively declare Increased Memory Limit, Signet first asks Apple for that capability on that executable's own App ID through the developer-services v1 JSON API (the legacy XML API cannot enable it). If Apple refuses, the install continues and the downloaded profile—not the original IPA—decides what is actually signed; the app runs with the reduced memory limit it would otherwise receive. Extended Virtual Addressing and Increased Debugging Memory Limit are not separately requested yet because their behavior for free teams is unconfirmed. |
 
-`provisionApp` does all of this in one call and returns the profiles the signer needs.
+`provisionApp` does all of this in one call and returns the profiles the signer needs. Memory-capability writes are counted with the App ID requests in progress reporting.
 
 **Apple TV** is registered, listed and put in profiles under the API's `tvos/` resources (`ProvisionRequest.device.platform: 'tvos'`); everything else goes to `ios/`. Apple lists an Apple TV only there, so a profile asked for under `ios/` would have no device in it (resultCode 8220). App IDs and app groups are the team's for every platform, so they stay under `ios/`, and one App ID serves both. A **Vision Pro** goes under `ios/`. Neither has been tried with a real device yet.
 

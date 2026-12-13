@@ -41,7 +41,13 @@ const OVERRIDE_KEYS = [
 const TOP_LEVEL_KEYS = ['schemaVersion', 'version', 'overrides']
 const IDENTITY_KEYS = ['clientInfo', 'userAgent']
 const XCODE_KEYS = ['appInfo', 'xcodeVersion']
-const DEVELOPER_KEYS = ['baseUrl', 'clientId', 'protocolVersion']
+const DEVELOPER_KEYS = [
+  'baseUrl',
+  'apiBaseUrl',
+  'apiUserAgent',
+  'clientId',
+  'protocolVersion'
+]
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -138,6 +144,16 @@ const developerProblem = (value: unknown): string | undefined => {
     (!isAppleUrl(developer.baseUrl) || !developer.baseUrl.endsWith('/'))
   )
     return 'developer.baseUrl must be an HTTPS apple.com URL ending in /'
+  if (
+    developer.apiBaseUrl !== undefined &&
+    (!isAppleUrl(developer.apiBaseUrl) || !developer.apiBaseUrl.endsWith('/'))
+  )
+    return 'developer.apiBaseUrl must be an HTTPS apple.com URL ending in /'
+  if (
+    developer.apiUserAgent !== undefined &&
+    !validText(developer.apiUserAgent, 256)
+  )
+    return 'developer.apiUserAgent must be printable text of at most 256 characters'
   if (developer.clientId !== undefined && !validClientToken(developer.clientId))
     return 'developer.clientId must be a short alphanumeric client token'
   if (

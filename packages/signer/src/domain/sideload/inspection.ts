@@ -45,11 +45,22 @@ const higherVersion = (
   return isVersionAtLeast(first, second) ? first : second
 }
 
+export const activeEntitlementKeys = (
+  entitlements: PlistDict | undefined
+): readonly string[] | undefined =>
+  entitlements
+    ? Object.entries(entitlements)
+        .filter(([, value]) => value !== false)
+        .map(([key]) => key)
+        .sort()
+    : undefined
+
 export const inspectedApp = (
   bundle: CodeBundle,
   path: string,
   architectures: readonly string[],
-  deploymentTarget?: string
+  deploymentTarget?: string,
+  entitlements?: PlistDict
 ): InspectedApp => {
   const plistMinimum = stringAt(bundle.infoPlist, MINIMUM_OS_VERSION)
 
@@ -60,18 +71,22 @@ export const inspectedApp = (
     version: stringAt(bundle.infoPlist, CF_BUNDLE_SHORT_VERSION),
     minimumOSVersion: higherVersion(plistMinimum, deploymentTarget),
     deviceFamilies: deviceFamiliesOf(bundle.infoPlist),
-    architectures
+    architectures,
+    activeEntitlementKeys: activeEntitlementKeys(entitlements)
   })
 }
 
 export const inspectedBundle = (
-  bundle: CodeBundle & { readonly kind: NestedBundleKind }
-): InspectedBundle => ({
-  path: bundle.path,
-  kind: bundle.kind,
-  identifier: bundle.identifier,
-  name: bundleName(bundle)
-})
+  bundle: CodeBundle & { readonly kind: NestedBundleKind },
+  entitlements?: PlistDict
+): InspectedBundle =>
+  compact({
+    path: bundle.path,
+    kind: bundle.kind,
+    identifier: bundle.identifier,
+    name: bundleName(bundle),
+    activeEntitlementKeys: activeEntitlementKeys(entitlements)
+  })
 
 /** The groups the main app declares, in its entitlements and its Info.plist. */
 export const declaredGroups = (

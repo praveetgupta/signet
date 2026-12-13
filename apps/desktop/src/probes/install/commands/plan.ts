@@ -24,8 +24,12 @@ const printInspection = ({ inspection, identity }: InstallPlan): void => {
     console.log(`  ${bundle.kind}: ${bundle.name} (${bundle.identifier})`)
   const group = identity.appGroup ? `, app group ${identity.appGroup}` : ''
   console.log(`New identity: ${identity.newMainBundleId}${group}`)
-  for (const bundle of identity.bundles)
-    console.log(`  App ID ${bundle.identifier} ("${bundle.name}")`)
+  for (const bundle of identity.bundles) {
+    const memory = bundle.increasedMemoryLimit
+      ? ', asks for Increased Memory Limit'
+      : ''
+    console.log(`  App ID ${bundle.identifier} ("${bundle.name}"${memory})`)
+  }
 }
 
 const printCompatibility = ({

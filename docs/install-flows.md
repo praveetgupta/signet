@@ -101,7 +101,7 @@ While they run, steps also report how far they are (`step-progress` with a detai
 | Step | Progress detail |
 |---|---|
 | `download-N` | `received`, `total` and `elapsedMs` |
-| `provision-N` | `phase: "provisioning"`, the `task` (`team`, `app-ids`, `app-group`, `profiles`), its requests `done` of `total`, and `elapsedMs`; reported after each request to Apple |
+| `provision-N` | `phase: "provisioning"`, the `task` (`team`, `app-ids`, `app-group`, `profiles`), its requests `done` of `total`, and `elapsedMs`; reported after each request to Apple. App ID creation and any Increased Memory Limit capability writes both count under `app-ids` |
 | `install-N`, uploading | `phase: "uploading"`, its own `percent`, `received` (bytes sent), `total` and `elapsedMs` |
 | `install-N`, installing | `phase: "installing"`, installd's own `percent` and `status` (`VerifyingApplication`, `InstallingApplication`…) and `elapsedMs` |
 

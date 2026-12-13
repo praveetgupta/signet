@@ -59,7 +59,7 @@ checkCompatibility(inspection, { iosVersion: '18.0', deviceClass: 'iPhone' })
 
 const plan = planSideloadIdentity(inspection, 'ABCDE12345')
 // plan.newMainBundleId: "<original ID>.ABCDE12345"
-// plan.bundles: [{ identifier, name }, …], main app first (the shape the developer services API provisions)
+// plan.bundles: [{ identifier, name, increasedMemoryLimit? }, …], main app first (the shape the developer services API provisions)
 // plan.appGroup: "group.<newMainBundleId>" when the app declares any app group
 // plan.appGroups: every declared group → plan.appGroup (pass as `sideload.appGroups`)
 ```
