@@ -30,7 +30,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 3,
     isCatalog: true
   },
-  delta: { name: 'Delta', version: '1.6', extensions: 0, isCatalog: true },
+  delta: {
+    name: 'Delta',
+    version: '2.0.1',
+    extensions: 0,
+    isCatalog: true,
+    size: 207_457_043
+  },
   ppsspp: { name: 'PPSSPP', version: '2.0', extensions: 0, isCatalog: true },
   armsx2: {
     name: 'ARMSX2',
@@ -369,6 +375,109 @@ const altStoreCapabilities = {
   ]
 }
 
+const deltaCapabilities = {
+  ...emptyCapabilities,
+  usageDescriptions: [
+    {
+      key: 'NSLocalNetworkUsageDescription',
+      explanations: [
+        'Delta uses the local network to communicate with AltServer, enable JIT, and connect to Epilogue Operator devices.'
+      ]
+    },
+    {
+      key: 'NSMicrophoneUsageDescription',
+      explanations: [
+        'Delta uses your microphone to emulate the Nintendo DS microphone.'
+      ]
+    },
+    {
+      key: 'NSPhotoLibraryAddUsageDescription',
+      explanations: [
+        'Please allow Delta to save screenshots to your Photo Library.'
+      ]
+    },
+    {
+      key: 'NSPhotoLibraryUsageDescription',
+      explanations: [
+        'Press “OK” to allow Delta to use images from your Photo Library as game artwork.'
+      ]
+    }
+  ],
+  requiredDeviceCapabilities: ['arm64'],
+  bonjourServices: ['_altserver._tcp'],
+  applicationQuerySchemes: ['altstore', 'dbapi-2', 'dbapi-8-emm'],
+  urlSchemes: [
+    'com.googleusercontent.apps.457607414709-7oc45nq59frd7rre6okq22fafftd55g1',
+    'db-f5btgysf9ma9bb6',
+    'delta'
+  ],
+  entitlementKeys: [
+    'application-identifier',
+    'beta-reports-active',
+    'com.apple.developer.declared-age-range',
+    'com.apple.developer.storekit.custom-purchase-link.allowed-regions',
+    'com.apple.developer.team-identifier',
+    'get-task-allow'
+  ],
+  activeEntitlementKeys: [
+    'application-identifier',
+    'beta-reports-active',
+    'com.apple.developer.declared-age-range',
+    'com.apple.developer.storekit.custom-purchase-link.allowed-regions',
+    'com.apple.developer.team-identifier'
+  ],
+  fileSharingEnabled: true,
+  nestedPrivacyManifests: [
+    {
+      path: 'AppAuthCore_Privacy.bundle',
+      valid: true,
+      tracking: false,
+      trackingDomains: [],
+      collectedDataTypes: [],
+      accessedApiTypes: [],
+      collectedData: [],
+      accessedApis: []
+    },
+    {
+      path: 'Frameworks/ZIPFoundation.framework',
+      valid: true,
+      tracking: false,
+      trackingDomains: [],
+      collectedDataTypes: [],
+      accessedApiTypes: ['NSPrivacyAccessedAPICategoryFileTimestamp'],
+      collectedData: [],
+      accessedApis: [
+        {
+          type: 'NSPrivacyAccessedAPICategoryFileTimestamp',
+          reasons: ['3B52.1']
+        }
+      ]
+    },
+    {
+      path: 'RevenueCat_RevenueCat.bundle',
+      valid: true,
+      tracking: false,
+      trackingDomains: [],
+      collectedDataTypes: ['NSPrivacyCollectedDataTypePurchaseHistory'],
+      accessedApiTypes: ['NSPrivacyAccessedAPICategoryUserDefaults'],
+      collectedData: [
+        {
+          type: 'NSPrivacyCollectedDataTypePurchaseHistory',
+          linked: false,
+          tracking: false,
+          purposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality']
+        }
+      ],
+      accessedApis: [
+        {
+          type: 'NSPrivacyAccessedAPICategoryUserDefaults',
+          reasons: ['CA92.1']
+        }
+      ]
+    }
+  ]
+}
+
 const armsx2Capabilities = {
   ...emptyCapabilities,
   usageDescriptions: [
@@ -449,6 +558,7 @@ const directFileCapabilities = {
 const capabilitiesFor = (app: FakeApp) => {
   if (app.name === 'SideStore') return sideStoreCapabilities
   if (app.name === 'AltStore Classic') return altStoreCapabilities
+  if (app.name === 'Delta') return deltaCapabilities
   if (app.name === 'ARMSX2') return armsx2Capabilities
   if (app.isCatalog) return emptyCapabilities
 

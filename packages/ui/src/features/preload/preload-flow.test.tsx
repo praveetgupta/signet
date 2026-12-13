@@ -183,6 +183,70 @@ describe('the Preload page', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   }, 20_000)
 
+  it('shows Delta catalog details and its access declarations', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.browse.details', { name: 'Delta' })
+      })
+    )
+    const details = await screen.findByRole('dialog')
+    expect(
+      within(details).getAllByText(/2\.0\.1 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(details).getByText('207.5 MB')).toBeDefined()
+    expect(
+      within(details).getByText(/home-screen emulation and DS GBA-slot/)
+    ).toBeDefined()
+    expect(
+      within(details).getByText(/upstream client identifiers or keys/)
+    ).toBeDefined()
+    expect(
+      within(details).getByText(/no main Apple privacy manifest/)
+    ).toBeDefined()
+    expect(within(details).queryByText(t('preload.catalog.delta'))).toBeNull()
+
+    await user.click(
+      within(details).getByRole('button', { name: t('preload.detail.close') })
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await addFromCatalog(user, 'Delta')
+    const item = await row('Delta')
+    await user.click(
+      within(item).getByRole('button', {
+        name: t('preload.access.title', { name: 'Delta' })
+      })
+    )
+
+    const access = await screen.findByRole('dialog')
+    expect(
+      within(access).getByText(t('preload.access.permission.microphone'))
+    ).toBeDefined()
+    expect(
+      within(access).getByText(t('preload.access.permission.photoLibrary'))
+    ).toBeDefined()
+    expect(
+      within(access).getByText(t('preload.access.permission.photoLibraryAdd'))
+    ).toBeDefined()
+    expect(
+      within(access).getByText('com.apple.developer.declared-age-range')
+    ).toBeDefined()
+    expect(
+      within(access).getByText('NSPrivacyCollectedDataTypePurchaseHistory')
+    ).toBeDefined()
+    expect(
+      within(access).getByText(t('preload.access.noMainPrivacyManifest'))
+    ).toBeDefined()
+    expect(
+      within(access).getByText(t('preload.access.noAtsExceptions'))
+    ).toBeDefined()
+    expect(
+      within(access).getByText(t('preload.access.fileSharing'))
+    ).toBeDefined()
+  }, 20_000)
+
   it('shows privacy facts declared by a direct IPA file', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

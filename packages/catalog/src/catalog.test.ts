@@ -19,6 +19,7 @@ import type { DownloadStore } from '@catalog/domain/ports/download-store.ts'
 import {
   ALTSTORE_CLASSIC_APP_ICON_URL,
   ARMSX2_APP_ICON_URL,
+  DELTA_APP_ICON_URL,
   RETROARCH_APP_ICON_URL,
   SCUMMVM_APP_ICON_URL,
   withSupplementaryArtwork,
@@ -249,6 +250,10 @@ describe('manifest', () => {
       (app) => app.id === 'armsx2'
     )
     expect(undecoratedArmsx2).not.toHaveProperty('iconUrl')
+    const undecoratedDelta = DEFAULT_MANIFEST.apps.find(
+      (app) => app.id === 'delta'
+    )
+    expect(undecoratedDelta).not.toHaveProperty('iconUrl')
 
     const code = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
       (app) => app.id === 'code'
@@ -294,6 +299,14 @@ describe('manifest', () => {
       iconUrl: ARMSX2_APP_ICON_URL,
       tint: '#1A7BB7'
     })
+    const delta = withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
+      (app) => app.id === 'delta'
+    )
+    expect(delta).toMatchObject({
+      bundleId: 'com.rileytestut.Delta',
+      iconUrl: DELTA_APP_ICON_URL,
+      tint: '#8B28F7'
+    })
     expect(
       withSupplementaryArtwork(DEFAULT_MANIFEST.apps).find(
         (app) => app.id === 'sidestore'
@@ -335,6 +348,17 @@ describe('manifest', () => {
         from: 'primary'
       }
     )
+    await expect(catalog.resolve('delta', 'stable')).resolves.toMatchObject({
+      appId: 'delta',
+      channel: 'stable',
+      version: '2.0.1',
+      url: 'https://cdn.altstore.io/file/altstore/apps/delta/2_0_1.ipa',
+      fileName: '2_0_1.ipa',
+      size: 207_457_043,
+      sha256:
+        '7dd1f22e53d02176d87af9bdb189f770bdf3999e5f0c82e1858f72ef0915cf2f',
+      from: 'primary'
+    })
     expect(http.requested.some((url) => url.includes('api.github.com'))).toBe(
       false
     )
@@ -803,16 +827,16 @@ describe('release resolution', () => {
 
   it('uses the release page for a pinned fixed-tag release whose asset predates GitHub digests', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/rileytestut/Delta/releases/tags/v1.6': () =>
+      'api.github.com/repos/ish-app/ish/releases/tags/builds%2F494': () =>
         respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
-      'github.com/rileytestut/Delta/releases/expanded_assets/v1.6': () =>
+      'github.com/ish-app/ish/releases/expanded_assets/builds%2F494': () =>
         respond(
           200,
-          `<li><a href="/rileytestut/Delta/releases/download/v1.6/Delta_1_6.ipa" rel="nofollow">
-            <span class="text-bold">Delta_1_6.ipa</span>
+          `<li><a href="/ish-app/ish/releases/download/builds%2F494/iSH.ipa" rel="nofollow">
+            <span class="text-bold">iSH.ipa</span>
           </a></li>`
         ),
-      '/releases/download/v1.6/Delta_1_6.ipa': () =>
+      '/releases/download/builds%2F494/iSH.ipa': () =>
         respond(200, '', { 'content-length': String(ipa.byteLength) })
     })
     const catalog = createCatalog({
@@ -821,14 +845,14 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('delta', 'stable')).resolves.toMatchObject({
-      version: 'v1.6',
-      fileName: 'Delta_1_6.ipa',
-      sha256: '2e41f24f617b2e73618b786efadfd9d27a9c9de119e6576caa4b51dd36c2d07e'
+    await expect(catalog.resolve('ish', 'stable')).resolves.toMatchObject({
+      version: 'builds/494',
+      fileName: 'iSH.ipa',
+      sha256: '74b22a209340c5dc6e94975d8c07e4814ae2299dfe0b62cfa22640090d80f36c'
     })
     expect(
       http.requested.some(
-        (url) => url === 'https://github.com/rileytestut/Delta/releases/latest'
+        (url) => url === 'https://github.com/ish-app/ish/releases/latest'
       )
     ).toBe(false)
   })
@@ -1060,12 +1084,10 @@ describe('release resolution', () => {
     })
   })
 
-  it('resolves the new showcase apps: a versioned wildcard and a pinned checksum', async () => {
+  it('resolves a versioned wildcard GitHub showcase app', async () => {
     const http = fakeHttp({
       'hrydgard/ppsspp/releases/latest': () =>
-        respond(200, githubRelease('PPSSPP-iOS-v2.0.ipa', ipaSha)),
-      'rileytestut/Delta/releases/tags/v1.6': () =>
-        respond(200, githubRelease('Delta_1_6.ipa'))
+        respond(200, githubRelease('PPSSPP-iOS-v2.0.ipa', ipaSha))
     })
     const catalog = createCatalog({
       http: http.client,
@@ -1076,10 +1098,6 @@ describe('release resolution', () => {
     await expect(catalog.resolve('ppsspp', 'stable')).resolves.toMatchObject({
       fileName: 'PPSSPP-iOS-v2.0.ipa',
       sha256: ipaSha
-    })
-    await expect(catalog.resolve('delta', 'stable')).resolves.toMatchObject({
-      fileName: 'Delta_1_6.ipa',
-      sha256: '2e41f24f617b2e73618b786efadfd9d27a9c9de119e6576caa4b51dd36c2d07e'
     })
   })
 

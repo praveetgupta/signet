@@ -95,18 +95,14 @@ export const DEFAULT_MANIFEST: Manifest = {
       bundleId: 'com.rileytestut.Delta',
       kind: 'app',
       license: 'AGPL-3.0',
-      iconUrl:
-        'https://raw.githubusercontent.com/rileytestut/Delta/5331b81c593d3fed20acfaea4d4465c993c60f71/Resources/Icons.xcassets/Modern/ModernIcon.appiconset/Icon1024.png',
-      minimumIos: '14.0',
+      minimumIos: '17.4',
       channels: {
         stable: {
-          github: {
-            repo: 'rileytestut/Delta',
-            tag: 'v1.6',
-            asset: 'Delta_1_6.ipa'
-          },
+          url: 'https://cdn.altstore.io/file/altstore/apps/delta/2_0_1.ipa',
           sha256:
-            '2e41f24f617b2e73618b786efadfd9d27a9c9de119e6576caa4b51dd36c2d07e'
+            '7dd1f22e53d02176d87af9bdb189f770bdf3999e5f0c82e1858f72ef0915cf2f',
+          size: 207_457_043,
+          version: '2.0.1'
         }
       }
     },

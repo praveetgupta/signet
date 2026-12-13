@@ -100,11 +100,11 @@ describe('validateRemoteManifest', () => {
     }
   )
 
-  it('refuses a remote manifest that changes a fixed-tag checksum', () => {
+  it('refuses a remote manifest that changes a direct-release checksum', () => {
     const remote = remoteManifest()
     const app = remote.apps.find((candidate) => candidate.id === 'delta')
     const stable = app?.channels.stable
-    if (!stable) throw new Error('missing fixed-tag test app')
+    if (!stable) throw new Error('missing direct test app')
     stable.sha256 = '0'.repeat(64)
 
     expect(() => validateRemoteManifest(remote)).toThrow(
