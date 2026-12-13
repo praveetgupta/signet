@@ -31,6 +31,13 @@ describe('findSideStoreTarget', () => {
     expect(findSideStoreTarget(bundles)?.path).toBe('')
   })
 
+  it.each(['com.rileytestut.AltStore', 'com.rileytestut.AltStore.Beta'])(
+    'targets the main app for AltStore Classic %s',
+    (identifier) => {
+      expect(findSideStoreTarget(app(identifier))?.path).toBe('')
+    }
+  )
+
   it('targets the SideStore framework by name inside LiveContainer', () => {
     const bundles = app(
       'com.kdt.livecontainer',

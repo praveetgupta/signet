@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Certifikát sa nedá zdieľať",
-        "body": "Tomuto certifikátu chýbajú údaje, ktoré SideStore potrebuje na jeho otvorenie. Zruš ho, aby Signet mohol vytvoriť nový, a skús to znova."
+        "body": "Tento certifikát nezahŕňa ID zariadenia, ktoré aplikácia potrebuje ako heslo. Zrušte ho, aby Signet mohol vytvoriť nový, a potom to skúste znova."
       },
       "team_required": {
         "title": "Vyber tím",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Zdieľať svoj podpisový certifikát s aplikáciou „{app}“?",
-      "body": "Táto aplikácia vyzerá ako SideStore. S tvojím certifikátom môže sama obnovovať aplikácie v zariadení. Zdieľaj ho len s aplikáciou, ktorej dôveruješ.",
+      "body": "S vaším certifikátom môže táto aplikácia sama obnoviť vaše aplikácie v zariadení. Zdieľajte ho iba s aplikáciou, ktorej dôverujete.",
       "yes": "Zdieľať certifikát",
       "yesHint": "Sama obnovuje tvoje aplikácie v zariadení",
       "no": "Nezdieľať",

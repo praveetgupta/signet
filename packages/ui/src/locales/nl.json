@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Het certificaat kan niet worden gedeeld",
-        "body": "Dit certificaat mist de gegevens die SideStore nodig heeft om het te openen. Trek het in zodat Signet een nieuw certificaat kan maken en probeer het opnieuw."
+        "body": "Dit certificaat bevat niet het computer-ID dat de app als wachtwoord nodig heeft. Trek het in zodat Signet een nieuw account kan maken en probeer het vervolgens opnieuw."
       },
       "team_required": {
         "title": "Kies een team",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Je ondertekeningscertificaat delen met “{app}”?",
-      "body": "Deze app lijkt op SideStore. Met je certificaat kan hij zelf apps op het apparaat vernieuwen. Deel het alleen met een app die je vertrouwt.",
+      "body": "Met uw certificaat kan deze app zelf uw apps op het apparaat vernieuwen. Deel het alleen met een app die u vertrouwt.",
       "yes": "Het certificaat delen",
       "yesHint": "Hij vernieuwt je apps zelf op het apparaat",
       "no": "Niet delen",

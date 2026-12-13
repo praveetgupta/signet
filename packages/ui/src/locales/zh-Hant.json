@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "無法共用此憑證",
-        "body": "此憑證缺少 SideStore 開啟它所需的資料。請撤銷它讓 Signet 建立新的，然後再試一次。"
+        "body": "此證書不包含應用程式需要作為其密碼的電腦 ID。撤銷它，以便 Signet 可以建立一個新的，然後重試。"
       },
       "team_required": {
         "title": "選擇團隊",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "要與「{app}」共用您的簽署憑證嗎？",
-      "body": "此 App 看起來是 SideStore。有了您的憑證，它就能自行在裝置上更新 App。請只與您信任的 App 共用。",
+      "body": "透過您的證書，此應用程式可以自行刷新裝置上的應用程式。僅與您信任的應用程式共用。",
       "yes": "共用憑證",
       "yesHint": "它會自行更新您裝置上的 App",
       "no": "不共用",

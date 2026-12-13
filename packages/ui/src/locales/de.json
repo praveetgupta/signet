@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Das Zertifikat kann nicht freigegeben werden",
-        "body": "Diesem Zertifikat fehlen Daten, die SideStore zum Öffnen braucht. Widerrufe es, damit Signet ein neues erstellen kann, und versuche es dann erneut."
+        "body": "Dieses Zertifikat enthält nicht die Maschinen-ID, die die App als Passwort benötigt. Widerrufe es, damit Signet ein neues erstellen kann, und versuche es dann erneut."
       },
       "team_required": {
         "title": "Team auswählen",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Dein Signaturzertifikat mit „{app}“ teilen?",
-      "body": "Diese App sieht aus wie SideStore. Mit deinem Zertifikat kann sie Apps auf dem Gerät selbst erneuern. Teile es nur mit einer App, der du vertraust.",
+      "body": "Mit deinem Zertifikat kann diese App deine Apps auf dem Gerät von selbst aktualisieren. Teile es nur mit einer App, der du vertraust.",
       "yes": "Zertifikat teilen",
       "yesHint": "Sie erneuert deine Apps auf dem Gerät selbst",
       "no": "Nicht teilen",

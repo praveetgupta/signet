@@ -1,4 +1,5 @@
 import {
+  ALTSTORE_BUNDLE_IDS,
   FRAMEWORK_PREFIX,
   LIVECONTAINER_BUNDLE_ID,
   MAIN_APP_PATH,
@@ -18,14 +19,18 @@ const isSideStoreFramework = (bundle: CodeBundle): boolean =>
     bundle.identifier.startsWith(SIDESTORE_BUNDLE_ID))
 
 /**
- * The bundle SideStore reads its certificate from, by **original** bundle ID: the app itself for SideStore,
- * the SideStore framework for LiveContainer + SideStore, nothing for any other app.
+ * The bundle an on-device signing store reads its certificate from, by **original** bundle ID: the app itself
+ * for SideStore or AltStore Classic, the SideStore framework for LiveContainer + SideStore, nothing otherwise.
  */
 export const findSideStoreTarget = (
   bundles: readonly CodeBundle[]
 ): CodeBundle | undefined => {
   const main = bundles.find((bundle) => bundle.path === MAIN_APP_PATH)
-  if (main?.identifier === SIDESTORE_BUNDLE_ID) return main
+  if (
+    main?.identifier === SIDESTORE_BUNDLE_ID ||
+    (main && ALTSTORE_BUNDLE_IDS.has(main.identifier))
+  )
+    return main
   if (main?.identifier === LIVECONTAINER_BUNDLE_ID)
     return bundles.find(isSideStoreFramework)
   return undefined

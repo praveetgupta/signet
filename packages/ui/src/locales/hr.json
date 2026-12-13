@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Certifikat se ne može podijeliti",
-        "body": "Ovom certifikatu nedostaju podaci koje SideStore treba da bi ga otvorio. Opozovi ga kako bi Signet mogao izraditi novi, zatim pokušaj ponovno."
+        "body": "Ovaj certifikat ne uključuje ID stroja koji aplikaciji treba kao zaporka. Opozovite ga kako bi Signet mogao stvoriti novi, a zatim pokušajte ponovno."
       },
       "team_required": {
         "title": "Odaberi tim",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Podijeliti svoj certifikat za potpisivanje s aplikacijom “{app}”?",
-      "body": "Ova aplikacija izgleda kao SideStore. S tvojim certifikatom može sama osvježavati aplikacije na uređaju. Dijeli ga samo s aplikacijom kojoj vjeruješ.",
+      "body": "S vašim certifikatom ova aplikacija može sama osvježiti vaše aplikacije na uređaju. Dijelite ga samo s aplikacijom kojoj vjerujete.",
       "yes": "Podijeli certifikat",
       "yesHint": "Sam osvježava tvoje aplikacije na uređaju",
       "no": "Ne dijeli",

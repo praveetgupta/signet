@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Sertifika paylaşılamıyor",
-        "body": "Bu sertifikada SideStore’un onu açmak için ihtiyaç duyduğu veri yok. Signet’un yenisini oluşturabilmesi için onu iptal edin, sonra yeniden deneyin."
+        "body": "Bu sertifika, uygulamanın şifre olarak ihtiyaç duyduğu makine kimliğini içermez. Signet'ın yeni bir tane oluşturabilmesi için iptal edin ve tekrar deneyin."
       },
       "team_required": {
         "title": "Bir takım seçin",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "İmzalama sertifikanız “{app}” ile paylaşılsın mı?",
-      "body": "Bu uygulama SideStore’a benziyor. Sertifikanızla cihazdaki uygulamaları kendi kendine yenileyebilir. Sertifikayı yalnızca güvendiğiniz bir uygulamayla paylaşın.",
+      "body": "Sertifikanızla bu uygulama, cihazdaki uygulamalarınızı kendisi yenileyebilir. Yalnızca güvendiğiniz bir uygulamayla paylaşın.",
       "yes": "Sertifikayı paylaş",
       "yesHint": "Cihazdaki uygulamalarınızı kendi kendine yeniler",
       "no": "Paylaşma",

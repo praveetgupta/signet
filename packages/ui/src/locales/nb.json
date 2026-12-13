@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Sertifikatet kan ikke deles",
-        "body": "Dette sertifikatet mangler dataene SideStore trenger for å åpne det. Opphev det slik at Signet kan lage et nytt, og prøv igjen."
+        "body": "Dette sertifikatet inkluderer ikke maskin-ID-en appen trenger som passord. Opphev det slik at Signet kan opprette en ny, og prøv deretter på nytt."
       },
       "team_required": {
         "title": "Velg et team",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Dele signeringssertifikatet ditt med «{app}»?",
-      "body": "Denne appen ser ut som SideStore. Med sertifikatet ditt kan den fornye apper på enheten av seg selv. Del det bare med en app du stoler på.",
+      "body": "Med sertifikatet ditt kan denne appen oppdatere appene dine på enheten av seg selv. Del den bare med en app du stoler på.",
       "yes": "Del sertifikatet",
       "yesHint": "Den fornyer appene dine på enheten av seg selv",
       "no": "Ikke del",

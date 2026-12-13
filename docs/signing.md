@@ -152,11 +152,12 @@ Apple, which lists it for the team, and `keyMatchesCertificate(privateKey, certi
 that doesn't open it fails with `signer.pkcs12_password`; a file that isn't a `.p12`, holds no key with its
 certificate, or is over 256 KB fails with `signer.invalid_certificate`.
 
-SideStore holds the certificate this way so it can refresh apps by itself. The installer's
-`sideStoreCertificateAdditions({ certificate, privateKey, serialNumber, machineId })` returns an `additions`
-callback that writes `ALTCertificate.p12` (password = the certificate's `machineId`) and sets Info.plist
-`ALTCertificateID` = serial number in SideStore's bundle, or in the SideStore framework inside LiveContainer. Any
-other app gets nothing. Without a `machineId` it fails with `installer.certificate_machine_id_missing`.
+SideStore and AltStore Classic hold the certificate this way so they can refresh apps by themselves. The
+installer's `sideStoreCertificateAdditions({ certificate, privateKey, serialNumber, machineId })` returns an
+`additions` callback that writes `ALTCertificate.p12` (password = the certificate's `machineId`) and sets
+Info.plist `ALTCertificateID` = serial number in SideStore/AltStore's bundle, or in the SideStore framework
+inside LiveContainer. Any other app gets nothing. Without a `machineId` it fails with
+`installer.certificate_machine_id_missing`.
 
 ### Tuning
 

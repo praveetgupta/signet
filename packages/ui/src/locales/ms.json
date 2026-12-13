@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Sijil tidak dapat dikongsi",
-        "body": "Sijil ini tidak mempunyai data yang diperlukan SideStore untuk membukanya. Batalkannya supaya Signet boleh membuat yang baharu, kemudian cuba lagi."
+        "body": "Sijil ini tidak termasuk ID mesin yang diperlukan oleh apl sebagai kata laluannya. Batalkannya supaya Signet boleh membuat yang baharu, kemudian cuba lagi."
       },
       "team_required": {
         "title": "Pilih pasukan",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Kongsi sijil tandatangan anda dengan “{app}”?",
-      "body": "Apl ini kelihatan seperti SideStore. Dengan sijil anda, ia boleh menyegar semula apl pada peranti dengan sendirinya. Kongsi hanya dengan apl yang anda percayai.",
+      "body": "Dengan sijil anda, apl ini boleh memuat semula apl anda pada peranti dengan sendirinya. Hanya kongsi dengan apl yang anda percayai.",
       "yes": "Kongsi sijil",
       "yesHint": "Ia menyegar semula apl anda pada peranti dengan sendirinya",
       "no": "Jangan kongsi",

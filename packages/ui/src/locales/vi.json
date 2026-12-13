@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Không thể chia sẻ chứng chỉ",
-        "body": "Chứng chỉ này thiếu dữ liệu mà SideStore cần để mở nó. Hãy thu hồi nó để Signet tạo chứng chỉ mới, rồi thử lại."
+        "body": "Chứng chỉ này không bao gồm ID máy mà ứng dụng cần làm mật khẩu. Hãy thu hồi nó để Signet có thể tạo một cái mới, sau đó thử lại."
       },
       "team_required": {
         "title": "Hãy chọn một nhóm",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Chia sẻ chứng chỉ ký của bạn với “{app}”?",
-      "body": "Ứng dụng này có vẻ là SideStore. Với chứng chỉ của bạn, nó có thể tự làm mới ứng dụng trên thiết bị. Chỉ chia sẻ với ứng dụng bạn tin tưởng.",
+      "body": "Với chứng chỉ của bạn, ứng dụng này có thể tự làm mới ứng dụng của bạn trên thiết bị. Chỉ chia sẻ nó với một ứng dụng mà bạn tin tưởng.",
       "yes": "Chia sẻ chứng chỉ",
       "yesHint": "Nó tự làm mới các ứng dụng của bạn trên thiết bị",
       "no": "Không chia sẻ",

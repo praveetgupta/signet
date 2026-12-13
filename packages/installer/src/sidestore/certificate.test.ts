@@ -67,6 +67,14 @@ describe('sideStoreCertificateAdditions', () => {
     })
   })
 
+  it('adds the certificate to AltStore Classic', () => {
+    const additions = sideStoreCertificateAdditions(
+      input,
+      trust
+    )([bundle('', 'com.rileytestut.AltStore', 'app')])
+    expect(additions.map((addition) => addition.bundlePath)).toEqual([''])
+  })
+
   it('targets the SideStore framework inside LiveContainer', () => {
     const additions = sideStoreCertificateAdditions(input, trust)(liveContainer)
     expect(additions.map((addition) => addition.bundlePath)).toEqual([

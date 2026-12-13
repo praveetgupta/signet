@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "A tanúsítvány nem osztható meg",
-        "body": "Ebből a tanúsítványból hiányzik az az adat, amely a SideStore-nak a megnyitásához kell. Vond vissza, hogy az Signet újat hozhasson létre, majd próbáld újra."
+        "body": "Ez a tanúsítvány nem tartalmazza azt a gépazonosítót, amelyre az alkalmazásnak jelszóként szüksége van. Vonja vissza, hogy a Signet újat tudjon létrehozni, majd próbálkozzon újra."
       },
       "team_required": {
         "title": "Válassz csapatot",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Megosztod az aláíró tanúsítványodat ezzel: „{app}”?",
-      "body": "Ez az alkalmazás SideStore-nak tűnik. A tanúsítványoddal maga tudja frissíteni az alkalmazásokat az eszközön. Csak megbízható alkalmazással oszd meg.",
+      "body": "Az Ön tanúsítványával ez az alkalmazás képes önmagában frissíteni az alkalmazásokat az eszközön. Csak olyan alkalmazással ossza meg, amelyben megbízik.",
       "yes": "Tanúsítvány megosztása",
       "yesHint": "Maga frissíti az alkalmazásaidat az eszközön",
       "no": "Ne oszd meg",

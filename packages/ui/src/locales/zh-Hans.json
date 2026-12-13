@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "无法共享此证书",
-        "body": "此证书缺少 SideStore 打开它所需的数据。请撤销它让 Signet 创建新的，然后再试一次。"
+        "body": "此证书不包含应用程序需要作为其密码的计算机 ID。撤销它，以便 Signet 可以创建一个新的，然后重试。"
       },
       "team_required": {
         "title": "选择团队",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "要与「{app}」共享您的签名证书吗？",
-      "body": "此 App 看起来是 SideStore。有了您的证书，它就能自行在设备上更新 App。请只与您信任的 App 共享。",
+      "body": "通过您的证书，此应用程序可以自行刷新设备上的应用程序。仅与您信任的应用程序共享。",
       "yes": "共享证书",
       "yesHint": "它会自行更新您设备上的 App",
       "no": "不共享",

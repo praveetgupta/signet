@@ -3,6 +3,11 @@
 
 /** Original bundle ID of SideStore; extensions and the LiveContainer framework start with it. */
 export const SIDESTORE_BUNDLE_ID = 'com.SideStore.SideStore'
+/** Original bundle IDs of AltStore Classic stable/beta, which use the same embedded-certificate convention. */
+export const ALTSTORE_BUNDLE_IDS: ReadonlySet<string> = new Set([
+  'com.rileytestut.AltStore',
+  'com.rileytestut.AltStore.Beta'
+])
 export const LIVECONTAINER_BUNDLE_ID = 'com.kdt.livecontainer'
 
 export const FRAMEWORKS_DIR = 'Frameworks'

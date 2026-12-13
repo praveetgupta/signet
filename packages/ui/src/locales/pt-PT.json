@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "O certificado não pode ser partilhado",
-        "body": "Este certificado não tem os dados de que o SideStore precisa para o abrir. Revoga-o para o Signet criar um novo e tenta novamente."
+        "body": "Este certificado não inclui a ID da máquina que a aplicação necessita como palavra-passe. Revogue-o para que o Signet possa criar um novo e tente novamente."
       },
       "team_required": {
         "title": "Escolhe uma equipa",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Partilhar o teu certificado de assinatura com “{app}”?",
-      "body": "Esta app parece ser o SideStore. Com o teu certificado, pode renovar apps no dispositivo por si só. Partilha-o apenas com uma app em que confies.",
+      "body": "Com o seu certificado, esta aplicação pode atualizar sozinha as suas aplicações no dispositivo. Partilhe-o apenas com uma aplicação em que confie.",
       "yes": "Partilhar o certificado",
       "yesHint": "Renova as tuas apps no dispositivo por si só",
       "no": "Não partilhar",

@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Sertifikat tidak bisa dibagikan",
-        "body": "Sertifikat ini tidak punya data yang dibutuhkan SideStore untuk membukanya. Cabut agar Signet bisa membuat yang baru, lalu coba lagi."
+        "body": "Sertifikat ini tidak menyertakan ID mesin yang dibutuhkan aplikasi sebagai kata sandinya. Cabut agar Signet dapat membuat yang baru, lalu coba lagi."
       },
       "team_required": {
         "title": "Pilih tim",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Bagikan sertifikat penandatanganmu ke “{app}”?",
-      "body": "Aplikasi ini tampaknya SideStore. Dengan sertifikatmu, aplikasi ini bisa memperbarui aplikasi di perangkat secara mandiri. Bagikan hanya ke aplikasi yang kamu percaya.",
+      "body": "Dengan sertifikat Anda, aplikasi ini dapat menyegarkan aplikasi Anda di perangkat dengan sendirinya. Bagikan hanya dengan aplikasi yang Anda percayai.",
       "yes": "Bagikan sertifikat",
       "yesHint": "Memperbarui aplikasimu di perangkat secara mandiri",
       "no": "Jangan bagikan",

@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "The certificate can't be shared",
-        "body": "This certificate lacks the data SideStore needs to open it. Revoke it so Signet can create a new one, then try again."
+        "body": "This certificate does not include the machine ID the app needs as its password. Revoke it so Signet can create a new one, then try again."
       },
       "team_required": {
         "title": "Choose a team",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Share your signing certificate with “{app}”?",
-      "body": "This app looks like SideStore. With your certificate it can refresh apps on the device by itself. Only share it with an app you trust.",
+      "body": "With your certificate, this app can refresh your apps on the device by itself. Only share it with an app you trust.",
       "yes": "Share the certificate",
       "yesHint": "It refreshes your apps on the device by itself",
       "no": "Don’t share",

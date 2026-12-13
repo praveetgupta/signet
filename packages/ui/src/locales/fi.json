@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Varmennetta ei voi jakaa",
-        "body": "Tästä varmenteesta puuttuu tieto, jota SideStore tarvitsee sen avaamiseen. Mitätöi se, jotta Signet voi luoda uuden, ja yritä uudelleen."
+        "body": "Tämä varmenne ei sisällä konetunnusta, jota sovellus tarvitsee salasanana. Peruuta se, jotta Signet voi luoda uuden, ja yritä sitten uudelleen."
       },
       "team_required": {
         "title": "Valitse tiimi",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Jaetaanko allekirjoitusvarmenteesi sovellukselle “{app}”?",
-      "body": "Tämä sovellus näyttää SideStorelta. Varmenteellasi se voi uudistaa sovelluksia laitteella itse. Jaa se vain sovellukselle, johon luotat.",
+      "body": "Varmenteesi avulla tämä sovellus voi päivittää sovelluksesi itse. Jaa se vain luotettavan sovelluksen kanssa.",
       "yes": "Jaa varmenne",
       "yesHint": "Se uudistaa sovelluksesi laitteella itse",
       "no": "Älä jaa",

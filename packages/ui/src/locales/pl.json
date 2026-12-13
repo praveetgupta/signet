@@ -780,7 +780,7 @@
       },
       "certificate_machine_id_missing": {
         "title": "Certyfikatu nie można udostępnić",
-        "body": "Ten certyfikat nie ma danych, których SideStore potrzebuje, by go otworzyć. Unieważnij go, aby Signet mógł utworzyć nowy, i spróbuj ponownie."
+        "body": "Ten certyfikat nie zawiera identyfikatora komputera, którego aplikacja potrzebuje jako hasła. Unieważnij je, aby Signet mógł utworzyć nowy, a następnie spróbuj ponownie."
       },
       "team_required": {
         "title": "Wybierz zespół",
@@ -1150,7 +1150,7 @@
     },
     "share": {
       "title": "Udostępnić certyfikat podpisu aplikacji „{app}”?",
-      "body": "Ta aplikacja wygląda jak SideStore. Z Twoim certyfikatem może sama odświeżać aplikacje na urządzeniu. Udostępniaj go tylko aplikacji, której ufasz.",
+      "body": "Dzięki Twojemu certyfikatowi ta aplikacja może samodzielnie odświeżyć Twoje aplikacje na urządzeniu. Udostępniaj go tylko zaufanej aplikacji.",
       "yes": "Udostępnij certyfikat",
       "yesHint": "Sama odświeża Twoje aplikacje na urządzeniu",
       "no": "Nie udostępniaj",
