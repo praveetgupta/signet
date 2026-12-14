@@ -51,7 +51,11 @@ const flow = (control: FakeControl) =>
           version: '1.2',
           extensions: 2
         })
-        context.detail({ kind: 'pairing', apps: ['SideStore', 'StikDebug'] })
+        context.detail({
+          kind: 'pairing',
+          apps: ['SideStore', 'StikDebug'],
+          remote: true
+        })
         return { prepared: true }
       }
     },

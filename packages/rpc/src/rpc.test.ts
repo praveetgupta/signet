@@ -629,7 +629,11 @@ describe('runs', () => {
       {
         type: 'step-detail',
         stepId: 'prepare',
-        detail: { kind: 'pairing', apps: ['SideStore', 'StikDebug'] }
+        detail: {
+          kind: 'pairing',
+          apps: ['SideStore', 'StikDebug'],
+          remote: true
+        }
       }
     ])
   })
