@@ -41,6 +41,43 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.10',
+    date: '2026-12-14',
+    lead: 'A bundled signing-capability, catalog, memory and trust-hardening alpha.',
+    items: [
+      {
+        kind: 'new',
+        title: 'AltStore Classic and Play!',
+        text: 'The reviewed open-app catalog reaches thirty-one entries, including the maintained AltStore Classic and the official Play! PS2 emulator.'
+      },
+      {
+        kind: 'new',
+        title: 'More faithful capability provisioning',
+        text: 'Signet asks Apple for declared capabilities, reconciles existing App ID state and keeps profile-granted values least-privilege instead of silently dropping supported features.'
+      },
+      {
+        kind: 'new',
+        title: 'Correct AltKit device identity',
+        text: 'Apps that use AltKit receive the target device UDID, and verified AltStore Classic installs can receive the encrypted signing certificate they need.'
+      },
+      {
+        kind: 'changed',
+        title: 'Large IPAs use less memory',
+        text: 'The real 1.08 GB emulator test now peaks around 1.15 GB, with less memory retained after signing.'
+      },
+      {
+        kind: 'changed',
+        title: 'Delta is current',
+        text: 'The catalog now uses the official Delta 2.0.1 IPA with a fuller privacy, legal, network and provisioning review.'
+      },
+      {
+        kind: 'fixed',
+        title: 'Stronger catalog and download trust',
+        text: 'Artwork is pinned immutably or release-reviewed, and website downloads work even without JavaScript or the GitHub API.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.9',
     date: '2026-12-13',
     lead: 'A bundled catalog, capability, pairing, memory and legal-hardening alpha.',
@@ -320,5 +357,8 @@ export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   }
 ]
 
-/** A sidebar link with less room between its parts, so the name and the whole version fit on one line. */
-export const WHATS_NEW_LINK_CLASSES = LINK_CLASSES.replace('gap-3', 'gap-2')
+/** A sidebar link with less room inside it, so the name and the whole version fit on one line. */
+export const WHATS_NEW_LINK_CLASSES = LINK_CLASSES.replace(
+  'gap-3',
+  'gap-2'
+).replace('px-3', 'px-2.5')
