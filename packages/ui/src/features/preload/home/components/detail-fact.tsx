@@ -14,7 +14,11 @@ export const DetailFact = ({
 }: DetailFactProps) => (
   <div className={`flex flex-col gap-1 ${className}`}>
     <dt className="text-muted text-xs">{label}</dt>
-    <dd className="m-0 break-words">{value}</dd>
-    {note ? <span className="text-muted text-xs">{note}</span> : null}
+    <dd className="m-0 break-words">
+      {value}
+      {note ? (
+        <span className="mt-1 block text-muted text-xs">{note}</span>
+      ) : null}
+    </dd>
   </div>
 )

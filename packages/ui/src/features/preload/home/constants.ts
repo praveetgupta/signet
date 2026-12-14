@@ -46,6 +46,7 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   play: 'preload.catalogDetails.play',
   tsumiru: 'preload.catalogDetails.tsumiru',
   itorrent: 'preload.catalogDetails.itorrent',
+  code: 'preload.catalogDetails.code',
   'bitwarden-authenticator': 'preload.catalogDetails.bitwardenAuthenticator',
   twindesk: 'preload.catalogDetails.twindesk',
   openscreensharing: 'preload.catalogDetails.openscreensharing',

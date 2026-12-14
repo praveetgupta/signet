@@ -10,6 +10,7 @@ import {
   logsShown,
   openAccess,
   openAddAllToSideStore,
+  openCodeDetails,
   openCustomize,
   openPairDialog,
   openPairingFiles,
@@ -63,6 +64,10 @@ export const screens = {
   preload: async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await fillPreload()
+  },
+  'preload-catalog-detail': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openCodeDetails()
   },
   'preload-customize': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

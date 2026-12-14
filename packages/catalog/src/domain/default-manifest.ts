@@ -233,7 +233,7 @@ export const DEFAULT_MANIFEST: Manifest = {
       name: 'Code',
       bundleId: 'thebaselab.VS-Code',
       kind: 'app',
-      license: 'MIT',
+      license: 'MIT / GPL components / runtime licenses',
       minimumIos: '16.0',
       channels: {
         stable: {

@@ -62,9 +62,13 @@ export const SourceAppDetails = ({
     <>
       <Modal.Body className="flex flex-col gap-4">
         {entry.sourceApp?.description ? (
-          <p className="whitespace-pre-line text-sm">
-            {entry.sourceApp.description}
-          </p>
+          <div className="flex flex-col gap-3">
+            {entry.sourceApp.description.split('\n\n').map((paragraph) => (
+              <p className="whitespace-pre-line text-sm" key={paragraph}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
         ) : null}
         <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1 sm:col-span-2">
@@ -102,10 +106,12 @@ export const SourceAppDetails = ({
                   </ListBox>
                 </Select.Popover>
               </Select>
+              {version?.date ? (
+                <span className="mt-1 block text-muted text-xs">
+                  {version.date}
+                </span>
+              ) : null}
             </dd>
-            {version?.date ? (
-              <span className="text-muted text-xs">{version.date}</span>
-            ) : null}
           </div>
           {version?.size ? (
             <DetailFact

@@ -226,6 +226,25 @@ export const tickSaveInstead = async () => {
   boxes[0]?.closest('ul')?.scrollIntoView({ block: 'start' })
 }
 
+/** Code's catalog details open in Preload, with its three review paragraphs and release facts loaded. */
+export const openCodeDetails = async () => {
+  const button = await waitFor(() => {
+    const found = [...all('main article button')].find(
+      (candidate) => candidate.textContent?.trim() === 'Code'
+    )
+
+    if (!(found instanceof HTMLElement)) throw new Error('no Code details yet')
+    return found
+  })
+  button.click()
+  await waitFor(() => {
+    expect(
+      all('[role="dialog"] [data-slot="modal-body"] > div > p')
+    ).toHaveLength(3)
+    expect(all('[role="dialog"] dt').length).toBeGreaterThanOrEqual(4)
+  })
+}
+
 /** The first app's advanced identity choices open in Preload. */
 export const openCustomize = async () => {
   const button = await waitFor(() => {
