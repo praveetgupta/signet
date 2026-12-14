@@ -114,6 +114,12 @@ const nestedTree = (): BundleTree => {
 describe('inspectIpa', () => {
   it('reports the app, every provisioned nested bundle and the declared groups', async () => {
     const tree = nestedTree()
+    setInfoKeyAt(
+      tree,
+      'Extensions/Kit.appex',
+      'NSExtension',
+      createDict([['NSExtensionPointIdentifier', 'com.apple.share-services']])
+    )
     const entitlements = createDict([
       [
         'com.apple.security.application-groups',
@@ -164,14 +170,16 @@ describe('inspectIpa', () => {
           kind: 'appex',
           identifier: `${MAIN}.kit`,
           name: 'Kit Display',
-          activeEntitlementKeys: []
+          activeEntitlementKeys: [],
+          extensionPoint: 'com.apple.share-services'
         },
         {
           path: 'PlugIns/Ext.appex',
           kind: 'appex',
           identifier: `${MAIN}.ext`,
           name: 'Ext',
-          activeEntitlementKeys: []
+          activeEntitlementKeys: [],
+          extensionPoint: 'com.apple.widgetkit-extension'
         },
         {
           path: 'Watch/W.app',

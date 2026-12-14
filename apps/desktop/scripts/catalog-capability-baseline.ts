@@ -104,6 +104,7 @@ const nestedBundleFacts = (bundle: InspectedBundle): JsonObject =>
     path: bundle.path,
     kind: bundle.kind,
     identifier: bundle.identifier,
+    extensionPoint: bundle.extensionPoint,
     entitlements: entitlementFacts(bundle.activeEntitlementKeys),
     entitlementValues: bundle.entitlementValues,
     capabilities: capabilityFacts(

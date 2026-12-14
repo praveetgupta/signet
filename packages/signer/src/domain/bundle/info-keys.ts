@@ -12,6 +12,7 @@ export const WK_COMPANION_APP_BUNDLE_IDENTIFIER =
   'WKCompanionAppBundleIdentifier'
 export const NS_EXTENSION = 'NSExtension'
 export const NS_EXTENSION_ATTRIBUTES = 'NSExtensionAttributes'
+export const NS_EXTENSION_POINT_IDENTIFIER = 'NSExtensionPointIdentifier'
 export const WK_APP_BUNDLE_IDENTIFIER = 'WKAppBundleIdentifier'
 export const NS_EXTENSION_FILE_PROVIDER_DOCUMENT_GROUP =
   'NSExtensionFileProviderDocumentGroup'

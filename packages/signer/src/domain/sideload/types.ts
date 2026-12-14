@@ -138,6 +138,8 @@ export type InspectedBundle = {
   readonly entitlementValues?: readonly IpaEntitlementValueFact[]
   /** Portal capabilities this executable validly declares. */
   readonly capabilities?: readonly ProvisioningCapability[]
+  /** The extension's `NSExtensionPointIdentifier`, when it is an app extension whose plist declares one. */
+  readonly extensionPoint?: string
 }
 
 /** One collected-data entry from Apple's privacy manifest, merged by type when a malformed manifest repeats one. */

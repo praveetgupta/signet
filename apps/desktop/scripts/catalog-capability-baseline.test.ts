@@ -38,7 +38,8 @@ const inspection = (): IpaInspection => ({
       identifier: 'com.example.app.widget',
       name: 'Widget',
       activeEntitlementKeys: [],
-      capabilities: []
+      capabilities: [],
+      extensionPoint: 'com.apple.share-services'
     }
   ],
   appGroups: ['group.com.example'],
@@ -162,6 +163,26 @@ describe('catalog capability baselines', () => {
       diffCapabilityFacts(before, capabilityBaselineFacts(domainChanged))
     ).toContain(
       '+ facts.main.entitlementValues["com.apple.developer.associated-domains"].values: "applinks:example.net"'
+    )
+
+    const widget = base.nested[0]
+    if (!widget) throw new Error('fixture nested bundle missing')
+    const extensionPointChanged: IpaInspection = {
+      ...base,
+      nested: [
+        {
+          ...widget,
+          extensionPoint: 'com.apple.ar.viewer'
+        }
+      ]
+    }
+    expect(
+      diffCapabilityFacts(
+        before,
+        capabilityBaselineFacts(extensionPointChanged)
+      )
+    ).toContain(
+      '~ facts.nested["PlugIns/Widget.appex"].extensionPoint: "com.apple.share-services" -> "com.apple.ar.viewer"'
     )
   })
 

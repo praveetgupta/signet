@@ -6,7 +6,9 @@ import {
   CF_BUNDLE_DISPLAY_NAME,
   CF_BUNDLE_NAME,
   CF_BUNDLE_SHORT_VERSION,
-  MINIMUM_OS_VERSION
+  MINIMUM_OS_VERSION,
+  NS_EXTENSION,
+  NS_EXTENSION_POINT_IDENTIFIER
 } from '@signer/domain/bundle/info-keys.ts'
 import { altAppGroupsOf } from '@signer/domain/bundle/info-plist.ts'
 import { baseName } from '@signer/domain/bundle/tree.ts'
@@ -40,6 +42,7 @@ import type {
 } from '@signer/domain/sideload/types.ts'
 import {
   compact,
+  isPlistDict,
   type PlistDict,
   stringAt,
   toHex,
@@ -236,6 +239,13 @@ export const inspectedApp = (
   })
 }
 
+const extensionPointOf = (bundle: CodeBundle): string | undefined => {
+  const extension = bundle.infoPlist[NS_EXTENSION]
+  if (!isPlistDict(extension)) return undefined
+
+  return stringAt(extension, NS_EXTENSION_POINT_IDENTIFIER)
+}
+
 export const inspectedBundle = (
   bundle: CodeBundle & { readonly kind: NestedBundleKind },
   entitlements?: PlistDict
@@ -247,7 +257,8 @@ export const inspectedBundle = (
     name: bundleName(bundle),
     activeEntitlementKeys: activeEntitlementKeys(entitlements),
     entitlementValues: entitlementValues(entitlements),
-    capabilities: provisioningCapabilities(entitlements)
+    capabilities: provisioningCapabilities(entitlements),
+    extensionPoint: extensionPointOf(bundle)
   })
 
 /** The groups the main app declares, in its entitlements and its Info.plist. */

@@ -770,6 +770,7 @@
                 "com.apple.developer.team-identifier",
                 "com.apple.security.application-groups"
               ],
+              "extensionPoint": "com.apple.ui-services",
               "identifier": "thebaselab.VS-Code.extension",
               "kind": "appex",
               "path": "PlugIns/extension.appex"
@@ -1476,6 +1477,7 @@
                 "com.apple.developer.team-identifier",
                 "com.apple.security.application-groups"
               ],
+              "extensionPoint": "com.apple.widgetkit-extension",
               "identifier": "com.xitrix.iTorrent2.ProgressWidget",
               "kind": "appex",
               "path": "PlugIns/ProgressWidgetExtension.appex"
@@ -1568,6 +1570,7 @@
               "entitlements": [
                 "com.apple.security.application-groups"
               ],
+              "extensionPoint": "com.apple.ar.viewer",
               "identifier": "dev.linuxrunner.app.JITHelper",
               "kind": "appex",
               "path": "PlugIns/LinuxRunnerJITHelper.appex"
@@ -2018,6 +2021,7 @@
                 "get-task-allow",
                 "keychain-access-groups"
               ],
+              "extensionPoint": "com.apple.ar.viewer",
               "identifier": "com.kdt.livecontainer.LiveProcess",
               "kind": "appex",
               "path": "PlugIns/LiveProcess.appex"
@@ -2035,6 +2039,7 @@
               "entitlements": [
                 "com.apple.security.application-groups"
               ],
+              "extensionPoint": "com.apple.share-services",
               "identifier": "com.kdt.livecontainer.LaunchAppExtension",
               "kind": "appex",
               "path": "PlugIns/LaunchAppExtension.appex"
@@ -2052,6 +2057,7 @@
               "entitlements": [
                 "com.apple.security.application-groups"
               ],
+              "extensionPoint": "com.apple.share-services",
               "identifier": "com.kdt.livecontainer.ShareExtension",
               "kind": "appex",
               "path": "PlugIns/ShareExtension.appex"
@@ -2071,6 +2077,7 @@
                 "com.apple.security.application-groups",
                 "get-task-allow"
               ],
+              "extensionPoint": "com.apple.widgetkit-extension",
               "identifier": "com.kdt.livecontainer.LiveWidget",
               "kind": "appex",
               "path": "PlugIns/LiveWidgetExtension.appex"
@@ -3143,6 +3150,7 @@
                 "com.apple.security.application-groups",
                 "get-task-allow"
               ],
+              "extensionPoint": "com.apple.spotlight.import",
               "identifier": "org.provenance-emu.provenance.SpotlightImportExtension",
               "kind": "appex",
               "path": "PlugIns/SpotlightImportExtension.appex"
@@ -3162,6 +3170,7 @@
                 "com.apple.security.application-groups",
                 "get-task-allow"
               ],
+              "extensionPoint": "com.apple.spotlight.index",
               "identifier": "org.provenance-emu.provenance.spotlight",
               "kind": "appex",
               "path": "PlugIns/Spotlight.appex"
@@ -3172,6 +3181,7 @@
                 "com.apple.developer.team-identifier",
                 "get-task-allow"
               ],
+              "extensionPoint": "com.apple.message-payload-provider",
               "identifier": "org.provenance-emu.provenance.stickers",
               "kind": "appex",
               "path": "PlugIns/Provenance Stickers.appex"
@@ -3229,11 +3239,13 @@
           "minimumIos": "13.0",
           "nested": [
             {
+              "extensionPoint": "com.apple.ar.viewer",
               "identifier": "com.minh-ton.Reynard.Helper",
               "kind": "appex",
               "path": "PlugIns/Reynard Helper.appex"
             },
             {
+              "extensionPoint": "com.apple.share-services",
               "identifier": "com.minh-ton.Reynard.OpenIn",
               "kind": "appex",
               "path": "PlugIns/OpenIn.appex"
@@ -3502,6 +3514,7 @@
                 "com.apple.security.application-groups",
                 "get-task-allow"
               ],
+              "extensionPoint": "com.apple.widgetkit-extension",
               "identifier": "com.SideStore.SideStore.AltWidget",
               "kind": "appex",
               "path": "PlugIns/AltWidgetExtension.appex"
@@ -3563,6 +3576,7 @@
           "minimumIos": "17.4",
           "nested": [
             {
+              "extensionPoint": "com.apple.widgetkit-extension",
               "identifier": "com.stik.stikdebug.KeepAliveWidget",
               "kind": "appex",
               "path": "PlugIns/KeepAliveWidget.appex"
@@ -3829,11 +3843,13 @@
           "minimumIos": "16.0",
           "nested": [
             {
+              "extensionPoint": "com.apple.broadcast-services-upload",
               "identifier": "com.twindesk.ios.broadcast",
               "kind": "appex",
               "path": "PlugIns/Broadcast.appex"
             },
             {
+              "extensionPoint": "com.apple.share-services",
               "identifier": "com.twindesk.ios.share",
               "kind": "appex",
               "path": "PlugIns/Share.appex"
