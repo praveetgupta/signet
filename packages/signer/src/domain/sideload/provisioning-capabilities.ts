@@ -28,7 +28,8 @@ const BOOLEAN_CAPABILITIES = new Map<
     'com.apple.developer.kernel.extended-virtual-addressing',
     'extended-virtual-addressing'
   ],
-  ['com.apple.developer.sustained-execution', 'sustained-execution']
+  ['com.apple.developer.sustained-execution', 'sustained-execution'],
+  ['com.apple.developer.group-session', 'group-activities']
 ])
 
 const ARRAY_CAPABILITIES = new Map<

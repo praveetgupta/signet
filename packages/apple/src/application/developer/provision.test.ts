@@ -892,6 +892,42 @@ describe('provisionApp increased memory capability', () => {
     ])
   })
 
+  it('requests Group Activities as an ordinary v1 capability for a paid team', async () => {
+    const h = fixture()
+    await provisionApp(h.ctx, {
+      team: { ...team, isFree: false, type: 'Individual' },
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          capabilities: [{ kind: 'group-activities' }]
+        }
+      ]
+    })
+
+    expect(h.capabilityCreates).toEqual([[mainIdentifier, 'GROUP_ACTIVITIES']])
+    expect(h.relationshipCapabilities).toEqual([])
+  })
+
+  it('skips Group Activities for a free team', async () => {
+    const h = fixture()
+    await provisionApp(h.ctx, {
+      team,
+      device,
+      bundles: [
+        {
+          identifier: mainIdentifier,
+          name: 'Example',
+          capabilities: [{ kind: 'group-activities' }]
+        }
+      ]
+    })
+
+    expect(h.capabilityCreates).toEqual([])
+    expect(h.relationshipCapabilities).toEqual([])
+  })
+
   it('falls back to a create when v1 capability state cannot be read', async () => {
     const h = fixture({
       existing: [

@@ -787,7 +787,7 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   profiles. These are the capabilities [Apple's supported-capabilities table](https://developer.apple.com/help/account/reference/supported-capabilities-ios/) marks available to free
   personal teams. For paid teams it also requests validly declared push notifications, associated
   domains, Siri, multipath networking, NFC tag reading, hotspot configuration, Access WiFi Information,
-  AutoFill Credential Provider, Game Center, Network Extensions, Personal VPN, ClassKit,
+  AutoFill Credential Provider, Game Center, Group Activities, Network Extensions, Personal VPN, ClassKit,
   Sign in with Apple, WiFi Aware, Low Latency HLS, Extended Virtual Addressing and user fonts.
   Those paid-team capabilities
   use individual developer-services v1 [`bundleIdCapabilities`](https://developer.apple.com/documentation/appstoreconnectapi/enable-a-capability)

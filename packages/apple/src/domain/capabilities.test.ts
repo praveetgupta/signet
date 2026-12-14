@@ -20,6 +20,7 @@ const declaredCapabilities = [
   { kind: 'access-wifi-information' },
   { kind: 'autofill-credential-provider' },
   { kind: 'game-center' },
+  { kind: 'group-activities' },
   { kind: 'network-extensions' },
   { kind: 'personal-vpn' },
   { kind: 'classkit' },
@@ -74,6 +75,7 @@ describe('v1CapabilityUpdates', () => {
         capabilityId: 'AUTOFILL_CREDENTIAL_PROVIDER'
       },
       { featureKey: 'gameCenter', capabilityId: 'GAME_CENTER' },
+      { featureKey: 'GROUP_ACTIVITIES', capabilityId: 'GROUP_ACTIVITIES' },
       { featureKey: 'NWEXT04537', capabilityId: 'NETWORK_EXTENSIONS' },
       { featureKey: 'V66P55NK2I', capabilityId: 'PERSONAL_VPN' },
       { featureKey: 'PKTJAN2017', capabilityId: 'CLASSKIT' },

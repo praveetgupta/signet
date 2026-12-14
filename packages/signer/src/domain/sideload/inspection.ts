@@ -12,6 +12,7 @@ import type { CodeBundle } from '@signer/domain/bundle/types.ts'
 import { stringsOf } from '@signer/domain/dict.ts'
 import {
   APPLICATION_GROUPS,
+  GROUP_ACTIVITIES,
   INCREASED_DEBUGGING_MEMORY_LIMIT,
   INCREASED_MEMORY_LIMIT,
   KEYCHAIN_ACCESS_GROUPS,
@@ -52,7 +53,8 @@ const higherVersion = (
 const STRICT_BOOLEAN_ENTITLEMENTS = new Set([
   INCREASED_MEMORY_LIMIT,
   INCREASED_DEBUGGING_MEMORY_LIMIT,
-  SUSTAINED_EXECUTION
+  SUSTAINED_EXECUTION,
+  GROUP_ACTIVITIES
 ])
 
 export const activeEntitlementKeys = (

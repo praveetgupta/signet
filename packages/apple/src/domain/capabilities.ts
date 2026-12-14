@@ -1,10 +1,9 @@
 // Legacy App ID feature keys for capabilities with evidence-backed Xcode/developer-services behavior. The opaque
 // keys are the same keys used by fastlane, Plume/OneDuo and AltSign; Apple's supported-capabilities table determines
-// free-team eligibility. Paid-team-only capabilities use developer-services v1 capability identifiers documented
-// by the App Store Connect API where Apple exposes them; Extended Virtual Addressing is corroborated by
-// fastlane/Expo, and WiFi Aware uses xtool's raw private `WIFI_AWARE` type. Sustained Execution is
-// corroborated by apple-utils/shipthis; because AirBuild classifies it as Developer-Portal-only, Signet uses
-// the fastlane-evidenced web-session relationship PATCH shape rather than an ordinary POST.
+// free-team eligibility. Paid-team-only capabilities use Apple's documented v1 identifiers where available.
+// fastlane/Expo/apple-utils corroborate Extended Virtual Addressing, user fonts and Group Activities; xtool
+// supplies WiFi Aware's raw private type. apple-utils/shipthis corroborate Sustained Execution, which Signet
+// sends with fastlane's web-session relationship PATCH shape because AirBuild classifies it as Developer-Portal-only.
 
 import type {
   CapabilityRequest,
@@ -34,6 +33,7 @@ const CAPABILITY_FEATURES: Record<
   'access-wifi-information': { key: 'AWEQ28MY3E', free: false },
   'autofill-credential-provider': { key: 'CPEQ28MX4E', free: false },
   'game-center': { key: 'gameCenter', free: false },
+  'group-activities': { key: 'GROUP_ACTIVITIES', free: false },
   'network-extensions': { key: 'NWEXT04537', free: false },
   'personal-vpn': { key: 'V66P55NK2I', free: false },
   classkit: { key: 'PKTJAN2017', free: false },
@@ -60,6 +60,7 @@ const V1_CAPABILITY_IDS: Partial<
   'access-wifi-information': 'ACCESS_WIFI_INFORMATION',
   'autofill-credential-provider': 'AUTOFILL_CREDENTIAL_PROVIDER',
   'game-center': 'GAME_CENTER',
+  'group-activities': 'GROUP_ACTIVITIES',
   'network-extensions': 'NETWORK_EXTENSIONS',
   'personal-vpn': 'PERSONAL_VPN',
   classkit: 'CLASSKIT',

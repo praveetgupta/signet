@@ -240,7 +240,8 @@ describe('inspectIpa', () => {
             'com.apple.developer.kernel.increased-debugging-memory-limit',
             'true'
           ],
-          ['com.apple.developer.sustained-execution', 'true']
+          ['com.apple.developer.sustained-execution', 'true'],
+          ['com.apple.developer.group-session', 'true']
         ])
       ),
       0o755
@@ -309,6 +310,7 @@ describe('inspectIpa', () => {
       ['com.apple.developer.coremedia.hls.low-latency', true],
       ['com.apple.developer.kernel.extended-virtual-addressing', true],
       ['com.apple.developer.sustained-execution', true],
+      ['com.apple.developer.group-session', true],
       ['com.apple.developer.user-fonts', ['app-usage', 'system-installation']],
       ['com.apple.developer.applesignin', ['Default']],
       ['aps-environment', 'development'],
@@ -331,6 +333,7 @@ describe('inspectIpa', () => {
       { kind: 'low-latency-hls' },
       { kind: 'extended-virtual-addressing' },
       { kind: 'sustained-execution' },
+      { kind: 'group-activities' },
       { kind: 'associated-domains' },
       { kind: 'nfc-tag-reading' },
       { kind: 'network-extensions' },
