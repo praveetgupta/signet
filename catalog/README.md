@@ -39,6 +39,9 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
   - `url` entries must always include `sha256` and `version`; fixed non-nightly GitHub tags also pin `sha256`, because the tag names one reviewed file even though GitHub release assets remain mutable.
   - A release without any known checksum is refused (`catalog.checksum_missing`), never installed unverified.
 - **`compatibility`** picks the recommended channel per iOS range (first match wins).
+- **Mutable-channel review:** a GitHub channel without a manifest `sha256` is allowed to roll forward so security updates are not blocked merely because the version changed. Its permission, network, privacy-manifest, entitlement, minimum-iOS, group and nested-bundle facts must nevertheless match `capability-baselines.json`; `catalog-audit` fails with a diff when upstream changes those declarations.
+  - Large entitlement value sets keep a bounded review sample plus a SHA-256 of the complete normalized set. Signing-team prefixes inside those values are normalized as `<team-id>` because Signet re-signs for the user's team. The baseline also records the exact reviewed artifact's SHA-256 for accountability without pinning future bytes.
+  - After personally reviewing the upstream release and updating any user-facing catalog copy, a maintainer intentionally accepts the new facts with `pnpm --filter @signet/desktop catalog-baseline -- <app-id> <channel>` and commits the resulting baseline. When a channel is pinned or removed, remove its stale baseline entry in the same commit.
 
 ## Inclusion policy
 
@@ -122,7 +125,9 @@ Open a pull request that edits **both** `sources.json` and the built-in copy. CI
 ```bash
 pnpm --filter @signet/desktop catalog-probe                      # resolve every app and channel in this checkout
 pnpm --filter @signet/desktop catalog-probe download sidestore stable
-pnpm --filter @signet/desktop catalog-audit                      # download and inspect every stable IPA, including privacy/capability declarations
+pnpm --filter @signet/desktop catalog-audit                      # download and inspect recommended plus mutable-channel IPAs
+pnpm --filter @signet/desktop catalog-baseline -- ppsspp stable  # accept reviewed mutable-channel facts after drift review
+pnpm --filter @signet/desktop catalog-baseline-check              # validate baseline shape, coverage and canonical form without downloading
 ```
 
-The probe uses the checkout's built-in manifest, not the older copy already published on `main`. It can use the public release-page fallback when the unauthenticated GitHub API rate limit is exhausted; `GITHUB_TOKEN` remains useful for repeated maintainer probes. The audit normally uses a fresh temporary cache; set `SIGNET_CATALOG_AUDIT_CACHE` to a local directory to reuse checksum-verified downloads instead of fetching multi-gigabyte releases again.
+The probe uses the checkout's built-in manifest, not the older copy already published on `main`. It can use the public release-page fallback when the unauthenticated GitHub API rate limit is exhausted; `GITHUB_TOKEN` remains useful for repeated maintainer probes. The audit and baseline writer normally use a fresh temporary cache; set `SIGNET_CATALOG_AUDIT_CACHE` to a local directory to reuse checksum-verified downloads instead of fetching multi-gigabyte releases again.

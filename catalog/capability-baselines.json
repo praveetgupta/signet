@@ -1,0 +1,3863 @@
+{
+  "version": 1,
+  "apps": {
+    "aidoku": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v0.9.1",
+        "reviewedSha256": "565497e095bbd7f37d437d3d78a9be2676cec9f9c9e9f6248b8a8d6f8868ff18",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "fetch",
+              "processing",
+              "remote-notification"
+            ],
+            "fileSharingEnabled": false,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "ZIPFoundation_ZIPFoundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSFaceIDUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSPhotoLibraryUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "aidoku"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "capabilities": [
+              {
+                "kind": "push-notifications"
+              },
+              {
+                "kind": "user-fonts"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "aps-environment",
+                "values": [
+                  "production"
+                ]
+              },
+              {
+                "key": "com.apple.developer.icloud-container-environment",
+                "values": [
+                  "Production"
+                ]
+              },
+              {
+                "key": "com.apple.developer.icloud-container-identifiers",
+                "values": [
+                  "iCloud.app.aidoku.Aidoku"
+                ]
+              },
+              {
+                "key": "com.apple.developer.icloud-services",
+                "values": [
+                  "CloudDocuments",
+                  "CloudKit"
+                ]
+              },
+              {
+                "key": "com.apple.developer.ubiquity-container-identifiers",
+                "values": [
+                  "iCloud.app.aidoku.Aidoku"
+                ]
+              },
+              {
+                "key": "com.apple.developer.ubiquity-kvstore-identifier",
+                "values": [
+                  "<team-id>.app.aidoku.Aidoku"
+                ]
+              },
+              {
+                "key": "com.apple.developer.user-fonts",
+                "values": [
+                  "app-usage"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "aps-environment",
+              "com.apple.developer.icloud-container-environment",
+              "com.apple.developer.icloud-container-identifiers",
+              "com.apple.developer.icloud-services",
+              "com.apple.developer.team-identifier",
+              "com.apple.developer.ubiquity-container-identifiers",
+              "com.apple.developer.ubiquity-kvstore-identifier",
+              "com.apple.developer.user-fonts"
+            ]
+          },
+          "minimumIos": "15.0"
+        }
+      }
+    },
+    "andarium": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "andarium-1.2",
+        "reviewedSha256": "c15d8135aad2e93c397937fca03adb19c67a17e72ffbc9d1d44f7c1d3a0a43d7",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio"
+            ],
+            "fileSharingEnabled": false,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryDiskSpace",
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  },
+                  {
+                    "reasons": [
+                      "E174.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryDiskSpace"
+                  }
+                ],
+                "path": "Frameworks/KosmicKrisp.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryDiskSpace",
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  },
+                  {
+                    "reasons": [
+                      "E174.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryDiskSpace"
+                  }
+                ],
+                "path": "Frameworks/MesaGallium.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp",
+                  "NSPrivacyAccessedAPICategorySystemBootTime"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "35F9.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategorySystemBootTime"
+                  },
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "Frameworks/KRuntime_Android_6_18_4K.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "Frameworks/MesaEGL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/UmlArm64Aot.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSBluetoothAlwaysUsageDescription",
+              "NSCameraUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription"
+            ],
+            "privacyManifest": {
+              "accessedApiTypes": [
+                "NSPrivacyAccessedAPICategoryDiskSpace",
+                "NSPrivacyAccessedAPICategoryFileTimestamp",
+                "NSPrivacyAccessedAPICategoryUserDefaults"
+              ],
+              "accessedApis": [
+                {
+                  "reasons": [
+                    "3B52.1",
+                    "C617.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                },
+                {
+                  "reasons": [
+                    "85F4.1",
+                    "E174.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryDiskSpace"
+                },
+                {
+                  "reasons": [
+                    "CA92.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                }
+              ],
+              "present": true,
+              "tracking": false,
+              "valid": true
+            },
+            "queries": [
+              "altstore",
+              "sidestore",
+              "stikdebug"
+            ],
+            "required": [
+              "arm64",
+              "metal"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            }
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "capabilities": [
+              {
+                "kind": "extended-virtual-addressing"
+              }
+            ],
+            "entitlements": [
+              "com.apple.developer.kernel.extended-virtual-addressing",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "get-task-allow"
+            ]
+          },
+          "minimumIos": "26.0"
+        }
+      }
+    },
+    "armsx2": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "iOSv2.6.1",
+        "reviewedSha256": "bc656ab8376e1b91fbf91b335c40942c3fba45a9643bb08277ef0b365a986823",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSMotionUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "stikdebug",
+              "stikjit"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "armsx2",
+              "armsx2-ios",
+              "armsx2ios"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "17.4"
+        }
+      }
+    },
+    "bitwarden-authenticator": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v2026.12.0-bwa",
+        "reviewedSha256": "137d700928652a40fab41f302cbc51ec5cf7466da7842cbf9ee8eccf3f0a305d",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "remote-notification"
+            ],
+            "fileSharingEnabled": false,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1",
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "GoogleUtilities_GoogleUtilities-UserDefaults.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "Firebase_FirebaseCoreInternal.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "GoogleUtilities_GoogleUtilities-Environment.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeCrashData"
+                  },
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeCrashData",
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "Firebase_FirebaseCrashlytics.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "Firebase_FirebaseCore.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "Firebase_FirebaseInstallations.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "GoogleDataTransport_GoogleDataTransport.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Firebase_FirebaseCoreExtension.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-Logger.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-NSData.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Promises_FBLPromises.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Promises_Promises.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "SwiftProtobuf_SwiftProtobuf.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "nanopb_nanopb.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSCameraUsageDescription",
+              "NSFaceIDUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "bitwarden"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            }
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "app": [
+              "group.com.bitwarden.authenticator",
+              "group.com.bitwarden.bitwarden-authenticator"
+            ]
+          },
+          "main": {
+            "entitlementValues": [
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.com.bitwarden.authenticator",
+                  "group.com.bitwarden.bitwarden-authenticator"
+                ]
+              },
+              {
+                "key": "keychain-access-groups",
+                "values": [
+                  "<team-id>.com.bitwarden.authenticator"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "beta-reports-active",
+              "com.apple.developer.team-identifier",
+              "com.apple.security.application-groups",
+              "keychain-access-groups"
+            ]
+          },
+          "minimumIos": "15.0"
+        }
+      }
+    },
+    "code": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "1.12.4",
+        "reviewedSha256": "142ab0666af1db91ffbc0ea90d72153f1033a2172c7ad35c5e46698dfc4083bd",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "fileSharingEnabled": false,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "PlugIns/extension.appex/swift-nio_NIOPosix.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Runestone_Runestone.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSFaceIDUsageDescription",
+              "NSPhotoLibraryAddUsageDescription"
+            ],
+            "privacyManifest": {
+              "accessedApiTypes": [
+                "NSPrivacyAccessedAPICategoryDiskSpace",
+                "NSPrivacyAccessedAPICategoryFileTimestamp",
+                "NSPrivacyAccessedAPICategorySystemBootTime",
+                "NSPrivacyAccessedAPICategoryUserDefaults"
+              ],
+              "accessedApis": [
+                {
+                  "reasons": [
+                    "1C8F.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                },
+                {
+                  "reasons": [
+                    "35F9.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategorySystemBootTime"
+                },
+                {
+                  "reasons": [
+                    "3B52.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                },
+                {
+                  "reasons": [
+                    "E174.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryDiskSpace"
+                }
+              ],
+              "present": true,
+              "tracking": false,
+              "valid": true
+            },
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            }
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "app": [
+              "group.com.thebaselab.code"
+            ]
+          },
+          "main": {
+            "capabilities": [
+              {
+                "kind": "user-fonts"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "com.apple.developer.user-fonts",
+                "values": [
+                  "app-usage"
+                ]
+              },
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.com.thebaselab.code"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "beta-reports-active",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.developer.team-identifier",
+              "com.apple.developer.user-fonts",
+              "com.apple.security.application-groups"
+            ]
+          },
+          "minimumIos": "16.0",
+          "nested": [
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.thebaselab.code"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "beta-reports-active",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups"
+              ],
+              "identifier": "thebaselab.VS-Code.extension",
+              "kind": "appex",
+              "path": "PlugIns/extension.appex"
+            }
+          ]
+        }
+      }
+    },
+    "feather": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v2.10.1",
+        "reviewedSha256": "5eae7eb0ed3050a3f0d2e212c324e6ac8b7fa3f21721414e10c6ff952222fb6d",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "swift-nio_NIOPosix.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "swift-nio__NIOFileSystem.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "BitByteData_BitByteData.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/OpenSSL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "SWCompression_SWCompression.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_Crypto.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-nio-ssl_NIOSSL.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "privacyManifest": "none",
+            "queries": [
+              "localdevvpn"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false,
+              "exceptionDomains": [
+                "claration.dev"
+              ]
+            },
+            "urlSchemes": [
+              "feather"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "16.0"
+        }
+      }
+    },
+    "fladder": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v0.12.1",
+        "reviewedSha256": "16b138f43fd0b690c58e5a855d3e07027975e9e8b8ba50f9632cced99faa8ffa",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio",
+              "fetch"
+            ],
+            "fileSharingEnabled": false,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp",
+                  "NSPrivacyAccessedAPICategorySystemBootTime"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1",
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  },
+                  {
+                    "reasons": [
+                      "35F9.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategorySystemBootTime"
+                  }
+                ],
+                "path": "Frameworks/Flutter.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategorySystemBootTime"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "35F9.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategorySystemBootTime"
+                  }
+                ],
+                "path": "Frameworks/mdk.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "permission_handler_apple_permission_handler_apple.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "shared_preferences_foundation_shared_preferences_foundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypePhotosorVideos"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypePhotosorVideos"
+                ],
+                "path": "background_downloader_background_downloader.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "flutter_local_notifications_flutter_local_notifications.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "workmanager_apple_workmanager_apple.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "app_links_app_links.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "connectivity_plus_connectivity_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "device_info_plus_device_info_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "file_picker_darwin_file_picker_darwin.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "flutter_custom_tabs_ios_flutter_custom_tabs_ios.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "fvp_fvp.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "local_auth_darwin_local_auth_darwin.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "media_kit_libs_ios_video_media_kit_libs_ios_video.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "media_kit_video_media_kit_video.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "package_info_plus_package_info_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "screen_brightness_ios_screen_brightness_ios.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "share_plus_share_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "sqflite_darwin_sqflite_darwin.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "url_launcher_ios_url_launcher_ios.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "video_player_avfoundation_video_player_avfoundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "wakelock_plus_wakelock_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "webview_flutter_wkwebview_webview_flutter_wkwebview.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "fladder"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "15.0"
+        }
+      }
+    },
+    "itorrent": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v2.3.0-1",
+        "reviewedSha256": "28bfb87d3b252623e0d3b933db583f851d0803824bbaf99940162c218e6dd721",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio",
+              "fetch",
+              "processing"
+            ],
+            "bonjour": [
+              "_airplay._tcp",
+              "_googlecast._tcp",
+              "_raop._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "GoogleUtilities_GoogleUtilities-Network.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1",
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "GoogleUtilities_GoogleUtilities-UserDefaults.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "Firebase_FirebaseCoreInternal.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "GoogleUtilities_GoogleUtilities-Environment.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeCrashData"
+                  },
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeCrashData",
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "Firebase_FirebaseCrashlytics.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "Firebase_FirebaseCore.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "Firebase_FirebaseInstallations.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "GoogleDataTransport_GoogleDataTransport.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Firebase_FirebaseCoreExtension.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/OpenSSL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-Logger.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-MethodSwizzler.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-NSData.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-Reachability.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Promises_FBLPromises.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Promises_Promises.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "nanopb_nanopb.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "magnet"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "app": [
+              "group.itorrent.life-activity"
+            ]
+          },
+          "main": {
+            "entitlementValues": [
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.itorrent.life-activity"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "com.apple.developer.team-identifier",
+              "com.apple.security.application-groups"
+            ]
+          },
+          "minimumIos": "16.0",
+          "nested": [
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.itorrent.life-activity"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups"
+              ],
+              "identifier": "com.xitrix.iTorrent2.ProgressWidget",
+              "kind": "appex",
+              "path": "PlugIns/ProgressWidgetExtension.appex"
+            }
+          ]
+        }
+      }
+    },
+    "linuxrunner": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v1.1.3",
+        "reviewedSha256": "905b5492001b3e7c1cf425a75d2cd3206e3c278612c2f6c02b1f3a9f69feffc0",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "location"
+            ],
+            "bonjour": [
+              "_remotepairing-pairable-host._tcp",
+              "_remotepairing._tcp",
+              "_smb._tcp",
+              "_webdav._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSBluetoothAlwaysUsageDescription",
+              "NSCameraUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSLocationAlwaysAndWhenInUseUsageDescription",
+              "NSLocationAlwaysUsageDescription",
+              "NSLocationWhenInUseUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "altstore",
+              "apple-magnifier",
+              "localdevvpn",
+              "sidestore",
+              "stikdebug"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            }
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "app": [
+              "group.dev.linuxrunner.app"
+            ]
+          },
+          "main": {
+            "entitlementValues": [
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.dev.linuxrunner.app"
+                ]
+              }
+            ],
+            "entitlements": [
+              "com.apple.security.application-groups"
+            ]
+          },
+          "minimumIos": "15.0",
+          "nested": [
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.dev.linuxrunner.app"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "com.apple.security.application-groups"
+              ],
+              "identifier": "dev.linuxrunner.app.JITHelper",
+              "kind": "appex",
+              "path": "PlugIns/LinuxRunnerJITHelper.appex"
+            }
+          ]
+        }
+      }
+    },
+    "livecontainer-sidestore": {
+      "nightly": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "nightly",
+        "reviewedSha256": "5bf7e4c13be58faca00706fc9d89e6d31e6e87613a9a9f4bfafbe2d5ee619eaa",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio",
+              "bluetooth-central",
+              "external-accessory",
+              "fetch",
+              "location",
+              "nearby-interaction",
+              "processing",
+              "remote-notification",
+              "voip"
+            ],
+            "bonjour": [
+              "_FC9F5ED42C8A._tcp",
+              "_afpovertcp._tcp",
+              "_airdrop._tcp",
+              "_airplay._tcp",
+              "_apple-mobdev2._tcp",
+              "_coap._udp",
+              "_companion-link._tcp",
+              "_daap._tcp",
+              "_device-info._tcp",
+              "_dicom._tcp",
+              "_dns-sd._udp",
+              "_dpap._tcp",
+              "_flux._udp",
+              "_ftp._tcp",
+              "_googlecast._tcp",
+              "_h323._tcp",
+              "_hap._tcp",
+              "_homekit._tcp",
+              "_http._tcp",
+              "_https._tcp",
+              "_hue._tcp",
+              "_ipp._tcp",
+              "_ipps._tcp",
+              "_matter._tcp",
+              "_mqtt._tcp",
+              "_net-assistant._udp",
+              "_nfs._tcp",
+              "_pdl-datastream._tcp",
+              "_presence._tcp",
+              "_printer._tcp",
+              "_raop._tcp",
+              "_rdp._tcp",
+              "_remotepairing-pairable-host._tcp",
+              "_remotepairing._tcp",
+              "_rfb._tcp",
+              "_roku-rcp._tcp",
+              "_scanner._tcp",
+              "_sftp-ssh._tcp",
+              "_sip._tcp",
+              "_sleep-proxy._udp",
+              "_smb._tcp",
+              "_sonos._tcp",
+              "_spotify-connect._tcp",
+              "_ssh._tcp",
+              "_stikpairprobe._tcp",
+              "_uscan._tcp",
+              "_webdav._tcp",
+              "_webdavs._tcp",
+              "_wemo._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "Frameworks/SideStoreApp.framework/ZIPFoundation_ZIPFoundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/SideStoreApp.framework/Frameworks/OpenSSL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/SideStoreApp.framework/Starscream_Starscream.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/SideStoreApp.framework/swift-crypto_CCryptoBoringSSL.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/SideStoreApp.framework/swift-crypto_CCryptoBoringSSLShims.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/SideStoreApp.framework/swift-crypto_Crypto.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/SideStoreApp.framework/swift-crypto_CryptoBoringWrapper.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/SideStoreApp.framework/swift-crypto_CryptoExtras.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/LiveWidgetExtension.appex/swift-crypto_CCryptoBoringSSL.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/LiveWidgetExtension.appex/swift-crypto_CCryptoBoringSSLShims.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/LiveWidgetExtension.appex/swift-crypto_Crypto.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/LiveWidgetExtension.appex/swift-crypto_CryptoBoringWrapper.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/LiveWidgetExtension.appex/swift-crypto_CryptoExtras.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSAlarmKitUsageDescription",
+              "NSAppleMusicUsageDescription",
+              "NSBluetoothAlwaysUsageDescription",
+              "NSBluetoothPeripheralUsageDescription",
+              "NSCalendarsFullAccessUsageDescription",
+              "NSCalendarsWriteOnlyAccessUsageDescription",
+              "NSCameraUsageDescription",
+              "NSContactsUsageDescription",
+              "NSFaceIDUsageDescription",
+              "NSFallDetectionUsageDescription",
+              "NSGKFriendListUsageDescription",
+              "NSHealthClinicalHealthRecordsShareUsageDescription",
+              "NSHealthShareUsageDescription",
+              "NSHealthUpdateUsageDescription",
+              "NSHomeKitUsageDescription",
+              "NSIdentityUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSLocationAlwaysAndWhenInUseUsageDescription",
+              "NSLocationTemporaryUsageDescriptionDictionary",
+              "NSLocationUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription",
+              "NSMotionUsageDescription",
+              "NSNearbyInteractionAllowOnceUsageDescription",
+              "NSNearbyInteractionUsageDescription",
+              "NSPhotoLibraryAddUsageDescription",
+              "NSPhotoLibraryUsageDescription",
+              "NSRemindersFullAccessUsageDescription",
+              "NSSensorKitUsageDescription",
+              "NSSiriUsageDescription",
+              "NSSpeechRecognitionUsageDescription",
+              "NSUserTrackingUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "livecontainer",
+              "livecontainer2",
+              "livecontainer3",
+              "sidestore"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": true
+            },
+            "urlSchemes": [
+              "livecontainer",
+              "sidestore",
+              "sidestore-com.kdt.livecontainer"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "alt": [
+              "group.com.SideStore.SideStore"
+            ],
+            "app": [
+              "group.com.SideStore.SideStore",
+              "group.com.rileytestut.AltStore"
+            ]
+          },
+          "main": {
+            "capabilities": [
+              {
+                "kind": "healthkit"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "com.apple.developer.healthkit.access",
+                "values": [
+                  "health-records"
+                ]
+              },
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.com.SideStore.SideStore",
+                  "group.com.rileytestut.AltStore"
+                ]
+              },
+              {
+                "key": "keychain-access-groups",
+                "valueCount": 128,
+                "values": [
+                  "<team-id>.com.kdt.livecontainer.shared",
+                  "<team-id>.com.kdt.livecontainer.shared.1",
+                  "<team-id>.com.kdt.livecontainer.shared.10",
+                  "<team-id>.com.kdt.livecontainer.shared.100",
+                  "<team-id>.com.kdt.livecontainer.shared.101",
+                  "<team-id>.com.kdt.livecontainer.shared.102",
+                  "<team-id>.com.kdt.livecontainer.shared.103",
+                  "<team-id>.com.kdt.livecontainer.shared.104",
+                  "<team-id>.com.kdt.livecontainer.shared.105",
+                  "<team-id>.com.kdt.livecontainer.shared.106",
+                  "<team-id>.com.kdt.livecontainer.shared.107",
+                  "<team-id>.com.kdt.livecontainer.shared.108",
+                  "<team-id>.com.kdt.livecontainer.shared.109",
+                  "<team-id>.com.kdt.livecontainer.shared.11",
+                  "<team-id>.com.kdt.livecontainer.shared.110",
+                  "<team-id>.com.kdt.livecontainer.shared.111",
+                  "<team-id>.com.kdt.livecontainer.shared.112",
+                  "<team-id>.com.kdt.livecontainer.shared.113",
+                  "<team-id>.com.kdt.livecontainer.shared.114",
+                  "<team-id>.com.kdt.livecontainer.shared.115",
+                  "<team-id>.com.kdt.livecontainer.shared.116",
+                  "<team-id>.com.kdt.livecontainer.shared.117",
+                  "<team-id>.com.kdt.livecontainer.shared.118",
+                  "<team-id>.com.kdt.livecontainer.shared.119",
+                  "<team-id>.com.kdt.livecontainer.shared.12",
+                  "<team-id>.com.kdt.livecontainer.shared.120",
+                  "<team-id>.com.kdt.livecontainer.shared.121",
+                  "<team-id>.com.kdt.livecontainer.shared.122",
+                  "<team-id>.com.kdt.livecontainer.shared.123",
+                  "<team-id>.com.kdt.livecontainer.shared.124",
+                  "<team-id>.com.kdt.livecontainer.shared.125",
+                  "<team-id>.com.kdt.livecontainer.shared.126",
+                  "<team-id>.com.kdt.livecontainer.shared.127",
+                  "<team-id>.com.kdt.livecontainer.shared.13",
+                  "<team-id>.com.kdt.livecontainer.shared.14",
+                  "<team-id>.com.kdt.livecontainer.shared.15",
+                  "<team-id>.com.kdt.livecontainer.shared.16",
+                  "<team-id>.com.kdt.livecontainer.shared.17",
+                  "<team-id>.com.kdt.livecontainer.shared.18",
+                  "<team-id>.com.kdt.livecontainer.shared.19",
+                  "<team-id>.com.kdt.livecontainer.shared.2",
+                  "<team-id>.com.kdt.livecontainer.shared.20",
+                  "<team-id>.com.kdt.livecontainer.shared.21",
+                  "<team-id>.com.kdt.livecontainer.shared.22",
+                  "<team-id>.com.kdt.livecontainer.shared.23",
+                  "<team-id>.com.kdt.livecontainer.shared.24",
+                  "<team-id>.com.kdt.livecontainer.shared.25",
+                  "<team-id>.com.kdt.livecontainer.shared.26",
+                  "<team-id>.com.kdt.livecontainer.shared.27",
+                  "<team-id>.com.kdt.livecontainer.shared.28",
+                  "<team-id>.com.kdt.livecontainer.shared.29",
+                  "<team-id>.com.kdt.livecontainer.shared.3",
+                  "<team-id>.com.kdt.livecontainer.shared.30",
+                  "<team-id>.com.kdt.livecontainer.shared.31",
+                  "<team-id>.com.kdt.livecontainer.shared.32",
+                  "<team-id>.com.kdt.livecontainer.shared.33",
+                  "<team-id>.com.kdt.livecontainer.shared.34",
+                  "<team-id>.com.kdt.livecontainer.shared.35",
+                  "<team-id>.com.kdt.livecontainer.shared.36",
+                  "<team-id>.com.kdt.livecontainer.shared.37",
+                  "<team-id>.com.kdt.livecontainer.shared.38",
+                  "<team-id>.com.kdt.livecontainer.shared.39",
+                  "<team-id>.com.kdt.livecontainer.shared.4",
+                  "<team-id>.com.kdt.livecontainer.shared.40"
+                ],
+                "valuesSha256": "8deda33f697601bf2bd69fd84dc834cfcfbec7e229abbf7e2d387571f3152dea"
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "com.apple.developer.healthkit",
+              "com.apple.developer.healthkit.access",
+              "com.apple.developer.healthkit.background-delivery",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.developer.team-identifier",
+              "com.apple.security.application-groups",
+              "get-task-allow",
+              "keychain-access-groups"
+            ]
+          },
+          "minimumIos": "15.0",
+          "nested": [
+            {
+              "capabilities": [
+                {
+                  "kind": "healthkit"
+                }
+              ],
+              "entitlementValues": [
+                {
+                  "key": "com.apple.developer.healthkit.access",
+                  "values": [
+                    "health-records"
+                  ]
+                },
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore",
+                    "group.com.rileytestut.AltStore"
+                  ]
+                },
+                {
+                  "key": "keychain-access-groups",
+                  "valueCount": 128,
+                  "values": [
+                    "<team-id>.com.kdt.livecontainer.shared",
+                    "<team-id>.com.kdt.livecontainer.shared.1",
+                    "<team-id>.com.kdt.livecontainer.shared.10",
+                    "<team-id>.com.kdt.livecontainer.shared.100",
+                    "<team-id>.com.kdt.livecontainer.shared.101",
+                    "<team-id>.com.kdt.livecontainer.shared.102",
+                    "<team-id>.com.kdt.livecontainer.shared.103",
+                    "<team-id>.com.kdt.livecontainer.shared.104",
+                    "<team-id>.com.kdt.livecontainer.shared.105",
+                    "<team-id>.com.kdt.livecontainer.shared.106",
+                    "<team-id>.com.kdt.livecontainer.shared.107",
+                    "<team-id>.com.kdt.livecontainer.shared.108",
+                    "<team-id>.com.kdt.livecontainer.shared.109",
+                    "<team-id>.com.kdt.livecontainer.shared.11",
+                    "<team-id>.com.kdt.livecontainer.shared.110",
+                    "<team-id>.com.kdt.livecontainer.shared.111",
+                    "<team-id>.com.kdt.livecontainer.shared.112",
+                    "<team-id>.com.kdt.livecontainer.shared.113",
+                    "<team-id>.com.kdt.livecontainer.shared.114",
+                    "<team-id>.com.kdt.livecontainer.shared.115",
+                    "<team-id>.com.kdt.livecontainer.shared.116",
+                    "<team-id>.com.kdt.livecontainer.shared.117",
+                    "<team-id>.com.kdt.livecontainer.shared.118",
+                    "<team-id>.com.kdt.livecontainer.shared.119",
+                    "<team-id>.com.kdt.livecontainer.shared.12",
+                    "<team-id>.com.kdt.livecontainer.shared.120",
+                    "<team-id>.com.kdt.livecontainer.shared.121",
+                    "<team-id>.com.kdt.livecontainer.shared.122",
+                    "<team-id>.com.kdt.livecontainer.shared.123",
+                    "<team-id>.com.kdt.livecontainer.shared.124",
+                    "<team-id>.com.kdt.livecontainer.shared.125",
+                    "<team-id>.com.kdt.livecontainer.shared.126",
+                    "<team-id>.com.kdt.livecontainer.shared.127",
+                    "<team-id>.com.kdt.livecontainer.shared.13",
+                    "<team-id>.com.kdt.livecontainer.shared.14",
+                    "<team-id>.com.kdt.livecontainer.shared.15",
+                    "<team-id>.com.kdt.livecontainer.shared.16",
+                    "<team-id>.com.kdt.livecontainer.shared.17",
+                    "<team-id>.com.kdt.livecontainer.shared.18",
+                    "<team-id>.com.kdt.livecontainer.shared.19",
+                    "<team-id>.com.kdt.livecontainer.shared.2",
+                    "<team-id>.com.kdt.livecontainer.shared.20",
+                    "<team-id>.com.kdt.livecontainer.shared.21",
+                    "<team-id>.com.kdt.livecontainer.shared.22",
+                    "<team-id>.com.kdt.livecontainer.shared.23",
+                    "<team-id>.com.kdt.livecontainer.shared.24",
+                    "<team-id>.com.kdt.livecontainer.shared.25",
+                    "<team-id>.com.kdt.livecontainer.shared.26",
+                    "<team-id>.com.kdt.livecontainer.shared.27",
+                    "<team-id>.com.kdt.livecontainer.shared.28",
+                    "<team-id>.com.kdt.livecontainer.shared.29",
+                    "<team-id>.com.kdt.livecontainer.shared.3",
+                    "<team-id>.com.kdt.livecontainer.shared.30",
+                    "<team-id>.com.kdt.livecontainer.shared.31",
+                    "<team-id>.com.kdt.livecontainer.shared.32",
+                    "<team-id>.com.kdt.livecontainer.shared.33",
+                    "<team-id>.com.kdt.livecontainer.shared.34",
+                    "<team-id>.com.kdt.livecontainer.shared.35",
+                    "<team-id>.com.kdt.livecontainer.shared.36",
+                    "<team-id>.com.kdt.livecontainer.shared.37",
+                    "<team-id>.com.kdt.livecontainer.shared.38",
+                    "<team-id>.com.kdt.livecontainer.shared.39",
+                    "<team-id>.com.kdt.livecontainer.shared.4",
+                    "<team-id>.com.kdt.livecontainer.shared.40"
+                  ],
+                  "valuesSha256": "8deda33f697601bf2bd69fd84dc834cfcfbec7e229abbf7e2d387571f3152dea"
+                }
+              ],
+              "entitlements": [
+                "com.apple.developer.healthkit",
+                "com.apple.developer.healthkit.access",
+                "com.apple.developer.healthkit.background-delivery",
+                "com.apple.developer.kernel.increased-memory-limit",
+                "com.apple.security.application-groups",
+                "get-task-allow",
+                "keychain-access-groups"
+              ],
+              "identifier": "com.kdt.livecontainer.LiveProcess",
+              "kind": "appex",
+              "path": "PlugIns/LiveProcess.appex"
+            },
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore",
+                    "group.com.rileytestut.AltStore"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "com.apple.security.application-groups"
+              ],
+              "identifier": "com.kdt.livecontainer.LaunchAppExtension",
+              "kind": "appex",
+              "path": "PlugIns/LaunchAppExtension.appex"
+            },
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore",
+                    "group.com.rileytestut.AltStore"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "com.apple.security.application-groups"
+              ],
+              "identifier": "com.kdt.livecontainer.ShareExtension",
+              "kind": "appex",
+              "path": "PlugIns/ShareExtension.appex"
+            },
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups",
+                "get-task-allow"
+              ],
+              "identifier": "com.kdt.livecontainer.LiveWidget",
+              "kind": "appex",
+              "path": "PlugIns/LiveWidgetExtension.appex"
+            }
+          ]
+        }
+      }
+    },
+    "openscreensharing": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v1.1.0",
+        "reviewedSha256": "fd3560f04380727fb50d64e0e0c2e68779b978cc73345aecbd3f951f1e4c53a6",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio"
+            ],
+            "bonjour": [
+              "_device-info._tcp",
+              "_dosvc._tcp",
+              "_rfb._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeCrashData"
+                  },
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeCrashData",
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "PLCrashReporter_CrashReporter.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GRDB_GRDB.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSMicrophoneUsageDescription"
+            ],
+            "privacyManifest": {
+              "accessedApiTypes": [
+                "NSPrivacyAccessedAPICategoryFileTimestamp",
+                "NSPrivacyAccessedAPICategorySystemBootTime"
+              ],
+              "accessedApis": [
+                {
+                  "reasons": [
+                    "35F9.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategorySystemBootTime"
+                },
+                {
+                  "reasons": [
+                    "3B52.1",
+                    "C617.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                }
+              ],
+              "present": true,
+              "tracking": false,
+              "valid": true
+            },
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "rdp",
+              "vnc"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "15.0"
+        }
+      }
+    },
+    "ppsspp": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v2.0",
+        "reviewedSha256": "0fe8c024709b0db75f3f0947467abd884a2552a8a4d1f522ed021a0f6c41a29f",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSCameraUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription",
+              "NSPhotoLibraryUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "ppsspp"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "capabilities": [
+              {
+                "kind": "extended-virtual-addressing"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "com.apple.security.iokit-user-client-class",
+                "values": [
+                  "AGXDeviceUserClient",
+                  "IOMobileFramebufferUserClient",
+                  "IOSurfaceRootUserClient"
+                ]
+              }
+            ],
+            "entitlements": [
+              "com.apple.developer.kernel.extended-virtual-addressing",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.private.security.no-container",
+              "com.apple.private.security.no-sandbox",
+              "com.apple.private.security.storage.AppDataContainers",
+              "com.apple.private.security.storage.MobileDocuments",
+              "com.apple.security.iokit-user-client-class",
+              "get-task-allow",
+              "platform-application"
+            ]
+          },
+          "minimumIos": "15.0"
+        }
+      }
+    },
+    "provenance": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "3.3.0",
+        "reviewedSha256": "2aaf7fe05cbe86a5d8c5c012c4b87a688d68fd160f53cca1f486d2e7d0f70f8c",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "fetch",
+              "remote-notification"
+            ],
+            "bonjour": [
+              "_altserver._tcp",
+              "_http._tcp",
+              "_webdav._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryDiskSpace",
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  },
+                  {
+                    "reasons": [
+                      "E174.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryDiskSpace"
+                  }
+                ],
+                "path": "PlugIns/Spotlight.appex/RealmDatabase_RealmCoreResources.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryDiskSpace",
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  },
+                  {
+                    "reasons": [
+                      "E174.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryDiskSpace"
+                  }
+                ],
+                "path": "PlugIns/Spotlight.appex/Realm_Realm.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryDiskSpace",
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  },
+                  {
+                    "reasons": [
+                      "E174.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryDiskSpace"
+                  }
+                ],
+                "path": "PlugIns/Spotlight.appex/Realm_RealmSwift.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp",
+                  "NSPrivacyAccessedAPICategorySystemBootTime",
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "35F9.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategorySystemBootTime"
+                  },
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  },
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeCrashData"
+                  },
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  },
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypePerformanceData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeCrashData",
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData",
+                  "NSPrivacyCollectedDataTypePerformanceData"
+                ],
+                "path": "Frameworks/Sentry.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "Frameworks/ZipArchive_-57F40D945DCA4E01_PackageProduct.framework/ZipArchive_ZipArchive.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "PlugIns/Spotlight.appex/ZipArchive_ZipArchive.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "3B52.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "PlugIns/Spotlight.appex/ZIPFoundation_ZIPFoundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "GoogleUtilities_GoogleUtilities-Network.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1",
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "GoogleUtilities_GoogleUtilities-UserDefaults.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "Firebase_FirebaseCoreInternal.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "Defaults_Defaults.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "Frameworks/Defaults_-6679B2A78FDF15C0_PackageProduct.framework/Defaults_Defaults.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "GoogleUtilities_GoogleUtilities-Environment.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "PlugIns/Spotlight.appex/Defaults_Defaults.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "C56D.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "PlugIns/SpotlightImportExtension.appex/Defaults_Defaults.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeCrashData"
+                  },
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeCrashData",
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "Firebase_FirebaseCrashlytics.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "Firebase_FirebaseCore.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics",
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypePurchaseHistory"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypePurchaseHistory"
+                ],
+                "path": "FreemiumKit_FreemiumKit.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "Firebase_FirebaseInstallations.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeOtherDiagnosticData"
+                ],
+                "path": "GoogleDataTransport_GoogleDataTransport.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "BitByteData_BitByteData.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Firebase_FirebaseABTesting.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Firebase_FirebaseCoreExtension.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/OpenSSL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/PVAudio_37CC88240D9A251F_PackageProduct.framework/PVAudio_PVAudio.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/PVCoreAudio_-C7199E04625A2D4_PackageProduct.framework/PVCoreAudio_PVCoreAudio.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/PVCoreBridge_798AABE624EAAB88_PackageProduct.framework/PVCoreBridge_PVCoreBridge.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/PVEmulatorCore_62BB2FF902858286_PackageProduct.framework/PVEmulatorCore_PVEmulatorCore.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/PVHashing_1EA814DD982E971_PackageProduct.framework/PVHashing_PVHashing.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/PVLogging_20B5B097F561E76_PackageProduct.framework/PVLogging_PVLogging.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/PVSettings_42A0979662922101_PackageProduct.framework/PVSettings_PVSettings.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/PVSupport_2447F796E8121AC_PackageProduct.framework/PVSupport_PVSupport.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-Logger.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-MethodSwizzler.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-NSData.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "GoogleUtilities_GoogleUtilities-Reachability.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/BitByteData_BitByteData.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVAudio_AppleRingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVAudio_CARingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVAudio_OERingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVAudio_PVAudio.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVAudio_PVRingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVAudio_RingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVCoreBridge_PVCoreBridge.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVEmulatorCore_PVEmulatorCore.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVHashing_PVHashing.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVLibrary_PVLibrary.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVLibrary_SwiftCloudDrive.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVLogging_PVLogging.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVSettings_PVSettings.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/PVSupport_PVSupport.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/RxSwift_RxCocoa.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/RxSwift_RxCocoaRuntime.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/RxSwift_RxRelay.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/RxSwift_RxSwift.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/Spotlight.appex/SWCompression_SWCompression.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/SpotlightImportExtension.appex/BitByteData_BitByteData.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/SpotlightImportExtension.appex/PVAudio_AppleRingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/SpotlightImportExtension.appex/PVAudio_CARingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/SpotlightImportExtension.appex/PVAudio_OERingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/SpotlightImportExtension.appex/PVAudio_PVAudio.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/SpotlightImportExtension.appex/PVAudio_PVRingBuffer.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "nanopb_nanopb.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSBluetoothAlwaysUsageDescription",
+              "NSCameraUsageDescription",
+              "NSFileProviderDomainUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSLocationUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription",
+              "NSMotionUsageDescription",
+              "NSPhotoLibraryAddUsageDescription",
+              "NSPhotoLibraryUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "provenance"
+            ],
+            "required": [
+              "arm64",
+              "metal"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false,
+              "exceptionDomains": [
+                "127.0.0.1",
+                "69.69.0.1",
+                "gamefaqs.gamespot.com",
+                "gamespot.com",
+                "github.com",
+                "localhost",
+                "provenance-emu.com",
+                "wiki.provenance-emu.com"
+              ],
+              "insecureExceptionDomains": [
+                "127.0.0.1",
+                "69.69.0.1",
+                "gamefaqs.gamespot.com",
+                "gamespot.com",
+                "github.com",
+                "localhost",
+                "provenance-emu.com",
+                "wiki.provenance-emu.com"
+              ]
+            },
+            "urlSchemes": [
+              "provenance"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "app": [
+              "group.org.provenance-emu.provenance"
+            ]
+          },
+          "main": {
+            "capabilities": [
+              {
+                "kind": "associated-domains"
+              },
+              {
+                "kind": "push-notifications"
+              },
+              {
+                "kind": "sustained-execution"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "aps-environment",
+                "values": [
+                  "development"
+                ]
+              },
+              {
+                "key": "com.apple.developer.associated-domains",
+                "values": [
+                  "applinks:provenance-emu.com",
+                  "applinks:provenance.app"
+                ]
+              },
+              {
+                "key": "com.apple.developer.icloud-container-environment",
+                "values": [
+                  "Development"
+                ]
+              },
+              {
+                "key": "com.apple.developer.icloud-container-identifiers",
+                "values": [
+                  "iCloud.org.provenance-emu.provenance"
+                ]
+              },
+              {
+                "key": "com.apple.developer.icloud-services",
+                "values": [
+                  "CloudDocuments",
+                  "CloudKit"
+                ]
+              },
+              {
+                "key": "com.apple.developer.ubiquity-container-identifiers",
+                "values": [
+                  "iCloud.org.provenance-emu.provenance"
+                ]
+              },
+              {
+                "key": "com.apple.developer.ubiquity-kvstore-identifier",
+                "values": [
+                  "<team-id>.org.provenance-emu.provenance"
+                ]
+              },
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.org.provenance-emu.provenance"
+                ]
+              },
+              {
+                "key": "keychain-access-groups",
+                "values": [
+                  "<team-id>.org.provenance-emu",
+                  "<team-id>.org.provenance-emu.provenance"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "aps-environment",
+              "com.apple.developer.associated-domains",
+              "com.apple.developer.icloud-container-environment",
+              "com.apple.developer.icloud-container-identifiers",
+              "com.apple.developer.icloud-services",
+              "com.apple.developer.sustained-execution",
+              "com.apple.developer.team-identifier",
+              "com.apple.developer.ubiquity-container-identifiers",
+              "com.apple.developer.ubiquity-kvstore-identifier",
+              "com.apple.security.application-groups",
+              "get-task-allow",
+              "keychain-access-groups"
+            ]
+          },
+          "minimumIos": "16.0",
+          "nested": [
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.org.provenance-emu.provenance"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups",
+                "get-task-allow"
+              ],
+              "identifier": "org.provenance-emu.provenance.SpotlightImportExtension",
+              "kind": "appex",
+              "path": "PlugIns/SpotlightImportExtension.appex"
+            },
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.org.provenance-emu.provenance"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups",
+                "get-task-allow"
+              ],
+              "identifier": "org.provenance-emu.provenance.spotlight",
+              "kind": "appex",
+              "path": "PlugIns/Spotlight.appex"
+            },
+            {
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "get-task-allow"
+              ],
+              "identifier": "org.provenance-emu.provenance.stickers",
+              "kind": "appex",
+              "path": "PlugIns/Provenance Stickers.appex"
+            }
+          ]
+        }
+      }
+    },
+    "reynard": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "0.25.0",
+        "reviewedSha256": "a8687adbaa05936d5f252b52f900ed42848c3c4811f4b04e95b8018fc03a831c",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio",
+              "fetch",
+              "processing"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSBluetoothAlwaysUsageDescription",
+              "NSCameraUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription",
+              "NSPhotoLibraryAddUsageDescription",
+              "NSPhotoLibraryUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "http",
+              "https",
+              "reynard"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "13.0",
+          "nested": [
+            {
+              "identifier": "com.minh-ton.Reynard.Helper",
+              "kind": "appex",
+              "path": "PlugIns/Reynard Helper.appex"
+            },
+            {
+              "identifier": "com.minh-ton.Reynard.OpenIn",
+              "kind": "appex",
+              "path": "PlugIns/OpenIn.appex"
+            }
+          ]
+        }
+      }
+    },
+    "sidestore": {
+      "nightly": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "nightly",
+        "reviewedSha256": "3423b6296158713d9497cd6c0816c3214e2369abf40d772e1249d7c2096316fc",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio",
+              "fetch",
+              "location",
+              "processing",
+              "remote-notification"
+            ],
+            "bonjour": [
+              "_adb._tcp",
+              "_afpovertcp._tcp",
+              "_airdrop._tcp",
+              "_airplay._tcp",
+              "_airport._tcp",
+              "_airprint._tcp",
+              "_altserver._tcp",
+              "_amzn-alexa._tcp",
+              "_apple-mobdev._tcp",
+              "_apple-mobdev2._tcp",
+              "_appletv-v2._tcp",
+              "_asquic._udp",
+              "_coap._udp",
+              "_coaps._udp",
+              "_companion-link._tcp",
+              "_coredevice._tcp",
+              "_daap._tcp",
+              "_device-info._tcp",
+              "_dpap._tcp",
+              "_ftp._tcp",
+              "_googlecast._tcp",
+              "_h323._tcp",
+              "_h323._udp",
+              "_hap._tcp",
+              "_home-assistant._tcp",
+              "_homekit._tcp",
+              "_http._tcp",
+              "_https._tcp",
+              "_ipp._tcp",
+              "_ipps._tcp",
+              "_jitstreamer._tcp",
+              "_matter._tcp",
+              "_matterc._udp",
+              "_meshcop._udp",
+              "_mqtt._tcp",
+              "_net-assistant._udp",
+              "_plex._tcp",
+              "_printer._tcp",
+              "_raop._tcp",
+              "_rdlink._tcp",
+              "_remoted._tcp",
+              "_remotepairing-manual-pairing._tcp",
+              "_remotepairing-pairable-host._tcp",
+              "_remotepairing._tcp",
+              "_rfb._tcp",
+              "_rp-tunnel._tcp",
+              "_rtsp._tcp",
+              "_scanner._tcp",
+              "_services._dns-sd._udp",
+              "_sftp-ssh._tcp",
+              "_sidecar._tcp",
+              "_sip._tcp",
+              "_sip._udp",
+              "_sleep-proxy._udp",
+              "_smb._tcp",
+              "_sonos._tcp",
+              "_spotify-connect._tcp",
+              "_srpl-tls._tcp",
+              "_ssh._tcp",
+              "_stikpairprobe._tcp",
+              "_telnet._tcp",
+              "_touch-able._tcp",
+              "_trel._udp",
+              "_vnc._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "ZIPFoundation_ZIPFoundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/OpenSSL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/AltWidgetExtension.appex/swift-crypto_CCryptoBoringSSL.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/AltWidgetExtension.appex/swift-crypto_CCryptoBoringSSLShims.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/AltWidgetExtension.appex/swift-crypto_Crypto.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/AltWidgetExtension.appex/swift-crypto_CryptoBoringWrapper.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "PlugIns/AltWidgetExtension.appex/swift-crypto_CryptoExtras.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Starscream_Starscream.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_CCryptoBoringSSL.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_CCryptoBoringSSLShims.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_Crypto.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_CryptoBoringWrapper.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_CryptoExtras.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSLocationAlwaysAndWhenInUseUsageDescription",
+              "NSLocationWhenInUseUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "localdevvpn",
+              "sidestore-com.SideStore.SideStore",
+              "sidestore-com.SideStore.SideStore.Beta"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "sidestore",
+              "sidestore-com.SideStore.SideStore"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "app": [
+              "group.com.SideStore.SideStore"
+            ]
+          },
+          "main": {
+            "capabilities": [
+              {
+                "kind": "push-notifications"
+              },
+              {
+                "kind": "siri"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "aps-environment",
+                "values": [
+                  "development"
+                ]
+              },
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.com.SideStore.SideStore"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "aps-environment",
+              "com.apple.developer.siri",
+              "com.apple.developer.team-identifier",
+              "com.apple.security.application-groups",
+              "get-task-allow"
+            ]
+          },
+          "minimumIos": "15.0",
+          "nested": [
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups",
+                "get-task-allow"
+              ],
+              "identifier": "com.SideStore.SideStore.AltWidget",
+              "kind": "appex",
+              "path": "PlugIns/AltWidgetExtension.appex"
+            }
+          ]
+        }
+      }
+    },
+    "stikdebug": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "3.3.0",
+        "reviewedSha256": "c73a89db23e09288816c83e26d68364d48ce32660e55648c72bf30f861e27694",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio",
+              "fetch",
+              "location"
+            ],
+            "bonjour": [
+              "_remotepairing-manual-pairing._tcp",
+              "_remotepairing-pairable-host._tcp",
+              "_remotepairing._tcp",
+              "_stikdebug._tcp",
+              "_stikdebug._udp",
+              "_stikpairprobe._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSLocationAlwaysAndWhenInUseUsageDescription",
+              "NSLocationWhenInUseUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "stikdebug",
+              "stikjit"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "17.4",
+          "nested": [
+            {
+              "identifier": "com.stik.stikdebug.KeepAliveWidget",
+              "kind": "appex",
+              "path": "PlugIns/KeepAliveWidget.appex"
+            }
+          ]
+        }
+      }
+    },
+    "tsumiru": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v1.7.0",
+        "reviewedSha256": "ecdb1c5a4309b97d73e4d2f9888f8f6fb186153ca913162ec2efbad00fd4e139",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "fileSharingEnabled": false,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp",
+                  "NSPrivacyAccessedAPICategorySystemBootTime"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1",
+                      "C617.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  },
+                  {
+                    "reasons": [
+                      "35F9.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategorySystemBootTime"
+                  }
+                ],
+                "path": "Frameworks/Flutter.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "1C8F.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "shared_preferences_foundation_shared_preferences_foundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "flutter_local_notifications_flutter_local_notifications.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "path": "workmanager_apple_workmanager_apple.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "app_links_app_links.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "battery_plus_battery_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "connectivity_plus_connectivity_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "file_picker_darwin_file_picker_darwin.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "flutter_secure_storage_darwin_flutter_secure_storage_darwin.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "fluttertoast_fluttertoast.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "gal_gal.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "network_info_plus_network_info_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "package_info_plus_package_info_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "screen_brightness_ios_screen_brightness_ios.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "share_plus_share_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "sqflite_darwin_sqflite_darwin.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "url_launcher_ios_url_launcher_ios.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "wakelock_plus_wakelock_plus.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSPhotoLibraryAddUsageDescription",
+              "NSPhotoLibraryUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": true
+            },
+            "urlSchemes": [
+              "tsumiru"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "15.0"
+        }
+      }
+    },
+    "twindesk": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v3.3.4",
+        "reviewedSha256": "d4b8a57fee322e5779111659b151abef48e7c64006e1702b3acba42a834574bd",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "background": [
+              "audio",
+              "bluetooth-central",
+              "bluetooth-peripheral",
+              "fetch",
+              "location"
+            ],
+            "bonjour": [
+              "_twindesk-web._tcp",
+              "_twindesk._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSBluetoothAlwaysUsageDescription",
+              "NSCameraUsageDescription",
+              "NSFaceIDUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSLocationAlwaysAndWhenInUseUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription",
+              "NSPhotoLibraryAddUsageDescription",
+              "NSPhotoLibraryUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": true
+            },
+            "urlSchemes": [
+              "twindesk"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "16.0",
+          "nested": [
+            {
+              "identifier": "com.twindesk.ios.broadcast",
+              "kind": "appex",
+              "path": "PlugIns/Broadcast.appex"
+            },
+            {
+              "identifier": "com.twindesk.ios.share",
+              "kind": "appex",
+              "path": "PlugIns/Share.appex"
+            }
+          ]
+        }
+      }
+    },
+    "vcmi": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "1.7.5",
+        "reviewedSha256": "dd4313a76d79a125ed5405cd0603c34f8ed4155dba22695f1f24a39a7104875c",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "declarations": {
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "privacyManifest": "none",
+            "required": [
+              "arm64",
+              "opengles-2"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "vcmi"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "12.0"
+        }
+      }
+    }
+  }
+}

@@ -16,7 +16,8 @@
       "!scripts/__fixtures__",
       "!tooling/biome/__fixtures__",
       "!fixtures/**/manifest.json",
-      "!packages/ui/src/locales/*.json"
+      "!packages/ui/src/locales/*.json",
+      "!catalog/capability-baselines.json"
     ]
   },
   "formatter": {

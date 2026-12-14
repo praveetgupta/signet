@@ -77,6 +77,7 @@ export type {
   InspectedApp,
   InspectedBundle,
   IpaCapabilityDeclarations,
+  IpaEntitlementValueFact,
   IpaInspection,
   IpaNestedPrivacyManifest,
   IpaPrivacyAccessedApi,

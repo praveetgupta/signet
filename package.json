@@ -13,6 +13,7 @@
     "lint": "biome check . && eslint packages apps scripts tooling",
     "format": "biome format --write . && eslint --fix packages apps scripts tooling",
     "check:boundaries": "node scripts/check-boundaries.ts",
+    "check:catalog-baselines": "pnpm --filter @signet/desktop catalog-baseline-check",
     "check:locales": "node scripts/check-locales.ts",
     "licenses:generate": "tsx scripts/check-licenses.ts",
     "check:licenses": "tsx scripts/check-licenses.ts --check",
@@ -21,7 +22,7 @@
     "test:coverage": "vitest run --coverage",
     "prepare": "git config core.hooksPath .githooks || true",
     "lint:fix": "biome check --write . && eslint --fix packages apps scripts tooling",
-    "verify": "pnpm lint && pnpm typecheck && pnpm check:boundaries && pnpm check:locales && pnpm check:licenses && pnpm check:website && pnpm check:apple-config && pnpm test",
+    "verify": "pnpm lint && pnpm typecheck && pnpm check:boundaries && pnpm check:locales && pnpm check:licenses && pnpm check:website && pnpm check:apple-config && pnpm check:catalog-baselines && pnpm test",
     "test:browser": "pnpm --filter @signet/ui test:browser",
     "audit:security": "pnpm audit --audit-level=moderate"
   },

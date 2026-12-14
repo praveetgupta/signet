@@ -93,6 +93,15 @@ export type SideloadIdentityPlan = {
 
 export type NestedBundleKind = Extract<BundleKind, 'appex' | 'watch-app'>
 
+/** Bounded display-safe string values of one entitlement; raw application/team identifier fields are excluded and team prefixes are normalized. */
+export type IpaEntitlementValueFact = {
+  readonly key: string
+  /** The first 64 normalized values for review; `valuesSha256` covers the complete set when truncated. */
+  readonly values: readonly string[]
+  readonly valueCount?: number
+  readonly valuesSha256?: string
+}
+
 export type InspectedApp = {
   /** Archive path of the app, e.g. `Payload/SideStore.app`. */
   readonly path: string
@@ -107,8 +116,10 @@ export type InspectedApp = {
   readonly deviceFamilies: readonly number[]
   /** The main executable's slices, as `lipo` names them (`arm64`, `arm64e`, `armv7`, …); none if unreadable. */
   readonly architectures: readonly string[]
-  /** Entitlement names in the main executable whose value is not boolean false, when they were readable. */
+  /** Entitlement names in the main executable whose value is not boolean false; empty for unsigned/no entitlements, undefined when unreadable. */
   readonly activeEntitlementKeys?: readonly string[]
+  /** String entitlement values relevant to capability/privacy review, when the entitlements were readable. */
+  readonly entitlementValues?: readonly IpaEntitlementValueFact[]
   /** Portal capabilities the main executable validly declares. */
   readonly capabilities?: readonly ProvisioningCapability[]
 }
@@ -121,8 +132,10 @@ export type InspectedBundle = {
   /** The original bundle identifier. */
   readonly identifier: string
   readonly name: string
-  /** Entitlement names in this executable whose value is not boolean false, when they were readable. */
+  /** Entitlement names in this executable whose value is not boolean false; empty for unsigned/no entitlements, undefined when unreadable. */
   readonly activeEntitlementKeys?: readonly string[]
+  /** String entitlement values relevant to capability/privacy review, when the entitlements were readable. */
+  readonly entitlementValues?: readonly IpaEntitlementValueFact[]
   /** Portal capabilities this executable validly declares. */
   readonly capabilities?: readonly ProvisioningCapability[]
 }
@@ -192,7 +205,7 @@ export type IpaCapabilityDeclarations = {
   /** URL schemes the app itself handles. */
   readonly urlSchemes: readonly string[]
   readonly transportSecurity: IpaTransportSecurity
-  /** Names only: entitlement values can be account/team specific and are not a capability summary. */
+  /** Names only in this compact summary; bounded per-executable values stay on `InspectedApp`/`InspectedBundle`. */
   readonly entitlementKeys: readonly string[]
   /** Entitlement names whose value is not boolean false; false entries are present in many release binaries but grant nothing. */
   readonly activeEntitlementKeys: readonly string[]

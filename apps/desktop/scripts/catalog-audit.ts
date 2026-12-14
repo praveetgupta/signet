@@ -1,6 +1,8 @@
-// Maintainer tool: downloads every recommended catalog release (stable, or nightly when that is the only channel)
-// and inspects the IPA itself. Resolution proves the asset and checksum; inspection proves the catalog's bundle ids,
+// Maintainer tool: downloads every recommended catalog release, plus every mutable checksumless channel, and
+// inspects the IPA itself. Resolution proves the asset and checksum; inspection proves the catalog's bundle ids,
 // direct-release versions, minimum-iOS metadata and privacy/capability declarations against the bytes users would install.
+// Mutable channels are also compared with their reviewed capability baseline: versions may roll forward, but
+// permission, privacy, entitlement, minimum-iOS and bundle-structure drift fails the audit for maintainer review.
 //
 //   pnpm --filter @signet/desktop catalog-audit
 import { mkdtemp } from 'node:fs/promises'
@@ -12,6 +14,16 @@ import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import { createCatalog } from '@signet/catalog'
 import type { HttpClient } from '@signet/kernel'
 import { type IpaCapabilityDeclarations, inspectIpa } from '@signet/signer'
+
+import {
+  auditChannels,
+  baselineCoverageProblems,
+  capabilityBaselineFacts,
+  capabilityBaselinePath,
+  containsUnreadableFacts,
+  diffCapabilityFacts,
+  readCapabilityBaselines
+} from './catalog-capability-baseline.ts'
 
 const versionNumber = (version: string): number =>
   version
@@ -126,18 +138,29 @@ const catalog = createCatalog({
   config: { manifestUrl: 'http://127.0.0.1:9/catalog-unavailable' }
 })
 const manifest = await catalog.manifest()
-let failures = 0
+const baselines = await readCapabilityBaselines(capabilityBaselinePath())
+const coverageProblems = baselineCoverageProblems(manifest, baselines)
+for (const problem of coverageProblems) console.log(`baseline ${problem}`)
+const staleCoverage = coverageProblems.filter((problem) =>
+  problem.includes('does not belong')
+)
+let failures = staleCoverage.length
+const targets = manifest.apps.flatMap((app) =>
+  auditChannels(app).flatMap((channel) => {
+    const releaseLocation = app.channels[channel]
 
-console.log(`auditing ${manifest.apps.length} catalog apps; cache ${cacheDir}`)
-for (const app of manifest.apps) {
-  const channel = app.channels.stable ? 'stable' : 'nightly'
-  const releaseLocation = app.channels[channel]
-  if (!releaseLocation) continue
+    return releaseLocation ? [{ app, channel, releaseLocation }] : []
+  })
+)
+
+console.log(`auditing ${targets.length} catalog channels; cache ${cacheDir}`)
+for (const { app, channel, releaseLocation } of targets) {
   try {
     const release = await catalog.resolve(app.id, channel)
     const downloaded = await catalog.download(release)
     const inspection = await inspectIpa(downloaded.file)
     const problems: string[] = []
+    const details: string[] = []
     if (inspection.app.identifier !== app.bundleId)
       problems.push(
         `bundle id catalog=${app.bundleId} actual=${inspection.app.identifier}`
@@ -161,6 +184,32 @@ for (const app of manifest.apps) {
       problems.push(
         `architectures ${inspection.app.architectures.join(',') || 'none'}`
       )
+
+    const baseline = baselines.apps[app.id]?.[channel]
+    if (!releaseLocation.sha256 && !baseline)
+      problems.push(
+        `missing capability baseline; after review accept it with pnpm --filter @signet/desktop catalog-baseline -- ${app.id} ${channel}`
+      )
+    if (!releaseLocation.sha256 && baseline) {
+      const currentFacts = capabilityBaselineFacts(inspection)
+      if (containsUnreadableFacts(currentFacts))
+        problems.push(
+          'capability facts unreadable; improve entitlement inspection before accepting this artifact'
+        )
+      const drift = diffCapabilityFacts(baseline.facts, currentFacts)
+      if (drift.length > 0) {
+        problems.push(
+          `capability drift baseline=${baseline.reviewedVersion ?? 'unknown'}@${baseline.reviewedSha256?.slice(0, 12) ?? 'unknown'} current=${release.version}@${release.sha256.slice(0, 12)} (${drift.length} differences)`
+        )
+        details.push(...drift.slice(0, 12))
+        if (drift.length > 12)
+          details.push(`… ${drift.length - 12} more capability differences`)
+        details.push(
+          `if upstream intentionally changed these declarations, review it and accept the new baseline with pnpm --filter @signet/desktop catalog-baseline -- ${app.id} ${channel}`
+        )
+      }
+    }
+
     if (problems.length > 0) failures++
     const groups = [
       list('groups', inspection.appGroups),
@@ -171,16 +220,21 @@ for (const app of manifest.apps) {
     const groupSummary = groups ? `; ${groups}` : ''
     const capabilities = capabilitySummary(inspection.capabilities)
     const summary = `${app.id}: ${channel} ${inspection.app.name} ${inspection.app.version ?? release.version}; id ${inspection.app.identifier}; min ${actualMinimum ?? '?'}; arch ${inspection.app.architectures.join(',') || 'none'}; nested ${inspection.nested.length}${groupSummary}; ${capabilities}`
+    const detail = details.length > 0 ? `\n  ${details.join('\n  ')}` : ''
     console.log(
-      problems.length ? `${summary}; PROBLEMS ${problems.join(' | ')}` : summary
+      problems.length
+        ? `${summary}; PROBLEMS ${problems.join(' | ')}${detail}`
+        : summary
     )
   } catch (error) {
     failures++
     console.log(
-      `${app.id}: ERROR ${error instanceof Error ? error.message : String(error)}`
+      `${app.id} ${channel}: ERROR ${error instanceof Error ? error.message : String(error)}`
     )
   }
 }
 
-console.log(failures ? `audit failed for ${failures} apps` : 'audit passed')
+console.log(
+  failures ? `audit failed with ${failures} failures` : 'audit passed'
+)
 if (failures) process.exitCode = 1

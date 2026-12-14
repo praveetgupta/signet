@@ -5,6 +5,7 @@ import {
   APP_IDENTIFIER_PREFIX_VARIABLE,
   APPLICATION_IDENTIFIER,
   KEYCHAIN_ACCESS_GROUPS,
+  TEAM_ID_PREFIX,
   TEAM_IDENTIFIER
 } from '@signer/domain/entitlements/names.ts'
 import {
@@ -20,9 +21,6 @@ export type KeychainGroups = {
   readonly dropped: readonly string[]
 }
 
-/** An Apple team id: ten capital letters or digits, then the dot that starts a group's own name. */
-const TEAM_PREFIX = /^([A-Z0-9]{10})\./
-
 /**
  * The team the executable was signed for: its team identifier, else its application-identifier prefix, else the
  * team its groups start with. An extension can declare its app's groups without naming a team of its own
@@ -34,7 +32,7 @@ const originalTeamId = (
 ): string | undefined =>
   stringAt(entitlements, TEAM_IDENTIFIER) ??
   stringAt(entitlements, APPLICATION_IDENTIFIER)?.split('.')[0] ??
-  groups.map((group) => TEAM_PREFIX.exec(group)?.[1]).find(Boolean)
+  groups.map((group) => TEAM_ID_PREFIX.exec(group)?.[1]).find(Boolean)
 
 /** Prefixes that stand for the old team: the unexpanded Xcode variable and `<OLDTEAM>.`. */
 const oldTeamPrefixes = (

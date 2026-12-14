@@ -58,23 +58,38 @@ const truncateDisplayText = (text: string, maximum: number): string => {
     : text
 }
 
-/** Capability facts are hostile input too: invisible control/bidirectional characters are stripped and size is bounded. */
-const normalizeFactValue = (text: string): string | undefined => {
+/** Capability facts are hostile input too: invisible control/bidirectional characters are stripped. */
+const sanitizeFactValue = (text: string): string | undefined => {
   const safe = Array.from(text)
     .filter((character) => !FORMAT_OR_CONTROL_CHARACTER.test(character))
     .join('')
     .trim()
-  if (!safe) return undefined
 
-  return truncateDisplayText(safe, MAX_FACT_VALUE_CHARACTERS)
+  return safe || undefined
 }
 
-const boundedFacts = (values: readonly string[]): string[] =>
+const normalizeFactValue = (text: string): string | undefined => {
+  const safe = sanitizeFactValue(text)
+
+  return safe ? truncateDisplayText(safe, MAX_FACT_VALUE_CHARACTERS) : undefined
+}
+
+export const completeFactValues = (values: readonly string[]): string[] =>
+  sortedUnique(
+    values
+      .map(sanitizeFactValue)
+      .filter((value): value is string => value !== undefined)
+  )
+
+export const normalizedFactValues = (values: readonly string[]): string[] =>
   sortedUnique(
     values
       .map(normalizeFactValue)
       .filter((value): value is string => value !== undefined)
-  ).slice(0, MAX_FACT_VALUES)
+  )
+
+export const boundedFacts = (values: readonly string[]): string[] =>
+  normalizedFactValues(values).slice(0, MAX_FACT_VALUES)
 
 const privacyDicts = (value: PlistValue | undefined): PlistDict[] =>
   Array.isArray(value)

@@ -1,5 +1,6 @@
 import type { EntitlementsInput } from '@signer/application/types.ts'
 import {
+  CSSLOT_DER_ENTITLEMENTS,
   CSSLOT_ENTITLEMENTS,
   findBlob,
   parseSuperBlob
@@ -9,31 +10,52 @@ import { parseMachO } from '@signer/domain/macho/parse.ts'
 import type { SignerLimits } from '@signer/domain/types.ts'
 import { isPlistDict, parseXmlPlist } from '@signet/kernel'
 
+export type EmbeddedEntitlementsResult =
+  | { readonly kind: 'present'; readonly entitlements: EntitlementsInput }
+  | { readonly kind: 'none' }
+  | { readonly kind: 'unreadable' }
+
+/**
+ * Whether a signed executable carries readable XML entitlements. `none` means unsigned or signed without an
+ * entitlement slot; `unreadable` means malformed input or DER-only entitlements Signet cannot inspect yet.
+ */
+export const inspectEmbeddedEntitlements = (
+  executable: Uint8Array | undefined,
+  limits: SignerLimits = DEFAULT_SIGNER_LIMITS
+): EmbeddedEntitlementsResult => {
+  if (!executable) return { kind: 'unreadable' }
+  try {
+    const slice = parseMachO(executable, limits.machO).slices[0]
+    const sig = slice?.codeSignature
+    if (!slice || !sig) return { kind: 'none' }
+    const entries = parseSuperBlob(
+      slice.bytes.subarray(sig.dataoff, sig.dataoff + sig.datasize)
+    )
+    const blob = findBlob(entries, CSSLOT_ENTITLEMENTS)
+    if (!blob)
+      return findBlob(entries, CSSLOT_DER_ENTITLEMENTS)
+        ? { kind: 'unreadable' }
+        : { kind: 'none' }
+    const bytes = blob.slice(8)
+    const dict = parseXmlPlist(bytes, limits.plist)
+
+    return isPlistDict(dict)
+      ? { kind: 'present', entitlements: { bytes, dict } }
+      : { kind: 'unreadable' }
+  } catch {
+    return { kind: 'unreadable' }
+  }
+}
+
 /**
  * Entitlements currently embedded in a signed executable (slot 5): the exact plist bytes and the
- * parsed dict. `undefined` for unsigned binaries or binaries without entitlements.
+ * parsed dict. `undefined` for unsigned binaries, malformed signatures or binaries without entitlements.
  */
 export const embeddedEntitlements = (
   executable: Uint8Array | undefined,
   limits: SignerLimits = DEFAULT_SIGNER_LIMITS
 ): EntitlementsInput | undefined => {
-  if (!executable) return undefined
-  try {
-    const slice = parseMachO(executable, limits.machO).slices[0]
-    const sig = slice?.codeSignature
-    if (!slice || !sig) return undefined
-    const blob = findBlob(
-      parseSuperBlob(
-        slice.bytes.subarray(sig.dataoff, sig.dataoff + sig.datasize)
-      ),
-      CSSLOT_ENTITLEMENTS
-    )
-    if (!blob) return undefined
-    const bytes = blob.slice(8)
-    const dict = parseXmlPlist(bytes, limits.plist)
+  const result = inspectEmbeddedEntitlements(executable, limits)
 
-    return isPlistDict(dict) ? { bytes, dict } : undefined
-  } catch {
-    return undefined // malformed signatures are simply replaced
-  }
+  return result.kind === 'present' ? result.entitlements : undefined
 }

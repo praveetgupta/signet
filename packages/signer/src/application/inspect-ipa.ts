@@ -1,6 +1,6 @@
 // Read-only look at an .ipa: what must be provisioned, and every failure knowable before any Apple call.
 
-import { embeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
+import { inspectEmbeddedEntitlements } from '@signer/application/embedded-entitlements.ts'
 import { resolveDeps } from '@signer/deps.ts'
 import { discoverBundles } from '@signer/domain/bundle/discover.ts'
 import {
@@ -32,6 +32,7 @@ import { readIpa } from '@signer/infrastructure/ipa/index.ts'
 import type { SignerDeps } from '@signer/types.ts'
 import {
   compact,
+  createDict,
   ErrorCode,
   type FileSource,
   type PlistDict,
@@ -68,6 +69,16 @@ const parseExecutable = (
   } catch {
     return undefined
   }
+}
+
+const embeddedEntitlementDict = (
+  executable: Uint8Array | undefined,
+  limits: SignerLimits
+): PlistDict | undefined => {
+  const result = inspectEmbeddedEntitlements(executable, limits)
+  if (result.kind === 'present') return result.entitlements.dict
+
+  return result.kind === 'none' ? createDict() : undefined
 }
 
 /** FairPlay-encrypted code cannot be re-signed; refuse the whole app up front. */
@@ -125,12 +136,12 @@ export const inspectIpa = async (
     const entitlementDicts: (PlistDict | undefined)[] = []
     for (const bundle of [main, ...nested]) {
       entitlementDicts.push(
-        embeddedEntitlements(
+        embeddedEntitlementDict(
           bundle === main
             ? executable
             : await readFileBytes(ipa.app, bundle.executable),
           limits
-        )?.dict
+        )
       )
     }
     const entitlements = entitlementDicts[0]

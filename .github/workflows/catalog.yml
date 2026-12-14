@@ -1,8 +1,8 @@
 name: Catalog
 
-# Resolves every built-in catalog app and validates curated icons against their upstream sources. Runs when the catalog or resolver changes,
-# weekly (an upstream release/asset change can break an unchanged catalog), and by hand. No IPA is downloaded here:
-# resolution already proves the asset, size and SHA-256 the installer will enforce before use.
+# Resolves every built-in catalog app, validates curated icons and audits recommended/mutable IPAs. Runs when the catalog, resolver or
+# inspector changes, weekly (an upstream release/asset change can break an unchanged catalog), and by hand. The probe job downloads no IPA:
+# resolution already proves the asset, size and SHA-256; the audit job verifies those bytes on trusted branches and schedules.
 on:
   push:
     branches: [main]
@@ -10,14 +10,26 @@ on:
       - .github/workflows/catalog.yml
       - catalog/**
       - packages/catalog/**
+      - packages/signer/**
       - apps/desktop/scripts/catalog-probe.ts
+      - apps/desktop/scripts/catalog-audit.ts
+      - apps/desktop/scripts/catalog-baseline.ts
+      - apps/desktop/scripts/catalog-baseline-check.ts
+      - apps/desktop/scripts/catalog-capability-baseline.ts
+      - apps/desktop/scripts/types.ts
       - apps/desktop/src/main/adapters/**
   pull_request:
     paths:
       - .github/workflows/catalog.yml
       - catalog/**
       - packages/catalog/**
+      - packages/signer/**
       - apps/desktop/scripts/catalog-probe.ts
+      - apps/desktop/scripts/catalog-audit.ts
+      - apps/desktop/scripts/catalog-baseline.ts
+      - apps/desktop/scripts/catalog-baseline-check.ts
+      - apps/desktop/scripts/catalog-capability-baseline.ts
+      - apps/desktop/scripts/types.ts
       - apps/desktop/src/main/adapters/**
   schedule:
     - cron: '17 3 * * 1'
@@ -38,17 +50,18 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @signet/desktop catalog-baseline-check
       - run: pnpm --filter @signet/desktop catalog-probe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # Resolution proves the release exists; the audit downloads each stable IPA and checks bundle IDs,
-  # minimum-iOS metadata, encryption state and architectures against the bytes. It does not run on pull requests:
+  # Resolution proves the release exists; the audit downloads each recommended plus mutable-channel IPA and checks bundle IDs,
+  # minimum-iOS metadata, bundle structure and capability/privacy baselines against the bytes. It does not run on pull requests:
   # an untrusted branch must not be able to make CI download arbitrary large files.
   audit:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10

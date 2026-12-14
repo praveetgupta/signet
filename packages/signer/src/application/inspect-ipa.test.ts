@@ -146,6 +146,16 @@ describe('inspectIpa', () => {
           'com.apple.developer.kernel.increased-memory-limit',
           'com.apple.security.application-groups',
           'keychain-access-groups'
+        ],
+        entitlementValues: [
+          {
+            key: 'com.apple.security.application-groups',
+            values: [`group.${MAIN}`, 'group.com.ipaforge.shared']
+          },
+          {
+            key: 'keychain-access-groups',
+            values: ['<team-id>.com.ipaforge.shared']
+          }
         ]
       },
       nested: [
@@ -153,25 +163,29 @@ describe('inspectIpa', () => {
           path: 'Extensions/Kit.appex',
           kind: 'appex',
           identifier: `${MAIN}.kit`,
-          name: 'Kit Display'
+          name: 'Kit Display',
+          activeEntitlementKeys: []
         },
         {
           path: 'PlugIns/Ext.appex',
           kind: 'appex',
           identifier: `${MAIN}.ext`,
-          name: 'Ext'
+          name: 'Ext',
+          activeEntitlementKeys: []
         },
         {
           path: 'Watch/W.app',
           kind: 'watch-app',
           identifier: `${MAIN}.watchkitapp`,
-          name: 'Watch Name'
+          name: 'Watch Name',
+          activeEntitlementKeys: []
         },
         {
           path: 'Watch/W.app/PlugIns/X.appex',
           kind: 'appex',
           identifier: `${MAIN}.watchkitapp.ext`,
-          name: 'X'
+          name: 'X',
+          activeEntitlementKeys: []
         }
       ],
       appGroups: [`group.${MAIN}`, 'group.com.ipaforge.shared'],
@@ -225,6 +239,118 @@ describe('inspectIpa', () => {
     expect(plan.bundles[1]?.increasedMemoryLimit).toBeUndefined()
     expect(plan.bundles[1]?.increasedDebuggingMemoryLimit).toBeUndefined()
     expect(plan.appGroup).toBe(`group.${MAIN}.${TEAM}`)
+  })
+
+  it('normalizes signing-team prefixes inside entitlement values', async () => {
+    const inspectWithTeam = async (team: string) => {
+      const tree = fixtureAppTree()
+      setFile(
+        tree,
+        'Test',
+        await withEntitlements(
+          fileAt(tree, 'Test'),
+          createDict([
+            ['com.apple.developer.team-identifier', team],
+            [
+              'keychain-access-groups',
+              [`${team}.com.example.shared`, 'OTHERTEAM1.com.example.other']
+            ]
+          ])
+        ),
+        0o755
+      )
+
+      return inspectIpa(await ipaOf(tree))
+    }
+    const inspection = await inspectWithTeam('TEAM123456')
+    const expected = [
+      {
+        key: 'keychain-access-groups',
+        values: ['<team-id>.com.example.shared', 'OTHERTEAM1.com.example.other']
+      }
+    ]
+
+    expect(inspection.app.entitlementValues).toEqual(expected)
+    expect((await inspectWithTeam('TEAM654321')).app.entitlementValues).toEqual(
+      expected
+    )
+  })
+
+  it('normalizes structurally team-prefixed values without a team entitlement', async () => {
+    const tree = fixtureAppTree()
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(
+        fileAt(tree, 'Test'),
+        createDict([
+          [
+            'keychain-access-groups',
+            [
+              'AAAAA11111.com.example.shared',
+              '$(AppIdentifierPrefix)com.example.variable'
+            ]
+          ],
+          [
+            'com.apple.developer.ubiquity-kvstore-identifier',
+            'AAAAA11111.com.example.store'
+          ]
+        ])
+      ),
+      0o755
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+
+    expect(inspection.app.entitlementValues).toEqual([
+      {
+        key: 'com.apple.developer.ubiquity-kvstore-identifier',
+        values: ['<team-id>.com.example.store']
+      },
+      {
+        key: 'keychain-access-groups',
+        values: [
+          '<team-id>.com.example.shared',
+          '<team-id>.com.example.variable'
+        ]
+      }
+    ])
+  })
+
+  it('digests entitlement values beyond the review display cap', async () => {
+    const inspectWithGroups = async (count: number, replacement?: string) => {
+      const tree = fixtureAppTree()
+      const groups = Array.from(
+        { length: count },
+        (_, index) => `group.com.example.${index}`
+      )
+      if (replacement) groups[groups.length - 1] = replacement
+      setFile(
+        tree,
+        'Test',
+        await withEntitlements(
+          fileAt(tree, 'Test'),
+          createDict([['com.apple.security.application-groups', groups]])
+        ),
+        0o755
+      )
+
+      return inspectIpa(await ipaOf(tree))
+    }
+    const first = await inspectWithGroups(65)
+    const fact = first.app.entitlementValues?.find(
+      (entry) => entry.key === 'com.apple.security.application-groups'
+    )
+
+    expect(fact?.values).toHaveLength(64)
+    expect(fact?.valueCount).toBe(65)
+    expect(fact?.valuesSha256).toMatch(/^[0-9a-f]{64}$/)
+
+    const changed = await inspectWithGroups(65, 'group.com.example.changed')
+    const changedFact = changed.app.entitlementValues?.find(
+      (entry) => entry.key === 'com.apple.security.application-groups'
+    )
+    expect(changedFact?.valuesSha256).not.toBe(fact?.valuesSha256)
   })
 
   it('requires exact boolean entitlement declarations', async () => {
