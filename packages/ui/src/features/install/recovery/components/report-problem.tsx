@@ -2,24 +2,31 @@ import { Button } from '@heroui/react'
 import { Bug } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import type { ErrorCode } from '@signet/kernel'
 import { issueUrl } from '@ui/features/install/recovery/utils/issue-url.ts'
+import type { DiagnosticsFacts } from '@ui/features/install/run/types.ts'
+import { systemReportName } from '@ui/features/install/run/utils/report-facts.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 
 type ReportProblemProps = {
-  code: ErrorCode
+  facts: DiagnosticsFacts
   diagnostics: string
 }
 
 /**
- * Opens a new GitHub issue in the browser with the diagnostics filled in. GitHub shows it for review; nothing is
- * sent until the user submits it there.
+ * Opens a structured GitHub bug report in the browser with the redacted diagnostics filled in. GitHub shows it for
+ * review; nothing is posted until the user submits it there.
  */
-export const ReportProblem = ({ code, diagnostics }: ReportProblemProps) => {
+export const ReportProblem = ({ facts, diagnostics }: ReportProblemProps) => {
   const { t } = useTranslation()
-  const { links } = useUiServices()
+  const { links, system } = useUiServices()
   const onReport = () =>
-    links.open(issueUrl(`Install failed: ${code}`, diagnostics))
+    links.open(
+      issueUrl({
+        facts,
+        platform: systemReportName(system),
+        diagnostics
+      })
+    )
 
   return (
     <div className="flex flex-wrap items-center gap-2">

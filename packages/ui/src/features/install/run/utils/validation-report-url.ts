@@ -1,21 +1,14 @@
-import { modelName } from '@ui/features/devices/utils/model-name.ts'
 import type { RunTarget } from '@ui/features/install/run/types.ts'
+import {
+  deviceReportOf,
+  deviceVersionText,
+  systemReportName
+} from '@ui/features/install/run/utils/report-facts.ts'
 import type { HostSystem } from '@ui/services/system/types.ts'
 import type { ActiveRun } from '@ui/state/active-run/types.ts'
 
 const ISSUE_URL =
   'https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml'
-
-const computers = {
-  linux: 'Linux',
-  mac: 'macOS',
-  windows: 'Windows'
-} as const satisfies Record<HostSystem, string>
-
-const deviceReportOf = (run: ActiveRun) =>
-  run.view.steps
-    .map((step) => step.report)
-    .find((report) => report?.kind === 'device')
 
 const flowOf = (run: ActiveRun): string => {
   if (run.kind === 'sidestore') {
@@ -60,11 +53,11 @@ export const validationReportUrl = ({
   const info = target.check?.info
   const deviceReport = deviceReportOf(run)
   parameters.set('version', appVersion)
-  parameters.set('computer', computers[system])
+  parameters.set('computer', systemReportName(system))
   if (deviceReport?.kind === 'device') {
     parameters.set(
       'device',
-      `${modelName(deviceReport.productType)} (${deviceReport.productType}), iOS ${deviceReport.iosVersion}`
+      deviceVersionText(deviceReport.productType, deviceReport.iosVersion)
     )
     parameters.set(
       'connection',
@@ -73,7 +66,7 @@ export const validationReportUrl = ({
   } else if (info)
     parameters.set(
       'device',
-      `${modelName(info.productType)} (${info.productType}), iOS ${info.productVersion}`
+      deviceVersionText(info.productType, info.productVersion)
     )
   parameters.set('flow', flowOf(run))
   parameters.set('result', 'Worked')

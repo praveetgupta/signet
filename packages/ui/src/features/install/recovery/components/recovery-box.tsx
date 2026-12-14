@@ -162,9 +162,12 @@ export const RecoveryBox = ({ run, failure, target }: RecoveryBoxProps) => {
         ) : null}
         <div className="flex flex-wrap items-center gap-3">
           <BackToInstall />
-          <CopyDiagnostics text={diagnostics} />
+          <CopyDiagnostics text={diagnostics.text} />
           <ShowLogs run={run} />
-          <ReportProblem code={code} diagnostics={diagnostics} />
+          <ReportProblem
+            facts={diagnostics.facts}
+            diagnostics={diagnostics.text}
+          />
         </div>
       </div>
       {isChoosingAccount ? (

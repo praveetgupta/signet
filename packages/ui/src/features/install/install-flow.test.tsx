@@ -179,7 +179,7 @@ describe('installing SideStore', () => {
   })
 
   it('says what failed and its first fix, copies diagnostics without secrets, and continues from the checkpoint', async () => {
-    const { user, clipboard } = await startInstall('device-locked')
+    const { user, clipboard, links } = await startInstall('device-locked')
 
     const box = await screen.findByRole('alert')
     expect(within(box).getByText(t('errors.device.locked.title'))).toBeDefined()
@@ -201,6 +201,29 @@ describe('installing SideStore', () => {
       'install: SideStore, Stable (sidestore, stable)'
     )
     expect(diagnostics).not.toContain('example.com')
+
+    await user.click(
+      screen.getByRole('button', { name: t('recovery.report-issue') })
+    )
+    expect(links.opened).toHaveLength(1)
+    const report = new URL(links.opened[0] as string)
+    expect(`${report.origin}${report.pathname}`).toBe(
+      'https://github.com/praveetgupta/signet/issues/new'
+    )
+    expect(report.searchParams.get('template')).toBe('bug.yml')
+    expect(report.searchParams.get('title')).toBe(
+      'Install failed: device.locked'
+    )
+    expect(report.searchParams.get('what')).toBe(
+      'Signet failed with error code `device.locked`.'
+    )
+    expect(report.searchParams.get('version')).toBe('0.0.0-test')
+    expect(report.searchParams.get('platform')).toBe('Linux')
+    expect(report.searchParams.get('device')).toBe(
+      'iPhone 16 Pro (iPhone17,1), iOS 26.1'
+    )
+    expect(report.searchParams.get('logs')).toBe(diagnostics)
+    expect(report.searchParams.get('body')).toBeNull()
 
     // The first fix continues the run already, so Try again isn't offered twice.
     const tryAgain = within(box).getAllByRole('button', {
