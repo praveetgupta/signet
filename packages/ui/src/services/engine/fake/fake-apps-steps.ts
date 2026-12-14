@@ -214,7 +214,7 @@ export const fakeAppsSteps = (
     )
   )
 
-  return [
+  const steps = [
     step(world, 'device', StepLabel.device, 1, checkDevice(world)),
     ...apps.flatMap((app, index) => prepareSteps(world, app, index)),
     step(world, 'sign-in', StepLabel.signIn, 1, signIn(world)),
@@ -248,4 +248,14 @@ export const fakeAppsSteps = (
     ),
     step(world, 'remember', StepLabel.remember, 1, quick)
   ]
+
+  // Orchestration tests prove grouping, queueing and recovery, not progress reporting. Hundreds of zero-timeout
+  // progress turns otherwise make those integration tests depend on how heavily the parallel test machine is loaded.
+  if (world.condensedRuns)
+    return steps.map((scripted) => ({
+      ...scripted,
+      run: async () => undefined
+    }))
+
+  return steps
 }

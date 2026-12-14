@@ -297,7 +297,8 @@ describe('the Apps page', () => {
     const backing = createFakeEngine({
       scenario: 'apps-updates-two-teams',
       delayMs: 0,
-      appleDelayMs: 0
+      appleDelayMs: 0,
+      condensedRuns: true
     })
     const installRuns = vi.spyOn(backing, 'installApps')
     const engine = createFakeEngineClient({

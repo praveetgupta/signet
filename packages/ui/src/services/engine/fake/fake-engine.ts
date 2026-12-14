@@ -228,13 +228,14 @@ export const createFakeEngine = ({
   appleDelayMs = DEFAULT_APPLE_DELAY_MS,
   appleAnswer = () =>
     new Promise<void>((resolve) => setTimeout(resolve, appleDelayMs)),
+  condensedRuns = false,
   devices = createFakeDeviceFeed(
     scenario === 'hot-plug',
     scenario === 'devices' ? showcaseDevices : undefined,
     scenario === 'local-network-denied'
   )
 }: FakeEngineOptions = {}): Engine => {
-  const world = createFakeWorld(scenario, delayMs, appleAnswer)
+  const world = createFakeWorld(scenario, delayMs, appleAnswer, condensedRuns)
   const deviceStates = createFakeDeviceStates(scenario)
   const { refreshed, updated, reinstalled, ...installed } = createFakeInstalled(
     scenario,

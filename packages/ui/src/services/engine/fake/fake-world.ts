@@ -24,6 +24,8 @@ export type FakeWorld = {
   readonly failed: Set<string>
   /** Accounts whose password was saved at sign-in: an expired session is renewed with it, without asking. */
   readonly savedPasswords: Set<string>
+  /** Run the same steps without their detailed inner progress work. */
+  readonly condensedRuns: boolean
   /** Accounts with a saved password that Apple wants a code for: signing in again asks only for the code. */
   readonly codeNeeded: Set<string>
 }
@@ -70,7 +72,8 @@ export const forgetAccount = (world: FakeWorld, accountId: string): void => {
 export const createFakeWorld = (
   scenario: FakeScenarioId,
   delayMs: number,
-  appleAnswer: () => Promise<void>
+  appleAnswer: () => Promise<void>,
+  condensedRuns = false
 ): FakeWorld => {
   const accounts = accountsFor(scenario)
   const expired = scenario === 'two-factor'
@@ -79,6 +82,7 @@ export const createFakeWorld = (
     scenario,
     delayMs,
     appleAnswer,
+    condensedRuns,
     accounts,
     signedIn: new Set(
       expired

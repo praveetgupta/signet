@@ -63,6 +63,8 @@ export type FakeEngineOptions = {
   readonly appleDelayMs?: number
   /** Replaces that wait (tests hold Apple's answer until they release it). */
   readonly appleAnswer?: () => Promise<void>
+  /** Keep the run steps and events but omit their detailed inner progress work (orchestration tests only). */
+  readonly condensedRuns?: boolean
 }
 
 export type TeamQuery = { readonly accountId: string; readonly teamId?: string }
