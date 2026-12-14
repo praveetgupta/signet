@@ -59,6 +59,7 @@ export type ProvisioningCapability =
   | { readonly kind: 'sign-in-with-apple' }
   | { readonly kind: 'wifi-aware' }
   | { readonly kind: 'low-latency-hls' }
+  | { readonly kind: 'extended-virtual-addressing' }
   | {
       readonly kind: 'data-protection'
       readonly level: 'complete' | 'unless-open' | 'until-first-auth'

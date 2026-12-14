@@ -783,10 +783,10 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   personal teams. For paid teams it also requests validly declared push notifications, associated
   domains, Siri, multipath networking, NFC tag reading, hotspot configuration, Access WiFi Information,
   AutoFill Credential Provider, Game Center, Network Extensions, Personal VPN, ClassKit,
-  Sign in with Apple, WiFi Aware and Low Latency HLS. Those paid-team capabilities use individual
-  developer-services v1 [`bundleIdCapabilities`](https://developer.apple.com/documentation/appstoreconnectapi/enable-a-capability)
-  endpoint, using Apple’s documented identifiers where they exist and xtool’s raw `WIFI_AWARE` type for
-  WiFi Aware; Sign in with Apple uses the primary-app-consent setting. WiFi Aware follows Apple’s documented
+  Sign in with Apple, WiFi Aware, Low Latency HLS and Extended Virtual Addressing. Those paid-team capabilities
+  use individual developer-services v1 [`bundleIdCapabilities`](https://developer.apple.com/documentation/appstoreconnectapi/enable-a-capability)
+  endpoint, using Apple’s documented identifiers where they exist, fastlane/Expo’s `EXTENDED_VIRTUAL_ADDRESSING`
+  evidence, and xtool’s raw `WIFI_AWARE` type for WiFi Aware; Sign in with Apple uses the primary-app-consent setting. WiFi Aware follows Apple’s documented
   [`Publish`/`Subscribe`](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.wifi-aware)
   values and can still be refused unless Apple has approved that managed capability for the team. On a reused
   App ID, Signet first reads the v1 relationship set: a matching capability is not created again, wrong settings

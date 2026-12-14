@@ -24,7 +24,8 @@ const declaredCapabilities = [
   { kind: 'classkit' },
   { kind: 'sign-in-with-apple' },
   { kind: 'wifi-aware' },
-  { kind: 'low-latency-hls' }
+  { kind: 'low-latency-hls' },
+  { kind: 'extended-virtual-addressing' }
 ] as const
 
 describe('capabilityFeatureUpdates', () => {
@@ -87,6 +88,10 @@ describe('v1CapabilityUpdates', () => {
       {
         featureKey: 'COREMEDIA_HLS_LOW_LATENCY',
         capabilityId: 'COREMEDIA_HLS_LOW_LATENCY'
+      },
+      {
+        featureKey: 'EXTENDED_VIRTUAL_ADDRESSING',
+        capabilityId: 'EXTENDED_VIRTUAL_ADDRESSING'
       }
     ])
   })

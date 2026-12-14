@@ -1,7 +1,8 @@
 // Legacy App ID feature keys for capabilities with evidence-backed Xcode/developer-services behavior. The opaque
 // keys are the same keys used by fastlane, Plume/OneDuo and AltSign; Apple's supported-capabilities table determines
 // free-team eligibility. Paid-team-only capabilities use developer-services v1 capability identifiers documented
-// by the App Store Connect API where Apple exposes them; WiFi Aware uses xtool's raw private `WIFI_AWARE` type.
+// by the App Store Connect API where Apple exposes them; Extended Virtual Addressing is corroborated by
+// fastlane/Expo, and WiFi Aware uses xtool's raw private `WIFI_AWARE` type.
 
 import type {
   CapabilityRequest,
@@ -36,7 +37,11 @@ const CAPABILITY_FEATURES: Record<
   classkit: { key: 'PKTJAN2017', free: false },
   'sign-in-with-apple': { key: 'APPLE_ID_AUTH', free: false },
   'wifi-aware': { key: 'WIFI_AWARE', free: false },
-  'low-latency-hls': { key: 'COREMEDIA_HLS_LOW_LATENCY', free: false }
+  'low-latency-hls': { key: 'COREMEDIA_HLS_LOW_LATENCY', free: false },
+  'extended-virtual-addressing': {
+    key: 'EXTENDED_VIRTUAL_ADDRESSING',
+    free: false
+  }
 }
 
 const V1_CAPABILITY_IDS: Partial<
@@ -56,7 +61,8 @@ const V1_CAPABILITY_IDS: Partial<
   classkit: 'CLASSKIT',
   'sign-in-with-apple': 'APPLE_ID_AUTH',
   'wifi-aware': 'WIFI_AWARE',
-  'low-latency-hls': 'COREMEDIA_HLS_LOW_LATENCY'
+  'low-latency-hls': 'COREMEDIA_HLS_LOW_LATENCY',
+  'extended-virtual-addressing': 'EXTENDED_VIRTUAL_ADDRESSING'
 }
 
 const DATA_PROTECTION_VALUES = {

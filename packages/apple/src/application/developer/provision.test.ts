@@ -439,7 +439,8 @@ describe('provisionApp increased memory capability', () => {
             { kind: 'associated-domains' },
             { kind: 'siri' },
             { kind: 'wifi-aware' },
-            { kind: 'low-latency-hls' }
+            { kind: 'low-latency-hls' },
+            { kind: 'extended-virtual-addressing' }
           ]
         }
       ]
@@ -480,7 +481,8 @@ describe('provisionApp increased memory capability', () => {
             { kind: 'classkit' },
             { kind: 'sign-in-with-apple' },
             { kind: 'wifi-aware' },
-            { kind: 'low-latency-hls' }
+            { kind: 'low-latency-hls' },
+            { kind: 'extended-virtual-addressing' }
           ]
         }
       ]
@@ -507,9 +509,10 @@ describe('provisionApp increased memory capability', () => {
       [mainIdentifier, 'CLASSKIT'],
       [mainIdentifier, 'APPLE_ID_AUTH'],
       [mainIdentifier, 'WIFI_AWARE'],
-      [mainIdentifier, 'COREMEDIA_HLS_LOW_LATENCY']
+      [mainIdentifier, 'COREMEDIA_HLS_LOW_LATENCY'],
+      [mainIdentifier, 'EXTENDED_VIRTUAL_ADDRESSING']
     ])
-    expect(h.capabilitySettings.at(-3)).toEqual([
+    expect(h.capabilitySettings.at(-4)).toEqual([
       {
         key: 'APPLE_ID_AUTH_APP_CONSENT',
         options: [{ key: 'PRIMARY_APP_CONSENT' }]
