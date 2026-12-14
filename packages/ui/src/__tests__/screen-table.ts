@@ -14,6 +14,7 @@ import {
   openCustomize,
   openPairDialog,
   openPairingFiles,
+  openPpssppDetails,
   openRequiredCustomize,
   pickPairable,
   planShown,
@@ -69,6 +70,10 @@ export const screens = {
   'preload-catalog-detail': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openCodeDetails()
+  },
+  'preload-catalog-detail-ppsspp': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openPpssppDetails()
   },
   'preload-customize': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

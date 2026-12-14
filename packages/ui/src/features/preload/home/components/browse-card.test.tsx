@@ -131,4 +131,20 @@ describe('BrowseCard catalog warnings', () => {
       screen.queryByText(t('preload.catalogWarnings.onDeviceAnisette'))
     ).toBeNull()
   })
+
+  it('shows the PPSSPP unencrypted-network warning before Add', async () => {
+    await renderInApp(
+      <BrowseCard
+        entry={entry('ppsspp')}
+        deviceIosVersion="17.4"
+        isAdded={false}
+        onAdd={noop}
+        onDetails={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.catalogWarnings.unencryptedNetworkFeatures'))
+    ).toBeDefined()
+  })
 })

@@ -42,6 +42,7 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   'livecontainer-sidestore': 'preload.catalogDetails.livecontainerSidestore',
   livecontainer: 'preload.catalogDetails.livecontainer',
   delta: 'preload.catalogDetails.delta',
+  ppsspp: 'preload.catalogDetails.ppsspp',
   armsx2: 'preload.catalogDetails.armsx2',
   play: 'preload.catalogDetails.play',
   tsumiru: 'preload.catalogDetails.tsumiru',
@@ -75,6 +76,7 @@ export const catalogWarningKeys: Readonly<
     'preload.catalogWarnings.onDeviceAnisette'
   ],
   livecontainer: ['preload.catalogWarnings.guestIsolation'],
+  ppsspp: ['preload.catalogWarnings.unencryptedNetworkFeatures'],
   stikdebug: [
     'preload.catalogWarnings.privilegedDebugger',
     'preload.catalogWarnings.unverifiedDdi'

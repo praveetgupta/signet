@@ -234,6 +234,8 @@ export type InstalledApp = {
   readonly bundleId: string
   readonly name: string
   readonly version?: string
+  /** The catalog release/tag it came from when bundle numbering differs (PPSSPP's v2.0 is 20000.0.0). */
+  readonly releaseVersion?: string
   readonly teamId: string
   /** When its profile expires, and with it the app; undefined when the device shows no profile for it. */
   readonly expiresAt?: Date

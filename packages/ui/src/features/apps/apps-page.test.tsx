@@ -92,6 +92,8 @@ describe('the Apps page', () => {
 
     expect(rows[0]).toContain(LIVECONTAINER)
     expect(rows[1]).toContain('SideStore')
+    expect(rows[1]).toContain('0.7.0-alpha')
+    expect(rows[1]).not.toContain('0.7.0-20260911.328+6032424a')
     expect(rows[2]).toContain('CometPlayer')
     expect(rows[1]).toContain(
       t('apps.from', { source: t('preload.sources.catalogName') })

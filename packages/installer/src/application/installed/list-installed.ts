@@ -128,12 +128,16 @@ export const listInstalledApps = async (
         if (!teamId) return []
 
         const marker = readMarker(app.raw, { bundleId: app.bundleId, teamId })
+        const origin = marker?.origin ?? record?.origin
+        const releaseVersion =
+          origin?.kind === 'catalog' ? origin.releaseVersion : undefined
 
         return [
           compact({
             bundleId: app.bundleId,
             name: app.name ?? record?.name ?? app.bundleId,
             version: app.shortVersion ?? app.version ?? record?.version,
+            releaseVersion,
             teamId,
             expiresAt: profile?.expiresAt,
             profileGone: profile ? undefined : (true as const),

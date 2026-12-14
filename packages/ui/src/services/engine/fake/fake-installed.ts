@@ -77,6 +77,7 @@ const seed = (scenario: string): FakeInstalledApp[] => {
       bundleId: sideStoreBundleId,
       name: sideStoreCustomize?.displayName ?? 'SideStore',
       version: '0.7.0-20260911.328+6032424a',
+      releaseVersion: '0.7.0-alpha',
       teamId: TEAM,
       expiresAt: inDays(5),
       record: {
@@ -88,14 +89,20 @@ const seed = (scenario: string): FakeInstalledApp[] => {
           {
             kind: 'catalog',
             appId: 'sidestore',
-            channel: 'stable'
+            channel: 'stable',
+            releaseVersion: '0.7.0-alpha'
           }
         ),
         ...(sideStoreCustomize ? { customize: sideStoreCustomize } : {})
       },
       marker: {
         originalBundleId: 'com.SideStore.SideStore',
-        origin: { kind: 'catalog', appId: 'sidestore', channel: 'stable' },
+        origin: {
+          kind: 'catalog',
+          appId: 'sidestore',
+          channel: 'stable',
+          releaseVersion: '0.7.0-alpha'
+        },
         certificateSerial: CERTIFICATE,
         ...(sideStoreCustomize ? { customize: sideStoreCustomize } : {})
       }
@@ -316,6 +323,7 @@ export const createFakeInstalled = (
         return {
           ...withNewProfile(app),
           version,
+          releaseVersion: release.releaseVersion,
           ...(marker ? { marker } : {}),
           ...(recordOf ? { record: recordOf } : {})
         }

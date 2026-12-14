@@ -226,24 +226,30 @@ export const tickSaveInstead = async () => {
   boxes[0]?.closest('ul')?.scrollIntoView({ block: 'start' })
 }
 
-/** Code's catalog details open in Preload, with its three review paragraphs and release facts loaded. */
-export const openCodeDetails = async () => {
+const openCatalogDetails = async (name: string, paragraphs: number) => {
   const button = await waitFor(() => {
     const found = [...all('main article button')].find(
-      (candidate) => candidate.textContent?.trim() === 'Code'
+      (candidate) => candidate.textContent?.trim() === name
     )
 
-    if (!(found instanceof HTMLElement)) throw new Error('no Code details yet')
+    if (!(found instanceof HTMLElement))
+      throw new Error(`no ${name} details yet`)
     return found
   })
   button.click()
   await waitFor(() => {
     expect(
       all('[role="dialog"] [data-slot="modal-body"] > div > p')
-    ).toHaveLength(3)
+    ).toHaveLength(paragraphs)
     expect(all('[role="dialog"] dt').length).toBeGreaterThanOrEqual(4)
   })
 }
+
+/** Code's catalog details open in Preload, with its three review paragraphs and release facts loaded. */
+export const openCodeDetails = () => openCatalogDetails('Code', 3)
+
+/** PPSSPP's catalog details open in Preload, with its six review paragraphs and release facts loaded. */
+export const openPpssppDetails = () => openCatalogDetails('PPSSPP', 6)
 
 /** Code's advanced identity choices open in Preload, with extension stripping unavailable. */
 export const openRequiredCustomize = async () => {

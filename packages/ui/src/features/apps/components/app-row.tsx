@@ -6,6 +6,7 @@ import { AppRunLine } from '@ui/features/apps/components/app-run-line.tsx'
 import { ExpiryLabel } from '@ui/features/apps/components/expiry-label.tsx'
 import { PairingTag } from '@ui/features/apps/components/pairing-tag.tsx'
 import type { AppRunState, AppView } from '@ui/features/apps/types.ts'
+import { displayVersionOf } from '@ui/features/apps/utils/app-version.ts'
 import { CheckSideStoreButton } from '@ui/features/repair/components/check-sidestore-button.tsx'
 import { isSideStore } from '@ui/features/repair/utils/is-sidestore.ts'
 import { useAppIcon } from '@ui/hooks/queries/use-app-icon.ts'
@@ -43,6 +44,7 @@ export const AppRow = ({
   const onUpdatePress = () => onUpdate(view)
   const onRemovePress = () => onRemove(view)
   const icon = useAppIcon(view.iconUrl).data
+  const displayVersion = displayVersionOf(app)
 
   return (
     <li
@@ -53,9 +55,9 @@ export const AppRow = ({
         <div className="flex min-w-0 flex-col gap-1">
           <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-semibold">
             {app.name}
-            {app.version ? (
+            {displayVersion ? (
               <span className="font-normal text-muted text-sm">
-                {app.version}
+                {displayVersion}
               </span>
             ) : null}
             {needsPairing ? (

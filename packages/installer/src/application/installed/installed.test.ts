@@ -229,6 +229,7 @@ describe('installed apps', () => {
       udid: UDID,
       teamIds: [FREE_TEAM.id]
     })
+    expect(installedSideStore?.releaseVersion).toBe('1.0')
     expect(installedSideStore?.record?.origin).toMatchObject({
       kind: 'catalog',
       releaseVersion: '1.0',

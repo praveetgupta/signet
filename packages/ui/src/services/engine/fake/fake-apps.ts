@@ -43,7 +43,14 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true,
     size: 207_457_043
   },
-  ppsspp: { name: 'PPSSPP', version: '2.0', extensions: 0, isCatalog: true },
+  ppsspp: {
+    name: 'PPSSPP',
+    version: '20000.0.0',
+    releaseVersion: 'v2.0',
+    extensions: 0,
+    isCatalog: true,
+    size: 20_422_762
+  },
   armsx2: {
     name: 'ARMSX2',
     version: 'iOSv2.6.1',
