@@ -1503,7 +1503,6 @@
       "ppsspp": "Hrajte hry pro PSP s vykreslováním ve vysokém rozlišení a podporou ovladačů.",
       "armsx2": "Hrajte hry PS2 s nativní emulací ARM64, JIT a ovládáním jednotlivých her.",
       "play": "Hrajte hry PS2 s bezplatným emulátorem open source a vestavěnou náhradou BIOSu.",
-      "manicemu": "Hrajte retro hry na mnoha systémech s uloženými pozicemi, ovladači a vyladěnou knihovnou.",
       "aidoku": "Čtěte mangu s přizpůsobitelnou knihovnou a offline stahováním.",
       "tsumiru": "Čtěte manga a webtoons ze svého vlastního serveru Suwayomi.",
       "itorrent": "Torrent klient. Používá Firebase Analytics.",

@@ -52,12 +52,6 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true,
     size: 3_588_658
   },
-  manicemu: {
-    name: 'Manic EMU',
-    version: '2.0.2',
-    extensions: 1,
-    isCatalog: true
-  },
   aidoku: { name: 'Aidoku', version: '0.9.1', extensions: 0, isCatalog: true },
   tsumiru: {
     name: 'Tsumiru',

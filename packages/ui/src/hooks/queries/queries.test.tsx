@@ -60,7 +60,6 @@ describe('query hooks over the fake Engine', () => {
       'ppsspp',
       'armsx2',
       'play',
-      'manicemu',
       'aidoku',
       'tsumiru',
       'itorrent',

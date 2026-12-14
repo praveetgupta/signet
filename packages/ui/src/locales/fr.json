@@ -1503,7 +1503,6 @@
       "ppsspp": "Joue à des jeux PSP avec rendu haute résolution et prise en charge des manettes.",
       "armsx2": "Jouez à des jeux PS2 avec l'émulation native ARM64, JIT et le contrôle par jeu.",
       "play": "Jouez à des jeux PS2 avec un émulateur open source gratuit et un remplacement du BIOS intégré.",
-      "manicemu": "Joue à des jeux rétro de nombreux systèmes avec sauvegardes instantanées, manettes et une bibliothèque soignée.",
       "aidoku": "Lis des mangas avec une bibliothèque personnalisable et des téléchargements hors ligne.",
       "tsumiru": "Lisez des mangas et des webtoons depuis votre propre serveur Suwayomi.",
       "itorrent": "Client torrent. Utilise Firebase Analytics.",

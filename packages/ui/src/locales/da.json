@@ -1503,7 +1503,6 @@
       "ppsspp": "Spil PSP-spil med rendering i høj opløsning og controllerunderstøttelse.",
       "armsx2": "Spil PS2-spil med indbygget ARM64-emulering, JIT og kontrol per spil.",
       "play": "Spil PS2-spil med en gratis open source-emulator og indbygget BIOS-erstatning.",
-      "manicemu": "Spil retrospil på mange systemer med gemmepunkter, controllere og et velplejet bibliotek.",
       "aidoku": "Læs manga med et tilpasseligt bibliotek og offline-downloads.",
       "tsumiru": "Læs manga og webtoons fra din egen Suwayomi-server.",
       "itorrent": "Torrentklient. Bruger Firebase Analytics.",

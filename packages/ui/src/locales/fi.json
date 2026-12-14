@@ -1503,7 +1503,6 @@
       "ppsspp": "Pelaa PSP-pelejä korkearesoluutisella renderöinnillä ja ohjaintuella.",
       "armsx2": "Pelaa PS2-pelejä alkuperäisellä ARM64-emulaatiolla, JIT:llä ja pelikohtaisella ohjauksella.",
       "play": "Pelaa PS2-pelejä ilmaisella avoimen lähdekoodin emulaattorilla ja sisäänrakennetulla BIOS-korvauksella.",
-      "manicemu": "Pelaa retropelejä monilla järjestelmillä tallennustiloilla, ohjaimilla ja viimeistellyllä kirjastolla.",
       "aidoku": "Lue mangaa muokattavalla kirjastolla ja offline-latauksilla.",
       "tsumiru": "Lue mangaa ja webtooneja omalta Suwayomi-palvelimeltasi.",
       "itorrent": "Torrent-ohjelma. Käyttää Firebase Analyticsia.",

@@ -1503,7 +1503,6 @@
       "ppsspp": "Játsszon PSP-játékokkal nagy felbontású megjelenítéssel és vezérlőtámogatással.",
       "armsx2": "Játssz PS2 játékokat natív ARM64 emulációval, JIT-vel és játékonkénti vezérléssel.",
       "play": "Játssz PS2 játékokat ingyenes nyílt forráskódú emulátorral és beépített BIOS-cserével.",
-      "manicemu": "Játsszon retró játékokkal számos rendszeren mentési állapotokkal, vezérlőkkel és gondozott könyvtárral.",
       "aidoku": "Olvasson mangát testreszabható könyvtárral és offline letöltésekkel.",
       "tsumiru": "Olvasson mangákat és webfilmeket saját Suwayomi szerveréről.",
       "itorrent": "Torrentkliens. Firebase Analytics-et használ.",

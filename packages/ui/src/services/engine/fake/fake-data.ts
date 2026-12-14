@@ -221,24 +221,6 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
-    id: 'manicemu',
-    name: 'Manic EMU',
-    bundleId: 'com.aoshuang.manicemu',
-    kind: 'app',
-    license: 'AGPL-3.0 / GPL cores',
-    minimumIos: '15.0',
-    iconUrl:
-      'https://raw.githubusercontent.com/Manic-EMU/ManicEMU/083254ea2be2195fec5035bdf88dbc61a8b67ead/ManicEmu/ManicEmu/Resources/Assets.xcassets/AppIcon.appiconset/180.png',
-    channels: {
-      stable: {
-        github: {
-          repo: 'Manic-EMU/ManicEMU',
-          asset: 'ManicEMU.*.SideloadJIT.ipa'
-        }
-      }
-    }
-  },
-  {
     id: 'aidoku',
     name: 'Aidoku',
     bundleId: 'app.aidoku.Aidoku',

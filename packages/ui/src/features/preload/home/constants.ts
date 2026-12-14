@@ -11,7 +11,6 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
     ppsspp: 'preload.catalog.ppsspp',
     armsx2: 'preload.catalog.armsx2',
     play: 'preload.catalog.play',
-    manicemu: 'preload.catalog.manicemu',
     aidoku: 'preload.catalog.aidoku',
     tsumiru: 'preload.catalog.tsumiru',
     itorrent: 'preload.catalog.itorrent',

@@ -1503,7 +1503,6 @@
       "ppsspp": "以高分辨率渲染和控制器支持游玩 PSP 游戏。",
       "armsx2": "使用本机 ARM64 仿真、JIT 和每游戏控制来玩 PS2 游戏。",
       "play": "使用免费的开源模拟器和内置 BIOS 替代品玩 PS2 游戏。",
-      "manicemu": "以即时存档、控制器和精致的游戏库游玩多种系统的复古游戏。",
       "aidoku": "以可自定义的书库和离线下载阅读漫画。",
       "tsumiru": "从您自己的 Suwayomi 服务器阅读漫画和网络漫画。",
       "itorrent": "Torrent 客户端。使用 Firebase Analytics。",

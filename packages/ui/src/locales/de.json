@@ -1503,7 +1503,6 @@
       "ppsspp": "Spiele PSP-Spiele mit hochauflösendem Rendering und Controller-Unterstützung.",
       "armsx2": "Spiele PS2-Spiele mit nativer ARM64-Emulation, JIT und spielbezogenen Einstellungen.",
       "play": "PS2-Spiele mit einem kostenlosen Open-Source-Emulator ganz ohne BIOS-Datei.",
-      "manicemu": "Spiele Retrospiele vieler Systeme mit Speicherständen, Controllern und einer gepflegten Bibliothek.",
       "aidoku": "Lies Manga mit einer anpassbaren Bibliothek und Offline-Downloads.",
       "tsumiru": "Lies Manga und Webtoons von deinem eigenen Suwayomi-Server.",
       "itorrent": "Torrent-Client. Nutzt Firebase Analytics.",
