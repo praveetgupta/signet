@@ -541,7 +541,13 @@ export const fakeCatalogApps: CatalogApp[] = [
       'https://raw.githubusercontent.com/utmapp/UTM/3d4b8d8cb1ce93a8b1a9610695c12487685f0c15/Platform/Assets.xcassets/AppIcon.appiconset/icon_60pt%403x.png',
     channels: {
       stable: {
-        github: { repo: 'utmapp/UTM', asset: 'UTM.ipa' }
+        github: {
+          repo: 'utmapp/UTM',
+          tag: 'v5.0.9-2',
+          asset: 'UTM.ipa'
+        },
+        sha256:
+          '81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5'
       }
     }
   },
@@ -556,7 +562,13 @@ export const fakeCatalogApps: CatalogApp[] = [
       'https://raw.githubusercontent.com/utmapp/UTM/3d4b8d8cb1ce93a8b1a9610695c12487685f0c15/Platform/Assets.xcassets/AppIcon.appiconset/icon_60pt%403x.png',
     channels: {
       stable: {
-        github: { repo: 'utmapp/UTM', asset: 'UTM-SE.ipa' }
+        github: {
+          repo: 'utmapp/UTM',
+          tag: 'v5.0.9-2',
+          asset: 'UTM-SE.ipa'
+        },
+        sha256:
+          'cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330'
       }
     }
   },

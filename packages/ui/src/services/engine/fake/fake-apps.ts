@@ -159,12 +159,19 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true,
     size: 41_096_850
   },
-  utm: { name: 'UTM', version: '5.0.9', extensions: 1, isCatalog: true },
+  utm: {
+    name: 'UTM',
+    version: '5.0.9',
+    extensions: 1,
+    isCatalog: true,
+    size: 150_730_029
+  },
   'utm-se': {
     name: 'UTM SE',
     version: '5.0.9',
     extensions: 1,
-    isCatalog: true
+    isCatalog: true,
+    size: 237_418_770
   },
   stikdebug: {
     name: 'StikDebug',

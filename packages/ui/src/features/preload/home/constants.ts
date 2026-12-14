@@ -54,7 +54,9 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   provenance: 'preload.catalogDetails.provenance',
   dolphinios: 'preload.catalogDetails.dolphinios',
   vcmi: 'preload.catalogDetails.vcmi',
-  xenios: 'preload.catalogDetails.xenios'
+  xenios: 'preload.catalogDetails.xenios',
+  utm: 'preload.catalogDetails.utm',
+  'utm-se': 'preload.catalogDetails.utmSe'
 }
 
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */
