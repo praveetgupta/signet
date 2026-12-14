@@ -254,6 +254,9 @@ export const openPpssppDetails = () => openCatalogDetails('PPSSPP', 6)
 /** Reynard's catalog details open in Preload, with its six review paragraphs and release facts loaded. */
 export const openReynardDetails = () => openCatalogDetails('Reynard', 6)
 
+/** iTorrent's catalog details open in Preload, with its six review paragraphs and release facts loaded. */
+export const openItorrentDetails = () => openCatalogDetails('iTorrent', 6)
+
 /** Code's advanced identity choices open in Preload, with extension stripping unavailable. */
 export const openRequiredCustomize = async () => {
   const add = await waitFor(() => {

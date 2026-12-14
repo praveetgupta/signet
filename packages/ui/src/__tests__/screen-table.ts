@@ -12,6 +12,7 @@ import {
   openAddAllToSideStore,
   openCodeDetails,
   openCustomize,
+  openItorrentDetails,
   openPairDialog,
   openPairingFiles,
   openPpssppDetails,
@@ -75,6 +76,10 @@ export const screens = {
   'preload-catalog-detail-ppsspp': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openPpssppDetails()
+  },
+  'preload-catalog-detail-itorrent': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openItorrentDetails()
   },
   'preload-catalog-detail-reynard': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

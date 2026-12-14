@@ -78,6 +78,10 @@ export const catalogWarningKeys: Readonly<
   ],
   livecontainer: ['preload.catalogWarnings.guestIsolation'],
   ppsspp: ['preload.catalogWarnings.unencryptedNetworkFeatures'],
+  itorrent: [
+    'preload.catalogWarnings.swarmVisibility',
+    'preload.catalogWarnings.analyticsNoOptOut'
+  ],
   reynard: [
     'preload.catalogWarnings.defaultGoogleSuggestions',
     'preload.catalogWarnings.unverifiedDdi'

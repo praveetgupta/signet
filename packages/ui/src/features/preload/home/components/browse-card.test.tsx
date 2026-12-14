@@ -151,6 +151,25 @@ describe('BrowseCard catalog warnings', () => {
     ).toBeDefined()
   })
 
+  it('shows iTorrent swarm and analytics warnings before Add', async () => {
+    await renderInApp(
+      <BrowseCard
+        entry={entry('itorrent')}
+        deviceIosVersion="17.4"
+        isAdded={false}
+        onAdd={noop}
+        onDetails={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.catalogWarnings.swarmVisibility'))
+    ).toBeDefined()
+    expect(
+      screen.getByText(t('preload.catalogWarnings.analyticsNoOptOut'))
+    ).toBeDefined()
+  })
+
   it('shows the PPSSPP unencrypted-network warning before Add', async () => {
     await renderInApp(
       <BrowseCard

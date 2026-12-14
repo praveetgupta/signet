@@ -252,7 +252,7 @@ describe('SideStore links', () => {
     const torrent = await screen.findByRole('dialog')
 
     expect(
-      within(torrent).getByText(/Crashlytics for usage analytics/)
+      within(torrent).getByText(/always active, with no in-app opt-out/)
     ).toBeDefined()
     expect(
       within(torrent).queryByText(t('preload.catalog.itorrent'))

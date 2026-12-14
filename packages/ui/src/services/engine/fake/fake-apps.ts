@@ -77,7 +77,8 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     name: 'iTorrent',
     version: '2.3.0',
     extensions: 1,
-    isCatalog: true
+    isCatalog: true,
+    size: 25_073_464
   },
   code: {
     name: 'Code',
