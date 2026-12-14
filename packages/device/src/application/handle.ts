@@ -73,8 +73,9 @@ export type DeviceHandle = {
   pairingTargets(teamIds: Iterable<string>): Promise<PairingTarget[]>
   /**
    * Writes this host's pairing file to the confirmed `targets`, enabling Wi-Fi debugging first, and verifies
-   * each write, and on iOS 17.4 and later SideStore's remote pairing next to it. The file grants lockdown access, so
-   * targets are always explicit. Returns what was written.
+   * each write, and on iOS 17.4 and later SideStore's remote pairing next to it. Remote-only and merged targets fail
+   * with `device.remote_pairing_unavailable` when the remote pairing they require cannot be made or reused. The file
+   * grants lockdown access, so targets are always explicit. Returns what was written.
    */
   placePairingFile(
     targets: readonly PairingFileTarget[],

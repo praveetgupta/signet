@@ -15,7 +15,7 @@ import { readMarker } from '@installer/application/installed/marker.ts'
 import type { DirectDownloads } from '@installer/domain/ports/types.ts'
 import { PromptKind } from '@installer/domain/prompts.ts'
 import type { AppSource } from '@installer/domain/types.ts'
-import { ErrorCode } from '@signet/kernel'
+import { ErrorCode, SignetError } from '@signet/kernel'
 import { DeviceFamily } from '@signet/signer'
 
 // Building SideStore's real .p12 needs a real certificate; the tests only check that SideStore gets one.
@@ -494,6 +494,41 @@ describe('installApps', () => {
         }
       ]
     ])
+  })
+
+  it('fails honestly at the pairing step when remote-only pairing cannot be created, then resumes', async () => {
+    const h = createHarness({
+      device: {
+        remotePairing: true,
+        placePairingErrors: [
+          new SignetError(ErrorCode.RemotePairingUnavailable)
+        ]
+      }
+    })
+    const input = install([{ kind: 'catalog', appId: 'stikdebug' }])
+    const failed = await h.engine.installApps(input, { onPrompt: scripted() })
+      .result
+    if (failed.status !== 'failed') throw new Error('the run should fail')
+
+    expect(failed.failedStep).toBe('pairing-0')
+    expect(failed.error.code).toBe(ErrorCode.RemotePairingUnavailable)
+    const sessionsBeforeResume = h.devices.calls.opened
+    expect(h.engine.classify(failed.error).recovery).toEqual([
+      'reconnect-device',
+      'unlock-device',
+      'retry'
+    ])
+    expect(h.devices.calls.installs).toHaveLength(1)
+
+    const resumed = await h.engine.installApps(input, {
+      resume: failed.checkpoint,
+      onPrompt: scripted()
+    }).result
+
+    expect(resumed.status).toBe('completed')
+    expect(h.devices.calls.opened).toBe(sessionsBeforeResume + 1)
+    expect(h.devices.calls.installs).toHaveLength(1)
+    expect(h.devices.calls.placed).toHaveLength(2)
   })
 
   it('gives Feather a merged pairing target and Reynard a remote-only target', async () => {

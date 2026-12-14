@@ -506,6 +506,10 @@
         "title": "Cihazın tüneli açılmadı",
         "body": "Signet, iOS 17.4 ve sonrasının kablo üzerinden sunduğu güvenli tüneli açamadı. Cihazın iOS 17.4 veya üstünü çalıştırdığını denetleyin, yeniden bağlayın ve yeniden deneyin."
       },
+      "remote_pairing_unavailable": {
+        "title": "Uzaktan eşleştirme oluşturulmadı",
+        "body": "Bu uygulamanın iOS 17.4+ uzaktan eşleştirme dosyasına ihtiyacı var. Cihazı kabloyla bağlayın, kilidini açın ve istenirse Güven'e dokunun, ardından yeniden deneyin; zaten kurulu olan her şey kurulu kalır."
+      },
       "pairing_code_wrong": {
         "title": "Kod eşleşmedi",
         "body": "Yazılan kod, cihazın gösterdiği kod değil. Cihazın ekranındaki kodu denetleyin ve yeniden deneyin."

@@ -506,6 +506,10 @@
         "title": "Der Tunnel zum Gerät ließ sich nicht öffnen",
         "body": "Signet konnte den sicheren Tunnel nicht öffnen, den iOS 17.4 und neuer über das Kabel anbieten. Prüfe, ob auf dem Gerät iOS 17.4 oder neuer läuft, verbinde es erneut und versuche es noch einmal."
       },
+      "remote_pairing_unavailable": {
+        "title": "Die Remote-Kopplung wurde nicht erstellt",
+        "body": "Diese App benötigt die Remote-Pairing-Datei für iOS 17.4+. Verbinde das Gerät per Kabel, entsperre es und tippe auf „Vertrauen“, wenn du dazu aufgefordert wirst. Versuche es dann erneut. Alles, was bereits installiert ist, bleibt installiert."
+      },
       "pairing_code_wrong": {
         "title": "Der Code stimmt nicht",
         "body": "Der eingegebene Code ist nicht der, den das Gerät anzeigt. Prüfe den Code auf seinem Bildschirm und versuche es erneut."

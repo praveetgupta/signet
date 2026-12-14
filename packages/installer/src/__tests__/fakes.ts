@@ -30,7 +30,11 @@ import type {
   PairingTarget,
   RemotePairingState
 } from '@signet/device'
-import { remotePairingTargets } from '@signet/device'
+import {
+  parseVersion,
+  remotePairingTargets,
+  supportsRemotePairing
+} from '@signet/device'
 import {
   bytesFileSource,
   createDict,
@@ -97,7 +101,7 @@ export const memoryScratch = (): ScratchStore & {
 // --- device -------------------------------------------------------------------------------------------------
 
 export type FakeDeviceOptions = {
-  /** iOS 17.4 or later: placing the pairing file also gives SideStore its remote pairing. */
+  /** The device answers the iOS 17.4+ remote-pairing service (default: unavailable, as a failed USB-only setup can be). */
   remotePairing?: boolean
   /** What the device says about this computer's saved remote pairing (default: none saved). */
   savedRemotePairing?: RemotePairingState
@@ -184,6 +188,21 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
     path: target.path,
     ...(target.mode ? { mode: target.mode } : {})
   })
+  const remoteWriteAllowed = (
+    supportsRemote: boolean,
+    serviceAnswers: boolean,
+    requiresRemote: boolean,
+    explicitlyDisabled: boolean,
+    hasDirectRemote: boolean
+  ): boolean => {
+    if (!supportsRemote) return false
+    if (!serviceAnswers) {
+      if (requiresRemote)
+        throw new SignetError(ErrorCode.RemotePairingUnavailable)
+      return false
+    }
+    return !explicitlyDisabled || hasDirectRemote
+  }
   const uniqueTargets = (targets: readonly AppFileTarget[]) => [
     ...new Map(targets.map((target) => [fileKey(target), target])).values()
   ]
@@ -248,11 +267,11 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
         [...installed].filter(([bundleId]) => bundleIds.includes(bundleId))
       ),
     pairingTargets: async () => options.pairingTargets ?? [],
-    // On iOS 17.4 and later (`remotePairing`), SideStore also gets its remote pairing file; remote-only targets
-    // get that file directly and never the classic lockdown pairing.
+    // Mirrors the real formats: separate classic targets can fall back without remote pairing, while remote-only
+    // and modern merged targets fail when the device cannot provide the remote pairing they require.
     placePairingFile: async (
       targets: readonly PairingFileTarget[],
-      placeOptions?: unknown
+      placeOptions?: { remotePairing?: boolean }
     ) => {
       calls.placed.push([...targets])
       calls.placedOptions.push(placeOptions)
@@ -270,15 +289,23 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
         .filter((target) => target.format === 'merged')
         .map(locationOf)
       for (const target of classic) files.set(fileKey(target), pairingPlist)
-      const remote =
-        options.remotePairing || directRemote.length > 0
-          ? uniqueTargets([...directRemote, ...remotePairingTargets(classic)])
-          : []
-      const merged =
-        mergedTargets.length > 0 &&
-        (options.remotePairing || directRemote.length > 0)
-          ? mergedTargets
-          : []
+      const supportsRemote = supportsRemotePairing(
+        parseVersion(options.productVersion ?? '18.0')
+      )
+      const serviceAnswers = options.remotePairing === true
+      const explicitlyDisabled = placeOptions?.remotePairing === false
+      const canWriteRemote = remoteWriteAllowed(
+        supportsRemote,
+        serviceAnswers,
+        directRemote.length > 0 ||
+          (mergedTargets.length > 0 && !explicitlyDisabled),
+        explicitlyDisabled,
+        directRemote.length > 0
+      )
+      const remote = canWriteRemote
+        ? uniqueTargets([...directRemote, ...remotePairingTargets(classic)])
+        : []
+      const merged = canWriteRemote ? mergedTargets : []
       if (remote.length > 0) {
         for (const target of remote)
           files.set(fileKey(target), remotePairingPlist)

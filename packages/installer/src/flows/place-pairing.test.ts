@@ -5,6 +5,7 @@ import { createHarness, scripted } from '@installer/__tests__/harness.ts'
 import { PromptKind } from '@installer/domain/prompts.ts'
 import type { RunEvent } from '@installer/engine/types.ts'
 import type { PairingTarget } from '@signet/device'
+import { ErrorCode, SignetError } from '@signet/kernel'
 
 const target = (
   bundleId: string,
@@ -31,7 +32,7 @@ const pairingTargets = [
 
 describe('placePairing', () => {
   it('asks which apps get the pairing file and places it there', async () => {
-    const h = createHarness({ device: { pairingTargets } })
+    const h = createHarness({ device: { pairingTargets, remotePairing: true } })
     const prompts = scripted({
       [PromptKind.ChoosePairingApps]: () => ['com.stik.stikdebug']
     })
@@ -80,6 +81,38 @@ describe('placePairing', () => {
     ).toMatchObject({
       detail: { kind: 'pairing', apps: ['Playport'], remote: true }
     })
+  })
+
+  it('fails recoverably when a chosen remote-only app cannot receive its pairing', async () => {
+    const stikdebug = pairingTargets[2] as PairingTarget
+    const h = createHarness({
+      device: {
+        pairingTargets,
+        remotePairing: true,
+        placePairingErrors: [
+          new SignetError(ErrorCode.RemotePairingUnavailable)
+        ]
+      }
+    })
+    const input = {
+      udid: UDID,
+      accountId: ACCOUNT,
+      bundleIds: [stikdebug.bundleId]
+    }
+    const failed = await h.engine.placePairing(input, { onPrompt: scripted() })
+      .result
+    if (failed.status !== 'failed') throw new Error('the run should fail')
+
+    expect(failed.failedStep).toBe('place')
+    expect(failed.error.code).toBe(ErrorCode.RemotePairingUnavailable)
+
+    const resumed = await h.engine.placePairing(input, {
+      resume: failed.checkpoint,
+      onPrompt: scripted()
+    }).result
+
+    expect(resumed.status).toBe('completed')
+    expect(h.devices.calls.placed).toHaveLength(2)
   })
 
   it('keeps existing files when asked to, without prompting for given apps', async () => {

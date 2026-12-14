@@ -506,6 +506,10 @@
         "title": "De tunnel van het apparaat is niet geopend",
         "body": "Signet kon de beveiligde tunnel die iOS 17.4 en nieuwer via de kabel bieden niet openen. Controleer of het apparaat iOS 17.4 of nieuwer draait, verbind het opnieuw en probeer het opnieuw."
       },
+      "remote_pairing_unavailable": {
+        "title": "De koppeling op afstand is niet gemaakt",
+        "body": "Deze app heeft het iOS 17.4+-bestand voor externe koppeling nodig. Verbind het apparaat via een kabel, ontgrendel het en tik op Vertrouwen als daarom wordt gevraagd, en probeer het vervolgens opnieuw; alles wat al geïnstalleerd is, blijft geïnstalleerd."
+      },
       "pairing_code_wrong": {
         "title": "De code komt niet overeen",
         "body": "De ingevoerde code is niet de code die het apparaat toont. Controleer de code op het scherm en probeer het opnieuw."

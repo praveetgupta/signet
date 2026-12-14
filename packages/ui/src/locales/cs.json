@@ -506,6 +506,10 @@
         "title": "Tunel zařízení se neotevřel",
         "body": "Signet nemohl otevřít zabezpečený tunel, který iOS 17.4 a novější nabízejí přes kabel. Zkontroluj, že na zařízení běží iOS 17.4 nebo novější, znovu ho připoj a zkus to znovu."
       },
+      "remote_pairing_unavailable": {
+        "title": "Vzdálené párování nebylo vytvořeno",
+        "body": "Tato aplikace potřebuje soubor pro vzdálené párování iOS 17.4+. Připojte zařízení kabelem, odemkněte ho a na dotaz klepněte na Důvěřovat a zkuste to znovu; vše, co je již nainstalováno, zůstane nainstalováno."
+      },
       "pairing_code_wrong": {
         "title": "Kód nesouhlasí",
         "body": "Zadaný kód není ten, který zařízení zobrazuje. Zkontroluj kód na jeho obrazovce a zkus to znovu."

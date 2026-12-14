@@ -112,7 +112,8 @@ export type PlacePairingOptions = {
   /**
    * Also write remote-pairing targets on iOS 17.4 and later (default true): made or reused, then written beside a
    * classic target or inside a merged target. A target explicitly marked `format: "remote"` is remote-only and is
-   * still written when this is false; it has no classic fallback.
+   * still attempted when this is false; it has no classic fallback. When a target requires the remote pairing and it
+   * cannot be made or reused, placement fails with `device.remote_pairing_unavailable` rather than reporting success.
    */
   readonly remotePairing?: boolean
   /** Making the remote pairing shows the Trust prompt and waits for the user. */

@@ -506,6 +506,10 @@
         "title": "Tunel uređaja nije se otvorio",
         "body": "Signet nije mogao otvoriti sigurni tunel koji iOS 17.4 i noviji nude preko kabela. Provjeri radi li uređaj na iOS-u 17.4 ili novijem, ponovno ga spoji i pokušaj ponovno."
       },
+      "remote_pairing_unavailable": {
+        "title": "Daljinsko uparivanje nije stvoreno",
+        "body": "Ova aplikacija treba iOS 17.4+ datoteku za daljinsko uparivanje. Povežite uređaj kabelom, otključajte ga i dodirnite Vjeruj ako se to od vas zatraži, zatim pokušajte ponovno; sve što je već instalirano ostaje instalirano."
+      },
       "pairing_code_wrong": {
         "title": "Kôd se nije podudarao",
         "body": "Upisani kôd nije onaj koji uređaj prikazuje. Provjeri kôd na njegovu zaslonu i pokušaj ponovno."

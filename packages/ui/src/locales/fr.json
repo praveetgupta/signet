@@ -506,6 +506,10 @@
         "title": "Le tunnel de l’appareil ne s’est pas ouvert",
         "body": "Signet n’a pas pu ouvrir le tunnel sécurisé qu’iOS 17.4 et ultérieur proposent par le câble. Vérifie que l’appareil tourne sous iOS 17.4 ou ultérieur, rebranche-le et réessaie."
       },
+      "remote_pairing_unavailable": {
+        "title": "L'appairage à distance n'a pas été créé",
+        "body": "Cette application nécessite le fichier de couplage à distance iOS 17.4+. Connectez l'appareil par câble, déverrouillez-le et appuyez sur Confiance si demandé, puis réessayez ; tout ce qui est déjà installé reste installé."
+      },
       "pairing_code_wrong": {
         "title": "Le code ne correspond pas",
         "body": "Le code saisi n’est pas celui qu’affiche l’appareil. Vérifie le code sur son écran et réessaie."

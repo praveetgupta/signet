@@ -61,7 +61,8 @@ export const fakeScenarioIds = [
   'pairing-backoff',
   'pairing-screen-closed',
   'plan-download',
-  'sidestore-unsupported'
+  'sidestore-unsupported',
+  'remote-pairing-fails'
 ] as const
 
 /** The step each failing scenario stops at, once. */
@@ -86,7 +87,11 @@ export const fakeFailures: Partial<Record<FakeScenarioId, FakeFailure>> = {
   'wrong-app': { stepId: 'inspect-0', code: ErrorCode.WrongApp },
   'duplicate-ids': { stepId: 'app-ids', code: ErrorCode.DuplicateBundleIds },
   'unsupported-ios': { stepId: 'inspect-0', code: ErrorCode.UnsupportedIos },
-  anisette: { stepId: 'sign-in', code: ErrorCode.AnisetteUnavailable }
+  anisette: { stepId: 'sign-in', code: ErrorCode.AnisetteUnavailable },
+  'remote-pairing-fails': {
+    stepId: 'pairing-0',
+    code: ErrorCode.RemotePairingUnavailable
+  }
 }
 
 export const isFakeScenarioId = (value: unknown): value is FakeScenarioId =>

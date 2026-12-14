@@ -312,7 +312,7 @@ describe('pairing files per app', () => {
   })
 
   it('makes a new remote pairing for the apps that read one', async () => {
-    const h = harnessWith('26.0')
+    const h = harnessWith('26.0', new Map(), true)
 
     await h.engine.newRemotePairing(QUERY)
 
@@ -329,6 +329,17 @@ describe('pairing files per app', () => {
     )
     expect(h.devices.calls.placedOptions.at(-1)).toEqual({
       newRemotePairing: true
+    })
+  })
+
+  it('fails manual and new-remote placement honestly when the device cannot provide remote pairing', async () => {
+    const h = harnessWith('18.0')
+
+    await expect(
+      h.engine.placeAppPairing({ ...QUERY, bundleId: PLAYPORT })
+    ).rejects.toMatchObject({ code: ErrorCode.RemotePairingUnavailable })
+    await expect(h.engine.newRemotePairing(QUERY)).rejects.toMatchObject({
+      code: ErrorCode.RemotePairingUnavailable
     })
   })
 

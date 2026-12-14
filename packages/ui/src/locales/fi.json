@@ -506,6 +506,10 @@
         "title": "Laitteen tunneli ei avautunut",
         "body": "Signet ei voinut avata suojattua tunnelia, jota iOS 17.4 ja uudemmat tarjoavat kaapelin yli. Tarkista, että laitteessa on iOS 17.4 tai uudempi, kytke se uudelleen ja yritä uudelleen."
       },
+      "remote_pairing_unavailable": {
+        "title": "Etäparia ei luotu",
+        "body": "Tämä sovellus tarvitsee iOS 17.4+-etäpariliitostiedoston. Yhdistä laite kaapelilla, avaa se ja napauta Trust pyydettäessä ja yritä sitten uudelleen. kaikki jo asennettu pysyy asennettuna."
+      },
       "pairing_code_wrong": {
         "title": "Koodi ei täsmännyt",
         "body": "Syötetty koodi ei ole se, jonka laite näyttää. Tarkista koodi sen näytöltä ja yritä uudelleen."

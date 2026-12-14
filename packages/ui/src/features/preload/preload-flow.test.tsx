@@ -872,6 +872,46 @@ describe('the Preload page', () => {
     // A whole run through the app: slow CI runners (Windows timers) need more than the default 5 s.
   }, 15_000)
 
+  it('shows the precise remote-pairing failure and resumes at the pairing step', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload', { scenario: 'remote-pairing-fails' })
+    await addFromCatalog(user, 'StikDebug')
+    await row('StikDebug')
+    await waitFor(() =>
+      expect(installButton().hasAttribute('disabled')).toBe(false)
+    )
+
+    await user.click(installButton())
+    const box = await screen.findByRole('alert')
+    expect(
+      within(box).getByText(t('errors.device.remote_pairing_unavailable.title'))
+    ).toBeDefined()
+    expect(
+      within(box).getByText(t('errors.device.remote_pairing_unavailable.body'))
+    ).toBeDefined()
+    expect(
+      within(box).getByText(t('recovery.fix.reconnectDevice.how'))
+    ).toBeDefined()
+
+    await user.click(
+      within(box).getAllByRole('button', { name: t('recovery.retry') })[0] ??
+        box
+    )
+    expect(
+      await screen.findByRole(
+        'heading',
+        {
+          level: 1,
+          name: t('preload.run.title.completed', {
+            count: 1,
+            app: 'StikDebug'
+          })
+        },
+        { timeout: 10_000 }
+      )
+    ).toBeDefined()
+  }, 15_000)
+
   it('opens automatic refresh from a completed apps run and still clears Preload', async () => {
     const user = userEvent.setup()
     const { history } = await renderApp('/preload')

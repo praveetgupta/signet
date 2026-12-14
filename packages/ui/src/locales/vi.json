@@ -506,6 +506,10 @@
         "title": "Đường hầm của thiết bị không mở được",
         "body": "Signet không thể mở đường hầm bảo mật mà iOS 17.4 trở lên cung cấp qua cáp. Hãy kiểm tra thiết bị chạy iOS 17.4 trở lên, kết nối lại và thử lại."
       },
+      "remote_pairing_unavailable": {
+        "title": "Ghép nối từ xa chưa được tạo",
+        "body": "Ứng dụng này cần tệp ghép nối từ xa iOS 17.4+. Kết nối thiết bị bằng cáp, mở khóa và chạm vào Tin cậy nếu được hỏi, sau đó thử lại; mọi thứ đã được cài đặt vẫn được cài đặt."
+      },
       "pairing_code_wrong": {
         "title": "Mã không khớp",
         "body": "Mã đã nhập không phải mã thiết bị hiển thị. Hãy kiểm tra mã trên màn hình thiết bị và thử lại."

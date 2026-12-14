@@ -1,7 +1,7 @@
 // The pairing file on-device tools (SideStore, StikDebug, Feather, …) use to reach lockdownd: where it goes and
 // placing it. Remote-only apps receive only their remote pairing; merged apps receive the classic file before iOS
 // 17.4 and the merged classic+remote dictionary on iOS 17.4 and later. A failed remote pairing is never replaced by
-// a file in a format the app cannot use.
+// a file in a format the app cannot use; when the target requires it, placement fails honestly instead.
 import { writeAppFile } from '@device/application/app-files.ts'
 import { installedBundleIds } from '@device/application/apps.ts'
 import type { DeviceContext } from '@device/application/context.ts'
@@ -80,7 +80,7 @@ const withWifiMacAddress = async (
 type RemotePreparation =
   | { readonly kind: 'disabled' }
   | { readonly kind: 'unsupported' }
-  | { readonly kind: 'unavailable' }
+  | { readonly kind: 'unavailable'; readonly cause?: unknown }
   | {
       readonly kind: 'ready'
       readonly record: RemotePairingRecord
@@ -95,9 +95,9 @@ const prepareRemotePairing = async (
 ): Promise<RemotePreparation> => {
   if (options.remotePairing === false) return { kind: 'disabled' }
   try {
-    // Inside the try: a device that resets the connection here must not fail an install whose files are placed.
-    // Read the version first: an unsupported iOS correctly receives the classic-only merged file even when an
-    // earlier remote-service probe stayed silent.
+    // Inside the try: expected remote-service failures are normalized here, and the caller decides whether a
+    // classic fallback makes them optional. Read the version first: an unsupported iOS correctly receives the
+    // classic-only merged file even when an earlier remote-service probe stayed silent.
     const { productVersion } = await withinQuickOperation(
       ctx,
       session.info(),
@@ -138,7 +138,7 @@ const prepareRemotePairing = async (
     )
       throw error
     ctx.deps.logger.warn('remote pairing not placed', { error })
-    return { kind: 'unavailable' }
+    return { kind: 'unavailable', cause: error }
   }
 }
 
@@ -285,6 +285,18 @@ export const placePairingFile = async (
     remoteTargets.length > 0 || mergedTargets.length > 0
       ? await prepareRemotePairing(ctx, session, remoteOptions)
       : { kind: 'disabled' as const }
+
+  // A separate classic target (SideStore's) can fall back to classic-only placement. A remote-only target cannot,
+  // and a merged target on a remote-capable device has no correct classic-only substitute: report the missing
+  // required remote pairing as the recoverable failure it is instead of letting the install look successful.
+  if (
+    preparation.kind === 'unavailable' &&
+    (directRemoteTargets.length > 0 || mergedTargets.length > 0)
+  )
+    throw new SignetError(ErrorCode.RemotePairingUnavailable, {
+      message: 'the device did not provide the required remote pairing',
+      cause: preparation.cause
+    })
 
   let remote: readonly AppFileTarget[] = []
   let merged: readonly AppFileTarget[] = []

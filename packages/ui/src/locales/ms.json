@@ -506,6 +506,10 @@
         "title": "Terowong peranti tidak dibuka",
         "body": "Signet tidak dapat membuka terowong selamat yang ditawarkan iOS 17.4 dan ke atas melalui kabel. Pastikan peranti menjalankan iOS 17.4 atau lebih baharu, sambung semula dan cuba lagi."
       },
+      "remote_pairing_unavailable": {
+        "title": "Gandingan jauh tidak dibuat",
+        "body": "Apl ini memerlukan fail gandingan jauh iOS 17.4+. Sambungkan peranti melalui kabel, buka kuncinya dan ketik Amanah jika diminta, kemudian cuba semula; apa-apa yang telah dipasang kekal dipasang."
+      },
       "pairing_code_wrong": {
         "title": "Kod tidak sepadan",
         "body": "Kod yang ditaip bukan yang dipaparkan oleh peranti. Semak kod pada skrinnya dan cuba lagi."

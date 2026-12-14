@@ -506,6 +506,10 @@
         "title": "Tunelul către dispozitiv nu s-a deschis",
         "body": "Signet nu a putut deschide tunelul securizat pe care iOS 17.4 și versiunile mai noi îl oferă prin cablu. Verifică dacă dispozitivul are iOS 17.4 sau mai nou, reconectează-l și încearcă din nou."
       },
+      "remote_pairing_unavailable": {
+        "title": "Asocierea de la distanță nu a fost creată",
+        "body": "Această aplicație are nevoie de fișierul de asociere la distanță iOS 17.4+. Conectați dispozitivul prin cablu, deblocați-l și atingeți Încredere dacă vi se cere, apoi încercați din nou; orice deja instalat rămâne instalat."
+      },
       "pairing_code_wrong": {
         "title": "Codul nu se potrivește",
         "body": "Codul introdus nu este cel afișat de dispozitiv. Verifică codul de pe ecranul lui și încearcă din nou."

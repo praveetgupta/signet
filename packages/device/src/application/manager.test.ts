@@ -979,22 +979,75 @@ describe('automatic pairing placement', () => {
     await handle.close()
   })
 
-  it('does not substitute a classic-only merged file when remote pairing fails on iOS 17.4+', async () => {
+  it('fails a merged target instead of substituting a classic-only file when remote pairing fails on iOS 17.4+', async () => {
     const rig = await createRig({ productVersion: '18.0', tunnel: false })
     const feather = addApp(rig.device, 'thewonderofyou.Feather.ABCDE12345')
     const handle = await rig.manager.open(rig.device.udid)
 
-    const placed = await handle.placePairingFile([
-      {
-        bundleId: feather.bundleId,
-        path: 'Documents/pairingFile.plist',
-        format: 'merged'
-      }
-    ])
+    const error = await rejectionOf(
+      handle.placePairingFile([
+        {
+          bundleId: feather.bundleId,
+          path: 'Documents/pairingFile.plist',
+          format: 'merged'
+        }
+      ])
+    )
 
-    expect(placed.merged).toEqual([])
-    expect(placed.remoteHow).toBeUndefined()
+    expect(error.code).toBe(ErrorCode.RemotePairingUnavailable)
     expect(feather.container.files.has('Documents/pairingFile.plist')).toBe(
+      false
+    )
+    await handle.close()
+  })
+
+  it('fails a remote-only target when remote pairing is unavailable, without writing a classic file', async () => {
+    const rig = await createRig({ productVersion: '18.0', tunnel: false })
+    const stikdebug = addApp(rig.device, 'com.stik.stikdebug.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+
+    const error = await rejectionOf(
+      handle.placePairingFile([
+        {
+          bundleId: stikdebug.bundleId,
+          path: 'Documents/pairingFile.plist',
+          format: 'remote'
+        }
+      ])
+    )
+
+    expect(error.code).toBe(ErrorCode.RemotePairingUnavailable)
+    expect(stikdebug.container.files.has('Documents/pairingFile.plist')).toBe(
+      false
+    )
+    await handle.close()
+  })
+
+  it('keeps the separate classic fallback in place when a mixed remote-only target fails', async () => {
+    const rig = await createRig({ productVersion: '18.0', tunnel: false })
+    const sidestore = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
+    const stikdebug = addApp(rig.device, 'com.stik.stikdebug.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+
+    const error = await rejectionOf(
+      handle.placePairingFile([
+        {
+          bundleId: sidestore.bundleId,
+          path: 'Documents/PairingFile_Lockdown.plist'
+        },
+        {
+          bundleId: stikdebug.bundleId,
+          path: 'Documents/pairingFile.plist',
+          format: 'remote'
+        }
+      ])
+    )
+
+    expect(error.code).toBe(ErrorCode.RemotePairingUnavailable)
+    expect(
+      sidestore.container.files.has('Documents/PairingFile_Lockdown.plist')
+    ).toBe(true)
+    expect(stikdebug.container.files.has('Documents/pairingFile.plist')).toBe(
       false
     )
     await handle.close()

@@ -506,6 +506,10 @@
         "title": "Enhedens tunnel åbnede ikke",
         "body": "Signet kunne ikke åbne den sikre tunnel, som iOS 17.4 og nyere tilbyder over kablet. Tjek, at enheden kører iOS 17.4 eller nyere, tilslut den igen, og prøv igen."
       },
+      "remote_pairing_unavailable": {
+        "title": "Fjernparringen blev ikke oprettet",
+        "body": "Denne app har brug for iOS 17.4+ fjernparringsfilen. Tilslut enheden med kabel, lås den op, og tryk på Tillid, hvis du bliver bedt om det, og prøv derefter igen; alt, der allerede er installeret, forbliver installeret."
+      },
       "pairing_code_wrong": {
         "title": "Koden passede ikke",
         "body": "Den indtastede kode er ikke den, enheden viser. Tjek koden på dens skærm, og prøv igen."

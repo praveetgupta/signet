@@ -94,6 +94,7 @@
 | installation_proxy never answers a quick Browse, Lookup or Uninstall | its service closes after 15 seconds of silence → `device.timeout`; long installs keep their own 90-second silence budget |
 | misagent or AMFI never answers a quick control request | its service closes after 15 seconds of silence → `device.timeout` |
 | lockdownd never answers a quick request (service start, value read/write, session start/validation) | its connection closes after 15 seconds of silence → `device.timeout`; the user's Trust wait stays intentional |
+| the iOS 17.4+ remote pairing cannot be made or reused | `device.remote_pairing_unavailable` when a remote-only or merged target requires it; separate classic SideStore targets still fall back to classic-only placement |
 | a lockdown or service TLS handshake never finishes | its connection closes after 15 seconds of silence → `device.timeout` |
 | AFC accepts no packet write or answer (often a device locked mid-upload) | its connection closes after 30 seconds of silence per packet → `device.timeout`; cancellation closes it immediately, and large transfers have no total deadline |
 | Apple TV / Vision Pro pair-setup: TLV8 error 2 (authentication) after the code | `device.pairing_code_wrong`; asked again, a new pair-setup with the new code on the screen |

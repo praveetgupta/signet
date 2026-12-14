@@ -26,6 +26,10 @@ describe('classify', () => {
     [ErrorCode.DeveloperModeOff, ['enable-developer-mode', 'retry']],
     [ErrorCode.CertificateLimit, ['revoke-certificate', 'switch-account']],
     [ErrorCode.FreeAppLimit, ['choose-app-to-remove', 'retry']],
+    [
+      ErrorCode.RemotePairingUnavailable,
+      ['reconnect-device', 'unlock-device', 'retry']
+    ],
     [ErrorCode.UnsupportedDevice, ['choose-another-ipa']],
     [
       ErrorCode.AnisetteUnavailable,

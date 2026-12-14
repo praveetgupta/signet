@@ -506,6 +506,10 @@
         "title": "El túnel del dispositiu no s’ha obert",
         "body": "Signet no ha pogut obrir el túnel segur que iOS 17.4 i posteriors ofereixen per cable. Comprova que el dispositiu tingui iOS 17.4 o posterior, torna’l a connectar i torna-ho a provar."
       },
+      "remote_pairing_unavailable": {
+        "title": "L'aparellament remot no s'ha creat",
+        "body": "Aquesta aplicació necessita el fitxer d'aparellament remot iOS 17.4+. Connecteu el dispositiu per cable, desbloquegeu-lo i toqueu Confia si se us demana i, a continuació, torneu-ho a provar; tot el que ja està instal·lat es manté instal·lat."
+      },
       "pairing_code_wrong": {
         "title": "El codi no coincidia",
         "body": "El codi introduït no és el que mostra el dispositiu. Comprova el codi a la pantalla i torna-ho a provar."

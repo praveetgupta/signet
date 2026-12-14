@@ -506,6 +506,10 @@
         "title": "Tunnel perangkat tidak terbuka",
         "body": "Signet tidak bisa membuka tunnel aman yang ditawarkan iOS 17.4 dan yang lebih baru lewat kabel. Pastikan perangkat menjalankan iOS 17.4 atau lebih baru, sambungkan ulang, lalu coba lagi."
       },
+      "remote_pairing_unavailable": {
+        "title": "Pemasangan jarak jauh tidak dibuat",
+        "body": "Aplikasi ini memerlukan file pemasangan jarak jauh iOS 17.4+. Hubungkan perangkat dengan kabel, buka kuncinya dan ketuk Percayai jika diminta, lalu coba lagi; apa pun yang sudah terpasang tetap terpasang."
+      },
       "pairing_code_wrong": {
         "title": "Kode tidak cocok",
         "body": "Kode yang diketik bukan kode yang ditampilkan perangkat. Periksa kode di layarnya dan coba lagi."

@@ -11,7 +11,8 @@ export const resetDeviceAfterConnectionFailure = async (
   if (
     error instanceof SignetError &&
     (error.code === ErrorCode.DeviceTimeout ||
-      error.code === ErrorCode.DeviceDisconnected)
+      error.code === ErrorCode.DeviceDisconnected ||
+      error.code === ErrorCode.RemotePairingUnavailable)
   )
     await runtime.resetDevice()
 }

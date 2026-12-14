@@ -29,6 +29,8 @@ export const ErrorCode = {
   LocalNetworkDenied: 'device.local_network_denied',
   /** The device didn't open its iOS 17.4+ tunnel (an older iOS, or the tunnel service refused). */
   TunnelUnavailable: 'device.tunnel_unavailable',
+  /** A remote-only or merged pairing target needs the iOS 17.4+ remote pairing, but it could not be made or reused. */
+  RemotePairingUnavailable: 'device.remote_pairing_unavailable',
   /** The code typed for an Apple TV or Vision Pro isn't the one it shows. */
   PairingCodeWrong: 'device.pairing_code_wrong',
   /** Too many wrong codes: the device takes no more for a while (`data.seconds`, when it says how long). */

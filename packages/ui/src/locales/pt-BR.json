@@ -506,6 +506,10 @@
         "title": "O túnel do dispositivo não abriu",
         "body": "O Signet não conseguiu abrir o túnel seguro que o iOS 17.4 e posterior oferecem pelo cabo. Verifique se o dispositivo está com iOS 17.4 ou posterior, reconecte-o e tente de novo."
       },
+      "remote_pairing_unavailable": {
+        "title": "O emparelhamento remoto não foi criado",
+        "body": "Este aplicativo precisa do arquivo de emparelhamento remoto iOS 17.4+. Conecte o dispositivo por cabo, desbloqueie-o e toque em Confiar se solicitado e tente novamente; qualquer coisa já instalada permanece instalada."
+      },
       "pairing_code_wrong": {
         "title": "O código não confere",
         "body": "O código digitado não é o que o dispositivo mostra. Confira o código na tela dele e tente de novo."

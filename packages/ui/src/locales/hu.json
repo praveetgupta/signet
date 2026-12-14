@@ -506,6 +506,10 @@
         "title": "Az eszköz alagútja nem nyílt meg",
         "body": "Az Signet nem tudta megnyitni azt a biztonságos alagutat, amelyet az iOS 17.4 és újabb kínál kábelen. Ellenőrizd, hogy az eszköz iOS 17.4 vagy újabb rendszert futtat, csatlakoztasd újra, és próbáld újra."
       },
+      "remote_pairing_unavailable": {
+        "title": "A távoli párosítás nem jött létre",
+        "body": "Ennek az alkalmazásnak szüksége van a iOS 17.4+ távoli párosítási fájlra. Csatlakoztassa az eszközt kábellel, oldja fel, és koppintson a Trust elemre, ha a rendszer kéri, majd próbálkozzon újra; minden, ami már telepítve van, telepítve marad."
+      },
       "pairing_code_wrong": {
         "title": "A kód nem egyezett",
         "body": "A beírt kód nem az, amelyet az eszköz mutat. Ellenőrizd a kódot a képernyőjén, és próbáld újra."

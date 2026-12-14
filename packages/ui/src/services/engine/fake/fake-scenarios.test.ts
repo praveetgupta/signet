@@ -9,6 +9,9 @@ describe('scenarioFromSearch', () => {
   it('accepts every fake scenario in development', () => {
     expect(scenarioFromSearch('?scenario=no-accounts')).toBe('no-accounts')
     expect(scenarioFromSearch('?scenario=device-locked')).toBe('device-locked')
+    expect(scenarioFromSearch('?scenario=remote-pairing-fails')).toBe(
+      'remote-pairing-fails'
+    )
   })
 
   it('uses the happy path without a known scenario', () => {
@@ -26,6 +29,9 @@ describe('demoScenarioFromSearch', () => {
   it('keeps test-only scenarios out of the production demo', () => {
     expect(demoScenarioFromSearch('?scenario=no-accounts')).toBe('happy')
     expect(demoScenarioFromSearch('?scenario=device-locked')).toBe('happy')
+    expect(demoScenarioFromSearch('?scenario=remote-pairing-fails')).toBe(
+      'happy'
+    )
     expect(demoScenarioFromSearch('?scenario=unknown')).toBe('happy')
     expect(demoScenarioFromSearch('')).toBe('happy')
   })
