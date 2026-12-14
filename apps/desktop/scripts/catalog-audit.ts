@@ -8,11 +8,12 @@
 import { mkdtemp } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 
 import { createFileDownloadStore } from '@desktop/main/adapters/file-download-store.ts'
 import { createNodeHttpClient } from '@desktop/main/adapters/http-client.ts'
 import { createCatalog } from '@signet/catalog'
-import type { HttpClient } from '@signet/kernel'
+import { ErrorCode, type HttpClient, SignetError } from '@signet/kernel'
 import { type IpaCapabilityDeclarations, inspectIpa } from '@signet/signer'
 
 import {
@@ -153,11 +154,41 @@ const targets = manifest.apps.flatMap((app) =>
   })
 )
 
+const NETWORK_ATTEMPTS = 3
+
+const withNetworkRetries = async <T>(
+  label: string,
+  action: () => Promise<T>
+): Promise<T> => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await action()
+    } catch (error) {
+      const offline =
+        error instanceof SignetError && error.code === ErrorCode.Offline
+      if (!offline || attempt === NETWORK_ATTEMPTS) throw error
+      console.log(
+        `${label}: network unavailable; retrying (${attempt + 1}/${NETWORK_ATTEMPTS})`
+      )
+      await delay(2000 * attempt)
+    }
+  }
+}
+
 console.log(`auditing ${targets.length} catalog channels; cache ${cacheDir}`)
 for (const { app, channel, releaseLocation } of targets) {
   try {
-    const release = await catalog.resolve(app.id, channel)
-    const downloaded = await catalog.download(release)
+    const { release, downloaded } = await withNetworkRetries(
+      `${app.id} ${channel}`,
+      async () => {
+        const resolved = await catalog.resolve(app.id, channel)
+
+        return {
+          release: resolved,
+          downloaded: await catalog.download(resolved)
+        }
+      }
+    )
     const inspection = await inspectIpa(downloaded.file)
     const problems: string[] = []
     const details: string[] = []
