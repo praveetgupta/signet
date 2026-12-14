@@ -10,6 +10,8 @@ export const INCREASED_MEMORY_LIMIT =
 /** Additional debugging memory entitlement some development-signed emulator apps declare. */
 export const INCREASED_DEBUGGING_MEMORY_LIMIT =
   'com.apple.developer.kernel.increased-debugging-memory-limit'
+/** Sustainable-performance entitlement some emulator and game apps declare. */
+export const SUSTAINED_EXECUTION = 'com.apple.developer.sustained-execution'
 
 /** Xcode build variable for `<TEAMID>.`, sometimes left unexpanded in shipped entitlements. */
 export const APP_IDENTIFIER_PREFIX_VARIABLE = '$(AppIdentifierPrefix)'

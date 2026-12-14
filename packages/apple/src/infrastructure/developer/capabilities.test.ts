@@ -5,7 +5,7 @@ import type { AnisetteData, AppId, Team } from '@apple/domain/types.ts'
 import {
   developerApiUrl,
   enableBundleIdCapability,
-  enableMemoryCapabilities,
+  enableRelationshipCapabilities,
   listBundleIdCapabilities,
   updateBundleIdCapability
 } from '@apple/infrastructure/developer/capabilities.ts'
@@ -84,7 +84,7 @@ describe('developer services v1 capabilities', () => {
 
   it('sends the Xcode-shaped increased-memory PATCH with full anisette headers', async () => {
     const { deps, options, sent } = recordingDeps()
-    await enableMemoryCapabilities(deps, options, team, appId, [
+    await enableRelationshipCapabilities(deps, options, team, appId, [
       'INCREASED_MEMORY_LIMIT'
     ])
     const request = sent[0] as HttpRequest
@@ -234,7 +234,7 @@ describe('developer services v1 capabilities', () => {
 
   it('writes ordinary and debugging memory in one relationship PATCH', async () => {
     const { deps, options, sent } = recordingDeps()
-    await enableMemoryCapabilities(deps, options, team, appId, [
+    await enableRelationshipCapabilities(deps, options, team, appId, [
       'INCREASED_MEMORY_LIMIT',
       'INCREASED_MEMORY_LIMIT_DEBUGGING'
     ])
@@ -251,14 +251,32 @@ describe('developer services v1 capabilities', () => {
     ).toEqual(['INCREASED_MEMORY_LIMIT', 'INCREASED_MEMORY_LIMIT_DEBUGGING'])
   })
 
-  it('refuses an empty or unknown memory capability set before any HTTP write', async () => {
+  it('accepts sustained execution as a portal relationship capability', async () => {
+    const { deps, options, sent } = recordingDeps()
+    await enableRelationshipCapabilities(deps, options, team, appId, [
+      'SUSTAINED_EXECUTION'
+    ])
+
+    const body = JSON.parse(String(sent[0]?.body))
+    expect(
+      body.data.relationships.bundleIdCapabilities.data.map(
+        (entry: {
+          relationships: {
+            capability: { data: { id: string } }
+          }
+        }) => entry.relationships.capability.data.id
+      )
+    ).toEqual(['SUSTAINED_EXECUTION'])
+  })
+
+  it('refuses an empty or unknown relationship capability set before any HTTP write', async () => {
     const { deps, options, sent } = recordingDeps()
 
     await expect(
-      enableMemoryCapabilities(deps, options, team, appId, [])
+      enableRelationshipCapabilities(deps, options, team, appId, [])
     ).rejects.toMatchObject({ code: ErrorCode.Unexpected })
     await expect(
-      enableMemoryCapabilities(deps, options, team, appId, [
+      enableRelationshipCapabilities(deps, options, team, appId, [
         'PUSH_NOTIFICATIONS'
       ])
     ).rejects.toMatchObject({ code: ErrorCode.Unexpected })
@@ -267,7 +285,7 @@ describe('developer services v1 capabilities', () => {
 
   it('keeps an existing memory capability when adding debugging memory', async () => {
     const { deps, options, sent } = recordingDeps()
-    await enableMemoryCapabilities(
+    await enableRelationshipCapabilities(
       deps,
       options,
       team,
@@ -294,9 +312,9 @@ describe('developer services v1 capabilities', () => {
     ).toEqual(['INCREASED_MEMORY_LIMIT', 'INCREASED_MEMORY_LIMIT_DEBUGGING'])
   })
 
-  it('preserves existing capabilities in the memory relationship PATCH', async () => {
+  it('preserves existing capabilities in the relationship PATCH', async () => {
     const { deps, options, sent } = recordingDeps()
-    await enableMemoryCapabilities(
+    await enableRelationshipCapabilities(
       deps,
       options,
       team,
@@ -402,7 +420,7 @@ describe('developer services v1 capabilities', () => {
         apiUserAgent: 'XcodeTest'
       }
     })
-    await enableMemoryCapabilities(deps, options, team, appId, [
+    await enableRelationshipCapabilities(deps, options, team, appId, [
       'INCREASED_MEMORY_LIMIT'
     ])
 
@@ -415,7 +433,7 @@ describe('developer services v1 capabilities', () => {
     const before = recordingDeps()
     controller.abort()
     await expect(
-      enableMemoryCapabilities(
+      enableRelationshipCapabilities(
         before.deps,
         { ...before.options, signal: controller.signal },
         team,
@@ -449,7 +467,7 @@ describe('developer services v1 capabilities', () => {
       }
     })
     running = new AbortController()
-    await enableMemoryCapabilities(
+    await enableRelationshipCapabilities(
       deps,
       { ...before.options, signal: running.signal },
       team,
@@ -464,7 +482,7 @@ describe('developer services v1 capabilities', () => {
   it('refuses a successful response without a bundle ID resource', async () => {
     const { deps, options } = recordingDeps({ errors: [] })
     await expect(
-      enableMemoryCapabilities(deps, options, team, appId, [
+      enableRelationshipCapabilities(deps, options, team, appId, [
         'INCREASED_MEMORY_LIMIT'
       ])
     ).rejects.toMatchObject({ code: ErrorCode.AppleProtocolError })

@@ -227,7 +227,7 @@ describe('inspectIpa', () => {
     expect(plan.appGroup).toBe(`group.${MAIN}.${TEAM}`)
   })
 
-  it('requires exact boolean memory entitlement declarations', async () => {
+  it('requires exact boolean entitlement declarations', async () => {
     const tree = fixtureAppTree()
     setFile(
       tree,
@@ -239,7 +239,8 @@ describe('inspectIpa', () => {
           [
             'com.apple.developer.kernel.increased-debugging-memory-limit',
             'true'
-          ]
+          ],
+          ['com.apple.developer.sustained-execution', 'true']
         ])
       ),
       0o755
@@ -307,6 +308,7 @@ describe('inspectIpa', () => {
       ['com.apple.developer.wifi-aware', ['Publish', 'Subscribe']],
       ['com.apple.developer.coremedia.hls.low-latency', true],
       ['com.apple.developer.kernel.extended-virtual-addressing', true],
+      ['com.apple.developer.sustained-execution', true],
       ['com.apple.developer.user-fonts', ['app-usage', 'system-installation']],
       ['com.apple.developer.applesignin', ['Default']],
       ['aps-environment', 'development'],
@@ -328,6 +330,7 @@ describe('inspectIpa', () => {
       { kind: 'game-center' },
       { kind: 'low-latency-hls' },
       { kind: 'extended-virtual-addressing' },
+      { kind: 'sustained-execution' },
       { kind: 'associated-domains' },
       { kind: 'nfc-tag-reading' },
       { kind: 'network-extensions' },

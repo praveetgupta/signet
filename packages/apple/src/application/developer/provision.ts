@@ -22,6 +22,7 @@ import type {
 import {
   capabilityFeatureUpdates,
   featureValueMatches,
+  relationshipCapabilityIds,
   v1CapabilityUpdates
 } from '@apple/domain/capabilities.ts'
 import {
@@ -134,8 +135,8 @@ const v1CapabilityRequests = (
   )
 }
 
-/** Memory relationship capabilities requested for one bundle under this team's eligibility. */
-const memoryCapabilitiesOf = (
+/** Relationship-managed capabilities requested for one bundle under this team's eligibility. */
+const relationshipCapabilitiesOf = (
   bundle: BundleRequest,
   includePaid: boolean
 ): string[] => [
@@ -144,11 +145,12 @@ const memoryCapabilitiesOf = (
     : []),
   ...(includePaid && bundle.increasedDebuggingMemoryLimit === true
     ? [INCREASED_DEBUGGING_MEMORY_LIMIT_CAPABILITY]
-    : [])
+    : []),
+  ...relationshipCapabilityIds(bundle.capabilities, includePaid)
 ]
 
-/** PATCHes potentially needed for requested memory capabilities (state reads can still prove them unnecessary). */
-const memoryRequests = (
+/** PATCHes potentially needed for relationship-managed capabilities (state reads can still prove them unnecessary). */
+const relationshipRequests = (
   bundles: readonly BundleRequest[],
   plan: AppIdPlan,
   includePaid: boolean
@@ -156,7 +158,7 @@ const memoryRequests = (
   const reused = new Map(plan.reuse.map((appId) => [appId.identifier, appId]))
 
   return bundles.filter((bundle) => {
-    const capabilities = memoryCapabilitiesOf(bundle, includePaid)
+    const capabilities = relationshipCapabilitiesOf(bundle, includePaid)
     if (capabilities.length === 0) return false
     const existing = reused.get(bundle.identifier)
 
@@ -382,7 +384,7 @@ const enableV1Capabilities = async (
   }
 }
 
-const memoryCapabilityEnabled = (
+const relationshipCapabilityEnabled = (
   appId: AppId,
   existingCapabilities: readonly AppIdV1Capability[] | undefined,
   capabilityId: string
@@ -393,7 +395,7 @@ const memoryCapabilityEnabled = (
   (capabilityId === INCREASED_MEMORY_LIMIT_CAPABILITY &&
     hasIncreasedMemoryLimit(appId))
 
-const writeMemoryCapabilities = async (
+const writeRelationshipCapabilities = async (
   ctx: DeveloperContext,
   team: Team,
   appId: AppId,
@@ -402,7 +404,7 @@ const writeMemoryCapabilities = async (
   existingCapabilities: readonly AppIdV1Capability[]
 ): Promise<void> => {
   try {
-    await ctx.enableMemoryCapabilities(
+    await ctx.enableRelationshipCapabilities(
       team,
       appId,
       capabilityIds,
@@ -423,7 +425,7 @@ const writeMemoryCapabilities = async (
   }
 }
 
-const enableMemoryLimits = async (
+const enableRelationshipCapabilitySet = async (
   ctx: DeveloperContext,
   team: Team,
   bundles: readonly BundleRequest[],
@@ -437,7 +439,7 @@ const enableMemoryLimits = async (
   let done = createdCount
 
   for (const bundle of bundles) {
-    const capabilityIds = memoryCapabilitiesOf(bundle, includePaid)
+    const capabilityIds = relationshipCapabilitiesOf(bundle, includePaid)
     if (capabilityIds.length === 0) continue
     const appId = appIds.get(bundle.identifier)
     if (!appId) continue
@@ -454,7 +456,7 @@ const enableMemoryLimits = async (
     if (existingCapabilities === undefined) {
       // The relationship PATCH may replace the whole set. Without a successful state read there is nothing safe to echo.
       ctx.deps.logger.warn(
-        'memory capabilities were not enabled because capability state was unavailable',
+        'relationship capabilities were not enabled because capability state was unavailable',
         {
           request: 'developer',
           action: 'bundleIdCapabilities',
@@ -468,10 +470,10 @@ const enableMemoryLimits = async (
     }
 
     const alreadyEnabled = capabilityIds.every((capabilityId) =>
-      memoryCapabilityEnabled(appId, existingCapabilities, capabilityId)
+      relationshipCapabilityEnabled(appId, existingCapabilities, capabilityId)
     )
     if (!alreadyEnabled)
-      await writeMemoryCapabilities(
+      await writeRelationshipCapabilities(
         ctx,
         team,
         appId,
@@ -545,10 +547,17 @@ export const provisionApp = async (
 
   assertEnoughAppIds(plan, request.tryAnyway ?? false)
   const legacyRequests = legacyCapabilityRequests(bundles, plan)
-  const memoryWriteCount = memoryRequests(bundles, plan, !team.isFree)
+  const relationshipWriteCount = relationshipRequests(
+    bundles,
+    plan,
+    !team.isFree
+  )
   const capabilityRequests = v1CapabilityRequests(bundles, plan, !team.isFree)
   const appIdTaskTotal =
-    plan.create.length + legacyRequests + memoryWriteCount + capabilityRequests
+    plan.create.length +
+    legacyRequests +
+    relationshipWriteCount +
+    capabilityRequests
   // Every request from here: App IDs to make or update, the app group and its assignments, and one profile per bundle.
   counter.expect(
     TEAM_REQUESTS +
@@ -592,7 +601,7 @@ export const provisionApp = async (
       counter
     )
 
-  await enableMemoryLimits(
+  await enableRelationshipCapabilitySet(
     ctx,
     team,
     bundles,
@@ -611,7 +620,7 @@ export const provisionApp = async (
     !team.isFree,
     lookupV1Capabilities,
     counter,
-    plan.create.length + legacyRequests + memoryWriteCount,
+    plan.create.length + legacyRequests + relationshipWriteCount,
     appIdTaskTotal
   )
 

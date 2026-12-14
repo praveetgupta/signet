@@ -2,10 +2,18 @@ import { describe, expect, it } from 'vitest'
 
 import type { DeveloperContext } from '@apple/application/developer/context.ts'
 import { provisionApp } from '@apple/application/developer/provision.ts'
-import type { ProvisionProgress } from '@apple/application/developer/types.ts'
+import type {
+  BundleRequest,
+  ProvisionProgress
+} from '@apple/application/developer/types.ts'
 import type { AppId, AppIdV1Capability, Team } from '@apple/domain/types.ts'
 import type { AppleDeps } from '@apple/types.ts'
-import { createDict, type PlistDict, type PlistValue } from '@signet/kernel'
+import {
+  compact,
+  createDict,
+  type PlistDict,
+  type PlistValue
+} from '@signet/kernel'
 
 const team: Team = { id: 'TEAM1', name: 'Personal Team', isFree: true }
 const device = { udid: 'udid-1', name: 'iPhone' }
@@ -75,8 +83,11 @@ type Fixture = {
     string,
     readonly unknown[] | undefined
   ])[]
-  readonly memoryWrites: readonly (readonly AppIdV1Capability[] | undefined)[]
-  readonly memoryCapabilities: readonly (readonly string[])[]
+  readonly relationshipWrites: readonly (
+    | readonly AppIdV1Capability[]
+    | undefined
+  )[]
+  readonly relationshipCapabilities: readonly (readonly string[])[]
   readonly warnings: readonly unknown[]
 }
 
@@ -96,8 +107,8 @@ const fixture = ({
   const capabilityCreates: [string, string][] = []
   const capabilitySettings: (readonly unknown[] | undefined)[] = []
   const capabilityUpdates: [string, readonly unknown[] | undefined][] = []
-  const memoryWrites: (readonly AppIdV1Capability[] | undefined)[] = []
-  const memoryCapabilities: (readonly string[])[] = []
+  const relationshipWrites: (readonly AppIdV1Capability[] | undefined)[] = []
+  const relationshipCapabilities: (readonly string[])[] = []
   const warnings: unknown[] = []
   const createdAppIds: AppId[] = []
   const deps = {
@@ -187,16 +198,16 @@ const fixture = ({
       return createDict()
     },
     skip: () => () => {},
-    enableMemoryCapabilities: async (
+    enableRelationshipCapabilities: async (
       _team,
       appId,
       capabilityIds,
       preserved
     ) => {
-      actions.push(`enable-memory:${appId.identifier}`)
+      actions.push(`enable-relationship:${appId.identifier}`)
       enabled.push(appId.identifier)
-      memoryCapabilities.push([...capabilityIds])
-      memoryWrites.push(preserved)
+      relationshipCapabilities.push([...capabilityIds])
+      relationshipWrites.push(preserved)
       if (failCapability) throw capabilityError
     },
     enableBundleIdCapability: async (_team, appId, capabilityId, settings) => {
@@ -227,8 +238,8 @@ const fixture = ({
     capabilityCreates,
     capabilitySettings,
     capabilityUpdates,
-    memoryWrites,
-    memoryCapabilities,
+    relationshipWrites,
+    relationshipCapabilities,
     warnings
   }
 }
@@ -243,18 +254,21 @@ const provision = async (fixtureValue: Fixture, increasedMemoryLimit = true) =>
   })
 
 describe('provisionApp increased memory capability', () => {
-  const provisionMemory = async (
+  const provisionBundle = async (
     fixtureValue: Fixture,
     bundle: {
       readonly increasedMemoryLimit?: boolean
       readonly increasedDebuggingMemoryLimit?: boolean
+      readonly capabilities?: BundleRequest['capabilities']
     },
     teamValue: Team = team
   ) =>
     provisionApp(fixtureValue.ctx, {
       team: teamValue,
       device,
-      bundles: [{ identifier: mainIdentifier, name: 'Example', ...bundle }]
+      bundles: [
+        compact({ identifier: mainIdentifier, name: 'Example', ...bundle })
+      ]
     })
 
   it('enables the capability after creating the App ID and before downloading its profile', async () => {
@@ -267,7 +281,7 @@ describe('provisionApp increased memory capability', () => {
       'addDevice',
       'listAppIds',
       'addAppId',
-      `enable-memory:${mainIdentifier}`,
+      `enable-relationship:${mainIdentifier}`,
       'downloadTeamProvisioningProfile'
     ])
     expect(result.profiles.get(mainIdentifier)).toEqual(
@@ -356,7 +370,7 @@ describe('provisionApp increased memory capability', () => {
     await provision(h)
 
     expect(h.enabled).toEqual([mainIdentifier])
-    expect(h.memoryWrites).toEqual([preserved])
+    expect(h.relationshipWrites).toEqual([preserved])
     expect(h.actions).toContain(`list-capabilities:${mainIdentifier}`)
   })
 
@@ -383,8 +397,8 @@ describe('provisionApp increased memory capability', () => {
     await provision(h)
 
     expect(h.enabled).toEqual([])
-    expect(h.memoryCapabilities).toEqual([])
-    expect(h.actions).not.toContain(`enable-memory:${mainIdentifier}`)
+    expect(h.relationshipCapabilities).toEqual([])
+    expect(h.actions).not.toContain(`enable-relationship:${mainIdentifier}`)
   })
 
   it('stops provisioning when cancellation interrupts the capability-state read', async () => {
@@ -425,7 +439,7 @@ describe('provisionApp increased memory capability', () => {
 
   it('requests ordinary and debugging memory in one relationship write for a paid team', async () => {
     const h = fixture()
-    await provisionMemory(
+    await provisionBundle(
       h,
       {
         increasedMemoryLimit: true,
@@ -435,34 +449,107 @@ describe('provisionApp increased memory capability', () => {
     )
 
     expect(h.enabled).toEqual([mainIdentifier])
-    expect(h.memoryCapabilities).toEqual([
+    expect(h.relationshipCapabilities).toEqual([
       ['INCREASED_MEMORY_LIMIT', 'INCREASED_MEMORY_LIMIT_DEBUGGING']
     ])
     expect(
-      h.actions.filter((action) => action.startsWith('enable-memory:'))
+      h.actions.filter((action) => action.startsWith('enable-relationship:'))
     ).toHaveLength(1)
   })
 
   it('skips debugging memory for a free team without skipping ordinary memory', async () => {
     const h = fixture()
-    await provisionMemory(h, {
+    await provisionBundle(h, {
       increasedMemoryLimit: true,
       increasedDebuggingMemoryLimit: true
     })
 
-    expect(h.memoryCapabilities).toEqual([['INCREASED_MEMORY_LIMIT']])
+    expect(h.relationshipCapabilities).toEqual([['INCREASED_MEMORY_LIMIT']])
   })
 
   it('does not turn debugging memory into an ordinary capability create', async () => {
     const h = fixture()
-    await provisionMemory(
+    await provisionBundle(
       h,
       { increasedDebuggingMemoryLimit: true },
       { ...team, isFree: false }
     )
 
-    expect(h.memoryCapabilities).toEqual([['INCREASED_MEMORY_LIMIT_DEBUGGING']])
+    expect(h.relationshipCapabilities).toEqual([
+      ['INCREASED_MEMORY_LIMIT_DEBUGGING']
+    ])
     expect(h.capabilityCreates).toEqual([])
+  })
+
+  it('requests sustained execution through the relationship write for a paid team', async () => {
+    const h = fixture()
+    await provisionBundle(
+      h,
+      { capabilities: [{ kind: 'sustained-execution' }] },
+      { ...team, isFree: false }
+    )
+
+    expect(h.relationshipCapabilities).toEqual([['SUSTAINED_EXECUTION']])
+    expect(h.capabilityCreates).toEqual([])
+  })
+
+  it('skips sustained execution for a free team', async () => {
+    const h = fixture()
+    await provisionBundle(h, {
+      capabilities: [{ kind: 'sustained-execution' }]
+    })
+
+    expect(h.enabled).toEqual([])
+    expect(h.relationshipCapabilities).toEqual([])
+  })
+
+  it('combines memory and sustained execution in one relationship write', async () => {
+    const h = fixture()
+    await provisionBundle(
+      h,
+      {
+        increasedMemoryLimit: true,
+        capabilities: [{ kind: 'sustained-execution' }]
+      },
+      { ...team, isFree: false }
+    )
+
+    expect(h.relationshipCapabilities).toEqual([
+      ['INCREASED_MEMORY_LIMIT', 'SUSTAINED_EXECUTION']
+    ])
+    expect(
+      h.actions.filter((action) => action.startsWith('enable-relationship:'))
+    ).toHaveLength(1)
+  })
+
+  it('skips the relationship PATCH when sustained execution already exists', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict()
+        }
+      ],
+      v1Capabilities: {
+        [mainIdentifier]: [
+          {
+            id: 'cap-sustained',
+            capabilityType: 'SUSTAINED_EXECUTION',
+            settings: []
+          }
+        ]
+      }
+    })
+    await provisionBundle(
+      h,
+      { capabilities: [{ kind: 'sustained-execution' }] },
+      { ...team, isFree: false }
+    )
+
+    expect(h.enabled).toEqual([])
+    expect(h.relationshipCapabilities).toEqual([])
   })
 
   it('skips the memory PATCH when ordinary and debugging memory already exist', async () => {
@@ -490,7 +577,7 @@ describe('provisionApp increased memory capability', () => {
         ]
       }
     })
-    await provisionMemory(
+    await provisionBundle(
       h,
       {
         increasedMemoryLimit: true,
@@ -500,7 +587,7 @@ describe('provisionApp increased memory capability', () => {
     )
 
     expect(h.enabled).toEqual([])
-    expect(h.memoryCapabilities).toEqual([])
+    expect(h.relationshipCapabilities).toEqual([])
   })
 
   it('enables legacy capabilities before memory and profile download', async () => {
@@ -540,7 +627,7 @@ describe('provisionApp increased memory capability', () => {
       'listAppIds',
       'addAppId',
       'updateAppId',
-      `enable-memory:${mainIdentifier}`,
+      `enable-relationship:${mainIdentifier}`,
       'downloadTeamProvisioningProfile'
     ])
   })

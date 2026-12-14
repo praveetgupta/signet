@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   capabilityFeatureUpdates,
+  relationshipCapabilityIds,
   v1CapabilityUpdates
 } from '@apple/domain/capabilities.ts'
 
@@ -26,7 +27,8 @@ const declaredCapabilities = [
   { kind: 'wifi-aware' },
   { kind: 'low-latency-hls' },
   { kind: 'extended-virtual-addressing' },
-  { kind: 'user-fonts' }
+  { kind: 'user-fonts' },
+  { kind: 'sustained-execution' }
 ] as const
 
 describe('capabilityFeatureUpdates', () => {
@@ -100,5 +102,21 @@ describe('v1CapabilityUpdates', () => {
 
   it('omits paid-team capabilities when they are not eligible', () => {
     expect(v1CapabilityUpdates(declaredCapabilities, false)).toEqual([])
+  })
+})
+describe('relationshipCapabilityIds', () => {
+  it('keeps portal-web-only capabilities out of ordinary v1 creates', () => {
+    expect(relationshipCapabilityIds(declaredCapabilities, true)).toEqual([
+      'SUSTAINED_EXECUTION'
+    ])
+    expect(
+      v1CapabilityUpdates(declaredCapabilities, true).map(
+        ({ capabilityId }) => capabilityId
+      )
+    ).not.toContain('SUSTAINED_EXECUTION')
+  })
+
+  it('omits relationship capabilities when paid-team capabilities are not eligible', () => {
+    expect(relationshipCapabilityIds(declaredCapabilities, false)).toEqual([])
   })
 })

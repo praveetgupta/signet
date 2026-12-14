@@ -2,7 +2,9 @@
 // keys are the same keys used by fastlane, Plume/OneDuo and AltSign; Apple's supported-capabilities table determines
 // free-team eligibility. Paid-team-only capabilities use developer-services v1 capability identifiers documented
 // by the App Store Connect API where Apple exposes them; Extended Virtual Addressing is corroborated by
-// fastlane/Expo, and WiFi Aware uses xtool's raw private `WIFI_AWARE` type.
+// fastlane/Expo, and WiFi Aware uses xtool's raw private `WIFI_AWARE` type. Sustained Execution is
+// corroborated by apple-utils/shipthis; because AirBuild classifies it as Developer-Portal-only, Signet uses
+// the fastlane-evidenced web-session relationship PATCH shape rather than an ordinary POST.
 
 import type {
   CapabilityRequest,
@@ -17,7 +19,7 @@ export type AppIdFeatureUpdate = {
 
 const CAPABILITY_FEATURES: Record<
   Exclude<CapabilityRequest['kind'], 'data-protection'>,
-  { readonly key: string; readonly free: boolean }
+  { readonly key: string; readonly free: boolean } | undefined
 > = {
   healthkit: { key: 'HK421J6T7P', free: true },
   homekit: { key: 'homeKit', free: true },
@@ -42,7 +44,8 @@ const CAPABILITY_FEATURES: Record<
     key: 'EXTENDED_VIRTUAL_ADDRESSING',
     free: false
   },
-  'user-fonts': { key: 'FONT_INSTALLATION', free: false }
+  'user-fonts': { key: 'FONT_INSTALLATION', free: false },
+  'sustained-execution': undefined
 }
 
 const V1_CAPABILITY_IDS: Partial<
@@ -67,6 +70,12 @@ const V1_CAPABILITY_IDS: Partial<
   'user-fonts': 'FONT_INSTALLATION'
 }
 
+const RELATIONSHIP_CAPABILITY_IDS: Partial<
+  Record<Exclude<CapabilityRequest['kind'], 'data-protection'>, string>
+> = {
+  'sustained-execution': 'SUSTAINED_EXECUTION'
+}
+
 const DATA_PROTECTION_VALUES = {
   complete: 'complete',
   'unless-open': 'unlessopen',
@@ -85,7 +94,7 @@ export const capabilityFeatureUpdates = (
       continue
     }
     const feature = CAPABILITY_FEATURES[capability.kind]
-    if (feature.free) updates.set(feature.key, true)
+    if (feature?.free) updates.set(feature.key, true)
   }
 
   return [...updates].map(([key, value]) => ({ key, value }))
@@ -103,7 +112,7 @@ export const v1CapabilityUpdates = (
     if (capability.kind === 'data-protection') continue
     const feature = CAPABILITY_FEATURES[capability.kind]
     const capabilityId = V1_CAPABILITY_IDS[capability.kind]
-    if (!feature.free && capabilityId)
+    if (feature && !feature.free && capabilityId)
       updates.set(capabilityId, {
         featureKey: feature.key,
         capabilityId,
@@ -121,6 +130,23 @@ export const v1CapabilityUpdates = (
   }
 
   return [...updates.values()]
+}
+
+/** Developer Portal relationship-PATCH capability identifiers, deduplicated; Signet does not ordinary-POST them. */
+export const relationshipCapabilityIds = (
+  capabilities: readonly CapabilityRequest[] | undefined,
+  includePaid: boolean
+): string[] => {
+  if (!includePaid) return []
+  const ids = new Set<string>()
+
+  for (const capability of capabilities ?? []) {
+    if (capability.kind === 'data-protection') continue
+    const capabilityId = RELATIONSHIP_CAPABILITY_IDS[capability.kind]
+    if (capabilityId) ids.add(capabilityId)
+  }
+
+  return [...ids]
 }
 
 /** Apple's plist responses sometimes spell booleans as strings or numbers; compare without rewriting them. */

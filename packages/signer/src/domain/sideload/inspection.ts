@@ -14,7 +14,8 @@ import {
   APPLICATION_GROUPS,
   INCREASED_DEBUGGING_MEMORY_LIMIT,
   INCREASED_MEMORY_LIMIT,
-  KEYCHAIN_ACCESS_GROUPS
+  KEYCHAIN_ACCESS_GROUPS,
+  SUSTAINED_EXECUTION
 } from '@signer/domain/entitlements/names.ts'
 import { isVersionAtLeast } from '@signer/domain/macho/version.ts'
 import { deviceFamiliesOf } from '@signer/domain/sideload/device-families.ts'
@@ -50,7 +51,8 @@ const higherVersion = (
 
 const STRICT_BOOLEAN_ENTITLEMENTS = new Set([
   INCREASED_MEMORY_LIMIT,
-  INCREASED_DEBUGGING_MEMORY_LIMIT
+  INCREASED_DEBUGGING_MEMORY_LIMIT,
+  SUSTAINED_EXECUTION
 ])
 
 export const activeEntitlementKeys = (

@@ -20,9 +20,11 @@ const JSON_API_CONTENT_TYPE = 'application/vnd.api+json'
 const INCREASED_MEMORY_LIMIT_CAPABILITY = 'INCREASED_MEMORY_LIMIT'
 const INCREASED_DEBUGGING_MEMORY_LIMIT_CAPABILITY =
   'INCREASED_MEMORY_LIMIT_DEBUGGING'
+const SUSTAINED_EXECUTION_CAPABILITY = 'SUSTAINED_EXECUTION'
 const RELATIONSHIP_CAPABILITY_IDS = new Set([
   INCREASED_MEMORY_LIMIT_CAPABILITY,
-  INCREASED_DEBUGGING_MEMORY_LIMIT_CAPABILITY
+  INCREASED_DEBUGGING_MEMORY_LIMIT_CAPABILITY,
+  SUSTAINED_EXECUTION_CAPABILITY
 ])
 const MAX_RESPONSE_BYTES = 1024 * 1024
 const MAX_LISTED_CAPABILITIES = 200
@@ -59,7 +61,7 @@ const capability = (id: string, settings: readonly unknown[] = []) => ({
   }
 })
 
-/** The memory PATCH names a relationship set, so echo existing capabilities before replacing the memory entries. */
+/** The relationship PATCH names a desired set, so echo existing capabilities before replacing managed entries. */
 const requestBody = (
   team: Team,
   appId: AppId,
@@ -70,7 +72,7 @@ const requestBody = (
   for (const capabilityState of preservedCapabilities)
     if (!desired.has(capabilityState.capabilityType))
       desired.set(capabilityState.capabilityType, capabilityState.settings)
-  // Memory capabilities have no settings; setting the same key again replaces a duplicate without dropping it.
+  // These relationship capabilities have no settings; setting the same key again replaces a duplicate without dropping it.
   for (const capabilityId of capabilityIds) desired.set(capabilityId, [])
 
   return JSON.stringify({
@@ -225,10 +227,10 @@ export const listBundleIdCapabilities = async (
 }
 
 /**
- * Enables memory capabilities on `appId`. This is a write, so it is allowed to finish once started.
- * Callers decide whether a refusal is fatal; free teams may refuse future capabilities while an app can still run without them.
+ * Enables relationship-managed capabilities on `appId`. This is a write, so it is allowed to finish once started.
+ * Callers decide whether a refusal is fatal; Apple may refuse a capability while an app can still run without it.
  */
-export const enableMemoryCapabilities = async (
+export const enableRelationshipCapabilities = async (
   deps: AppleDeps,
   options: DeveloperRequestOptions,
   team: Team,
@@ -241,7 +243,7 @@ export const enableMemoryCapabilities = async (
     capabilityIds.some((id) => !RELATIONSHIP_CAPABILITY_IDS.has(id))
   )
     throw new SignetError(ErrorCode.Unexpected, {
-      message: 'memory capability write needs a known memory capability'
+      message: 'relationship capability write needs a known capability'
     })
 
   const [anisette, auth] = await v1Auth(options)

@@ -92,7 +92,7 @@ describe('createDeveloperContext memory capability writes', () => {
       controller.signal
     )
 
-    const pending = ctx.enableMemoryCapabilities(team, appId, [
+    const pending = ctx.enableRelationshipCapabilities(team, appId, [
       'INCREASED_MEMORY_LIMIT'
     ])
     await vi.waitFor(() => expect(started).toBe(true))

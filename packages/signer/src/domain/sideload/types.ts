@@ -61,6 +61,7 @@ export type ProvisioningCapability =
   | { readonly kind: 'low-latency-hls' }
   | { readonly kind: 'extended-virtual-addressing' }
   | { readonly kind: 'user-fonts' }
+  | { readonly kind: 'sustained-execution' }
   | {
       readonly kind: 'data-protection'
       readonly level: 'complete' | 'unless-open' | 'until-first-auth'

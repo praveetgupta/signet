@@ -14,7 +14,7 @@ import type {
 } from '@apple/domain/types.ts'
 import {
   enableBundleIdCapability as enableBundleIdCapabilityRequest,
-  enableMemoryCapabilities as enableMemoryCapabilitiesRequest,
+  enableRelationshipCapabilities as enableRelationshipCapabilitiesRequest,
   listBundleIdCapabilities as listBundleIdCapabilitiesRequest,
   updateBundleIdCapability as updateBundleIdCapabilityRequest
 } from '@apple/infrastructure/developer/capabilities.ts'
@@ -43,8 +43,8 @@ export type DeveloperContext = {
   ) => Promise<PlistDict>
   /** A callback that logs a skipped malformed `what` entry (only its keys, never values). */
   readonly skip: (what: string) => (entry: unknown) => void
-  /** Enables memory capabilities on one App ID in one relationship write; the request itself is atomic once started. */
-  readonly enableMemoryCapabilities: (
+  /** Enables relationship-managed capabilities on one App ID in one write; the request itself is atomic once started. */
+  readonly enableRelationshipCapabilities: (
     team: Team,
     appId: AppId,
     capabilityIds: readonly string[],
@@ -111,13 +111,13 @@ export const createDeveloperContext = (
     request,
     teamRequest: (team, action, fields = [], platform = 'ios') =>
       request(action, platform, [['teamId', team.id], ...fields]),
-    enableMemoryCapabilities: (
+    enableRelationshipCapabilities: (
       team,
       appId,
       capabilityIds,
       preservedCapabilities
     ) =>
-      enableMemoryCapabilitiesRequest(
+      enableRelationshipCapabilitiesRequest(
         deps,
         options,
         team,
