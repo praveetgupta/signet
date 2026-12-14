@@ -1643,6 +1643,7 @@
       "updates": "Aktualizuje {from} → {to} · zachowuje dane",
       "new": "Nowa na urządzeniu",
       "pairing": "Dostaje plik parowania i certyfikat",
+      "pairingOnly": "Dostaje plik parowania",
       "certificate": "Pobiera certyfikat podpisu",
       "fromCatalog": "Z katalogu · {channel}",
       "remove": "Usuń {name}",

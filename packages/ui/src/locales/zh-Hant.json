@@ -1643,6 +1643,7 @@
       "updates": "升級 {from} → {to} · 保留其資料",
       "new": "裝置上的新 App",
       "pairing": "會取得配對檔案與憑證",
+      "pairingOnly": "會取得配對檔案",
       "certificate": "取得簽名證書",
       "fromCatalog": "來自目錄 · {channel}",
       "remove": "移除 {name}",

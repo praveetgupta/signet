@@ -1643,6 +1643,7 @@
       "updates": "{from} → {to} 업데이트 · 데이터 유지",
       "new": "기기에 새로 설치",
       "pairing": "페어링 파일과 인증서를 받아요",
+      "pairingOnly": "페어링 파일을 받아요",
       "certificate": "서명 인증서를 가져옵니다.",
       "fromCatalog": "카탈로그에서 · {channel}",
       "remove": "{name} 제거",

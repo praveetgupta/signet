@@ -4,7 +4,10 @@ import { AccessFacts } from '@ui/features/preload/home/components/access-facts.t
 import { InspectionChips } from '@ui/features/preload/home/components/inspection-chips.tsx'
 import { InstallChips } from '@ui/features/preload/home/components/install-chips.tsx'
 import { RowChip } from '@ui/features/preload/home/components/row-chip.tsx'
-import { pairingCatalogApps } from '@ui/features/preload/home/constants.ts'
+import {
+  pairingCatalogApps,
+  pairingOnlyCatalogApps
+} from '@ui/features/preload/home/constants.ts'
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
 import { customizationOf } from '@ui/features/preload/home/utils/customization.ts'
 
@@ -36,6 +39,9 @@ export const RowChips = ({ row }: RowChipsProps) => {
   const stripExtensions = customization?.stripExtensions === true
   const isPairingApp =
     item.source?.kind === 'catalog' && pairingCatalogApps.has(item.source.appId)
+  const getsPairingOnly =
+    item.source?.kind === 'catalog' &&
+    pairingOnlyCatalogApps.has(item.source.appId)
   const access = (
     <AccessFacts
       name={customization?.displayName ?? plan.inspection.app.name}
@@ -65,6 +71,7 @@ export const RowChips = ({ row }: RowChipsProps) => {
         <InstallChips
           plan={plan}
           isPairingApp={isPairingApp}
+          getsPairingOnly={getsPairingOnly}
           getsCertificate={
             item.source?.kind === 'catalog' &&
             plan.sharesCertificate &&

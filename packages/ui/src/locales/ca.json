@@ -1643,6 +1643,7 @@
       "updates": "Actualitza {from} → {to} · conserva les dades",
       "new": "Nova al dispositiu",
       "pairing": "Rep el fitxer d’aparellament i el certificat",
+      "pairingOnly": "Rep el fitxer d’aparellament",
       "certificate": "Obté el certificat de signatura",
       "fromCatalog": "Del catàleg · {channel}",
       "remove": "Elimina {name}",

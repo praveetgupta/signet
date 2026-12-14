@@ -272,8 +272,9 @@ export const removeAppPairing = async (
 }
 
 /**
- * Makes a new remote pairing with the device (it may ask to Trust this computer again) and places it, with the
- * classic file, in every installed app that reads one. The old remote pairing stops working.
+ * Makes a new remote pairing with the device (it may ask to Trust this computer again) and places it in every
+ * installed app that reads one. Apps that use both formats receive their classic file too; remote-only apps receive
+ * only the remote file. The old remote pairing stops working.
  */
 export const newRemotePairing = async (
   deps: InstallerDeps,

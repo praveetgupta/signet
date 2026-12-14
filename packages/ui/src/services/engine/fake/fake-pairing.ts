@@ -1,6 +1,6 @@
-// Pairing files for the fake Engine: SideStore with this computer's files, StikDebug with another computer's,
-// LiveContainer with none (its row says so), Playport remote-only with none, and two apps of the user's own, one
-// with a pairing file placed.
+// Pairing files for the fake Engine: SideStore with this computer's files, StikDebug with another computer's
+// remote pairing, LiveContainer with none (its row says so), Playport remote-only with none, and two apps of the
+// user's own, one with a pairing file placed.
 import { ErrorCode, SignetError } from '@signet/kernel'
 import type { Engine } from '@signet/rpc'
 import { isPairingPath } from '@ui/features/apps/utils/is-pairing-path.ts'
@@ -36,7 +36,7 @@ const seed = (): AppPairing[] => [
     bundleId: `com.stik.stikdebug.${TEAM}`,
     name: 'StikDebug',
     kind: 'known',
-    classic: 'other-computer'
+    remote: 'other-computer'
   },
   {
     bundleId: `dev.playport.app.${TEAM}`,

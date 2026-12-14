@@ -1643,6 +1643,7 @@
       "updates": "Werkt {from} → {to} bij · behoudt zijn gegevens",
       "new": "Nieuw op het apparaat",
       "pairing": "Krijgt het koppelbestand en certificaat",
+      "pairingOnly": "Krijgt het koppelbestand",
       "certificate": "Haalt het handtekeningcertificaat op",
       "fromCatalog": "Uit de catalogus · {channel}",
       "remove": "{name} verwijderen",

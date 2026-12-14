@@ -1643,6 +1643,7 @@
       "updates": "Päivittää {from} → {to} · säilyttää tietonsa",
       "new": "Uusi laitteella",
       "pairing": "Saa pariliitostiedoston ja varmenteen",
+      "pairingOnly": "Saa pariliitostiedoston",
       "certificate": "Saa allekirjoitustodistuksen",
       "fromCatalog": "Katalogista · {channel}",
       "remove": "Poista {name}",

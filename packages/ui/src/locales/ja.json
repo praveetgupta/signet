@@ -1643,6 +1643,7 @@
       "updates": "{from} → {to}にアップデート · データは保持",
       "new": "デバイスに新規",
       "pairing": "ペアリングファイルと証明書を受け取ります",
+      "pairingOnly": "ペアリングファイルを受け取ります",
       "certificate": "署名証明書を取得します",
       "fromCatalog": "カタログから · {channel}",
       "remove": "{name}を削除",

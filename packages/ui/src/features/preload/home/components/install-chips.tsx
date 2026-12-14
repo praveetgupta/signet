@@ -6,6 +6,7 @@ import type { InstallPlan } from '@ui/services/engine/types.ts'
 type InstallChipsProps = {
   plan: InstallPlan
   isPairingApp: boolean
+  getsPairingOnly: boolean
   getsCertificate: boolean
 }
 
@@ -13,6 +14,7 @@ type InstallChipsProps = {
 export const InstallChips = ({
   plan,
   isPairingApp,
+  getsPairingOnly,
   getsCertificate
 }: InstallChipsProps) => {
   const { t } = useTranslation()
@@ -31,6 +33,9 @@ export const InstallChips = ({
       )}
       {isPairingApp ? (
         <RowChip tone="accent">{t('preload.row.pairing')}</RowChip>
+      ) : null}
+      {getsPairingOnly ? (
+        <RowChip tone="accent">{t('preload.row.pairingOnly')}</RowChip>
       ) : null}
       {getsCertificate ? (
         <RowChip tone="accent">{t('preload.row.certificate')}</RowChip>

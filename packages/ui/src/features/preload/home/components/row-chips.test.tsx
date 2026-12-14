@@ -5,7 +5,49 @@ import { renderInApp } from '@ui/__tests__/hook-wrapper.tsx'
 import { t } from '@ui/__tests__/test-i18n.ts'
 import { RowChips } from '@ui/features/preload/home/components/row-chips.tsx'
 import type { PreloadRow } from '@ui/features/preload/home/types.ts'
+import type { CapabilityFacts } from '@ui/features/preload/home/utils/capability-facts.ts'
 import { reportPlanDownload } from '@ui/hooks/queries/plan-downloads.ts'
+
+const emptyCapabilities: CapabilityFacts = {
+  usageDescriptions: [],
+  backgroundModes: [],
+  requiredDeviceCapabilities: [],
+  bonjourServices: [],
+  externalAccessoryProtocols: [],
+  applicationQuerySchemes: [],
+  urlSchemes: [],
+  transportSecurity: {
+    allowsArbitraryLoads: false,
+    allowsArbitraryLoadsForMedia: false,
+    allowsArbitraryLoadsInWebContent: false,
+    allowsLocalNetworking: false,
+    exceptionDomains: [],
+    insecureExceptionDomains: []
+  },
+  entitlementKeys: [],
+  activeEntitlementKeys: [],
+  fileSharingEnabled: false,
+  openingDocumentsInPlace: false,
+  nestedPrivacyManifests: []
+}
+
+const readyCatalogRow = (): PreloadRow => ({
+  item: {
+    id: 'one',
+    label: 'StikDebug',
+    source: { kind: 'catalog', appId: 'stikdebug' }
+  },
+  status: 'ready',
+  plan: {
+    appIds: { create: ['com.stik.stikdebug.TEAM000001'], reuse: [] },
+    identity: { bundles: [{}] },
+    inspection: {
+      app: { name: 'StikDebug' },
+      capabilities: emptyCapabilities
+    },
+    sharesCertificate: false
+  } as unknown as NonNullable<PreloadRow['plan']>
+})
 
 const row = (): PreloadRow => ({
   item: {
@@ -18,6 +60,14 @@ const row = (): PreloadRow => ({
 })
 
 describe('RowChips inspection download progress', () => {
+  it('says when a catalog app gets only the pairing file', async () => {
+    await renderInApp(<RowChips row={readyCatalogRow()} />)
+
+    expect(screen.getByText(t('preload.row.pairingOnly'))).toBeDefined()
+    expect(screen.queryByText(t('preload.row.pairing'))).toBeNull()
+    expect(screen.queryByText(t('preload.row.certificate'))).toBeNull()
+  })
+
   it('shows localized bytes and an accessible progress bar', async () => {
     reportPlanDownload('test-download', {
       received: 12_000_000,

@@ -1643,6 +1643,7 @@
       "updates": "Aktualisiert {from} → {to} · behält ihre Daten",
       "new": "Neu auf dem Gerät",
       "pairing": "Erhält die Kopplungsdatei und das Zertifikat",
+      "pairingOnly": "Erhält die Kopplungsdatei",
       "certificate": "Erhält das Signaturzertifikat",
       "fromCatalog": "Aus dem Katalog · {channel}",
       "remove": "{name} entfernen",

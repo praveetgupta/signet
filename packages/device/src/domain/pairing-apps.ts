@@ -1,8 +1,8 @@
-// Apps that read a lockdown pairing file from their Documents folder, and the exact file names each expects.
-// Data, not code: add an app by adding an entry.
+// Apps that read a classic lockdown or iOS 17.4+ remote pairing file from their Documents folder, and the exact
+// file names each expects. Data, not code: add an app by adding an entry.
 //
-// A pairing file carries a host private key: whoever holds it can drive the device's lockdown services. So an
-// installed app only matches as itself (the original bundle ID, which no other team can register) or as a copy
+// Either file carries device-connection credentials: whoever holds it can drive pairing-protected device services.
+// So an installed app only matches as itself (the original bundle ID, which no other team can register) or as a copy
 // sideloaded by one of the user's own teams (`<original>.<TEAMID>`). Callers still confirm targets with the user.
 import type {
   FindPairingAppsOptions,
@@ -37,7 +37,10 @@ export const PAIRING_APPS: readonly PairingApp[] = [
     id: 'stikdebug',
     name: 'StikDebug',
     bundleId: 'com.stik.stikdebug',
-    files: ['Documents/pairingFile.plist']
+    // Current StikDebug reads and writes this path with the iOS 17.4+ RP pairing format, not the classic
+    // lockdown pair record. Writing a classic file here makes the app report it invalid.
+    files: [],
+    remoteFiles: ['Documents/pairingFile.plist']
   },
   {
     id: 'stikstore',

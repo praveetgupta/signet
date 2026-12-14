@@ -1643,6 +1643,7 @@
       "updates": "升级 {from} → {to} · 保留其数据",
       "new": "设备上的新 App",
       "pairing": "会取得配对文件与证书",
+      "pairingOnly": "会取得配对文件",
       "certificate": "获取签名证书",
       "fromCatalog": "来自目录 · {channel}",
       "remove": "移除 {name}",

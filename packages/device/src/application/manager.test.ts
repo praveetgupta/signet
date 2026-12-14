@@ -826,6 +826,7 @@ describe('automatic pairing placement', () => {
     ).toEqual(
       new Set([
         'com.SideStore.SideStore.ABCDE12345:Documents/PairingFile_RemoteRP.plist',
+        'com.stik.stikdebug:Documents/pairingFile.plist',
         'dev.playport.app.ABCDE12345:Documents/StikJIT/pairingFile.plist'
       ])
     )
@@ -843,8 +844,7 @@ describe('automatic pairing placement', () => {
     expect(playportPairing.HostID).toBeUndefined()
     expect(placed.map((t) => `${t.bundleId}:${t.path}`).sort()).toEqual([
       'com.SideStore.SideStore.ABCDE12345:Documents/ALTPairingFile.mobiledevicepairing',
-      'com.SideStore.SideStore.ABCDE12345:Documents/PairingFile_Lockdown.plist',
-      'com.stik.stikdebug:Documents/pairingFile.plist'
+      'com.SideStore.SideStore.ABCDE12345:Documents/PairingFile_Lockdown.plist'
     ])
     expect(
       rig.device.values.get(

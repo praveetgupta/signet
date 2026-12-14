@@ -477,6 +477,25 @@ describe('installApps', () => {
     ])
   })
 
+  it('gives StikDebug only its remote pairing file', async () => {
+    const h = createHarness({ device: { remotePairing: true } })
+    const result = await h.engine.installApps(
+      install([{ kind: 'catalog', appId: 'stikdebug' }]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(h.devices.calls.placed).toEqual([
+      [
+        {
+          bundleId: `com.stik.stikdebug.${FREE_TEAM.id}`,
+          path: 'Documents/pairingFile.plist',
+          format: 'remote'
+        }
+      ]
+    ])
+  })
+
   it('places no pairing file when no app needs one', async () => {
     const h = createHarness()
     const handle = h.engine.installApps(install([file('one.ipa')]), {

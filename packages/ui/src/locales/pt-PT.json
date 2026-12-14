@@ -1643,6 +1643,7 @@
       "updates": "Atualiza {from} → {to} · mantém os seus dados",
       "new": "Nova no dispositivo",
       "pairing": "Recebe o ficheiro de emparelhamento e o certificado",
+      "pairingOnly": "Recebe o ficheiro de emparelhamento",
       "certificate": "Obtém o certificado de assinatura",
       "fromCatalog": "Do catálogo · {channel}",
       "remove": "Remover {name}",

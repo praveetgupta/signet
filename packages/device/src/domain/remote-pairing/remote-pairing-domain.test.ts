@@ -54,7 +54,7 @@ describe('remote pairing for SideStore', () => {
     ])
   })
 
-  it('marks Playport’s helper pairing remote-only, while classic apps keep their classic targets', () => {
+  it('marks Playport’s helper and StikDebug pairing remote-only, while classic apps keep their classic targets', () => {
     const playport = PAIRING_APPS.find((app) => app.id === 'playport')
     const stikdebug = PAIRING_APPS.find((app) => app.id === 'stikdebug')
 
@@ -73,7 +73,8 @@ describe('remote pairing for SideStore', () => {
     ).toEqual([
       {
         bundleId: 'com.stik.stikdebug.TEAM',
-        path: 'Documents/pairingFile.plist'
+        path: 'Documents/pairingFile.plist',
+        format: 'remote'
       }
     ])
   })

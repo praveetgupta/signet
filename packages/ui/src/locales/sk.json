@@ -1643,6 +1643,7 @@
       "updates": "Aktualizuje {from} → {to} · zachová jej údaje",
       "new": "Nové v zariadení",
       "pairing": "Dostane súbor párovania a certifikát",
+      "pairingOnly": "Dostane súbor párovania",
       "certificate": "Získa podpisový certifikát",
       "fromCatalog": "Z katalógu · {channel}",
       "remove": "Odstrániť {name}",

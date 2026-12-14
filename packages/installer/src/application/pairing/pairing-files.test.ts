@@ -89,8 +89,8 @@ describe('pairing files per app', () => {
       {
         bundleId: STIK,
         kind: 'known',
-        classic: 'other-computer',
-        remote: undefined
+        classic: undefined,
+        remote: 'other-computer'
       },
       {
         bundleId: PLAYPORT,

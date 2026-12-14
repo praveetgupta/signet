@@ -1643,6 +1643,7 @@
       "updates": "Memperbarui {from} → {to} · datanya tetap ada",
       "new": "Baru di perangkat",
       "pairing": "Mendapat file pairing dan sertifikat",
+      "pairingOnly": "Mendapat file pairing",
       "certificate": "Mendapatkan sertifikat penandatanganan",
       "fromCatalog": "Dari katalog · {channel}",
       "remove": "Hapus {name}",

@@ -1643,6 +1643,7 @@
       "updates": "Oppdaterer {from} → {to} · beholder dataene",
       "new": "Ny på enheten",
       "pairing": "Får paringsfilen og sertifikatet",
+      "pairingOnly": "Får paringsfilen",
       "certificate": "Får signeringssertifikatet",
       "fromCatalog": "Fra katalogen · {channel}",
       "remove": "Fjern {name}",

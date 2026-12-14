@@ -23,7 +23,10 @@ const pairingTargets = [
     'Documents/Legacy.mobiledevicepairing',
     'SideStore'
   ),
-  target('com.stik.stikdebug', 'Documents/pairingFile.plist', 'StikDebug')
+  {
+    ...target('com.stik.stikdebug', 'Documents/pairingFile.plist', 'StikDebug'),
+    format: 'remote' as const
+  }
 ]
 
 describe('placePairing', () => {

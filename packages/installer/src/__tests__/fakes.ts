@@ -649,7 +649,8 @@ export const fakeCatalog = () => {
         'livecontainer-sidestore': 'com.kdt.livecontainer',
         livecontainer: 'com.kdt.livecontainer',
         ppsspp: 'org.ppsspp.ppsspp',
-        playport: 'dev.playport.app'
+        playport: 'dev.playport.app',
+        stikdebug: 'com.stik.stikdebug'
       }
 
       return {
@@ -757,7 +758,8 @@ const MAIN_IDS: Readonly<Record<string, string>> = {
   'sidestore.ipa': 'com.SideStore.SideStore',
   'livecontainer-sidestore.ipa': 'com.kdt.livecontainer',
   'ppsspp.ipa': 'org.ppsspp.ppsspp',
-  'playport.ipa': 'dev.playport.app'
+  'playport.ipa': 'dev.playport.app',
+  'stikdebug.ipa': 'com.stik.stikdebug'
 }
 
 export const inspectionFor = (

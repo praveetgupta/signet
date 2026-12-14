@@ -1643,6 +1643,7 @@
       "updates": "Frissíti: {from} → {to} · megtartja az adatait",
       "new": "Új az eszközön",
       "pairing": "Megkapja a párosítási fájlt és a tanúsítványt",
+      "pairingOnly": "Megkapja a párosítási fájlt",
       "certificate": "Megszerzi az aláírási tanúsítványt",
       "fromCatalog": "A katalógusból · {channel}",
       "remove": "{name} eltávolítása",

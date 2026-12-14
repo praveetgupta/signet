@@ -1643,6 +1643,7 @@
       "updates": "Cập nhật {from} → {to} · giữ nguyên dữ liệu",
       "new": "Mới trên thiết bị",
       "pairing": "Nhận tệp ghép nối và chứng chỉ",
+      "pairingOnly": "Nhận tệp ghép nối",
       "certificate": "Nhận được giấy chứng nhận ký",
       "fromCatalog": "Từ danh mục · {channel}",
       "remove": "Xóa {name}",

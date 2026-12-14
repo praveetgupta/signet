@@ -1643,6 +1643,7 @@
       "updates": "Mengemas kini {from} → {to} · mengekalkan datanya",
       "new": "Baharu pada peranti",
       "pairing": "Mendapat fail pemasangan dan sijil",
+      "pairingOnly": "Mendapat fail pemasangan",
       "certificate": "Mendapat sijil tandatangan",
       "fromCatalog": "Daripada katalog · {channel}",
       "remove": "Buang {name}",

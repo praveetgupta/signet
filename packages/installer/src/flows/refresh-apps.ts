@@ -53,7 +53,7 @@ const catalogIdOf = (source: AppSource): string | undefined => {
   return undefined
 }
 
-/** The apps installed again that get a pairing file (SideStore, LiveContainer + SideStore, Playport), by position. */
+/** The apps installed again that get a pairing file (SideStore, LiveContainer + SideStore, Playport, StikDebug), by position. */
 const pairingTargets = (apps: readonly AppSource[]) =>
   apps.flatMap((source, index) => {
     const appId = catalogIdOf(source)

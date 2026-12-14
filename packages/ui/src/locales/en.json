@@ -1644,6 +1644,7 @@
       "new": "New on the device",
       "checksumVerified": "SHA-256 verified",
       "pairing": "Gets the pairing file and certificate",
+      "pairingOnly": "Gets the pairing file",
       "certificate": "Gets the signing certificate",
       "fromCatalog": "From the catalog · {channel}",
       "remove": "Remove {name}",

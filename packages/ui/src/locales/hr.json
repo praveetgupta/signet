@@ -1643,6 +1643,7 @@
       "updates": "Ažurira {from} → {to} · zadržava podatke",
       "new": "Novo na uređaju",
       "pairing": "Dobiva datoteku za uparivanje i certifikat",
+      "pairingOnly": "Dobiva datoteku za uparivanje",
       "certificate": "Dobiva potvrdu o potpisivanju",
       "fromCatalog": "Iz kataloga · {channel}",
       "remove": "Ukloni {name}",

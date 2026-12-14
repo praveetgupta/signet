@@ -1643,6 +1643,7 @@
       "updates": "Güncellenir {from} → {to} · verilerini korur",
       "new": "Cihazda yeni",
       "pairing": "Eşleştirme dosyasını ve sertifikayı alır",
+      "pairingOnly": "Eşleştirme dosyasını alır",
       "certificate": "İmza sertifikasını alıyor",
       "fromCatalog": "Katalogdan · {channel}",
       "remove": "{name} kaldır",

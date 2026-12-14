@@ -1643,6 +1643,7 @@
       "updates": "Actualizare {from} → {to} · datele se păstrează",
       "new": "Nouă pe dispozitiv",
       "pairing": "Primește fișierul de asociere și certificatul",
+      "pairingOnly": "Primește fișierul de asociere",
       "certificate": "Obține certificatul de semnare",
       "fromCatalog": "Din catalog · {channel}",
       "remove": "Elimină {name}",

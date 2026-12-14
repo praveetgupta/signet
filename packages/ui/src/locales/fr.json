@@ -1643,6 +1643,7 @@
       "updates": "Met à jour {from} → {to} · garde ses données",
       "new": "Nouvelle sur l’appareil",
       "pairing": "Reçoit le fichier d’association et le certificat",
+      "pairingOnly": "Reçoit le fichier d’association",
       "certificate": "Obtient le certificat de signature",
       "fromCatalog": "Depuis le catalogue · {channel}",
       "remove": "Supprimer {name}",

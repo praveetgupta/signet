@@ -21,7 +21,7 @@ import type {
   AppOrigin,
   RefreshDecision
 } from '@installer/domain/types.ts'
-import { CATALOG_PAIRING_APPS } from '@installer/flows/constants.ts'
+import { CATALOG_SIDESTORE_APPS } from '@installer/flows/constants.ts'
 import type { InstallerDeps } from '@installer/types.ts'
 import type { InstalledApp as DeviceApp } from '@signet/device'
 import { compact, isAbortError } from '@signet/kernel'
@@ -37,7 +37,7 @@ export type RefreshPlanQuery = {
 /** SideStore, alone or inside LiveContainer, as Signet installed it from the catalog. */
 const isSideStore = (marker: AppMarker): boolean =>
   marker.origin.kind === 'catalog' &&
-  CATALOG_PAIRING_APPS[marker.origin.appId] !== undefined
+  CATALOG_SIDESTORE_APPS.has(marker.origin.appId)
 
 /** The release of exactly this version can be downloaded (a rolling Nightly tag cannot say what it carried then). */
 const canDownloadVersion = async (
