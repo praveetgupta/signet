@@ -12,26 +12,36 @@ export const catalogAppIdOf = (source: AppSource): string | undefined => {
   return undefined
 }
 
-/** Whether the reviewed catalog entry says extension stripping would break core app functionality. */
-export const extensionsRequiredFor = async (
+export type CatalogReviewFacts = {
+  readonly extensionsRequired: boolean
+  readonly increasedMemoryLimit: boolean
+}
+
+/** The install behavior facts frozen into the reviewed catalog entry. */
+export const catalogReviewFactsFor = async (
   catalog: Catalog,
   source: AppSource,
   signal?: AbortSignal
-): Promise<boolean> => {
+): Promise<CatalogReviewFacts> => {
   const appId = catalogAppIdOf(source)
-  if (!appId) return false
+  if (!appId) return { extensionsRequired: false, increasedMemoryLimit: false }
 
   try {
-    return (await catalog.app(appId, signal)).extensionsRequired === true
+    const app = await catalog.app(appId, signal)
+
+    return {
+      extensionsRequired: app.extensionsRequired === true,
+      increasedMemoryLimit: app.increasedMemoryLimit === true
+    }
   } catch (error) {
     // A refresh of an app later removed from the catalog still uses its kept IPA; missing metadata only means
-    // this stripping safeguard is unavailable, not that the app can no longer be refreshed.
+    // these review safeguards are unavailable, not that the app can no longer be refreshed.
     if (
       source.kind === 'installed' &&
       error instanceof SignetError &&
       error.code === ErrorCode.ReleaseSourceGone
     )
-      return false
+      return { extensionsRequired: false, increasedMemoryLimit: false }
     throw error
   }
 }

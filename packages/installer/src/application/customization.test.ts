@@ -79,6 +79,27 @@ describe('install customization', () => {
     ])
   })
 
+  it('applies a reviewed main-executable memory capability without changing nested bundles', () => {
+    const base = inspectionFor('com.example.app', 'Original')
+    const inspection = {
+      ...base,
+      nested: [
+        {
+          path: 'PlugIns/Helper.appex',
+          kind: 'appex' as const,
+          identifier: 'com.example.app.helper',
+          name: 'Helper'
+        }
+      ]
+    }
+    const identity = identityFor(inspection, 'TEAMID', undefined, true)
+
+    expect(identity.bundles[0]).toMatchObject({ increasedMemoryLimit: true })
+    expect(identity.bundles[1]).not.toMatchObject({
+      increasedMemoryLimit: true
+    })
+  })
+
   it('uses the replacement ID for nested bundles and the display name for the main App ID', () => {
     const inspection = inspectionFor('com.example.app', 'Original')
     const identity = identityFor(inspection, 'TEAMID', {

@@ -363,7 +363,9 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'com.minh-ton.Reynard',
     kind: 'app',
     license: 'GPL-3.0 / MPL-2.0',
-    minimumIos: '13.0',
+    extensionsRequired: true,
+    increasedMemoryLimit: true,
+    minimumIos: '17.4',
     iconUrl:
       'https://raw.githubusercontent.com/minh-ton/reynard-browser/27412b3a9ddc6fae0ae6e7f784f96ef00d15e43a/browser/Reynard/Resources/Assets.xcassets/AppIcon.appiconset/icon-dark.png',
     channels: {

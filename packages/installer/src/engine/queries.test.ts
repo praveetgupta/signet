@@ -49,6 +49,21 @@ describe('engine queries', () => {
     expect(h.devices.calls.closed).toBe(1)
   })
 
+  it('previews a reviewed unsigned catalog app with its main-executable memory capability', async () => {
+    const plan = await createHarness().engine.planInstall({
+      udid: UDID,
+      accountId: ACCOUNT,
+      source: { kind: 'catalog', appId: 'reynard' }
+    })
+
+    expect(plan.identity.bundles[0]).toMatchObject({
+      increasedMemoryLimit: true
+    })
+    expect(plan.identity.bundles.slice(1)).not.toContainEqual(
+      expect.objectContaining({ increasedMemoryLimit: true })
+    )
+  })
+
   it('previews a replacement identity before installation', async () => {
     const plan = await createHarness().engine.planInstall({
       udid: UDID,

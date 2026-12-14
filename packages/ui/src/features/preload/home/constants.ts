@@ -51,6 +51,7 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   'bitwarden-authenticator': 'preload.catalogDetails.bitwardenAuthenticator',
   twindesk: 'preload.catalogDetails.twindesk',
   openscreensharing: 'preload.catalogDetails.openscreensharing',
+  reynard: 'preload.catalogDetails.reynard',
   ish: 'preload.catalogDetails.ish',
   linuxrunner: 'preload.catalogDetails.linuxrunner',
   andarium: 'preload.catalogDetails.andarium',
@@ -77,6 +78,10 @@ export const catalogWarningKeys: Readonly<
   ],
   livecontainer: ['preload.catalogWarnings.guestIsolation'],
   ppsspp: ['preload.catalogWarnings.unencryptedNetworkFeatures'],
+  reynard: [
+    'preload.catalogWarnings.defaultGoogleSuggestions',
+    'preload.catalogWarnings.unverifiedDdi'
+  ],
   stikdebug: [
     'preload.catalogWarnings.privilegedDebugger',
     'preload.catalogWarnings.unverifiedDdi'

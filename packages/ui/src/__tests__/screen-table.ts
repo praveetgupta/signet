@@ -16,6 +16,7 @@ import {
   openPairingFiles,
   openPpssppDetails,
   openRequiredCustomize,
+  openReynardDetails,
   pickPairable,
   planShown,
   pressInstall,
@@ -74,6 +75,10 @@ export const screens = {
   'preload-catalog-detail-ppsspp': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openPpssppDetails()
+  },
+  'preload-catalog-detail-reynard': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openReynardDetails()
   },
   'preload-customize': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

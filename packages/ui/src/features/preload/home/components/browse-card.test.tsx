@@ -132,6 +132,25 @@ describe('BrowseCard catalog warnings', () => {
     ).toBeNull()
   })
 
+  it('shows Reynard search and debugging-download warnings before Add', async () => {
+    await renderInApp(
+      <BrowseCard
+        entry={entry('reynard')}
+        deviceIosVersion="17.4"
+        isAdded={false}
+        onAdd={noop}
+        onDetails={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.catalogWarnings.defaultGoogleSuggestions'))
+    ).toBeDefined()
+    expect(
+      screen.getByText(t('preload.catalogWarnings.unverifiedDdi'))
+    ).toBeDefined()
+  })
+
   it('shows the PPSSPP unencrypted-network warning before Add', async () => {
     await renderInApp(
       <BrowseCard

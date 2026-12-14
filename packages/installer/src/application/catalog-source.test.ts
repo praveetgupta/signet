@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest'
 
 import {
   catalogAppIdOf,
-  extensionsRequiredFor
+  catalogReviewFactsFor
 } from '@installer/application/catalog-source.ts'
 import type { AppSource } from '@installer/domain/types.ts'
 import type { Catalog } from '@signet/catalog'
 import { ErrorCode, SignetError } from '@signet/kernel'
 
-const catalog = (extensionsRequired: boolean) =>
+const catalog = (extensionsRequired: boolean, increasedMemoryLimit = false) =>
   ({
     app: async (appId: string) => {
       if (appId === 'removed')
@@ -16,7 +16,7 @@ const catalog = (extensionsRequired: boolean) =>
           message: 'removed from the catalog'
         })
 
-      return { extensionsRequired }
+      return { extensionsRequired, increasedMemoryLimit }
     }
   }) as unknown as Catalog
 
@@ -32,18 +32,27 @@ describe('catalog source facts', () => {
     expect(catalogAppIdOf({ kind: 'catalog', appId: 'code' })).toBe('code')
   })
 
-  it('reads the extension-stripping review for catalog apps and refreshes', async () => {
+  it('reads the extension-stripping and memory reviews for catalog apps and refreshes', async () => {
     await expect(
-      extensionsRequiredFor(catalog(true), { kind: 'catalog', appId: 'code' })
-    ).resolves.toBe(true)
+      catalogReviewFactsFor(catalog(true), { kind: 'catalog', appId: 'code' })
+    ).resolves.toEqual({
+      extensionsRequired: true,
+      increasedMemoryLimit: false
+    })
     await expect(
-      extensionsRequiredFor(catalog(true), installedFrom('code'))
-    ).resolves.toBe(true)
+      catalogReviewFactsFor(catalog(false, true), installedFrom('reynard'))
+    ).resolves.toEqual({
+      extensionsRequired: false,
+      increasedMemoryLimit: true
+    })
   })
 
   it('does not block refreshing an app later removed from the catalog', async () => {
     await expect(
-      extensionsRequiredFor(catalog(true), installedFrom('removed'))
-    ).resolves.toBe(false)
+      catalogReviewFactsFor(catalog(false, true), installedFrom('removed'))
+    ).resolves.toEqual({
+      extensionsRequired: false,
+      increasedMemoryLimit: false
+    })
   })
 })

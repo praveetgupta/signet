@@ -53,6 +53,17 @@ describe('validateRemoteManifest', () => {
     )
   })
 
+  it('refuses a remote manifest that changes the memory capability review', () => {
+    const remote = remoteManifest()
+    const app = remote.apps.find((candidate) => candidate.id === 'reynard')
+    if (!app) throw new Error('missing memory test app')
+    app.increasedMemoryLimit = false
+
+    expect(() => validateRemoteManifest(remote)).toThrow(
+      'changes memory capability review'
+    )
+  })
+
   it('keeps catalog icons inside upstream repositories already trusted for releases', () => {
     const remote = remoteManifest()
     const app = remote.apps.find((candidate) => candidate.id === 'sidestore')

@@ -83,7 +83,8 @@ export const effectiveCustomizationOf = (
 export const identityFor = (
   inspection: IpaInspection,
   teamId: string,
-  customize: InstallCustomization | undefined
+  customize: InstallCustomization | undefined,
+  catalogIncreasedMemoryLimit = false
 ): SideloadIdentityPlan => {
   const cleaned = normalizeInstallCustomization(customize)
   const effective = cleaned?.stripExtensions
@@ -94,7 +95,18 @@ export const identityFor = (
         )
       }
     : inspection
-  const identity = planSideloadIdentity(effective, teamId, cleaned?.bundleId)
+  const planned = planSideloadIdentity(effective, teamId, cleaned?.bundleId)
+  const [memoryMain, ...memoryNested] = planned.bundles
+  const identity =
+    catalogIncreasedMemoryLimit && memoryMain
+      ? {
+          ...planned,
+          bundles: [
+            { ...memoryMain, increasedMemoryLimit: true },
+            ...memoryNested
+          ]
+        }
+      : planned
   if (!cleaned?.displayName) return identity
   const [main, ...nested] = identity.bundles
   if (!main) return identity

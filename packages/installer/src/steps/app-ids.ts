@@ -1,6 +1,6 @@
 // Plans each app's new identity under the team and checks the App ID budget for all of them at once, so a run
 // that cannot fit fails before it creates a single App ID.
-import { extensionsRequiredFor } from '@installer/application/catalog-source.ts'
+import { catalogReviewFactsFor } from '@installer/application/catalog-source.ts'
 import {
   effectiveCustomizationOf,
   identityFor
@@ -26,11 +26,12 @@ export const appIdsStep = (runtime: FlowRuntime): Step<InstallState> => ({
     const team = required(state.team, 'team')
     const apps = await Promise.all(
       state.apps.map(async (job) => {
-        const extensionsRequired = await extensionsRequiredFor(
+        const review = await catalogReviewFactsFor(
           runtime.deps.catalog,
           job.source,
           context.signal
         )
+        const { extensionsRequired, increasedMemoryLimit } = review
 
         return {
           ...job,
@@ -38,7 +39,8 @@ export const appIdsStep = (runtime: FlowRuntime): Step<InstallState> => ({
           identity: identityFor(
             required(job.inspection, 'inspection'),
             team.id,
-            effectiveCustomizationOf(job.source, extensionsRequired)
+            effectiveCustomizationOf(job.source, extensionsRequired),
+            increasedMemoryLimit
           )
         }
       })

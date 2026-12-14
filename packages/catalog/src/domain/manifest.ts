@@ -100,6 +100,8 @@ export const appSchema = z.object({
   license: z.string().min(1).optional(),
   /** Removing optional extensions would break core app functionality, so advanced installs must keep them. */
   extensionsRequired: z.boolean().optional(),
+  /** Reviewed upstream intent that the main executable use Increased Memory Limit, when the distributed IPA is unsigned and cannot carry that declaration. */
+  increasedMemoryLimit: z.boolean().optional(),
   /** An official raster app icon, fetched by the Engine and validated before display. */
   iconUrl: z
     .url()

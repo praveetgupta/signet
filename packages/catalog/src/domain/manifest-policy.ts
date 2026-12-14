@@ -2,7 +2,7 @@
 //
 // The remote file may repair release locations inside upstream repositories Signet already trusts (a moved tag,
 // a renamed asset, another mirror of the same project). It may not add apps, move an app to a different project,
-// change what kind of install an app is, or invent a direct-download location. Otherwise a write to the manifest
+// change what kind of install an app is or its reviewed install capabilities, or invent a direct-download location. Otherwise a write to the manifest
 // would become a remote app-installation primitive that bypasses the review an app release receives.
 import { DEFAULT_MANIFEST } from '@catalog/domain/default-manifest.ts'
 import { normaliseIconUrl } from '@catalog/domain/icon.ts'
@@ -20,6 +20,7 @@ type TrustedApp = {
   readonly kind: CatalogApp['kind']
   readonly license: CatalogApp['license']
   readonly extensionsRequired: CatalogApp['extensionsRequired']
+  readonly increasedMemoryLimit: CatalogApp['increasedMemoryLimit']
   readonly channels: ReadonlySet<Channel>
   readonly githubRepos: ReadonlySet<string>
   readonly urls: ReadonlySet<string>
@@ -70,6 +71,7 @@ const trustedApp = (app: CatalogApp): TrustedApp => {
     kind: app.kind,
     license: app.license,
     extensionsRequired: app.extensionsRequired,
+    increasedMemoryLimit: app.increasedMemoryLimit,
     channels: new Set(channelReleases(app).map(([channel]) => channel)),
     githubRepos: new Set([...githubRepos].map((repo) => repo.toLowerCase())),
     urls,
@@ -166,6 +168,10 @@ const checkIdentity = (app: CatalogApp, trusted: TrustedApp): void => {
   if (app.extensionsRequired !== trusted.extensionsRequired)
     throw new Error(
       `remote catalog changes extension stripping review of ${app.id}`
+    )
+  if (app.increasedMemoryLimit !== trusted.increasedMemoryLimit)
+    throw new Error(
+      `remote catalog changes memory capability review of ${app.id}`
     )
   const channels = channelReleases(app).map(([channel]) => channel)
   if (

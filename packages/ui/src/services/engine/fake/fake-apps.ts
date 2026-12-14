@@ -109,9 +109,11 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   reynard: {
     name: 'Reynard',
     pairing: 'remote',
-    version: '0.24.3',
+    version: '0.25.0',
     extensions: 2,
-    isCatalog: true
+    isCatalog: true,
+    extensionsRequired: true,
+    size: 111_142_431
   },
   fladder: {
     name: 'Fladder',

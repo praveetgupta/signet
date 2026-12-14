@@ -81,6 +81,22 @@ describe('installApps', () => {
     })
   })
 
+  it('asks provisioning for reviewed increased memory when an unsigned catalog IPA cannot declare it', async () => {
+    const h = createHarness({ device: { remotePairing: true } })
+    const result = await h.engine.installApps(
+      install([{ kind: 'catalog', appId: 'reynard' }]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(h.apple.calls.provisioned[0]?.bundles[0]).toMatchObject({
+      increasedMemoryLimit: true
+    })
+    expect(h.apple.calls.provisioned[0]?.bundles.slice(1)).not.toContainEqual(
+      expect.objectContaining({ increasedMemoryLimit: true })
+    )
+  })
+
   it('installs catalog apps and files in sequence with one sign-in and one certificate', async () => {
     const h = createHarness({
       signerIds: {
