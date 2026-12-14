@@ -22,7 +22,8 @@ const BOOLEAN_CAPABILITIES = new Map<
     'com.apple.developer.authentication-services.autofill-credential-provider',
     'autofill-credential-provider'
   ],
-  ['com.apple.developer.game-center', 'game-center']
+  ['com.apple.developer.game-center', 'game-center'],
+  ['com.apple.developer.coremedia.hls.low-latency', 'low-latency-hls']
 ])
 
 const ARRAY_CAPABILITIES = new Map<

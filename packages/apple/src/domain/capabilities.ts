@@ -35,7 +35,8 @@ const CAPABILITY_FEATURES: Record<
   'personal-vpn': { key: 'V66P55NK2I', free: false },
   classkit: { key: 'PKTJAN2017', free: false },
   'sign-in-with-apple': { key: 'APPLE_ID_AUTH', free: false },
-  'wifi-aware': { key: 'WIFI_AWARE', free: false }
+  'wifi-aware': { key: 'WIFI_AWARE', free: false },
+  'low-latency-hls': { key: 'COREMEDIA_HLS_LOW_LATENCY', free: false }
 }
 
 const V1_CAPABILITY_IDS: Partial<
@@ -54,7 +55,8 @@ const V1_CAPABILITY_IDS: Partial<
   'personal-vpn': 'PERSONAL_VPN',
   classkit: 'CLASSKIT',
   'sign-in-with-apple': 'APPLE_ID_AUTH',
-  'wifi-aware': 'WIFI_AWARE'
+  'wifi-aware': 'WIFI_AWARE',
+  'low-latency-hls': 'COREMEDIA_HLS_LOW_LATENCY'
 }
 
 const DATA_PROTECTION_VALUES = {

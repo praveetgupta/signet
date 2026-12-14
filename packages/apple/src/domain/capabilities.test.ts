@@ -23,7 +23,8 @@ const declaredCapabilities = [
   { kind: 'personal-vpn' },
   { kind: 'classkit' },
   { kind: 'sign-in-with-apple' },
-  { kind: 'wifi-aware' }
+  { kind: 'wifi-aware' },
+  { kind: 'low-latency-hls' }
 ] as const
 
 describe('capabilityFeatureUpdates', () => {
@@ -82,7 +83,11 @@ describe('v1CapabilityUpdates', () => {
           }
         ]
       },
-      { featureKey: 'WIFI_AWARE', capabilityId: 'WIFI_AWARE' }
+      { featureKey: 'WIFI_AWARE', capabilityId: 'WIFI_AWARE' },
+      {
+        featureKey: 'COREMEDIA_HLS_LOW_LATENCY',
+        capabilityId: 'COREMEDIA_HLS_LOW_LATENCY'
+      }
     ])
   })
 

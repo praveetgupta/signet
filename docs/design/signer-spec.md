@@ -783,7 +783,7 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   personal teams. For paid teams it also requests validly declared push notifications, associated
   domains, Siri, multipath networking, NFC tag reading, hotspot configuration, Access WiFi Information,
   AutoFill Credential Provider, Game Center, Network Extensions, Personal VPN, ClassKit,
-  Sign in with Apple and WiFi Aware. Those paid-team capabilities are created individually with the
+  Sign in with Apple, WiFi Aware and Low Latency HLS. Those paid-team capabilities use individual
   developer-services v1 [`bundleIdCapabilities`](https://developer.apple.com/documentation/appstoreconnectapi/enable-a-capability)
   endpoint, using Apple’s documented identifiers where they exist and xtool’s raw `WIFI_AWARE` type for
   WiFi Aware; Sign in with Apple uses the primary-app-consent setting. WiFi Aware follows Apple’s documented
