@@ -486,6 +486,32 @@ describe('SideStore links', () => {
     expect(within(tsumiru).queryByText(t('preload.catalog.tsumiru'))).toBeNull()
   })
 
+  it('shows Play size, JIT, local-network and metadata disclosures', async () => {
+    const user = userEvent.setup()
+
+    await renderApp('/preload')
+    await user.click(
+      await screen.findByRole('button', {
+        name: t('preload.browse.details', { name: 'Play!' })
+      })
+    )
+
+    const play = await screen.findByRole('dialog')
+
+    expect(
+      within(play).getAllByText(/0\.72 \(latest\)/).length
+    ).toBeGreaterThan(0)
+    expect(within(play).getByText('3.6 MB')).toBeDefined()
+    expect(within(play).getByText(/iOS\/iPadOS 12\.2/)).toBeDefined()
+    expect(within(play).getByText(/JIT is required in practice/)).toBeDefined()
+    expect(
+      within(play).getByText(/use the local network to find AltServer/)
+    ).toBeDefined()
+    expect(within(play).getByText(/contact TheGamesDB/)).toBeDefined()
+    expect(within(play).getByText(/no Apple privacy manifest/)).toBeDefined()
+    expect(within(play).queryByText(t('preload.catalog.play'))).toBeNull()
+  })
+
   it('shows AltStore Classic server, App ID and privacy disclosures', async () => {
     const user = userEvent.setup()
 

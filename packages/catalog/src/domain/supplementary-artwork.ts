@@ -25,6 +25,10 @@ export const XENIOS_APP_ICON_URL =
 export const ARMSX2_APP_ICON_URL =
   'https://raw.githubusercontent.com/ARMSX2/Armsx2-Repo/ba3bccc005729aad57a9f038b4f96f6068b5358c/assets/icon.png'
 
+/** Play!'s BSD-licensed repository artwork, pinned to the reviewed upstream commit because its release is a pinned direct download. */
+export const PLAY_APP_ICON_URL =
+  'https://raw.githubusercontent.com/jpd002/Play-/c15873b58aeaa6ae6dd0e2886b6d4804afa9c76d/Source/ui_ios/Resources/icon%402x.png'
+
 /** Delta's official artwork, pinned to the closest public 2.0.1 upstream commit because its release is a pinned direct download. */
 export const DELTA_APP_ICON_URL =
   'https://raw.githubusercontent.com/rileytestut/Delta/5739c0abd6ae4c3bcf4d42c3bbf05d843c01cb1c/Resources/Icons.xcassets/Modern/ModernIcon.appiconset/Icon1024.png'
@@ -59,6 +63,12 @@ const entries = [
     bundleId: 'com.armsx2.ios',
     iconUrl: ARMSX2_APP_ICON_URL,
     tint: '#1A7BB7'
+  },
+  {
+    id: 'play',
+    bundleId: 'com.virtualapplications.play',
+    iconUrl: PLAY_APP_ICON_URL,
+    tint: '#5267F5'
   },
   {
     id: 'delta',

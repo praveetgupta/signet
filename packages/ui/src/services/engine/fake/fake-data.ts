@@ -202,6 +202,25 @@ export const fakeCatalogApps: CatalogApp[] = [
     }
   },
   {
+    id: 'play',
+    name: 'Play!',
+    bundleId: 'com.virtualapplications.play',
+    kind: 'app',
+    license: 'BSD-2-Clause',
+    minimumIos: '12.2',
+    iconUrl:
+      'https://raw.githubusercontent.com/jpd002/Play-/c15873b58aeaa6ae6dd0e2886b6d4804afa9c76d/Source/ui_ios/Resources/icon%402x.png',
+    channels: {
+      stable: {
+        url: 'https://www.purei.org/downloads/play/stable/0.72/Play.ipa',
+        sha256:
+          '122d3ad6701f335fc1182683616be1419cc1a6e2bef8a9163fd92153f39a1db3',
+        size: 3588658,
+        version: '0.72'
+      }
+    }
+  },
+  {
     id: 'manicemu',
     name: 'Manic EMU',
     bundleId: 'com.aoshuang.manicemu',

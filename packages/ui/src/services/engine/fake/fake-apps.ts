@@ -45,6 +45,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true,
     size: 41_420_239
   },
+  play: {
+    name: 'Play!',
+    version: '0.72',
+    extensions: 0,
+    isCatalog: true,
+    size: 3_588_658
+  },
   manicemu: {
     name: 'Manic EMU',
     version: '2.0.2',
@@ -554,12 +561,33 @@ const directFileCapabilities = {
   ]
 }
 
+const playCapabilities = {
+  ...emptyCapabilities,
+  usageDescriptions: [
+    {
+      key: 'NSLocalNetworkUsageDescription',
+      explanations: [
+        'Play! uses the local network to find and communicate with AltServer.'
+      ]
+    }
+  ],
+  requiredDeviceCapabilities: ['arm64', 'opengles-3'],
+  bonjourServices: ['_altserver._tcp'],
+  transportSecurity: {
+    ...emptyCapabilities.transportSecurity,
+    allowsArbitraryLoads: true
+  },
+  fileSharingEnabled: true,
+  openingDocumentsInPlace: true
+}
+
 /** Enough realistic declarations for the browser host to demonstrate the pre-install access disclosure. */
 const capabilitiesFor = (app: FakeApp) => {
   if (app.name === 'SideStore') return sideStoreCapabilities
   if (app.name === 'AltStore Classic') return altStoreCapabilities
   if (app.name === 'Delta') return deltaCapabilities
   if (app.name === 'ARMSX2') return armsx2Capabilities
+  if (app.name === 'Play!') return playCapabilities
   if (app.isCatalog) return emptyCapabilities
 
   return directFileCapabilities

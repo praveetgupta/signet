@@ -59,6 +59,7 @@ describe('query hooks over the fake Engine', () => {
       'delta',
       'ppsspp',
       'armsx2',
+      'play',
       'manicemu',
       'aidoku',
       'tsumiru',
