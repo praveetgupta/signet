@@ -120,7 +120,8 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     name: 'Fladder',
     version: '0.12.1',
     extensions: 0,
-    isCatalog: true
+    isCatalog: true,
+    size: 36_768_050
   },
   ish: {
     name: 'iSH',

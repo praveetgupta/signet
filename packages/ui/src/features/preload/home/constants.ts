@@ -52,6 +52,7 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   twindesk: 'preload.catalogDetails.twindesk',
   openscreensharing: 'preload.catalogDetails.openscreensharing',
   reynard: 'preload.catalogDetails.reynard',
+  fladder: 'preload.catalogDetails.fladder',
   ish: 'preload.catalogDetails.ish',
   linuxrunner: 'preload.catalogDetails.linuxrunner',
   andarium: 'preload.catalogDetails.andarium',

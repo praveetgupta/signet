@@ -12,6 +12,7 @@ import {
   openAddAllToSideStore,
   openCodeDetails,
   openCustomize,
+  openFladderDetails,
   openItorrentDetails,
   openLinuxrunnerDetails,
   openPairDialog,
@@ -81,6 +82,10 @@ export const screens = {
   'preload-catalog-detail-itorrent': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openItorrentDetails()
+  },
+  'preload-catalog-detail-fladder': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openFladderDetails()
   },
   'preload-catalog-detail-linuxrunner': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
