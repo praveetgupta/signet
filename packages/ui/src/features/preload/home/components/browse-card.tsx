@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { AppIcon } from '@ui/components/app-icon.tsx'
 import {
   catalogDescriptionKeys,
+  catalogWarningKeys,
   RECOMMENDED_CATALOG_APP
 } from '@ui/features/preload/home/constants.ts'
 import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
@@ -26,9 +27,9 @@ type BrowseCardProps = {
 
 /**
  * An app in Browse apps, in the same order on every card: the icon beside its name and developer (and Recommended),
- * what it's for in three lines (the details have the rest), then a footer with its version and size and the source it
- * comes from (amber for a source the user added; "+1" when others have it too, named on hover), beside Add. A source
- * app's name opens its details.
+ * severe catalog-review warnings, what it's for in three lines (the details have the rest), then a footer with its
+ * version and size and the source it comes from (amber for a source the user added; "+1" when others have it too,
+ * named on hover), beside Add. A source app's name opens its details.
  */
 export const BrowseCard = ({
   entry,
@@ -40,6 +41,7 @@ export const BrowseCard = ({
   const { t } = useTranslation()
   const { fileSize, list } = useFormat()
   const catalogId = entry.catalogApp?.id
+  const warnings = catalogId ? (catalogWarningKeys[catalogId] ?? []) : []
   const descriptionKey = catalogId
     ? catalogDescriptionKeys[catalogId]
     : undefined
@@ -97,6 +99,22 @@ export const BrowseCard = ({
           </span>
         </div>
       </div>
+      {warnings.length > 0 ? (
+        <div className="flex flex-col gap-1">
+          {warnings.map((warning) => (
+            <p
+              key={warning}
+              className="flex items-start gap-1.5 text-warning-soft-foreground text-xs"
+            >
+              <TriangleAlert
+                aria-hidden="true"
+                className="mt-0.5 size-3.5 shrink-0"
+              />
+              <span>{t(warning)}</span>
+            </p>
+          ))}
+        </div>
+      ) : null}
       <p className="line-clamp-3 min-h-[3lh] text-muted text-sm">
         {description}
       </p>

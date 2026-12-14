@@ -1540,6 +1540,10 @@
       "vcmi": "VCMI 是《魔法門之英雄無敵 III》的免費開源引擎。它以更高的解析度、模組和可選的多人遊戲重新創建了遊戲；您必須提供您有權使用的《英雄無敵 III》資料檔案。在 iPhone 和 iPad 上，它可以提取您選擇的 Windows GOG 安裝程式文件，或者您可以透過文件複製資料、地圖和可選的 Mp3 資料夾。\n\n穩定版 1.7.5 下載大小約為 28 MB，支援 iOS 12 或更高版本，且不包含應用程式擴充功能。 VCMI 未聲明任何特殊權限、背景模式或權利。它支援透過檔案共享檔案並允許未加密的 HTTP 連接。其上游隱私文件稱該團隊不收集應用程式資料。多人遊戲是對等託管的：您選擇的主機接收使用者名稱、訊息和遊戲活動。 IPA 沒有 Apple 隱私清單。\n\nVCMI 是 GPLv2 或更高版本。上游專案發布了此 IPA，並透過 AltStore、SideStore、Sideloadly 和類似工具明確記錄了側載。",
       "xenios": "XeniOS 是用於 iPhone 和 iPad 的實驗性免費開源 Xbox 360 模擬器。遊戲開始前需要 iOS/iPadOS 26 和 JIT。 XeniOS 專案推薦 A16 級或更新的硬件，並解釋使用 StikDebug 和 universal.js 腳本進行設定。相容性和效能差異很大，您必須提供您有權使用的遊戲。\n\n2.3.5下載約41 MB，沒有副檔名，遊戲檔案可以透過Files應用程式複製進出。 XeniOS 可使用 System Link 或 XLink Kai 的本地網路、用於語音聊天的麥克風、將其他裝置連接到 XeniOS 帳戶時的攝影機或 Face ID 以及支援空間音訊頭部追蹤的運動；iOS 首先詢問。它聲明後台獲取並且不會削弱傳輸安全性。該版本沒有蘋果隱私清單。首次發布通知限制了 XeniOS 的線上功能。選擇繼續可以檢查更新、下載相容性資料和封面、閱讀相容性討論、提交相容性報告、透過網路連結 System Link 遊戲以及發送可選的崩潰/效能診斷。相容性報告是公開的，互聯網 System Link 玩家可以看到裝置 IP 位址和設定檔 ID。可選擇使用加密裝置金鑰（而非密碼）登入 XeniOS 線上服務，並使用選定的玩家代號、好友/狀態、派對資料和裝置名稱/平台。 XeniOS 專案表示，診斷是匿名的，可以單獨拒絕或停用，並且可能包括裝置型號、iOS/XeniOS 版本、遊戲標題 ID、效能資料和崩潰位置。不包括任何遊戲。"
     },
+    "catalogWarnings": {
+      "onDeviceAnisette": "風險：未經驗證的 On-Device Anisette 下載",
+      "guestIsolation": "風險：來賓應用程式之間沒有安全邊界"
+    },
     "browse": {
       "title": "瀏覽 App",
       "count": "{apps, plural, other {# 個 App}}，來自 {sources, plural, other {# 個來源}}",

@@ -62,6 +62,18 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   'utm-se': 'preload.catalogDetails.utmSe'
 }
 
+/** Severe catalog-review warnings a user must see before pressing Add; the details explain the evidence and mitigation. */
+export const catalogWarningKeys: Readonly<
+  Record<string, readonly TranslationKey[]>
+> = {
+  sidestore: ['preload.catalogWarnings.onDeviceAnisette'],
+  'livecontainer-sidestore': [
+    'preload.catalogWarnings.guestIsolation',
+    'preload.catalogWarnings.onDeviceAnisette'
+  ],
+  livecontainer: ['preload.catalogWarnings.guestIsolation']
+}
+
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */
 export const pairingCatalogApps: ReadonlySet<string> = new Set([
   'sidestore',

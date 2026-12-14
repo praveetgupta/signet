@@ -7,7 +7,7 @@ import { BrowseCard } from '@ui/features/preload/home/components/browse-card.tsx
 import type { BrowseEntry } from '@ui/features/preload/home/types.ts'
 import type { CatalogApp } from '@ui/services/engine/types.ts'
 
-const entry = (): BrowseEntry =>
+const entry = (id = 'test'): BrowseEntry =>
   ({
     key: 'signet:test',
     name: 'Test app',
@@ -17,7 +17,7 @@ const entry = (): BrowseEntry =>
     builtin: true,
     also: [],
     catalogApp: {
-      id: 'test',
+      id,
       name: 'Test app',
       bundleId: 'com.example.test',
       kind: 'app',
@@ -90,5 +90,45 @@ describe('BrowseCard compatibility', () => {
 
     const unknown = await renderInApp(card(undefined))
     expect(unknown.queryByText(/Needs iOS 17\.4/)).toBeNull()
+  })
+})
+
+describe('BrowseCard catalog warnings', () => {
+  it('shows both central LiveContainer + SideStore review warnings before Add', async () => {
+    await renderInApp(
+      <BrowseCard
+        entry={entry('livecontainer-sidestore')}
+        deviceIosVersion="17.4"
+        isAdded={false}
+        onAdd={noop}
+        onDetails={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.catalogWarnings.guestIsolation'))
+    ).toBeDefined()
+    expect(
+      screen.getByText(t('preload.catalogWarnings.onDeviceAnisette'))
+    ).toBeDefined()
+  })
+
+  it('shows the standalone LiveContainer isolation warning', async () => {
+    await renderInApp(
+      <BrowseCard
+        entry={entry('livecontainer')}
+        deviceIosVersion="17.4"
+        isAdded={false}
+        onAdd={noop}
+        onDetails={noop}
+      />
+    )
+
+    expect(
+      screen.getByText(t('preload.catalogWarnings.guestIsolation'))
+    ).toBeDefined()
+    expect(
+      screen.queryByText(t('preload.catalogWarnings.onDeviceAnisette'))
+    ).toBeNull()
   })
 })
