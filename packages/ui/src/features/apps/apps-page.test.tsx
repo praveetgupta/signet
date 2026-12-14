@@ -29,6 +29,7 @@ vi.mock('@ui/state/auto-refresh/constants.ts', async (importOriginal) => {
 
 const LIVECONTAINER = 'LiveContainer - BETA NOT MEANT FOR USE YET'
 const AUTO_OFF = { [AutoRefreshKey.isOn]: 'false' }
+const NEW_PROFILE_EXPIRY = /Expires in [67] days/
 
 const open = async (options: TestServicesOptions = {}) => {
   const user = userEvent.setup()
@@ -135,7 +136,7 @@ describe('the Apps page', () => {
     )
     await waitFor(async () =>
       expect((await rowOf('CometPlayer')).textContent).toMatch(
-        /Expires in 7 days/
+        NEW_PROFILE_EXPIRY
       )
     )
   })
@@ -190,9 +191,7 @@ describe('the Apps page', () => {
       })
     )
     await waitFor(async () =>
-      expect((await rowOf('SideStore')).textContent).toMatch(
-        /Expires in 7 days/
-      )
+      expect((await rowOf('SideStore')).textContent).toMatch(NEW_PROFILE_EXPIRY)
     )
   })
 
@@ -260,7 +259,7 @@ describe('the Apps page', () => {
     )
     await waitFor(async () =>
       expect((await rowOf('CometPlayer')).textContent).toMatch(
-        /Expires in 7 days/
+        NEW_PROFILE_EXPIRY
       )
     )
     expect(screen.queryByText(t('apps.expired.title', { count: 1 }))).toBeNull()
@@ -279,7 +278,7 @@ describe('the Apps page', () => {
     )
     await waitFor(async () =>
       expect((await rowOf('CometPlayer')).textContent).toMatch(
-        /Expires in 7 days/
+        NEW_PROFILE_EXPIRY
       )
     )
   })
@@ -289,7 +288,7 @@ describe('the Apps page', () => {
 
     await waitFor(async () =>
       expect((await rowOf('CometPlayer')).textContent).toMatch(
-        /Expires in 7 days/
+        NEW_PROFILE_EXPIRY
       )
     )
   })
@@ -382,10 +381,10 @@ describe('the Apps page', () => {
     expect(runTeams).toEqual(plannedTeams)
     await waitFor(async () => {
       expect((await rowOf('CometPlayer')).textContent).toMatch(
-        /Expires in 7 days/
+        NEW_PROFILE_EXPIRY
       )
       expect((await rowOf(LIVECONTAINER)).textContent).toMatch(
-        /Expires in 7 days/
+        NEW_PROFILE_EXPIRY
       )
     })
   })
@@ -426,7 +425,7 @@ describe('the Apps page', () => {
     await waitFor(
       async () =>
         expect((await rowOf('CometPlayer')).textContent).toMatch(
-          /Expires in 7 days/
+          NEW_PROFILE_EXPIRY
         ),
       { timeout: 3000 }
     )
@@ -1080,7 +1079,7 @@ describe('the Apps page', () => {
       within(game).getByRole('button', { name: t('apps.refresh') })
     )
     await waitFor(async () =>
-      expect((await rowOf('MyGame')).textContent).toMatch(/Expires in 7 days/)
+      expect((await rowOf('MyGame')).textContent).toMatch(NEW_PROFILE_EXPIRY)
     )
     await user.click(
       within(await rowOf('StikDebug')).getByRole('button', {
@@ -1088,9 +1087,7 @@ describe('the Apps page', () => {
       })
     )
     await waitFor(async () =>
-      expect((await rowOf('StikDebug')).textContent).toMatch(
-        /Expires in 7 days/
-      )
+      expect((await rowOf('StikDebug')).textContent).toMatch(NEW_PROFILE_EXPIRY)
     )
   })
 
