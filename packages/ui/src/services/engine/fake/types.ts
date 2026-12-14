@@ -132,6 +132,8 @@ export type PendingPrompt = {
 export type FakeApp = {
   readonly name: string
   readonly version: string
+  /** Release tag/version when it differs from the bundle version inside the IPA. */
+  readonly releaseVersion?: string | undefined
   readonly extensions: number
   readonly isCatalog: boolean
   /** Release download size shown in catalog details; ordinary fake apps use a compact default. */

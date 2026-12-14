@@ -59,7 +59,7 @@ const prepareSteps = (
           1,
           reporting({
             kind: 'release',
-            version: app.version,
+            version: app.releaseVersion ?? app.version,
             channel: 'stable'
           })
         )

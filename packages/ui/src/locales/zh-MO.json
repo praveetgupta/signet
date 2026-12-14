@@ -1491,7 +1491,7 @@
       "code": "在專為 iPhone 和 iPad 打造的桌面風格 IDE 中編輯程式碼。",
       "delta": "以即時存檔和控制器支援遊玩經典主機遊戲。",
       "dolphinios": "在小型專用模擬器中玩 GameCube 和 Wii 遊戲。",
-      "feather": "用你的憑證在裝置上簽署並安裝應用程式。",
+      "feather": "使用您的憑證在裝置上簽署、修改和安裝應用程式。",
       "fladder": "從您自己的 Jellyfin 伺服器播放電影、節目和音樂。",
       "ish": "完全在您的裝置上執行小型 Alpine Linux shell。",
       "itorrent": "Torrent 用戶端。使用 Firebase Analytics。",
@@ -1507,7 +1507,7 @@
       "reynard": "以 Gecko、Firefox 擴充功能、追蹤防護和 DNS over HTTPS 瀏覽網頁。",
       "scummvm": "玩經典的點擊式冒險和角色扮演遊戲。",
       "sidestore": "設定後在裝置上安裝並刷新應用程式。",
-      "stikdebug": "在裝置上為需要 JIT 的應用程式開啟 JIT。",
+      "stikdebug": "使用強大的裝置上偵錯器和配對自動化功能開啟 JIT。",
       "tsumiru": "從您自己的 Suwayomi 伺服器閱讀漫畫和網路漫畫。",
       "twindesk": "將手機和電腦當作同一個工作台使用。",
       "utm": "快速的虛擬機器；需要 StikDebug 或類似的 JIT。",
@@ -1538,11 +1538,16 @@
       "utm": "UTM是一款基於QEMU的免費開源虛擬機器主機和系統模擬器。它支援 30 多種處理器架構。普通非越獄IPA不支援硬體虛擬化，不支援USB設備；這些僅限於越獄或 TrollStore 版本。對於可用速度，它需要 JIT。在現代未越獄的 iOS 上，JIT 通常需要偵錯器或 JIT 啟用器，例如 StikDebug、JitStreamer 或 AltServer。如果您不想要該設置，請選擇 UTM SE。 UTM 前端是 Apache-2.0；QEMU 和幾個支援庫使用 GPL/LGPL 授權。\n\n經過審查的 5.0.9 下載約為 150.7 MB，在arm64 iPhone 和 iPad 型號上支援 iOS 15 或更高版本，並且是校驗和固定的。它嵌入了用於 iOS 26 及更高版本上的幫助工具的 iOSHelper 擴展，因此完整安裝通常使用兩個應用程式 ID。剝離此選用擴充功能可以節省一個應用程式 ID，但可能會損害 iOS 26 或更高版本上的磁碟映像操作。 UTM 聲明 Increased Memory Limit 和 Extended Virtual Addressing，當 Apple 帳戶可以設定它們時，Signet 會要求它們。其私人虛擬機器管理程式、USB、記憶體狀態和動態程式碼設計聲明是越獄/TrollStore 材料，無法為普通的側面載入安裝進行設定。\n\nUTM 透過 Files 共享檔案並開啟 .utm 套件。它可以使用本地網路進行虛擬機器和 AltServer 發現、使用麥克風進行訪客音訊輸入、運行虛擬機的音訊後台模式以及僅作為 iOS 保持活動機制的位置後台模式；該應用程式聲明位置資料永遠不會離開裝置。它允許未加密的 HTTP 連接，因為使用者提供的虛擬機器下載或伺服器 URL 可能會使用它們。在每個版本首次發佈時，它會聯絡 GitHub 以取得發行說明。其隱私權聲明表明，它不會追蹤您或收集數據，並列出文件時間戳記和用戶預設值的必要原因使用；未找到分析或崩潰報告 SDK。您提供您有權使用的作業系統映像和軟體，並且您對這些來賓在網路上執行的操作負責。",
       "utmSe": "UTM SE是一款基於QEMU的免費開源虛擬機器主機和系統模擬器。它是UTM的慢速版本。它使用線程解釋器而不是JIT，因此它可以在普通的非越獄iPhone或iPad上運行，而無需調試器、越獄或JIT啟用程式。預計性能會比使用 JIT 運行的 UTM 低得多。為了減少尺寸和建置時間，UTM SE 僅包含 ARM、PowerPC、RISC-V 和 x86/x86-64 系統模擬。 UTM 前端是 Apache-2.0；QEMU 和幾個支援庫使用 GPL/LGPL 授權。\n\n經過審查的 5.0.9 下載約為 237.4 MB，支援 Arm64 iPhone 和 iPad 型號上的 iOS 15 或更高版本，並且是校驗和固定的。它嵌入了用於 iOS 26 及更高版本上的幫助工具的 iOSHelper 擴展，因此完整安裝通常使用兩個應用程式 ID。剝離此選用擴充功能可以節省一個應用程式 ID，但可能會損害 iOS 26 或更高版本上的磁碟映像操作。 UTM SE 聲明 Increased Memory Limit 和 Extended Virtual Addressing，當 Apple 帳戶可以設定它們時，Signet 會要求它們。 UTM SE 不聲明普通 UTM 中的私有 JIT、虛擬機器管理程式或 USB 權利。\n\nUTM SE 透過 Files 共用檔案並開啟 .utm 套件。它可以使用本地網路作為虛擬機，使用麥克風作為來賓音訊輸入，並使用音訊後台模式來運行虛擬機；它不使用位置背景模式。它允許未加密的 HTTP 連接，因為使用者提供的虛擬機器下載或伺服器 URL 可能會使用它們。在每個版本首次發佈時，它會聯絡 GitHub 以取得發行說明。其隱私權聲明表明，它不會追蹤您或收集數據，並列出文件時間戳記和用戶預設值的必要原因使用；未找到分析或崩潰報告 SDK。您提供您有權使用的作業系統映像和軟體，並且您對這些來賓在網路上執行的操作負責。",
       "vcmi": "VCMI 是《魔法門之英雄無敵 III》的免費開源引擎。它以更高的解析度、模組和可選的多人遊戲重新創建了遊戲；您必須提供您有權使用的《英雄無敵 III》資料檔案。在 iPhone 和 iPad 上，它可以提取您選擇的 Windows GOG 安裝程式文件，或者您可以透過文件複製資料、地圖和可選的 Mp3 資料夾。\n\n穩定版 1.7.5 下載大小約為 28 MB，支援 iOS 12 或更高版本，且不包含應用程式擴充功能。 VCMI 未聲明任何特殊權限、背景模式或權利。它支援透過檔案共享檔案並允許未加密的 HTTP 連接。其上游隱私文件稱該團隊不收集應用程式資料。多人遊戲是對等託管的：您選擇的主機接收使用者名稱、訊息和遊戲活動。 IPA 沒有 Apple 隱私清單。\n\nVCMI 是 GPLv2 或更高版本。上游專案發布了此 IPA，並透過 AltStore、SideStore、Sideloadly 和類似工具明確記錄了側載。",
-      "xenios": "XeniOS 是用於 iPhone 和 iPad 的實驗性免費開源 Xbox 360 模擬器。遊戲開始前需要 iOS/iPadOS 26 和 JIT。 XeniOS 專案推薦 A16 級或更新的硬件，並解釋使用 StikDebug 和 universal.js 腳本進行設定。相容性和效能差異很大，您必須提供您有權使用的遊戲。\n\n2.3.5下載約41 MB，沒有副檔名，遊戲檔案可以透過Files應用程式複製進出。 XeniOS 可使用 System Link 或 XLink Kai 的本地網路、用於語音聊天的麥克風、將其他裝置連接到 XeniOS 帳戶時的攝影機或 Face ID 以及支援空間音訊頭部追蹤的運動；iOS 首先詢問。它聲明後台獲取並且不會削弱傳輸安全性。該版本沒有蘋果隱私清單。首次發布通知限制了 XeniOS 的線上功能。選擇繼續可以檢查更新、下載相容性資料和封面、閱讀相容性討論、提交相容性報告、透過網路連結 System Link 遊戲以及發送可選的崩潰/效能診斷。相容性報告是公開的，互聯網 System Link 玩家可以看到裝置 IP 位址和設定檔 ID。可選擇使用加密裝置金鑰（而非密碼）登入 XeniOS 線上服務，並使用選定的玩家代號、好友/狀態、派對資料和裝置名稱/平台。 XeniOS 專案表示，診斷是匿名的，可以單獨拒絕或停用，並且可能包括裝置型號、iOS/XeniOS 版本、遊戲標題 ID、效能資料和崩潰位置。不包括任何遊戲。"
+      "xenios": "XeniOS 是用於 iPhone 和 iPad 的實驗性免費開源 Xbox 360 模擬器。遊戲開始前需要 iOS/iPadOS 26 和 JIT。 XeniOS 專案推薦 A16 級或更新的硬件，並解釋使用 StikDebug 和 universal.js 腳本進行設定。相容性和效能差異很大，您必須提供您有權使用的遊戲。\n\n2.3.5下載約41 MB，沒有副檔名，遊戲檔案可以透過Files應用程式複製進出。 XeniOS 可使用 System Link 或 XLink Kai 的本地網路、用於語音聊天的麥克風、將其他裝置連接到 XeniOS 帳戶時的攝影機或 Face ID 以及支援空間音訊頭部追蹤的運動；iOS 首先詢問。它聲明後台獲取並且不會削弱傳輸安全性。該版本沒有蘋果隱私清單。首次發布通知限制了 XeniOS 的線上功能。選擇繼續可以檢查更新、下載相容性資料和封面、閱讀相容性討論、提交相容性報告、透過網路連結 System Link 遊戲以及發送可選的崩潰/效能診斷。相容性報告是公開的，互聯網 System Link 玩家可以看到裝置 IP 位址和設定檔 ID。可選擇使用加密裝置金鑰（而非密碼）登入 XeniOS 線上服務，並使用選定的玩家代號、好友/狀態、派對資料和裝置名稱/平台。 XeniOS 專案表示，診斷是匿名的，可以單獨拒絕或停用，並且可能包括裝置型號、iOS/XeniOS 版本、遊戲標題 ID、效能資料和崩潰位置。不包括任何遊戲。",
+      "stikdebug": "StikDebug 是一款免費、開源的裝置上偵錯器和 JIT 啟用程序，適用於 iOS/iPadOS 17.4 或更高版本。 它不僅僅是一個 JIT 交換器：透過裝置的配對憑證和環回 VPN，它可以列出和啟動應用程式、檢查或終止進程、串流系統日誌、安裝和刪除設定檔、將檔案寫入支援的應用程式的文件容器，以及執行使用者提供的讀取器腳本，這些腳本可以可以寫入或寫入支援的應用程式的文件容器，以及執行使用者提供的讀取器腳本，這些腳本可以調試或寫入所寫入的應用程式的記憶體。 其URL方案和Shortcuts動作可以自動啟用JIT、啟動或終止進程以及模擬位置；外部請求預設得到確認。 僅將其用於您信任的應用程式和腳本。 \n\n經過審查的 3.3.0 下載大小約為 17.4 MB，arm64 - 僅適用於 iPhone 和 iPad，經過校驗和驗證，並帶有一個可選的小部件擴展 - 兩個完整的 App IDs 或剝離後的一個。 剝離刪除了 Live Activity 鎖定螢幕和 Dynamic Island 控制；無聲音訊保活仍然有效。 Signet 在目錄安裝期間將 iOS 17.4 遠端配對檔案放置在 Documents/pairingFile.plist 中。 StikDebug 仍需要 sing-box MT 或相容的環回 VPN；上游推薦 sing-box MT 及其 Loopback 設定檔。 Upstream 表示應用程式內配對需要 iOS/iPadOS 27 或更高版本。 配對文件是裝置連線憑證，StikDebug 透過文件共用其文檔，因此請勿將其複製到不受信任的儲存體中。 \n\n它的預設keepalive是無聲音訊；替代方案使用位置更新或即時活動。 位置模擬器可以故意在系統範圍內替換設備的 GPS 位置，直到清除為止。 路線回放聯絡overpass-api.de和路線座標來取得OpenStreetMap速度限制，並且可以使用Apple地圖服務進行顯示和搜尋。 調試可以從第三方doronz88/DeveloperDiskImage GitHub鏡像下載Apple Developer Disk Image檔案；所審查的程式碼檢查 HTTPS 狀態，但沒有包校驗和或簽名，並且該 Apple 材料的重新分發權利尚不清楚。 它聲明了本地網路/Bonjour 使用、音訊/位置/獲取後台模式、文件共享和就地打開文件存取以及嚴格的傳輸安全性。 此版本沒有 Apple 隱私清單。 Signet 未發現任何分析或崩潰報告 SDK，但裝置日誌和腳本可能包含敏感資料。 StikDebug 是 AGPLv3，具有 MIT idevice 和 LGPL libplist 元件。",
+      "feather": "Feather 是免費、開源的裝置上 IPA 簽署者、修改者和安裝者。 它不會登入 Apple 或建立設定檔；您自己匯入 P12 私鑰並匹配 mobileprovision，並且您應該僅使用您有權使用的憑證和設定檔。 它註冊為 IPA 和 TIPA 套件的處理程序。 它可以修改捆綁包標識、名稱、版本、最小 iOS 元資料、圖示和權利、刪除檔案或 URL 方案、強制檔案共用以及在簽名前註入使用者提供的 dylib/deb 調整（在需要時使用捆綁的調整載入程式）。 這些修改可能會違反應用程式許可證或破壞應用程式；僅使用您有權且可以輕鬆修改的應用程式和調整。 \n\n經過審查的 v2.10.1 下載大小約為 14.2 MB，在 arm64 iPhone 和 iPad 上支援 iOS 16 或更高版本，經過校驗和驗證，並且沒有擴展 - 一個應用程式 ID。 儘管發布標籤是 v2.10.1，但其捆綁版本是 2.10.0； Signet 單獨記錄標籤，因此更新檢查不會混淆。 規範儲存庫現在是 claration/feather； khcrysalis/Feather 重新導向至那裡。 Feather 將匯入的 P12 私密金鑰和設定檔作為普通檔案儲存在其檔案共用文件中，而 P12 密碼則以未加密的方式儲存在其本機資料庫中，而不是 Keychain 中。 其 feather://export-certificate 流程可以在選擇憑證後將選定的憑證和密碼傳送到另一個應用程式。 將 Feather 中的憑證視為可匯出的機密，而不是受 Keychain 保護的項目。 \n\nFeather 的預設安裝伺服器會偵聽隨機連接埠上的每個本機網路介面。 完全本地模式提供帶有捆綁通配符 *.backloop.dev 憑證的 HTTPS 清單，該憑證的私密金鑰是公開的並且可以從 backloop.dev 刷新。 半本地模式在本機上使用純 HTTP 並開啟 api.palera.in 來產生安裝清單，發送應用程式元資料和本機負載 URL。 進階 IDevice 模式改為使用環回 VPN 和配對檔案；目前的 Signet 版本要求單獨匯入該檔案。 導入憑證可以聯絡它的OCSP回應者，通常是Apple。 瀏覽或更新聯絡人使用者新增的AltStore來源和應用程式下載主機；開啟 Add Source 同時取得 15 個特色來源清單，「關於」則載入贊助商和 GitHub 圖片。 當安裝表打開時，它會播放無聲音訊。 在iOS 26上註冊持續處理的下載任務；在 iOS 26 之前，它還會在下載活動時播放無聲音訊。 它聲明了背景音訊、檔案共享、localdevvpn 查詢方案以及 claration.dev 的 ATS 例外。 它沒有根隱私清單；嵌套依賴項清單聲明不追蹤或收集數據，僅使用必需原因文件時間戳 API，並且未找到分析 SDK。 Feather為GPLv3，由MIT、BSD和Apache-2.0組成。"
     },
     "catalogWarnings": {
       "onDeviceAnisette": "風險：未經驗證的 On-Device Anisette 下載",
-      "guestIsolation": "風險：來賓應用程式之間沒有安全邊界"
+      "guestIsolation": "風險：來賓應用程式之間沒有安全邊界",
+      "privilegedDebugger": "風險：強大的調試和設備控制",
+      "unverifiedDdi": "風險：未經驗證的Apple調試下載",
+      "signingKeyStorage": "風險：簽章金鑰不受 Keychain 保護"
     },
     "browse": {
       "title": "瀏覽應用程式",

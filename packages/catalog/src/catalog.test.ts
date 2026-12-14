@@ -872,11 +872,11 @@ describe('release resolution', () => {
     ).toBe(false)
   })
 
-  it('follows a renamed GitHub repository through the release page fallback', async () => {
+  it('follows the canonical repository through the release page fallback', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/khcrysalis/Feather/releases/latest': () =>
+      'api.github.com/repos/claration/feather/releases/latest': () =>
         respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
-      'github.com/khcrysalis/Feather/releases/latest': () =>
+      'github.com/claration/feather/releases/latest': () =>
         respond(
           200,
           '<include-fragment src="https://github.com/claration/feather/releases/expanded_assets/v2.10.1">'
@@ -905,16 +905,16 @@ describe('release resolution', () => {
     })
   })
 
-  it('follows a renamed repository for a pinned fixed-tag release', async () => {
+  it('follows the canonical repository for a pinned fixed-tag release', async () => {
     const remote = structuredClone(DEFAULT_MANIFEST)
     const stable = remote.apps.find((app) => app.id === 'feather')?.channels
       .stable
     if (stable && 'github' in stable) stable.github.tag = 'v2.10.1'
     const http = fakeHttp({
       'sources.json': () => respond(200, JSON.stringify(remote)),
-      'api.github.com/repos/khcrysalis/Feather/releases/tags/v2.10.1': () =>
+      'api.github.com/repos/claration/feather/releases/tags/v2.10.1': () =>
         respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
-      'github.com/khcrysalis/Feather/releases/expanded_assets/v2.10.1': () =>
+      'github.com/claration/feather/releases/expanded_assets/v2.10.1': () =>
         respond(
           200,
           `<li><a href="/claration/feather/releases/download/v2.10.1/Feather.ipa" rel="nofollow">
@@ -938,7 +938,7 @@ describe('release resolution', () => {
     })
     expect(
       http.requested.some(
-        (url) => url === 'https://github.com/khcrysalis/Feather/releases/latest'
+        (url) => url === 'https://github.com/claration/feather/releases/latest'
       )
     ).toBe(false)
   })

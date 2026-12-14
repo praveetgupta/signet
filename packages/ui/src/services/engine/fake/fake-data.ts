@@ -618,9 +618,9 @@ export const fakeCatalogApps: CatalogApp[] = [
     license: 'GPL-3.0',
     minimumIos: '16.0',
     iconUrl:
-      'https://raw.githubusercontent.com/khcrysalis/Feather/dcd33d8483120d6c59cf20add4993e9920c39226/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png',
+      'https://raw.githubusercontent.com/claration/feather/dcd33d8483120d6c59cf20add4993e9920c39226/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png',
     channels: {
-      stable: { github: { repo: 'khcrysalis/Feather', asset: 'Feather.ipa' } }
+      stable: { github: { repo: 'claration/feather', asset: 'Feather.ipa' } }
     }
   }
 ]

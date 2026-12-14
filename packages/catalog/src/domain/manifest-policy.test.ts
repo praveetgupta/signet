@@ -84,6 +84,22 @@ describe('validateRemoteManifest', () => {
 
     expect(() => validateRemoteManifest(remote)).toThrow('untrusted repository')
   })
+
+  it("rejects Feather's reusable previous repository namespace after the canonical migration", () => {
+    const remote = remoteManifest()
+    const app = remote.apps.find((candidate) => candidate.id === 'feather')
+    const stable = app?.channels.stable
+    if (!app || !stable || !('github' in stable))
+      throw new Error('missing Feather test app')
+    stable.github.repo = 'khcrysalis/Feather'
+    app.iconUrl = app.iconUrl?.replace(
+      'claration/feather',
+      'khcrysalis/Feather'
+    )
+
+    expect(() => validateRemoteManifest(remote)).toThrow(/untrusted/)
+  })
+
   it.each(['changes', 'removes'])(
     'refuses a remote manifest that %s a pinned checksum',
     (change) => {
@@ -111,6 +127,7 @@ describe('validateRemoteManifest', () => {
       'changes the pinned file'
     )
   })
+
   it.each(['changes', 'removes'])(
     'refuses a remote manifest that %s direct-release version metadata',
     (change) => {

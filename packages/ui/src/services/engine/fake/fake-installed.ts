@@ -287,7 +287,7 @@ export const createFakeInstalled = (
           channel: source.channel ?? origin.channel
         })
         const release = {
-          releaseVersion: catalogApp.version,
+          releaseVersion: catalogApp.releaseVersion ?? catalogApp.version,
           releaseSha256: fakeReleaseSha256(
             source.appId,
             source.channel ?? origin.channel ?? 'stable'

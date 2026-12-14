@@ -59,7 +59,9 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   vcmi: 'preload.catalogDetails.vcmi',
   xenios: 'preload.catalogDetails.xenios',
   utm: 'preload.catalogDetails.utm',
-  'utm-se': 'preload.catalogDetails.utmSe'
+  'utm-se': 'preload.catalogDetails.utmSe',
+  stikdebug: 'preload.catalogDetails.stikdebug',
+  feather: 'preload.catalogDetails.feather'
 }
 
 /** Severe catalog-review warnings a user must see before pressing Add; the details explain the evidence and mitigation. */
@@ -71,7 +73,12 @@ export const catalogWarningKeys: Readonly<
     'preload.catalogWarnings.guestIsolation',
     'preload.catalogWarnings.onDeviceAnisette'
   ],
-  livecontainer: ['preload.catalogWarnings.guestIsolation']
+  livecontainer: ['preload.catalogWarnings.guestIsolation'],
+  stikdebug: [
+    'preload.catalogWarnings.privilegedDebugger',
+    'preload.catalogWarnings.unverifiedDdi'
+  ],
+  feather: ['preload.catalogWarnings.signingKeyStorage']
 }
 
 /** Catalog apps that get this computer's pairing file and the signing certificate once installed. */

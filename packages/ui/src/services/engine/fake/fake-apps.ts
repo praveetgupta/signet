@@ -8,6 +8,7 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   sidestore: {
     name: 'SideStore',
     version: '0.7.0-20260911.328+6032424a',
+    releaseVersion: '0.7.0-alpha',
     extensions: 1,
     isCatalog: true,
     size: 27_770_821
@@ -178,16 +179,19 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   stikdebug: {
     name: 'StikDebug',
-    version: '3.2.2',
-    extensions: 0,
+    version: '3.3.0',
+    extensions: 1,
     isCatalog: true,
-    installedVersion: '3.1.15'
+    installedVersion: '3.1.15',
+    size: 17_353_262
   },
   feather: {
     name: 'Feather',
     version: '2.10.0',
+    releaseVersion: 'v2.10.1',
     extensions: 0,
-    isCatalog: true
+    isCatalog: true,
+    size: 14_207_944
   }
 }
 

@@ -350,7 +350,8 @@ export const createFakeEngine = ({
             channel,
             version:
               channel === 'stable' || !app?.channels.stable
-                ? fakeAppFor({ kind: 'catalog', appId }).version
+                ? (fakeAppFor({ kind: 'catalog', appId }).releaseVersion ??
+                  fakeAppFor({ kind: 'catalog', appId }).version)
                 : 'nightly-20261018',
             downloadUrl:
               direct?.url ??
