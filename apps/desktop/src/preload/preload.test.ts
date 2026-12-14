@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { systemDetailOf } from '@desktop/preload/expose-system-info.ts'
 import { forwardPorts } from '@desktop/preload/forward-port.ts'
 import {
   BACKGROUND_MODE_GET_CHANNEL,
@@ -70,7 +71,7 @@ describe('forwardPorts', () => {
 })
 
 describe('the preload', () => {
-  it('listens only for the rpc and update ports, and exposes only dropped-file ids, background mode and attention notifications', async () => {
+  it('listens only for the rpc and update ports, and exposes only dropped-file ids, background mode, notifications and the OS detail', async () => {
     vi.stubGlobal('postMessage', vi.fn())
     await import('@desktop/preload/index.ts')
 
@@ -123,7 +124,9 @@ describe('the preload', () => {
       .calls[3] as unknown as [string, { detail: string }]
     expect(systemKey).toBe(SYSTEM_INFO_GLOBAL)
     expect(Object.keys(systemApi)).toEqual(['detail'])
-    expect(systemApi.detail).toBe('Linux')
+    expect(systemApi.detail).toBe(
+      systemDetailOf({ platform: process.platform })
+    )
     const attention = {
       kind: 'automatic-refresh-question',
       title: 'title',
