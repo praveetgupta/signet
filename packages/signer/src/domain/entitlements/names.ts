@@ -7,6 +7,9 @@ export const APPLICATION_GROUPS = 'com.apple.security.application-groups'
 /** Process memory entitlement some emulator/virtual-machine apps need for acceptable performance. */
 export const INCREASED_MEMORY_LIMIT =
   'com.apple.developer.kernel.increased-memory-limit'
+/** Additional debugging memory entitlement some development-signed emulator apps declare. */
+export const INCREASED_DEBUGGING_MEMORY_LIMIT =
+  'com.apple.developer.kernel.increased-debugging-memory-limit'
 
 /** Xcode build variable for `<TEAMID>.`, sometimes left unexpanded in shipped entitlements. */
 export const APP_IDENTIFIER_PREFIX_VARIABLE = '$(AppIdentifierPrefix)'

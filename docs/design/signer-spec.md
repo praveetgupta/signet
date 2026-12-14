@@ -767,10 +767,12 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
 - **Increased Memory Limit**: when the original executable actively declares
   `com.apple.developer.kernel.increased-memory-limit`, Signet enables `INCREASED_MEMORY_LIMIT` on the
   corresponding App ID with a developer-services v1 JSON:API `PATCH bundleIds/<id>` before downloading
-  profiles. The legacy `updateAppId.action` feature API cannot enable it. Apple may refuse; Signet logs
-  that refusal and continues, because the profile remains the authoritative entitlement source and a
-  reduced-memory install is valid. Increased Debugging Memory Limit is not separately requested without
-  stronger evidence for its exact relationship-write behavior.
+  profiles. The legacy `updateAppId.action` feature API cannot enable it. On a paid team, an active
+  `com.apple.developer.kernel.increased-debugging-memory-limit` declaration adds fastlane's
+  `INCREASED_MEMORY_LIMIT_DEBUGGING` catalog identifier to the same relationship write; it is intentionally
+  not sent as an ordinary `POST bundleIdCapabilities` capability, and free teams skip it. Apple may refuse;
+  Signet logs that refusal and continues, because the profile remains the authoritative entitlement source
+  and a reduced-memory install is valid.
 - **Array-valued authority**: for Network Extensions, NFC tag-reading formats, Sign in with Apple,
   Associated Domains, WiFi Aware and user fonts, Signet signs the intersection of the original executable's requested
   strings and the downloaded profile's granted strings, where a profile `*` grants any requested string.
@@ -793,8 +795,9 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   App ID, Signet first reads the v1 relationship set: a matching capability is not created again, wrong settings
   are updated in place, and unrelated capabilities are never deleted. Because the Increased Memory Limit PATCH
   names a relationship set, successful state reads are echoed into that PATCH before the memory capability is
-  added; if the state read fails Signet falls back to the Xcode/AltSign memory-only shape. One refusal cannot
-  discard the others. Any refusal is logged and the downloaded profile remains authoritative.
+  added; if the state read fails Signet skips the memory PATCH rather than risking replacement of unknown
+  relationships. One refusal cannot discard the others. Any refusal is logged and the downloaded profile remains
+  authoritative.
 - **HealthKit background delivery**: `com.apple.developer.healthkit.background-delivery` has no separate
   portal capability in the xtool evidence Signet follows. Signet preserves exactly boolean `true` for that
   one key only when the downloaded profile grants `com.apple.developer.healthkit`; it is not a general

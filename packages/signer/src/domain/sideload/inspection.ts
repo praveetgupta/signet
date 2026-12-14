@@ -12,6 +12,8 @@ import type { CodeBundle } from '@signer/domain/bundle/types.ts'
 import { stringsOf } from '@signer/domain/dict.ts'
 import {
   APPLICATION_GROUPS,
+  INCREASED_DEBUGGING_MEMORY_LIMIT,
+  INCREASED_MEMORY_LIMIT,
   KEYCHAIN_ACCESS_GROUPS
 } from '@signer/domain/entitlements/names.ts'
 import { isVersionAtLeast } from '@signer/domain/macho/version.ts'
@@ -46,12 +48,21 @@ const higherVersion = (
   return isVersionAtLeast(first, second) ? first : second
 }
 
+const STRICT_BOOLEAN_ENTITLEMENTS = new Set([
+  INCREASED_MEMORY_LIMIT,
+  INCREASED_DEBUGGING_MEMORY_LIMIT
+])
+
 export const activeEntitlementKeys = (
   entitlements: PlistDict | undefined
 ): readonly string[] | undefined =>
   entitlements
     ? Object.entries(entitlements)
-        .filter(([, value]) => value !== false)
+        .filter(
+          ([key, value]) =>
+            value !== false &&
+            (!STRICT_BOOLEAN_ENTITLEMENTS.has(key) || value === true)
+        )
         .map(([key]) => key)
         .sort()
     : undefined

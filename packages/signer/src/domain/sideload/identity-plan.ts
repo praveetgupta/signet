@@ -4,6 +4,7 @@ import { rewriteNestedId } from '@signer/domain/bundle/info-plist.ts'
 import type { IdentityRewrite } from '@signer/domain/bundle/types.ts'
 import {
   APP_GROUP_PREFIX,
+  INCREASED_DEBUGGING_MEMORY_LIMIT,
   INCREASED_MEMORY_LIMIT
 } from '@signer/domain/entitlements/names.ts'
 import type {
@@ -30,20 +31,36 @@ export const planSideloadIdentity = (
     newMainId: newMainBundleId,
     appGroups: new Map()
   }
-  const memoryOf = (keys: readonly string[] | undefined): true | undefined =>
-    keys?.includes(INCREASED_MEMORY_LIMIT) === true ? true : undefined
+  const declared = (
+    keys: readonly string[] | undefined,
+    key: string
+  ): true | undefined => (keys?.includes(key) === true ? true : undefined)
   const bundles: BundleIdentity[] = [
     compact({
       identifier: newMainBundleId,
       name: inspection.app.name,
-      increasedMemoryLimit: memoryOf(inspection.app.activeEntitlementKeys),
+      increasedMemoryLimit: declared(
+        inspection.app.activeEntitlementKeys,
+        INCREASED_MEMORY_LIMIT
+      ),
+      increasedDebuggingMemoryLimit: declared(
+        inspection.app.activeEntitlementKeys,
+        INCREASED_DEBUGGING_MEMORY_LIMIT
+      ),
       capabilities: inspection.app.capabilities
     }),
     ...inspection.nested.map((bundle) =>
       compact({
         identifier: rewriteNestedId(bundle.identifier, rewrite),
         name: bundle.name,
-        increasedMemoryLimit: memoryOf(bundle.activeEntitlementKeys),
+        increasedMemoryLimit: declared(
+          bundle.activeEntitlementKeys,
+          INCREASED_MEMORY_LIMIT
+        ),
+        increasedDebuggingMemoryLimit: declared(
+          bundle.activeEntitlementKeys,
+          INCREASED_DEBUGGING_MEMORY_LIMIT
+        ),
         capabilities: bundle.capabilities
       })
     )

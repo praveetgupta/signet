@@ -76,6 +76,7 @@ type Fixture = {
     readonly unknown[] | undefined
   ])[]
   readonly memoryWrites: readonly (readonly AppIdV1Capability[] | undefined)[]
+  readonly memoryCapabilities: readonly (readonly string[])[]
   readonly warnings: readonly unknown[]
 }
 
@@ -96,6 +97,7 @@ const fixture = ({
   const capabilitySettings: (readonly unknown[] | undefined)[] = []
   const capabilityUpdates: [string, readonly unknown[] | undefined][] = []
   const memoryWrites: (readonly AppIdV1Capability[] | undefined)[] = []
+  const memoryCapabilities: (readonly string[])[] = []
   const warnings: unknown[] = []
   const createdAppIds: AppId[] = []
   const deps = {
@@ -185,9 +187,15 @@ const fixture = ({
       return createDict()
     },
     skip: () => () => {},
-    enableIncreasedMemoryLimit: async (_team, appId, preserved) => {
+    enableMemoryCapabilities: async (
+      _team,
+      appId,
+      capabilityIds,
+      preserved
+    ) => {
       actions.push(`enable-memory:${appId.identifier}`)
       enabled.push(appId.identifier)
+      memoryCapabilities.push([...capabilityIds])
       memoryWrites.push(preserved)
       if (failCapability) throw capabilityError
     },
@@ -220,6 +228,7 @@ const fixture = ({
     capabilitySettings,
     capabilityUpdates,
     memoryWrites,
+    memoryCapabilities,
     warnings
   }
 }
@@ -234,6 +243,20 @@ const provision = async (fixtureValue: Fixture, increasedMemoryLimit = true) =>
   })
 
 describe('provisionApp increased memory capability', () => {
+  const provisionMemory = async (
+    fixtureValue: Fixture,
+    bundle: {
+      readonly increasedMemoryLimit?: boolean
+      readonly increasedDebuggingMemoryLimit?: boolean
+    },
+    teamValue: Team = team
+  ) =>
+    provisionApp(fixtureValue.ctx, {
+      team: teamValue,
+      device,
+      bundles: [{ identifier: mainIdentifier, name: 'Example', ...bundle }]
+    })
+
   it('enables the capability after creating the App ID and before downloading its profile', async () => {
     const h = fixture()
     const result = await provision(h)
@@ -345,6 +368,25 @@ describe('provisionApp increased memory capability', () => {
     expect(h.warnings).toHaveLength(1)
   })
 
+  it('does not PATCH memory capabilities when existing state cannot be read', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict()
+        }
+      ],
+      failV1CapabilityState: true
+    })
+    await provision(h)
+
+    expect(h.enabled).toEqual([])
+    expect(h.memoryCapabilities).toEqual([])
+    expect(h.actions).not.toContain(`enable-memory:${mainIdentifier}`)
+  })
+
   it('stops provisioning when cancellation interrupts the capability-state read', async () => {
     const cancellation = Object.assign(new Error('cancelled'), {
       name: 'AbortError'
@@ -379,6 +421,86 @@ describe('provisionApp increased memory capability', () => {
     await provision(h, false)
 
     expect(h.enabled).toEqual([])
+  })
+
+  it('requests ordinary and debugging memory in one relationship write for a paid team', async () => {
+    const h = fixture()
+    await provisionMemory(
+      h,
+      {
+        increasedMemoryLimit: true,
+        increasedDebuggingMemoryLimit: true
+      },
+      { ...team, isFree: false }
+    )
+
+    expect(h.enabled).toEqual([mainIdentifier])
+    expect(h.memoryCapabilities).toEqual([
+      ['INCREASED_MEMORY_LIMIT', 'INCREASED_MEMORY_LIMIT_DEBUGGING']
+    ])
+    expect(
+      h.actions.filter((action) => action.startsWith('enable-memory:'))
+    ).toHaveLength(1)
+  })
+
+  it('skips debugging memory for a free team without skipping ordinary memory', async () => {
+    const h = fixture()
+    await provisionMemory(h, {
+      increasedMemoryLimit: true,
+      increasedDebuggingMemoryLimit: true
+    })
+
+    expect(h.memoryCapabilities).toEqual([['INCREASED_MEMORY_LIMIT']])
+  })
+
+  it('does not turn debugging memory into an ordinary capability create', async () => {
+    const h = fixture()
+    await provisionMemory(
+      h,
+      { increasedDebuggingMemoryLimit: true },
+      { ...team, isFree: false }
+    )
+
+    expect(h.memoryCapabilities).toEqual([['INCREASED_MEMORY_LIMIT_DEBUGGING']])
+    expect(h.capabilityCreates).toEqual([])
+  })
+
+  it('skips the memory PATCH when ordinary and debugging memory already exist', async () => {
+    const h = fixture({
+      existing: [
+        {
+          id: 'existing-1',
+          identifier: mainIdentifier,
+          name: 'Example',
+          features: createDict()
+        }
+      ],
+      v1Capabilities: {
+        [mainIdentifier]: [
+          {
+            id: 'cap-memory',
+            capabilityType: 'INCREASED_MEMORY_LIMIT',
+            settings: []
+          },
+          {
+            id: 'cap-debug-memory',
+            capabilityType: 'INCREASED_MEMORY_LIMIT_DEBUGGING',
+            settings: []
+          }
+        ]
+      }
+    })
+    await provisionMemory(
+      h,
+      {
+        increasedMemoryLimit: true,
+        increasedDebuggingMemoryLimit: true
+      },
+      { ...team, isFree: false }
+    )
+
+    expect(h.enabled).toEqual([])
+    expect(h.memoryCapabilities).toEqual([])
   })
 
   it('enables legacy capabilities before memory and profile download', async () => {

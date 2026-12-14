@@ -121,7 +121,8 @@ describe('inspectIpa', () => {
       ],
       ['keychain-access-groups', ['OLDTEAM456.com.ipaforge.shared']],
       ['get-task-allow', false],
-      ['com.apple.developer.kernel.increased-memory-limit', true]
+      ['com.apple.developer.kernel.increased-memory-limit', true],
+      ['com.apple.developer.kernel.increased-debugging-memory-limit', true]
     ])
     setFile(
       tree,
@@ -141,6 +142,7 @@ describe('inspectIpa', () => {
         deviceFamilies: [1],
         architectures: ['arm64'],
         activeEntitlementKeys: [
+          'com.apple.developer.kernel.increased-debugging-memory-limit',
           'com.apple.developer.kernel.increased-memory-limit',
           'com.apple.security.application-groups',
           'keychain-access-groups'
@@ -192,12 +194,14 @@ describe('inspectIpa', () => {
           insecureExceptionDomains: []
         },
         entitlementKeys: [
+          'com.apple.developer.kernel.increased-debugging-memory-limit',
           'com.apple.developer.kernel.increased-memory-limit',
           'com.apple.security.application-groups',
           'get-task-allow',
           'keychain-access-groups'
         ],
         activeEntitlementKeys: [
+          'com.apple.developer.kernel.increased-debugging-memory-limit',
           'com.apple.developer.kernel.increased-memory-limit',
           'com.apple.security.application-groups',
           'keychain-access-groups'
@@ -217,8 +221,36 @@ describe('inspectIpa', () => {
       `${MAIN}.${TEAM}.watchkitapp.ext`
     ])
     expect(plan.bundles[0]?.increasedMemoryLimit).toBe(true)
+    expect(plan.bundles[0]?.increasedDebuggingMemoryLimit).toBe(true)
     expect(plan.bundles[1]?.increasedMemoryLimit).toBeUndefined()
+    expect(plan.bundles[1]?.increasedDebuggingMemoryLimit).toBeUndefined()
     expect(plan.appGroup).toBe(`group.${MAIN}.${TEAM}`)
+  })
+
+  it('requires exact boolean memory entitlement declarations', async () => {
+    const tree = fixtureAppTree()
+    setFile(
+      tree,
+      'Test',
+      await withEntitlements(
+        fileAt(tree, 'Test'),
+        createDict([
+          ['com.apple.developer.kernel.increased-memory-limit', 'true'],
+          [
+            'com.apple.developer.kernel.increased-debugging-memory-limit',
+            'true'
+          ]
+        ])
+      ),
+      0o755
+    )
+
+    const inspection = await inspectIpa(await ipaOf(tree))
+    const plan = planSideloadIdentity(inspection, TEAM)
+
+    expect(inspection.app.activeEntitlementKeys).toEqual([])
+    expect(plan.bundles[0]?.increasedMemoryLimit).toBeUndefined()
+    expect(plan.bundles[0]?.increasedDebuggingMemoryLimit).toBeUndefined()
   })
 
   it('normalizes the free-team capabilities declared by executable entitlements', async () => {

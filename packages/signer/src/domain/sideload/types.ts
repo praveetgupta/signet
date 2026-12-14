@@ -72,6 +72,8 @@ export type BundleIdentity = {
   readonly name: string
   /** Its original executable actively declares the kernel increased-memory entitlement. */
   readonly increasedMemoryLimit?: boolean
+  /** Its original executable actively declares the kernel increased-debugging-memory entitlement. */
+  readonly increasedDebuggingMemoryLimit?: boolean
   /** Portal capabilities the original executable declares and the account may be able to grant. */
   readonly capabilities?: readonly ProvisioningCapability[]
 }

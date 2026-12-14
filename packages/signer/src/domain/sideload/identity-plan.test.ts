@@ -88,6 +88,7 @@ describe('planSideloadIdentity', () => {
           deviceFamilies: [1],
           architectures: ['arm64'],
           activeEntitlementKeys: [
+            'com.apple.developer.kernel.increased-debugging-memory-limit',
             'com.apple.developer.kernel.increased-memory-limit',
             'get-task-allow'
           ]
@@ -119,6 +120,9 @@ describe('planSideloadIdentity', () => {
       undefined,
       true
     ])
+    expect(
+      plan.bundles.map((bundle) => bundle.increasedDebuggingMemoryLimit)
+    ).toEqual([true, undefined, undefined])
   })
 
   it('uses a replacement main bundle ID for the app, nested bundles and app group', () => {

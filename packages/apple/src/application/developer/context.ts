@@ -14,7 +14,7 @@ import type {
 } from '@apple/domain/types.ts'
 import {
   enableBundleIdCapability as enableBundleIdCapabilityRequest,
-  enableIncreasedMemoryLimit as enableIncreasedMemoryLimitRequest,
+  enableMemoryCapabilities as enableMemoryCapabilitiesRequest,
   listBundleIdCapabilities as listBundleIdCapabilitiesRequest,
   updateBundleIdCapability as updateBundleIdCapabilityRequest
 } from '@apple/infrastructure/developer/capabilities.ts'
@@ -43,10 +43,11 @@ export type DeveloperContext = {
   ) => Promise<PlistDict>
   /** A callback that logs a skipped malformed `what` entry (only its keys, never values). */
   readonly skip: (what: string) => (entry: unknown) => void
-  /** Enables the memory capability on one App ID; the request itself is atomic once started. */
-  readonly enableIncreasedMemoryLimit: (
+  /** Enables memory capabilities on one App ID in one relationship write; the request itself is atomic once started. */
+  readonly enableMemoryCapabilities: (
     team: Team,
     appId: AppId,
+    capabilityIds: readonly string[],
     preservedCapabilities?: readonly AppIdV1Capability[]
   ) => Promise<void>
   /** Creates one developer-services v1 capability on one App ID; the request itself is atomic once started. */
@@ -110,12 +111,18 @@ export const createDeveloperContext = (
     request,
     teamRequest: (team, action, fields = [], platform = 'ios') =>
       request(action, platform, [['teamId', team.id], ...fields]),
-    enableIncreasedMemoryLimit: (team, appId, preservedCapabilities) =>
-      enableIncreasedMemoryLimitRequest(
+    enableMemoryCapabilities: (
+      team,
+      appId,
+      capabilityIds,
+      preservedCapabilities
+    ) =>
+      enableMemoryCapabilitiesRequest(
         deps,
         options,
         team,
         appId,
+        capabilityIds,
         preservedCapabilities
       ),
     enableBundleIdCapability: (team, appId, capabilityId, settings) =>

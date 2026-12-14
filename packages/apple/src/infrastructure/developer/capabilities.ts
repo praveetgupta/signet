@@ -18,6 +18,12 @@ import { ErrorCode, SignetError, utf8Decode } from '@signet/kernel'
 
 const JSON_API_CONTENT_TYPE = 'application/vnd.api+json'
 const INCREASED_MEMORY_LIMIT_CAPABILITY = 'INCREASED_MEMORY_LIMIT'
+const INCREASED_DEBUGGING_MEMORY_LIMIT_CAPABILITY =
+  'INCREASED_MEMORY_LIMIT_DEBUGGING'
+const RELATIONSHIP_CAPABILITY_IDS = new Set([
+  INCREASED_MEMORY_LIMIT_CAPABILITY,
+  INCREASED_DEBUGGING_MEMORY_LIMIT_CAPABILITY
+])
 const MAX_RESPONSE_BYTES = 1024 * 1024
 const MAX_LISTED_CAPABILITIES = 200
 
@@ -53,20 +59,19 @@ const capability = (id: string, settings: readonly unknown[] = []) => ({
   }
 })
 
-/** The memory PATCH names a relationship set, so echo existing capabilities before adding memory to it. */
+/** The memory PATCH names a relationship set, so echo existing capabilities before replacing the memory entries. */
 const requestBody = (
   team: Team,
   appId: AppId,
+  capabilityIds: readonly string[],
   preservedCapabilities: readonly AppIdV1Capability[]
 ): string => {
   const desired = new Map<string, readonly unknown[]>()
   for (const capabilityState of preservedCapabilities)
-    if (
-      capabilityState.capabilityType !== INCREASED_MEMORY_LIMIT_CAPABILITY &&
-      !desired.has(capabilityState.capabilityType)
-    )
+    if (!desired.has(capabilityState.capabilityType))
       desired.set(capabilityState.capabilityType, capabilityState.settings)
-  desired.set(INCREASED_MEMORY_LIMIT_CAPABILITY, [])
+  // Memory capabilities have no settings; setting the same key again replaces a duplicate without dropping it.
+  for (const capabilityId of capabilityIds) desired.set(capabilityId, [])
 
   return JSON.stringify({
     data: {
@@ -220,16 +225,25 @@ export const listBundleIdCapabilities = async (
 }
 
 /**
- * Enables Increased Memory Limit on `appId`. This is a write, so it is allowed to finish once started.
+ * Enables memory capabilities on `appId`. This is a write, so it is allowed to finish once started.
  * Callers decide whether a refusal is fatal; free teams may refuse future capabilities while an app can still run without them.
  */
-export const enableIncreasedMemoryLimit = async (
+export const enableMemoryCapabilities = async (
   deps: AppleDeps,
   options: DeveloperRequestOptions,
   team: Team,
   appId: AppId,
+  capabilityIds: readonly string[],
   preservedCapabilities: readonly AppIdV1Capability[] = []
 ): Promise<void> => {
+  if (
+    capabilityIds.length === 0 ||
+    capabilityIds.some((id) => !RELATIONSHIP_CAPABILITY_IDS.has(id))
+  )
+    throw new SignetError(ErrorCode.Unexpected, {
+      message: 'memory capability write needs a known memory capability'
+    })
+
   const [anisette, auth] = await v1Auth(options)
   // A write that has not started yet must not start after cancellation; once started, it is allowed to finish.
   options.signal?.throwIfAborted()
@@ -239,7 +253,7 @@ export const enableIncreasedMemoryLimit = async (
     {
       method: 'PATCH',
       headers: jsonApiHeaders(deps, anisette, auth),
-      body: requestBody(team, appId, preservedCapabilities),
+      body: requestBody(team, appId, capabilityIds, preservedCapabilities),
       maxBodyBytes: MAX_RESPONSE_BYTES
     }
   )

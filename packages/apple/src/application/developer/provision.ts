@@ -64,6 +64,9 @@ const progressCounter = (
 type Counter = ReturnType<typeof progressCounter>
 
 const TEAM_REQUESTS = 2
+const INCREASED_MEMORY_LIMIT_CAPABILITY = 'INCREASED_MEMORY_LIMIT'
+const INCREASED_DEBUGGING_MEMORY_LIMIT_CAPABILITY =
+  'INCREASED_MEMORY_LIMIT_DEBUGGING'
 
 const featureEnabled = (value: unknown): boolean =>
   value === true || value === 'true' || value === 1
@@ -131,18 +134,40 @@ const v1CapabilityRequests = (
   )
 }
 
-/** PATCHes needed for requested memory capabilities (existing App IDs already known enabled are skipped). */
-const increasedMemoryRequests = (
+/** Memory relationship capabilities requested for one bundle under this team's eligibility. */
+const memoryCapabilitiesOf = (
+  bundle: BundleRequest,
+  includePaid: boolean
+): string[] => [
+  ...(bundle.increasedMemoryLimit === true
+    ? [INCREASED_MEMORY_LIMIT_CAPABILITY]
+    : []),
+  ...(includePaid && bundle.increasedDebuggingMemoryLimit === true
+    ? [INCREASED_DEBUGGING_MEMORY_LIMIT_CAPABILITY]
+    : [])
+]
+
+/** PATCHes potentially needed for requested memory capabilities (state reads can still prove them unnecessary). */
+const memoryRequests = (
   bundles: readonly BundleRequest[],
-  plan: AppIdPlan
+  plan: AppIdPlan,
+  includePaid: boolean
 ): number => {
   const reused = new Map(plan.reuse.map((appId) => [appId.identifier, appId]))
 
   return bundles.filter((bundle) => {
-    if (bundle.increasedMemoryLimit !== true) return false
+    const capabilities = memoryCapabilitiesOf(bundle, includePaid)
+    if (capabilities.length === 0) return false
     const existing = reused.get(bundle.identifier)
 
-    return !existing || !hasIncreasedMemoryLimit(existing)
+    return (
+      !existing ||
+      capabilities.some(
+        (capabilityId) =>
+          capabilityId !== INCREASED_MEMORY_LIMIT_CAPABILITY ||
+          !hasIncreasedMemoryLimit(existing)
+      )
+    )
   }).length
 }
 
@@ -357,12 +382,54 @@ const enableV1Capabilities = async (
   }
 }
 
-const enableIncreasedMemoryLimits = async (
+const memoryCapabilityEnabled = (
+  appId: AppId,
+  existingCapabilities: readonly AppIdV1Capability[] | undefined,
+  capabilityId: string
+): boolean =>
+  existingCapabilities?.some(
+    (capability) => capability.capabilityType === capabilityId
+  ) === true ||
+  (capabilityId === INCREASED_MEMORY_LIMIT_CAPABILITY &&
+    hasIncreasedMemoryLimit(appId))
+
+const writeMemoryCapabilities = async (
+  ctx: DeveloperContext,
+  team: Team,
+  appId: AppId,
+  bundle: BundleRequest,
+  capabilityIds: readonly string[],
+  existingCapabilities: readonly AppIdV1Capability[]
+): Promise<void> => {
+  try {
+    await ctx.enableMemoryCapabilities(
+      team,
+      appId,
+      capabilityIds,
+      existingCapabilities
+    )
+  } catch (error) {
+    // Cancellation before the write starts is not a capability refusal: stop the provisioning run.
+    if (isCancellationError(error)) throw error
+    // An app can still install with the reduced memory limit it would have had before this capability existed.
+    // The signer uses whatever the downloaded profile grants, so a refusal is degraded operation, not a bad signature.
+    ctx.deps.logger.warn('memory capabilities were not enabled', {
+      request: 'developer',
+      action: 'bundleIdCapabilities',
+      identifier: bundle.identifier,
+      capabilities: capabilityIds,
+      cause: error
+    })
+  }
+}
+
+const enableMemoryLimits = async (
   ctx: DeveloperContext,
   team: Team,
   bundles: readonly BundleRequest[],
   appIds: ReadonlyMap<string, AppId>,
   lookup: V1CapabilityLookup,
+  includePaid: boolean,
   counter: Counter,
   createdCount: number,
   taskTotal: number
@@ -370,28 +437,48 @@ const enableIncreasedMemoryLimits = async (
   let done = createdCount
 
   for (const bundle of bundles) {
-    if (bundle.increasedMemoryLimit !== true) continue
+    const capabilityIds = memoryCapabilitiesOf(bundle, includePaid)
+    if (capabilityIds.length === 0) continue
     const appId = appIds.get(bundle.identifier)
-    if (!appId || hasIncreasedMemoryLimit(appId)) continue
-    const existingCapabilities = await lookup(appId)
-    const alreadyEnabled = existingCapabilities?.some(
-      (capability) => capability.capabilityType === 'INCREASED_MEMORY_LIMIT'
+    if (!appId) continue
+    if (
+      capabilityIds.every(
+        (capabilityId) =>
+          capabilityId === INCREASED_MEMORY_LIMIT_CAPABILITY &&
+          hasIncreasedMemoryLimit(appId)
+      )
     )
-    try {
-      if (!alreadyEnabled)
-        await ctx.enableIncreasedMemoryLimit(team, appId, existingCapabilities)
-    } catch (error) {
-      // Cancellation before the write starts is not a capability refusal: stop the provisioning run.
-      if (isCancellationError(error)) throw error
-      // An app can still install with the reduced memory limit it would have had before this capability existed.
-      // The signer uses whatever the downloaded profile grants, so a refusal is degraded operation, not a bad signature.
-      ctx.deps.logger.warn('increased memory limit was not enabled', {
-        request: 'developer',
-        action: 'bundleIdCapabilities',
-        identifier: bundle.identifier,
-        cause: error
-      })
+      continue
+
+    const existingCapabilities = await lookup(appId)
+    if (existingCapabilities === undefined) {
+      // The relationship PATCH may replace the whole set. Without a successful state read there is nothing safe to echo.
+      ctx.deps.logger.warn(
+        'memory capabilities were not enabled because capability state was unavailable',
+        {
+          request: 'developer',
+          action: 'bundleIdCapabilities',
+          identifier: bundle.identifier,
+          capabilities: capabilityIds
+        }
+      )
+      done += 1
+      counter.done('app-ids', done, taskTotal)
+      continue
     }
+
+    const alreadyEnabled = capabilityIds.every((capabilityId) =>
+      memoryCapabilityEnabled(appId, existingCapabilities, capabilityId)
+    )
+    if (!alreadyEnabled)
+      await writeMemoryCapabilities(
+        ctx,
+        team,
+        appId,
+        bundle,
+        capabilityIds,
+        existingCapabilities
+      )
     done += 1
     counter.done('app-ids', done, taskTotal)
   }
@@ -458,10 +545,10 @@ export const provisionApp = async (
 
   assertEnoughAppIds(plan, request.tryAnyway ?? false)
   const legacyRequests = legacyCapabilityRequests(bundles, plan)
-  const memoryRequests = increasedMemoryRequests(bundles, plan)
+  const memoryWriteCount = memoryRequests(bundles, plan, !team.isFree)
   const capabilityRequests = v1CapabilityRequests(bundles, plan, !team.isFree)
   const appIdTaskTotal =
-    plan.create.length + legacyRequests + memoryRequests + capabilityRequests
+    plan.create.length + legacyRequests + memoryWriteCount + capabilityRequests
   // Every request from here: App IDs to make or update, the app group and its assignments, and one profile per bundle.
   counter.expect(
     TEAM_REQUESTS +
@@ -505,12 +592,13 @@ export const provisionApp = async (
       counter
     )
 
-  await enableIncreasedMemoryLimits(
+  await enableMemoryLimits(
     ctx,
     team,
     bundles,
     byIdentifier,
     lookupV1Capabilities,
+    !team.isFree,
     counter,
     plan.create.length + legacyRequests,
     appIdTaskTotal
@@ -523,7 +611,7 @@ export const provisionApp = async (
     !team.isFree,
     lookupV1Capabilities,
     counter,
-    plan.create.length + legacyRequests + memoryRequests,
+    plan.create.length + legacyRequests + memoryWriteCount,
     appIdTaskTotal
   )
 
