@@ -133,7 +133,8 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     name: 'LinuxRunner',
     version: '1.1.3',
     extensions: 1,
-    isCatalog: true
+    isCatalog: true,
+    size: 31_815_793
   },
   andarium: {
     name: 'Andarium',

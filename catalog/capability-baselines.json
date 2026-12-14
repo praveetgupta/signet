@@ -131,6 +131,226 @@
         }
       }
     },
+    "altstore-classic": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "2.3.4",
+        "reviewedSha256": "7ca9d0a62155dea2d5c34a6713483a70c50438a6406a05cff1981146c11151ac",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.rileytestut.AltStore",
+          "declarations": {
+            "background": [
+              "fetch",
+              "processing",
+              "remote-notification"
+            ],
+            "bonjour": [
+              "_altserver._tcp",
+              "_remotepairing-pairable-host._tcp"
+            ],
+            "fileSharingEnabled": false,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeDeviceID"
+                  },
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeProductInteraction"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeDeviceID",
+                  "NSPrivacyCollectedDataTypeProductInteraction"
+                ],
+                "path": "TelemetryDeck_TelemetryClient.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeDeviceID"
+                  },
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAnalytics"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypeProductInteraction"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypeDeviceID",
+                  "NSPrivacyCollectedDataTypeProductInteraction"
+                ],
+                "path": "TelemetryDeck_TelemetryDeck.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/OpenSSL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSLocalNetworkUsageDescription"
+            ],
+            "privacyManifest": {
+              "accessedApiTypes": [
+                "NSPrivacyAccessedAPICategoryUserDefaults"
+              ],
+              "accessedApis": [
+                {
+                  "reasons": [
+                    "1C8F.1",
+                    "CA92.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                }
+              ],
+              "present": true,
+              "tracking": false,
+              "valid": true
+            },
+            "queries": [
+              "altstore-com.rileytestut.AltStore",
+              "altstore-com.rileytestut.AltStore.Beta",
+              "altstore-com.rileytestut.Clip",
+              "altstore-com.rileytestut.Clip.Beta",
+              "altstore-com.rileytestut.Delta",
+              "altstore-com.rileytestut.Delta.Beta",
+              "altstore-com.rileytestut.Delta.Lite",
+              "altstore-com.rileytestut.Delta.Lite.Beta",
+              "stikjit"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "altstore",
+              "altstore-classic"
+            ]
+          },
+          "deviceFamilies": [
+            1
+          ],
+          "groups": {
+            "alt": [
+              "group.com.rileytestut.AltStore"
+            ],
+            "app": [
+              "group.com.rileytestut.AltStore"
+            ]
+          },
+          "main": {
+            "capabilities": [
+              {
+                "kind": "push-notifications"
+              },
+              {
+                "kind": "siri"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "aps-environment",
+                "values": [
+                  "production"
+                ]
+              },
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.com.rileytestut.AltStore"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "aps-environment",
+              "com.apple.developer.siri",
+              "com.apple.developer.team-identifier",
+              "com.apple.security.application-groups"
+            ]
+          },
+          "minimumIos": "17.4",
+          "nested": [
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.rileytestut.AltStore"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups"
+              ],
+              "extensionPoint": "com.apple.widgetkit-extension",
+              "identifier": "com.rileytestut.AltStore.AltWidget",
+              "kind": "appex",
+              "path": "PlugIns/AltWidgetExtension.appex"
+            }
+          ]
+        }
+      }
+    },
     "andarium": {
       "stable": {
         "reviewedAt": "2026-12-14",
@@ -779,6 +999,201 @@
         }
       }
     },
+    "delta": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "2.0.1",
+        "reviewedSha256": "7dd1f22e53d02176d87af9bdb189f770bdf3999e5f0c82e1858f72ef0915cf2f",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.rileytestut.Delta",
+          "declarations": {
+            "bonjour": [
+              "_altserver._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "3B52.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "Frameworks/ZIPFoundation.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryUserDefaults"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "CA92.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                  }
+                ],
+                "collectedData": [
+                  {
+                    "linked": false,
+                    "purposes": [
+                      "NSPrivacyCollectedDataTypePurposeAppFunctionality"
+                    ],
+                    "tracking": false,
+                    "type": "NSPrivacyCollectedDataTypePurchaseHistory"
+                  }
+                ],
+                "collectedDataTypes": [
+                  "NSPrivacyCollectedDataTypePurchaseHistory"
+                ],
+                "path": "RevenueCat_RevenueCat.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "AppAuthCore_Privacy.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSMicrophoneUsageDescription",
+              "NSPhotoLibraryAddUsageDescription",
+              "NSPhotoLibraryUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "altstore",
+              "dbapi-2",
+              "dbapi-8-emm"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "com.googleusercontent.apps.457607414709-7oc45nq59frd7rre6okq22fafftd55g1",
+              "db-f5btgysf9ma9bb6",
+              "delta"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "entitlementValues": [
+              {
+                "key": "com.apple.developer.storekit.custom-purchase-link.allowed-regions",
+                "values": [
+                  "at",
+                  "be",
+                  "bg",
+                  "br",
+                  "cy",
+                  "cz",
+                  "de",
+                  "dk",
+                  "ee",
+                  "es",
+                  "fi",
+                  "fr",
+                  "gr",
+                  "hr",
+                  "hu",
+                  "ie",
+                  "it",
+                  "jp",
+                  "lt",
+                  "lu",
+                  "lv",
+                  "mt",
+                  "nl",
+                  "pl",
+                  "pt",
+                  "ro",
+                  "se",
+                  "si",
+                  "sk"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "beta-reports-active",
+              "com.apple.developer.declared-age-range",
+              "com.apple.developer.storekit.custom-purchase-link.allowed-regions",
+              "com.apple.developer.team-identifier"
+            ]
+          },
+          "minimumIos": "17.4"
+        }
+      }
+    },
+    "dolphinios": {
+      "nightly": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v5.0.0b6",
+        "reviewedSha256": "8460c194f0b24ab3a15594e800e1533cb14e90e0aa51527b3609c7ac0f9745c2",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "me.oatmealdome.DolphiniOS-njb-patreon-beta",
+          "declarations": {
+            "bonjour": [
+              "_altserver._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            }
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "entitlements": [
+              "com.apple.developer.kernel.increased-memory-limit",
+              "get-task-allow"
+            ]
+          },
+          "minimumIos": "14.0"
+        }
+      }
+    },
     "feather": {
       "stable": {
         "reviewedAt": "2026-12-14",
@@ -1169,6 +1584,102 @@
             2
           ],
           "minimumIos": "15.0"
+        }
+      }
+    },
+    "ish": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "builds/494",
+        "reviewedSha256": "74b22a209340c5dc6e94975d8c07e4814ae2299dfe0b62cfa22640090d80f36c",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "app.ish.iSH",
+          "declarations": {
+            "background": [
+              "location"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": false,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSLocationAlwaysAndWhenInUseUsageDescription",
+              "NSLocationAlwaysUsageDescription",
+              "NSLocationWhenInUseUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            }
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "app": [
+              "group.app.ish.iSH"
+            ]
+          },
+          "main": {
+            "capabilities": [
+              {
+                "kind": "user-fonts"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "com.apple.developer.user-fonts",
+                "values": [
+                  "app-usage"
+                ]
+              },
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.app.ish.iSH"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "beta-reports-active",
+              "com.apple.developer.team-identifier",
+              "com.apple.developer.user-fonts",
+              "com.apple.security.application-groups"
+            ]
+          },
+          "minimumIos": "11.0",
+          "nested": [
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.app.ish.iSH"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "beta-reports-active",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups"
+              ],
+              "extensionPoint": "com.apple.fileprovider-nonui",
+              "identifier": "app.ish.iSH.FileProvider",
+              "kind": "appex",
+              "path": "PlugIns/iSHFileProvider.appex"
+            }
+          ]
         }
       }
     },
@@ -1574,6 +2085,400 @@
               "identifier": "dev.linuxrunner.app.JITHelper",
               "kind": "appex",
               "path": "PlugIns/LinuxRunnerJITHelper.appex"
+            }
+          ]
+        }
+      }
+    },
+    "livecontainer": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "3.8.0",
+        "reviewedSha256": "b6fea95e30083382e29ffef88fa1aaa40b5069e1112e5307d490dab04648bba6",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.kdt.livecontainer",
+          "declarations": {
+            "background": [
+              "audio",
+              "bluetooth-central",
+              "external-accessory",
+              "fetch",
+              "location",
+              "nearby-interaction",
+              "remote-notification",
+              "voip"
+            ],
+            "bonjour": [
+              "_afpovertcp._tcp",
+              "_airdrop._tcp",
+              "_airplay._tcp",
+              "_apple-mobdev2._tcp",
+              "_coap._udp",
+              "_companion-link._tcp",
+              "_daap._tcp",
+              "_device-info._tcp",
+              "_dns-sd._udp",
+              "_dpap._tcp",
+              "_ftp._tcp",
+              "_googlecast._tcp",
+              "_h323._tcp",
+              "_hap._tcp",
+              "_homekit._tcp",
+              "_http._tcp",
+              "_https._tcp",
+              "_hue._tcp",
+              "_ipp._tcp",
+              "_ipps._tcp",
+              "_matter._tcp",
+              "_mqtt._tcp",
+              "_net-assistant._udp",
+              "_nfs._tcp",
+              "_pdl-datastream._tcp",
+              "_presence._tcp",
+              "_printer._tcp",
+              "_raop._tcp",
+              "_rdp._tcp",
+              "_remotepairing-pairable-host._tcp",
+              "_remotepairing._tcp",
+              "_rfb._tcp",
+              "_roku-rcp._tcp",
+              "_scanner._tcp",
+              "_sftp-ssh._tcp",
+              "_sip._tcp",
+              "_sleep-proxy._udp",
+              "_smb._tcp",
+              "_sonos._tcp",
+              "_spotify-connect._tcp",
+              "_ssh._tcp",
+              "_stikpairprobe._tcp",
+              "_uscan._tcp",
+              "_webdav._tcp",
+              "_webdavs._tcp",
+              "_wemo._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "path": "Frameworks/OpenSSL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSAppleMusicUsageDescription",
+              "NSBluetoothAlwaysUsageDescription",
+              "NSBluetoothPeripheralUsageDescription",
+              "NSCalendarsFullAccessUsageDescription",
+              "NSCalendarsWriteOnlyAccessUsageDescription",
+              "NSCameraUsageDescription",
+              "NSContactsUsageDescription",
+              "NSFaceIDUsageDescription",
+              "NSFallDetectionUsageDescription",
+              "NSGKFriendListUsageDescription",
+              "NSHealthClinicalHealthRecordsShareUsageDescription",
+              "NSHealthShareUsageDescription",
+              "NSHealthUpdateUsageDescription",
+              "NSHomeKitUsageDescription",
+              "NSIdentityUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSLocationAlwaysAndWhenInUseUsageDescription",
+              "NSLocationTemporaryUsageDescriptionDictionary",
+              "NSLocationUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription",
+              "NSMotionUsageDescription",
+              "NSNearbyInteractionAllowOnceUsageDescription",
+              "NSNearbyInteractionUsageDescription",
+              "NSPhotoLibraryAddUsageDescription",
+              "NSPhotoLibraryUsageDescription",
+              "NSRemindersFullAccessUsageDescription",
+              "NSSensorKitUsageDescription",
+              "NSSiriUsageDescription",
+              "NSSpeechRecognitionUsageDescription",
+              "NSUserTrackingUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "livecontainer",
+              "livecontainer2",
+              "livecontainer3",
+              "sidestore"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": true
+            },
+            "urlSchemes": [
+              "livecontainer"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "app": [
+              "group.com.SideStore.SideStore",
+              "group.com.rileytestut.AltStore"
+            ]
+          },
+          "main": {
+            "capabilities": [
+              {
+                "kind": "healthkit"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "com.apple.developer.healthkit.access",
+                "values": [
+                  "health-records"
+                ]
+              },
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.com.SideStore.SideStore",
+                  "group.com.rileytestut.AltStore"
+                ]
+              },
+              {
+                "key": "keychain-access-groups",
+                "valueCount": 128,
+                "values": [
+                  "<team-id>.com.kdt.livecontainer.shared",
+                  "<team-id>.com.kdt.livecontainer.shared.1",
+                  "<team-id>.com.kdt.livecontainer.shared.10",
+                  "<team-id>.com.kdt.livecontainer.shared.100",
+                  "<team-id>.com.kdt.livecontainer.shared.101",
+                  "<team-id>.com.kdt.livecontainer.shared.102",
+                  "<team-id>.com.kdt.livecontainer.shared.103",
+                  "<team-id>.com.kdt.livecontainer.shared.104",
+                  "<team-id>.com.kdt.livecontainer.shared.105",
+                  "<team-id>.com.kdt.livecontainer.shared.106",
+                  "<team-id>.com.kdt.livecontainer.shared.107",
+                  "<team-id>.com.kdt.livecontainer.shared.108",
+                  "<team-id>.com.kdt.livecontainer.shared.109",
+                  "<team-id>.com.kdt.livecontainer.shared.11",
+                  "<team-id>.com.kdt.livecontainer.shared.110",
+                  "<team-id>.com.kdt.livecontainer.shared.111",
+                  "<team-id>.com.kdt.livecontainer.shared.112",
+                  "<team-id>.com.kdt.livecontainer.shared.113",
+                  "<team-id>.com.kdt.livecontainer.shared.114",
+                  "<team-id>.com.kdt.livecontainer.shared.115",
+                  "<team-id>.com.kdt.livecontainer.shared.116",
+                  "<team-id>.com.kdt.livecontainer.shared.117",
+                  "<team-id>.com.kdt.livecontainer.shared.118",
+                  "<team-id>.com.kdt.livecontainer.shared.119",
+                  "<team-id>.com.kdt.livecontainer.shared.12",
+                  "<team-id>.com.kdt.livecontainer.shared.120",
+                  "<team-id>.com.kdt.livecontainer.shared.121",
+                  "<team-id>.com.kdt.livecontainer.shared.122",
+                  "<team-id>.com.kdt.livecontainer.shared.123",
+                  "<team-id>.com.kdt.livecontainer.shared.124",
+                  "<team-id>.com.kdt.livecontainer.shared.125",
+                  "<team-id>.com.kdt.livecontainer.shared.126",
+                  "<team-id>.com.kdt.livecontainer.shared.127",
+                  "<team-id>.com.kdt.livecontainer.shared.13",
+                  "<team-id>.com.kdt.livecontainer.shared.14",
+                  "<team-id>.com.kdt.livecontainer.shared.15",
+                  "<team-id>.com.kdt.livecontainer.shared.16",
+                  "<team-id>.com.kdt.livecontainer.shared.17",
+                  "<team-id>.com.kdt.livecontainer.shared.18",
+                  "<team-id>.com.kdt.livecontainer.shared.19",
+                  "<team-id>.com.kdt.livecontainer.shared.2",
+                  "<team-id>.com.kdt.livecontainer.shared.20",
+                  "<team-id>.com.kdt.livecontainer.shared.21",
+                  "<team-id>.com.kdt.livecontainer.shared.22",
+                  "<team-id>.com.kdt.livecontainer.shared.23",
+                  "<team-id>.com.kdt.livecontainer.shared.24",
+                  "<team-id>.com.kdt.livecontainer.shared.25",
+                  "<team-id>.com.kdt.livecontainer.shared.26",
+                  "<team-id>.com.kdt.livecontainer.shared.27",
+                  "<team-id>.com.kdt.livecontainer.shared.28",
+                  "<team-id>.com.kdt.livecontainer.shared.29",
+                  "<team-id>.com.kdt.livecontainer.shared.3",
+                  "<team-id>.com.kdt.livecontainer.shared.30",
+                  "<team-id>.com.kdt.livecontainer.shared.31",
+                  "<team-id>.com.kdt.livecontainer.shared.32",
+                  "<team-id>.com.kdt.livecontainer.shared.33",
+                  "<team-id>.com.kdt.livecontainer.shared.34",
+                  "<team-id>.com.kdt.livecontainer.shared.35",
+                  "<team-id>.com.kdt.livecontainer.shared.36",
+                  "<team-id>.com.kdt.livecontainer.shared.37",
+                  "<team-id>.com.kdt.livecontainer.shared.38",
+                  "<team-id>.com.kdt.livecontainer.shared.39",
+                  "<team-id>.com.kdt.livecontainer.shared.4",
+                  "<team-id>.com.kdt.livecontainer.shared.40"
+                ],
+                "valuesSha256": "8deda33f697601bf2bd69fd84dc834cfcfbec7e229abbf7e2d387571f3152dea"
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "com.apple.developer.healthkit",
+              "com.apple.developer.healthkit.access",
+              "com.apple.developer.healthkit.background-delivery",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.developer.team-identifier",
+              "com.apple.security.application-groups",
+              "get-task-allow",
+              "keychain-access-groups"
+            ]
+          },
+          "minimumIos": "15.0",
+          "nested": [
+            {
+              "capabilities": [
+                {
+                  "kind": "healthkit"
+                }
+              ],
+              "entitlementValues": [
+                {
+                  "key": "com.apple.developer.healthkit.access",
+                  "values": [
+                    "health-records"
+                  ]
+                },
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore",
+                    "group.com.rileytestut.AltStore"
+                  ]
+                },
+                {
+                  "key": "keychain-access-groups",
+                  "valueCount": 128,
+                  "values": [
+                    "<team-id>.com.kdt.livecontainer.shared",
+                    "<team-id>.com.kdt.livecontainer.shared.1",
+                    "<team-id>.com.kdt.livecontainer.shared.10",
+                    "<team-id>.com.kdt.livecontainer.shared.100",
+                    "<team-id>.com.kdt.livecontainer.shared.101",
+                    "<team-id>.com.kdt.livecontainer.shared.102",
+                    "<team-id>.com.kdt.livecontainer.shared.103",
+                    "<team-id>.com.kdt.livecontainer.shared.104",
+                    "<team-id>.com.kdt.livecontainer.shared.105",
+                    "<team-id>.com.kdt.livecontainer.shared.106",
+                    "<team-id>.com.kdt.livecontainer.shared.107",
+                    "<team-id>.com.kdt.livecontainer.shared.108",
+                    "<team-id>.com.kdt.livecontainer.shared.109",
+                    "<team-id>.com.kdt.livecontainer.shared.11",
+                    "<team-id>.com.kdt.livecontainer.shared.110",
+                    "<team-id>.com.kdt.livecontainer.shared.111",
+                    "<team-id>.com.kdt.livecontainer.shared.112",
+                    "<team-id>.com.kdt.livecontainer.shared.113",
+                    "<team-id>.com.kdt.livecontainer.shared.114",
+                    "<team-id>.com.kdt.livecontainer.shared.115",
+                    "<team-id>.com.kdt.livecontainer.shared.116",
+                    "<team-id>.com.kdt.livecontainer.shared.117",
+                    "<team-id>.com.kdt.livecontainer.shared.118",
+                    "<team-id>.com.kdt.livecontainer.shared.119",
+                    "<team-id>.com.kdt.livecontainer.shared.12",
+                    "<team-id>.com.kdt.livecontainer.shared.120",
+                    "<team-id>.com.kdt.livecontainer.shared.121",
+                    "<team-id>.com.kdt.livecontainer.shared.122",
+                    "<team-id>.com.kdt.livecontainer.shared.123",
+                    "<team-id>.com.kdt.livecontainer.shared.124",
+                    "<team-id>.com.kdt.livecontainer.shared.125",
+                    "<team-id>.com.kdt.livecontainer.shared.126",
+                    "<team-id>.com.kdt.livecontainer.shared.127",
+                    "<team-id>.com.kdt.livecontainer.shared.13",
+                    "<team-id>.com.kdt.livecontainer.shared.14",
+                    "<team-id>.com.kdt.livecontainer.shared.15",
+                    "<team-id>.com.kdt.livecontainer.shared.16",
+                    "<team-id>.com.kdt.livecontainer.shared.17",
+                    "<team-id>.com.kdt.livecontainer.shared.18",
+                    "<team-id>.com.kdt.livecontainer.shared.19",
+                    "<team-id>.com.kdt.livecontainer.shared.2",
+                    "<team-id>.com.kdt.livecontainer.shared.20",
+                    "<team-id>.com.kdt.livecontainer.shared.21",
+                    "<team-id>.com.kdt.livecontainer.shared.22",
+                    "<team-id>.com.kdt.livecontainer.shared.23",
+                    "<team-id>.com.kdt.livecontainer.shared.24",
+                    "<team-id>.com.kdt.livecontainer.shared.25",
+                    "<team-id>.com.kdt.livecontainer.shared.26",
+                    "<team-id>.com.kdt.livecontainer.shared.27",
+                    "<team-id>.com.kdt.livecontainer.shared.28",
+                    "<team-id>.com.kdt.livecontainer.shared.29",
+                    "<team-id>.com.kdt.livecontainer.shared.3",
+                    "<team-id>.com.kdt.livecontainer.shared.30",
+                    "<team-id>.com.kdt.livecontainer.shared.31",
+                    "<team-id>.com.kdt.livecontainer.shared.32",
+                    "<team-id>.com.kdt.livecontainer.shared.33",
+                    "<team-id>.com.kdt.livecontainer.shared.34",
+                    "<team-id>.com.kdt.livecontainer.shared.35",
+                    "<team-id>.com.kdt.livecontainer.shared.36",
+                    "<team-id>.com.kdt.livecontainer.shared.37",
+                    "<team-id>.com.kdt.livecontainer.shared.38",
+                    "<team-id>.com.kdt.livecontainer.shared.39",
+                    "<team-id>.com.kdt.livecontainer.shared.4",
+                    "<team-id>.com.kdt.livecontainer.shared.40"
+                  ],
+                  "valuesSha256": "8deda33f697601bf2bd69fd84dc834cfcfbec7e229abbf7e2d387571f3152dea"
+                }
+              ],
+              "entitlements": [
+                "com.apple.developer.healthkit",
+                "com.apple.developer.healthkit.access",
+                "com.apple.developer.healthkit.background-delivery",
+                "com.apple.developer.kernel.increased-memory-limit",
+                "com.apple.security.application-groups",
+                "get-task-allow",
+                "keychain-access-groups"
+              ],
+              "extensionPoint": "com.apple.ar.viewer",
+              "identifier": "com.kdt.livecontainer.LiveProcess",
+              "kind": "appex",
+              "path": "PlugIns/LiveProcess.appex"
+            },
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore",
+                    "group.com.rileytestut.AltStore"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "com.apple.security.application-groups"
+              ],
+              "extensionPoint": "com.apple.share-services",
+              "identifier": "com.kdt.livecontainer.LaunchAppExtension",
+              "kind": "appex",
+              "path": "PlugIns/LaunchAppExtension.appex"
+            },
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore",
+                    "group.com.rileytestut.AltStore"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "com.apple.security.application-groups"
+              ],
+              "extensionPoint": "com.apple.share-services",
+              "identifier": "com.kdt.livecontainer.ShareExtension",
+              "kind": "appex",
+              "path": "PlugIns/ShareExtension.appex"
             }
           ]
         }
@@ -2190,6 +3095,45 @@
             2
           ],
           "minimumIos": "15.0"
+        }
+      }
+    },
+    "play": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "0.72",
+        "reviewedSha256": "122d3ad6701f335fc1182683616be1419cc1a6e2bef8a9163fd92153f39a1db3",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.virtualapplications.play",
+          "declarations": {
+            "bonjour": [
+              "_altserver._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64",
+              "opengles-3"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            }
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "minimumIos": "12.2"
         }
       }
     },
@@ -3190,6 +4134,73 @@
         }
       }
     },
+    "retroarch": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "1.22.2",
+        "reviewedSha256": "0e6bc9667a6df42563aed5c9a130386fe4f1d45191ba93935520bfeda7a4e88c",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.libretro.RetroArchiOS11",
+          "declarations": {
+            "bonjour": [
+              "_altserver._tcp",
+              "_ra_netplay._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSBluetoothAlwaysUsageDescription",
+              "NSBluetoothPeripheralUsageDescription",
+              "NSCameraUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "retroarch"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "entitlements": [
+              "application-identifier",
+              "com.apple.developer.team-identifier",
+              "get-task-allow"
+            ]
+          },
+          "minimumIos": "12.0",
+          "nested": [
+            {
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "get-task-allow"
+              ],
+              "extensionPoint": "com.apple.widgetkit-extension",
+              "identifier": "com.libretro.RetroArchiOS11.RetroArchWidgetExtension",
+              "kind": "appex",
+              "path": "PlugIns/RetroArchWidgetExtensionExtension.appex"
+            }
+          ]
+        }
+      }
+    },
     "reynard": {
       "stable": {
         "reviewedAt": "2026-12-14",
@@ -3254,7 +4265,309 @@
         }
       }
     },
+    "scummvm": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "2026.4.0",
+        "reviewedSha256": "f2e837993c6f466b55622f9f230cd4b8039e01246fb5824050d26ba54be6df0f",
+        "facts": {
+          "architectures": [
+            "arm64",
+            "armv7"
+          ],
+          "bundleId": "org.scummvm.scummvm",
+          "declarations": {
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "privacyManifest": {
+              "accessedApiTypes": [
+                "NSPrivacyAccessedAPICategoryFileTimestamp",
+                "NSPrivacyAccessedAPICategorySystemBootTime",
+                "NSPrivacyAccessedAPICategoryUserDefaults"
+              ],
+              "accessedApis": [
+                {
+                  "reasons": [
+                    "35F9.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategorySystemBootTime"
+                },
+                {
+                  "reasons": [
+                    "C617.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                },
+                {
+                  "reasons": [
+                    "CA92.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                }
+              ],
+              "present": true,
+              "tracking": false,
+              "valid": true
+            },
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            }
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "entitlements": [
+              "application-identifier",
+              "com.apple.developer.team-identifier",
+              "get-task-allow"
+            ]
+          },
+          "minimumIos": "9.0"
+        }
+      }
+    },
     "sidestore": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "0.7.0-alpha",
+        "reviewedSha256": "e334f86e6ceeab2e0d886c07611246533f474bb18838cf13ebc09ed1f0d622b5",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.SideStore.SideStore",
+          "declarations": {
+            "background": [
+              "audio",
+              "fetch",
+              "processing",
+              "remote-notification"
+            ],
+            "bonjour": [
+              "_adb._tcp",
+              "_afpovertcp._tcp",
+              "_airdrop._tcp",
+              "_airplay._tcp",
+              "_airport._tcp",
+              "_airprint._tcp",
+              "_altserver._tcp",
+              "_amzn-alexa._tcp",
+              "_apple-mobdev._tcp",
+              "_apple-mobdev2._tcp",
+              "_appletv-v2._tcp",
+              "_asquic._udp",
+              "_coap._udp",
+              "_coaps._udp",
+              "_companion-link._tcp",
+              "_coredevice._tcp",
+              "_daap._tcp",
+              "_device-info._tcp",
+              "_dpap._tcp",
+              "_ftp._tcp",
+              "_googlecast._tcp",
+              "_h323._tcp",
+              "_h323._udp",
+              "_hap._tcp",
+              "_home-assistant._tcp",
+              "_homekit._tcp",
+              "_http._tcp",
+              "_https._tcp",
+              "_ipp._tcp",
+              "_ipps._tcp",
+              "_jitstreamer._tcp",
+              "_matter._tcp",
+              "_matterc._udp",
+              "_meshcop._udp",
+              "_mqtt._tcp",
+              "_net-assistant._udp",
+              "_plex._tcp",
+              "_printer._tcp",
+              "_raop._tcp",
+              "_rdlink._tcp",
+              "_remoted._tcp",
+              "_remotepairing-manual-pairing._tcp",
+              "_remotepairing-pairable-host._tcp",
+              "_remotepairing._tcp",
+              "_rfb._tcp",
+              "_rp-tunnel._tcp",
+              "_rtsp._tcp",
+              "_scanner._tcp",
+              "_services._dns-sd._udp",
+              "_sftp-ssh._tcp",
+              "_sidecar._tcp",
+              "_sip._tcp",
+              "_sip._udp",
+              "_sleep-proxy._udp",
+              "_smb._tcp",
+              "_sonos._tcp",
+              "_spotify-connect._tcp",
+              "_srpl-tls._tcp",
+              "_ssh._tcp",
+              "_stikpairprobe._tcp",
+              "_telnet._tcp",
+              "_touch-able._tcp",
+              "_trel._udp",
+              "_vnc._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "ZIPFoundation_ZIPFoundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Frameworks/OpenSSL.framework",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "Starscream_Starscream.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_CCryptoBoringSSL.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_CCryptoBoringSSLShims.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_Crypto.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_CryptoBoringWrapper.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              },
+              {
+                "path": "swift-crypto_CryptoExtras.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "sidestore-com.SideStore.SideStore",
+              "sidestore-com.SideStore.SideStore.Beta"
+            ],
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "sidestore",
+              "sidestore-com.SideStore.SideStore"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "groups": {
+            "alt": [
+              "group.com.SideStore.SideStore"
+            ],
+            "app": [
+              "group.com.SideStore.SideStore"
+            ]
+          },
+          "main": {
+            "capabilities": [
+              {
+                "kind": "push-notifications"
+              },
+              {
+                "kind": "siri"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "aps-environment",
+                "values": [
+                  "development"
+                ]
+              },
+              {
+                "key": "com.apple.security.application-groups",
+                "values": [
+                  "group.com.SideStore.SideStore"
+                ]
+              }
+            ],
+            "entitlements": [
+              "application-identifier",
+              "aps-environment",
+              "com.apple.developer.siri",
+              "com.apple.developer.team-identifier",
+              "com.apple.security.application-groups",
+              "get-task-allow"
+            ]
+          },
+          "minimumIos": "15.0",
+          "nested": [
+            {
+              "entitlementValues": [
+                {
+                  "key": "com.apple.security.application-groups",
+                  "values": [
+                    "group.com.SideStore.SideStore"
+                  ]
+                }
+              ],
+              "entitlements": [
+                "application-identifier",
+                "com.apple.developer.team-identifier",
+                "com.apple.security.application-groups",
+                "get-task-allow"
+              ],
+              "extensionPoint": "com.apple.widgetkit-extension",
+              "identifier": "com.SideStore.SideStore.AltWidget",
+              "kind": "appex",
+              "path": "PlugIns/AltWidgetExtension.appex"
+            }
+          ]
+        }
+      },
       "nightly": {
         "reviewedAt": "2026-12-14",
         "reviewedVersion": "nightly",
@@ -3858,6 +5171,239 @@
         }
       }
     },
+    "utm": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v5.0.9-2",
+        "reviewedSha256": "81a01267b5785e10e868e6ad8a471efa66e267fb8f189fd971c6511a48bcc0c5",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.utmapp.UTM",
+          "declarations": {
+            "background": [
+              "audio",
+              "location"
+            ],
+            "bonjour": [
+              "_altserver._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "ZIPFoundation_ZIPFoundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSLocationAlwaysAndWhenInUseUsageDescription",
+              "NSLocationAlwaysUsageDescription",
+              "NSLocationWhenInUseUsageDescription",
+              "NSMicrophoneUsageDescription"
+            ],
+            "privacyManifest": {
+              "accessedApiTypes": [
+                "NSPrivacyAccessedAPICategoryFileTimestamp",
+                "NSPrivacyAccessedAPICategoryUserDefaults"
+              ],
+              "accessedApis": [
+                {
+                  "reasons": [
+                    "3B52.1",
+                    "C617.1",
+                    "DDA9.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                },
+                {
+                  "reasons": [
+                    "CA92.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                }
+              ],
+              "present": true,
+              "tracking": false,
+              "valid": true
+            },
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "UTM"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "capabilities": [
+              {
+                "kind": "extended-virtual-addressing"
+              }
+            ],
+            "entitlementValues": [
+              {
+                "key": "com.apple.security.exception.iokit-user-client-class",
+                "values": [
+                  "AppleUSBHostDeviceUserClient",
+                  "AppleUSBHostInterfaceUserClient"
+                ]
+              }
+            ],
+            "entitlements": [
+              "com.apple.developer.kernel.extended-virtual-addressing",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "com.apple.private.hypervisor",
+              "com.apple.private.iokit.IOServiceSetAuthorizationID",
+              "com.apple.private.memorystatus",
+              "com.apple.security.exception.iokit-user-client-class",
+              "com.apple.system.diagnostics.iokit-properties",
+              "com.apple.vm.device-access",
+              "dynamic-codesigning",
+              "get-task-allow"
+            ]
+          },
+          "minimumIos": "15.0",
+          "nested": [
+            {
+              "identifier": "com.utmapp.UTM.iOSHelper",
+              "kind": "appex",
+              "path": "Extensions/iOSHelper.appex"
+            }
+          ]
+        }
+      }
+    },
+    "utm-se": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "v5.0.9-2",
+        "reviewedSha256": "cb640d26b6edf710ef2469c05d88b3a19225ff3a3169fa7a966bd2031fe10330",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.utmapp.UTM-SE",
+          "declarations": {
+            "background": [
+              "audio"
+            ],
+            "bonjour": [
+              "_altserver._tcp"
+            ],
+            "fileSharingEnabled": true,
+            "nestedPrivacyManifests": [
+              {
+                "accessedApiTypes": [
+                  "NSPrivacyAccessedAPICategoryFileTimestamp"
+                ],
+                "accessedApis": [
+                  {
+                    "reasons": [
+                      "0A2A.1"
+                    ],
+                    "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                  }
+                ],
+                "path": "ZIPFoundation_ZIPFoundation.bundle",
+                "present": true,
+                "tracking": false,
+                "valid": true
+              }
+            ],
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSLocalNetworkUsageDescription",
+              "NSMicrophoneUsageDescription"
+            ],
+            "privacyManifest": {
+              "accessedApiTypes": [
+                "NSPrivacyAccessedAPICategoryFileTimestamp",
+                "NSPrivacyAccessedAPICategoryUserDefaults"
+              ],
+              "accessedApis": [
+                {
+                  "reasons": [
+                    "3B52.1",
+                    "C617.1",
+                    "DDA9.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryFileTimestamp"
+                },
+                {
+                  "reasons": [
+                    "CA92.1"
+                  ],
+                  "type": "NSPrivacyAccessedAPICategoryUserDefaults"
+                }
+              ],
+              "present": true,
+              "tracking": false,
+              "valid": true
+            },
+            "required": [
+              "arm64"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": true,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "UTM"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "capabilities": [
+              {
+                "kind": "extended-virtual-addressing"
+              }
+            ],
+            "entitlements": [
+              "com.apple.developer.kernel.extended-virtual-addressing",
+              "com.apple.developer.kernel.increased-memory-limit"
+            ]
+          },
+          "minimumIos": "15.0",
+          "nested": [
+            {
+              "identifier": "com.utmapp.UTM-SE.iOSHelper",
+              "kind": "appex",
+              "path": "Extensions/iOSHelper-SE.appex"
+            }
+          ]
+        }
+      }
+    },
     "vcmi": {
       "stable": {
         "reviewedAt": "2026-12-14",
@@ -3891,6 +5437,72 @@
             2
           ],
           "minimumIos": "12.0"
+        }
+      }
+    },
+    "xenios": {
+      "stable": {
+        "reviewedAt": "2026-12-14",
+        "reviewedVersion": "2.3.5",
+        "reviewedSha256": "d5f30d9cf8d78748fd0ad767f3570744ac98551bcae0ace586cc89d318646fad",
+        "facts": {
+          "architectures": [
+            "arm64"
+          ],
+          "bundleId": "com.xenios.jp",
+          "declarations": {
+            "accessory": [
+              "com.xiaoji.M2boot"
+            ],
+            "background": [
+              "fetch"
+            ],
+            "fileSharingEnabled": true,
+            "openingDocumentsInPlace": true,
+            "permissions": [
+              "NSCameraUsageDescription",
+              "NSFaceIDUsageDescription",
+              "NSLocalNetworkUsageDescription",
+              "NSMicrophoneUsageDescription",
+              "NSMotionUsageDescription"
+            ],
+            "privacyManifest": "none",
+            "queries": [
+              "stikjit"
+            ],
+            "required": [
+              "arm64",
+              "metal"
+            ],
+            "transport": {
+              "allowsArbitraryLoads": false,
+              "allowsArbitraryLoadsForMedia": false,
+              "allowsArbitraryLoadsInWebContent": false,
+              "allowsLocalNetworking": false
+            },
+            "urlSchemes": [
+              "xenios"
+            ]
+          },
+          "deviceFamilies": [
+            1,
+            2
+          ],
+          "main": {
+            "capabilities": [
+              {
+                "kind": "extended-virtual-addressing"
+              }
+            ],
+            "entitlements": [
+              "com.apple.developer.coremotion.head-pose",
+              "com.apple.developer.kernel.extended-virtual-addressing",
+              "com.apple.developer.kernel.increased-debugging-memory-limit",
+              "com.apple.developer.kernel.increased-memory-limit",
+              "get-task-allow"
+            ]
+          },
+          "minimumIos": "26.0"
         }
       }
     }

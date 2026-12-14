@@ -292,10 +292,14 @@ describe('SideStore links', () => {
     const linuxRunner = await screen.findByRole('dialog')
 
     expect(
-      within(linuxRunner).getByText(/Bluetooth serial devices, the camera/)
+      within(linuxRunner).getByText(
+        /Bluetooth serial devices and the local network/
+      )
     ).toBeDefined()
     expect(
-      within(linuxRunner).getByText(/check GitHub for updates once a day/)
+      within(linuxRunner).getByText(
+        /contacts GitHub at most once a day unless disabled/
+      )
     ).toBeDefined()
     expect(
       within(linuxRunner).queryByText(t('preload.catalog.linuxrunner'))

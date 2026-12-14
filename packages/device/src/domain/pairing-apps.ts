@@ -68,6 +68,19 @@ export const PAIRING_APPS: readonly PairingApp[] = [
     remoteFiles: ['Documents/pairingFile.plist']
   },
   {
+    id: 'linuxrunner',
+    name: 'LinuxRunner',
+    bundleId: 'dev.linuxrunner.app',
+    // LinuxRunner's built-in JIT runs the same StikJIT library as StikDebug inside its helper extension, so it
+    // reads only the iOS 17.4+ RP pairing format. It stores the imported pairing file at this container path.
+    files: [],
+    remoteFiles: [
+      'Library/Application Support/JIT/pairing.mobiledevicepairing'
+    ],
+    // The pairing file lives in Library/Application Support rather than the shared Documents folder.
+    container: true
+  },
+  {
     id: 'playport',
     name: 'Playport',
     bundleId: 'dev.playport.app',

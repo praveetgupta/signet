@@ -13,6 +13,7 @@ import {
   openCodeDetails,
   openCustomize,
   openItorrentDetails,
+  openLinuxrunnerDetails,
   openPairDialog,
   openPairingFiles,
   openPpssppDetails,
@@ -80,6 +81,10 @@ export const screens = {
   'preload-catalog-detail-itorrent': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openItorrentDetails()
+  },
+  'preload-catalog-detail-linuxrunner': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openLinuxrunnerDetails()
   },
   'preload-catalog-detail-reynard': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

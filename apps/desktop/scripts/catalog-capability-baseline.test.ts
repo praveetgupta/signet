@@ -289,8 +289,8 @@ describe('catalog capability baselines', () => {
         }
       })
     ).toEqual([
-      'example nightly: baseline does not belong to a mutable catalog channel',
-      'removed stable: baseline does not belong to a mutable catalog channel'
+      'example nightly: baseline does not belong to an audited catalog channel',
+      'removed stable: baseline does not belong to an audited catalog channel'
     ])
   })
 })

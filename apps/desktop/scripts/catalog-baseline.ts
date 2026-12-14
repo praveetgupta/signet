@@ -1,4 +1,4 @@
-// Maintainer tool: accepts the current upstream artifact as the reviewed capability baseline for mutable channels.
+// Maintainer tool: accepts the current upstream artifact as the reviewed capability baseline for audited channels.
 // Use this only after inspecting the upstream release and any catalog-audit drift; never as a way to silence a review.
 //
 //   pnpm --filter @signet/desktop catalog-baseline -- --all
@@ -17,10 +17,10 @@ import { inspectIpa } from '@signet/signer'
 
 import {
   baselineCatalogProblems,
+  baselineChannels,
   capabilityBaselineFacts,
   capabilityBaselinePath,
   containsUnreadableFacts,
-  mutableBaselineChannels,
   readCapabilityBaselines,
   serializeCapabilityBaselines
 } from './catalog-capability-baseline.ts'
@@ -32,9 +32,9 @@ type Target = {
 }
 
 const usage = `usage:
-  catalog-baseline -- --all                 accept every mutable channel after review
-  catalog-baseline -- <app-id>              accept every mutable channel of one app
-  catalog-baseline -- <app-id> <channel>    accept one mutable stable/nightly channel`
+  catalog-baseline -- --all                 accept every audited channel after review
+  catalog-baseline -- <app-id>              accept every audited channel of one app
+  catalog-baseline -- <app-id> <channel>    accept one audited stable/nightly channel`
 
 const emptyBaselines = (): CapabilityBaselineFile => ({ version: 1, apps: {} })
 
@@ -57,13 +57,11 @@ const targetsForApp = (
   app: CatalogApp,
   channel?: Channel
 ): readonly Target[] => {
-  const mutable = mutableBaselineChannels(app)
-  const channels = channel ? [channel] : mutable
+  const audited = baselineChannels(app)
+  const channels = channel ? [channel] : audited
   for (const candidate of channels)
-    if (!mutable.includes(candidate))
-      throw new Error(
-        `${app.id} ${candidate} is not a mutable checksumless channel`
-      )
+    if (!audited.includes(candidate))
+      throw new Error(`${app.id} ${candidate} is not an audited channel`)
 
   return channels.map((candidate) => ({ app, channel: candidate }))
 }
@@ -119,7 +117,7 @@ if (args.length === 0 || args.includes('--help')) {
     (await mkdtemp(join(tmpdir(), 'signet-catalog-baseline-')))
   const catalog = catalogClient(cacheDir)
   const selected = await targets(catalog, args)
-  if (selected.length === 0) throw new Error('no mutable channels selected')
+  if (selected.length === 0) throw new Error('no audited channels selected')
 
   const path = capabilityBaselinePath()
   const current = await readExisting(path)

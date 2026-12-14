@@ -86,6 +86,7 @@ export const catalogWarningKeys: Readonly<
     'preload.catalogWarnings.defaultGoogleSuggestions',
     'preload.catalogWarnings.unverifiedDdi'
   ],
+  linuxrunner: ['preload.catalogWarnings.unverifiedDdi'],
   stikdebug: [
     'preload.catalogWarnings.privilegedDebugger',
     'preload.catalogWarnings.unverifiedDdi'
@@ -103,7 +104,8 @@ export const pairingCatalogApps: ReadonlySet<string> = new Set([
 export const pairingOnlyCatalogApps: ReadonlySet<string> = new Set([
   'stikdebug',
   'feather',
-  'reynard'
+  'reynard',
+  'linuxrunner'
 ])
 
 /** The catalog app the card marks as recommended. */

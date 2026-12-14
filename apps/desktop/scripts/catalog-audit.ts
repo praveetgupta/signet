@@ -1,6 +1,7 @@
 // Maintainer tool: audits every recommended catalog release, plus every mutable checksumless channel. It downloads
-// and inspects each pinned or changed IPA; an unchanged mutable digest in the current GitHub API answer is
-// already represented by its reviewed baseline.
+// and inspects each pinned or changed IPA; a channel whose current digest still matches its reviewed baseline is
+// already represented by that baseline — mutable digests only when they come from the GitHub API, pinned digests
+// always, because the catalog pin fixes the exact bytes.
 // Resolution proves the asset and checksum; inspection proves the catalog's bundle ids,
 // direct-release versions, minimum-iOS metadata and privacy/capability declarations against the bytes users would install.
 // Mutable channels are also compared with their reviewed capability baseline: versions may roll forward, but
@@ -186,9 +187,9 @@ for (const { app, channel, releaseLocation } of targets) {
     )
     const baseline = baselines.apps[app.id]?.[channel]
     if (
-      !releaseLocation.sha256 &&
-      release.checksumSource === 'github-api' &&
-      baseline?.reviewedSha256 === release.sha256
+      baseline?.reviewedSha256 === release.sha256 &&
+      (releaseLocation.sha256 !== undefined ||
+        release.checksumSource === 'github-api')
     ) {
       const problems = [...baselineCatalogProblems(app, baseline)]
       if (containsUnreadableFacts(baseline.facts))
@@ -231,9 +232,17 @@ for (const { app, channel, releaseLocation } of targets) {
         `architectures ${inspection.app.architectures.join(',') || 'none'}`
       )
 
-    if (!releaseLocation.sha256 && !baseline)
+    if (!baseline)
       problems.push(
         `missing capability baseline; after review accept it with pnpm --filter @signet/desktop catalog-baseline -- ${app.id} ${channel}`
+      )
+    if (
+      releaseLocation.sha256 &&
+      baseline &&
+      baseline.reviewedSha256 !== release.sha256
+    )
+      problems.push(
+        `pinned release ${release.sha256.slice(0, 12)} no longer matches reviewed baseline ${baseline.reviewedSha256?.slice(0, 12) ?? 'unknown'}; after review refresh it with pnpm --filter @signet/desktop catalog-baseline -- ${app.id} ${channel}`
       )
     if (!releaseLocation.sha256 && baseline) {
       const currentFacts = capabilityBaselineFacts(inspection)

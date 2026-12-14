@@ -706,7 +706,8 @@ export const fakeCatalog = () => {
         playport: 'dev.playport.app',
         stikdebug: 'com.stik.stikdebug',
         feather: 'thewonderofyou.Feather',
-        reynard: 'com.minh-ton.Reynard'
+        reynard: 'com.minh-ton.Reynard',
+        linuxrunner: 'dev.linuxrunner.app'
       }
 
       return {
@@ -821,7 +822,8 @@ const MAIN_IDS: Readonly<Record<string, string>> = {
   'playport.ipa': 'dev.playport.app',
   'stikdebug.ipa': 'com.stik.stikdebug',
   'feather.ipa': 'thewonderofyou.Feather',
-  'reynard.ipa': 'com.minh-ton.Reynard'
+  'reynard.ipa': 'com.minh-ton.Reynard',
+  'linuxrunner.ipa': 'dev.linuxrunner.app'
 }
 
 export const inspectionFor = (

@@ -1,5 +1,7 @@
-// Reviewed capability baselines for checksumless catalog channels. Rolling GitHub releases must be allowed to
+// Reviewed capability baselines for audited catalog channels. Rolling GitHub releases must be allowed to
 // change their version and bytes for security fixes, but not silently change what they ask Apple or the user for.
+// Pinned checksum releases cannot change bytes, so a baseline also freezes their reviewed facts and lets the audit
+// skip downloading artifacts it has already inspected.
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
@@ -193,6 +195,10 @@ export const auditChannels = (app: CatalogApp): readonly Channel[] => [
   ...new Set([recommendedChannel(app), ...mutableBaselineChannels(app)])
 ]
 
+/** The channels that carry a reviewed capability baseline: every channel the audit inspects. */
+export const baselineChannels = (app: CatalogApp): readonly Channel[] =>
+  auditChannels(app)
+
 const display = (value: JsonValue): string => {
   const text = stableStringify(value)
 
@@ -309,13 +315,13 @@ export const diffCapabilityFacts = (
   return lines
 }
 
-const isMutableBaselineChannel = (
+const isBaselineChannel = (
   app: CatalogApp | undefined,
   channel: string
 ): boolean =>
   app !== undefined &&
   CHANNELS.some((candidate) => candidate === channel) &&
-  mutableBaselineChannels(app).includes(channel as Channel)
+  baselineChannels(app).includes(channel as Channel)
 
 const versionNumber = (version: string): number =>
   version
@@ -365,7 +371,7 @@ export const baselineCatalogProblems = (
   return problems
 }
 
-/** Missing or stale baseline coverage for the catalog's currently mutable channels. */
+/** Missing or stale baseline coverage for the catalog's audited channels. */
 export const baselineCoverageProblems = (
   manifest: Manifest,
   baselines: CapabilityBaselineFile
@@ -373,7 +379,7 @@ export const baselineCoverageProblems = (
   const problems: string[] = []
   const apps = new Map(manifest.apps.map((app) => [app.id, app]))
   for (const app of manifest.apps)
-    for (const channel of mutableBaselineChannels(app))
+    for (const channel of baselineChannels(app))
       if (!baselines.apps[app.id]?.[channel])
         problems.push(
           `${app.id} ${channel}: missing reviewed capability baseline`
@@ -381,9 +387,9 @@ export const baselineCoverageProblems = (
 
   for (const [appId, channels] of Object.entries(baselines.apps))
     for (const channel of Object.keys(channels))
-      if (!isMutableBaselineChannel(apps.get(appId), channel))
+      if (!isBaselineChannel(apps.get(appId), channel))
         problems.push(
-          `${appId} ${channel}: baseline does not belong to a mutable catalog channel`
+          `${appId} ${channel}: baseline does not belong to an audited catalog channel`
         )
 
   return problems

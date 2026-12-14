@@ -6,10 +6,10 @@ import { type Channel, DEFAULT_MANIFEST } from '@signet/catalog'
 
 import {
   baselineCatalogProblems,
+  baselineChannels,
   baselineCoverageProblems,
   capabilityBaselinePath,
   containsUnreadableFacts,
-  mutableBaselineChannels,
   readCapabilityBaselines,
   serializeCapabilityBaselines
 } from './catalog-capability-baseline.ts'
@@ -17,8 +17,8 @@ import {
 const path = capabilityBaselinePath()
 const baselines = await readCapabilityBaselines(path)
 const problems = [...baselineCoverageProblems(DEFAULT_MANIFEST, baselines)]
-const mutableCount = DEFAULT_MANIFEST.apps.flatMap((app) =>
-  mutableBaselineChannels(app)
+const auditedCount = DEFAULT_MANIFEST.apps.flatMap((app) =>
+  baselineChannels(app)
 ).length
 
 const appsById = new Map(DEFAULT_MANIFEST.apps.map((app) => [app.id, app]))
@@ -27,11 +27,7 @@ for (const [appId, channels] of Object.entries(baselines.apps))
     if (entry && containsUnreadableFacts(entry.facts))
       problems.push(`${appId} ${channel}: contains unreadable capability facts`)
     const app = appsById.get(appId)
-    if (
-      entry &&
-      app &&
-      mutableBaselineChannels(app).includes(channel as Channel)
-    )
+    if (entry && app && baselineChannels(app).includes(channel as Channel))
       for (const problem of baselineCatalogProblems(app, entry))
         problems.push(`${appId} ${channel}: ${problem}`)
   }
@@ -45,5 +41,5 @@ if (problems.length > 0) {
   console.log(`baseline check failed with ${problems.length} problems`)
   process.exitCode = 1
 } else {
-  console.log(`baseline check passed for ${mutableCount} mutable channels`)
+  console.log(`baseline check passed for ${auditedCount} audited channels`)
 }
