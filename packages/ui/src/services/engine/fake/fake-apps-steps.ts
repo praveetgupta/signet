@@ -1,6 +1,6 @@
 // The fake installApps: the Engine's steps for a list of apps, with their real ids (`inspect-0`, `install-1`):
 // each app found and checked, the Apple account once, then each app provisioned, signed and installed, and
-// SideStore given the pairing file when it is in the list. A manually added store asks before certificate sharing.
+// each pairing-aware catalog app given its pairing file when it is in the list. A manually added store asks before certificate sharing.
 // The fake refreshApps adds the apps that only get new profiles after them (`profiles-2`), and skips the
 // certificate and App IDs when nothing is signed again.
 import { PromptKind, StepLabel } from '@signet/rpc'
@@ -121,7 +121,13 @@ const installSteps = (
     2,
     provisioning(app.extensions + 1)
   ),
-  step(world, `sign-${index}`, StepLabel.sign, 4, signing(world)),
+  step(
+    world,
+    `sign-${index}`,
+    StepLabel.sign,
+    4,
+    signing(world, app.extensions + 1)
+  ),
   step(world, `install-${index}`, StepLabel.install, 6, installing(world))
 ]
 
@@ -139,7 +145,13 @@ const saveSteps = (
     2,
     provisioning(app.extensions + 1)
   ),
-  step(world, `sign-${index}`, StepLabel.sign, 4, signing(world)),
+  step(
+    world,
+    `sign-${index}`,
+    StepLabel.sign,
+    4,
+    signing(world, app.extensions + 1)
+  ),
   step(
     world,
     `save-${index}`,
@@ -222,7 +234,7 @@ export const fakeAppsSteps = (
     ),
     ...profileSteps,
     ...apps.flatMap((app, index) =>
-      app.name.includes('SideStore') && !isSaved(index)
+      app.pairing !== undefined && !isSaved(index)
         ? [
             step(
               world,

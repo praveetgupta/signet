@@ -21,7 +21,7 @@ export type AppFileTarget = {
 
 export type PairingFileTarget = AppFileTarget & {
   /** The pairing format this exact path expects; absent means the classic lockdown pairing. */
-  readonly format?: 'classic' | 'remote'
+  readonly format?: 'classic' | 'remote' | 'merged'
 }
 
 export type AppFileStatus = {
@@ -105,13 +105,14 @@ export type PairingTarget = PairingFileTarget & {
 
 export type PlacePairingOptions = {
   /**
-   * Turn on Wi-Fi debugging first (default true). On-device tools (SideStore, StikDebug) reach lockdownd over
-   * Wi-Fi/VPN with this file, which only works once it is enabled; it fails without a passcode.
+   * Turn on Wi-Fi debugging first for a classic or merged pairing (default true). On-device tools that use the
+   * classic pairing reach lockdownd over Wi-Fi/VPN with it, which only works once it is enabled; it fails without a passcode.
    */
   readonly enableWifiDebugging?: boolean
   /**
-   * Also write remote-pairing targets on iOS 17.4 and later (default true): made or reused, then written either
-   * beside a classic target or directly when the target itself is marked `format: "remote"`.
+   * Also write remote-pairing targets on iOS 17.4 and later (default true): made or reused, then written beside a
+   * classic target or inside a merged target. A target explicitly marked `format: "remote"` is remote-only and is
+   * still written when this is false; it has no classic fallback.
    */
   readonly remotePairing?: boolean
   /** Making the remote pairing shows the Trust prompt and waits for the user. */
@@ -126,6 +127,8 @@ export type PlacePairingOptions = {
 export type PlacedPairing = {
   readonly classic: readonly AppFileTarget[]
   readonly remote: readonly AppFileTarget[]
+  /** Merged-format targets written: classic-only before iOS 17.4, classic+remote on iOS 17.4 and later. */
+  readonly merged: readonly AppFileTarget[]
   /** Reused (still accepted) or made now; absent when no remote pairing was written. */
   readonly remoteHow?: RemotePairingResult['how']
 }

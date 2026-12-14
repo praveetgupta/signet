@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   FREE_TEAM,
+  HOST_ID,
   installedApp,
   profile,
   UDID
@@ -16,6 +17,8 @@ import { createDict, ErrorCode, serializeXmlPlist } from '@signet/kernel'
 const SIDESTORE = `com.SideStore.SideStore.${FREE_TEAM.id}`
 const STIK = `com.stik.stikdebug.${FREE_TEAM.id}`
 const PLAYPORT = `dev.playport.app.${FREE_TEAM.id}`
+const FEATHER = `thewonderofyou.Feather.${FREE_TEAM.id}`
+const REYNARD = `com.minh-ton.Reynard.${FREE_TEAM.id}`
 const GAME = `com.example.game.${FREE_TEAM.id}`
 const OTHER = `com.example.other.${FREE_TEAM.id}`
 const EXPIRES = new Date('2099-01-01T00:00:00Z')
@@ -90,7 +93,7 @@ describe('pairing files per app', () => {
         bundleId: STIK,
         kind: 'known',
         classic: undefined,
-        remote: 'other-computer'
+        remote: 'missing'
       },
       {
         bundleId: PLAYPORT,
@@ -142,6 +145,87 @@ describe('pairing files per app', () => {
     )
     expect(playport?.classic).toBeUndefined()
     expect(playport?.remote).toBe('accepted')
+  })
+
+  it('places Feather as a merged classic+remote pairing and reads both states back', async () => {
+    const h = createHarness({
+      device: {
+        productVersion: '18.0',
+        remotePairing: true,
+        installed: new Map([[FEATHER, installedApp(FEATHER, 'Feather')]])
+      }
+    })
+
+    await h.engine.placeAppPairing({ ...QUERY, bundleId: FEATHER })
+
+    expect(h.devices.calls.placed.at(-1)).toEqual([
+      {
+        bundleId: FEATHER,
+        path: 'Documents/pairingFile.plist',
+        format: 'merged'
+      }
+    ])
+    const feather = (await h.engine.pairingFiles(QUERY)).find(
+      (app) => app.bundleId === FEATHER
+    )
+    expect(feather?.classic).toBe('this-computer')
+    expect(feather?.remote).toBe('accepted')
+
+    await h.engine.removeAppPairing({ ...QUERY, bundleId: FEATHER })
+    expect(h.devices.calls.removedFiles).toEqual([
+      { bundleId: FEATHER, path: 'Documents/pairingFile.plist' }
+    ])
+  })
+
+  it('reports a classic-only merged file as no remote pairing, not another computer’s', async () => {
+    const files = new Map([
+      [
+        `${FEATHER}/Documents/pairingFile.plist`,
+        serializeXmlPlist(createDict([['HostID', HOST_ID]]))
+      ]
+    ])
+    const h = createHarness({
+      device: {
+        productVersion: '18.0',
+        files,
+        installed: new Map([[FEATHER, installedApp(FEATHER, 'Feather')]])
+      }
+    })
+
+    const [feather] = await h.engine.pairingFiles(QUERY)
+
+    expect(feather?.classic).toBe('this-computer')
+    expect(feather?.remote).toBe('missing')
+  })
+
+  it('makes a new remote pairing for remote-only Reynard and merged Feather', async () => {
+    const h = createHarness({
+      device: {
+        productVersion: '18.0',
+        remotePairing: true,
+        installed: new Map([
+          [FEATHER, installedApp(FEATHER, 'Feather')],
+          [REYNARD, installedApp(REYNARD, 'Reynard')]
+        ])
+      }
+    })
+
+    await h.engine.newRemotePairing(QUERY)
+
+    expect(h.devices.calls.placed.at(-1)).toEqual(
+      expect.arrayContaining([
+        {
+          bundleId: FEATHER,
+          path: 'Documents/pairingFile.plist',
+          format: 'merged'
+        },
+        {
+          bundleId: REYNARD,
+          path: 'Documents/pairingFile.plist',
+          format: 'remote'
+        }
+      ])
+    )
   })
 
   it('places one in an app of your own at the path given, remembers it and moves it when the path changes', async () => {

@@ -49,6 +49,25 @@ export const PAIRING_APPS: readonly PairingApp[] = [
     files: ['Documents/pairingFile.plist']
   },
   {
+    id: 'feather',
+    name: 'Feather',
+    bundleId: 'thewonderofyou.Feather',
+    // Feather's IDeviceKit reads this one path as a classic pairing for its heartbeat provider and, on iOS 17.4+,
+    // also as an RP pairing for RSD tunnels. Both idevice parsers ignore unrelated keys, so the merged format
+    // iloader writes satisfies both.
+    files: [],
+    mergedFiles: ['Documents/pairingFile.plist']
+  },
+  {
+    id: 'reynard',
+    name: 'Reynard',
+    bundleId: 'com.minh-ton.Reynard',
+    // Reynard's JIT support reads only the RP pairing format; classic keys are unnecessary but harmless in a
+    // merged import. Keep Signet's own write remote-only, as for StikDebug.
+    files: [],
+    remoteFiles: ['Documents/pairingFile.plist']
+  },
+  {
     id: 'playport',
     name: 'Playport',
     bundleId: 'dev.playport.app',
@@ -96,9 +115,10 @@ export const remotePairingTargets = <
 }
 
 /**
- * The write targets `placePairingFile` needs for `app`: its classic files when it reads one, or its remote files
- * marked as remote when it is remote-only. An app with both gets only its classic files here because
- * `placePairingFile` derives and writes the remote files beside them.
+ * The write targets `placePairingFile` needs for `app`: its classic files when it reads one, its remote files
+ * marked as remote when it is remote-only, and its merged files marked as merged. An app with separate classic and
+ * remote files gets only its classic files here because `placePairingFile` derives and writes the remote files
+ * beside them.
  */
 export const pairingWriteTargets = (
   app: PairingApp,
@@ -106,19 +126,31 @@ export const pairingWriteTargets = (
 ): readonly {
   readonly bundleId: string
   readonly path: string
-  readonly format?: 'remote'
+  readonly format?: 'remote' | 'merged'
   readonly mode?: 'container'
 }[] => {
   const mode = app.container ? { mode: 'container' as const } : {}
-  if (app.files.length > 0)
-    return app.files.map((path) => ({ bundleId, path, ...mode }))
-
-  return (app.remoteFiles ?? []).map((path) => ({
+  const merged = (app.mergedFiles ?? []).map((path) => ({
     bundleId,
     path,
-    format: 'remote' as const,
+    format: 'merged' as const,
     ...mode
   }))
+  if (app.files.length > 0)
+    return [
+      ...app.files.map((path) => ({ bundleId, path, ...mode })),
+      ...merged
+    ]
+
+  return [
+    ...(app.remoteFiles ?? []).map((path) => ({
+      bundleId,
+      path,
+      format: 'remote' as const,
+      ...mode
+    })),
+    ...merged
+  ]
 }
 
 /** True when `installed` is `original`, or `original.<TEAMID>` for one of `teamIds` (the user's own teams). */

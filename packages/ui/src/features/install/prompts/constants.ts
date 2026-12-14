@@ -27,5 +27,7 @@ export const pairingAppPurposeKeys = {
   'com.kdt.livecontainer': 'prompts.pairing.purpose.livecontainer',
   'com.stik.stikdebug': 'prompts.pairing.purpose.stikdebug',
   'app.stik.store': 'prompts.pairing.purpose.stikstore',
-  'dev.playport.app': 'prompts.pairing.purpose.playport'
+  'dev.playport.app': 'prompts.pairing.purpose.playport',
+  'thewonderofyou.Feather': 'prompts.pairing.purpose.feather',
+  'com.minh-ton.Reynard': 'prompts.pairing.purpose.reynard'
 } as const satisfies Record<string, TranslationKey>

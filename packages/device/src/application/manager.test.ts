@@ -803,6 +803,8 @@ describe('automatic pairing placement', () => {
     const rig = await createRig()
     const sidestore = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
     const stik = addApp(rig.device, 'com.stik.stikdebug')
+    const feather = addApp(rig.device, 'thewonderofyou.Feather.ABCDE12345')
+    const reynard = addApp(rig.device, 'com.minh-ton.Reynard.ABCDE12345')
     const playport = addApp(rig.device, 'dev.playport.app.ABCDE12345')
     addApp(rig.device, 'com.example.unrelated')
     addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345.Widget') // an extension is not an app match
@@ -810,7 +812,7 @@ describe('automatic pairing placement', () => {
     const handle = await rig.manager.open(rig.device.udid)
     const targets = await handle.pairingTargets(['ABCDE12345'])
     expect(new Set(targets.map((t) => t.appName))).toEqual(
-      new Set(['SideStore', 'StikDebug', 'Playport'])
+      new Set(['SideStore', 'StikDebug', 'Feather', 'Reynard', 'Playport'])
     )
     expect(targets).toContainEqual({
       bundleId: 'dev.playport.app.ABCDE12345',
@@ -819,7 +821,23 @@ describe('automatic pairing placement', () => {
       mode: 'container',
       appName: 'Playport'
     })
-    const { classic: placed, remote } = await handle.placePairingFile(targets)
+    expect(targets).toContainEqual({
+      bundleId: 'thewonderofyou.Feather.ABCDE12345',
+      path: 'Documents/pairingFile.plist',
+      format: 'merged',
+      appName: 'Feather'
+    })
+    expect(targets).toContainEqual({
+      bundleId: 'com.minh-ton.Reynard.ABCDE12345',
+      path: 'Documents/pairingFile.plist',
+      format: 'remote',
+      appName: 'Reynard'
+    })
+    const {
+      classic: placed,
+      remote,
+      merged
+    } = await handle.placePairingFile(targets)
     expect(impostor.container.files.size).toBe(0)
     expect(
       new Set(remote.map((target) => `${target.bundleId}:${target.path}`))
@@ -827,6 +845,7 @@ describe('automatic pairing placement', () => {
       new Set([
         'com.SideStore.SideStore.ABCDE12345:Documents/PairingFile_RemoteRP.plist',
         'com.stik.stikdebug:Documents/pairingFile.plist',
+        'com.minh-ton.Reynard.ABCDE12345:Documents/pairingFile.plist',
         'dev.playport.app.ABCDE12345:Documents/StikJIT/pairingFile.plist'
       ])
     )
@@ -842,6 +861,33 @@ describe('automatic pairing placement', () => {
       'public_key'
     ])
     expect(playportPairing.HostID).toBeUndefined()
+    expect(merged).toEqual([
+      {
+        bundleId: 'thewonderofyou.Feather.ABCDE12345',
+        path: 'Documents/pairingFile.plist'
+      }
+    ])
+    const featherPairing = parsePlist(
+      feather.container.files.get('Documents/pairingFile.plist') as Uint8Array
+    ) as Record<string, unknown>
+    // Feather reads one path as either format, so on iOS 17.4+ it receives both key families in one dictionary.
+    expect(featherPairing.HostID).toBe(handle.pairRecord?.hostId)
+    expect(featherPairing.UDID).toBe(rig.device.udid)
+    expect(featherPairing.WiFiMACAddress).toBe('aa:bb:cc:dd:ee:ff')
+    expect(featherPairing.identifier).toBe(playportPairing.identifier)
+    expect(featherPairing.alt_irk).toEqual(playportPairing.alt_irk)
+    expect(featherPairing.private_key).toEqual(playportPairing.private_key)
+    expect(featherPairing.public_key).toEqual(playportPairing.public_key)
+    const reynardPairing = parsePlist(
+      reynard.container.files.get('Documents/pairingFile.plist') as Uint8Array
+    ) as Record<string, unknown>
+    expect(Object.keys(reynardPairing).sort()).toEqual([
+      'alt_irk',
+      'identifier',
+      'private_key',
+      'public_key'
+    ])
+    expect(reynardPairing.HostID).toBeUndefined()
     expect(placed.map((t) => `${t.bundleId}:${t.path}`).sort()).toEqual([
       'com.SideStore.SideStore.ABCDE12345:Documents/ALTPairingFile.mobiledevicepairing',
       'com.SideStore.SideStore.ABCDE12345:Documents/PairingFile_Lockdown.plist'
@@ -853,9 +899,127 @@ describe('automatic pairing placement', () => {
     ).toBe(true)
     expect(sidestore.container.files.size).toBe(3)
     expect(stik.container.files.size).toBe(1)
+    expect(feather.container.files.size).toBe(1)
+    expect(reynard.container.files.size).toBe(1)
     expect(playport.container.files.size).toBe(1)
     const status = await handle.appFileStatus(placed)
     expect(status.every((s) => s.exists && (s.size ?? 0) > 0)).toBe(true)
+    await handle.close()
+  })
+
+  it('writes a classic-only merged target before iOS 17.4 and a merged classic+remote file on iOS 17.4+', async () => {
+    const oldRig = await createRig({ productVersion: '17.3.1' })
+    const oldFeather = addApp(
+      oldRig.device,
+      'thewonderofyou.Feather.ABCDE12345'
+    )
+    const oldHandle = await oldRig.manager.open(oldRig.device.udid)
+    const oldPlaced = await oldHandle.placePairingFile([
+      {
+        bundleId: oldFeather.bundleId,
+        path: 'Documents/pairingFile.plist',
+        format: 'merged'
+      }
+    ])
+    const oldFile = parsePlist(
+      oldFeather.container.files.get(
+        'Documents/pairingFile.plist'
+      ) as Uint8Array
+    ) as Record<string, unknown>
+    expect(oldPlaced.merged).toHaveLength(1)
+    expect(oldPlaced.remoteHow).toBeUndefined()
+    expect(oldFile.HostID).toBe(oldHandle.pairRecord?.hostId)
+    expect(oldFile.identifier).toBeUndefined()
+    await oldHandle.close()
+
+    const rig = await createRig({ productVersion: '17.4' })
+    const feather = addApp(rig.device, 'thewonderofyou.Feather.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+    const placed = await handle.placePairingFile([
+      {
+        bundleId: feather.bundleId,
+        path: 'Documents/pairingFile.plist',
+        format: 'merged'
+      }
+    ])
+    const file = parsePlist(
+      feather.container.files.get('Documents/pairingFile.plist') as Uint8Array
+    ) as Record<string, unknown>
+    expect(placed.merged).toHaveLength(1)
+    expect(placed.remoteHow).toBeDefined()
+    expect(file.HostID).toBe(handle.pairRecord?.hostId)
+    expect(file.identifier).toBeDefined()
+    expect(file.public_key).toBeInstanceOf(Uint8Array)
+    await handle.close()
+  })
+
+  it('writes a classic-only merged file when remote pairing is deliberately disabled', async () => {
+    const rig = await createRig({ productVersion: '18.0' })
+    const feather = addApp(rig.device, 'thewonderofyou.Feather.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+
+    const placed = await handle.placePairingFile(
+      [
+        {
+          bundleId: feather.bundleId,
+          path: 'Documents/pairingFile.plist',
+          format: 'merged'
+        }
+      ],
+      { remotePairing: false }
+    )
+
+    const file = parsePlist(
+      feather.container.files.get('Documents/pairingFile.plist') as Uint8Array
+    ) as Record<string, unknown>
+    expect(placed.merged).toHaveLength(1)
+    expect(placed.remoteHow).toBeUndefined()
+    expect(file.HostID).toBe(handle.pairRecord?.hostId)
+    expect(file.identifier).toBeUndefined()
+    await handle.close()
+  })
+
+  it('does not substitute a classic-only merged file when remote pairing fails on iOS 17.4+', async () => {
+    const rig = await createRig({ productVersion: '18.0', tunnel: false })
+    const feather = addApp(rig.device, 'thewonderofyou.Feather.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+
+    const placed = await handle.placePairingFile([
+      {
+        bundleId: feather.bundleId,
+        path: 'Documents/pairingFile.plist',
+        format: 'merged'
+      }
+    ])
+
+    expect(placed.merged).toEqual([])
+    expect(placed.remoteHow).toBeUndefined()
+    expect(feather.container.files.has('Documents/pairingFile.plist')).toBe(
+      false
+    )
+    await handle.close()
+  })
+
+  it("still places SideStore's classic files when remote pairing fails", async () => {
+    const rig = await createRig({ productVersion: '18.0', tunnel: false })
+    const sidestore = addApp(rig.device, 'com.SideStore.SideStore.ABCDE12345')
+    const handle = await rig.manager.open(rig.device.udid)
+
+    const placed = await handle.placePairingFile([
+      {
+        bundleId: sidestore.bundleId,
+        path: 'Documents/PairingFile_Lockdown.plist'
+      }
+    ])
+
+    expect(placed.classic).toHaveLength(1)
+    expect(placed.remote).toEqual([])
+    expect(
+      sidestore.container.files.has('Documents/PairingFile_Lockdown.plist')
+    ).toBe(true)
+    expect(
+      sidestore.container.files.has('Documents/PairingFile_RemoteRP.plist')
+    ).toBe(false)
     await handle.close()
   })
 

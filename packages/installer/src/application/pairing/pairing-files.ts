@@ -137,18 +137,22 @@ export const pairingFiles = async (
     )
     const knownRows: AppPairing[] = []
     for (const { app, installed } of known) {
+      const classicFiles = [...app.files, ...(app.mergedFiles ?? [])]
       const classic = await classicPairingOf(
         handle,
-        targetsOf(installed.bundleId, app.files, app.container)
+        targetsOf(installed.bundleId, classicFiles, app.container)
       )
-      const remoteFiles = app.remoteFiles ?? []
+      const remoteFiles = [
+        ...(app.remoteFiles ?? []),
+        ...(app.mergedFiles ?? [])
+      ]
       knownRows.push(
         compact({
           bundleId: installed.bundleId,
           name: installed.name,
           kind: 'known' as const,
-          classic: app.files.length > 0 ? classic.state : undefined,
-          placedAt: app.files.length > 0 ? classic.placedAt : undefined,
+          classic: classicFiles.length > 0 ? classic.state : undefined,
+          placedAt: classicFiles.length > 0 ? classic.placedAt : undefined,
           remote:
             remoteOn && remoteFiles.length > 0
               ? await remotePairingOf(
@@ -254,7 +258,11 @@ export const removeAppPairing = async (
   const place = await placesFor(deps, query, undefined)
   const paths =
     place.kind === 'known'
-      ? [...place.app.files, ...(place.app.remoteFiles ?? [])]
+      ? [
+          ...place.app.files,
+          ...(place.app.remoteFiles ?? []),
+          ...(place.app.mergedFiles ?? [])
+        ]
       : [place.path]
   const container = place.kind === 'known' ? place.app.container : false
   await withHandle(deps, query.udid, async (handle) => {
@@ -281,7 +289,10 @@ export const newRemotePairing = async (
   query: PairingQuery
 ): Promise<void> => {
   const { known } = await pairingAppsOn(deps, query)
-  const readers = known.filter(({ app }) => (app.remoteFiles ?? []).length > 0)
+  const readers = known.filter(
+    ({ app }) =>
+      (app.remoteFiles ?? []).length > 0 || (app.mergedFiles ?? []).length > 0
+  )
   if (readers.length === 0)
     throw new SignetError(ErrorCode.PairingAppNotFound, {
       message: 'no installed app reads a remote pairing file'

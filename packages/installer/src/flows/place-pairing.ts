@@ -97,15 +97,17 @@ const placeStep = (runtime: FlowRuntime): Step<PairingState> => ({
       context.detail({ kind: 'pairing', apps: [] })
       return { placed: [] }
     }
-    const { classic, remote } = await (await runtime.device(state.udid))
+    const { classic, remote, merged, remoteHow } = await (
+      await runtime.device(state.udid)
+    )
       .placePairingFile(targets, { signal: context.signal })
       .catch(async (error: unknown) => {
         await resetDeviceAfterConnectionFailure(runtime, error)
         throw error
       })
-    const allPlaced = [...classic, ...remote]
+    const allPlaced = [...classic, ...remote, ...merged]
     context.detail(
-      remote.length > 0
+      remoteHow !== undefined
         ? {
             kind: 'pairing',
             apps: placedApps(targets, allPlaced),

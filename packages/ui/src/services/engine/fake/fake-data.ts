@@ -645,13 +645,15 @@ export const fakeCertificates = [
 
 export const fakeRemovableApps = [
   { bundleId: 'com.kdt.livecontainer.A1B2C3D4E5', name: 'LiveContainer' },
-  { bundleId: 'com.stik.debug.A1B2C3D4E5', name: 'StikDebug' },
+  { bundleId: 'com.stik.stikdebug.A1B2C3D4E5', name: 'StikDebug' },
   { bundleId: 'com.example.myapp.A1B2C3D4E5' }
 ]
 
 export const fakePairingApps = [
   { bundleId: 'com.SideStore.SideStore.A1B2C3D4E5', appName: 'SideStore' },
-  { bundleId: 'com.stik.debug.A1B2C3D4E5', appName: 'StikDebug' }
+  { bundleId: 'com.stik.stikdebug.A1B2C3D4E5', appName: 'StikDebug' },
+  { bundleId: 'thewonderofyou.Feather.A1B2C3D4E5', appName: 'Feather' },
+  { bundleId: 'com.minh-ton.Reynard.A1B2C3D4E5', appName: 'Reynard' }
 ]
 
 export const FAKE_TWO_FACTOR_CODE = '123456'

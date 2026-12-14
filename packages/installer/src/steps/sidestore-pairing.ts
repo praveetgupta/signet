@@ -21,7 +21,7 @@ export const sideStorePairingStep = (
     const files =
       PAIRING_APPS.find((app) => app.id === SIDESTORE_APP_ID)?.files ?? []
     const handle = await runtime.device(state.udid)
-    const { classic, remote } = await handle
+    const { classic, remote, merged, remoteHow } = await handle
       .placePairingFile(
         files.map((path) => ({ bundleId, path })),
         {
@@ -33,11 +33,11 @@ export const sideStorePairingStep = (
         throw error
       })
     context.detail(
-      remote.length > 0
+      remoteHow !== undefined
         ? { kind: 'pairing', apps: ['SideStore'], remote: true }
         : { kind: 'pairing', apps: ['SideStore'] }
     )
 
-    return { pairingPlaced: [...classic, ...remote] }
+    return { pairingPlaced: [...classic, ...remote, ...merged] }
   }
 })

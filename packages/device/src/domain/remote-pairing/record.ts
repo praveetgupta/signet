@@ -68,13 +68,15 @@ export const parseRemotePairing = (
   }
 }
 
+/** The remote pairing's keys as a plist dictionary. */
+export const remotePairingPlist = (record: RemotePairingRecord) =>
+  createDict([
+    ['alt_irk', record.altIrk],
+    ['identifier', record.identifier],
+    ['private_key', record.privateKey],
+    ['public_key', record.publicKey]
+  ])
+
 /** SideStore's `PairingFile_RemoteRP.plist`: only the remote pairing's keys, so the file isn't ambiguous. */
 export const remotePairingFile = (record: RemotePairingRecord): Uint8Array =>
-  serializeXmlPlist(
-    createDict([
-      ['alt_irk', record.altIrk],
-      ['identifier', record.identifier],
-      ['private_key', record.privateKey],
-      ['public_key', record.publicKey]
-    ])
-  )
+  serializeXmlPlist(remotePairingPlist(record))

@@ -91,10 +91,10 @@ const ADDED_APPS = [
   ),
   app(
     'Feather',
-    'kh.crysalis.feather',
-    'khcrysalis',
+    'thewonderofyou.Feather',
+    'claration',
     'Signs and installs apps on the device.',
-    [['2.4.0', 14_000_000]],
+    [['2.10.0', 14_207_944]],
     '#c2185b'
   )
 ]

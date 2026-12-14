@@ -1,6 +1,6 @@
 // installApps (preload): one or more IPAs, from the catalog or the user's files, checked first, then provisioned,
 // signed and installed one after another with the same account, team and certificate. SideStore from the catalog
-// (on its own or in LiveContainer), and catalog apps with pairing-aware helpers such as Playport, also get this
+// (on its own or in LiveContainer), and catalog apps with pairing-aware helpers such as Feather and Reynard, also get this
 // computer's pairing file, as installSideStore does.
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import type {
@@ -61,7 +61,7 @@ const catalogIdOf = (source: AppSource): string | undefined => {
   return undefined
 }
 
-/** Every catalog app in the list that gets a pairing file (SideStore, LiveContainer + SideStore, Playport, StikDebug), by position. */
+/** Every catalog app in the list that gets a pairing file (SideStore, LiveContainer + SideStore, Playport, StikDebug, Feather, Reynard), by position. */
 const pairingTargets = (apps: readonly AppSource[]) =>
   apps.flatMap((source, index) => {
     const appId = catalogIdOf(source)

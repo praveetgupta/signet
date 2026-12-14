@@ -1169,7 +1169,9 @@
         "livecontainer": "以 JIT 运行其中的 App",
         "stikdebug": "为其他 App 激活 JIT",
         "stikstore": "从自己的来源安装 App",
-        "playport": "通过其内置帮助程序为游戏启用 JIT"
+        "playport": "通过其内置帮助程序为游戏启用 JIT",
+        "feather": "通过其设备连接安装签名的应用程序",
+        "reynard": "为其浏览器引擎启用 JIT"
       }
     }
   },
@@ -1504,7 +1506,7 @@
       "provenance": "在一个精致的资料库中游玩 50 多个复古系统的游戏。",
       "recommended": "推荐",
       "retroarch": "在一个应用中运行多种模拟器和游戏引擎核心。",
-      "reynard": "以 Gecko、Firefox 扩展、跟踪保护和 DNS over HTTPS 浏览网页。",
+      "reynard": "使用 Gecko、Firefox 扩展、跟踪保护和 DNS over HTTPS 浏览网页； 基于配对的 JIT 在 iOS 17.4 或更高版本上是可选的。",
       "scummvm": "玩经典的点击式冒险和角色扮演游戏。",
       "sidestore": "设置后在设备上安装并刷新应用程序。",
       "stikdebug": "使用强大的设备上调试器和配对自动化功能打开 JIT。",
@@ -1540,7 +1542,7 @@
       "vcmi": "VCMI 是《魔法门之英雄无敌 III》的免费开源引擎。它以更高的分辨率、模组和可选的多人游戏重新创建了游戏；您必须提供您有权使用的《英雄无敌 III》数据文件。在 iPhone 和 iPad 上，它可以提取您选择的 Windows GOG 安装程序文件，或者您可以通过文件复制数据、地图和可选的 Mp3 文件夹。\n\n稳定版 1.7.5 下载大小约为 28 MB，支持 iOS 12 或更高版本，并且不包含应用程序扩展。 VCMI 未声明任何特殊权限、后台模式或权利。它支持通过文件共享文件并允许未加密的 HTTP 连接。其上游隐私文档称该团队不收集应用程序数据。多人游戏是对等托管的：您选择的主机接收用户名、消息和游戏活动。 IPA 没有 Apple 隐私清单。\n\nVCMI 是 GPLv2 或更高版本。上游项目发布了此 IPA，并通过 AltStore、SideStore、Sideloadly 和类似工具明确记录了侧载。",
       "xenios": "XeniOS 是用于 iPhone 和 iPad 的实验性免费开源 Xbox 360 模拟器。游戏开始前需要 iOS/iPadOS 26 和 JIT。 XeniOS 项目推荐 A16 级或更新的硬件，并解释使用 StikDebug 和 universal.js 脚本进行设置。兼容性和性能差异很大，您必须提供您有权使用的游戏。\n\n2.3.5下载约为41 MB，没有扩展名，游戏文件可以通过Files应用程序复制进出。 XeniOS 可以使用 System Link 或 XLink Kai 的本地网络、用于语音聊天的麦克风、将其他设备连接到 XeniOS 帐户时的摄像头或 Face ID 以及支持空间音频头部跟踪的运动； iOS 首先询问。它声明后台获取并且不会削弱传输安全性。该版本没有苹果隐私清单。首次发布通知限制了 XeniOS 的在线功能。选择继续可以检查更新、下载兼容性数据和封面、阅读兼容性讨论、提交兼容性报告、通过互联网链接 System Link 游戏以及发送可选的崩溃/性能诊断。兼容性报告是公开的，互联网 System Link 玩家可以看到设备 IP 地址和配置文件 ID。可选择使用加密设备密钥（而不是密码）登录 XeniOS 在线服务，并使用选定的玩家代号、好友/状态、聚会数据和设备名称/平台。 XeniOS 项目表示，诊断是匿名的，可以单独拒绝或禁用，并且可能包括设备型号、iOS/XeniOS 版本、游戏标题 ID、性能数据和崩溃位置。不包括任何游戏。",
       "stikdebug": "StikDebug 是一款免费、开源的设备上调试器和 JIT 启用程序，适用于 iOS/iPadOS 17.4 或更高版本。 它不仅仅是一个 JIT 交换机：通过设备的配对凭证和环回 VPN，它可以列出和启动应用程序、检查或终止进程、流式传输系统日志、安装和删除配置文件、将文件写入支持的应用程序的文档容器，以及运行用户提供的调试器脚本，这些脚本可以读取或写入允许调试的应用程序中的内存。 其URL方案和Shortcuts动作可以自动启用JIT、启动或终止进程以及模拟位置； 外部请求默认得到确认。 仅将其用于您信任的应用程序和脚本。 \n\n经过审查的 3.3.0 下载大小约为 17.4 MB，arm64 - 仅适用于 iPhone 和 iPad，经过校验和验证，并带有一个可选的小部件扩展 - 两个完整的 App IDs 或剥离后的一个。 剥离删除了 Live Activity 锁屏和 Dynamic Island 控件； 无声音频保活仍然有效。 Signet 在目录安装期间将 iOS 17.4 远程配对文件放置在 Documents/pairingFile.plist 中。 StikDebug 仍需要 sing-box MT 或兼容的环回 VPN； 上游推荐 sing-box MT 及其 Loopback 配置文件。 Upstream 表示应用内配对需要 iOS/iPadOS 27 或更高版本。 配对文件是设备连接凭证，StikDebug 通过文件共享其文档，因此请勿将其复制到不受信任的存储中。 \n\n它的默认keepalive是无声音频； 替代方案使用位置更新或实时活动。 位置模拟器可以故意在系统范围内替换设备的 GPS 位置，直到清除为止。 路线回放联系overpass-api.de和路线坐标来获取OpenStreetMap速度限制，并且可以使用Apple地图服务进行显示和搜索。 调试可以从第三方doronz88/DeveloperDiskImage GitHub镜像下载Apple Developer Disk Image文件； 所审查的代码检查 HTTPS 状态，但没有包校验和或签名，并且该 Apple 材料的重新分发权利尚不清楚。 它声明了本地网络/Bonjour 使用、音频/位置/获取后台模式、文件共享和就地打开文档访问以及严格的传输安全性。 该版本没有 Apple 隐私清单。 Signet 未发现任何分析或崩溃报告 SDK，但设备日志和脚本可能包含敏感数据。 StikDebug 是 AGPLv3，具有 MIT idevice 和 LGPL libplist 组件。",
-      "feather": "Feather 是免费、开源的设备上 IPA 签名者、修改者和安装者。 它不会登录 Apple 或创建配置文件； 您自己导入 P12 私钥并匹配 mobileprovision，并且您应该仅使用您有权使用的证书和配置文件。 它注册为 IPA 和 TIPA 包的处理程序。 它可以修改捆绑包标识、名称、版本、最小 iOS 元数据、图标和权利、删除文件或 URL 方案、强制文件共享以及在签名前注入用户提供的 dylib/deb 调整（在需要时使用捆绑的调整加载程序）。 这些修改可能会违反应用程序许可证或破坏应用程序； 仅使用您有权且可以轻松修改的应用程序和调整。 \n\n经过审查的 v2.10.1 下载大小约为 14.2 MB，在 arm64 iPhone 和 iPad 上支持 iOS 16 或更高版本，经过校验和验证，并且没有扩展 - 一个应用程序 ID。 尽管发布标签是 v2.10.1，但其捆绑版本是 2.10.0； Signet 单独记录标签，因此更新检查不会混淆。 规范存储库现在是 claration/feather； khcrysalis/Feather 重定向至那里。 Feather 将导入的 P12 私钥和配置文件作为普通文件存储在其文件共享文档中，而 P12 密码则以未加密的方式存储在其本地数据库中，而不是 Keychain 中。 其 feather://export-certificate 流程可以在选择证书后将选定的证书和密码发送到另一个应用程序。 将 Feather 中的证书视为可导出的机密，而不是受 Keychain 保护的项目。 \n\nFeather 的默认安装服务器侦听随机端口上的每个本地网络接口。 完全本地模式提供带有捆绑通配符 *.backloop.dev 证书的 HTTPS 清单，该证书的私钥是公开的并且可以从 backloop.dev 刷新。 半本地模式在本地使用纯 HTTP 并打开 api.palera.in 来生成安装清单，发送应用程序元数据和本地负载 URL。 高级 IDevice 模式改为使用环回 VPN 和配对文件； 当前的 Signet 版本要求单独导入该文件。 导入证书可以联系它的OCSP响应者，通常是Apple。 浏览或更新联系人用户添加的AltStore源和应用程序下载主机； 打开 Add Source 同时获取 15 个特色源清单，“关于”则加载赞助商和 GitHub 图像。 当安装表打开时，它会播放无声音频。 在iOS 26上注册持续处理的下载任务； 在 iOS 26 之前，它还会在下载活动时播放无声音频。 它声明了背景音频、文件共享、localdevvpn 查询方案以及 claration.dev 的 ATS 例外。 它没有根隐私清单； 嵌套依赖项清单声明不跟踪或收集数据，仅使用必需原因文件时间戳 API，并且未找到分析 SDK。 Feather为GPLv3，由MIT、BSD和Apache-2.0组成。"
+      "feather": "Feather 是免费、开源的设备上 IPA 签名者、修改者和安装者。 它不会登录 Apple 或创建配置文件； 您自己导入 P12 私钥并匹配 mobileprovision，并且您应该仅使用您有权使用的证书和配置文件。 它注册为 IPA 和 TIPA 包的处理程序。 它可以修改捆绑包标识、名称、版本、最小 iOS 元数据、图标和权利、删除文件或 URL 方案、强制文件共享以及在签名前注入用户提供的 dylib/deb 调整（在需要时使用捆绑的调整加载程序）。 这些修改可能会违反应用程序许可证或破坏应用程序； 仅使用您有权且可以轻松修改的应用程序和调整。 \n\n经过审查的 v2.10.1 下载大小约为 14.2 MB，在 arm64 iPhone 和 iPad 上支持 iOS 16 或更高版本，经过校验和验证，并且没有扩展 - 一个应用程序 ID。 尽管发布标签是 v2.10.1，但其捆绑版本是 2.10.0； Signet 单独记录标签，因此更新检查不会混淆。 规范存储库现在是 claration/feather； khcrysalis/Feather 重定向至那里。 Feather 将导入的 P12 私钥和配置文件作为普通文件存储在其文件共享文档中，而 P12 密码则以未加密的方式存储在其本地数据库中，而不是 Keychain 中。 其 feather://export-certificate 流程可以在选择证书后将选定的证书和密码发送到另一个应用程序。 将 Feather 中的证书视为可导出的机密，而不是受 Keychain 保护的项目。 \n\nFeather 的默认安装服务器侦听随机端口上的每个本地网络接口。 完全本地模式提供带有捆绑通配符 *.backloop.dev 证书的 HTTPS 清单，该证书的私钥是公开的并且可以从 backloop.dev 刷新。 半本地模式在本地使用纯 HTTP 并打开 api.palera.in 来生成安装清单，发送应用程序元数据和本地负载 URL。 高级 IDevice 模式改为使用环回 VPN 和配对文件； Signet 在目录安装期间写入 Documents/pairingFile.plist，作为 iOS 17.4 之前的经典配对，以及 iOS 17.4 或更高版本上包含经典和远程密钥的合并配对。 由于该文件位于应用程序的文件共享 Documents 文件夹中并且包含配对私钥，因此请将其视为连接到此设备的凭据。 导入证书可以联系它的OCSP响应者，通常是Apple。 浏览或更新联系人用户添加的AltStore源和应用程序下载主机； 打开 Add Source 同时获取 15 个特色源清单，“关于”则加载赞助商和 GitHub 图像。 当安装表打开时，它会播放无声音频。 在iOS 26上注册持续处理的下载任务； 在 iOS 26 之前，它还会在下载活动时播放无声音频。 它声明了背景音频、文件共享、localdevvpn 查询方案以及 claration.dev 的 ATS 例外。 它没有根隐私清单； 嵌套依赖项清单声明不跟踪或收集数据，仅使用必需原因文件时间戳 API，并且未找到分析 SDK。 Feather为GPLv3，由MIT、BSD和Apache-2.0组成。"
     },
     "catalogWarnings": {
       "onDeviceAnisette": "风险：未经验证的 On-Device Anisette 下载",

@@ -170,6 +170,12 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
   const remotePairingPlist = serializeXmlPlist(
     createDict([['identifier', remoteIdentifier]])
   )
+  const mergedPairingPlist = serializeXmlPlist(
+    createDict([
+      ['HostID', HOST_ID],
+      ['identifier', remoteIdentifier]
+    ])
+  )
   let savedRemotePairing: RemotePairingState = options.savedRemotePairing ?? {
     state: 'missing'
   }
@@ -253,25 +259,46 @@ export const fakeDevices = (options: FakeDeviceOptions = {}) => {
       const error = placePairingErrors.shift()
       if (error) throw error
       const classic = targets
-        .filter((target) => target.format !== 'remote')
+        .filter(
+          (target) => target.format !== 'remote' && target.format !== 'merged'
+        )
         .map(locationOf)
       const directRemote = targets
         .filter((target) => target.format === 'remote')
+        .map(locationOf)
+      const mergedTargets = targets
+        .filter((target) => target.format === 'merged')
         .map(locationOf)
       for (const target of classic) files.set(fileKey(target), pairingPlist)
       const remote =
         options.remotePairing || directRemote.length > 0
           ? uniqueTargets([...directRemote, ...remotePairingTargets(classic)])
           : []
+      const merged =
+        mergedTargets.length > 0 &&
+        (options.remotePairing || directRemote.length > 0)
+          ? mergedTargets
+          : []
       if (remote.length > 0) {
         for (const target of remote)
           files.set(fileKey(target), remotePairingPlist)
-        savedRemotePairing = { state: 'accepted', identifier: remoteIdentifier }
       }
+      if (remote.length > 0 || merged.length > 0)
+        savedRemotePairing = { state: 'accepted', identifier: remoteIdentifier }
+      for (const target of merged)
+        files.set(fileKey(target), mergedPairingPlist)
+      if (merged.length === 0)
+        for (const target of mergedTargets)
+          files.set(fileKey(target), pairingPlist)
 
-      return remote.length > 0
-        ? { classic, remote, remoteHow: 'created' as const }
-        : { classic, remote }
+      return remote.length > 0 || merged.length > 0
+        ? {
+            classic,
+            remote,
+            merged,
+            remoteHow: 'created' as const
+          }
+        : { classic, remote, merged }
     },
     appFileStatus: async (targets: readonly AppFileTarget[]) =>
       targets.map((target) => ({
@@ -650,7 +677,9 @@ export const fakeCatalog = () => {
         livecontainer: 'com.kdt.livecontainer',
         ppsspp: 'org.ppsspp.ppsspp',
         playport: 'dev.playport.app',
-        stikdebug: 'com.stik.stikdebug'
+        stikdebug: 'com.stik.stikdebug',
+        feather: 'thewonderofyou.Feather',
+        reynard: 'com.minh-ton.Reynard'
       }
 
       return {
@@ -759,7 +788,9 @@ const MAIN_IDS: Readonly<Record<string, string>> = {
   'livecontainer-sidestore.ipa': 'com.kdt.livecontainer',
   'ppsspp.ipa': 'org.ppsspp.ppsspp',
   'playport.ipa': 'dev.playport.app',
-  'stikdebug.ipa': 'com.stik.stikdebug'
+  'stikdebug.ipa': 'com.stik.stikdebug',
+  'feather.ipa': 'thewonderofyou.Feather',
+  'reynard.ipa': 'com.minh-ton.Reynard'
 }
 
 export const inspectionFor = (

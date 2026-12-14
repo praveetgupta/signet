@@ -7,6 +7,7 @@ import type { FakeApp, FakeAppSource } from '@ui/services/engine/fake/types.ts'
 const CATALOG: Readonly<Record<string, FakeApp>> = {
   sidestore: {
     name: 'SideStore',
+    pairing: 'separate',
     version: '0.7.0-20260911.328+6032424a',
     releaseVersion: '0.7.0-alpha',
     extensions: 1,
@@ -22,6 +23,7 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   'livecontainer-sidestore': {
     name: 'LiveContainer + SideStore',
+    pairing: 'separate',
     version: '3.8.0',
     extensions: 4,
     isCatalog: true,
@@ -92,6 +94,7 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   reynard: {
     name: 'Reynard',
+    pairing: 'remote',
     version: '0.24.3',
     extensions: 2,
     isCatalog: true
@@ -179,6 +182,7 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   stikdebug: {
     name: 'StikDebug',
+    pairing: 'remote',
     version: '3.3.0',
     extensions: 1,
     isCatalog: true,
@@ -187,6 +191,7 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   feather: {
     name: 'Feather',
+    pairing: 'merged',
     version: '2.10.0',
     releaseVersion: 'v2.10.1',
     extensions: 0,

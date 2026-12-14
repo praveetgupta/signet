@@ -223,12 +223,12 @@ export const provisioning =
 
 /** Signs, compressed when the device is on Wi-Fi. */
 export const signing =
-  (world: FakeWorld): StepBody =>
+  (world: FakeWorld, bundles = FAKE_BUNDLES): StepBody =>
   async (_state, context) => {
     await ticking()(context)
     context.detail({
       kind: 'signed',
-      bundles: FAKE_BUNDLES,
+      bundles,
       compressed: world.scenario === 'wifi'
     })
     return undefined

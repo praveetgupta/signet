@@ -1,5 +1,5 @@
 // Pairing files for the fake Engine: SideStore with this computer's files, StikDebug with another computer's
-// remote pairing, LiveContainer with none (its row says so), Playport remote-only with none, and two apps of the
+// remote pairing, LiveContainer/Feather/Reynard with none, Playport remote-only with none, and two apps of the
 // user's own, one with a pairing file placed.
 import { ErrorCode, SignetError } from '@signet/kernel'
 import type { Engine } from '@signet/rpc'
@@ -41,6 +41,19 @@ const seed = (): AppPairing[] => [
   {
     bundleId: `dev.playport.app.${TEAM}`,
     name: 'Playport',
+    kind: 'known',
+    remote: 'missing'
+  },
+  {
+    bundleId: `thewonderofyou.Feather.${TEAM}`,
+    name: 'Feather',
+    kind: 'known',
+    classic: 'missing',
+    remote: 'missing'
+  },
+  {
+    bundleId: `com.minh-ton.Reynard.${TEAM}`,
+    name: 'Reynard',
     kind: 'known',
     remote: 'missing'
   },
@@ -102,9 +115,18 @@ export const createFakePairing = (
     },
     newRemotePairing: async () => {
       await wait()
-      apps = apps.map((app) =>
-        app.remote === undefined ? app : { ...app, remote: 'accepted' }
-      )
+      apps = apps.map((app) => {
+        if (app.remote === undefined) return app
+        const merged = app.bundleId.startsWith('thewonderofyou.Feather.')
+
+        return {
+          ...app,
+          remote: 'accepted',
+          ...(merged
+            ? { classic: 'this-computer' as const, placedAt: new Date() }
+            : {})
+        }
+      })
     },
     devicePairingFile: async (udid) =>
       `<?xml version="1.0" encoding="UTF-8"?>\n<plist version="1.0"><dict><key>UDID</key><string>${udid}</string></dict></plist>\n`

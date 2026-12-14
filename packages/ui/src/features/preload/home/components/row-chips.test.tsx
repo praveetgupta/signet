@@ -60,13 +60,19 @@ const row = (): PreloadRow => ({
 })
 
 describe('RowChips inspection download progress', () => {
-  it('says when a catalog app gets only the pairing file', async () => {
-    await renderInApp(<RowChips row={readyCatalogRow()} />)
+  it.each(['stikdebug', 'feather', 'reynard'] as const)(
+    'says when %s gets only the pairing file',
+    async (appId) => {
+      const catalogRow = readyCatalogRow()
+      if (catalogRow.item.source?.kind === 'catalog')
+        catalogRow.item.source.appId = appId
+      await renderInApp(<RowChips row={catalogRow} />)
 
-    expect(screen.getByText(t('preload.row.pairingOnly'))).toBeDefined()
-    expect(screen.queryByText(t('preload.row.pairing'))).toBeNull()
-    expect(screen.queryByText(t('preload.row.certificate'))).toBeNull()
-  })
+      expect(screen.getByText(t('preload.row.pairingOnly'))).toBeDefined()
+      expect(screen.queryByText(t('preload.row.pairing'))).toBeNull()
+      expect(screen.queryByText(t('preload.row.certificate'))).toBeNull()
+    }
+  )
 
   it('shows localized bytes and an accessible progress bar', async () => {
     reportPlanDownload('test-download', {

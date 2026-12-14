@@ -59,6 +59,9 @@ export const remotePairingOf = async (
     : undefined
   const saved = await handle.checkRemotePairing()
 
+  // Without an identifier the file is not a remote pairing at all (for example Feather's correct classic-only
+  // form before iOS 17.4), not evidence of another computer's remote pairing.
+  if (identifier === undefined) return 'missing'
   if (saved.state === 'missing' || saved.identifier !== identifier)
     return 'other-computer'
 

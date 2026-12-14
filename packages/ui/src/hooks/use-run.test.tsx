@@ -30,7 +30,7 @@ describe('useRun', () => {
       waiting?.steps.find((step) => step.id === 'free-apps-0')?.state
     ).toBe('waiting')
 
-    act(() => result.current.answer('com.stik.debug.A1B2C3D4E5'))
+    act(() => result.current.answer('com.stik.stikdebug.A1B2C3D4E5'))
     await waitFor(() =>
       expect(result.current.run?.view.status).toBe('completed')
     )

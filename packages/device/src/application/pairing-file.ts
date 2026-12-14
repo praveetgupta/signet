@@ -1,6 +1,7 @@
-// The pairing file on-device tools (SideStore, StikDebug, …) use to reach lockdownd: where it goes and placing it.
-// On iOS 17.4 and later SideStore also gets its remote pairing, in a file of its own; failing to make that one
-// leaves the classic pairing in place (SideStore works with it alone).
+// The pairing file on-device tools (SideStore, StikDebug, Feather, …) use to reach lockdownd: where it goes and
+// placing it. Remote-only apps receive only their remote pairing; merged apps receive the classic file before iOS
+// 17.4 and the merged classic+remote dictionary on iOS 17.4 and later. A failed remote pairing is never replaced by
+// a file in a format the app cannot use.
 import { writeAppFile } from '@device/application/app-files.ts'
 import { installedBundleIds } from '@device/application/apps.ts'
 import type { DeviceContext } from '@device/application/context.ts'
@@ -15,11 +16,15 @@ import type {
   PairingFileTarget,
   PairingTarget,
   PlacedPairing,
-  PlacePairingOptions
+  PlacePairingOptions,
+  RemotePairingResult
 } from '@device/application/types.ts'
 import { LOCKDOWN_WIFI_ADDRESS_KEY } from '@device/domain/constants.ts'
 import { parseVersion } from '@device/domain/device.ts'
-import { pairingFile } from '@device/domain/pairing/pair-record.ts'
+import {
+  pairingFile,
+  pairRecordToPlist
+} from '@device/domain/pairing/pair-record.ts'
 import type { PairRecord } from '@device/domain/pairing/types.ts'
 import {
   findPairingApps,
@@ -27,8 +32,18 @@ import {
   remotePairingTargets,
   supportsRemotePairing
 } from '@device/domain/pairing-apps.ts'
-import { remotePairingFile } from '@device/domain/remote-pairing/record.ts'
-import { compact, ErrorCode, SignetError } from '@signet/kernel'
+import {
+  remotePairingFile,
+  remotePairingPlist
+} from '@device/domain/remote-pairing/record.ts'
+import type { RemotePairingRecord } from '@device/domain/remote-pairing/types.ts'
+import {
+  compact,
+  createDict,
+  ErrorCode,
+  SignetError,
+  serializeXmlPlist
+} from '@signet/kernel'
 
 /** Pairing-file locations of the known pairing apps installed on the device (sideloaded copies only from `teamIds`). */
 export const pairingTargets = async (
@@ -62,23 +77,27 @@ const withWifiMacAddress = async (
     : pairRecord
 }
 
-/** The remote pairing written to `targets`, or undefined when there are none, the iOS is older, or it failed. */
-const placeRemotePairing = async (
+type RemotePreparation =
+  | { readonly kind: 'disabled' }
+  | { readonly kind: 'unsupported' }
+  | { readonly kind: 'unavailable' }
+  | {
+      readonly kind: 'ready'
+      readonly record: RemotePairingRecord
+      readonly how: RemotePairingResult['how']
+    }
+
+/** The device's remote pairing when it can be written; otherwise why not. Cancellation is never swallowed. */
+const prepareRemotePairing = async (
   ctx: DeviceContext,
   session: DeviceSession,
-  targets: readonly AppFileTarget[],
   options: PlacePairingOptions
-): Promise<Omit<PlacedPairing, 'classic'>> => {
-  if (targets.length === 0 || options.remotePairing === false)
-    return { remote: [] }
-  if (isSilentDevice(ctx, session.device.udid)) {
-    ctx.deps.logger.warn(
-      'remote pairing not placed: the device does not answer that service'
-    )
-    return { remote: [] }
-  }
+): Promise<RemotePreparation> => {
+  if (options.remotePairing === false) return { kind: 'disabled' }
   try {
     // Inside the try: a device that resets the connection here must not fail an install whose files are placed.
+    // Read the version first: an unsupported iOS correctly receives the classic-only merged file even when an
+    // earlier remote-service probe stayed silent.
     const { productVersion } = await withinQuickOperation(
       ctx,
       session.info(),
@@ -86,7 +105,13 @@ const placeRemotePairing = async (
       options.signal
     )
     if (!supportsRemotePairing(parseVersion(productVersion ?? '0')))
-      return { remote: [] }
+      return { kind: 'unsupported' }
+    if (isSilentDevice(ctx, session.device.udid)) {
+      ctx.deps.logger.warn(
+        'remote pairing not placed: the device does not answer that service'
+      )
+      return { kind: 'unavailable' }
+    }
     const made = await ensureRemotePairingWithin(
       ctx,
       session,
@@ -100,23 +125,20 @@ const placeRemotePairing = async (
       ctx.deps.logger.warn(
         'remote pairing not placed: the device did not answer'
       )
-      return { remote: [] }
+      return { kind: 'unavailable' }
     }
-    const { record, how } = made
-    const data = remotePairingFile(record)
-    for (const target of targets)
-      await writeAppFile(ctx, session, target, data, options.signal)
 
-    return { remote: targets, remoteHow: how }
+    return { kind: 'ready', record: made.record, how: made.how }
   } catch (error) {
-    // Remote pairing is optional, cancellation is not: never swallow the user's Cancel as a successful install.
+    // This layer reports remote-pairing failure instead of throwing; cancellation is not optional, so never
+    // swallow the user's Cancel as a successful install.
     if (
       options.signal?.aborted ||
       (error instanceof SignetError && error.code === ErrorCode.Aborted)
     )
       throw error
     ctx.deps.logger.warn('remote pairing not placed', { error })
-    return { remote: [] }
+    return { kind: 'unavailable' }
   }
 }
 
@@ -140,10 +162,86 @@ const uniqueTargets = (
   ).values()
 ]
 
+/** One merged dictionary: the classic keys use PascalCase and the remote keys snake_case, so none collide. */
+const mergedPairingFile = (
+  record: PairRecord,
+  udid: string,
+  remote: RemotePairingRecord
+): Uint8Array =>
+  serializeXmlPlist(
+    createDict([
+      ...Object.entries(pairRecordToPlist({ ...record, udid })),
+      ...Object.entries(remotePairingPlist(remote))
+    ])
+  )
+
+/** Wi-Fi debugging plus the classic pair-record bytes, when at least one target needs classic material. */
+const prepareClassicPairing = async (
+  ctx: DeviceContext,
+  session: DeviceSession,
+  needed: boolean,
+  options: PlacePairingOptions
+): Promise<
+  { readonly record: PairRecord; readonly data: Uint8Array } | undefined
+> => {
+  if (!needed) return undefined
+  if (options.enableWifiDebugging ?? true)
+    await withinQuickOperation(
+      ctx,
+      session.enableWifiDebugging(),
+      'enabling Wi-Fi debugging',
+      options.signal
+    )
+  const record = await withinQuickOperation(
+    ctx,
+    withWifiMacAddress(session),
+    'preparing the pairing file',
+    options.signal
+  )
+
+  return { record, data: pairingFile(record, session.device.udid) }
+}
+
+/** Writes the pure remote targets and then each merged target, so a merged file never receives remote keys alone. */
+const writeReadyPairings = async (
+  ctx: DeviceContext,
+  session: DeviceSession,
+  remoteTargets: readonly AppFileTarget[],
+  mergedTargets: readonly AppFileTarget[],
+  classic: { readonly record: PairRecord; readonly data: Uint8Array },
+  remote: RemotePairingRecord,
+  signal: AbortSignal | undefined
+): Promise<void> => {
+  const remoteData = remotePairingFile(remote)
+  for (const target of remoteTargets)
+    await writeAppFile(ctx, session, target, remoteData, signal)
+  if (mergedTargets.length === 0) return
+  const mergedData = mergedPairingFile(
+    classic.record,
+    session.device.udid,
+    remote
+  )
+  for (const target of mergedTargets)
+    await writeAppFile(ctx, session, target, mergedData, signal)
+}
+
+/** The correct merged-target content when remote pairing is unsupported or deliberately disabled. */
+const writeClassicMerged = async (
+  ctx: DeviceContext,
+  session: DeviceSession,
+  targets: readonly AppFileTarget[],
+  data: Uint8Array,
+  signal: AbortSignal | undefined
+): Promise<void> => {
+  for (const target of targets)
+    await writeAppFile(ctx, session, target, data, signal)
+}
+
 /**
  * Places this host's classic pairing file (pair record + UDID) at each classic target, verifying every write, and
  * on iOS 17.4 and later the remote pairing beside it. A target marked `format: "remote"` receives only the remote
- * pairing: remote-only apps must never get a file in the other format.
+ * pairing: remote-only apps must never get a file in the other format. A target marked `format: "merged"` receives
+ * the classic file before iOS 17.4 and one merged dictionary containing the classic and remote keys on iOS 17.4 and later.
  */
 export const placePairingFile = async (
   ctx: DeviceContext,
@@ -152,42 +250,86 @@ export const placePairingFile = async (
   options: PlacePairingOptions = {}
 ): Promise<PlacedPairing> => {
   const classicTargets = targets
-    .filter((target) => target.format !== 'remote')
+    .filter(
+      (target) => target.format !== 'remote' && target.format !== 'merged'
+    )
     .map(locationOf)
   const directRemoteTargets = targets
     .filter((target) => target.format === 'remote')
     .map(locationOf)
+  const mergedTargets = targets
+    .filter((target) => target.format === 'merged')
+    .map(locationOf)
 
-  if (classicTargets.length > 0) {
-    if (options.enableWifiDebugging ?? true)
-      await withinQuickOperation(
-        ctx,
-        session.enableWifiDebugging(),
-        'enabling Wi-Fi debugging',
-        options.signal
-      )
-    const data = await withinQuickOperation(
-      ctx,
-      pairingFileData(session),
-      'preparing the pairing file',
-      options.signal
-    )
+  const classic = await prepareClassicPairing(
+    ctx,
+    session,
+    classicTargets.length > 0 || mergedTargets.length > 0,
+    options
+  )
+  if (classic)
     for (const target of classicTargets)
-      await writeAppFile(ctx, session, target, data, options.signal)
-  }
+      await writeAppFile(ctx, session, target, classic.data, options.signal)
 
-  return {
-    classic: classicTargets,
-    ...(await placeRemotePairing(
+  const remoteTargets = uniqueTargets([
+    ...directRemoteTargets,
+    ...remotePairingTargets(classicTargets)
+  ])
+  // A remote-only target has no classic fallback, so its explicit format overrides the default-off switch.
+  // A merged target does have classic content and still respects `remotePairing: false`.
+  const remoteOptions =
+    directRemoteTargets.length > 0
+      ? { ...options, remotePairing: true }
+      : options
+  const preparation =
+    remoteTargets.length > 0 || mergedTargets.length > 0
+      ? await prepareRemotePairing(ctx, session, remoteOptions)
+      : { kind: 'disabled' as const }
+
+  let remote: readonly AppFileTarget[] = []
+  let merged: readonly AppFileTarget[] = []
+  let remoteHow: RemotePairingResult['how'] | undefined
+  if (preparation.kind === 'ready' && classic) {
+    await writeReadyPairings(
       ctx,
       session,
-      uniqueTargets([
-        ...directRemoteTargets,
-        ...remotePairingTargets(classicTargets)
-      ]),
-      directRemoteTargets.length > 0
-        ? { ...options, remotePairing: true }
-        : options
-    ))
+      remoteTargets,
+      mergedTargets,
+      classic,
+      preparation.record,
+      options.signal
+    )
+    remote = remoteTargets
+    merged = mergedTargets
+    remoteHow = preparation.how
+  } else if (
+    preparation.kind === 'ready' &&
+    !classic &&
+    remoteTargets.length > 0
+  ) {
+    // Remote-only targets do not need classic material (a device paired by code can still receive them).
+    const data = remotePairingFile(preparation.record)
+    for (const target of remoteTargets)
+      await writeAppFile(ctx, session, target, data, options.signal)
+    remote = remoteTargets
+    remoteHow = preparation.how
+  } else if (
+    mergedTargets.length > 0 &&
+    classic &&
+    (preparation.kind === 'unsupported' || preparation.kind === 'disabled')
+  ) {
+    // Before iOS 17.4 (or when remote pairing was deliberately disabled) the classic file is the correct content
+    // for a merged path. On a remote-capable device a classic-only file is not a substitute, so an unavailable
+    // remote pairing writes nothing rather than a file the app's RP parser cannot use.
+    await writeClassicMerged(
+      ctx,
+      session,
+      mergedTargets,
+      classic.data,
+      options.signal
+    )
+    merged = mergedTargets
   }
+
+  return { classic: classicTargets, remote, merged, ...compact({ remoteHow }) }
 }

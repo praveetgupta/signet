@@ -496,6 +496,35 @@ describe('installApps', () => {
     ])
   })
 
+  it('gives Feather a merged pairing target and Reynard a remote-only target', async () => {
+    const h = createHarness({ device: { remotePairing: true } })
+    const result = await h.engine.installApps(
+      install([
+        { kind: 'catalog', appId: 'feather' },
+        { kind: 'catalog', appId: 'reynard' }
+      ]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(h.devices.calls.placed).toEqual([
+      [
+        {
+          bundleId: `thewonderofyou.Feather.${FREE_TEAM.id}`,
+          path: 'Documents/pairingFile.plist',
+          format: 'merged'
+        }
+      ],
+      [
+        {
+          bundleId: `com.minh-ton.Reynard.${FREE_TEAM.id}`,
+          path: 'Documents/pairingFile.plist',
+          format: 'remote'
+        }
+      ]
+    ])
+  })
+
   it('places no pairing file when no app needs one', async () => {
     const h = createHarness()
     const handle = h.engine.installApps(install([file('one.ipa')]), {

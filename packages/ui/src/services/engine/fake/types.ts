@@ -148,6 +148,8 @@ export type FakeApp = {
   readonly installedVersion?: string | undefined
   /** The device's iOS is too old for it. */
   readonly needsIos?: string | undefined
+  /** Pairing format Signet places after install: separate files, remote-only, or one merged classic+remote file. */
+  readonly pairing?: 'separate' | 'remote' | 'merged' | undefined
 }
 
 /** An app source as the fake Engine gets it: a catalog app, a direct link, or a file the rpc server opened. */

@@ -1,5 +1,5 @@
-// Gives the app just installed this computer's pairing file, at the paths its pairing-app entry lists (for
-// LiveContainer, inside the SideStore it hosts).
+// Gives the app just installed this computer's pairing file, at the paths and in the format its pairing-app
+// entry lists (for LiveContainer, inside the SideStore it hosts).
 import {
   customizationOf,
   normalizeInstallCustomization
@@ -45,7 +45,7 @@ export const installedPairingStep = (
       bundleId
     )
     const handle = await runtime.device(state.udid)
-    const { classic, remote } = await handle
+    const { classic, remote, merged, remoteHow } = await handle
       .placePairingFile(targets, {
         signal: context.signal
       })
@@ -59,11 +59,11 @@ export const installedPairingStep = (
         bundleId
     ]
     context.detail(
-      remote.length > 0
+      remoteHow !== undefined
         ? { kind: 'pairing', apps, remote: true }
         : { kind: 'pairing', apps }
     )
 
-    return { pairingPlaced: [...classic, ...remote] }
+    return { pairingPlaced: [...classic, ...remote, ...merged] }
   }
 })

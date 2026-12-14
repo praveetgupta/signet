@@ -89,7 +89,9 @@ export const pairingCatalogApps: ReadonlySet<string> = new Set([
 
 /** Catalog apps that get only this computer's pairing file once installed; they receive no signing certificate. */
 export const pairingOnlyCatalogApps: ReadonlySet<string> = new Set([
-  'stikdebug'
+  'stikdebug',
+  'feather',
+  'reynard'
 ])
 
 /** The catalog app the card marks as recommended. */
