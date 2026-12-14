@@ -201,8 +201,9 @@ describe('the Preload page', () => {
       within(details).getByText(/home-screen emulation and DS GBA-slot/)
     ).toBeDefined()
     expect(
-      within(details).getByText(/upstream client identifiers or keys/)
+      within(details).getByText(/experimental Ask Lu assistant/)
     ).toBeDefined()
+    expect(within(details).getByText(/may record chats/)).toBeDefined()
     expect(
       within(details).getByText(/no main Apple privacy manifest/)
     ).toBeDefined()
