@@ -10,6 +10,8 @@ export type GithubAsset = {
   readonly name: string
   readonly size?: number
   readonly sha256?: string
+  /** Which GitHub answer supplied the digest; absent when the asset has no digest. */
+  readonly checksumSource?: 'github-api' | 'github-html'
   readonly publishedAt?: Date
 }
 

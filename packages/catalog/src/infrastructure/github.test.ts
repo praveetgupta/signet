@@ -128,6 +128,7 @@ describe('findGithubAsset tag patterns', () => {
         name: assetName,
         size: 100,
         sha256: digest,
+        checksumSource: 'github-api',
         publishedAt: new Date('2026-12-08T00:00:00Z')
       }
     })
@@ -277,7 +278,8 @@ describe('findGithubAsset tag patterns', () => {
         url: assetUrl,
         name: assetName,
         size: 100,
-        sha256: digest
+        sha256: digest,
+        checksumSource: 'github-html'
       }
     })
     expect(requested).toEqual([

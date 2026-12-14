@@ -488,6 +488,7 @@ describe('release resolution', () => {
       version: '0.7.0',
       fileName: 'PPSSPP-iOS-v0.7.0.ipa',
       sha256: ipaSha,
+      checksumSource: 'github-api',
       from: 'primary'
     })
   })

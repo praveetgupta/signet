@@ -1,5 +1,7 @@
-// Maintainer tool: downloads every recommended catalog release, plus every mutable checksumless channel, and
-// inspects the IPA itself. Resolution proves the asset and checksum; inspection proves the catalog's bundle ids,
+// Maintainer tool: audits every recommended catalog release, plus every mutable checksumless channel. It downloads
+// and inspects each pinned or changed IPA; an unchanged mutable digest in the current GitHub API answer is
+// already represented by its reviewed baseline.
+// Resolution proves the asset and checksum; inspection proves the catalog's bundle ids,
 // direct-release versions, minimum-iOS metadata and privacy/capability declarations against the bytes users would install.
 // Mutable channels are also compared with their reviewed capability baseline: versions may roll forward, but
 // permission, privacy, entitlement, minimum-iOS and bundle-structure drift fails the audit for maintainer review.
@@ -18,6 +20,7 @@ import { type IpaCapabilityDeclarations, inspectIpa } from '@signet/signer'
 
 import {
   auditChannels,
+  baselineCatalogProblems,
   baselineCoverageProblems,
   capabilityBaselineFacts,
   capabilityBaselinePath,
@@ -178,16 +181,28 @@ const withNetworkRetries = async <T>(
 console.log(`auditing ${targets.length} catalog channels; cache ${cacheDir}`)
 for (const { app, channel, releaseLocation } of targets) {
   try {
-    const { release, downloaded } = await withNetworkRetries(
-      `${app.id} ${channel}`,
-      async () => {
-        const resolved = await catalog.resolve(app.id, channel)
-
-        return {
-          release: resolved,
-          downloaded: await catalog.download(resolved)
-        }
-      }
+    const release = await withNetworkRetries(`${app.id} ${channel}`, () =>
+      catalog.resolve(app.id, channel)
+    )
+    const baseline = baselines.apps[app.id]?.[channel]
+    if (
+      !releaseLocation.sha256 &&
+      release.checksumSource === 'github-api' &&
+      baseline?.reviewedSha256 === release.sha256
+    ) {
+      const problems = [...baselineCatalogProblems(app, baseline)]
+      if (containsUnreadableFacts(baseline.facts))
+        problems.push('reviewed baseline contains unreadable capability facts')
+      if (problems.length > 0) failures++
+      console.log(
+        problems.length > 0
+          ? `${app.id}: ${channel} unchanged reviewed ${release.version}@${release.sha256.slice(0, 12)}; PROBLEMS ${problems.join(' | ')}; inspect and refresh the baseline with pnpm --filter @signet/desktop catalog-baseline -- ${app.id} ${channel}`
+          : `${app.id}: ${channel} unchanged reviewed ${release.version}@${release.sha256.slice(0, 12)}; exact bytes already passed capability audit`
+      )
+      continue
+    }
+    const downloaded = await withNetworkRetries(`${app.id} ${channel}`, () =>
+      catalog.download(release)
     )
     const inspection = await inspectIpa(downloaded.file)
     const problems: string[] = []
@@ -216,7 +231,6 @@ for (const { app, channel, releaseLocation } of targets) {
         `architectures ${inspection.app.architectures.join(',') || 'none'}`
       )
 
-    const baseline = baselines.apps[app.id]?.[channel]
     if (!releaseLocation.sha256 && !baseline)
       problems.push(
         `missing capability baseline; after review accept it with pnpm --filter @signet/desktop catalog-baseline -- ${app.id} ${channel}`

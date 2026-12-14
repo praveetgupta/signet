@@ -55,8 +55,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # Resolution proves the release exists; the audit downloads each recommended plus mutable-channel IPA and checks bundle IDs,
-  # minimum-iOS metadata, bundle structure and capability/privacy baselines against the bytes. It does not run on pull requests:
+  # Resolution proves the release exists; the audit checks bundle IDs, minimum-iOS metadata, bundle structure and
+  # capability/privacy baselines against the bytes, downloading a mutable artifact only when its current API digest changed. It does not run on pull requests:
   # an untrusted branch must not be able to make CI download arbitrary large files.
   audit:
     if: github.event_name != 'pull_request'

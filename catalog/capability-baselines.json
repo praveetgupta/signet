@@ -10,6 +10,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "app.aidoku.Aidoku",
           "declarations": {
             "background": [
               "fetch",
@@ -139,6 +140,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.imxieyi.andarium",
           "declarations": {
             "background": [
               "audio"
@@ -326,6 +328,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.armsx2.ios",
           "declarations": {
             "fileSharingEnabled": true,
             "openingDocumentsInPlace": true,
@@ -370,6 +373,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.bitwarden.authenticator",
           "declarations": {
             "background": [
               "remote-notification"
@@ -631,6 +635,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "thebaselab.VS-Code",
           "declarations": {
             "fileSharingEnabled": false,
             "nestedPrivacyManifests": [
@@ -782,6 +787,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "thewonderofyou.Feather",
           "declarations": {
             "background": [
               "audio"
@@ -891,6 +897,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "nl.jknaapen.fladder",
           "declarations": {
             "background": [
               "audio",
@@ -1173,6 +1180,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.xitrix.iTorrent2",
           "declarations": {
             "background": [
               "audio",
@@ -1485,6 +1493,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "dev.linuxrunner.app",
           "declarations": {
             "background": [
               "location"
@@ -1576,6 +1585,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.kdt.livecontainer",
           "declarations": {
             "background": [
               "audio",
@@ -2078,6 +2088,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "io.nekohasekai.screensharing",
           "declarations": {
             "background": [
               "audio"
@@ -2184,6 +2195,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "org.ppsspp.ppsspp",
           "declarations": {
             "fileSharingEnabled": true,
             "openingDocumentsInPlace": false,
@@ -2253,6 +2265,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "org.provenance-emu.provenance",
           "declarations": {
             "background": [
               "fetch",
@@ -3176,6 +3189,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.minh-ton.Reynard",
           "declarations": {
             "background": [
               "audio",
@@ -3237,6 +3251,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.SideStore.SideStore",
           "declarations": {
             "background": [
               "audio",
@@ -3504,6 +3519,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.stik.stikdebug",
           "declarations": {
             "background": [
               "audio",
@@ -3564,6 +3580,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.suwayomi.tachideskSorayomi",
           "declarations": {
             "fileSharingEnabled": false,
             "nestedPrivacyManifests": [
@@ -3765,6 +3782,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "com.twindesk.ios",
           "declarations": {
             "background": [
               "audio",
@@ -3833,6 +3851,7 @@
           "architectures": [
             "arm64"
           ],
+          "bundleId": "eu.vcmi.vcmiclient",
           "declarations": {
             "fileSharingEnabled": true,
             "openingDocumentsInPlace": true,

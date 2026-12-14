@@ -267,6 +267,8 @@ export const findGithubAsset = async (
     matchesAssetName(candidate.name, query.asset)
   )
   if (!asset) return { kind: 'no-asset', version: release.tag_name }
+  const sha256 = sha256Of(asset.digest)
+
   return {
     kind: 'found',
     asset: compact({
@@ -274,7 +276,8 @@ export const findGithubAsset = async (
       url: asset.browser_download_url,
       name: asset.name,
       size: asset.size,
-      sha256: sha256Of(asset.digest),
+      sha256,
+      checksumSource: sha256 ? ('github-api' as const) : undefined,
       publishedAt: release.published_at
         ? new Date(release.published_at)
         : undefined

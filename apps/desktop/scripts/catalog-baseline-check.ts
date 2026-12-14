@@ -2,9 +2,10 @@
 // The expensive byte-level comparison stays in catalog-audit, which does not download untrusted pull-request artifacts.
 import { readFile } from 'node:fs/promises'
 
-import { DEFAULT_MANIFEST } from '@signet/catalog'
+import { type Channel, DEFAULT_MANIFEST } from '@signet/catalog'
 
 import {
+  baselineCatalogProblems,
   baselineCoverageProblems,
   capabilityBaselinePath,
   containsUnreadableFacts,
@@ -20,10 +21,20 @@ const mutableCount = DEFAULT_MANIFEST.apps.flatMap((app) =>
   mutableBaselineChannels(app)
 ).length
 
+const appsById = new Map(DEFAULT_MANIFEST.apps.map((app) => [app.id, app]))
 for (const [appId, channels] of Object.entries(baselines.apps))
-  for (const [channel, entry] of Object.entries(channels))
+  for (const [channel, entry] of Object.entries(channels)) {
     if (entry && containsUnreadableFacts(entry.facts))
       problems.push(`${appId} ${channel}: contains unreadable capability facts`)
+    const app = appsById.get(appId)
+    if (
+      entry &&
+      app &&
+      mutableBaselineChannels(app).includes(channel as Channel)
+    )
+      for (const problem of baselineCatalogProblems(app, entry))
+        problems.push(`${appId} ${channel}: ${problem}`)
+  }
 
 const serialized = serializeCapabilityBaselines(baselines)
 if ((await readFile(path, 'utf8')) !== serialized)

@@ -397,7 +397,8 @@ export const findGithubAssetHtml = async (
     url: asset.url,
     name: asset.name,
     size,
-    sha256: asset.sha256
+    sha256: asset.sha256,
+    checksumSource: asset.sha256 ? ('github-html' as const) : undefined
   })
 
   return { kind: 'found', asset: githubAsset }

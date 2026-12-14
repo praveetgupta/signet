@@ -11,6 +11,8 @@ export type ResolvedRelease = {
   readonly size?: number
   /** Expected SHA-256 (hex), from the manifest pin or GitHub's asset digest. Always present: unverifiable releases are never resolved. */
   readonly sha256: string
+  /** Who supplied the expected checksum. Optional for older saved/test releases; strict consumers can require it. */
+  readonly checksumSource?: 'manifest' | 'github-api' | 'github-html'
   readonly publishedAt?: Date
   /** Which location answered: the primary source or a mirror. */
   readonly from: 'primary' | 'mirror'

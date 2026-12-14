@@ -54,6 +54,7 @@ const fromUrl = (
     fileName: fileNameOf(location.url, `${app.id}.ipa`),
     size: location.size,
     sha256: location.sha256.toLowerCase(),
+    checksumSource: 'manifest' as const,
     from
   })
 
@@ -119,6 +120,9 @@ const fromGithub = async (
     fileName: asset.name,
     size: asset.size,
     sha256: checksum,
+    checksumSource: location.sha256
+      ? ('manifest' as const)
+      : asset.checksumSource,
     publishedAt: asset.publishedAt,
     from
   })

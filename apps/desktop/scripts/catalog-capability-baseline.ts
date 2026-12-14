@@ -119,6 +119,7 @@ export const capabilityBaselineFacts = (
   const capabilities = inspection.capabilities
 
   return canonicalRoot({
+    bundleId: inspection.app.identifier,
     minimumIos: inspection.app.minimumOSVersion,
     deviceFamilies: inspection.app.deviceFamilies,
     architectures: inspection.app.architectures,
@@ -314,6 +315,54 @@ const isMutableBaselineChannel = (
   app !== undefined &&
   CHANNELS.some((candidate) => candidate === channel) &&
   mutableBaselineChannels(app).includes(channel as Channel)
+
+const versionNumber = (version: string): number =>
+  version
+    .split('.')
+    .map((part) => Number.parseInt(part, 10) || 0)
+    .reduce((packed, part) => packed * 1000 + part, 0)
+
+const stringFact = (facts: JsonObject, key: string): string | undefined => {
+  const value = facts[key]
+
+  return typeof value === 'string' ? value : undefined
+}
+
+/** Whether a reviewed exact-artifact baseline still satisfies the catalog's byte-level identity requirements. */
+export const baselineCatalogProblems = (
+  app: CatalogApp,
+  baseline: { readonly facts: JsonValue }
+): readonly string[] => {
+  if (!isObject(baseline.facts)) return ['baseline facts are not an object']
+  const facts = baseline.facts
+  const problems: string[] = []
+  const bundleId = stringFact(facts, 'bundleId')
+  if (bundleId !== app.bundleId)
+    problems.push(
+      `bundle id catalog=${app.bundleId} baseline=${bundleId ?? 'missing'}`
+    )
+
+  const catalogMinimum = app.minimumIos
+  const actualMinimum = stringFact(facts, 'minimumIos')
+  if (!actualMinimum) problems.push('baseline MinimumOSVersion missing')
+  if (
+    catalogMinimum &&
+    actualMinimum &&
+    versionNumber(catalogMinimum) < versionNumber(actualMinimum)
+  )
+    problems.push(
+      `minimum iOS catalog=${catalogMinimum} baseline=${actualMinimum}`
+    )
+
+  const architectures = facts.architectures
+  if (
+    !Array.isArray(architectures) ||
+    !architectures.some((architecture) => architecture === 'arm64')
+  )
+    problems.push('baseline architectures lack arm64')
+
+  return problems
+}
 
 /** Missing or stale baseline coverage for the catalog's currently mutable channels. */
 export const baselineCoverageProblems = (

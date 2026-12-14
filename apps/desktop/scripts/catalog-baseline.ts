@@ -16,6 +16,7 @@ import type { HttpClient } from '@signet/kernel'
 import { inspectIpa } from '@signet/signer'
 
 import {
+  baselineCatalogProblems,
   capabilityBaselineFacts,
   capabilityBaselinePath,
   containsUnreadableFacts,
@@ -134,14 +135,20 @@ if (args.length === 0 || args.includes('--help')) {
       throw new Error(
         `${app.id} ${channel} has unreadable capability facts; improve entitlement inspection before accepting it`
       )
+    const entry = {
+      reviewedAt,
+      reviewedVersion: release.version,
+      reviewedSha256: release.sha256,
+      facts
+    }
+    const artifactProblems = baselineCatalogProblems(app, entry)
+    if (artifactProblems.length > 0)
+      throw new Error(
+        `${app.id} ${channel} does not satisfy the catalog artifact requirements: ${artifactProblems.join(' | ')}`
+      )
     apps[app.id] = {
       ...apps[app.id],
-      [channel]: {
-        reviewedAt,
-        reviewedVersion: release.version,
-        reviewedSha256: release.sha256,
-        facts
-      }
+      [channel]: entry
     }
     console.log(
       `accepted ${app.id} ${channel} ${release.version} as the reviewed capability baseline`

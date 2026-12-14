@@ -25,6 +25,9 @@ const cachedReleaseSchema = z.object({
     fileName: z.string().min(1),
     size: z.number().int().nonnegative().optional(),
     sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    checksumSource: z
+      .enum(['manifest', 'github-api', 'github-html'])
+      .optional(),
     publishedAt: z.iso.datetime().optional(),
     from: z.enum(['primary', 'mirror'])
   })

@@ -5,6 +5,7 @@ import type { IpaInspection } from '@signet/signer'
 
 import {
   auditChannels,
+  baselineCatalogProblems,
   baselineCoverageProblems,
   capabilityBaselineFacts,
   containsUnreadableFacts,
@@ -79,6 +80,7 @@ describe('catalog capability baselines', () => {
 
     expect(facts).toEqual(again)
     expect(JSON.stringify(facts)).not.toContain('9.9')
+    expect(facts.bundleId).toBe('com.example.app')
     expect(facts.main).toEqual({
       capabilities: [{ kind: 'push-notifications' }],
       entitlementValues: [
@@ -201,6 +203,38 @@ describe('catalog capability baselines', () => {
       }
     } as CatalogApp
     expect(auditChannels(mutableNightly)).toEqual(['stable', 'nightly'])
+  })
+
+  it('checks exact-artifact baselines against catalog identity requirements', () => {
+    const app = {
+      id: 'example',
+      name: 'Example',
+      bundleId: 'com.example.app',
+      minimumIos: '15.0',
+      kind: 'app',
+      channels: {
+        stable: {
+          github: { repo: 'owner/example', asset: 'Example.ipa' }
+        }
+      }
+    } as CatalogApp
+    const baseline = { facts: capabilityBaselineFacts(inspection()) }
+
+    expect(baselineCatalogProblems(app, baseline)).toEqual([])
+    expect(
+      baselineCatalogProblems(
+        { ...app, bundleId: 'com.example.other', minimumIos: '14.0' },
+        baseline
+      )
+    ).toEqual([
+      'bundle id catalog=com.example.other baseline=com.example.app',
+      'minimum iOS catalog=14.0 baseline=15.0'
+    ])
+    expect(baselineCatalogProblems(app, { facts: {} })).toEqual([
+      'bundle id catalog=com.example.app baseline=missing',
+      'baseline MinimumOSVersion missing',
+      'baseline architectures lack arm64'
+    ])
   })
 
   it('reports missing and stale baseline coverage', () => {
