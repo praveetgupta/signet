@@ -1,6 +1,7 @@
 // refreshApps (the Apps page's Refresh): apps whose certificate is still valid get new profiles only, the way
 // SideStore refreshes (fast, nothing reinstalled); the others are signed and installed again from where they came
 // from (the kept IPA, the catalog or a source link), as installApps does. One run, the account steps once.
+import { catalogAppIdOf } from '@installer/application/catalog-source.ts'
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import type {
   AppJob,
@@ -45,18 +46,10 @@ const jobFor = (source: AppSource): AppJob => {
   return compact({ source, file: source.file, trust: source.record.trust })
 }
 
-const catalogIdOf = (source: AppSource): string | undefined => {
-  if (source.kind === 'catalog') return source.appId
-  if (source.kind === 'installed' && source.record.origin.kind === 'catalog')
-    return source.record.origin.appId
-
-  return undefined
-}
-
 /** The apps installed again that get a pairing file (SideStore, LiveContainer + SideStore, Playport, StikDebug), by position. */
 const pairingTargets = (apps: readonly AppSource[]) =>
   apps.flatMap((source, index) => {
-    const appId = catalogIdOf(source)
+    const appId = catalogAppIdOf(source)
     const pairingApp = appId ? CATALOG_PAIRING_APPS[appId] : undefined
 
     return pairingApp ? [{ index, pairingApp }] : []

@@ -98,6 +98,8 @@ export const appSchema = z.object({
   kind: z.enum(appKinds),
   /** Short upstream-license review label shown in app details; the upstream license text controls. */
   license: z.string().min(1).optional(),
+  /** Removing optional extensions would break core app functionality, so advanced installs must keep them. */
+  extensionsRequired: z.boolean().optional(),
   /** An official raster app icon, fetched by the Engine and validated before display. */
   iconUrl: z
     .url()

@@ -245,6 +245,31 @@ export const openCodeDetails = async () => {
   })
 }
 
+/** Code's advanced identity choices open in Preload, with extension stripping unavailable. */
+export const openRequiredCustomize = async () => {
+  const add = await waitFor(() => {
+    const article = [...all('main article')].find((candidate) =>
+      candidate.textContent?.includes('Code')
+    )
+    const button = article?.querySelector('button.button')
+    if (!(button instanceof HTMLElement)) throw new Error('no Code add yet')
+    return button
+  })
+  add.click()
+  const customize = await waitFor(() => {
+    const found = document.querySelector('main ul li button')
+    if (!(found instanceof HTMLElement)) throw new Error('no Customize yet')
+    return found
+  })
+  customize.click()
+  await waitFor(() => {
+    expect(
+      all('[role="dialog"] [data-testid="required-extensions"]')
+    ).toHaveLength(1)
+    expect(all('[role="dialog"] input[type="checkbox"]')).toHaveLength(0)
+  })
+}
+
 /** The first app's advanced identity choices open in Preload. */
 export const openCustomize = async () => {
   const button = await waitFor(() => {

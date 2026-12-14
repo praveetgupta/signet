@@ -1,7 +1,8 @@
 // Plans each app's new identity under the team and checks the App ID budget for all of them at once, so a run
 // that cannot fit fails before it creates a single App ID.
+import { extensionsRequiredFor } from '@installer/application/catalog-source.ts'
 import {
-  customizationOf,
+  effectiveCustomizationOf,
   identityFor
 } from '@installer/application/customization.ts'
 import type { FlowRuntime } from '@installer/application/runtime.ts'
@@ -23,14 +24,25 @@ export const appIdsStep = (runtime: FlowRuntime): Step<InstallState> => ({
   idempotent: true,
   run: async (state, context) => {
     const team = required(state.team, 'team')
-    const apps = state.apps.map((job) => ({
-      ...job,
-      identity: identityFor(
-        required(job.inspection, 'inspection'),
-        team.id,
-        customizationOf(job.source)
-      )
-    }))
+    const apps = await Promise.all(
+      state.apps.map(async (job) => {
+        const extensionsRequired = await extensionsRequiredFor(
+          runtime.deps.catalog,
+          job.source,
+          context.signal
+        )
+
+        return {
+          ...job,
+          extensionsRequired,
+          identity: identityFor(
+            required(job.inspection, 'inspection'),
+            team.id,
+            effectiveCustomizationOf(job.source, extensionsRequired)
+          )
+        }
+      })
+    )
     const owners = new Map<string, Set<number>>()
     apps.forEach((job, index) => {
       for (const bundle of job.identity.bundles) {

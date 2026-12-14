@@ -295,6 +295,42 @@ describe('installApps', () => {
     expect(stripped.signer.calls.signed[0]?.stripExtensions).toBe(true)
   })
 
+  it('keeps extensions a catalog review marks as required, including on refresh', async () => {
+    const h = createHarness()
+    await withExtension(h)
+    const result = await h.engine.installApps(
+      install([
+        {
+          kind: 'catalog',
+          appId: 'code',
+          customize: { stripExtensions: true }
+        }
+      ]),
+      { onPrompt: scripted() }
+    ).result
+
+    expect(result.status).toBe('completed')
+    expect(h.apple.calls.provisioned[0]?.bundles).toHaveLength(2)
+    expect(h.signer.calls.signed[0]?.stripExtensions).toBeUndefined()
+
+    const source = await h.engine.installedSource(
+      UDID,
+      `com.example.app.${FREE_TEAM.id}`
+    )
+    expect(source.kind).toBe('installed')
+    if (source.kind !== 'installed') return
+    expect(source.record.customize).toBeUndefined()
+
+    const refresh = await h.engine.refreshApps(
+      { udid: UDID, accountId: ACCOUNT, profiles: [], apps: [source] },
+      { onPrompt: scripted() }
+    ).result
+
+    expect(refresh.status).toBe('completed')
+    expect(h.apple.calls.provisioned.at(-1)?.bundles).toHaveLength(2)
+    expect(h.signer.calls.signed.at(-1)?.stripExtensions).toBeUndefined()
+  })
+
   it('refuses duplicate bundle identities inside one IPA before provisioning', async () => {
     const h = createHarness()
     const inspect = h.signer.signer.inspect.bind(h.signer.signer)

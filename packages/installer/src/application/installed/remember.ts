@@ -1,7 +1,7 @@
 // After an app is installed: remember it and keep its original IPA, so it can be refreshed later. A refresh keeps
 // the IPA it was signed from (the same file), and the record keeps where the app first came from.
 import {
-  customizationOf,
+  effectiveCustomizationOf,
   normalizeInstallCustomization
 } from '@installer/application/customization.ts'
 import { originOf } from '@installer/application/installed/marker.ts'
@@ -27,7 +27,9 @@ export const rememberInstalled = async (
   const bundleId = identity.newMainBundleId
   const keptKey = keptKeyFor(state.udid, bundleId)
 
-  const customize = normalizeInstallCustomization(customizationOf(job.source))
+  const customize = normalizeInstallCustomization(
+    effectiveCustomizationOf(job.source, job.extensionsRequired === true)
+  )
 
   try {
     // A refresh signs the kept IPA itself; it's already where it belongs.

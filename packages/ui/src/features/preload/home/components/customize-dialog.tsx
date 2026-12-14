@@ -22,6 +22,7 @@ import {
   duplicateBundleId,
   normalizeCustomization
 } from '@ui/features/preload/home/utils/customization.ts'
+import { useCatalogApps } from '@ui/hooks/queries/use-catalog-apps.ts'
 import type { InstallCustomization } from '@ui/services/engine/types.ts'
 
 type CustomizeDialogProps = {
@@ -44,6 +45,7 @@ export const CustomizeDialog = ({
   suggestion
 }: CustomizeDialogProps) => {
   const { t } = useTranslation()
+  const catalogApps = useCatalogApps().data ?? []
   const current = customizationOf(row.item.source)
   const [displayName, setDisplayName] = useState(
     copyMode ? (suggestion?.displayName ?? '') : (current?.displayName ?? '')
@@ -54,6 +56,12 @@ export const CustomizeDialog = ({
   const [stripExtensions, setStripExtensions] = useState(
     current?.stripExtensions === true
   )
+  const catalogAppId =
+    row.item.source?.kind === 'catalog' ? row.item.source.appId : undefined
+  const extensionsRequired = catalogApps.some(
+    (app) => app.id === catalogAppId && app.extensionsRequired === true
+  )
+  const effectiveStripExtensions = extensionsRequired ? false : stripExtensions
   const [nameProblem, setNameProblem] = useState(false)
   const [bundleProblem, setBundleProblem] = useState<BundleProblem>()
   const originalName = row.plan?.inspection.app.name ?? row.item.label
@@ -99,7 +107,7 @@ export const CustomizeDialog = ({
 
     onCustomize(
       row.item.id,
-      normalizeCustomization(displayName, bundleId, stripExtensions)
+      normalizeCustomization(displayName, bundleId, effectiveStripExtensions)
     )
     onClose(true)
   }
@@ -167,21 +175,30 @@ export const CustomizeDialog = ({
               <p className="-mt-2 break-all text-muted text-xs">
                 {t('preload.customize.bundleHint')}
               </p>
-              <Checkbox
-                isSelected={stripExtensions}
-                onChange={setStripExtensions}
-                className="w-full"
-              >
-                <Checkbox.Content>
-                  <Checkbox.Control>
-                    <Checkbox.Indicator />
-                  </Checkbox.Control>
-                  <Label className="text-sm">
-                    {t('preload.customize.stripLabel')}
-                  </Label>
-                </Checkbox.Content>
-                <Description>{t('preload.customize.stripHint')}</Description>
-              </Checkbox>
+              {extensionsRequired ? (
+                <div
+                  className="rounded-xl bg-surface-secondary px-3 py-2 text-muted text-xs"
+                  data-testid="required-extensions"
+                >
+                  {t('preload.customize.stripRequiredHint')}
+                </div>
+              ) : (
+                <Checkbox
+                  isSelected={effectiveStripExtensions}
+                  onChange={setStripExtensions}
+                  className="w-full"
+                >
+                  <Checkbox.Content>
+                    <Checkbox.Control>
+                      <Checkbox.Indicator />
+                    </Checkbox.Control>
+                    <Label className="text-sm">
+                      {t('preload.customize.stripLabel')}
+                    </Label>
+                  </Checkbox.Content>
+                  <Description>{t('preload.customize.stripHint')}</Description>
+                </Checkbox>
+              )}
               <p className="flex gap-2 rounded-xl bg-warning-soft px-3 py-2 text-warning-soft-foreground text-xs">
                 <TriangleAlert
                   aria-hidden="true"

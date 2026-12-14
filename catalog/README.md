@@ -2,7 +2,7 @@
 
 `sources.json` lists what Signet can install and where each release comes from. The app downloads this file from `main`, so a change merged here reaches every user **without an app release**. That's how Signet keeps working when a release moves inside a project or a mirror disappears. A built-in copy (`packages/catalog/src/domain/default-manifest.ts`, which must stay identical; a test checks this) is used when the file cannot be fetched.
 
-The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, and it may remove a reviewed app when a legal or policy audit requires that; removal grants no new install authority. It cannot add an app, move an app to another repository, change its reviewed name, bundle ID, install kind or release-channel set, or introduce a new direct-download URL. It also cannot change or remove the checksum of a channel that pins one file or alter a direct download's version metadata. A mirror is valid only when the primary release and that mirror pin the same file. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
+The remote copy is not trusted to expand the catalog by itself. It may repair tags, asset names, compatibility and mirrors inside repositories/URLs already built into the app, and it may remove a reviewed app when a legal or policy audit requires that; removal grants no new install authority. It cannot add an app, move an app to another repository, change its reviewed name, bundle ID, install kind, extension-stripping review or release-channel set, or introduce a new direct-download URL. It also cannot change or remove the checksum of a channel that pins one file or alter a direct download's version metadata. A mirror is valid only when the primary release and that mirror pin the same file. Those changes require an app release. A remote manifest that crosses that boundary is ignored.
 
 ## Format
 
@@ -16,6 +16,7 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
       "bundleId": "com.SideStore.SideStore",   // original bundle ID, before sideload renaming
       "kind": "sidestore",                     // "sidestore" | "livecontainer-sidestore" | "app"
       "license": "AGPL-3.0",                   // short review label shown in the app; upstream license text controls
+      "extensionsRequired": true,              // optional: stripping extensions would break core functionality
       "minimumIos": "15.0",
       "channels": {
         "stable":  { "github": { "repo": "owner/name", "tag": "v1.2.3", "asset": "App.ipa" },
@@ -38,6 +39,7 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
   - Every download is verified against a SHA-256, either the one GitHub publishes for the release asset or a `sha256` in the manifest, which pins a specific file.
   - `url` entries must always include `sha256` and `version`; fixed non-nightly GitHub tags also pin `sha256`, because the tag names one reviewed file even though GitHub release assets remain mutable.
   - A release without any known checksum is refused (`catalog.checksum_missing`), never installed unverified.
+- **`extensionsRequired`** marks the rare catalog app whose apparently optional extension is part of core functionality. Signet hides/ignores "Remove app extensions" for it so planning, provisioning, signing and refresh stay consistent; ordinary optional extensions can still be stripped for other apps.
 - **`compatibility`** picks the recommended channel per iOS range (first match wins).
 - **Mutable-channel review:** a GitHub channel without a manifest `sha256` is allowed to roll forward so security updates are not blocked merely because the version changed. Its permission, network, privacy-manifest, entitlement, minimum-iOS, group and nested-bundle facts must nevertheless match `capability-baselines.json`; `catalog-audit` fails with a diff when upstream changes those declarations.
   - Large entitlement value sets keep a bounded review sample plus a SHA-256 of the complete normalized set. Signing-team prefixes inside those values are normalized as `<team-id>` because Signet re-signs for the user's team. The baseline also records the exact reviewed artifact's SHA-256 for accountability without pinning future bytes; when GitHub's current API response still reports that digest, the audit checks the baseline's identity facts instead of downloading the same large artifact again; HTML-fallback or cached digest metadata is not enough for the skip.

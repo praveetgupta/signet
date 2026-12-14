@@ -572,6 +572,38 @@ describe('the Preload page', () => {
     })
   }, 20_000)
 
+  it('does not offer extension stripping for a catalog app that requires its extension', async () => {
+    const user = userEvent.setup()
+    await renderApp('/preload')
+    await addFromCatalog(user, 'Code')
+    const added = await row('Code')
+    expect(added.textContent).toContain(
+      t('preload.row.appIds', { count: 2, extensions: 1 })
+    )
+
+    await user.click(
+      within(added).getByRole('button', {
+        name: t('preload.customize.title', { name: 'Code' })
+      })
+    )
+    const dialog = await screen.findByRole('dialog')
+    await within(dialog).findByText(t('preload.customize.stripRequiredHint'))
+    expect(within(dialog).queryByRole('checkbox')).toBeNull()
+
+    await user.click(
+      within(dialog).getByRole('button', {
+        name: t('preload.customize.save')
+      })
+    )
+    const saved = await row('Code')
+    await waitFor(() => {
+      expect(saved.textContent).not.toContain(t('preload.customize.stripped'))
+      expect(saved.textContent).toContain(
+        t('preload.row.appIds', { count: 2, extensions: 1 })
+      )
+    })
+  }, 20_000)
+
   it('refuses a bundle identifier another app in the list already uses', async () => {
     const user = userEvent.setup()
     await renderApp('/preload')

@@ -19,6 +19,7 @@ type TrustedApp = {
   readonly bundleId: string
   readonly kind: CatalogApp['kind']
   readonly license: CatalogApp['license']
+  readonly extensionsRequired: CatalogApp['extensionsRequired']
   readonly channels: ReadonlySet<Channel>
   readonly githubRepos: ReadonlySet<string>
   readonly urls: ReadonlySet<string>
@@ -68,6 +69,7 @@ const trustedApp = (app: CatalogApp): TrustedApp => {
     bundleId: app.bundleId,
     kind: app.kind,
     license: app.license,
+    extensionsRequired: app.extensionsRequired,
     channels: new Set(channelReleases(app).map(([channel]) => channel)),
     githubRepos: new Set([...githubRepos].map((repo) => repo.toLowerCase())),
     urls,
@@ -161,6 +163,10 @@ const checkIdentity = (app: CatalogApp, trusted: TrustedApp): void => {
     throw new Error(`remote catalog changes the kind of ${app.id}`)
   if (app.license !== trusted.license)
     throw new Error(`remote catalog changes the license review of ${app.id}`)
+  if (app.extensionsRequired !== trusted.extensionsRequired)
+    throw new Error(
+      `remote catalog changes extension stripping review of ${app.id}`
+    )
   const channels = channelReleases(app).map(([channel]) => channel)
   if (
     channels.length !== trusted.channels.size ||

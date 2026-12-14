@@ -60,6 +60,25 @@ export const customizationOf = (
   source.customize ??
   (source.kind === 'installed' ? source.record.customize : undefined)
 
+/**
+ * The choices Signet can actually apply. A catalog app whose extensions are required keeps them even when an
+ * Engine caller asked for optional extensions to be stripped; stripping them would break the installed app.
+ */
+export const effectiveCustomizationOf = (
+  source: AppSource,
+  extensionsRequired = false
+): InstallCustomization | undefined => {
+  const customize = customizationOf(source)
+  if (!extensionsRequired || !customize?.stripExtensions) return customize
+
+  const kept = compact({
+    displayName: customize.displayName,
+    bundleId: customize.bundleId
+  })
+
+  return kept.displayName || kept.bundleId ? kept : undefined
+}
+
 /** Signet's default identity, or the validated custom one; the custom display name names the main App ID. */
 export const identityFor = (
   inspection: IpaInspection,

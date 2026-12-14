@@ -72,7 +72,14 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     extensions: 1,
     isCatalog: true
   },
-  code: { name: 'Code', version: '1.12.4', extensions: 1, isCatalog: true },
+  code: {
+    name: 'Code',
+    version: '1.12.4',
+    extensions: 1,
+    isCatalog: true,
+    extensionsRequired: true,
+    size: 386_723_038
+  },
   'bitwarden-authenticator': {
     name: 'Bitwarden Authenticator',
     version: 'v2026.12.0-bwa',
@@ -624,7 +631,10 @@ export const fakePlanFor = (
     ...Array.from({ length: app.extensions }, (_, n) => `${bundleId}.ext${n}`)
   ]
   const newMainBundleId = customize?.bundleId ?? `${bundleId}.${teamId}`
-  const extensionCount = customize?.stripExtensions ? 0 : app.extensions
+  const extensionCount =
+    customize?.stripExtensions && app.extensionsRequired !== true
+      ? 0
+      : app.extensions
   const finalIds = [
     newMainBundleId,
     ...Array.from(

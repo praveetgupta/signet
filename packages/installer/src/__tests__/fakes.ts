@@ -714,6 +714,7 @@ export const fakeCatalog = () => {
         name: appId,
         bundleId: bundleIds[appId] ?? 'com.example.app',
         kind: 'app',
+        ...(appId === 'code' ? { extensionsRequired: true } : {}),
         channels: {
           stable: { github: { repo: 'example/app', asset: 'App.ipa' } }
         }

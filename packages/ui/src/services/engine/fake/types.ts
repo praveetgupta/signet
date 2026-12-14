@@ -146,6 +146,8 @@ export type FakeApp = {
   readonly isInstalled?: boolean | undefined
   /** Whether its download carried a SHA-256 (catalog apps leave this undefined: always verified). */
   readonly checksumVerified?: boolean | undefined
+  /** Catalog review fact: stripping optional extensions would break core functionality. */
+  readonly extensionsRequired?: boolean | undefined
   /** On the device already, in this version. */
   readonly installedVersion?: string | undefined
   /** The device's iOS is too old for it. */

@@ -14,6 +14,7 @@ import {
   openCustomize,
   openPairDialog,
   openPairingFiles,
+  openRequiredCustomize,
   pickPairable,
   planShown,
   pressInstall,
@@ -73,6 +74,10 @@ export const screens = {
     await renderScreen('/preload', options)
     await fillPreload()
     await openCustomize()
+  },
+  'preload-customize-required': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openRequiredCustomize()
   },
   'preload-access': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

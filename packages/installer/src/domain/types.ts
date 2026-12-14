@@ -300,6 +300,8 @@ export type AppJob = {
   readonly release?: ResolvedRelease
   readonly file?: FileSource
   readonly inspection?: IpaInspection
+  /** Catalog review fact: stripping optional extensions would break core app functionality. */
+  readonly extensionsRequired?: boolean
   /** Why this app may receive the signing certificate. Without it, it never does. */
   readonly trust?: CertificateTrust
   readonly identity?: SideloadIdentityPlan

@@ -2,9 +2,10 @@
 // get, the App IDs it needs against the budget, the free-app slots on the device and whether a certificate can be
 // reused. Nothing is written to Apple or the device (a catalog app or direct link is downloaded into the
 // download cache to be inspected).
+import { extensionsRequiredFor } from '@installer/application/catalog-source.ts'
 import { createCertificateStore } from '@installer/application/certificate-store.ts'
 import {
-  customizationOf,
+  effectiveCustomizationOf,
   identityFor
 } from '@installer/application/customization.ts'
 import { freeSlotsOnDevice } from '@installer/application/free-apps.ts'
@@ -175,10 +176,15 @@ const buildPlan = async (
     accountId: input.accountId,
     requested: input.teamId
   })
+  const extensionsRequired = await extensionsRequiredFor(
+    deps.catalog,
+    input.source,
+    options?.signal
+  )
   const identity = identityFor(
     inspection,
     team.id,
-    customizationOf(input.source)
+    effectiveCustomizationOf(input.source, extensionsRequired)
   )
   const slots = await freeSlots(runtime, input, team, identity.newMainBundleId)
 

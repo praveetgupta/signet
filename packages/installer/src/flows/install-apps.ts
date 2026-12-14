@@ -2,6 +2,7 @@
 // signed and installed one after another with the same account, team and certificate. SideStore from the catalog
 // (on its own or in LiveContainer), and catalog apps with pairing-aware helpers such as Feather and Reynard, also get this
 // computer's pairing file, as installSideStore does.
+import { catalogAppIdOf } from '@installer/application/catalog-source.ts'
 import type { FlowRuntime } from '@installer/application/runtime.ts'
 import type {
   AppJob,
@@ -52,19 +53,10 @@ const jobFor = (source: AppSource): AppJob => {
   return compact({ source, file: source.file, trust: source.record.trust })
 }
 
-/** The catalog app a source is, or was first installed from (a refresh of SideStore is still SideStore). */
-const catalogIdOf = (source: AppSource): string | undefined => {
-  if (source.kind === 'catalog') return source.appId
-  if (source.kind === 'installed' && source.record.origin.kind === 'catalog')
-    return source.record.origin.appId
-
-  return undefined
-}
-
 /** Every catalog app in the list that gets a pairing file (SideStore, LiveContainer + SideStore, Playport, StikDebug, Feather, Reynard), by position. */
 const pairingTargets = (apps: readonly AppSource[]) =>
   apps.flatMap((source, index) => {
-    const appId = catalogIdOf(source)
+    const appId = catalogAppIdOf(source)
     const pairingApp = appId ? CATALOG_PAIRING_APPS[appId] : undefined
 
     return pairingApp ? [{ index, pairingApp }] : []

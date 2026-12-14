@@ -298,6 +298,7 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'thebaselab.VS-Code',
     kind: 'app',
     license: 'MIT / GPL components / runtime licenses',
+    extensionsRequired: true,
     minimumIos: '16.0',
     channels: {
       stable: {

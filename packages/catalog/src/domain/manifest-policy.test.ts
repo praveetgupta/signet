@@ -42,6 +42,17 @@ describe('validateRemoteManifest', () => {
     )
   })
 
+  it('refuses a remote manifest that changes the extension-stripping review', () => {
+    const remote = remoteManifest()
+    const app = remote.apps.find((candidate) => candidate.id === 'code')
+    if (!app) throw new Error('missing extension test app')
+    app.extensionsRequired = false
+
+    expect(() => validateRemoteManifest(remote)).toThrow(
+      'changes extension stripping review'
+    )
+  })
+
   it('keeps catalog icons inside upstream repositories already trusted for releases', () => {
     const remote = remoteManifest()
     const app = remote.apps.find((candidate) => candidate.id === 'sidestore')

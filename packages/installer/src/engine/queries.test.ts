@@ -68,6 +68,39 @@ describe('engine queries', () => {
     expect(plan.appIds.create).toEqual(['dev.signet.custom'])
   })
 
+  it('previews required catalog extensions even when stripping was requested', async () => {
+    const h = createHarness()
+    const inspect = h.signer.signer.inspect.bind(h.signer.signer)
+    h.signer.signer.inspect = async (ipa, signal) => {
+      const inspection = await inspect(ipa, signal)
+
+      return {
+        ...inspection,
+        nested: [
+          {
+            path: 'PlugIns/Required.appex',
+            kind: 'appex' as const,
+            identifier: `${inspection.app.identifier}.required`,
+            name: 'Required'
+          }
+        ]
+      }
+    }
+
+    const plan = await h.engine.planInstall({
+      udid: UDID,
+      accountId: ACCOUNT,
+      source: {
+        kind: 'catalog',
+        appId: 'code',
+        customize: { stripExtensions: true }
+      }
+    })
+
+    expect(plan.identity.bundles).toHaveLength(2)
+    expect(plan.appIds.create).toHaveLength(2)
+  })
+
   it('uses the direct-download host when previewing a link', async () => {
     const h = createHarness()
     const url = 'https://example.com/apps/Thing.ipa?token=secret'

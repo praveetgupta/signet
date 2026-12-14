@@ -3,7 +3,7 @@
 // until the install step deletes it.
 import { loadTeamCertificate } from '@installer/application/certificate.ts'
 import {
-  customizationOf,
+  effectiveCustomizationOf,
   normalizeInstallCustomization
 } from '@installer/application/customization.ts'
 import {
@@ -140,6 +140,10 @@ export const signToScratch = async (
   )
   const der = required(certificate.certificate.content, 'certificate content')
   const isCompressed = forSaving || (await onWifi(runtime, state.udid))
+  const customize = effectiveCustomizationOf(
+    job.source,
+    job.extensionsRequired === true
+  )
   const stream = await signer.sign(
     required(job.file, 'IPA file'),
     compact({
@@ -150,21 +154,20 @@ export const signToScratch = async (
       profiles: required(job.profiles, 'profiles'),
       appGroups: identity.appGroups,
       deviceUdid: state.udid,
-      stripExtensions: normalizeInstallCustomization(
-        customizationOf(job.source)
-      )?.stripExtensions,
+      stripExtensions:
+        normalizeInstallCustomization(customize)?.stripExtensions,
       // The app's custom name, SideStore's certificate (when it may have it), and Signet's mark.
       additions: withMarker(
         composeAdditions(
           forSaving ? undefined : certificateAdditions(job, certificate, der),
-          displayNameAdditions(customizationOf(job.source))
+          displayNameAdditions(customize)
         ),
         markerFor(
           required(job.inspection, 'inspection').app.identifier,
           originOf(job),
           state.certificateSerial,
           {
-            customize: customizationOf(job.source),
+            customize,
             bundleId: identity.newMainBundleId,
             teamId: required(state.team, 'team').id
           }
