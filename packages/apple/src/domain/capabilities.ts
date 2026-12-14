@@ -41,7 +41,8 @@ const CAPABILITY_FEATURES: Record<
   'extended-virtual-addressing': {
     key: 'EXTENDED_VIRTUAL_ADDRESSING',
     free: false
-  }
+  },
+  'user-fonts': { key: 'FONT_INSTALLATION', free: false }
 }
 
 const V1_CAPABILITY_IDS: Partial<
@@ -62,7 +63,8 @@ const V1_CAPABILITY_IDS: Partial<
   'sign-in-with-apple': 'APPLE_ID_AUTH',
   'wifi-aware': 'WIFI_AWARE',
   'low-latency-hls': 'COREMEDIA_HLS_LOW_LATENCY',
-  'extended-virtual-addressing': 'EXTENDED_VIRTUAL_ADDRESSING'
+  'extended-virtual-addressing': 'EXTENDED_VIRTUAL_ADDRESSING',
+  'user-fonts': 'FONT_INSTALLATION'
 }
 
 const DATA_PROTECTION_VALUES = {

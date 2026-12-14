@@ -23,14 +23,18 @@ const NFC_FORMATS = 'com.apple.developer.nfc.readersession.formats'
 const APPLE_SIGN_IN = 'com.apple.developer.applesignin'
 const ASSOCIATED_DOMAINS = 'com.apple.developer.associated-domains'
 const WIFI_AWARE = 'com.apple.developer.wifi-aware'
+const USER_FONTS = 'com.apple.developer.user-fonts'
 // Apple documents exactly these WiFi Aware operation strings.
 const WIFI_AWARE_VALUES = new Set(['Publish', 'Subscribe'])
+// Xcode's Fonts capability has exactly these consumer/provider operation strings.
+const USER_FONTS_VALUES = new Set(['app-usage', 'system-installation'])
 const INTERSECTED_ARRAY_ENTITLEMENTS = [
   NETWORK_EXTENSIONS,
   NFC_FORMATS,
   APPLE_SIGN_IN,
   ASSOCIATED_DOMAINS,
-  WIFI_AWARE
+  WIFI_AWARE,
+  USER_FONTS
 ]
 
 type EntitlementsContext = {
@@ -92,7 +96,9 @@ const withIntersectedArrayEntitlements = (
   for (const key of INTERSECTED_ARRAY_ENTITLEMENTS) {
     if (!(key in entitlements)) continue
     const requested = [...new Set(stringsOf(original?.[key]))].filter(
-      (value) => key !== WIFI_AWARE || WIFI_AWARE_VALUES.has(value)
+      (value) =>
+        (key !== WIFI_AWARE || WIFI_AWARE_VALUES.has(value)) &&
+        (key !== USER_FONTS || USER_FONTS_VALUES.has(value))
     )
     const allowed = new Set(grantedStrings(entitlements[key]))
     const values = requested.filter(

@@ -308,6 +308,10 @@ describe('profile-granted capabilities', () => {
           [
             'com.apple.developer.wifi-aware',
             ['Publish', 'Subscribe', 'publish']
+          ],
+          [
+            'com.apple.developer.user-fonts',
+            ['app-usage', 'system-installation', 'install-fonts']
           ]
         ])
       ),
@@ -324,7 +328,8 @@ describe('profile-granted capabilities', () => {
           ['packet-tunnel-provider', 'app-proxy-provider']
         ],
         ['com.apple.developer.nfc.readersession.formats', ['TAG']],
-        ['com.apple.developer.wifi-aware', ['*']]
+        ['com.apple.developer.wifi-aware', ['*']],
+        ['com.apple.developer.user-fonts', ['system-installation']]
       ]),
       silentLogger
     )
@@ -345,6 +350,9 @@ describe('profile-granted capabilities', () => {
     expect(entitlements['com.apple.developer.wifi-aware']).toEqual([
       'Publish',
       'Subscribe'
+    ])
+    expect(entitlements['com.apple.developer.user-fonts']).toEqual([
+      'system-installation'
     ])
   })
 })

@@ -25,7 +25,8 @@ const declaredCapabilities = [
   { kind: 'sign-in-with-apple' },
   { kind: 'wifi-aware' },
   { kind: 'low-latency-hls' },
-  { kind: 'extended-virtual-addressing' }
+  { kind: 'extended-virtual-addressing' },
+  { kind: 'user-fonts' }
 ] as const
 
 describe('capabilityFeatureUpdates', () => {
@@ -92,7 +93,8 @@ describe('v1CapabilityUpdates', () => {
       {
         featureKey: 'EXTENDED_VIRTUAL_ADDRESSING',
         capabilityId: 'EXTENDED_VIRTUAL_ADDRESSING'
-      }
+      },
+      { featureKey: 'FONT_INSTALLATION', capabilityId: 'FONT_INSTALLATION' }
     ])
   })
 

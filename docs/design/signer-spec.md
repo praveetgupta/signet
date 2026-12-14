@@ -769,10 +769,10 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   corresponding App ID with a developer-services v1 JSON:API `PATCH bundleIds/<id>` before downloading
   profiles. The legacy `updateAppId.action` feature API cannot enable it. Apple may refuse; Signet logs
   that refusal and continues, because the profile remains the authoritative entitlement source and a
-  reduced-memory install is valid. Extended Virtual Addressing and Increased Debugging Memory Limit are
-  not separately requested until their free-team behavior is established.
+  reduced-memory install is valid. Increased Debugging Memory Limit is not separately requested without
+  stronger evidence for its exact relationship-write behavior.
 - **Array-valued authority**: for Network Extensions, NFC tag-reading formats, Sign in with Apple,
-  Associated Domains and WiFi Aware, Signet signs the intersection of the original executable's requested
+  Associated Domains, WiFi Aware and user fonts, Signet signs the intersection of the original executable's requested
   strings and the downloaded profile's granted strings, where a profile `*` grants any requested string.
   Extra values granted because the App ID was reused are not given to an executable that did not request
   them; if none of the requested values are granted, the key is omitted.
@@ -783,7 +783,8 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
   personal teams. For paid teams it also requests validly declared push notifications, associated
   domains, Siri, multipath networking, NFC tag reading, hotspot configuration, Access WiFi Information,
   AutoFill Credential Provider, Game Center, Network Extensions, Personal VPN, ClassKit,
-  Sign in with Apple, WiFi Aware, Low Latency HLS and Extended Virtual Addressing. Those paid-team capabilities
+  Sign in with Apple, WiFi Aware, Low Latency HLS, Extended Virtual Addressing and user fonts.
+  Those paid-team capabilities
   use individual developer-services v1 [`bundleIdCapabilities`](https://developer.apple.com/documentation/appstoreconnectapi/enable-a-capability)
   endpoint, using Apple’s documented identifiers where they exist, fastlane/Expo’s `EXTENDED_VIRTUAL_ADDRESSING`
   evidence, and xtool’s raw `WIFI_AWARE` type for WiFi Aware; Sign in with Apple uses the primary-app-consent setting. WiFi Aware follows Apple’s documented

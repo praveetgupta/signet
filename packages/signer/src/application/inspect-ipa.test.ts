@@ -275,6 +275,7 @@ describe('inspectIpa', () => {
       ['com.apple.developer.wifi-aware', ['Publish', 'Subscribe']],
       ['com.apple.developer.coremedia.hls.low-latency', true],
       ['com.apple.developer.kernel.extended-virtual-addressing', true],
+      ['com.apple.developer.user-fonts', ['app-usage', 'system-installation']],
       ['com.apple.developer.applesignin', ['Default']],
       ['aps-environment', 'development'],
       ['com.apple.developer.ClassKit-environment', 'development']
@@ -300,6 +301,7 @@ describe('inspectIpa', () => {
       { kind: 'network-extensions' },
       { kind: 'personal-vpn' },
       { kind: 'wifi-aware' },
+      { kind: 'user-fonts' },
       { kind: 'sign-in-with-apple' },
       { kind: 'push-notifications' },
       { kind: 'classkit' }
@@ -338,6 +340,7 @@ describe('inspectIpa', () => {
       ['com.apple.developer.wifi-aware', ['publish']],
       ['com.apple.developer.coremedia.hls.low-latency', 'true'],
       ['com.apple.developer.kernel.extended-virtual-addressing', 'true'],
+      ['com.apple.developer.user-fonts', ['install-fonts']],
       ['com.apple.developer.applesignin', ['wrong']],
       [
         'com.apple.developer.default-data-protection',
