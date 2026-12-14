@@ -135,9 +135,25 @@ describe('installing SideStore', () => {
     await user.click(
       screen.getByRole('button', { name: t('install.done.validation') })
     )
-    expect(links.opened).toEqual([
-      'https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml'
-    ])
+    expect(links.opened).toHaveLength(1)
+    const report = new URL(links.opened[0] as string)
+    expect(`${report.origin}${report.pathname}`).toBe(
+      'https://github.com/praveetgupta/signet/issues/new'
+    )
+    expect(report.searchParams.get('template')).toBe('device-validation.yml')
+    expect(report.searchParams.get('version')).toBe('0.0.0-test')
+    expect(report.searchParams.get('computer')).toBe('Linux')
+    expect(report.searchParams.get('device')).toBe(
+      'iPhone 16 Pro (iPhone17,1), iOS 26.1'
+    )
+    expect(report.searchParams.get('connection')).toBe('USB')
+    expect(report.searchParams.get('flow')).toBe('SideStore installation')
+    expect(report.searchParams.get('result')).toBe('Worked')
+    expect(report.searchParams.get('details')).toBe(
+      'The flow completed successfully.'
+    )
+    expect(decodeURIComponent(report.search)).not.toContain('example.com')
+    expect(decodeURIComponent(report.search)).not.toContain('00008030')
   })
 
   it('asks for the password and the second factor during the run', async () => {

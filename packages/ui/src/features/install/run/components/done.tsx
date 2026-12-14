@@ -7,10 +7,10 @@ import { AUTOMATIC_REFRESH_SECTION_ID } from '@ui/features/apps/constants.ts'
 import { OutcomeBox } from '@ui/features/install/run/components/outcome-box.tsx'
 import {
   doneOpenKeyOf,
-  doneTitleKeyOf,
-  VALIDATION_REPORT_URL
+  doneTitleKeyOf
 } from '@ui/features/install/run/constants.ts'
 import type { RunTarget } from '@ui/features/install/run/types.ts'
+import { validationReportUrl } from '@ui/features/install/run/utils/validation-report-url.ts'
 import { OfferSourcesToSideStore } from '@ui/features/preload/sidestore/components/offer-sources-to-sidestore.tsx'
 import { usePreloadList } from '@ui/hooks/use-preload-list.ts'
 import { useRun } from '@ui/hooks/use-run.ts'
@@ -23,7 +23,7 @@ export const Done = ({ target }: DoneProps) => {
   const { t } = useTranslation()
   const { run, dismiss } = useRun()
   const preload = usePreloadList()
-  const { links } = useUiServices()
+  const { appVersion, links, system } = useUiServices()
   const navigate = useNavigate()
   // The apps are installed: the Preload page starts again with an empty list.
   const onDone = () => {
@@ -39,10 +39,10 @@ export const Done = ({ target }: DoneProps) => {
     target.kind === 'apps' &&
     run?.kind === 'apps' &&
     run.apps.some((app) => app.save !== true)
-  const onValidation = useCallback(
-    () => links.open(VALIDATION_REPORT_URL),
-    [links]
-  )
+  const onValidation = useCallback(() => {
+    if (run)
+      links.open(validationReportUrl({ run, target, appVersion, system }))
+  }, [appVersion, links, run, system, target])
 
   return (
     <OutcomeBox
@@ -60,9 +60,11 @@ export const Done = ({ target }: DoneProps) => {
               {t('install.done.manageAutomatic')}
             </Button>
           ) : null}
-          <Button variant="ghost" onPress={onValidation}>
-            {t('install.done.validation')}
-          </Button>
+          {target.saveMode === 'all' ? null : (
+            <Button variant="ghost" onPress={onValidation}>
+              {t('install.done.validation')}
+            </Button>
+          )}
         </>
       }
     >

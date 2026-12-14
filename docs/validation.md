@@ -39,7 +39,7 @@ Apple TV and Vision Pro pairing/install support exists in the engine but is expl
 
 ## Reporting a result
 
-Use the [device validation report](https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml). Include the Signet version, computer OS, device model class, iOS/iPadOS version, connection type, flow, and result.
+Use the [device validation report](https://github.com/praveetgupta/signet/issues/new?template=device-validation.yml). Include the Signet version, computer OS, device model class, iOS/iPadOS version, connection type, flow, and result. The successful-install validation action prefills the fields it already knows without identifiers or secrets; correct the computer OS version and anything else before submitting.
 
 Never include:
 

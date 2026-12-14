@@ -1164,5 +1164,8 @@ describe('the Preload page', () => {
         name: t('install.done.manageAutomatic')
       })
     ).toBeNull()
+    expect(
+      screen.queryByRole('button', { name: t('install.done.validation') })
+    ).toBeNull()
   }, 15_000)
 })
