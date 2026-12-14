@@ -42,6 +42,7 @@ export type Problem =
   | 'extra-key'
   | 'not-a-string'
   | 'invalid-icu'
+  | 'placeholder-artifact'
   | 'placeholder-mismatch'
 
 export type Issue = {

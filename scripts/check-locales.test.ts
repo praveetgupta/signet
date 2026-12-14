@@ -58,6 +58,7 @@ describe('checkLocales', () => {
       'de devices invalid-icu',
       'de greeting placeholder-mismatch',
       'de broken not-a-string',
+      'de artifact placeholder-artifact',
       'en broken invalid-icu'
     ])
   })

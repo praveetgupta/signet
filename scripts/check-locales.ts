@@ -2,7 +2,8 @@
  * Checks the UI's locale files against `en.json`, the source of truth:
  *  - every language listed in `status.json` has its file, each as "source", "draft" or "reviewed";
  *  - no language has a key `en.json` lacks;
- *  - every message is valid ICU MessageFormat and uses the same arguments (name and type) as English;
+ *  - every message is valid ICU MessageFormat, uses the same arguments (name and type) as English, and contains
+ *    no machine-translation placeholder artifacts;
  * then reports each language's completion (non-empty messages; a missing or empty one falls back to English).
  *
  * Translations can land as far as they are done: a missing message is not a problem, and a file that `status.json`
@@ -28,6 +29,18 @@ const STATUS_FILE = 'status.json'
 const SOURCE = 'en'
 const STATUSES = ['source', 'draft', 'reviewed'] as const
 const PERCENT = 100
+// Leftover machine-translation placeholders have appeared as uppercase Q/X/Z or BRAND token fragments. The composite
+// pattern also catches a transliterated token such as JITQ1: a longer uppercase token containing Q immediately before a digit.
+const COMPOSITE_ARTIFACT = /\b[A-Z0-9]*Q\d[A-Z0-9]*\b/
+const FRAGMENT_ARTIFACT = /\b(?:[ZXQ]{3,}|BRANDQ)[A-Z0-9]*/
+const BRAND_ARTIFACT = /\b[A-Z0-9]*BRAND[A-Z0-9]*\b/
+
+const artifactOf = (text: string): string | undefined => {
+  const composite = text.match(COMPOSITE_ARTIFACT)
+  if (composite && composite[0].length >= 4) return composite[0]
+
+  return text.match(FRAGMENT_ARTIFACT)?.[0] ?? text.match(BRAND_ARTIFACT)?.[0]
+}
 
 /** Flattens nested JSON into dotted keys: `{ a: { b: "x" } }` → `a.b` → "x". Non-object leaves are kept as is. */
 export const flatten = (tree: unknown, prefix = ''): Map<string, unknown> => {
@@ -137,6 +150,16 @@ const checkMessage = (
       { language, key, problem: 'not-a-string', detail: 'messages are strings' }
     ]
   if (text === '') return [] // untranslated: falls back to English
+  const artifact = artifactOf(text)
+  if (artifact)
+    return [
+      {
+        language,
+        key,
+        problem: 'placeholder-artifact',
+        detail: `machine-translation placeholder artifact ${artifact}`
+      }
+    ]
   const parsed = parseMessage(text)
   if (!parsed.elements)
     return [

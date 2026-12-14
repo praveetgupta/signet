@@ -17,7 +17,7 @@ The release notes stay in English.
 ## How a translation reaches users
 
 1. A translator opens a pull request with the language's file.
-2. CI checks it like any other change: `pnpm check:locales` fails on a key `en.json` doesn't have, broken ICU syntax or placeholders that differ from English. A string that isn't translated yet is fine: it shows in English.
+2. CI checks it like any other change: `pnpm check:locales` fails on a key `en.json` doesn't have, broken ICU syntax, placeholders that differ from English or machine-translation placeholder artifacts. A string that isn't translated yet is fine: it shows in English.
 3. A maintainer merges it, and the next app release ships it.
 
 **A language ships when `status.json` lists it.** A language's file can sit in the repository half done: the app offers only the languages in `packages/ui/src/locales/status.json`, and `check:locales` lists the others as "not shipped". Add a language there once it is mostly translated (about 90 %), as `"draft"`; the language picker labels drafts. Set it to `"reviewed"` once a native speaker has read the whole of it.
