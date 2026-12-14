@@ -16,7 +16,7 @@ import {
   rewriteInfoPlist,
   rewriteNestedId,
   withAltAppGroups,
-  withAltDeviceId
+  withAltKitIdentity
 } from '@signer/domain/bundle/info-plist.ts'
 import { INFO_PLIST } from '@signer/domain/bundle/layout.ts'
 import {
@@ -128,7 +128,7 @@ const reconciledInfoPlist = (
   target: ReconcileTarget,
   deviceUdid: string | undefined
 ): PlistDict => {
-  const info = withAltDeviceId(
+  const info = withAltKitIdentity(
     rewriteInfoPlist(bundle.infoPlist, target.bundleId, target.rewrite),
     deviceUdid
   )

@@ -179,6 +179,7 @@ describe('reconcileForSideload', () => {
     expect(app.CFBundleIdentifier).toBe(NEW_MAIN)
     expect(app.ALTAppGroups).toEqual([`group.com.ipaforge.fixture.app.${TEAM}`])
     expect(app.ALTDeviceID).toBeUndefined()
+    expect(app.ALTServerID).toBeUndefined()
     expect(app.BGTaskSchedulerPermittedIdentifiers).toEqual([
       `${NEW_MAIN}.refresh`
     ])
@@ -204,7 +205,7 @@ describe('reconcileForSideload', () => {
     ).toBe(`${TEAM}.${NEW_MAIN}.ext`)
   })
 
-  it('replaces existing AltKit device IDs with the target device UDID', async () => {
+  it('replaces existing AltKit device IDs and adds an empty no-preference server marker', async () => {
     const tree = loadTree()
     for (const path of ['Info.plist', 'PlugIns/Ext.appex/Info.plist']) {
       writeInfo(tree, path, {
@@ -215,10 +216,41 @@ describe('reconcileForSideload', () => {
 
     await reconcileForSideload(tree, await baseOptions(), silentLogger)
 
-    expect(infoOf(tree, 'Info.plist').ALTDeviceID).toBe(DEVICE)
-    expect(infoOf(tree, 'PlugIns/Ext.appex/Info.plist').ALTDeviceID).toBe(
-      DEVICE
+    for (const path of ['Info.plist', 'PlugIns/Ext.appex/Info.plist']) {
+      expect(infoOf(tree, path).ALTDeviceID).toBe(DEVICE)
+      expect(infoOf(tree, path).ALTServerID).toBe('')
+    }
+  })
+
+  it('preserves an existing AltKit preferred-server value', async () => {
+    const tree = loadTree()
+    writeInfo(tree, 'Info.plist', {
+      ...infoOf(tree, 'Info.plist'),
+      ALTDeviceID: '00000000-SHIPPED-PLACEHOLDER',
+      ALTServerID: 'preferred-server'
+    })
+
+    await reconcileForSideload(tree, await baseOptions(), silentLogger)
+
+    expect(infoOf(tree, 'Info.plist').ALTServerID).toBe('preferred-server')
+  })
+
+  it('does not add AltKit server compatibility without a target device', async () => {
+    const tree = loadTree()
+    writeInfo(tree, 'Info.plist', {
+      ...infoOf(tree, 'Info.plist'),
+      ALTDeviceID: '00000000-SHIPPED-PLACEHOLDER'
+    })
+
+    const withoutDevice = { ...(await baseOptions()) }
+    delete withoutDevice.deviceUdid
+
+    await reconcileForSideload(tree, withoutDevice, silentLogger)
+
+    expect(infoOf(tree, 'Info.plist').ALTDeviceID).toBe(
+      '00000000-SHIPPED-PLACEHOLDER'
     )
+    expect(infoOf(tree, 'Info.plist').ALTServerID).toBeUndefined()
   })
 
   it('makes wildcard application-identifiers concrete', async () => {

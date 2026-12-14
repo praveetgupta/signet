@@ -21,3 +21,5 @@ export const BG_TASK_SCHEDULER_PERMITTED_IDENTIFIERS =
 export const ALT_APP_GROUPS = 'ALTAppGroups'
 /** AltKit's target-device UDID key; installers replace an existing value with the device being installed to. */
 export const ALT_DEVICE_ID = 'ALTDeviceID'
+/** AltKit's preferred-server key; Signet uses an empty value as a no-preference marker, never a fabricated identity. */
+export const ALT_SERVER_ID = 'ALTServerID'

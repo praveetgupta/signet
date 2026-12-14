@@ -1,6 +1,7 @@
 import {
   ALT_APP_GROUPS,
   ALT_DEVICE_ID,
+  ALT_SERVER_ID,
   BG_TASK_SCHEDULER_PERMITTED_IDENTIFIERS,
   CF_BUNDLE_IDENTIFIER,
   NS_EXTENSION,
@@ -116,14 +117,22 @@ export const rewriteInfoPlist = (
 export const altAppGroupsOf = (info: PlistDict): string[] =>
   stringsOf(info[ALT_APP_GROUPS])
 
-/** Replaces an existing AltKit target-device value; apps without the convention's key do not gain one. */
-export const withAltDeviceId = (
+/**
+ * Replaces an existing AltKit target-device value and, when the app has no preferred-server
+ * value, adds an explicitly empty one. That names no real server, so normal AltKit discovery
+ * falls back to an available AltServer; apps without the convention's device key gain neither key.
+ */
+export const withAltKitIdentity = (
   info: PlistDict,
   deviceUdid: string | undefined
-): PlistDict =>
-  deviceUdid && ALT_DEVICE_ID in info
-    ? assignKey(info, ALT_DEVICE_ID, deviceUdid)
-    : info
+): PlistDict => {
+  if (!deviceUdid || !(ALT_DEVICE_ID in info)) return info
+  const withDevice = assignKey(info, ALT_DEVICE_ID, deviceUdid)
+
+  return ALT_SERVER_ID in withDevice
+    ? withDevice
+    : assignKey(withDevice, ALT_SERVER_ID, '')
+}
 
 /** Lists the app's `ALTAppGroups` in an extension's Info.plist too (none listed: unchanged). */
 export const withAltAppGroups = (

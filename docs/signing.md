@@ -225,10 +225,13 @@ The golden inputs and Apple outputs live in `fixtures/signer/` ([README](../fixt
 | Extension IDs must start with the app's ID | installd rejects them otherwise (`signer.extension_prefix`) |
 | The app's `ALTAppGroups` is written into every extension and watch app | Extensions look up the shared app group at runtime |
 | An existing `ALTDeviceID` becomes the target device's UDID | AltKit apps use it for refresh/install/JIT operations; apps without the key do not gain it |
+| A missing `ALTServerID` becomes an empty no-preference marker | It lets AltKit consumers such as UTM use their AltServer integration without inventing or preferring a server identity; an existing value is preserved, and no marker is added when there is no target device |
 | Concrete keychain groups are kept under the new team | When a profile grants `<TEAMID>.*`, the executable's own `keychain-access-groups` are re-prefixed with the team and signed if the profile allows them; anything dropped is logged. The old team comes from the executable's team identifier or application-identifier, else from its groups' own prefix: an extension may declare its app's groups without naming a team (LiveContainer's LiveProcess does), and they move with the app's |
 | Team ID is written into every binary | Mixed or missing team IDs crash the app at launch |
 | Encrypted (App Store) binaries are refused | FairPlay-encrypted apps cannot be re-signed; you need a decrypted IPA |
 | 16 KB code pages for iOS 16+, SHA-1 + SHA-256 below iOS 11 | Matches Apple `codesign` 26 |
+
+The empty `ALTServerID` is deliberately not a UUID and does not identify Signet as an AltServer. It is written only together with a real target-device `ALTDeviceID`, and existing server values are left alone. AltKit therefore does not prefer a real server, so an app can fall back to any AltServer it discovers; UTM uses mere key presence to enable that upstream path and may then send the device UDID/process ID required by an AltJIT request to the discovered local server. Bonjour server IDs are public hints rather than authentication. iOS still mediates local-network access, and Signet neither runs nor impersonates that server.
 
 ## Error codes
 

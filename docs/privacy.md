@@ -54,6 +54,8 @@ Signet contacts network services for the feature being used, plus the signed upd
 
 Device communication happens locally over USB or your local network. Pairing records and device trust state remain on the computer and device. The Devices screen abbreviates the UDID so it is not exposed in casual screenshots; copying the whole identifier is a separate deliberate action.
 
+When an installed app already uses AltKit, Signet writes the target device's UDID into that app's existing `ALTDeviceID` key so the integration can work on the intended device. If the app lacks `ALTServerID`, Signet writes an empty no-preference marker rather than a server identity. This can enable the app's own AltServer integration: UTM, for example, may contact a discovered local AltServer for JIT and send the device UDID/process ID required by that request. Signet does not run or impersonate the server; iOS still controls local-network access.
+
 ## Third parties
 
 Apple, GitHub, Sigstore, SideStore, anisette-server operators, app-source operators, app release hosts, and the third-party apps you install have their own privacy practices. Signet does not control what those services or apps log or transmit once you use them. Public anisette servers are community infrastructure; you can choose another server or run your own in Signet's settings.

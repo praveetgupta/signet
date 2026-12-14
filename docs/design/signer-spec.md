@@ -747,9 +747,21 @@ rules, which do not omit `.DS_Store`, `Info.plist` or `PkgInfo`.
 - **Signet**: `inspectIpa` applies the prefix rule to every `.appex` (`PlugIns/`, `Extensions/`,
   `Watch/*.app/PlugIns/`) and watch app before any Apple call; `planSideloadIdentity` derives
   `<orig>.<TEAMID>`, the nested IDs and `group.<newMainBundleID>` from the inspection.
-- **AltKit device ID**: when a bundle's Info.plist already has `ALTDeviceID`, Signet replaces it with
-  the target device's UDID, matching AltServer's install-time rewrite. Apps without the key do not gain
-  it. Signet does not invent `ALTServerID`, because it is not an AltServer instance.
+- **AltKit install identity**: when a bundle's Info.plist already has `ALTDeviceID` and a target device is
+  known, Signet replaces it with the target device's UDID, matching AltServer's install-time rewrite
+  (`ALTDeviceManager+Installation.swift` writes both keys when `ALTDeviceID` is present). If
+  `ALTServerID` is absent, Signet writes an explicitly empty string. That value is not a server identity and
+  does not claim Signet is an AltServer: it names no legitimate server, so normal AltKit discovery uses the
+  documented fallback to another available AltServer (`ServerManager.swift`; AltStore's README says the
+  preferred ID is not strictly necessary for that reason). Bonjour server IDs are public hints rather than
+  authentication, so the fallback's local-network trust boundary exists with or without this marker. Some
+  consumers (notably UTM) require the key merely to be present before trying AltJIT, so omitting it would
+  disable that upstream integration entirely. An existing `ALTServerID` is preserved rather than overwritten
+  with a guess. Apps without `ALTDeviceID` gain neither key, and signing without a target device leaves both
+  unchanged. The marker can enable the app's own AltServer behavior: UTM, for example, may automatically
+  contact a local AltServer and send the device UDID/process ID AltKit's JIT request requires. That is upstream
+  behavior using the app's declared local-network access, not a Signet server or a fabricated preferred
+  identity.
 
 ### 8.2 Entitlements
 
