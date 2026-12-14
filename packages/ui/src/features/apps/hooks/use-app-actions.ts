@@ -4,7 +4,11 @@ import { useTranslation } from 'react-i18next'
 
 import { ErrorCode, SignetError } from '@signet/kernel'
 import { REFRESH_PLAN_KEY } from '@ui/features/apps/constants.ts'
-import type { AppView, RefreshOptions } from '@ui/features/apps/types.ts'
+import type {
+  AppView,
+  RefreshOptions,
+  RefreshTarget
+} from '@ui/features/apps/types.ts'
 import { automaticAttention } from '@ui/features/apps/utils/attention.ts'
 import { canRetryAutomatically } from '@ui/features/apps/utils/automatic-retry.ts'
 import { refreshBatch } from '@ui/features/apps/utils/refresh-batch.ts'
@@ -133,22 +137,13 @@ export const useAppActions = () => {
   /** Plans and starts one team's refresh; returns whether its run was given to the run store. */
   const refreshGroup = async (
     group: readonly AppView[],
+    target: RefreshTarget,
+    finalAttempt: boolean,
     options: RefreshOptions,
     queueBehind: boolean
   ): Promise<boolean> => {
     const first = group[0]
     if (!(device && account && first)) return false
-    const finalAttempt = group.some(
-      (view) => options.isFinalAttempt?.(view) === true
-    )
-    const target = {
-      udid: device.udid,
-      accountId: account.id,
-      teamId: first.app.teamId
-    }
-    // Synchronous, before the first await: automatic refresh can reserve its bounded attempt without a second
-    // render slipping in and asking Apple twice.
-    options.onAttempt?.(group, target)
     // Manual refresh may go on without Apple's answer (the run then shows what's wrong). So may an automatic
     // refresh when sign-in is needed, once the window is shown, when the failure is one waiting cannot fix, or
     // when this is its final bounded try. A passing failed check is postponed, since the run could otherwise
@@ -251,9 +246,32 @@ export const useAppActions = () => {
 
     // One run signs with one team. Apps signed by different teams must keep those teams (and with them their
     // data), so each team gets its own planned run; the active-run store starts the later ones after completion.
+    const prepared = groupsByTeam(candidates).flatMap((group) => {
+      const first = group[0]
+      if (!first) return []
+
+      return [
+        {
+          group,
+          target: {
+            udid: device.udid,
+            accountId: account.id,
+            teamId: first.app.teamId
+          },
+          finalAttempt: group.some(
+            (view) => options.isFinalAttempt?.(view) === true
+          )
+        }
+      ]
+    })
+    // Every team's bounded try is reserved synchronously, before the first Apple answer can be awaited. Reserving
+    // only the group currently being planned lets a render in that gap start the later teams again.
+    for (const { group, target } of prepared) options.onAttempt?.(group, target)
     let started = false
-    for (const group of groupsByTeam(candidates))
-      started = (await refreshGroup(group, options, started)) || started
+    for (const { group, target, finalAttempt } of prepared)
+      started =
+        (await refreshGroup(group, target, finalAttempt, options, started)) ||
+        started
 
     return started
   }

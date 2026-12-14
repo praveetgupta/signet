@@ -1,7 +1,7 @@
 // The Apps page against the fake Engine over the rpc memory transport: the installed apps soonest first with their
 // expiry and source, Refresh and Update (a run, then the list read again), Remove, other tools' apps, an expired
 // app refreshed by hand or by itself, a failed refresh, and the automatic-refresh settings.
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
@@ -388,6 +388,57 @@ describe('the Apps page', () => {
         NEW_PROFILE_EXPIRY
       )
     })
+  })
+
+  it('reserves every automatic team before the first certificate answer', async () => {
+    const backing = createFakeEngine({
+      scenario: 'apps-expired-two-teams',
+      delayMs: 0,
+      appleDelayMs: 0,
+      condensedRuns: true
+    })
+    const originalPlan = backing.refreshPlan
+    let openFirstPlan!: () => void
+    const firstPlanGate = new Promise<void>((resolve) => {
+      openFirstPlan = resolve
+    })
+    let firstTeamPlan = true
+    const plans = vi
+      .spyOn(backing, 'refreshPlan')
+      .mockImplementation(async (query, signal) => {
+        if (query.teamId === 'FAKETEAM01' && firstTeamPlan) {
+          firstTeamPlan = false
+          await firstPlanGate
+        }
+
+        return originalPlan(query, signal)
+      })
+    const refreshRuns = vi.spyOn(backing, 'refreshApps')
+    const engine = createFakeEngineClient({
+      delayMs: 0,
+      appleDelayMs: 0,
+      overrides: backing
+    })
+
+    const rendered = await renderApp('/apps', { engine })
+    await screen.findByRole('list', { name: t('apps.list.title') })
+    await waitFor(() => expect(plans).toHaveBeenCalledTimes(1))
+    const saved = JSON.parse(
+      rendered.services.preferences.read(AutoRefreshKey.attempts) ?? '{}'
+    ) as { attempts?: Record<string, unknown> }
+    expect(Object.keys(saved.attempts ?? {})).toHaveLength(2)
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    })
+
+    expect(plans).toHaveBeenCalledTimes(1)
+    openFirstPlan()
+    await waitFor(() => expect(refreshRuns).toHaveBeenCalledTimes(2), {
+      timeout: 8000
+    })
+    expect(plans.mock.calls.map(([query]) => query.teamId).slice(0, 2)).toEqual(
+      ['FAKETEAM01', 'FAKETEAM02']
+    )
   })
 
   it('tries automatic refresh again after a passing failure instead of giving up for that expiry', async () => {

@@ -72,6 +72,7 @@ export type RefreshTarget = {
 }
 
 export type RefreshOptions = {
+  /** Called synchronously for every signing team before the first certificate check is awaited. */
   readonly onAttempt?: (
     views: readonly AppView[],
     target: RefreshTarget
