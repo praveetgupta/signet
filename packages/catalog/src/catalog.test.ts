@@ -825,6 +825,18 @@ describe('release resolution', () => {
     })
   })
 
+  it('treats an app missing from the catalog as a gone source, not a network failure', async () => {
+    const catalog = createCatalog({
+      http: fakeHttp({}).client,
+      store: memoryStore(),
+      config: { manifestUrl: 'https://example.invalid/m.json' }
+    })
+
+    await expect(catalog.app('removed-example')).rejects.toMatchObject({
+      code: ErrorCode.ReleaseSourceGone
+    })
+  })
+
   it('uses the release page for a pinned fixed-tag release whose asset predates GitHub digests', async () => {
     const http = fakeHttp({
       'api.github.com/repos/ish-app/ish/releases/tags/builds%2F494': () =>

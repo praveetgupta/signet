@@ -148,7 +148,7 @@ export const createCatalog = (input: CatalogDepsInput): Catalog => {
       (candidate) => candidate.id === appId
     )
     if (!found)
-      throw new SignetError(ErrorCode.CatalogUnavailable, {
+      throw new SignetError(ErrorCode.ReleaseSourceGone, {
         message: `unknown app ${appId}`,
         data: { appId }
       })
