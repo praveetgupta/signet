@@ -12,6 +12,12 @@ const computers = {
 export const systemReportName = (system: HostSystem): string =>
   computers[system]
 
+/** The most exact host detail Signet can truthfully prefill, falling back to the OS family. */
+export const computerReportName = (
+  system: HostSystem,
+  detail?: string
+): string => detail ?? systemReportName(system)
+
 /** The device model and iOS version maintainers need, with Apple's model identifier kept beside the name. */
 export const deviceVersionText = (
   productType: string,

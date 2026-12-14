@@ -76,12 +76,17 @@ const target = (kind: RunTarget['kind']): RunTarget => ({
   appleId: SECRET_ACCOUNT
 })
 
-const report = (run: ActiveRun, system: HostSystem = 'linux') => {
+const report = (
+  run: ActiveRun,
+  system: HostSystem = 'linux',
+  systemDetail?: string
+) => {
   const url = validationReportUrl({
     run,
     target: target(run.kind),
     appVersion: '0.0.0-test',
-    system
+    system,
+    systemDetail
   })
   expect(decodeURIComponent(url)).not.toContain(SECRET_ACCOUNT)
   expect(decodeURIComponent(url)).not.toContain(SECRET_UDID)
@@ -150,5 +155,15 @@ describe('validationReportUrl', () => {
 
     expect(url.searchParams.get('computer')).toBe('Windows')
     expect(url.searchParams.get('flow')).toBe('Something else')
+  })
+
+  it('uses the exact host OS detail the desktop exposes instead of only its family', () => {
+    const url = report(
+      sidestoreRun('sidestore'),
+      'windows',
+      'Windows 10.0.26200'
+    )
+
+    expect(url.searchParams.get('computer')).toBe('Windows 10.0.26200')
   })
 })

@@ -6,6 +6,7 @@ import type { DiagnosticsFacts } from '@ui/features/install/run/types.ts'
  */
 export const diagnosticsText = ({
   appVersion,
+  computer,
   code,
   step,
   install,
@@ -14,6 +15,7 @@ export const diagnosticsText = ({
   [
     'Signet diagnostics',
     `version: ${appVersion}`,
+    `computer: ${computer}`,
     `code: ${code}`,
     `step: ${step}`,
     `install: ${install}`,

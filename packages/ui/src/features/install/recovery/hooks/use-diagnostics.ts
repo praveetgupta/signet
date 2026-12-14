@@ -7,6 +7,7 @@ import type {
 import { diagnosticsText } from '@ui/features/install/run/utils/diagnostics-text.ts'
 import { installLine } from '@ui/features/install/run/utils/install-line.ts'
 import {
+  computerReportName,
   deviceReportOf,
   deviceVersionText
 } from '@ui/features/install/run/utils/report-facts.ts'
@@ -28,7 +29,7 @@ export const useDiagnostics = (
 ): { readonly facts: DiagnosticsFacts; readonly text: string } => {
   const { i18n } = useTranslation()
   const en = i18n.getFixedT('en')
-  const { appVersion } = useUiServices()
+  const { appVersion, system, systemDetail } = useUiServices()
   const labelKey = stepLabel(run, failure.stepId)
   const info = target.check?.info
   const step = labelKey
@@ -45,6 +46,7 @@ export const useDiagnostics = (
     device = deviceVersionText(info.productType, info.productVersion)
   const facts = {
     appVersion,
+    computer: computerReportName(system, systemDetail),
     code: failure.error.code,
     step,
     install: installLine(run, en),

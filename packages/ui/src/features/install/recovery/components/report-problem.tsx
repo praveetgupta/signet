@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 
 import { issueUrl } from '@ui/features/install/recovery/utils/issue-url.ts'
 import type { DiagnosticsFacts } from '@ui/features/install/run/types.ts'
-import { systemReportName } from '@ui/features/install/run/utils/report-facts.ts'
 import { useUiServices } from '@ui/hooks/use-ui-services.ts'
 
 type ReportProblemProps = {
@@ -18,15 +17,8 @@ type ReportProblemProps = {
  */
 export const ReportProblem = ({ facts, diagnostics }: ReportProblemProps) => {
   const { t } = useTranslation()
-  const { links, system } = useUiServices()
-  const onReport = () =>
-    links.open(
-      issueUrl({
-        facts,
-        platform: systemReportName(system),
-        diagnostics
-      })
-    )
+  const { links } = useUiServices()
+  const onReport = () => links.open(issueUrl({ facts, diagnostics }))
 
   return (
     <div className="flex flex-wrap items-center gap-2">

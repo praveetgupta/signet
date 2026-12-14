@@ -16,6 +16,7 @@ import {
   NOTIFICATIONS_GLOBAL
 } from '@desktop/shared/notifications.ts'
 import { RPC_PORT_CHANNEL } from '@desktop/shared/rpc-channel.ts'
+import { SYSTEM_INFO_GLOBAL } from '@desktop/shared/system-info.ts'
 import type { LoginAtLoginState } from '@desktop/shared/types.ts'
 import { UPDATES_PORT_CHANNEL } from '@desktop/shared/updates-channel.ts'
 
@@ -76,7 +77,7 @@ describe('the preload', () => {
     expect(
       electron.ipcRenderer.on.mock.calls.map(([channel]) => channel)
     ).toEqual([RPC_PORT_CHANNEL, UPDATES_PORT_CHANNEL])
-    expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledTimes(3)
+    expect(electron.contextBridge.exposeInMainWorld).toHaveBeenCalledTimes(4)
     const [fileKey, fileApi] = electron.contextBridge.exposeInMainWorld.mock
       .calls[0] as unknown as [
       string,
@@ -118,6 +119,11 @@ describe('the preload', () => {
     ]
     expect(notificationsKey).toBe(NOTIFICATIONS_GLOBAL)
     expect(Object.keys(notificationsApi)).toEqual(['showAttention'])
+    const [systemKey, systemApi] = electron.contextBridge.exposeInMainWorld.mock
+      .calls[3] as unknown as [string, { detail: string }]
+    expect(systemKey).toBe(SYSTEM_INFO_GLOBAL)
+    expect(Object.keys(systemApi)).toEqual(['detail'])
+    expect(systemApi.detail).toBe('Linux')
     const attention = {
       kind: 'automatic-refresh-question',
       title: 'title',

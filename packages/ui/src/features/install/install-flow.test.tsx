@@ -192,7 +192,9 @@ describe('installing SideStore', () => {
     )
     await waitFor(() => expect(clipboard.written).toHaveLength(1))
     const [diagnostics] = clipboard.written
+    expect(diagnostics).toContain('computer: Linux')
     expect(diagnostics).toContain('code: device.locked')
+    expect(diagnostics).toContain('computer: Linux')
     expect(diagnostics).toContain(
       'device: iPhone 16 Pro (iPhone17,1), iOS 26.1'
     )

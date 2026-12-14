@@ -35,6 +35,8 @@ export type UiServices = {
   readonly links: LinkOpener
   /** The system the host runs on, for fixes that differ between macOS, Windows and Linux. */
   readonly system: HostSystem
+  /** The host OS family and version when Electron knows it, for user-initiated reports only. */
+  readonly systemDetail?: string
   /** The desktop host's close-to-background preference; absent in a plain browser and in tests unless provided. */
   readonly backgroundMode?: BackgroundModeHost
   /** Native attention notifications for an unattended run; absent where the host cannot show them. */

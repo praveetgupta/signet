@@ -23,7 +23,7 @@ export const Done = ({ target }: DoneProps) => {
   const { t } = useTranslation()
   const { run, dismiss } = useRun()
   const preload = usePreloadList()
-  const { appVersion, links, system } = useUiServices()
+  const { appVersion, links, system, systemDetail } = useUiServices()
   const navigate = useNavigate()
   // The apps are installed: the Preload page starts again with an empty list.
   const onDone = () => {
@@ -41,8 +41,10 @@ export const Done = ({ target }: DoneProps) => {
     run.apps.some((app) => app.save !== true)
   const onValidation = useCallback(() => {
     if (run)
-      links.open(validationReportUrl({ run, target, appVersion, system }))
-  }, [appVersion, links, run, system, target])
+      links.open(
+        validationReportUrl({ run, target, appVersion, system, systemDetail })
+      )
+  }, [appVersion, links, run, system, systemDetail, target])
 
   return (
     <OutcomeBox

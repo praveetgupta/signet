@@ -22,6 +22,17 @@ describe('createBrowserServices', () => {
     expect(services.notifications).toBe(notifications)
   })
 
+  it('passes an exposed host OS detail through to the UI services', () => {
+    const services = createBrowserServices(window, {
+      logLevel: 'info',
+      engine: engineClient,
+      appVersion: 'test',
+      systemDetail: 'macOS 26.1'
+    })
+
+    expect(services.systemDetail).toBe('macOS 26.1')
+  })
+
   it('leaves attention notifications absent where the host does not expose them', () => {
     const services = createBrowserServices(window, {
       logLevel: 'info',
@@ -30,5 +41,6 @@ describe('createBrowserServices', () => {
     })
 
     expect(services.notifications).toBeUndefined()
+    expect(services.systemDetail).toBeUndefined()
   })
 })

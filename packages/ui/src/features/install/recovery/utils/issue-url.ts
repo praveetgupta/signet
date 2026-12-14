@@ -17,11 +17,9 @@ const diagnosticsForUrl = (diagnostics: string): string => {
  */
 export const issueUrl = ({
   facts,
-  platform,
   diagnostics
 }: {
   readonly facts: DiagnosticsFacts
-  readonly platform: string
   readonly diagnostics: string
 }): string => {
   const query = new URLSearchParams()
@@ -29,7 +27,7 @@ export const issueUrl = ({
   query.set('title', `Install failed: ${facts.code}`)
   query.set('what', `Signet failed with error code \`${facts.code}\`.`)
   query.set('version', facts.appVersion)
-  query.set('platform', platform)
+  query.set('platform', facts.computer)
   if (facts.device !== 'unknown') query.set('device', facts.device)
   query.set('logs', diagnosticsForUrl(diagnostics))
 

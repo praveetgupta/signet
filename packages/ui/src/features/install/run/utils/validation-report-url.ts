@@ -1,8 +1,8 @@
 import type { RunTarget } from '@ui/features/install/run/types.ts'
 import {
+  computerReportName,
   deviceReportOf,
-  deviceVersionText,
-  systemReportName
+  deviceVersionText
 } from '@ui/features/install/run/utils/report-facts.ts'
 import type { HostSystem } from '@ui/services/system/types.ts'
 import type { ActiveRun } from '@ui/state/active-run/types.ts'
@@ -42,18 +42,20 @@ export const validationReportUrl = ({
   run,
   target,
   appVersion,
-  system
+  system,
+  systemDetail
 }: {
   readonly run: ActiveRun
   readonly target: RunTarget
   readonly appVersion: string
   readonly system: HostSystem
+  readonly systemDetail?: string | undefined
 }): string => {
   const parameters = new URLSearchParams()
   const info = target.check?.info
   const deviceReport = deviceReportOf(run)
   parameters.set('version', appVersion)
-  parameters.set('computer', systemReportName(system))
+  parameters.set('computer', computerReportName(system, systemDetail))
   if (deviceReport?.kind === 'device') {
     parameters.set(
       'device',

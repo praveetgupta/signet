@@ -33,6 +33,8 @@ export type BrowserServicesOptions = {
   readonly backgroundMode?: BackgroundModeHost
   /** The desktop host's native attention notifications, when its preload exposed them. */
   readonly notifications?: AttentionNotificationsHost
+  /** The desktop host's OS family and version, when its preload exposed it. */
+  readonly systemDetail?: string
 }
 
 /**
@@ -48,7 +50,8 @@ export const createBrowserServices = (
     droppedFileId = async (file) => file.name,
     updates = createFixedUpdateSource(),
     backgroundMode,
-    notifications
+    notifications,
+    systemDetail
   }: BrowserServicesOptions
 ): UiServices => {
   // Every record goes to the Engine's log buffer (it keeps those at its own level), so the log viewer shows the
@@ -77,6 +80,7 @@ export const createBrowserServices = (
     system: hostSystem(host.navigator.userAgent),
     ...(backgroundMode ? { backgroundMode } : {}),
     ...(notifications ? { notifications } : {}),
+    ...(systemDetail ? { systemDetail } : {}),
     appVersion,
     updates
   }

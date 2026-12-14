@@ -45,3 +45,17 @@ export type NotificationBridgeDeps = {
     invoke(channel: string, input?: unknown): Promise<unknown>
   }
 }
+
+/** The sandboxed process's narrow OS-detail surface; Electron adds `getSystemVersion`, plain Node tests need not. */
+export type SystemInfoProcess = {
+  readonly platform: string
+  readonly getSystemVersion?: () => string
+}
+
+/** The parts of Electron's context bridge and process the system-info bridge uses. */
+export type SystemInfoBridgeDeps = {
+  readonly contextBridge: {
+    exposeInMainWorld(key: string, api: unknown): void
+  }
+  readonly systemProcess: SystemInfoProcess
+}

@@ -42,6 +42,8 @@ export type SummaryItem = {
 /** The lines of a diagnostics text, already worded. */
 export type DiagnosticsFacts = {
   readonly appVersion: string
+  /** The host OS detail or family, such as "Windows 10.0.26200". */
+  readonly computer: string
   readonly code: string
   /** "Install on the device (install-0)". */
   readonly step: string

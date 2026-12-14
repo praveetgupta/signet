@@ -4,6 +4,7 @@ import { issueUrl } from '@ui/features/install/recovery/utils/issue-url.ts'
 
 const facts = {
   appVersion: '0.0.0-test',
+  computer: 'Linux 6.17.0-8-generic',
   code: 'device.locked',
   step: 'Install on the device (install-0)',
   install: 'SideStore, Stable (sidestore, stable)',
@@ -15,7 +16,6 @@ describe('issueUrl', () => {
     const url = new URL(
       issueUrl({
         facts,
-        platform: 'Linux',
         diagnostics: 'Signet diagnostics\ncode: device.locked'
       })
     )
@@ -29,7 +29,7 @@ describe('issueUrl', () => {
       'Signet failed with error code `device.locked`.'
     )
     expect(url.searchParams.get('version')).toBe('0.0.0-test')
-    expect(url.searchParams.get('platform')).toBe('Linux')
+    expect(url.searchParams.get('platform')).toBe('Linux 6.17.0-8-generic')
     expect(url.searchParams.get('device')).toBe(
       'iPhone 16 Pro (iPhone17,1), iOS 26.1'
     )
@@ -41,7 +41,7 @@ describe('issueUrl', () => {
 
   it('bounds very large batch diagnostics so GitHub does not reject the URL', () => {
     const diagnostics = `Signet diagnostics\n${'long-app-name 1.0 (file), '.repeat(200)}`
-    const url = new URL(issueUrl({ facts, platform: 'Linux', diagnostics }))
+    const url = new URL(issueUrl({ facts, diagnostics }))
     const logs = url.searchParams.get('logs') ?? ''
 
     expect(diagnostics.length).toBeGreaterThan(2_000)
@@ -55,7 +55,6 @@ describe('issueUrl', () => {
     const url = new URL(
       issueUrl({
         facts: { ...facts, device: 'unknown' },
-        platform: 'Windows',
         diagnostics: 'Signet diagnostics'
       })
     )
