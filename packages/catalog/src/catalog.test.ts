@@ -384,6 +384,17 @@ describe('manifest', () => {
     expect(supportsIos(app, '15.0')).toBe(true)
   })
 
+  it('recommends LiveContainer + SideStore Nightly because its fixed stable embeds a broken SideStore', () => {
+    const app = DEFAULT_MANIFEST.apps.find(
+      (candidate) => candidate.id === 'livecontainer-sidestore'
+    )
+
+    expect(app).toBeDefined()
+    if (!app) throw new Error('livecontainer-sidestore missing')
+    expect(recommendedChannel(app, '15.0')).toBe('nightly')
+    expect(recommendedChannel(app)).toBe('nightly')
+  })
+
   it('falls back to the built-in manifest when the remote one is unavailable or invalid', async () => {
     const http = fakeHttp({
       'sources.json': () => respond(200, '{"version": 2}')
@@ -464,18 +475,18 @@ describe('manifest', () => {
 describe('release resolution', () => {
   it("uses GitHub's asset digest when there is one", async () => {
     const http = fakeHttp({
-      'SideStore/SideStore/releases/latest': () =>
-        respond(200, githubRelease('SideStore.ipa', ipaSha))
+      'hrydgard/ppsspp/releases/latest': () =>
+        respond(200, githubRelease('PPSSPP-iOS-v0.7.0.ipa', ipaSha))
     })
     const catalog = createCatalog({
       http: http.client,
       store: memoryStore(),
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    const release = await catalog.resolve('sidestore', 'stable')
+    const release = await catalog.resolve('ppsspp', 'stable')
     expect(release).toMatchObject({
       version: '0.7.0',
-      fileName: 'SideStore.ipa',
+      fileName: 'PPSSPP-iOS-v0.7.0.ipa',
       sha256: ipaSha,
       from: 'primary'
     })
@@ -483,15 +494,15 @@ describe('release resolution', () => {
 
   it('resolves an exact version by its tag, with or without a leading v (Refresh keeps the version)', async () => {
     const http = fakeHttp({
-      'SideStore/SideStore/releases/tags/v0.6.2': () =>
-        respond(200, githubRelease('SideStore.ipa', ipaSha))
+      'hrydgard/ppsspp/releases/tags/v0.6.2': () =>
+        respond(200, githubRelease('PPSSPP-iOS-v0.7.0.ipa', ipaSha))
     })
     const catalog = createCatalog({
       http: http.client,
       store: memoryStore(),
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await catalog.resolve('sidestore', 'stable', undefined, '0.6.2')
+    await catalog.resolve('ppsspp', 'stable', undefined, '0.6.2')
 
     expect(http.requested.filter((url) => url.includes('/releases/'))).toEqual([
       expect.stringContaining('/releases/tags/0.6.2'),
@@ -503,8 +514,8 @@ describe('release resolution', () => {
     let now = 1_000
     const clock: Clock = { now: () => new Date(now) }
     const http = fakeHttp({
-      'SideStore/SideStore/releases/latest': () =>
-        respond(200, githubRelease('SideStore.ipa', ipaSha))
+      'hrydgard/ppsspp/releases/latest': () =>
+        respond(200, githubRelease('PPSSPP-iOS-v0.7.0.ipa', ipaSha))
     })
     const catalog = createCatalog({
       http: http.client,
@@ -516,19 +527,19 @@ describe('release resolution', () => {
       }
     })
 
-    await catalog.resolve('sidestore', 'stable')
-    await catalog.resolve('sidestore', 'stable')
+    await catalog.resolve('ppsspp', 'stable')
+    await catalog.resolve('ppsspp', 'stable')
     expect(
       http.requested.filter((url) =>
-        url.includes('SideStore/SideStore/releases/latest')
+        url.includes('hrydgard/ppsspp/releases/latest')
       )
     ).toHaveLength(1)
 
     now += 1_001
-    await catalog.resolve('sidestore', 'stable')
+    await catalog.resolve('ppsspp', 'stable')
     expect(
       http.requested.filter((url) =>
-        url.includes('SideStore/SideStore/releases/latest')
+        url.includes('hrydgard/ppsspp/releases/latest')
       )
     ).toHaveLength(2)
   })
@@ -538,8 +549,8 @@ describe('release resolution', () => {
     const clock: Clock = { now: () => new Date(now) }
     const sourceStore = createMemorySourceStore()
     const firstHttp = fakeHttp({
-      'SideStore/SideStore/releases/latest': () =>
-        respond(200, githubRelease('SideStore.ipa', ipaSha))
+      'hrydgard/ppsspp/releases/latest': () =>
+        respond(200, githubRelease('PPSSPP-iOS-v0.7.0.ipa', ipaSha))
     })
     const first = createCatalog({
       http: firstHttp.client,
@@ -548,7 +559,7 @@ describe('release resolution', () => {
       clock,
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await first.resolve('sidestore', 'stable')
+    await first.resolve('ppsspp', 'stable')
 
     const secondHttp = fakeHttp({})
     const second = createCatalog({
@@ -558,7 +569,7 @@ describe('release resolution', () => {
       clock,
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await expect(second.resolve('sidestore', 'stable')).resolves.toMatchObject({
+    await expect(second.resolve('ppsspp', 'stable')).resolves.toMatchObject({
       sha256: ipaSha
     })
     expect(
@@ -572,15 +583,15 @@ describe('release resolution', () => {
     const sourceStore = createMemorySourceStore()
     const first = createCatalog({
       http: fakeHttp({
-        'SideStore/SideStore/releases/latest': () =>
-          respond(200, githubRelease('SideStore.ipa', ipaSha))
+        'hrydgard/ppsspp/releases/latest': () =>
+          respond(200, githubRelease('PPSSPP-iOS-v0.7.0.ipa', ipaSha))
       }).client,
       store: memoryStore(),
       sourceStore,
       clock,
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await first.resolve('sidestore', 'stable')
+    await first.resolve('ppsspp', 'stable')
     now += 10 * 60 * 1000
 
     const limitedHttp = fakeHttp({
@@ -594,9 +605,10 @@ describe('release resolution', () => {
       clock,
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await expect(limited.resolve('sidestore', 'stable')).resolves.toMatchObject(
-      { sha256: ipaSha, version: '0.7.0' }
-    )
+    await expect(limited.resolve('ppsspp', 'stable')).resolves.toMatchObject({
+      sha256: ipaSha,
+      version: '0.7.0'
+    })
 
     const gone = createCatalog({
       http: fakeHttp({}).client,
@@ -605,7 +617,7 @@ describe('release resolution', () => {
       clock,
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await expect(gone.resolve('sidestore', 'stable')).rejects.toMatchObject({
+    await expect(gone.resolve('ppsspp', 'stable')).rejects.toMatchObject({
       code: ErrorCode.ReleaseSourceGone
     })
 
@@ -617,29 +629,28 @@ describe('release resolution', () => {
       clock,
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await expect(tooOld.resolve('sidestore', 'stable')).rejects.toMatchObject({
+    await expect(tooOld.resolve('ppsspp', 'stable')).rejects.toMatchObject({
       code: ErrorCode.GithubRateLimited
     })
   })
 
   it('uses GitHub’s public release page when the API is rate-limited on a first run', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () =>
         respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
-      'github.com/SideStore/SideStore/releases/latest': () =>
+      'github.com/hrydgard/ppsspp/releases/latest': () =>
         respond(
           200,
-          '<p>release notes mention releases/expanded_assets/not-the-tag first</p><include-fragment src="/SideStore/SideStore/refs?tag_name=unrelated"><include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0-alpha">'
+          '<p>release notes mention releases/expanded_assets/not-the-tag first</p><include-fragment src="/hrydgard/ppsspp/refs?tag_name=unrelated"><include-fragment src="https://github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0-alpha">'
         ),
-      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0-alpha':
-        () =>
-          respond(
-            200,
-            `<li><a href="/SideStore/SideStore/releases/download/0.7.0-alpha/SideStore.ipa" rel="nofollow">
-            <span class="text-bold">SideStore.ipa</span>
+      'github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0-alpha': () =>
+        respond(
+          200,
+          `<li><a href="/hrydgard/ppsspp/releases/download/0.7.0-alpha/PPSSPP-iOS-v0.7.0.ipa" rel="nofollow">
+            <span class="text-bold">PPSSPP-iOS-v0.7.0.ipa</span>
           </a><span class="Truncate-text">sha256:${ipaSha}</span><relative-time datetime="2026-09-15T11:10:25Z">x</relative-time></li>`
-          ),
-      '/releases/download/0.7.0-alpha/SideStore.ipa': () =>
+        ),
+      '/releases/download/0.7.0-alpha/PPSSPP-iOS-v0.7.0.ipa': () =>
         respond(200, '', { 'content-length': String(ipa.byteLength) })
     })
     const catalog = createCatalog({
@@ -648,33 +659,31 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('sidestore', 'stable')).resolves.toMatchObject(
-      {
-        version: '0.7.0-alpha',
-        fileName: 'SideStore.ipa',
-        size: ipa.byteLength,
-        sha256: ipaSha
-      }
-    )
+    await expect(catalog.resolve('ppsspp', 'stable')).resolves.toMatchObject({
+      version: '0.7.0-alpha',
+      fileName: 'PPSSPP-iOS-v0.7.0.ipa',
+      size: ipa.byteLength,
+      sha256: ipaSha
+    })
   })
 
   it('uses the release page when the API answers unreadable metadata', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () =>
         respond(200, '<html>not json</html>'),
-      'github.com/SideStore/SideStore/releases/latest': () =>
+      'github.com/hrydgard/ppsspp/releases/latest': () =>
         respond(
           200,
-          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0">'
+          '<include-fragment src="https://github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0">'
         ),
-      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0': () =>
+      'github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0': () =>
         respond(
           200,
-          `<li><a href="/SideStore/SideStore/releases/download/0.7.0/SideStore.ipa" rel="nofollow">
-            <span class="text-bold">SideStore.ipa</span>
+          `<li><a href="/hrydgard/ppsspp/releases/download/0.7.0/PPSSPP-iOS-v0.7.0.ipa" rel="nofollow">
+            <span class="text-bold">PPSSPP-iOS-v0.7.0.ipa</span>
           </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
         ),
-      '/releases/download/0.7.0/SideStore.ipa': () =>
+      '/releases/download/0.7.0/PPSSPP-iOS-v0.7.0.ipa': () =>
         respond(200, '', { 'content-length': String(ipa.byteLength) })
     })
     const catalog = createCatalog({
@@ -683,35 +692,33 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('sidestore', 'stable')).resolves.toMatchObject(
-      {
-        version: '0.7.0',
-        fileName: 'SideStore.ipa',
-        sha256: ipaSha
-      }
-    )
+    await expect(catalog.resolve('ppsspp', 'stable')).resolves.toMatchObject({
+      version: '0.7.0',
+      fileName: 'PPSSPP-iOS-v0.7.0.ipa',
+      sha256: ipaSha
+    })
   })
 
   it('uses the release page when the API cannot be reached', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () => {
         throw new SignetError(ErrorCode.Offline, {
           data: { host: 'api.github.com' }
         })
       },
-      'github.com/SideStore/SideStore/releases/latest': () =>
+      'github.com/hrydgard/ppsspp/releases/latest': () =>
         respond(
           200,
-          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0">'
+          '<include-fragment src="https://github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0">'
         ),
-      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0': () =>
+      'github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0': () =>
         respond(
           200,
-          `<li><a href="/SideStore/SideStore/releases/download/0.7.0/SideStore.ipa" rel="nofollow">
-            <span class="text-bold">SideStore.ipa</span>
+          `<li><a href="/hrydgard/ppsspp/releases/download/0.7.0/PPSSPP-iOS-v0.7.0.ipa" rel="nofollow">
+            <span class="text-bold">PPSSPP-iOS-v0.7.0.ipa</span>
           </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
         ),
-      '/releases/download/0.7.0/SideStore.ipa': () =>
+      '/releases/download/0.7.0/PPSSPP-iOS-v0.7.0.ipa': () =>
         respond(200, '', { 'content-length': String(ipa.byteLength) })
     })
     const catalog = createCatalog({
@@ -720,35 +727,33 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('sidestore', 'stable')).resolves.toMatchObject(
-      {
-        version: '0.7.0',
-        fileName: 'SideStore.ipa',
-        sha256: ipaSha
-      }
-    )
+    await expect(catalog.resolve('ppsspp', 'stable')).resolves.toMatchObject({
+      version: '0.7.0',
+      fileName: 'PPSSPP-iOS-v0.7.0.ipa',
+      sha256: ipaSha
+    })
   })
 
   it('uses the release page when the API times out, without hiding cancellation', async () => {
     let abortApi: (() => void) | undefined
     const timeoutHttp = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () => {
         abortApi?.()
         throw new DOMException('timed out', 'TimeoutError')
       },
-      'github.com/SideStore/SideStore/releases/latest': () =>
+      'github.com/hrydgard/ppsspp/releases/latest': () =>
         respond(
           200,
-          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0">'
+          '<include-fragment src="https://github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0">'
         ),
-      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0': () =>
+      'github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0': () =>
         respond(
           200,
-          `<li><a href="/SideStore/SideStore/releases/download/0.7.0/SideStore.ipa" rel="nofollow">
-            <span class="text-bold">SideStore.ipa</span>
+          `<li><a href="/hrydgard/ppsspp/releases/download/0.7.0/PPSSPP-iOS-v0.7.0.ipa" rel="nofollow">
+            <span class="text-bold">PPSSPP-iOS-v0.7.0.ipa</span>
           </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
         ),
-      '/releases/download/0.7.0/SideStore.ipa': () =>
+      '/releases/download/0.7.0/PPSSPP-iOS-v0.7.0.ipa': () =>
         respond(200, '', { 'content-length': String(ipa.byteLength) })
     })
     const catalog = createCatalog({
@@ -757,13 +762,11 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('sidestore', 'stable')).resolves.toMatchObject(
-      {
-        version: '0.7.0',
-        fileName: 'SideStore.ipa',
-        sha256: ipaSha
-      }
-    )
+    await expect(catalog.resolve('ppsspp', 'stable')).resolves.toMatchObject({
+      version: '0.7.0',
+      fileName: 'PPSSPP-iOS-v0.7.0.ipa',
+      sha256: ipaSha
+    })
 
     const controller = new AbortController()
     abortApi = () => controller.abort()
@@ -774,13 +777,13 @@ describe('release resolution', () => {
     })
     const before = timeoutHttp.requested.length
     await expect(
-      cancelled.resolve('sidestore', 'stable', controller.signal)
+      cancelled.resolve('ppsspp', 'stable', controller.signal)
     ).rejects.toMatchObject({ name: 'TimeoutError' })
     expect(
       timeoutHttp.requested
         .slice(before)
         .some((url) =>
-          url.includes('github.com/SideStore/SideStore/releases/latest')
+          url.includes('github.com/hrydgard/ppsspp/releases/latest')
         )
     ).toBe(false)
   })
@@ -788,9 +791,9 @@ describe('release resolution', () => {
   it('keeps cancellation during the release-page fallback as cancellation', async () => {
     const controller = new AbortController()
     const http = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () =>
         respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
-      'github.com/SideStore/SideStore/releases/latest': () => {
+      'github.com/hrydgard/ppsspp/releases/latest': () => {
         controller.abort()
         throw new DOMException('cancelled', 'AbortError')
       }
@@ -802,16 +805,16 @@ describe('release resolution', () => {
     })
 
     await expect(
-      catalog.resolve('sidestore', 'stable', controller.signal)
+      catalog.resolve('ppsspp', 'stable', controller.signal)
     ).rejects.toMatchObject({ name: 'AbortError' })
   })
 
   it('turns an API timeout into catalog unavailability when the page cannot answer', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () => {
         throw new DOMException('timed out', 'TimeoutError')
       },
-      'github.com/SideStore/SideStore/releases/latest': () =>
+      'github.com/hrydgard/ppsspp/releases/latest': () =>
         respond(200, '<html>no assets here</html>')
     })
     const catalog = createCatalog({
@@ -820,7 +823,7 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('sidestore', 'stable')).rejects.toMatchObject({
+    await expect(catalog.resolve('ppsspp', 'stable')).rejects.toMatchObject({
       code: ErrorCode.CatalogUnavailable
     })
   })
@@ -974,9 +977,9 @@ describe('release resolution', () => {
 
   it('keeps the original rate-limit failure when release-page markup is unusable', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () =>
         respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
-      'github.com/SideStore/SideStore/releases/latest': () =>
+      'github.com/hrydgard/ppsspp/releases/latest': () =>
         respond(200, '<html>no assets here</html>')
     })
     const catalog = createCatalog({
@@ -985,25 +988,25 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('sidestore', 'stable')).rejects.toMatchObject({
+    await expect(catalog.resolve('ppsspp', 'stable')).rejects.toMatchObject({
       code: ErrorCode.GithubRateLimited
     })
   })
 
   it('does not trust a release-page asset link carrying query ambiguity', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () =>
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () =>
         respond(403, '{}', { 'x-ratelimit-remaining': '0' }),
-      'github.com/SideStore/SideStore/releases/latest': () =>
+      'github.com/hrydgard/ppsspp/releases/latest': () =>
         respond(
           200,
-          '<include-fragment src="https://github.com/SideStore/SideStore/releases/expanded_assets/0.7.0">'
+          '<include-fragment src="https://github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0">'
         ),
-      'github.com/SideStore/SideStore/releases/expanded_assets/0.7.0': () =>
+      'github.com/hrydgard/ppsspp/releases/expanded_assets/0.7.0': () =>
         respond(
           200,
-          `<li><a href="/SideStore/SideStore/releases/download/0.7.0/SideStore.ipa?download=1" rel="nofollow">
-            <span class="text-bold">SideStore.ipa</span>
+          `<li><a href="/hrydgard/ppsspp/releases/download/0.7.0/PPSSPP-iOS-v0.7.0.ipa?download=1" rel="nofollow">
+            <span class="text-bold">PPSSPP-iOS-v0.7.0.ipa</span>
           </a><span class="Truncate-text">sha256:${ipaSha}</span></li>`
         )
     })
@@ -1013,7 +1016,7 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('sidestore', 'stable')).rejects.toMatchObject({
+    await expect(catalog.resolve('ppsspp', 'stable')).rejects.toMatchObject({
       code: ErrorCode.GithubRateLimited
     })
     expect(
@@ -1060,7 +1063,7 @@ describe('release resolution', () => {
 
   it('reports offline when no release source can be reached', async () => {
     const http = fakeHttp({
-      'api.github.com/repos/SideStore/SideStore/releases/latest': () => {
+      'api.github.com/repos/hrydgard/ppsspp/releases/latest': () => {
         throw new SignetError(ErrorCode.Offline, {
           data: { host: 'api.github.com' }
         })
@@ -1072,7 +1075,7 @@ describe('release resolution', () => {
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
 
-    await expect(catalog.resolve('sidestore', 'stable')).rejects.toMatchObject({
+    await expect(catalog.resolve('ppsspp', 'stable')).rejects.toMatchObject({
       code: ErrorCode.Offline
     })
   })
@@ -1117,14 +1120,12 @@ describe('release resolution', () => {
     const catalog = createCatalog({
       http: fakeHttp({
         '/releases/latest': () =>
-          respond(200, githubRelease('LiveContainer+SideStore.ipa'))
+          respond(200, githubRelease('PPSSPP-iOS-v0.7.0.ipa'))
       }).client,
       store: memoryStore(),
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await expect(
-      catalog.resolve('livecontainer-sidestore', 'stable')
-    ).rejects.toMatchObject({
+    await expect(catalog.resolve('ppsspp', 'stable')).rejects.toMatchObject({
       code: ErrorCode.ChecksumMissing
     })
   })
@@ -1148,7 +1149,7 @@ describe('release resolution', () => {
       store: memoryStore(),
       config: { manifestUrl: 'https://example.invalid/m.json' }
     })
-    await expect(limited.resolve('sidestore', 'stable')).rejects.toMatchObject({
+    await expect(limited.resolve('ppsspp', 'stable')).rejects.toMatchObject({
       code: ErrorCode.GithubRateLimited
     })
   })

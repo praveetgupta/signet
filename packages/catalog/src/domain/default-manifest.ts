@@ -17,8 +17,11 @@ export const DEFAULT_MANIFEST: Manifest = {
         stable: {
           github: {
             repo: 'SideStore/SideStore',
+            tag: '0.7.0-alpha',
             asset: 'SideStore.ipa'
-          }
+          },
+          sha256:
+            'e334f86e6ceeab2e0d886c07611246533f474bb18838cf13ebc09ed1f0d622b5'
         },
         nightly: {
           github: {
@@ -59,8 +62,11 @@ export const DEFAULT_MANIFEST: Manifest = {
         stable: {
           github: {
             repo: 'LiveContainer/LiveContainer',
+            tag: '3.8.0',
             asset: 'LiveContainer+SideStore.ipa'
-          }
+          },
+          sha256:
+            '97dc0fd2202fd4460efcab389943b8d5fdbb4988efff76b116b92b84a4662425'
         },
         nightly: {
           github: {
@@ -69,7 +75,13 @@ export const DEFAULT_MANIFEST: Manifest = {
             asset: 'LiveContainer+SideStore.ipa'
           }
         }
-      }
+      },
+      compatibility: [
+        {
+          channel: 'nightly',
+          note: 'Upstream calls the fixed stable build outdated; its embedded SideStore predates the sign-in fix.'
+        }
+      ]
     },
     {
       id: 'livecontainer',
@@ -84,8 +96,11 @@ export const DEFAULT_MANIFEST: Manifest = {
         stable: {
           github: {
             repo: 'LiveContainer/LiveContainer',
+            tag: '3.8.0',
             asset: 'LiveContainer.ipa'
-          }
+          },
+          sha256:
+            'b6fea95e30083382e29ffef88fa1aaa40b5069e1112e5307d490dab04648bba6'
         }
       }
     },

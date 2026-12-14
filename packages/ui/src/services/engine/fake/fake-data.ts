@@ -79,11 +79,18 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'com.SideStore.SideStore',
     kind: 'sidestore',
     license: 'AGPL-3.0',
+    minimumIos: '15.0',
     iconUrl:
       'https://raw.githubusercontent.com/SideStore/SideStore/7488d5cb2114f5c96145b0c9de2be0f859b1e00a/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/180.png',
     channels: {
       stable: {
-        github: { repo: 'SideStore/SideStore', asset: 'SideStore.ipa' }
+        github: {
+          repo: 'SideStore/SideStore',
+          tag: '0.7.0-alpha',
+          asset: 'SideStore.ipa'
+        },
+        sha256:
+          'e334f86e6ceeab2e0d886c07611246533f474bb18838cf13ebc09ed1f0d622b5'
       },
       nightly: {
         github: {
@@ -119,16 +126,28 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'com.kdt.livecontainer',
     kind: 'livecontainer-sidestore',
     license: 'AGPL-3.0',
+    minimumIos: '15.0',
     iconUrl:
       'https://raw.githubusercontent.com/LiveContainer/LiveContainer/5e25b29094b47cce3112de078d5cf63ac363bb8d/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png',
     channels: {
       stable: {
         github: {
           repo: 'LiveContainer/LiveContainer',
+          tag: '3.8.0',
+          asset: 'LiveContainer+SideStore.ipa'
+        },
+        sha256:
+          '97dc0fd2202fd4460efcab389943b8d5fdbb4988efff76b116b92b84a4662425'
+      },
+      nightly: {
+        github: {
+          repo: 'LiveContainer/LiveContainer',
+          tag: 'nightly',
           asset: 'LiveContainer+SideStore.ipa'
         }
       }
-    }
+    },
+    compatibility: [{ channel: 'nightly' }]
   },
   {
     id: 'livecontainer',
@@ -136,14 +155,18 @@ export const fakeCatalogApps: CatalogApp[] = [
     bundleId: 'com.kdt.livecontainer',
     kind: 'app',
     license: 'AGPL-3.0',
+    minimumIos: '15.0',
     iconUrl:
       'https://raw.githubusercontent.com/LiveContainer/LiveContainer/5e25b29094b47cce3112de078d5cf63ac363bb8d/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png',
     channels: {
       stable: {
         github: {
           repo: 'LiveContainer/LiveContainer',
+          tag: '3.8.0',
           asset: 'LiveContainer.ipa'
-        }
+        },
+        sha256:
+          'b6fea95e30083382e29ffef88fa1aaa40b5069e1112e5307d490dab04648bba6'
       }
     }
   },

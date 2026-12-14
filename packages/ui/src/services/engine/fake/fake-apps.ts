@@ -7,9 +7,10 @@ import type { FakeApp, FakeAppSource } from '@ui/services/engine/fake/types.ts'
 const CATALOG: Readonly<Record<string, FakeApp>> = {
   sidestore: {
     name: 'SideStore',
-    version: '0.7.0',
+    version: '0.7.0-20260911.328+6032424a',
     extensions: 1,
-    isCatalog: true
+    isCatalog: true,
+    size: 27_770_821
   },
   'altstore-classic': {
     name: 'AltStore Classic',
@@ -22,13 +23,15 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     name: 'LiveContainer + SideStore',
     version: '3.8.0',
     extensions: 4,
-    isCatalog: true
+    isCatalog: true,
+    size: 35_403_538
   },
   livecontainer: {
     name: 'LiveContainer',
     version: '3.8.0',
     extensions: 3,
-    isCatalog: true
+    isCatalog: true,
+    size: 4_707_271
   },
   delta: {
     name: 'Delta',

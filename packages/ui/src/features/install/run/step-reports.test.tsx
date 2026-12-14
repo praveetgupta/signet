@@ -46,7 +46,7 @@ describe('step reports', () => {
     expect(stepText('install.steps.resolve')).toContain(
       t('install.run.report.release', {
         app: 'SideStore',
-        version: '0.7.0',
+        version: '0.7.0-alpha',
         channel: t('install.channel.stable')
       })
     )

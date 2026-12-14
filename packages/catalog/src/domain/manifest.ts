@@ -138,19 +138,23 @@ const compareVersions = (a: string, b: string): number => {
   return 0
 }
 
-/** The channel to recommend for this iOS version (default: stable when it exists). */
+/** The channel to recommend for this iOS version; an unbounded rule also applies when the version is unknown. */
 export const recommendedChannel = (
   app: CatalogApp,
   iosVersion?: string
 ): Channel => {
-  if (iosVersion) {
-    for (const rule of app.compatibility ?? []) {
-      const fromOk =
-        !rule.iosFrom || compareVersions(iosVersion, rule.iosFrom) >= 0
-      const beforeOk =
-        !rule.iosBefore || compareVersions(iosVersion, rule.iosBefore) < 0
-      if (fromOk && beforeOk && app.channels[rule.channel]) return rule.channel
-    }
+  for (const rule of app.compatibility ?? []) {
+    const bounded = rule.iosFrom || rule.iosBefore
+    if (!iosVersion && bounded) continue
+    const fromOk =
+      !rule.iosFrom ||
+      (iosVersion !== undefined &&
+        compareVersions(iosVersion, rule.iosFrom) >= 0)
+    const beforeOk =
+      !rule.iosBefore ||
+      (iosVersion !== undefined &&
+        compareVersions(iosVersion, rule.iosBefore) < 0)
+    if (fromOk && beforeOk && app.channels[rule.channel]) return rule.channel
   }
   return app.channels.stable ? 'stable' : 'nightly'
 }

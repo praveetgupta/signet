@@ -289,7 +289,11 @@ export const fakeInstallSteps = (
     'resolve-0',
     StepLabel.resolve,
     1,
-    reporting({ kind: 'release', version: '0.7.0', channel: 'stable' })
+    reporting({
+      kind: 'release',
+      version: '0.7.0-alpha',
+      channel: 'stable'
+    })
   ),
   step(world, 'download-0', StepLabel.download, 6, download(world)),
   step(
@@ -300,7 +304,7 @@ export const fakeInstallSteps = (
     reporting({
       kind: 'app',
       name: 'SideStore',
-      version: '0.7.0',
+      version: '0.7.0-20260911.328+6032424a',
       extensions: 1
     })
   ),

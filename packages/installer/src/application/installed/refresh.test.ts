@@ -182,6 +182,58 @@ describe('refresh plan', () => {
     ).toEqual([{ bundleId: APP, kind: 'profile' }])
   })
 
+  it('recognizes the recorded fixed stable tag as the same downloadable release', async () => {
+    const harness = harnessWith(
+      marked(VALID, {
+        kind: 'catalog',
+        appId: 'sidestore',
+        channel: 'stable',
+        releaseVersion: '0.7.0-alpha'
+      }),
+      '0.7.0-20260911.328+6032424a'
+    )
+    Object.assign(harness.catalog.catalog, {
+      manifest: async () => ({
+        version: 1,
+        apps: [
+          {
+            id: 'sidestore',
+            name: 'SideStore',
+            bundleId: 'com.SideStore.SideStore',
+            kind: 'sidestore',
+            channels: {
+              stable: {
+                github: {
+                  repo: 'SideStore/SideStore',
+                  tag: '0.7.0-alpha',
+                  asset: 'SideStore.ipa'
+                },
+                sha256: 'a'.repeat(64)
+              }
+            }
+          }
+        ]
+      }),
+      resolve: async (appId: string, channel: 'stable' | 'nightly') => ({
+        appId,
+        channel,
+        version: '0.7.0-alpha',
+        url: 'https://example.com/SideStore.ipa',
+        fileName: 'SideStore.ipa',
+        sha256: 'a'.repeat(64),
+        from: 'primary' as const
+      })
+    })
+
+    expect(
+      await harness.engine.refreshPlan({
+        udid: UDID,
+        accountId: ACCOUNT,
+        bundleIds: [APP]
+      })
+    ).toEqual([{ bundleId: APP, kind: 'reinstall', reason: 'sidestore' }])
+  })
+
   it('gives another catalog app a new profile only', async () => {
     expect(
       await harnessWith(

@@ -3,8 +3,8 @@
 // in the app says which one that was. Without the mark (installed before marks, or by another tool) it can't tell,
 // so the app is installed again, and so is an app whose App ID Apple has removed (a free team's go after 7 days),
 // since no new profile can be made for it. SideStore is installed again too (over itself, its data kept) when the version on
-// the device can be had: this computer's copy of it, or that version's release (stable releases are tagged by
-// version). It shows the expiry of the profile inside its own files, which a new profile alone doesn't change.
+// the device can be had: this computer's copy of it, or that version's release when its recorded release tag can still
+// be downloaded. It shows the expiry of the profile inside its own files, which a new profile alone doesn't change.
 // When that version can't be had (an older Nightly), it gets a new profile like any other app: a refresh never
 // changes the version.
 
@@ -39,7 +39,7 @@ const isSideStore = (marker: AppMarker): boolean =>
   marker.origin.kind === 'catalog' &&
   CATALOG_PAIRING_APPS[marker.origin.appId] !== undefined
 
-/** The release of exactly this version can be downloaded (a channel with one fixed tag, Nightly, can't say). */
+/** The release of exactly this version can be downloaded (a rolling Nightly tag cannot say what it carried then). */
 const canDownloadVersion = async (
   deps: InstallerDeps,
   origin: Extract<AppOrigin, { kind: 'catalog' }>,
@@ -54,8 +54,12 @@ const canDownloadVersion = async (
       (candidate) => candidate.id === origin.appId
     )
     const location = app?.channels[channel]
-    // A fixed tag (Nightly) always answers what it carries now, not the build installed then.
-    if (location && 'github' in location && location.github.tag) return false
+    if (location && 'github' in location && location.github.tag) {
+      const tag = location.github.tag
+      const sameTag = tag.replace(/^v/, '') === requested.replace(/^v/, '')
+      // A rolling tag always answers what it carries now, not the build installed then.
+      if (tag === 'nightly' || !sameTag) return false
+    }
     const release = await deps.catalog.resolve(
       origin.appId,
       channel,

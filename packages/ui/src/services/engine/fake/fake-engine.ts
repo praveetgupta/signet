@@ -364,7 +364,8 @@ export const createFakeEngine = ({
           }
         })
     },
-    recommendedChannel: async () => 'stable',
+    recommendedChannel: async (appId) =>
+      appId === 'livecontainer-sidestore' ? 'nightly' : 'stable',
     planInstall: async (input, options) => {
       const team = teamOf(world, input)
 

@@ -76,7 +76,7 @@ const seed = (scenario: string): FakeInstalledApp[] => {
     {
       bundleId: sideStoreBundleId,
       name: sideStoreCustomize?.displayName ?? 'SideStore',
-      version: '0.7.0',
+      version: '0.7.0-20260911.328+6032424a',
       teamId: TEAM,
       expiresAt: inDays(5),
       record: {
@@ -84,7 +84,7 @@ const seed = (scenario: string): FakeInstalledApp[] => {
           sideStoreBundleId,
           'com.SideStore.SideStore',
           sideStoreCustomize?.displayName ?? 'SideStore',
-          '0.7.0',
+          '0.7.0-20260911.328+6032424a',
           {
             kind: 'catalog',
             appId: 'sidestore',

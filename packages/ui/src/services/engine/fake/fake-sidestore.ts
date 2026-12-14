@@ -23,7 +23,8 @@ import type {
 } from '@ui/services/engine/fake/types.ts'
 import type { SideStoreCheck } from '@ui/services/engine/types.ts'
 
-const LATEST = '0.7.0'
+const LATEST = '0.7.0-alpha'
+const CURRENT = '0.7.0-20260911.328+6032424a'
 const DAY_MS = 24 * 60 * 60 * 1000
 
 const initialState = (scenario: string): FakeSideStoreState => {
@@ -34,7 +35,7 @@ const initialState = (scenario: string): FakeSideStoreState => {
       ownCertificate: 'missing',
       pairing: 'missing',
       remotePairing: 'rejected',
-      version: LATEST,
+      version: CURRENT,
       signedBy: 'team'
     }
   if (scenario === 'sidestore-custom')
@@ -43,7 +44,7 @@ const initialState = (scenario: string): FakeSideStoreState => {
       ownCertificate: 'missing',
       pairing: 'missing',
       remotePairing: 'rejected',
-      version: LATEST,
+      version: CURRENT,
       signedBy: 'team'
     }
   if (scenario === 'sidestore-unknown')
@@ -62,7 +63,7 @@ const initialState = (scenario: string): FakeSideStoreState => {
       ownCertificate: 'valid',
       pairing: 'this-computer',
       remotePairing: 'accepted',
-      version: LATEST,
+      version: CURRENT,
       signedBy: 'other-apple-id'
     }
 
@@ -71,7 +72,7 @@ const initialState = (scenario: string): FakeSideStoreState => {
     ownCertificate: 'valid',
     pairing: 'this-computer',
     remotePairing: 'accepted',
-    version: LATEST,
+    version: CURRENT,
     signedBy: 'team'
   }
 }
@@ -164,7 +165,7 @@ export const createFakeSideStore = (
             ownCertificate: 'valid' as const,
             pairing: 'this-computer' as const,
             remotePairing: 'accepted' as const,
-            version: LATEST
+            version: CURRENT
           }
         : {}
 

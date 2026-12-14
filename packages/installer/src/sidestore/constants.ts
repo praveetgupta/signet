@@ -12,8 +12,8 @@ export const LIVECONTAINER_BUNDLE_ID = 'com.kdt.livecontainer'
 
 export const FRAMEWORKS_DIR = 'Frameworks'
 /**
- * The SideStore framework inside `LiveContainer.app/Frameworks`. Believed name, not yet confirmed on a
- * device: detection also accepts any framework there whose bundle ID starts with SIDESTORE_BUNDLE_ID.
+ * The SideStore framework inside `LiveContainer.app/Frameworks`, confirmed in the reviewed 3.8.0 and
+ * current nightly IPAs; detection also accepts any framework there whose bundle ID starts with SIDESTORE_BUNDLE_ID.
  */
 export const SIDESTORE_FRAMEWORK_NAME = 'SideStoreApp.framework'
 

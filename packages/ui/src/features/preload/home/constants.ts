@@ -37,7 +37,10 @@ export const catalogDescriptionKeys: Readonly<Record<string, TranslationKey>> =
 
 /** Fuller catalog-app details, by catalog id; sensitive permissions and upstream telemetry belong here, not cramped into the card. */
 export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
+  sidestore: 'preload.catalogDetails.sidestore',
   'altstore-classic': 'preload.catalogDetails.altstoreClassic',
+  'livecontainer-sidestore': 'preload.catalogDetails.livecontainerSidestore',
+  livecontainer: 'preload.catalogDetails.livecontainer',
   delta: 'preload.catalogDetails.delta',
   armsx2: 'preload.catalogDetails.armsx2',
   play: 'preload.catalogDetails.play',
