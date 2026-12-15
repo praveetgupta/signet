@@ -20,6 +20,7 @@ import {
   openPairDialog,
   openPairingFiles,
   openPpssppDetails,
+  openProvenanceDetails,
   openRequiredCustomize,
   openRetroarchDetails,
   openReynardDetails,
@@ -112,6 +113,10 @@ export const screens = {
   'preload-catalog-detail-retroarch': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openRetroarchDetails()
+  },
+  'preload-catalog-detail-provenance': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openProvenanceDetails()
   },
   'preload-catalog-detail-reynard': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

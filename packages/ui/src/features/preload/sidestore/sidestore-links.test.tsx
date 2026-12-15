@@ -352,11 +352,9 @@ describe('SideStore links', () => {
     ).toBeGreaterThan(0)
     expect(within(provenance).getByText('1,076.4 MB')).toBeDefined()
     expect(within(provenance).getByText(/1\.1 GB/)).toBeDefined()
+    expect(within(provenance).getByText(/iMessage extension/)).toBeDefined()
     expect(
-      within(provenance).getByText(/three optional extensions/)
-    ).toBeDefined()
-    expect(
-      within(provenance).getByText(/Sentry crash\/performance reporting/)
+      within(provenance).getByText(/Sentry crash and performance reporting/)
     ).toBeDefined()
     expect(
       within(provenance).getByText(/commercial use of its name and logo/)
