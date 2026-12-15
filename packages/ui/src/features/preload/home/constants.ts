@@ -80,6 +80,7 @@ export const catalogWarningKeys: Readonly<
   ],
   livecontainer: ['preload.catalogWarnings.guestIsolation'],
   ppsspp: ['preload.catalogWarnings.unencryptedNetworkFeatures'],
+  retroarch: ['preload.catalogWarnings.unencryptedNetworkFeatures'],
   itorrent: [
     'preload.catalogWarnings.swarmVisibility',
     'preload.catalogWarnings.analyticsNoOptOut'

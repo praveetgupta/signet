@@ -21,6 +21,7 @@ import {
   openPairingFiles,
   openPpssppDetails,
   openRequiredCustomize,
+  openRetroarchDetails,
   openReynardDetails,
   openTwindeskDetails,
   pickPairable,
@@ -107,6 +108,10 @@ export const screens = {
   'preload-catalog-detail-linuxrunner': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openLinuxrunnerDetails()
+  },
+  'preload-catalog-detail-retroarch': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openRetroarchDetails()
   },
   'preload-catalog-detail-reynard': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

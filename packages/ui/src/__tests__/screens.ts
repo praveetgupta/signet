@@ -260,6 +260,8 @@ export const openItorrentDetails = () => openCatalogDetails('iTorrent', 6)
 /** LinuxRunner's catalog details open in Preload, with its five review paragraphs and release facts loaded. */
 export const openLinuxrunnerDetails = () => openCatalogDetails('LinuxRunner', 5)
 
+export const openRetroarchDetails = () => openCatalogDetails('RetroArch', 4)
+
 /** Fladder's catalog details open in Preload, with its five review paragraphs and release facts loaded. */
 export const openFladderDetails = () => openCatalogDetails('Fladder', 5)
 

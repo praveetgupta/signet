@@ -156,7 +156,8 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     name: 'RetroArch',
     version: '1.22.2',
     extensions: 1,
-    isCatalog: true
+    isCatalog: true,
+    size: 461_036_714
   },
   scummvm: {
     name: 'ScummVM',
