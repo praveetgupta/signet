@@ -8,7 +8,7 @@ Signet separates automated verification from real-hardware validation. Passing u
 
 ## Current status
 
-For `0.1.0-alpha.11`:
+For `0.1.0-alpha.12`:
 
 - macOS, Windows and Linux installer builds completed in the release workflow.
 - Unit, typecheck, lint, boundary, locale, license and dependency checks pass in CI on all three operating systems.

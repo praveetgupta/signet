@@ -41,6 +41,28 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.12',
+    date: '2026-12-15',
+    lead: 'A catalog-truthfulness alpha: the biggest emulator entries re-reviewed from the bytes up.',
+    items: [
+      {
+        kind: 'changed',
+        title: 'RetroArch reviewed accurately',
+        text: 'Two App IDs unless the widget is stripped, core downloads that cannot run, unencrypted updater and netplay traffic — the card now warns before Add.'
+      },
+      {
+        kind: 'changed',
+        title: 'Provenance corrected',
+        text: 'Four App IDs unstripped, the integrated JITStreamer path, the unencrypted web server, and the exact Sentry/Firebase telemetry picture.'
+      },
+      {
+        kind: 'new',
+        title: 'JIT explained',
+        text: 'The website FAQ now says in plain words why emulators need JIT and how the companion tools enable it.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.11',
     date: '2026-12-15',
     lead: 'A bundled catalog-review, pairing-integration and trust-infrastructure alpha.',
