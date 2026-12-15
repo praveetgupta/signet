@@ -10,6 +10,7 @@ import {
   logsShown,
   openAccess,
   openAddAllToSideStore,
+  openAidokuDetails,
   openCodeDetails,
   openCustomize,
   openFladderDetails,
@@ -82,6 +83,10 @@ export const screens = {
   'preload-catalog-detail-itorrent': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openItorrentDetails()
+  },
+  'preload-catalog-detail-aidoku': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openAidokuDetails()
   },
   'preload-catalog-detail-fladder': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

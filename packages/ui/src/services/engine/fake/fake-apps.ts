@@ -65,7 +65,13 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     isCatalog: true,
     size: 3_588_658
   },
-  aidoku: { name: 'Aidoku', version: '0.9.1', extensions: 0, isCatalog: true },
+  aidoku: {
+    name: 'Aidoku',
+    version: '0.9.1',
+    extensions: 0,
+    isCatalog: true,
+    size: 15_039_389
+  },
   tsumiru: {
     name: 'Tsumiru',
     version: 'v1.7.0',

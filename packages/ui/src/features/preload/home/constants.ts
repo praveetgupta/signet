@@ -45,6 +45,7 @@ export const catalogDetailKeys: Readonly<Record<string, TranslationKey>> = {
   ppsspp: 'preload.catalogDetails.ppsspp',
   armsx2: 'preload.catalogDetails.armsx2',
   play: 'preload.catalogDetails.play',
+  aidoku: 'preload.catalogDetails.aidoku',
   tsumiru: 'preload.catalogDetails.tsumiru',
   itorrent: 'preload.catalogDetails.itorrent',
   code: 'preload.catalogDetails.code',
