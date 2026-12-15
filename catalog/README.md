@@ -47,6 +47,17 @@ The remote copy is not trusted to expand the catalog by itself. It may repair ta
   - Large entitlement value sets keep a bounded review sample plus a SHA-256 of the complete normalized set. Signing-team prefixes inside those values are normalized as `<team-id>` because Signet re-signs for the user's team. The baseline also records the exact reviewed artifact's SHA-256: when the channel's current digest still matches it, the audit checks the baseline's identity facts instead of downloading the same large artifact again. For mutable channels that digest must come from the GitHub API — HTML-fallback or cached digest metadata is not enough for the skip — while a pinned channel's own catalog checksum already fixes the exact bytes.
   - After personally reviewing the upstream release and updating any user-facing catalog copy, a maintainer intentionally accepts the new facts with `pnpm --filter @signet/desktop catalog-baseline -- <app-id> <channel>` and commits the resulting baseline. Changing a pinned channel's checksum requires refreshing its baseline in the same commit; when a channel is removed, remove its stale baseline entry too.
 
+## Review method
+
+Every entry's row and in-app detail copy must come from evidence, not upstream marketing. A review inspects:
+
+- **The release artifact itself.** Download the exact IPA, verify its SHA-256 independently of the manifest, and read `Info.plist` (version, build, minimum iOS, permissions, background modes, transport security, Bonjour services, URL schemes, document types), the embedded entitlements of the main executable and every nested bundle, the extensions and frameworks it carries (count them — each extension costs an App ID), and the privacy manifests of the app and its bundled SDKs.
+- **Compiled-in behavior.** Search the executable's strings for network endpoints: what the app contacts by default, whether endpoints are plain HTTP or HTTPS, analytics/crash-reporting SDKs (Firebase, Sentry, TelemetryDeck and similar), update checkers and what they verify, and any download-the-executable-code paths. A feature hidden in a menu still ships in the bytes.
+- **The upstream source and documentation** for what the bytes cannot answer: what a permission or background mode is for, whether telemetry has an opt-out, how JIT or pairing integration works, and whether the license and trademark policy permit what Signet does. When documentation and bytes disagree, the bytes win and the copy says so.
+- **What Signet does with it.** Whether provisioning can actually grant what the app declares on a free team, whether extensions are architecturally required or strippable, whether pairing or JIT integration applies, and what the install costs in App IDs.
+
+The detail copy exists so a user can decide before installing. It must say what the app is, what the reviewed version costs (size, iOS floor, App IDs), what leaves the device and to where, what is unencrypted, what tracks or can track, what cannot work as the user might expect, and the license in plain words. Copy written from upstream feature lists alone is a defect: every reviewed row exists because someone read the artifact.
+
 ## Inclusion policy
 
 The built-in catalog is curated. An app belongs in it only when all of these are true:
