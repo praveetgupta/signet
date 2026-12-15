@@ -347,6 +347,10 @@
           <p>Apple limits free provisioning: profiles generally last seven days, only three free-profile apps can be active on a device, and new App IDs are limited over a rolling week. Signet explains and tracks those constraints instead of pretending they do not exist.</p>
         </details>
         <details>
+          <summary>Why do some emulators mention JIT?</summary>
+          <p>Many emulators are only fast enough with just-in-time compilation, and iOS grants it to a sideloaded app only while the system treats it as being debugged. Apps cannot enable it themselves; a companion tool such as StikDebug (also in the catalog) enables it using the device's pairing file, which Signet places automatically when it installs or updates those tools. The catalog details say exactly what each emulator needs.</p>
+        </details>
+        <details>
           <summary>Can Signet be both open-source and paid?</summary>
           <p>Yes. AGPL permits commercial distribution, but not proprietary secrecy. A sustainable model can sell trusted signed builds, convenience, updates, hosting, or support while keeping source available and preserving user freedoms.</p>
         </details>
