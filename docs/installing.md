@@ -19,7 +19,7 @@ The `.zip`, `.blockmap` and `latest*.yml` files are for automatic updates; you d
 
 ### Checking a download
 
-Every file has a signature next to it, `<file>.sigstore.json`, made by the release workflow with its GitHub identity: it proves the file was built by this repository's workflow from the release tag, and hasn't changed since. With [cosign](https://docs.sigstore.dev/cosign/system_config/installation/):
+Every file has a signature next to it, `<file>.sigstore.json`, made by the release workflow with its GitHub identity: it proves the file was built by this repository's workflow from the release tag, and hasn't changed since. With [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) v3.1 or later (the transparency log is Rekor v2, which older cosign releases cannot verify):
 
 ```sh
 cosign verify-blob Signet-<version>-mac-arm64.dmg \

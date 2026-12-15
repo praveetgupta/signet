@@ -75,7 +75,7 @@
 
         <section class="doc-section" id="sigstore">
           <h2>2. Verify the Sigstore signature</h2>
-          <p>Each file has a companion <code>&lt;file&gt;.sigstore.json</code>. With <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a> installed, verify both the bytes and the workflow identity:</p>
+          <p>Each file has a companion <code>&lt;file&gt;.sigstore.json</code>. With <a href="https://docs.sigstore.dev/cosign/system_config/installation/">cosign</a> v3.1 or later installed (Rekor v2 needs it), verify both the bytes and the workflow identity:</p>
           <pre><code>cosign verify-blob Signet-&lt;version&gt;-mac-arm64.dmg \
   --bundle Signet-&lt;version&gt;-mac-arm64.dmg.sigstore.json \
   --certificate-identity "https://github.com/praveetgupta/signet/.github/workflows/release.yml@refs/tags/v&lt;version&gt;" \
