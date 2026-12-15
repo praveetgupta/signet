@@ -266,6 +266,13 @@ export const openFladderDetails = () => openCatalogDetails('Fladder', 5)
 /** Aidoku's catalog details open in Preload, with its four review paragraphs and release facts loaded. */
 export const openAidokuDetails = () => openCatalogDetails('Aidoku', 4)
 
+/** Open Screen Sharing's catalog details open in Preload, with its four review paragraphs and release facts loaded. */
+export const openOpenscreensharingDetails = () =>
+  openCatalogDetails('Open Screen Sharing', 4)
+
+/** TwinDesk's catalog details open in Preload, with its four review paragraphs and release facts loaded. */
+export const openTwindeskDetails = () => openCatalogDetails('TwinDesk', 4)
+
 /** Code's advanced identity choices open in Preload, with extension stripping unavailable. */
 export const openRequiredCustomize = async () => {
   const add = await waitFor(() => {

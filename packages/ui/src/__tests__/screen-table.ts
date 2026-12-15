@@ -16,11 +16,13 @@ import {
   openFladderDetails,
   openItorrentDetails,
   openLinuxrunnerDetails,
+  openOpenscreensharingDetails,
   openPairDialog,
   openPairingFiles,
   openPpssppDetails,
   openRequiredCustomize,
   openReynardDetails,
+  openTwindeskDetails,
   pickPairable,
   planShown,
   pressInstall,
@@ -91,6 +93,16 @@ export const screens = {
   'preload-catalog-detail-fladder': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)
     await openFladderDetails()
+  },
+  'preload-catalog-detail-openscreensharing': async (
+    options: ScreenOptions
+  ) => {
+    await renderScreen('/preload', options)
+    await openOpenscreensharingDetails()
+  },
+  'preload-catalog-detail-twindesk': async (options: ScreenOptions) => {
+    await renderScreen('/preload', options)
+    await openTwindeskDetails()
   },
   'preload-catalog-detail-linuxrunner': async (options: ScreenOptions) => {
     await renderScreen('/preload', options)

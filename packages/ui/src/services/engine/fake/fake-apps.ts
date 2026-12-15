@@ -105,13 +105,15 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
     name: 'TwinDesk',
     version: '3.3.4',
     extensions: 2,
-    isCatalog: true
+    isCatalog: true,
+    size: 4_414_945
   },
   openscreensharing: {
     name: 'Open Screen Sharing',
-    version: '1.0.12',
+    version: '1.1.0',
     extensions: 0,
-    isCatalog: true
+    isCatalog: true,
+    size: 12_223_656
   },
   reynard: {
     name: 'Reynard',

@@ -233,7 +233,7 @@ describe('SideStore links', () => {
     const details = await screen.findByRole('dialog')
 
     expect(
-      within(details).getByText(/TwinDesk is designed to work locally\./)
+      within(details).getByText(/TLS pinned to each pairing/)
     ).toBeDefined()
     expect(
       within(details).queryByText(t('preload.catalog.twindesk'))
@@ -271,7 +271,7 @@ describe('SideStore links', () => {
     const screenSharing = await screen.findByRole('dialog')
 
     expect(
-      within(screenSharing).getByText(/privacy manifest states/)
+      within(screenSharing).getByText(/declaring no tracking/)
     ).toBeDefined()
     expect(
       within(screenSharing).queryByText(t('preload.catalog.openscreensharing'))
