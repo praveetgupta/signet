@@ -41,6 +41,43 @@ export const noteKindDots = {
  */
 export const RELEASE_NOTES: readonly ReleaseNotes[] = [
   {
+    version: '0.1.0-alpha.11',
+    date: '2026-12-15',
+    lead: 'A bundled catalog-review, pairing-integration and trust-infrastructure alpha.',
+    items: [
+      {
+        kind: 'new',
+        title: 'Automatic pairing for JIT apps',
+        text: 'StikDebug, Feather, Reynard and LinuxRunner receive the right pairing file on install or update, and failures are honest instead of silently succeeding.'
+      },
+      {
+        kind: 'new',
+        title: 'Evidence-backed catalog reviews',
+        text: 'Every curated review was deepened in all thirty-seven languages, covering JIT helper tricks, plain-HTTP exposure, analytics, privacy and licensing exactly as the bytes show them.'
+      },
+      {
+        kind: 'new',
+        title: 'Risk warnings on browse cards',
+        text: 'Central risks such as swarm visibility or no-opt-out analytics now appear on the card before you press Add.'
+      },
+      {
+        kind: 'changed',
+        title: 'Required extensions are protected',
+        text: 'Apps whose embedded extensions are architecturally required no longer offer removal, so installs cannot silently lose what they need.'
+      },
+      {
+        kind: 'fixed',
+        title: 'Catalog trust gates and honest floors',
+        text: "Rolling releases are gated on reviewed capability baselines, Reynard's real iOS 17.4 floor is enforced, and corrupted translations are repaired and prevented."
+      },
+      {
+        kind: 'removed',
+        title: 'ManicEMU',
+        text: 'Removed over undocumented system-font redistribution; the audit and decisions are documented in the catalog review.'
+      }
+    ]
+  },
+  {
     version: '0.1.0-alpha.10',
     date: '2026-12-14',
     lead: 'A bundled signing-capability, catalog, memory and trust-hardening alpha.',
