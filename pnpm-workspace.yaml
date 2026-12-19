@@ -29,3 +29,5 @@ overrides:
   cross-spawn@>=7 <7.1.2: 7.1.2
   # ws: memory-exhaustion advisory in unbounded automatic pong responses.
   ws@>=8 <8.23.0: 8.23.0
+  # semver 7: ReDoS in range parsing.
+  semver@>=7 <7.8.6: 7.8.6
