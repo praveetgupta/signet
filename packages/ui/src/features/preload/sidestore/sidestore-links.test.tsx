@@ -585,9 +585,9 @@ describe('SideStore links', () => {
     const andarium = await screen.findByRole('dialog')
 
     expect(
-      within(andarium).getAllByText(/andarium-1\.2 \(latest\)/).length
+      within(andarium).getAllByText(/andarium-1\.3 \(latest\)/).length
     ).toBeGreaterThan(0)
-    expect(within(andarium).getByText('1,269.2 MB')).toBeDefined()
+    expect(within(andarium).getByText('1,274.1 MB')).toBeDefined()
     expect(within(andarium).getByText(/requires iOS\/iPadOS 26/)).toBeDefined()
     expect(within(andarium).getByText(/JIT is optional/)).toBeDefined()
     expect(

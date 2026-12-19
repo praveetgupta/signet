@@ -45,11 +45,11 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   ppsspp: {
     name: 'PPSSPP',
-    version: '20000.0.0',
-    releaseVersion: 'v2.0',
+    version: '20000.1.0',
+    releaseVersion: 'v2.0.1',
     extensions: 0,
     isCatalog: true,
-    size: 20_422_762
+    size: 20_507_061
   },
   armsx2: {
     name: 'ARMSX2',
@@ -147,10 +147,10 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   },
   andarium: {
     name: 'Andarium',
-    version: 'andarium-1.2',
+    version: 'andarium-1.3',
     extensions: 0,
     isCatalog: true,
-    size: 1_269_242_800
+    size: 1_274_099_672
   },
   retroarch: {
     name: 'RetroArch',
@@ -211,11 +211,11 @@ const CATALOG: Readonly<Record<string, FakeApp>> = {
   stikdebug: {
     name: 'StikDebug',
     pairing: 'remote',
-    version: '3.3.0',
+    version: '3.4.0',
     extensions: 1,
     isCatalog: true,
     installedVersion: '3.1.15',
-    size: 17_353_262
+    size: 17_399_661
   },
   feather: {
     name: 'Feather',

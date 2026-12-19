@@ -217,7 +217,7 @@ describe('the Apps page', () => {
     const user = await open()
     await waitFor(async () =>
       expect((await rowOf('StikDebug')).textContent).toContain(
-        t('apps.updateTo', { version: '3.3.0' })
+        t('apps.updateTo', { version: '3.4.0' })
       )
     )
     const row = await rowOf('StikDebug')
@@ -226,10 +226,10 @@ describe('the Apps page', () => {
     )
     await waitFor(async () =>
       expect((await rowOf('StikDebug')).textContent).not.toContain(
-        t('apps.updateTo', { version: '3.3.0' })
+        t('apps.updateTo', { version: '3.4.0' })
       )
     )
-    expect((await rowOf('StikDebug')).textContent).toContain('3.3.0')
+    expect((await rowOf('StikDebug')).textContent).toContain('3.4.0')
   })
 
   it('removes an app after asking', async () => {
@@ -351,7 +351,7 @@ describe('the Apps page', () => {
     await waitFor(async () => {
       expect((await rowOf('CometPlayer')).textContent).toContain('2.5.0')
       expect((await rowOf(LIVECONTAINER)).textContent).toContain('2.1.2')
-      expect((await rowOf('StikDebug')).textContent).toContain('3.3.0')
+      expect((await rowOf('StikDebug')).textContent).toContain('3.4.0')
     })
   })
 
